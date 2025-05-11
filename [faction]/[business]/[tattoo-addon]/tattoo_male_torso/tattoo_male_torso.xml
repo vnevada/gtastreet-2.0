@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PedDecorationCollection>
+    <bRequiredForSync value="true"/>
+    <presets>
+        <Item>
+            <uvPos x="-0.768" y="0.45" />
+            <scale x="0.33" y="0.45" />
+            <rotation value="3" />
+            <nameHash>male_torso_dragon1_m</nameHash>
+            <txdHash>male_torso_dragon1</txdHash>
+            <txtHash>male_torso_dragon1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.733" y="0.48" />
+            <scale x="0.38" y="0.36" />
+            <rotation value="0" />
+            <nameHash>dian_torso_m</nameHash>
+            <txdHash>dian_torso</txdHash>
+            <txtHash>dian_torso</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.465" />
+            <scale x="0.4" y="0.4" />
+            <rotation value="0" />
+            <nameHash>zhaoming_torso_private_m</nameHash>
+            <txdHash>zhaoming_torso_private</txdHash>
+            <txtHash>zhaoming_torso_private</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.64" y="0.43" />
+            <scale x="0.3" y="0.28" />
+            <rotation value="0" />
+            <nameHash>zhaoming_torso_private2_m</nameHash>
+            <txdHash>zhaoming_torso_private2</txdHash>
+            <txtHash>zhaoming_torso_private2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.82" y="0.3" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>zhaoming_torso_private3_m</nameHash>
+            <txdHash>zhaoming_torso_private3</txdHash>
+            <txtHash>zhaoming_torso_private3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.765" y="0.47" />
+            <scale x="0.46" y="0.44" />
+            <rotation value="0" />
+            <nameHash>dennih_torso_private_m</nameHash>
+            <txdHash>dennih_torso_private</txdHash>
+            <txtHash>dennih_torso_private</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.47" />
+            <scale x="0.3" y="0.312" />
+            <rotation value="0" />
+            <nameHash>dennih_torso_private2_m</nameHash>
+            <txdHash>dennih_torso_private2</txdHash>
+            <txtHash>dennih_torso_private2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.731" y="0.54" />
+            <scale x="0.326" y="0.41" />
+            <rotation value="0" />
+            <nameHash>jose_torso_fullbody1_m</nameHash>
+            <txdHash>jose_torso_fullbody1</txdHash>
+            <txtHash>jose_torso_fullbody1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.77" y="0.52" />
+            <scale x="0.26" y="0.38" />
+            <rotation value="0" />
+            <nameHash>jose_torso_fullbody2_m</nameHash>
+            <txdHash>jose_torso_fullbody2</txdHash>
+            <txtHash>jose_torso_fullbody2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.44" />
+            <scale x="0.32" y="0.3" />
+            <rotation value="0" />
+            <nameHash>bobby_torso_private_m</nameHash>
+            <txdHash>bobby_torso_private</txdHash>
+            <txtHash>bobby_torso_private</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    </presets>
+    <nameHash>tattoo_male_torso</nameHash>
+</PedDecorationCollection>

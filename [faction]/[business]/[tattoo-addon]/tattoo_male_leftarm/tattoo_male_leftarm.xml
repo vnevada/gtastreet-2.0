@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PedDecorationCollection>
+    <bRequiredForSync value="true"/>
+    <presets>
+        <Item>
+            <uvPos x="0.5" y="0.63" />
+            <scale x="0.35" y="0.38" />
+            <rotation value="0" />
+            <nameHash>dian_leftarm_oni_m</nameHash>
+            <txdHash>dian_leftarm_oni</txdHash>
+            <txtHash>dian_leftarm_oni</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.55" y="0.63" />
+            <scale x="0.25" y="0.35" />
+            <rotation value="0" />
+            <nameHash>zhaoming_leftarm_private_m</nameHash>
+            <txdHash>zhaoming_leftarm_private</txdHash>
+            <txtHash>zhaoming_leftarm_private</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.6" y="0.5" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="0" />
+            <nameHash>zhaoming_leftarm_private3_m</nameHash>
+            <txdHash>zhaoming_leftarm_private3</txdHash>
+            <txtHash>zhaoming_leftarm_private3</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+
+        <Item>
+            <uvPos x="0.49" y="0.655" />
+            <scale x="0.34" y="0.252" />
+            <rotation value="-90" />
+            <nameHash>jose_leftarm_fullhand1_m</nameHash>
+            <txdHash>jose_leftarm_fullhand1</txdHash>
+            <txtHash>jose_leftarm_fullhand1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.023" y="0.62" />
+            <scale x="0.32" y="0.075" />
+            <rotation value="-90" />
+            <nameHash>jose_leftarm_fullhand2_m</nameHash>
+            <txdHash>jose_leftarm_fullhand2</txdHash>
+            <txtHash>jose_leftarm_fullhand2</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.48" y="0.26" />
+            <scale x="0.09" y="0.08" />
+            <rotation value="-90" />
+            <nameHash>jose_leftarm_fullhand3_m</nameHash>
+            <txdHash>jose_leftarm_fullhand3</txdHash>
+            <txtHash>jose_leftarm_fullhand3</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    </presets>
+    <nameHash>tattoo_male_leftarm</nameHash>
+</PedDecorationCollection>

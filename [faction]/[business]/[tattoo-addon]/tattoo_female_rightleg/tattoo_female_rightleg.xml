@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PedDecorationCollection>
+    <bRequiredForSync value="true"/>
+    <presets>
+        <Item>
+            <uvPos x="0.5" y="0.5" />
+            <scale x="0.5" y="0.35" />
+            <rotation value="0" />
+            <nameHash>female_rightleg_japanesestyle_f</nameHash>
+            <txdHash>female_rightleg_japanesestyle</txdHash>
+            <txtHash>female_rightleg_japanesestyle</txtHash>
+            <zone>ZONE_RIGHT_LEG</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.3" y="0.25" />
+            <scale x="0.19" y="0.15" />
+            <rotation value="0" />
+            <nameHash>female_rightleg_ankletdragon_f</nameHash>
+            <txdHash>female_rightleg_ankletdragon</txdHash>
+            <txtHash>female_rightleg_ankletdragon</txtHash>
+            <zone>ZONE_RIGHT_LEG</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    </presets>
+    <nameHash>tattoo_female_rightleg</nameHash>
+</PedDecorationCollection>

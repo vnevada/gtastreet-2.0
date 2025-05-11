@@ -1,0 +1,590 @@
+Config = {}
+
+Config.Doors = {
+
+    {
+        name = 'lock_main_1',
+        DoorHash = 'lock_main_1',
+        ModelHash = 'v_ilev_ph_door01',
+        Coords = vector3(434.7479, -980.6184, 30.83927),
+        Locked = true,
+        dist = 2.0,
+    },
+    {
+        name = 'lock_main_2',
+        DoorHash = 'lock_main_2',
+        ModelHash = 'v_ilev_ph_door002',
+        Coords = vector3(434.7479, -983.2151, 30.83927),
+        Locked = true,
+        dist = 2.0,
+    },
+
+    {
+        name = 'captain_office',
+        DoorHash = 'captain_office',
+        ModelHash = 'v_ilev_ph_gendoor002',
+        Coords = vector3(446.57, -980.01, 30.83),
+        Locked = true,
+        dist = 3
+    },
+
+    {
+        name = 'locker_room',
+        DoorHash = 'locker_room',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(453.09, -983.22, 30.83),
+        Locked = true,
+        dist = 3
+    },
+
+    {
+        name = 'locker_room_1',
+        DoorHash = 'locker_room_1',
+        ModelHash = 'v_ilev_ph_gendoor004',
+        Coords = vector3(450.1042, -985.7384, 30.83931),
+        Locked = true,
+        dist = 1.0
+    },
+    {
+        name = 'locker_room_2',
+        DoorHash = 'locker_room_2',
+        ModelHash = 'v_ilev_rc_door2',
+        Coords = vector3(451.3259, -987.366, 30.84056),
+        Locked = true,
+        dist = 1.0,
+    },
+
+    {
+        name = 'roof_access_01',
+        DoorHash = 'roof_access_01',
+        ModelHash = 'v_ilev_arm_secdoor',
+        Coords = vector3(461.2865, -985.3206, 30.83927),
+        Locked = true,
+        dist = 3.0,
+    },
+
+    {
+        name = 'roof_access_02',
+        DoorHash = 'roof_access_02',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(463.7, -983.379, 35.99438),
+        Locked = true,
+        dist = 3.0,
+    },
+
+    {
+        name = 'roof_access_04',
+        DoorHash = 'roof_access_04',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(464.3614, -984.678, 43.83444),
+        Locked = true,
+        dist = 3.0,
+    },
+
+
+    {
+        name = 'roof_access_04',
+        DoorHash = 'roof_access_04',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(464.3614, -984.678, 43.83444),
+        Locked = true,
+        dist = 3.0,
+    },
+    {
+        name = 'briefing_door_1',
+        DoorHash = 'briefing_door_1',
+        ModelHash = 'v_ilev_ph_gendoor005',
+        Coords = vector3(446.008, -989.4454, 30.83931),
+        Locked = true,
+        dist = 1.0,
+    },
+    {
+        name = 'briefing_door_2',
+        DoorHash = 'briefing_door_2',
+        ModelHash = 'v_ilev_ph_gendoor005',
+        Coords = vector3(443.4078, -989.4454, 30.83931),
+        Locked = true,
+        dist = 1.0,
+    },
+
+    {
+        name = 'briefing_door_3',
+        DoorHash = 'briefing_door_3',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(443.0298, -991.941, 30.83931),
+        Locked = true,
+        dist = 1.0,
+    },
+    {
+        name = 'briefing_door_4',
+        DoorHash = 'briefing_door_4',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(443.0298, -994.5412, 30.83931),
+        Locked = true,
+        dist = 1.0,
+    },
+
+    {
+        name = 'intel_dispatch_1',
+        DoorHash = 'intel_dispatch_1',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(446.1208, -985.1956, 26.81977),
+        Locked = true,
+        dist = 1.0,
+    },
+    {
+        name = 'intel_dispatch_2',
+        DoorHash = 'intel_dispatch_2',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(446.1304, -987.7946, 26.82346),
+        Locked = true,
+        dist = 1.0,
+    },
+
+    {
+        name = 'intel_dispatch_3',
+        DoorHash = 'intel_dispatch_3',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(442.0476, -986.6128, 26.81977),
+        Locked = false,
+        dist = 1.5,
+    },
+    {
+        name = 'intel_dispatch_4',
+        DoorHash = 'intel_dispatch_4',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(442.6625, -988.2413, 26.81977),
+        Locked = false,
+        dist = 1.5,
+    },
+    {
+        name = 'offices_lower_01',
+        DoorHash = 'offices_lower_01',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(453.3887, -983.8871, 26.84486),
+        Locked = true,
+        dist = 1.5,
+    },
+    {
+        name = 'offices_lower_02',
+        DoorHash = 'offices_lower_02',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(450.7893, -983.8871, 26.84486),
+        Locked = true,
+        dist = 1.5,
+    },
+
+    {
+        name = 'lower_briefing_01',
+        DoorHash = 'lower_briefing_01',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(452.6371, -979.5546, 26.8198),
+        Locked = false,
+        dist = 2.0,
+    },
+    {
+        name = 'lower_office_01',
+        DoorHash = 'lower_office_01',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(444.1948, -979.5528, 26.81845),
+        Locked = false,
+        dist = 2.0,
+    },
+    {
+        name = 'lower_medic_01',
+        DoorHash = 'lower_medic_01',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(438.471, -979.553, 26.82234),
+        Locked = false,
+        dist = 2.0,
+    },
+
+    {
+        name = 'storage_lower_01',
+        DoorHash = 'storage_lower_01',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(465.5688, -991.3042, 25.06827),
+        Locked = true,
+        dist = 1.0,
+    },
+    {
+        name = 'storage_lower_02',
+        DoorHash = 'storage_lower_02',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(465.5688, -988.7034, 25.06827),
+        Locked = true,
+        dist = 1.0,
+    },
+
+    {
+        name = 'lower_storage_01',
+        DoorHash = 'lower_storage_01',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(471.3154, -986.1091, 25.05795),
+        Locked = false,
+        dist = 2.0,
+    },
+    {
+        name = 'lower_server_01',
+        DoorHash = 'lower_server_01',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(467.5936, -977.9933, 25.05795),
+        Locked = false,
+        dist = 2.0,
+    },
+    {
+        name = 'lower_lab_01',
+        DoorHash = 'lower_lab_01',
+        ModelHash = 'v_ilev_ph_gendoor006',
+        Coords = vector3(463.6146, -980.5814, 25.05795),
+        Locked = false,
+        dist = 2.0,
+    },
+
+    {
+        name = 'prison_lower_01',
+        DoorHash = 'prison_lower_01',
+        ModelHash = 'v_ilev_ph_cellgate',
+        Coords = vector3(464.5702, -992.6641, 25.06443),
+        Locked = true,
+        dist = 1.3,
+    },
+
+    {
+        name = 'prison_lower_02',
+        DoorHash = 'prison_lower_02',
+        ModelHash = 'v_ilev_ph_cellgate',
+        Coords = vector3(461.8065, -994.4086, 25.06443),
+        Locked = true,
+        dist = 1.0,
+    },
+    {
+        name = 'prison_lower_03',
+        DoorHash = 'prison_lower_03',
+        ModelHash = 'v_ilev_ph_cellgate',
+        Coords = vector3(461.8065, -997.6584, 25.06443),
+        Locked = true,
+        dist = 1.0,
+    },
+    {
+        name = 'prison_lower_04',
+        DoorHash = 'prison_lower_04',
+        ModelHash = 'v_ilev_ph_cellgate',
+        Coords = vector3(461.8065, -1001.302, 25.06443),
+        Locked = true,
+        dist = 1.0,
+    },
+
+    {
+        name = 'cell_lower_01',
+        DoorHash = 'cell_lower_01',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(467.1922, -996.4594, 25.00599),
+        Locked = true,
+        dist = 1.5,
+    },
+    {
+        name = 'cell_lower_02',
+        DoorHash = 'cell_lower_02',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(471.4755, -996.4594, 25.00599),
+        Locked = true,
+        dist = 1.5,
+    },
+
+    {
+        name = 'cell_lower_03',
+        DoorHash = 'cell_lower_03',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(475.7543, -996.4594, 25.00599),
+        Locked = true,
+        dist = 1.5,
+    },
+    {
+        name = 'cell_lower_04',
+        DoorHash = 'cell_lower_04',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(480.0301, -996.4594, 25.00599),
+        Locked = true,
+        dist = 1.5,
+    },
+
+    {
+        name = 'cell_lower_05',
+        DoorHash = 'cell_lower_05',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(480.0301, -1003.538, 25.00599),
+        Locked = true,
+        dist = 1.5,
+    },
+    {
+        name = 'cell_lower_06',
+        DoorHash = 'cell_lower_06',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(477.0497, -1003.553, 25.01203),
+        Locked = true,
+        dist = 1.5,
+    },
+    {
+        name = 'cell_lower_07',
+        DoorHash = 'cell_lower_07',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(471.4747, -1003.538, 25.01223),
+        Locked = true,
+        dist = 1.5,
+    },
+    {
+        name = 'cell_lower_08',
+        DoorHash = 'cell_lower_08',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(477.0497, -1003.553, 25.01203),
+        Locked = true,
+        dist = 1.5,
+    },
+    {
+        name = 'cell_lower_exit',
+        DoorHash = 'cell_lower_exit',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(463.4783, -1003.538, 25.00599),
+        Locked = true,
+        dist = 1.5,
+    },
+
+
+    {
+        name = 'lower_meeting_01',
+        DoorHash = 'lower_meeting_01',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(470.0209, -1009.146, 26.54047),
+        Locked = true,
+        dist = 1.3,
+    },
+    {
+        name = 'lower_meeting_02',
+        DoorHash = 'lower_meeting_02',
+        ModelHash = 'v_ilev_ph_gendoor003',
+        Coords = vector3(470.0161, -1011.742, 26.54047),
+        Locked = true,
+        dist = 1.3,
+    },
+
+    {
+        name = 'exit_behind_01',
+        DoorHash = 'exit_behind_01',
+        ModelHash = 'v_ilev_rc_door2',
+        Coords = vector3(469.968, -1014.452, 26.53624),
+        Locked = true,
+        dist = 1.3,
+    },
+    {
+        name = 'exit_behind_02',
+        DoorHash = 'exit_behind_02',
+        ModelHash = 'v_ilev_rc_door2',
+        Coords = vector3(467.3716, -1014.452, 26.53624),
+        Locked = true,
+        dist = 1.3,
+    },
+
+
+    {
+        name = 'gate_garage_01',
+        DoorHash = 'gate_garage_01',
+        ModelHash = 'hei_prop_station_gate',
+        Coords = vector3(488.8948, -1011.67, 27.14782),
+        Locked = true,
+        dist = 10.0,
+    },
+
+    {
+        name = 'gate_dmv_01',
+        DoorHash = 'gate_dmv_01',
+        ModelHash = 'prop_facgate_08',
+        Coords = vector3(409.1189, -1616.475, 28.34323),
+        Locked = true,
+        dist = 10.0,
+    },
+    {
+        name = 'gate_dmv_02',
+        DoorHash = 'gate_dmv_02',
+        ModelHash = 'prop_facgate_08',
+        Coords = vector3(418.2896, -1651.396, 28.2951),
+        Locked = true,
+        dist = 10.0,
+    },
+    {
+        name = 'gate_dmv_03',
+        DoorHash = 'gate_dmv_03',
+        ModelHash = 'prop_facgate_07b',
+        Coords = vector3(392.1277, -1602.555, 28.33814),
+        Locked = true,
+        dist = 15.0,
+    },
+
+    {
+        name = 'gate_dmv_04',
+        DoorHash = 'gate_dmv_04',
+        ModelHash = 'prop_fnclink_03gate5',
+        Coords = vector3(391.8602, -1636.07, 29.97438),
+        Locked = true,
+        dist = 3.0,
+    },
+
+
+
+    {
+        name = 'roof_right_001',
+        DoorHash = 'roof_right_001',
+        ModelHash = 507213820,
+        Coords = vector3(464.1584, -1011.26, 33.01121),
+        Locked = true,
+        dist = 3.0,
+    },
+
+
+    {
+        name = 'garage_door_001',
+        DoorHash = 'garage_door_001',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(444.6212, -999.001, 30.78866),
+        Locked = true,
+        dist = 1.3,
+    },
+    {
+        name = 'garage_door_002',
+        DoorHash = 'garage_door_002',
+        ModelHash = 'v_ilev_gtdoor',
+        Coords = vector3(447.2184, -999.0023, 30.78942),
+        Locked = true,
+        dist = 1.3,
+    },
+
+
+
+
+    ------------ PRISON ---------------
+
+    {
+        name = 'gate_prison_001',
+        DoorHash = 'gate_prison_001',
+        ModelHash = 'prop_gate_prison_01',
+        Coords = vector3(1818.543, 2597.482, 44.60944),
+        Locked = true,
+        dist = 15.0,
+    },
+
+    {
+        name = 'gate_prison_002',
+        DoorHash = 'gate_prison_002',
+        ModelHash = 'prop_gate_prison_01',
+        Coords = vector3(1844.998, 2602.502, 44.63813),
+        Locked = true,
+        dist = 15.0,
+    },
+
+    -- {
+    --     name = 'prison_cell_001',
+    --     DoorHash = 'prison_cell_001',
+    --     ModelHash = '262839150',
+    --     Coords = vector3(1791.114, 2592.504, 46.31247),
+    --     Locked = true,
+    --     dist = 1.5,
+    -- },
+    -- {
+    --     name = 'prison_cell_001',
+    --     DoorHash = 'prison_cell_001',
+    --     ModelHash = '1645000677',
+    --     Coords = vector3(1791.063, 2595.103, 46.31176),
+    --     Locked = true,
+    --     dist = 1.5,
+    -- },
+
+    {
+        name = 'cells_prison_001',
+        DoorHash = 'cells_prison_001',
+        ModelHash = 430324891,
+        Coords = vector3(1768.386, 2569.318, 44.79615),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'cells_prison_002',
+        DoorHash = 'cells_prison_002',
+        ModelHash = 430324891,
+        Coords = vector3(1785.807, 2590.021, 44.79351),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'cells_prison_003',
+        DoorHash = 'cells_prison_003',
+        ModelHash = 430324891,
+        Coords = vector3(1773.654, 2572.046, 44.78466),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'cells_prison_004',
+        DoorHash = 'cells_prison_004',
+        ModelHash = 430324891,
+        Coords = vector3(1785.818, 2572.018, 44.78465),
+        Locked = true,
+        dist = 2.5,
+    },
+
+    {
+        name = 'door_prison_001',
+        DoorHash = 'door_prison_001',
+        ModelHash = 262839150,
+        Coords = vector3(1791.114, 2592.504, 46.31247),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'door_prison_002',
+        DoorHash = 'door_prison_002',
+        ModelHash = 1645000677,
+        Coords = vector3(1791.063, 2595.103, 46.31176),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'door_prison_003',
+        DoorHash = 'door_prison_003',
+        ModelHash = 262839150,
+        Coords = vector3(1786.384, 2600.229, 46.08917),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'door_prison_004',
+        DoorHash = 'door_prison_004',
+        ModelHash = 1028191914,
+        Coords = vector3(1774.917, 2593.757, 45.97295),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'door_prison_005',
+        DoorHash = 'door_prison_005',
+        ModelHash = 1028191914,
+        Coords = vector3(1785.977, 2566.896, 45.98976),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'door_prison_006',
+        DoorHash = 'door_prison_006',
+        ModelHash = 1028191914,
+        Coords = vector3(1760.333, 2573.012, 46.12763),
+        Locked = true,
+        dist = 2.5,
+    },
+    {
+        name = 'door_prison_007',
+        DoorHash = 'door_prison_007',
+        ModelHash = 1028191914,
+        Coords = vector3(1760.296, 2575.611, 46.13338),
+        Locked = true,
+        dist = 2.5,
+    },
+}

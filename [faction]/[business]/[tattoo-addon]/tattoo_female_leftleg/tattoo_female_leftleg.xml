@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PedDecorationCollection>
+    <bRequiredForSync value="true"/>
+    <presets>
+        <Item>
+            <uvPos x="0.7" y="0.5" />
+            <scale x="0.5" y="0.35" />
+            <rotation value="0" />
+            <nameHash>female_leftleg_japanesestyle_f</nameHash>
+            <txdHash>female_leftleg_japanesestyle</txdHash>
+            <txtHash>female_leftleg_japanesestyle</txtHash>
+            <zone>ZONE_LEFT_LEG</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+
+    </presets>
+    <nameHash>tattoo_female_leftleg</nameHash>
+</PedDecorationCollection>

@@ -1,0 +1,201 @@
+body {
+    background-size: 50%;
+    -webkit-user-select: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+
+}
+
+@font-face {
+    font-family: Karstar;
+    src: url(font/Karstar.ttf);
+}
+
+.container {
+    cursor: context-menu;
+}
+
+.ticket {
+    position: absolute;
+    top: 30%;
+    right: 4%;
+}
+
+input[type="text"] {
+    background: transparent;
+    border: none;
+}
+input[type="number"] {
+    background: transparent;
+    border: none;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+    *:focus {
+        outline: none;
+    }
+
+textarea {
+    background: transparent;
+    border: none;
+    resize: none;
+}
+
+.ticket .attime, .ticket .officer, .ticket .badgenum, .ticket .zone, .ticket .city, .ticket .divisionNum, .ticket .violator, .ticket .eyesColor, .ticket .height, .ticket .dateofbirth, .ticket .age, .ticket .sex, .ticket .content, .ticket .price, .ticket .plate, .ticket .vcolor, .ticket .vcontent, .ticket .vstatus {
+    font-family: 'Arial';
+    font-size: calc(.0.5em + 1vw);
+    color: #000000;
+    width: 50%;
+    font-weight: 600;
+}
+
+.ticket .attime {
+    top: 12%;
+    left: 39%;
+}
+
+.ticket .officer {
+    top: 24%;
+    left: 20%;
+}
+
+.ticket .badgenum {
+    top: 24%;
+    left: 85.3%;
+}
+
+.ticket .zone {
+    top: 29.3%;
+    left: 3%;
+    text-indent: 48%;
+}
+
+.ticket .city {
+    top: 35.3%;
+    left: 78%;
+}
+
+.ticket .divisionNum {
+    top: 29.5%;
+    left: 82%;
+}
+
+.ticket .violator {
+    top: 41%;
+    left: 38%;
+}
+
+.ticket .eyesColor {
+    top: 47.1%;
+    left: 22.5%;
+}
+
+.ticket .height {
+    top: 47.1%;
+    left: 70%;
+}
+
+.ticket .dateofbirth {
+    top: 52.8%;
+    left: 26%;
+}
+
+.ticket .age {
+    top: 52.8%;
+    left: 65%;
+}
+
+.ticket .sex {
+    top: 52.8%;
+    left: 88%;
+}
+
+.ticket .plate {
+    top: 41%;
+    left: 25%;
+    width: 70%;
+}
+
+.ticket .vcolor {
+    top: 47.1%;
+    left: 20.5%;
+}
+
+.ticket .vstatus {
+    top: 47.1%;
+    left: 70%;
+}
+
+.ticket .vcontent {
+    width: 94%;
+    height: 100%;
+    top: 53%;
+    left: 3%;
+    text-indent: 56%;
+}
+
+
+.ticket .content {
+    width: 94%;
+    height: 100%;
+    top: 58.5%;
+    left: 3%;
+    text-indent: 56%;
+}
+
+.ticket .price {
+    top: 79%;
+    left: 30%;
+}
+
+
+.ticket .signature {
+    top: 86%;
+    left: 0;
+    font-family: 'Dawning of a New Day';
+    font-weight: lighter;
+    font-size: calc(0.8em + 0.8vw);
+    color: #000000;
+    width: 40%;
+    text-align: center;
+    overflow: hidden;
+}
+
+.ticket .violatorSignature {
+    top: 86%;
+    left: 55%;
+    font-family: 'Dawning of a New Day';
+    font-weight: lighter;
+    font-size: calc(0.8em + 0.8vw);
+    color: #000000;
+    width: 40%;
+    text-align: center;
+    overflow: hidden;
+}
+
+
+
+hint {
+    width: 100%;
+    height: 10%;
+    display: block;
+    margin: 0 auto;
+    padding-top: 50px;
+    text-align: center;
+    font-family: 'Josefin Sans';
+    color: #fff;
+    text-shadow: 0px 0px 2px black, 0px 0 1em black, 0px 0 0.2em black;
+    position:absolute;
+    bottom: 2px;
+}

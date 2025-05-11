@@ -1,0 +1,121 @@
+.policelist-container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+}
+
+.policelist {
+    width: 1040px;
+    height: 100%;
+
+    .container {
+        width: 100%;
+        border-radius: 10px;
+        height: 675px;
+        background-color: var(--mainColor);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 13px;
+        padding-right: 10px;
+
+        .policelist-header{
+            display: flex;
+            width: 100%;
+            text-align: center;
+            font-size: .7rem;
+            opacity: .5;
+            padding: 0 20px;
+            gap: 5px;
+            
+            div{
+                flex-grow: 1;
+            }
+        }
+        *::-webkit-scrollbar {
+            width: 4px;
+            
+        }
+        
+        *::-webkit-scrollbar-track {
+            margin-right: 10px;
+            background: var(--secondColor);
+            border: 2px solid var(--secondColor);
+        }
+        
+        *::-webkit-scrollbar-thumb {
+            background-color: var(--fourthColor);
+            border: 2px solid var(--fourthColor);
+        }
+
+
+        .policelist-results{
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+            height: 95%;
+            padding: 10px 20px;
+            overflow-y:auto;
+            margin-top: 5px;
+            
+            div{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: .7rem;
+                width: 100%;
+                height: 30px;
+                gap: 5px;
+                
+                div{
+                    background-color: var(--secondColor);
+                    flex-grow: 1;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+
+                }
+                
+                .officer_buttons{
+                    div{
+                        background-color:  rgb(71, 0, 0);
+                        transition: opacity 0.3s, scale 0.3s;
+                        font-size: .6rem;
+
+                        &:hover{
+                            cursor: pointer;
+                            opacity: .8;
+                        }
+
+                        &:active{
+                            scale: 0.95;
+                        }
+                    }
+                }
+
+                div:has(>div):not(.officer_buttons){
+                    display: flex;
+                    align-items: center;
+                    
+                    & > div{
+                        display: flex;
+                        align-items: flex-end;
+                        height: fit-content;
+                        span:last-child{
+                            font-size: .6rem;
+                            opacity: .6;
+                        }
+                    }
+                }
+            }
+        }
+
+        .min-data{
+            max-width: 10%;
+        }
+    }
+}

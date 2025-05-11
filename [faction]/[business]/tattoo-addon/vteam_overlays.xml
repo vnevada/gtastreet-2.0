@@ -1,0 +1,1591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PedDecorationCollection>
+    <bRequiredForSync value="true"/>
+    <presets>
+    <!-- ___________________________________________________________________________________________________________ -->
+    <!-- __________________________________________________ TORSO __________________________________________________ -->
+    <!-- ___________________________________________________________________________________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.2" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_citizen_dasiontran_001_M</nameHash>
+            <txdHash>gtas_citizen_dasiontran_001</txdHash>
+            <txtHash>gtas_citizen_dasiontran_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_r60nhc_001_M</nameHash>
+            <txdHash>gtas_gang_torso_r60nhc_001</txdHash>
+            <txtHash>gtas_gang_torso_r60nhc_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_r60nhc_001_F</nameHash>
+            <txdHash>gtas_gang_torso_r60nhc_001</txdHash>
+            <txtHash>gtas_gang_torso_r60nhc_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.2" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_r60nhc_002_M</nameHash>
+            <txdHash>gtas_gang_torso_r60nhc_002</txdHash>
+            <txtHash>gtas_gang_torso_r60nhc_002</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.2" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_r60nhc_002_F</nameHash>
+            <txdHash>gtas_gang_torso_r60nhc_002</txdHash>
+            <txtHash>gtas_gang_torso_r60nhc_002</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.72" y="0.6" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_bbdc_1_M</nameHash>
+            <txdHash>gtas_gang_torso_bbdc_1</txdHash>
+            <txtHash>gtas_gang_torso_bbdc_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.825" y="0.6" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_bbdc_1_F</nameHash>
+            <txdHash>gtas_gang_torso_bbdc_1</txdHash>
+            <txtHash>gtas_gang_torso_bbdc_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.67" />
+            <scale x="0.25" y="0.25" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_bbdc_2_M</nameHash>
+            <txdHash>gtas_gang_torso_bbdc_2</txdHash>
+            <txtHash>gtas_gang_torso_bbdc_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.67" />
+            <scale x="0.25" y="0.25" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_bbdc_2_F</nameHash>
+            <txdHash>gtas_gang_torso_bbdc_2</txdHash>
+            <txtHash>gtas_gang_torso_bbdc_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.771" y="0.5" />
+            <scale x="0.273" y="0.273" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_bbdc_3_M</nameHash>
+            <txdHash>gtas_gang_torso_bbdc_3</txdHash>
+            <txtHash>gtas_gang_torso_bbdc_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.771" y="0.5" />
+            <scale x="0.273" y="0.273" />
+            <rotation value="0" />
+            <nameHash>gtas_gang_torso_bbdc_3_F</nameHash>
+            <txdHash>gtas_gang_torso_bbdc_3</txdHash>
+            <txtHash>gtas_gang_torso_bbdc_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.35" />
+            <scale x="0.13" y="0.13" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_hellboy_001_M</nameHash>
+            <txdHash>gtas_torso_hellboy_001</txdHash>
+            <txtHash>gtas_torso_hellboy_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.35" />
+            <scale x="0.13" y="0.13" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_hellboy_001_F</nameHash>
+            <txdHash>gtas_torso_hellboy_001</txdHash>
+            <txtHash>gtas_torso_hellboy_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_ingodwetrust_001_M</nameHash>
+            <txdHash>gtas_torso_ingodwetrust_001</txdHash>
+            <txtHash>gtas_torso_ingodwetrust_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_ingodwetrust_001_F</nameHash>
+            <txdHash>gtas_torso_ingodwetrust_001</txdHash>
+            <txtHash>gtas_torso_ingodwetrust_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_thuglife_001_M</nameHash>
+            <txdHash>gtas_torso_thuglife_001</txdHash>
+            <txtHash>gtas_torso_thuglife_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.62" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_thuglife_001_F</nameHash>
+            <txdHash>gtas_torso_thuglife_001</txdHash>
+            <txtHash>gtas_torso_thuglife_001</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.85" y="0.65" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="20" />
+            <nameHash>gtas_torso_metro_1_M</nameHash>
+            <txdHash>gtas_torso_metro_1</txdHash>
+            <txtHash>gtas_torso_metro_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.85" y="0.65" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="20" />
+            <nameHash>gtas_torso_metro_1_F</nameHash>
+            <txdHash>gtas_torso_metro_1</txdHash>
+            <txtHash>gtas_torso_metro_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.82" y="0.6" />
+            <scale x="0.13" y="0.13" />
+            <rotation value="7" />
+            <nameHash>gtas_torso_metro_2_M</nameHash>
+            <txdHash>gtas_torso_metro_2</txdHash>
+            <txtHash>gtas_torso_metro_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.83" y="0.6" />
+            <scale x="0.13" y="0.13" />
+            <rotation value="7" />
+            <nameHash>gtas_torso_metro_2_F</nameHash>
+            <txdHash>gtas_torso_metro_2</txdHash>
+            <txtHash>gtas_torso_metro_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.62" y="0.62" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="7" />
+            <nameHash>gtas_torso_metro_3_M</nameHash>
+            <txdHash>gtas_torso_metro_3</txdHash>
+            <txtHash>gtas_torso_metro_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.62" y="0.62" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_metro_3_F</nameHash>
+            <txdHash>gtas_torso_metro_3</txdHash>
+            <txtHash>gtas_torso_metro_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.85" y="0.62" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="15" />
+            <nameHash>gtas_torso_uni_1_M</nameHash>
+            <txdHash>gtas_torso_uni_1</txdHash>
+            <txtHash>gtas_torso_uni_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.85" y="0.62" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="15" />
+            <nameHash>gtas_torso_uni_1_F</nameHash>
+            <txdHash>gtas_torso_uni_1</txdHash>
+            <txtHash>gtas_torso_uni_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.77" y="0.45" />
+            <scale x="0.37" y="0.45" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_dragon_1_M</nameHash>
+            <txdHash>gtas_torso_dragon_1</txdHash>
+            <txtHash>gtas_torso_dragon_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.77" y="0.45" />
+            <scale x="0.37" y="0.45" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_dragon_1_F</nameHash>
+            <txdHash>gtas_torso_dragon_1</txdHash>
+            <txtHash>gtas_torso_dragon_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.64" y="0.6" />
+            <scale x="0.165" y="0.165" />
+            <rotation value="10" />
+            <nameHash>gtas_torso_dragon_2_M</nameHash>
+            <txdHash>gtas_torso_dragon_2</txdHash>
+            <txtHash>gtas_torso_dragon_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.64" y="0.6" />
+            <scale x="0.165" y="0.165" />
+            <rotation value="10" />
+            <nameHash>gtas_torso_dragon_2_F</nameHash>
+            <txdHash>gtas_torso_dragon_2</txdHash>
+            <txtHash>gtas_torso_dragon_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.4" />
+            <scale x="0.45" y="0.45" />
+            <rotation value="60" />
+            <nameHash>gtas_torso_dragon_3_M</nameHash>
+            <txdHash>gtas_torso_dragon_3</txdHash>
+            <txtHash>gtas_torso_dragon_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.66" y="0.62" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_dragon_3_F</nameHash>
+            <txdHash>gtas_torso_dragon_3</txdHash>
+            <txtHash>gtas_torso_dragon_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.77" y="0.46" />
+            <scale x="0.35" y="0.35" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_snake_1_M</nameHash>
+            <txdHash>gtas_torso_snake_1</txdHash>
+            <txtHash>gtas_torso_snake_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+             <uvPos x="-0.77" y="0.46" />
+            <scale x="0.35" y="0.35" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_snake_1_F</nameHash>
+            <txdHash>gtas_torso_snake_1</txdHash>
+            <txtHash>gtas_torso_snake_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.82" y="0.62" />
+            <scale x="0.25" y="0.25" />
+            <rotation value="330" />
+            <nameHash>gtas_torso_freestyle_1_M</nameHash>
+            <txdHash>gtas_torso_freestyle_1</txdHash>
+            <txtHash>gtas_torso_freestyle_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.82" y="0.62" />
+            <scale x="0.25" y="0.25" />
+            <rotation value="330" />
+            <nameHash>gtas_torso_freestyle_1_F</nameHash>
+            <txdHash>gtas_torso_freestyle_1</txdHash>
+            <txtHash>gtas_torso_freestyle_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.775" y="0.48" />
+            <scale x="0.38" y="0.38" />
+            <rotation value="7" />
+            <nameHash>gtas_torso_freestyle_2_M</nameHash>
+            <txdHash>gtas_torso_freestyle_2</txdHash>
+            <txtHash>gtas_torso_freestyle_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.775" y="0.48" />
+            <scale x="0.38" y="0.38" />
+            <rotation value="7" />
+            <nameHash>gtas_torso_freestyle_2_F</nameHash>
+            <txdHash>gtas_torso_freestyle_2</txdHash>
+            <txtHash>gtas_torso_freestyle_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.73" y="0.23" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_naruto_1_M</nameHash>
+            <txdHash>gtas_torso_naruto_1</txdHash>
+            <txtHash>gtas_torso_naruto_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.73" y="0.335" />
+            <scale x="0.15" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_naruto_1_F</nameHash>
+            <txdHash>gtas_torso_naruto_1</txdHash>
+            <txtHash>gtas_torso_naruto_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="1.225" y="0.5" />
+            <scale x="0.28" y="0.28" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_freestyle_3_M</nameHash>
+            <txdHash>gtas_torso_freestyle_3</txdHash>
+            <txtHash>gtas_torso_freestyle_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="1.225" y="0.5" />
+            <scale x="0.28" y="0.28" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_freestyle_3_F</nameHash>
+            <txdHash>gtas_torso_freestyle_3</txdHash>
+            <txtHash>gtas_torso_freestyle_3</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="1.0" y="0.3" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_freestyle_4_M</nameHash>
+            <txdHash>gtas_torso_freestyle_4</txdHash>
+            <txtHash>gtas_torso_freestyle_4</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.66" y="0.62" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_freestyle_4_M</nameHash>
+            <txdHash>gtas_torso_freestyle_4</txdHash>
+            <txtHash>gtas_torso_freestyle_4</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.77" y="0.5" />
+            <scale x="0.28" y="0.38" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_madness_01_M</nameHash>
+            <txdHash>gtas_torso_madness_01</txdHash>
+            <txtHash>gtas_torso_madness_01</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.77" y="0.5" />
+            <scale x="0.3" y="0.3" />
+            <rotation value="4" />
+            <nameHash>gtas_torso_kita_01_M</nameHash>
+            <txdHash>gtas_torso_kita_01</txdHash>
+            <txtHash>gtas_torso_kita_01</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.64" y="0.55" />
+            <scale x="0.17" y="0.2" />
+            <rotation value="347" />
+            <nameHash>gtas_torso_kita_02_M</nameHash>
+            <txdHash>gtas_torso_kita_02</txdHash>
+            <txtHash>gtas_torso_kita_02</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.82" y="0.55" />
+            <scale x="0.2" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_kita_03_M</nameHash>
+            <txdHash>gtas_torso_kita_03</txdHash>
+            <txtHash>gtas_torso_kita_03</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>      
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.81" y="0.58" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_morgan_1_M</nameHash>
+            <txdHash>gtas_torso_morgan_1</txdHash>
+            <txtHash>gtas_torso_morgan_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.755" y="0.5" />
+            <scale x="0.35" y="0.35" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_derick_1_M</nameHash>
+            <txdHash>gtas_torso_derick_1</txdHash>
+            <txtHash>gtas_torso_derick_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    <!-- __________________________________________________________________________________________________________ -->
+    <!-- __________________________________________________ HEAD __________________________________________________ -->
+    <!-- __________________________________________________________________________________________________________ -->
+        <Item>
+            <uvPos x="0.75" y="0.31" />
+            <scale x="0.15" y="0.08" />
+            <rotation value="30" />
+            <nameHash>gtas_citizen_madness_001_M</nameHash>
+            <txdHash>gtas_citizen_madness_001</txdHash>
+            <txtHash>gtas_citizen_madness_001</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.75" y="0.31" />
+            <scale x="0.15" y="0.08" />
+            <rotation value="30" />
+            <nameHash>gtas_gang_head_66k_M</nameHash>
+            <txdHash>gtas_gang_head_66k</txdHash>
+            <txtHash>gtas_gang_head_66k</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.8" y="0.35" />
+            <scale x="0.25" y="0.25" />
+            <rotation value="340" />
+            <nameHash>gtas_gang_head_r60nhc_1_M</nameHash>
+            <txdHash>gtas_gang_head_r60nhc_1</txdHash>
+            <txtHash>gtas_gang_head_r60nhc_1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.8" y="0.35" />
+            <scale x="0.25" y="0.25" />
+            <rotation value="340" />
+            <nameHash>gtas_gang_head_r60nhc_1_F</nameHash>
+            <txdHash>gtas_gang_head_r60nhc_1</txdHash>
+            <txtHash>gtas_gang_head_r60nhc_1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.6" y="0.68" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_alone_001_M</nameHash>
+            <txdHash>gtas_torso_alone_001</txdHash>
+            <txtHash>gtas_torso_alone_001</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.6" y="0.68" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_alone_001_F</nameHash>
+            <txdHash>gtas_torso_alone_001</txdHash>
+            <txtHash>gtas_torso_alone_001</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.18" y="0.3" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="340" />
+            <nameHash>gtas_head_heart_1_M</nameHash>
+            <txdHash>gtas_head_heart_1</txdHash>
+            <txtHash>gtas_head_heart_1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.18" y="0.3" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="340" />
+            <nameHash>gtas_head_heart_1_F</nameHash>
+            <txdHash>gtas_head_heart_1</txdHash>
+            <txtHash>gtas_head_heart_1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.2" y="0.3" />
+            <scale x="0.06" y="0.06" />
+            <rotation value="310" />
+            <nameHash>gtas_head_kiss_1_M</nameHash>
+            <txdHash>gtas_head_kiss_1</txdHash>
+            <txtHash>gtas_head_kiss_1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.2" y="0.3" />
+            <scale x="0.06" y="0.06" />
+            <rotation value="310" />
+            <nameHash>gtas_head_kiss_1_F</nameHash>
+            <txdHash>gtas_head_kiss_1</txdHash>
+            <txtHash>gtas_head_kiss_1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.76" y="0.38" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_y2k_1_F</nameHash>
+            <txdHash>gtas_torso_y2k_1</txdHash>
+            <txtHash>gtas_torso_y2k_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="-0.76" y="0.36" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_y2k_2_F</nameHash>
+            <txdHash>gtas_torso_y2k_2</txdHash>
+            <txtHash>gtas_torso_y2k_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="1.15" y="0.62" />
+            <scale x="0.17" y="0.17" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_ducmemaria_1_M</nameHash>
+            <txdHash>gtas_torso_ducmemaria_1</txdHash>
+            <txtHash>gtas_torso_ducmemaria_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.66" y="0.62" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_ducmemaria_1_M</nameHash>
+            <txdHash>gtas_torso_ducmemaria_1</txdHash>
+            <txtHash>gtas_torso_ducmemaria_1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.64" y="0.6" />
+            <scale x="0.18" y="0.18" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_ducmemaria_2_M</nameHash>
+            <txdHash>gtas_torso_ducmemaria_2</txdHash>
+            <txtHash>gtas_torso_ducmemaria_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.66" y="0.6" />
+            <scale x="0.18" y="0.18" />
+            <rotation value="0" />
+            <nameHash>gtas_torso_ducmemaria_2_M</nameHash>
+            <txdHash>gtas_torso_ducmemaria_2</txdHash>
+            <txtHash>gtas_torso_ducmemaria_2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.23" />
+            <scale x="0.2" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_head_kita_01_M</nameHash>
+            <txdHash>gtas_head_kita_01</txdHash>
+            <txtHash>gtas_head_kita_01</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    <!-- __________________________________________________________________________________________________________ -->
+    <!-- _______________________________________________ RIGHT HAND _______________________________________________ -->
+    <!-- __________________________________________________________________________________________________________ -->
+        <Item>
+            <uvPos x="0.53" y="0.79" />
+            <scale x="0.18" y="0.18" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_uni_1_M</nameHash>
+            <txdHash>gtas_righthand_uni_1</txdHash>
+            <txtHash>gtas_righthand_uni_1</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.53" y="0.79" />
+            <scale x="0.18" y="0.18" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_uni_1_F</nameHash>
+            <txdHash>gtas_righthand_uni_1</txdHash>
+            <txtHash>gtas_righthand_uni_1</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.4" />
+            <scale x="0.28" y="0.28" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_uni_2_M</nameHash>
+            <txdHash>gtas_righthand_uni_2</txdHash>
+            <txtHash>gtas_righthand_uni_2</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.16" y="0.43" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_uni_2_F</nameHash>
+            <txdHash>gtas_righthand_uni_2</txdHash>
+            <txtHash>gtas_righthand_uni_2</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.75" />
+            <scale x="0.3" y="0.3" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_uni_3_M</nameHash>
+            <txdHash>gtas_righthand_uni_3</txdHash>
+            <txtHash>gtas_righthand_uni_3</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.5" y="0.78" />
+            <scale x="0.3" y="0.3" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_uni_3_M</nameHash>
+            <txdHash>gtas_righthand_uni_3</txdHash>
+            <txtHash>gtas_righthand_uni_3</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.45" />
+            <scale x="0.185" y="0.185" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_skyjapan_1_M</nameHash>
+            <txdHash>gtas_righthand_skyjapan_1</txdHash>
+            <txtHash>gtas_righthand_skyjapan_1</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.5" y="0.45" />
+            <scale x="0.185" y="0.185" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_skyjapan_1_F</nameHash>
+            <txdHash>gtas_righthand_skyjapan_1</txdHash>
+            <txtHash>gtas_righthand_skyjapan_1</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.51" y="0.81" />
+            <scale x="0.13" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_skyjapan_2_M</nameHash>
+            <txdHash>gtas_righthand_skyjapan_2</txdHash>
+            <txtHash>gtas_righthand_skyjapan_2</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.51" y="0.81" />
+            <scale x="0.13" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_skyjapan_2_F</nameHash>
+            <txdHash>gtas_righthand_skyjapan_2</txdHash>
+            <txtHash>gtas_righthand_skyjapan_2</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.45" y="0.9" />
+            <scale x="0.6" y="0.6" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_freestyle_1_M</nameHash>
+            <txdHash>gtas_righthand_freestyle_1</txdHash>
+            <txtHash>gtas_righthand_freestyle_1</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.45" y="0.9" />
+            <scale x="0.6" y="0.6" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_freestyle_1_F</nameHash>
+            <txdHash>gtas_righthand_freestyle_1</txdHash>
+            <txtHash>gtas_righthand_freestyle_1</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.6" y="0.65" />
+            <scale x="0.4" y="0.4" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_freestyle_2_M</nameHash>
+            <txdHash>gtas_righthand_freestyle_2</txdHash>
+            <txtHash>gtas_righthand_freestyle_2</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.16" y="0.43" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_freestyle_2_F</nameHash>
+            <txdHash>gtas_righthand_freestyle_2</txdHash>
+            <txtHash>gtas_righthand_freestyle_2</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.52" y="0.25" />
+            <scale x="0.08" y="0.08" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_freestyle_3_M</nameHash>
+            <txdHash>gtas_righthand_freestyle_3</txdHash>
+            <txtHash>gtas_righthand_freestyle_3</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.52" y="0.25" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_freestyle_3_M</nameHash>
+            <txdHash>gtas_righthand_freestyle_3</txdHash>
+            <txtHash>gtas_righthand_freestyle_3</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.45" y="0.83" />
+            <scale x="0.9" y="0.55" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_madness_01_M</nameHash>
+            <txdHash>gtas_righthand_madness_01</txdHash>
+            <txtHash>gtas_righthand_madness_01</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.55" y="0.8" />
+            <scale x="0.6" y="0.6" />
+            <rotation value="0" />
+            <nameHash>gtas_righthand_kita_01_M</nameHash>
+            <txdHash>gtas_righthand_kita_01</txdHash>
+            <txtHash>gtas_righthand_kita_01</txtHash>
+            <zone>ZONE_RIGHT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+
+    <!-- __________________________________________________________________________________________________________ -->
+    <!-- _______________________________________________ LEFT HAND _______________________________________________ -->
+    <!-- __________________________________________________________________________________________________________ -->
+        <Item>
+            <uvPos x="0.53" y="0.79" />
+            <scale x="0.18" y="0.18" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_uni_1_M</nameHash>
+            <txdHash>gtas_righthand_uni_1</txdHash>
+            <txtHash>gtas_righthand_uni_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.53" y="0.79" />
+            <scale x="0.18" y="0.18" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_uni_1_F</nameHash>
+            <txdHash>gtas_righthand_uni_1</txdHash>
+            <txtHash>gtas_righthand_uni_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.45" />
+            <scale x="0.185" y="0.185" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_skyjapan_1_M</nameHash>
+            <txdHash>gtas_righthand_skyjapan_1</txdHash>
+            <txtHash>gtas_righthand_skyjapan_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.5" y="0.45" />
+            <scale x="0.185" y="0.185" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_skyjapan_1_F</nameHash>
+            <txdHash>gtas_righthand_skyjapan_1</txdHash>
+            <txtHash>gtas_righthand_skyjapan_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.45" y="0.81" />
+            <scale x="0.13" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_skyjapan_2_M</nameHash>
+            <txdHash>gtas_righthand_skyjapan_2</txdHash>
+            <txtHash>gtas_righthand_skyjapan_2</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.45" y="0.81" />
+            <scale x="0.13" y="0.2" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_skyjapan_2_F</nameHash>
+            <txdHash>gtas_righthand_skyjapan_2</txdHash>
+            <txtHash>gtas_righthand_skyjapan_2</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.48" />
+            <scale x="0.31" y="0.17" />
+            <rotation value="340" />
+            <nameHash>gtas_lefthand_freestyle_1_M</nameHash>
+            <txdHash>gtas_lefthand_freestyle_1</txdHash>
+            <txtHash>gtas_lefthand_freestyle_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.5" y="0.48" />
+            <scale x="0.31" y="0.17" />
+            <rotation value="340" />
+            <nameHash>gtas_lefthand_freestyle_1_F</nameHash>
+            <txdHash>gtas_lefthand_freestyle_1</txdHash>
+            <txtHash>gtas_lefthand_freestyle_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="0.83" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_police_1_M</nameHash>
+            <txdHash>gtas_lefthand_police_1</txdHash>
+            <txtHash>gtas_lefthand_police_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.5" y="0.83" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_police_1_F</nameHash>
+            <txdHash>gtas_lefthand_police_1</txdHash>
+            <txtHash>gtas_lefthand_police_1</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.3" y="0.47" />
+            <scale x="0.07" y="0.12" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_freestyle_2_M</nameHash>
+            <txdHash>gtas_lefthand_freestyle_2</txdHash>
+            <txtHash>gtas_lefthand_freestyle_2</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.3" y="0.47" />
+            <scale x="0.07" y="0.12" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_freestyle_2_M</nameHash>
+            <txdHash>gtas_lefthand_freestyle_2</txdHash>
+            <txtHash>gtas_lefthand_freestyle_2</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.48" y="0.75" />
+            <scale x="0.25" y="0.25" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_freestyle_3_M</nameHash>
+            <txdHash>gtas_lefthand_freestyle_3</txdHash>
+            <txtHash>gtas_lefthand_freestyle_3</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.45" y="0.82" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_freestyle_3_F</nameHash>
+            <txdHash>gtas_lefthand_freestyle_3</txdHash>
+            <txtHash>gtas_lefthand_freestyle_3</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.45" y="0.77" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_freestyle_4_M</nameHash>
+            <txdHash>gtas_lefthand_freestyle_4</txdHash>
+            <txtHash>gtas_lefthand_freestyle_4</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.45" y="0.82" />
+            <scale x="0.1" y="0.1" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_freestyle_4_F</nameHash>
+            <txdHash>gtas_lefthand_freestyle_4</txdHash>
+            <txtHash>gtas_lefthand_freestyle_4</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <!-- ______________________________________ -->
+        <Item>
+            <uvPos x="0.5" y="1.5" />
+            <scale x="1.3" y="1.0" />
+            <rotation value="0" />
+            <nameHash>gtas_lefthand_madness_01_M</nameHash>
+            <txdHash>gtas_lefthand_madness_01</txdHash>
+            <txtHash>gtas_lefthand_madness_01</txtHash>
+            <zone>ZONE_LEFT_ARM</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    </presets>
+    <nameHash>vteam_overlays</nameHash>
+</PedDecorationCollection>

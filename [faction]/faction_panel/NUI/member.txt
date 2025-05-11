@@ -1,0 +1,82 @@
+<table id="memberList">
+    <tr>
+        <th>Name</th>
+        <th>Rank</th>
+        <th>Division</th>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td>Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+    <tr>
+        <td class="remove" >Cartier Dev</td>
+        <td class="edit" onclick="EditRank()">Chief of Police</td>
+        <td class="edit" onclick="EditDivision()">GND</td>
+    </tr>
+</table>

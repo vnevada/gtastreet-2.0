@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PedDecorationCollection>
+    <bRequiredForSync value="true"/>
+    <presets>
+        <Item>
+            <uvPos x="0.58" y="0.35" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="35" />
+            <nameHash>female_torso_spider_f</nameHash>
+            <txdHash>female_torso_spider</txdHash>
+            <txtHash>female_torso_spider</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.775" y="0.35" />
+            <scale x="0.17" y="0.07" />
+            <rotation value="-3" />
+            <nameHash>female_torso_succubus1_f</nameHash>
+            <txdHash>female_torso_succubus1</txdHash>
+            <txtHash>female_torso_succubus1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.74" y="0.68" />
+            <scale x="0.13" y="0.1" />
+            <rotation value="0" />
+            <nameHash>female_torso_r60nhc_f</nameHash>
+            <txdHash>female_torso_r60nhc</txdHash>
+            <txtHash>female_torso_r60nhc</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.755" y="0.55" />
+            <scale x="0.3" y="0.3" />
+            <rotation value="0" />
+            <nameHash>female_torso_japanese_style1_f</nameHash>
+            <txdHash>female_torso_japanese_style1</txdHash>
+            <txtHash>female_torso_japanese_style1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.755" y="0.55" />
+            <scale x="0.35" y="0.33" />
+            <rotation value="0" />
+            <nameHash>female_torso_dragon1_f</nameHash>
+            <txdHash>female_torso_dragon1</txdHash>
+            <txtHash>female_torso_dragon1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.77" y="0.55" />
+            <scale x="0.37" y="0.34" />
+            <rotation value="0" />
+            <nameHash>female_torso_dragon2_f</nameHash>
+            <txdHash>female_torso_dragon2</txdHash>
+            <txtHash>female_torso_dragon2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.743" y="0.49" />
+            <scale x="0.15" y="0.15" />
+            <rotation value="-2" />
+            <nameHash>female_torso_vintage1_f</nameHash>
+            <txdHash>female_torso_vintage1</txdHash>
+            <txtHash>female_torso_vintage1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.763" y="0.6" />
+            <scale x="0.17" y="0.17" />
+            <rotation value="0" />
+            <nameHash>female_torso_snake_border_f</nameHash>
+            <txdHash>female_torso_snake_border</txdHash>
+            <txtHash>female_torso_snake_border</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="1.0" y="0.5" />
+            <scale x="0.13" y="0.13" />
+            <rotation value="-10" />
+            <nameHash>female_torso_flowers1_f</nameHash>
+            <txdHash>female_torso_flowers1</txdHash>
+            <txtHash>female_torso_flowers1</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="-0.77" y="0.35" />
+            <scale x="0.15" y="0.13" />
+            <rotation value="-3" />
+            <nameHash>female_torso_flowers2_f</nameHash>
+            <txdHash>female_torso_flowers2</txdHash>
+            <txtHash>female_torso_flowers2</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.732" y="0.33" />
+            <scale x="0.15" y="0.1" />
+            <rotation value="0" />
+            <nameHash>female_torso_succubusheart_f</nameHash>
+            <txdHash>female_torso_succubusheart</txdHash>
+            <txtHash>female_torso_succubusheart</txtHash>
+            <zone>ZONE_TORSO</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM_F</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_FEMALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    </presets>
+    <nameHash>tattoo_female_torso</nameHash>
+</PedDecorationCollection>

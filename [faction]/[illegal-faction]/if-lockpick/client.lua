@@ -1,0 +1,8 @@
+-- RegisterCommand('lockpicktry', function()
+--     local success = exports["t3_lockpick"]:startLockpick('lockpick', 1, 2)
+--     if success then
+--         -- Unlock vehicle
+--     else
+--         -- Remove lockpick
+--     end
+-- end)

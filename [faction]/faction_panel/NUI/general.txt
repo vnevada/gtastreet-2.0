@@ -1,0 +1,27 @@
+<table id="general">
+    <tr>
+        <td>Name</td>
+        <td>Los Santos Police Department</td>
+        <td class="edit" onclick="EditRank()">Chỉnh sửa</td>
+    </tr>
+    <tr>
+        <td>Tag</td>
+        <td>LSPD</td>
+        <td class="edit" onclick="EditRank()">Chỉnh sửa</td>
+    </tr>
+    <tr>
+        <td>Type</td>
+        <td>Government</td>
+        <td class="edit" onclick="EditRank()">Chỉnh sửa</td>
+    </tr>
+    <tr>
+        <td>Category</td>
+        <td>Police</td>
+        <td class="edit" onclick="EditRank()">Chỉnh sửa</td>
+    </tr>
+    <tr>
+        <td>Faction Colour</td>
+        <td style="color: #7273c4">#7273c4</td>
+        <td class="edit" onclick="EditRank()">Chỉnh sửa</td>
+    </tr>
+</table>

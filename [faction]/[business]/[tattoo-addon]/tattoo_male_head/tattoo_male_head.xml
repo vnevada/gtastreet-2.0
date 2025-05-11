@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PedDecorationCollection>
+    <bRequiredForSync value="true"/>
+    <presets>
+        <Item>
+            <uvPos x="0.5" y="0.23" />
+            <scale x="0.6" y="0.4" />
+            <rotation value="0" />
+            <nameHash>jose_head_fullneck1_m</nameHash>
+            <txdHash>jose_head_fullneck1</txdHash>
+            <txtHash>jose_head_fullneck1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+        <Item>
+            <uvPos x="0.5" y="0.26" />
+            <scale x="0.34" y="0.16" />
+            <rotation value="0" />
+            <nameHash>danteh_head_custom1_m</nameHash>
+            <txdHash>danteh_head_custom1</txdHash>
+            <txtHash>danteh_head_custom1</txtHash>
+            <zone>ZONE_HEAD</zone>
+            <type>TYPE_TATTOO</type>
+            <faction>FM</faction>
+            <garment>ALL</garment>
+            <gender>GENDER_MALE</gender>
+            <award />
+            <awardLevel />
+        </Item>
+    </presets>
+    <nameHash>tattoo_male_head</nameHash>
+</PedDecorationCollection>

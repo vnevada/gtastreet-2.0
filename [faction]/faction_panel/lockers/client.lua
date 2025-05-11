@@ -1,0 +1,3 @@
+-- RegisterCommand('teststash', function()
+--     exports.ox_inventory:openInventory('stash', {id='5KING1'})
+-- end)

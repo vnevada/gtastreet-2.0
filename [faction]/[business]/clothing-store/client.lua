@@ -1,0 +1,547 @@
+local v = exports.core_function
+
+local cam
+local camCoords = {
+    zoom = 0,
+    height = 0,
+    slide = 0,
+    forwardVector = 0,
+    rightVector = 0
+}
+
+local heading
+
+local onClothingStore = false
+
+local ClothesData = {
+    Buy = 200
+}
+
+function GetPedSex()
+    local sex = 'm'
+    if GetEntityModel(PlayerPedId()) == `mp_f_freemode_01` then sex = 'f' end
+    return sex
+end
+
+
+local DefaultClothing = {
+    mask                    = GetPedDrawableVariation(PlayerPedId(), 1),
+    maskTexture             = GetPedTextureVariation(PlayerPedId(), 1),
+    scarfAndChains          = GetPedDrawableVariation(PlayerPedId(), 7),
+    scarfAndChainsTexture   = GetPedTextureVariation(PlayerPedId(), 7),
+    jackets                 = GetPedDrawableVariation(PlayerPedId(), 11),
+    jacketsTexture          = GetPedTextureVariation(PlayerPedId(), 11),
+    shirt                   = GetPedDrawableVariation(PlayerPedId(), 8),
+    shirtTexture            = GetPedTextureVariation(PlayerPedId(), 8),
+    bodyArmor               = GetPedDrawableVariation(PlayerPedId(), 9),
+    bodyArmorTexture        = GetPedTextureVariation(PlayerPedId(), 9),
+    bagsAndParachute        = GetPedDrawableVariation(PlayerPedId(), 5),
+    bagsAndParachuteTexture = GetPedTextureVariation(PlayerPedId(), 5),
+    hands                   = GetPedDrawableVariation(PlayerPedId(), 3),
+    handsTexture            = GetPedTextureVariation(PlayerPedId(), 3),
+    pants                   = GetPedDrawableVariation(PlayerPedId(), 4),
+    pantsTexture            = GetPedTextureVariation(PlayerPedId(), 4),
+    shoes                   = GetPedDrawableVariation(PlayerPedId(), 6),
+    shoesTexture            = GetPedTextureVariation(PlayerPedId(), 6),
+    decals                  = GetPedDrawableVariation(PlayerPedId(), 10),
+    decalsTexture           = GetPedTextureVariation(PlayerPedId(), 10),
+
+    hatsAndHelmets          = GetPedPropIndex(PlayerPedId(), 0),
+    hatsAndHelmetsTexture   = GetPedPropTextureIndex(PlayerPedId(), 0),
+    glasses                 = GetPedPropIndex(PlayerPedId(), 1),
+    glassesTexture          = GetPedPropTextureIndex(PlayerPedId(), 1),
+    ear                     = GetPedPropIndex(PlayerPedId(), 2),
+    earTexture              = GetPedPropTextureIndex(PlayerPedId(), 2),
+    watches                 = GetPedPropIndex(PlayerPedId(), 6),
+    watchesTexture          = GetPedPropTextureIndex(PlayerPedId(), 6),
+    bracelets               = GetPedPropIndex(PlayerPedId(), 7),
+    braceletsTexture        = GetPedPropTextureIndex(PlayerPedId(), 7),
+}
+
+Citizen.CreateThread(function()
+    while true do
+        local Sleep = 100
+        if onClothingStore then
+            local playerPed = PlayerPedId()
+            TaskStandStill(playerPed, 1000)
+            SetPedCanHeadIk(playerPed, false)
+            if not cam then SetCameraInFront() end
+            Sleep = 0
+        end
+        Citizen.Wait(Sleep)
+    end
+end)
+
+RegisterCommand('clothing', function(source)
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    OpenClothingStore()
+end)
+
+RegisterNetEvent('Business:client:OpenClothingStore', OpenClothingStore)
+
+function OpenClothingStore()
+    onClothingStore = true
+    SendNUIMessage({
+        type = 'MOUNT_CLOTHING_STORE'
+    })
+    UpdateClothesData()
+    UpdateAccessoriesData()
+    UpdateMaxDrawableId()
+    SetNuiFocus(true, true)
+    LocalPlayer.state:set('onClothingStore', 1, true)
+    SetCameraInFront()
+
+    local AnimDict = 'missfam5_yoga'
+    RequestAnimDict(AnimDict)
+    while not HasAnimDictLoaded(AnimDict) do Citizen.Wait(0) end
+    TaskPlayAnim(PlayerPedId(), AnimDict, "a2_pose", 8.0, 8.0, -1, 50, 0, false, false, false)
+
+
+    DefaultClothing = {
+        mask                    = GetPedDrawableVariation(PlayerPedId(), 1),
+        maskTexture             = GetPedTextureVariation(PlayerPedId(), 1),
+        scarfAndChains          = GetPedDrawableVariation(PlayerPedId(), 7),
+        scarfAndChainsTexture   = GetPedTextureVariation(PlayerPedId(), 7),
+        jackets                 = GetPedDrawableVariation(PlayerPedId(), 11),
+        jacketsTexture          = GetPedTextureVariation(PlayerPedId(), 11),
+        shirt                   = GetPedDrawableVariation(PlayerPedId(), 8),
+        shirtTexture            = GetPedTextureVariation(PlayerPedId(), 8),
+        bodyArmor               = GetPedDrawableVariation(PlayerPedId(), 9),
+        bodyArmorTexture        = GetPedTextureVariation(PlayerPedId(), 9),
+        bagsAndParachute        = GetPedDrawableVariation(PlayerPedId(), 5),
+        bagsAndParachuteTexture = GetPedTextureVariation(PlayerPedId(), 5),
+        hands                   = GetPedDrawableVariation(PlayerPedId(), 3),
+        handsTexture            = GetPedTextureVariation(PlayerPedId(), 3),
+        pants                   = GetPedDrawableVariation(PlayerPedId(), 4),
+        pantsTexture            = GetPedTextureVariation(PlayerPedId(), 4),
+        shoes                   = GetPedDrawableVariation(PlayerPedId(), 6),
+        shoesTexture            = GetPedTextureVariation(PlayerPedId(), 6),
+        decals                  = GetPedDrawableVariation(PlayerPedId(), 10),
+        decalsTexture           = GetPedTextureVariation(PlayerPedId(), 10),
+
+        hatsAndHelmets          = GetPedPropIndex(PlayerPedId(), 0),
+        hatsAndHelmetsTexture   = GetPedPropTextureIndex(PlayerPedId(), 0),
+        glasses                 = GetPedPropIndex(PlayerPedId(), 1),
+        glassesTexture          = GetPedPropTextureIndex(PlayerPedId(), 1),
+        ear                     = GetPedPropIndex(PlayerPedId(), 2),
+        earTexture              = GetPedPropTextureIndex(PlayerPedId(), 2),
+        watches                 = GetPedPropIndex(PlayerPedId(), 6),
+        watchesTexture          = GetPedPropTextureIndex(PlayerPedId(), 6),
+        bracelets               = GetPedPropIndex(PlayerPedId(), 7),
+        braceletsTexture        = GetPedPropTextureIndex(PlayerPedId(), 7),
+    }
+
+end
+
+function ExitClothingStore()
+    SendNUIMessage({
+        type = 'UNMOUNT_CLOTHING_STORE'
+    })
+    SetNuiFocus(false, false)
+    onClothingStore = false
+    LocalPlayer.state:set('onClothingStore', 0, true)
+	SetCamActive(cam, false)
+	RenderScriptCams(false,  false,  0,  true,  true)
+    DestroyCam(cam, true)
+
+    FreezeEntityPosition(PlayerPedId(), false)
+    ClearPedTasksImmediately(PlayerPedId())
+
+    camCoords = {
+        zoom = 0,
+        height = 0,
+        slide = 0,
+        forwardVector = 0,
+        rightVector = 0
+    }    
+end
+
+function UpdateClothesData()
+    SendNUIMessage({
+        type = "CLOTHING_STORE_SET_DATA",
+        name = "clothes",
+        value = {
+            mask                    = GetPedDrawableVariation(PlayerPedId(), 1),
+            maskTexture             = GetPedTextureVariation(PlayerPedId(), 1),
+            scarfAndChains          = GetPedDrawableVariation(PlayerPedId(), 7),
+            scarfAndChainsTexture   = GetPedTextureVariation(PlayerPedId(), 7),
+            jackets                 = GetPedDrawableVariation(PlayerPedId(), 11),
+            jacketsTexture          = GetPedTextureVariation(PlayerPedId(), 11),
+            shirt                   = GetPedDrawableVariation(PlayerPedId(), 8),
+            shirtTexture            = GetPedTextureVariation(PlayerPedId(), 8),
+            bodyArmor               = GetPedDrawableVariation(PlayerPedId(), 9),
+            bodyArmorTexture        = GetPedTextureVariation(PlayerPedId(), 9),
+            bagsAndParachute        = GetPedDrawableVariation(PlayerPedId(), 5),
+            hands                   = GetPedDrawableVariation(PlayerPedId(), 3),
+            pants                   = GetPedDrawableVariation(PlayerPedId(), 4),
+            pantsTexture            = GetPedTextureVariation(PlayerPedId(), 4),
+            shoes                   = GetPedDrawableVariation(PlayerPedId(), 6),
+            shoesTexture            = GetPedTextureVariation(PlayerPedId(), 6),
+            decals                  = GetPedDrawableVariation(PlayerPedId(), 10),
+            decalsTexture           = GetPedTextureVariation(PlayerPedId(), 10),
+        }
+    })
+end
+
+function UpdateAccessoriesData()
+    SendNUIMessage({
+        type = "CLOTHING_STORE_SET_DATA",
+        name = "accessories",
+        value = {
+            hatsAndHelmets          = GetPedPropIndex(PlayerPedId(), 0) + 1,
+            hatsAndHelmetsTexture   = GetPedPropTextureIndex(PlayerPedId(), 0),
+            glasses                 = GetPedPropIndex(PlayerPedId(), 1)  + 1,
+            glassesTexture          = GetPedPropTextureIndex(PlayerPedId(), 1),
+            ear                     = GetPedPropIndex(PlayerPedId(), 2)  + 1,
+            earTexture              = GetPedPropTextureIndex(PlayerPedId(), 2),
+            watches                 = GetPedPropIndex(PlayerPedId(), 6)  + 1,
+            watchesTexture          = GetPedPropTextureIndex(PlayerPedId(), 6),
+            bracelets               = GetPedPropIndex(PlayerPedId(), 7)  + 1,
+            braceletsTexture        = GetPedPropTextureIndex(PlayerPedId(), 7),
+        }
+    })
+end
+
+
+function UpdateMaxDrawableId()
+    SendNUIMessage({
+        type = "CLOTHING_STORE_SET_DATA",
+        name = "maxDrawableId",
+        value = {
+            mask = GetNumberOfPedDrawableVariations(PlayerPedId(), 1),
+            maskTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 1, GetPedDrawableVariation(PlayerPedId(), 1)),
+            hands = GetNumberOfPedDrawableVariations(PlayerPedId(), 3),
+            handsTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 3, GetPedDrawableVariation(PlayerPedId(), 3)),
+            pants = GetNumberOfPedDrawableVariations(PlayerPedId(), 4),
+            pantsTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 4, GetPedDrawableVariation(PlayerPedId(), 4)),
+            bagsAndParachute = GetNumberOfPedDrawableVariations(PlayerPedId(), 5),
+            bagsAndParachuteTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 5, GetPedDrawableVariation(PlayerPedId(), 5)),
+            shoes = GetNumberOfPedDrawableVariations(PlayerPedId(), 6),
+            shoesTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 6, GetPedDrawableVariation(PlayerPedId(), 6)),
+            scarfAndChains = GetNumberOfPedDrawableVariations(PlayerPedId(), 7),
+            scarfAndChainsTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 7, GetPedDrawableVariation(PlayerPedId(), 7)),
+            shirt = GetNumberOfPedDrawableVariations(PlayerPedId(), 8),
+            shirtTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 8, GetPedDrawableVariation(PlayerPedId(), 8)),
+            bodyArmor = GetNumberOfPedDrawableVariations(PlayerPedId(), 9),
+            bodyArmorTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 9, GetPedDrawableVariation(PlayerPedId(), 9)),
+            decals = GetNumberOfPedDrawableVariations(PlayerPedId(), 10),
+            decalsTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 10, GetPedDrawableVariation(PlayerPedId(), 10)),
+            jackets = GetNumberOfPedDrawableVariations(PlayerPedId(), 11),
+            jacketsTexture = GetNumberOfPedTextureVariations(PlayerPedId(), 11, GetPedDrawableVariation(PlayerPedId(), 11)),
+            hatsAndHelmets = GetNumberOfPedPropDrawableVariations(PlayerPedId(), 0),
+            glasses = GetNumberOfPedPropDrawableVariations(PlayerPedId(), 1),
+            ear = GetNumberOfPedPropDrawableVariations(PlayerPedId(), 2),
+            watches = GetNumberOfPedPropDrawableVariations(PlayerPedId(), 6),
+            bracelets = GetNumberOfPedPropDrawableVariations(PlayerPedId(), 7),
+        }
+    })
+end
+
+function SetCameraInFront()
+    local playerCoords = GetEntityCoords(PlayerPedId())
+    heading = GetEntityHeading(PlayerPedId())+180
+    cam = CreateCam('DEFAULT_SCRIPTED_CAMERA',  true)
+    PointCamAtCoord(cam, playerCoords.x, playerCoords.y, playerCoords.z+0.6)
+    camCoords.forwardVector, camCoords.rightVector, _, _ = GetEntityMatrix(PlayerPedId())
+    UpdateCamera(PlayerPedId(), cam)
+    RenderScriptCams(true, false, 2000, true, true)
+end
+
+function UpdateCamera(playerPed, cam)
+    local playerCoords = GetEntityCoords(playerPed)
+    local distance = 1-camCoords.zoom + 0.1
+    local coords = vector3( playerCoords.x + camCoords.forwardVector.x*distance + camCoords.rightVector.x*camCoords.slide,
+                            playerCoords.y + camCoords.forwardVector.y*distance + camCoords.rightVector.y*camCoords.slide,
+                            playerCoords.z+0.6+camCoords.height)
+    SetCamCoord(cam, coords.x, coords.y, coords.z)
+    PointCamAtCoord(cam, playerCoords.x + camCoords.rightVector.x*camCoords.slide, playerCoords.y + camCoords.rightVector.y*camCoords.slide, playerCoords.z+0.6+camCoords.height)
+end
+
+RegisterNUICallback('clothing-store-changed', function(data, callback)
+    local playerPed = PlayerPedId() 
+    if data.name == 'rotation' then
+        SetEntityHeading(PlayerPedId(), heading + data.value)
+    elseif data.name == 'zoom'  then
+        camCoords.zoom = data.value/10
+        UpdateCamera(playerPed, cam)
+    elseif data.name == 'height' then
+        camCoords.height = data.value
+        UpdateCamera(playerPed, cam)
+    elseif data.name == 'slide' then
+        camCoords.slide = data.value
+        UpdateCamera(playerPed, cam)
+    else
+        return
+    end
+    callback('')
+end)
+
+local Clothes = {
+    ['mask'] = 1,
+    ['maskTexture'] = 1,
+    ['hands'] = 3,
+    ['pants'] = 4,
+    ['pantsTexture'] = 4,
+    ['bagsAndParachute'] = 5,
+    ['bagsAndParachuteTexture'] = 5,
+    ['shoes'] = 6,
+    ['shoesTexture'] = 6,
+    ['scarfAndChains'] = 7,
+    ['scarfAndChainsTexture'] = 7,
+    ['shirt'] = 8,
+    ['shirtTexture'] = 8,
+    ['bodyArmor'] = 9,
+    ['bodyArmorTexture'] = 9,
+    ['decals'] = 10,
+    ['decalsTexture'] = 10,
+    ['jackets'] = 11,
+    ['jacketsTexture'] = 11,
+}
+
+local Accessories = {
+    ['hatsAndHelmets'] = 0,
+    ['hatsAndHelmetsTexture'] = 0,
+    ['glasses'] = 1,
+    ['glassesTexture'] = 1,
+    ['ear'] = 2,
+    ['earTexture'] = 2,
+    ['watches'] = 6,
+    ['watchesTexture'] = 6,
+    ['bracelets'] = 7,
+    ['braceletsTexture'] = 7,
+}
+
+RegisterNUICallback('clothing-store-changed', function(data, callback)
+    local playerPed = PlayerPedId()
+    local playerId = GetPlayerServerId(PlayerId())
+
+    local sex = GetPedSex()
+    for component, drawable in pairs(Config.Whitelist) do
+        if component == data.name then
+            if json.encode(drawable[sex]) ~= '[]' then
+                for id, required in pairs(drawable[sex]) do
+                    if tonumber(id) == tonumber(data.value) then
+                        if required.Premium then
+
+                            Notify(12000, 'yellow', ('%s - #%s'):format(Config.Translation[component], data.value), 'Đây là trang phục thuộc quyền sử dụng của Premium Account.')
+
+                        end
+
+                    end
+                end
+            end
+        end
+    end
+
+    if Clothes[data.name] then
+        if string.find(data.name, 'Texture') then
+            SetPedComponentVariation(playerPed, Clothes[data.name], GetPedDrawableVariation(playerPed, Clothes[data.name]), data.value, 0)
+        else
+            SetPedComponentVariation(playerPed, Clothes[data.name], data.value, 0, 0)
+            UpdateMaxDrawableId()
+        end
+    else
+        UpdateMaxDrawableId()
+        if Accessories[data.name] then
+            data.value = data.value - 1
+            if string.find(data.name, 'Texture') then
+                name = string.sub(data.name, 1, string.find(data.name, 'Texture')-1)
+                SetPedPropIndex(playerPed, Accessories[data.name], GetPedPropIndex(PlayerPedId(), Accessories[name]), data.value, true)
+            else
+                print(data.value)
+                if data.value < 0 then ClearPedProp(playerPed, Accessories[data.name])
+                else SetPedPropIndex(playerPed, Accessories[data.name], data.value, 0, true)
+                end
+            end
+        else
+            return
+        end
+        return
+    end
+    callback('')
+end)
+
+function ComponentIsProp(component)
+    local results = false
+    if Config.Props[component] == 0
+    or Config.Props[component] == 1
+    or Config.Props[component] == 2
+    or Config.Props[component] == 6
+    or Config.Props[component] == 7 then
+        results = true
+    end
+    return results
+end
+
+RegisterNUICallback('clothing-store-finished', function(data, callback)
+    local playerId = GetPlayerServerId(PlayerId())
+
+    local alert = lib.alertDialog({
+        header = 'Xác nhận mua trang phục',
+        content = ('Bạn có muốn thay đổi trang phục trên người không?  \nChi phí: $%s/1 lần mua sắm.'):format(ClothesData.Buy),
+        centered = true,
+        cancel = true,
+        labels = {
+            confirm = 'Mua',
+            cancel  = 'Hủy bỏ',
+        }
+    })
+
+    if alert == 'confirm' then
+        if exports.core_function:GetPlayerCash(playerId) < ClothesData.Buy then
+            return v:Notify(playerId, 6000, 'error', 'Bạn không có đủ tiền!', ('Bạn cần có %s để tiến thành mua quần áo.'):format(ClothesData.Buy))
+        end
+
+        local Clothing = DefaultClothing
+        local sex = GetPedSex()
+        for component, drawable in pairs(Config.Whitelist) do
+            if json.encode(drawable[sex]) ~= '[]' then
+                local Results = false
+                for id, required in pairs(drawable[sex]) do
+                    if ComponentIsProp(component) then
+                        if GetPedPropIndex(PlayerPedId(), Config.Props[component]) == id then
+                            if required.Premium and LocalPlayer.state.Premium then  Results = true
+                            end
+                            if required.Group then
+                                if LocalPlayer.state.factionTag == required.Group then Results = true
+                                else Results = false
+                                end
+                            end
+                            if Results then
+                                DefaultClothing[component] = GetPedPropIndex(PlayerPedId(), Config.Props[component])
+                            else
+                                if required.Premium then
+                                    if required.Group then
+                                        Notify(12000, 'yellow', ('Không thể thay %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Faction %s sử dụng.'):format(Config.Translation[component], id, required.Group))
+                                    else
+                                        Notify(12000, 'yellow', ('Không thể thay %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Premium Account sử dụng.'):format(Config.Translation[component], id))
+                                    end
+                                else
+                                    if required.Group then
+                                        Notify(12000, 'yellow', ('Không thể thay %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Faction %s sử dụng.'):format(Config.Translation[component], id, required.Group))
+                                    end
+                                end
+                                DefaultClothing[component] = 0
+                                break
+                            end
+                        else
+                            if not Results then
+                                DefaultClothing[component] = GetPedPropIndex(PlayerPedId(), Config.Props[component])
+                            end
+                        end
+                    end
+
+                    if not ComponentIsProp(component) then
+                        if GetPedDrawableVariation(PlayerPedId(), Config.Drawable[component]) == id then
+                            if required.Premium and LocalPlayer.state.Premium then
+                                Results = true
+                            end
+                            if required.Group then
+                                if LocalPlayer.state.factionTag == required.Group then Results = true
+                                else Results = false
+                                end
+                            end
+                            if Results then
+                                DefaultClothing[component] = GetPedDrawableVariation(PlayerPedId(), Config.Drawable[component])
+                            else
+                                if required.Premium then
+                                    if required.Group then
+                                        Notify(12000, 'yellow', ('Không thể thay %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Faction %s sử dụng.'):format(Config.Translation[component], id, required.Group))
+                                    else
+                                        Notify(12000, 'yellow', ('Không thể thay %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Premium Account sử dụng.'):format(Config.Translation[component], id))
+                                    end
+                                else
+                                    if required.Group then
+                                        Notify(12000, 'yellow', ('Không thể thay %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Faction %s sử dụng.'):format(Config.Translation[component], id, required.Group))
+                                    end
+                                end
+                                DefaultClothing[component] = 0
+                                break
+                            end
+                        else
+                            if not Results then
+                                DefaultClothing[component] = GetPedDrawableVariation(PlayerPedId(), Config.Drawable[component])
+                            end
+                        end
+                    end
+                end
+            else
+                if ComponentIsProp(component) then
+                    DefaultClothing[component] = GetPedPropIndex(PlayerPedId(), Config.Drawable[component])
+                else
+                    DefaultClothing[component] = GetPedDrawableVariation(PlayerPedId(), Config.Drawable[component])
+                end
+            end
+        end
+        print(GetPedPropTextureIndex(PlayerPedId(), 0))
+        data = {
+            mask                    = DefaultClothing['mask'],
+            maskTexture             = GetPedTextureVariation(PlayerPedId(), 1),
+            scarfAndChains          = DefaultClothing['scarfAndChains'],
+            scarfAndChainsTexture   = GetPedTextureVariation(PlayerPedId(), 7),
+            jackets                 = DefaultClothing['jackets'],
+            jacketsTexture          = GetPedTextureVariation(PlayerPedId(), 11),
+            shirt                   = DefaultClothing['shirt'],
+            shirtTexture            = GetPedTextureVariation(PlayerPedId(), 8),
+            bodyArmor               = DefaultClothing['bodyArmor'],
+            bodyArmorTexture        = GetPedTextureVariation(PlayerPedId(), 9),
+            bagsAndParachute        = DefaultClothing['bagsAndParachute'],
+            bagsAndParachuteTexture = GetPedTextureVariation(PlayerPedId(), 5),
+            hands                   = DefaultClothing['hands'],
+            handsTexture            = GetPedTextureVariation(PlayerPedId(), 3),
+            pants                   = DefaultClothing['pants'],
+            pantsTexture            = GetPedTextureVariation(PlayerPedId(), 4),
+            shoes                   = DefaultClothing['shoes'],
+            shoesTexture            = GetPedTextureVariation(PlayerPedId(), 6),
+            decals                  = DefaultClothing['decals'],
+            decalsTexture           = GetPedTextureVariation(PlayerPedId(), 10),
+
+            hatsAndHelmets          = DefaultClothing['hatsAndHelmets'],
+            hatsAndHelmetsTexture   = GetPedPropTextureIndex(PlayerPedId(), 0),
+            glasses                 = DefaultClothing['glasses'],
+            glassesTexture          = GetPedPropTextureIndex(PlayerPedId(), 1),
+            ear                     = DefaultClothing['ear'],
+            earTexture              = GetPedPropTextureIndex(PlayerPedId(), 2),
+            watches                 = DefaultClothing['watches'],
+            watchesTexture          = GetPedPropTextureIndex(PlayerPedId(), 6),
+            bracelets               = DefaultClothing['bracelets'],
+            braceletsTexture        = GetPedPropTextureIndex(PlayerPedId(), 7),
+        }
+
+        local response = lib.callback.await('ClothingStore:server:UpdatePlayerClothes', source, data)
+
+        if response then
+            Wait(1000)
+            FreezeEntityPosition(PlayerPedId(), true)
+            FreezeEntityPosition(PlayerPedId(), false)
+            ExitClothingStore()
+            exports.core_function:FinePlayerCash(playerId, ClothesData.Buy)
+            ExecuteCommand('reloadskin')
+        end
+
+    else
+        TriggerEvent('v-appearance:client:LoadPlayerSkinFromServerId', playerId)
+        for _, v in pairs(GetGamePool("CObject")) do
+            if IsEntityAttachedToEntity(PlayerPedId(), v) then
+                SetEntityAsMissionEntity(v, true, true)
+                DeleteObject(v)
+                DeleteEntity(v)
+            end
+        end
+        FreezeEntityPosition(PlayerPedId(), true)
+        Wait(2000)
+        FreezeEntityPosition(PlayerPedId(), false)
+        ExitClothingStore()
+    end
+
+    camCoords = {
+        zoom = 0,
+        height = 0,
+        slide = 0,
+        forwardVector = 0,
+        rightVector = 0
+    }
+    callback('')
+end)
+
