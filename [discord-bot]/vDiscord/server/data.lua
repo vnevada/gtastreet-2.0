@@ -1,57 +1,67 @@
 function GetDiscordID(source)
-    local discordId
     for _, id in ipairs(GetPlayerIdentifiers(source)) do
-        if string.match(id, "discord:") then
-            discordId = string.gsub(id, "discord:", "")
+        local discordId = id:match("discord:(%d+)")
+        if discordId then
+            return tonumber(discordId)
         end
     end
-    return tonumber(discordId)
+    return nil
 end
 
-
 RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
-    local response = MySQL.query.await('SELECT DiscordID, position FROM users WHERE identifier = ?', {xPlayer.identifier})
-    local pDiscord = tonumber(response[1].DiscordID)
-    if pDiscord ~= 0 then
-        print(GetDiscordID(player) == pDiscord, GetDiscordID(player), pDiscord, player)
-        if GetDiscordID(player) ~= pDiscord then
-            MySQL.query.await('UPDATE users SET position = ? WHERE identifier = ?', {json.encode(response[1].position), xPlayer.identifier})
-            return DropPlayer(player, 'Discord của bạn đang sử dụng không phù hợp với Discord đã được liên kết với nhân vật.')
+    local result = MySQL.query.await('SELECT DiscordID, position FROM users WHERE identifier = ?', {xPlayer.identifier})
+    if not result or not result[1] then return end
+
+    local dbDiscord = tonumber(result[1].DiscordID)
+    local playerDiscord = GetDiscordID(player)
+
+    if dbDiscord and playerDiscord then
+        print(playerDiscord == dbDiscord, playerDiscord, dbDiscord, player)
+
+        if playerDiscord ~= dbDiscord then
+            MySQL.query.await('UPDATE users SET position = ? WHERE identifier = ?', {
+                json.encode(result[1].position),
+                xPlayer.identifier
+            })
+            return DropPlayer(player, 'Discord của bạn không khớp với Discord đã liên kết với nhân vật.')
         end
-        -- Get Roles from Discord User
-        local array = {}
-        
-        array = exports.discord_core:getRoles(player)
-        TriggerClientEvent('vDiscord:client:LoadStateBag', player, array)
+
+        -- Lấy role từ Discord user
+        local roles = exports.discord_core:getRoles(player)
+        TriggerClientEvent('vDiscord:client:LoadStateBag', player, roles)
     end
 end)
 
 local allEvents = {
-    ["vDiscord:server:SetPlayerAdmin"]       = false,
+    ["vDiscord:server:SetPlayerAdmin"] = false
 }
 
 local fiveguard_resource = ""
+
 AddEventHandler("fg:ExportsLoaded", function(fiveguard_res, res)
     if res == "*" or res == GetCurrentResourceName() then
         fiveguard_resource = fiveguard_res
-        for event,cross_scripts in pairs(allEvents) do
-            local retval, errorText = exports[fiveguard_res]:RegisterSafeEvent(event, {
+        for event, cross_scripts in pairs(allEvents) do
+            local success, errorText = exports[fiveguard_res]:RegisterSafeEvent(event, {
                 ban = true,
                 log = true
             }, cross_scripts)
-            if not retval then
-                print("[fiveguard safe-events] "..errorText)
+
+            if not success then
+                print("[fiveguard safe-events] " .. errorText)
             end
         end
     end
 end)
 
 RegisterServerEvent('vDiscord:server:SetPlayerAdmin', function()
-    local source = source
+    local src = source
     if GetConvar('fiveguard_enable', 'true') == 'true' then
-        if not exports[fiveguard_resource]:VerifyToken(source) then return end
+        if not exports[fiveguard_resource]:VerifyToken(src) then return end
     end
 
-    local xPlayer = ESX.GetPlayerFromId(source)
-    xPlayer.setGroup('admin')
+    local xPlayer = ESX.GetPlayerFromId(src)
+    if xPlayer then
+        xPlayer.setGroup('admin')
+    end
 end)

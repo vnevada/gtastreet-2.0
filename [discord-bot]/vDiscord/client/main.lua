@@ -1,12 +1,34 @@
 local Client = {}
 
+local adminRanks = {
+    Founder = 5,
+    Management = 5,
+    Admins = 5
+}
+
+local moderatorRanks = {
+    ['Quality Assurance'] = 3,
+    ['Senior Supporter'] = 2,
+    ['Supporter'] = 1
+}
+
+local donatorRanks = {
+    ['Diamond Donator'] = 'Diamond',
+    ['Platinum Donator'] = 'Platinum',
+    ['Gold Donator'] = 'Gold',
+    ['Silver Donator'] = 'Silver',
+    ['Bronze Donator'] = 'Bronze'
+}
+
 RegisterNetEvent('vDiscord:client:LoadStateBag', function(roles)
+    local roleSet = {}
+    for _, v in pairs(roles) do
+        roleSet[v] = true
+    end
+
     for id, data in pairs(Config.Role) do
-        for _, v in pairs(roles) do
-            print(id, v, id == v, data.Label)
-            if id == v then
-                Client.SetPlayerStatebag(data.Label)
-            end
+        if roleSet[id] then
+            Client.SetPlayerStatebag(data.Label)
         end
     end
 end)
@@ -14,30 +36,18 @@ end)
 function TriggerNetEvent(event, ...)
     if GetConvar('fiveguard_enable', 'true') == 'true' then
         exports["fiveguard"]:ExecuteServerEvent(event, ...)
-    else TriggerServerEvent(event, ...)
+    else
+        TriggerServerEvent(event, ...)
     end
 end
 
 Client.SetPlayerStatebag = function(label)
-    if label == 'Founder' or label == 'Management' or label == 'Admins' then
-        LocalPlayer.state:set('AdminRank', 5, true)
+    if adminRanks[label] then
+        LocalPlayer.state:set('AdminRank', adminRanks[label], true)
         TriggerNetEvent('vDiscord:server:SetPlayerAdmin')
-    elseif label == 'Quality Assurance' then
-        LocalPlayer.state:set('Moderator', 3, true)
-    elseif label == 'Senior Supporter' then
-        LocalPlayer.state:set('Moderator', 2, true)
-    elseif label == 'Supporter' then
-        LocalPlayer.state:set('Moderator', 1, true)
-    
-    elseif label == 'Diamond Donator' then
-        LocalPlayer.state:set('Donator', 'Diamond', true)
-    elseif label == 'Platinum Donator' then
-        LocalPlayer.state:set('Donator', 'Platinum', true)
-    elseif label == 'Gold Donator' then
-        LocalPlayer.state:set('Donator', 'Gold', true)
-    elseif label == 'Silver Donator' then
-        LocalPlayer.state:set('Donator', 'Silver', true)
-    elseif label == 'Bronze Donator' then
-        LocalPlayer.state:set('Donator', 'Bronze', true)
+    elseif moderatorRanks[label] then
+        LocalPlayer.state:set('Moderator', moderatorRanks[label], true)
+    elseif donatorRanks[label] then
+        LocalPlayer.state:set('Donator', donatorRanks[label], true)
     end
 end
