@@ -1,0 +1,104 @@
+.hud-tab-2 {
+    position: absolute;
+    top: 933px;
+    left: 310px;
+    display: flex;
+    padding-top: 2.1rem;
+
+}
+
+.hunger-value {
+    background-color: rgb(223, 151, 84);
+    height: 30px;
+    width: 20.5px;
+    position: absolute;
+    min-height: calc(10vh - 197px);
+}
+
+.hunger {
+    padding-right: 2%;
+    background-color: rgb(182, 125, 71);
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    min-height: calc(10vh - 197px);
+}
+
+.hunger icon:before {
+    position: absolute;
+    color: #eeeeeeea;
+    font-family: FontAwesome;
+    content: "\f818";
+    font-size: 15px;
+    padding: 0.5rem;
+}
+
+.thirsty-value {
+    background-color: rgb(109, 185, 236);
+    height: 30px;
+    width: 15px;
+    position: absolute;
+    min-height: calc(10vh - 197px);
+}
+
+.thirsty {
+    left: 2.2rem;
+    padding-right: 2%;
+    background-color: rgb(71, 138, 182);
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    min-height: calc(10vh - 197px);
+}
+
+.thirsty icon:before {
+    position: absolute;
+    color: #eeeeeeea;
+    font-family: FontAwesome;
+    content: "\f043";
+    font-size: 15px;
+    padding: 0.5rem;
+    padding-left: 0.58rem;
+}
+
+.money {
+    margin-left: 4.4rem;
+    padding-right: 2%;
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    display: flex;
+}
+
+.money span:before {
+    position: absolute;
+    color: #eeeeeeea;
+    font-family: FontAwesome;
+    content: "\f555";
+    font-size: 15px;
+    padding: 0.4rem;
+    padding-left: 0.4rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.4rem;
+    width: 1rem;
+}
+
+.money bg {
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    display: flex;
+}
+
+.money text {
+    display: flex;
+    white-space: nowrap;
+    color: #eeeeeeea;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    padding: 0.35rem;
+    padding-top: 0.45rem;
+    padding-left: 2.5rem;
+    padding-right: 0.7rem;
+    background-color: rgb(104, 167, 89);
+}

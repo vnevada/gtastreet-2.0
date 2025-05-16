@@ -1,0 +1,110 @@
+body {
+    background-size: 50%;
+    -webkit-user-select: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+}
+
+@font-face {
+    font-family: Karstar;
+    src: url(font/Karstar.ttf);
+}
+
+
+.container {
+    cursor: context-menu;
+}
+
+.identity {
+    position: absolute;
+    top: 30%;
+    right: 4%;
+}
+
+.identity .id, .identity .firstname, .identity .lastname, .identity .dataofbirth, .identity .sex,
+.identity .fullname, .identity .national, .identity .dateofreg, .identity .signature {
+    font-family: 'Josefin Sans';
+    font-size: calc(.0.5em + 1vw);
+    font-weight: bold;
+    color: #002164;
+    width: 50%;
+}
+
+.data {
+    width: auto;
+    color: #a73232;
+    padding: 3%;
+}
+
+.identity .mugshot {
+    top: 36%;
+    left: 5%;
+}
+
+.identity .id {
+    top: 30%;
+    left: 48%;
+}
+
+.identity .lastname {
+    top: 40%;
+    left: 30%;
+}
+
+.identity .firstname {
+    top: 47%;
+    left: 30%;
+}
+
+.identity .dataofbirth {
+    top: 40%;
+    left: 60%;
+}
+
+.identity .sex {
+    top: 47%;
+    left: 60%;
+}
+
+.identity .fullname {
+    top: 57%;
+    left: 30%;
+}
+
+.identity .national {
+    top: 67%;
+    left: 30%;
+}
+
+.identity .dateofreg {
+    top: 74%;
+    left: 30%;
+}
+
+.identity .signature {
+    top: 60%;
+    left: 0;
+    font-family: Karstar;
+    font-weight: lighter;
+    font-size: calc(.5em + 2vw);;
+    color: #000000;
+    width: 30%;
+    text-align: center;
+}
+
+hint {
+    width: 100%;
+    height: 10%;
+    display: block;
+    margin: 0 auto;
+    padding-top: 50px;
+    text-align: center;
+    font-family: 'Josefin Sans';
+    color: #fff;
+    text-shadow: 0px 0px 2px black, 0px 0 1em black, 0px 0 0.2em black;
+    position:absolute;
+    bottom: 2px;
+}

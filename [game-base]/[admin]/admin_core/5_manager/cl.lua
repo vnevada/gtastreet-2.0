@@ -1,0 +1,576 @@
+local v = exports.core_function
+
+TriggerEvent('chat:addSuggestion', '/makeadmin', 'Lệnh dùng để set Admin Level cho người chơi.', {
+    { name="playerId", help="Vui lòng nhập ID của người chơi đang trực tuyến." },
+    { name="Admin Level", help="Vui lòng nhập Level của Admin (1-5)" }
+})
+
+RegisterCommand('makeadmin', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    local targetId = tonumber(args[1])
+    local adminLevel = tonumber(args[2])
+
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    if not v:GetPlayerOnline(targetId) then return v:SendClientMessage(playerId, 255, 255, 255, '~r~Warning~w~: Người chơi ~r~không tồn tại~w~, vui lòng kiểm tra lại.') end
+    if type(adminLevel) ~= "number" then return v:SendClientMessage(playerId, 255, 255, 255, '~r~Warning~w~: ~r~Admin Level~w~ không hợp lệ, vui lòng kiểm tra lại.') end
+    if adminLevel > 5 or adminLevel < 0 then return v:SendClientMessage(playerId, 255, 255, 255, '~r~Warning~w~: Admin Level chỉ ~r~từ 1 đến 5~w~.') end
+
+    ESX.TriggerServerCallback('AdminCore:server:MakeAdmin', function(callback)
+        if callback then
+            v:SendClientMessage(targetId, 255, 255, 255, ('~b~Admin Level~s~: Bạn đã được set thành ~b~Admin Level %s~s~ bởi ~b~%s~s~.'):format(adminLevel, callback.playerName))
+            v:SendClientMessage(targetId, 255, 255, 255, ('~b~Admin Level~s~: Bạn đã set ~b~%s~s~ thành ~b~Admin Level %s~s~.'):format(callback.targetName, adminLevel))
+        end
+    end, targetId, adminLevel)
+
+end)
+
+TriggerEvent('chat:addSuggestion', '/makefaction', 'Lệnh dùng để set Faction cho người chơi.', {
+    { name="playerId", help="Vui lòng nhập ID của người chơi đang trực tuyến." },
+})
+
+RegisterCommand('aduty', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 1 then return v:noAccess(1) end
+
+    local message = table.concat(args, " ")
+
+    if LocalPlayer.state.AdminOnDuty == nil then
+        if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/aduty [Admin Name]~w~ - Để On Duty với tên Admin của bạn.") end
+
+        LocalPlayer.state:set('AdminOnDuty', message, false)
+        v:SendClientMessage(playerId, 69, 100, 168, '[Admin Duty]~s~ Bạn đã ~g~bật~s~ Duty, bây giờ bạn không nên tham gia IC.')
+        TriggerServerEvent('AdminCore:server:AdminDuty', playerId, message, true)
+    else
+        LocalPlayer.state:set('AdminOnDuty', nil, false)
+        v:SendClientMessage(playerId, 69, 100, 168, '[Admin Duty]~s~ Bạn đã ~r~tắt~s~ Duty, bây giờ bạn có thể tham gia IC.')
+        TriggerServerEvent('AdminCore:server:AdminDuty', playerId, message, false)
+    end
+end)
+
+Citizen.CreateThread(function()
+    while true do
+        local Sleep = 10000
+        for i, v in pairs(ESX.Game.GetPlayers()) do
+            Sleep = 1000
+            local coords = GetEntityCoords(GetPlayerPed(v))
+            local playerCoords = GetEntityCoords(PlayerPedId())
+            
+            if #(coords - playerCoords) < 10 then
+                if Player(GetPlayerServerId(v)).state.AdminOnDuty and not Player(GetPlayerServerId(v)).state.Flying then
+                    coords = GetOffsetFromEntityInWorldCoords(GetPlayerPed(GetPlayerFromServerId(GetPlayerServerId(v))), 0.0, 0.0, 1.05)
+                    Draw3DText(coords, 58, 78, 105, ('%s'):format(Player(GetPlayerServerId(v)).state.AdminOnDuty))
+                    Sleep = 1
+                end
+            end
+        end
+        Citizen.Wait(Sleep)
+    end
+end)
+
+RegisterCommand('makefaction', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    local targetId = tonumber(args[1])
+
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    if LocalPlayer.state.AdminOnDuty == nil then return v:SendErrorMessage(playerId, 'Bạn ~r~cần phải bật Duty~w~ của Admin trước khi thực hiện lệnh này.') end
+
+    if not v:GetPlayerOnline(targetId) then return v:SendClientMessage(playerId, 255, 255, 255, '~r~Warning~w~: Người chơi ~r~không tồn tại~w~, vui lòng kiểm tra lại.') end
+
+    SelectFaction(playerId, targetId)
+end)
+
+function SelectFaction(playerId, targetId)
+    local FactionData = exports.faction_panel.ExportFactionData()
+    local elements = {
+        head = {'', 'SELECT FACTION - EDIT',''},
+        rows = {}
+    }
+    table.insert(elements.rows, {
+        data = {},
+        cols = {
+            'Tag & Type', 'Faction Name', '',
+        }
+    })
+    --------------- Government ---------------
+    for i = 1, #FactionData do
+        if FactionData[i].type == 'gov' then
+            local type = 'Government'
+            table.insert(elements.rows, {
+                data = {type = 'gov', tag = FactionData[i].tag},
+                cols = {
+                    FactionData[i].tag .. ' / ' .. type, FactionData[i].name, '{{Chọn|button_select}}',
+                }
+            })
+        end
+    end
+    --------------- Company ---------------
+    table.insert(elements.rows, {
+        data = {},
+        cols = {
+            '', '', '',
+        }
+    })
+    for i = 1, #FactionData do
+        if FactionData[i].type == 'company' then
+            local type = 'Company'
+            table.insert(elements.rows, {
+                data = {type = 'company', tag = FactionData[i].tag},
+                cols = {
+                    FactionData[i].tag .. ' / ' .. type, FactionData[i].name, '{{Chọn|button_select}}',
+                }
+            })
+        end
+    end
+    --------------- Gang ---------------
+    table.insert(elements.rows, {
+        data = {},
+        cols = {
+            '', '', '',
+        }
+    })
+    for i = 1, #FactionData do
+        if FactionData[i].type == 'gang' then
+            local type = 'Gang'
+            table.insert(elements.rows, {
+                data = {type = 'gang', tag = FactionData[i].tag},
+                cols = {
+                    FactionData[i].tag .. ' / ' .. type, FactionData[i].name, '{{Chọn|button_select}}',
+                }
+            })
+
+        end
+    end
+    ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'AdminCore_MakeFaction', elements, function(data, menu)
+        if data.value == 'button_select' then
+            ESX.TriggerServerCallback('AdminCore:server:MakeFaction', function(callback)
+                if callback then
+                    v:SendClientMessage(targetId, 255, 255, 255, ('~b~Faction Invited~s~: Bạn đã được set vào Faction ~b~%s~s~ bởi ~b~%s~s~.'):format(data.data.tag, callback.playerName))
+                    v:SendClientMessage(targetId, 255, 255, 255, ('~b~Faction Invited~s~: Bạn đã set ~b~%s~s~ vào Faction ~b~%s~s~.'):format(callback.targetName, data.data.tag))
+                    menu.close()
+                end
+            end, targetId, data.data.tag, data.data.type)
+        end
+    end, function(data, menu)
+        menu.close()
+    end) 
+end
+
+function Draw3DText(coords, r, g, b, text)
+    SetTextColour(r, g, b, 255)
+    SetTextScale(0.28, 0.28)
+    SetTextFont(0)
+    SetTextDropshadow(0, 0, 0, 0, 255)
+    SetTextDropShadow()
+    SetTextOutline()
+    SetTextCentre(true)
+
+    BeginTextCommandDisplayText("STRING")
+    AddTextComponentSubstringPlayerName(text)
+    SetDrawOrigin(coords.x, coords.y, coords.z-0.07, 0)
+    EndTextCommandDisplayText(0.0, 0.0)
+    ClearDrawOrigin()
+end
+
+local showId = false
+
+RegisterCommand('ashowid', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    -- if not LocalPlayer.state.AdminOnDuty then return v:SendErrorMessage(playerId, 'Bạn ~r~cần phải bật Duty~w~ của Admin trước khi thực hiện lệnh này.') end
+
+    showId = not showId
+end)
+
+Citizen.CreateThread(function()
+    while true do
+        local Sleep = 10000
+        if LocalPlayer.state.AdminRank and LocalPlayer.state.AdminRank > 0 then
+            Sleep = 5000
+            if showId then
+                for i, v in pairs(ESX.Game.GetPlayers()) do
+                    local coords = GetEntityCoords(GetPlayerPed(v))
+                    local playerCoords = GetEntityCoords(PlayerPedId())
+                    
+                    if #(coords - playerCoords) < 10 then
+                        if GetPlayerServerId(v) ~= GetPlayerServerId(PlayerId()) then
+                            coords = GetOffsetFromEntityInWorldCoords(GetPlayerPed(v), 0.0, 0.0, 1.05)
+                            Draw3DText(coords, 255, 255, 255, ('%s (%s) HP %s'):format(Player(GetPlayerServerId(v)).state.playerName, GetPlayerServerId(v), GetEntityHealth(GetPlayerPed(v))))
+                            Sleep = 5
+                        end
+                    end
+                end
+            end
+        end
+        Citizen.Wait(Sleep)
+    end
+end)
+
+RegisterCommand('pos', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/pos [note]~w~ - Ví dụ: /pos savepos, /pos luuvitri.") end
+
+    local pos, heading = GetEntityCoords(PlayerPedId()), GetEntityHeading(PlayerPedId())
+
+    local coords = ('[%s] %s - Coords: %.3f, %.3f, %.3f - Heading: %.3f'):format(tostring(args[1]), pos, pos.x, pos.y, pos.z, heading)
+    v:SendClientMessage(playerId, 255, 255, 255, coords)
+    TriggerServerEvent('AdminCore:server:ExportsCoords', pos, heading, tostring(args[1]))
+end)
+
+
+RegisterCommand('bringcar', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/bringcar [plate]~w~ - Để dịch chuyển phương tiện đến vị trí của bạn.") end
+
+    local pos = GetEntityCoords(PlayerPedId())
+    local plate = tostring(args[1])
+    local response = lib.callback.await("AdminCore:server:BringCar", source, plate)
+
+    if response then
+        SetEntityCoords(PlayerPedId(), response.x, response.y, response.z)
+        local vehicle = ESX.Game.GetVehicles()
+        for i = 1, #vehicle do
+            if string.match(GetVehicleNumberPlateText(vehicle[i]), plate) then
+                SetEntityCoords(vehicle[i], pos.x, pos.y, pos.z)
+                SetEntityCoords(PlayerPedId(), pos.x, pos.y, pos.z)
+                break
+            end
+        end
+    else
+        v:SendErrorMessage(playerId, '~r~Không thể được xác định~w~ phương tiện trong máy chủ.')
+    end
+end)
+
+RegisterCommand('gotocar', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/gotocar [plate]~w~ - Để dịch chuyển đến phương tiện chỉ định.") end
+
+    local plate = tostring(args[1])
+    
+    local response = lib.callback.await('AdminCore:server:GotoCar', source, plate)
+    if response then
+        SetEntityCoords(PlayerPedId(), response.x, response.y, response.z)
+    else
+        v:SendErrorMessage(playerId, '~r~Không thể được xác định~w~ phương tiện trong máy chủ.')
+    end
+end)
+
+RegisterCommand('fixcar', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/fixcar [plate]~w~ - Để sửa phương tiện theo biển số xe.") end
+
+    local pos = GetEntityCoords(PlayerPedId())
+    local plate = tostring(args[1])
+    local response = lib.callback.await("AdminCore:server:BringCar", source, plate)
+
+    if response then
+        SetEntityCoords(PlayerPedId(), response.x, response.y, response.z)
+        local vehicle = ESX.Game.GetVehicles()
+        for i = 1, #vehicle do
+            if string.match(GetVehicleNumberPlateText(vehicle[i]), plate) then
+                SetEntityCoords(PlayerPedId(), pos.x, pos.y, pos.z-1.0)
+                SetVehicleUndriveable(vehicle[i],false)
+                SetVehicleFixed(vehicle[i])
+                healthBodyLast=1000.0
+                healthEngineLast=1000.0
+                healthPetrolTankLast=1000.0
+                SetVehicleEngineOn(vehicle[i], true, false)
+                break
+            end
+        end
+    else
+        v:SendErrorMessage(playerId, '~r~Không thể được xác định~w~ phương tiện trong máy chủ.')
+    end
+end)
+
+RegisterCommand('hoisinh', function(source, args)
+    local targetId = tonumber(args[1])
+
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    if GetConvar('fiveguard_enable', 'true') == 'true' then
+        exports["fiveguard"]:ExecuteServerEvent('AdminCore:server:RevivePlayer', targetId)
+    else TriggerServerEvent('AdminCore:server:RevivePlayer', targetId)
+    end
+end)
+
+RegisterCommand('vfix', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    local targetId = tonumber(args[1])
+
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    print(targetId)
+
+    if targetId == nil then
+        targetId = playerId
+    end
+
+    if GetConvar('fiveguard_enable', 'true') == 'true' then
+        exports["fiveguard"]:ExecuteServerEvent('AdminCore:server:FixVehicle', targetId)
+    else TriggerServerEvent('AdminCore:server:FixVehicle', targetId)
+    end
+end)
+
+RegisterCommand('acardel', function(source, args)
+    local distance = tonumber(args[1])
+
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    if GetConvar('fiveguard_enable', 'true') == 'true' then
+        exports["fiveguard"]:ExecuteServerEvent('AdminCore:server:RemoveVehicleFromDistance', PlayerPedId(), distance or 5.0)
+    else TriggerServerEvent('AdminCore:server:RemoveVehicleFromDistance', PlayerPedId(), distance or 5.0)
+    end
+
+end)
+
+RegisterCommand('cdump', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    local targetId = tonumber(args[1])
+
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    local playerDummy = ClonePed(PlayerPedId(), true, true, true)
+    local pos = GetEntityCoords(PlayerPedId())
+    SetEntityCoords(playerDummy, pos.x, pos.y, pos.z)
+end)
+
+
+RegisterCommand('toggleverify', function(source, args)
+    local firstname = args[1]
+    local lastname = args[2]
+
+    if v:GetPlayerAdmin() < 5 and v:GetPlayerModerator() < 2 then return v:noAccess(5) end
+
+    if string.len(table.concat(args, " ")) == 0 then return v:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, "Sử dụng: ~r~/toggleverify [firstname] [lastname]~w~ - Tắt V:Verify của người chơi.") end
+
+    local res = lib.callback.await('AdminCore:server:ToggleVerified', source, firstname, lastname)
+
+    if json.encode(res) ~= '[]' then
+        v:Notify(GetPlayerServerId(PlayerId()), 6000, res.type, res.title, res.content or '')
+    end
+end)
+
+RegisterCommand('c', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/c [nội dung]~w~ - Dùng để trò chuyện nội dung OOC với toàn STAFF.") end
+    ExecuteCommand(('staff %s'):format(table.concat(args, " ")))
+end)
+
+RegisterCommand('staff', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+
+    if v:GetPlayerAdmin() < 1 and v:GetPlayerModerator() < 1 then return v:Notify(playerId, 6000, 'error', 'Không có quyền hạn', 'Bạn không có quyền để sử dụng lệnh này.') end
+
+
+    if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/staff [nội dung]~w~ - Dùng để trò chuyện nội dung OOC với toàn STAFF.") end
+
+    TriggerServerEvent('AdminCore:server:SendSTAFFMessage', playerId, table.concat(args, " "))
+end)
+
+
+RegisterNetEvent('AdminCore:client:SendSTAFFMessage', function(message)
+    v:SendClientMessage(GetPlayerServerId(PlayerId()), 51, 204, 255, message) 
+end)
+
+function AccessCode()
+    local playerId = GetPlayerServerId(PlayerId())
+    local input = lib.inputDialog('Mã bảo mật', {
+        {type = 'input', password = true, label = 'Access Code?'}
+    })
+    if not input then return end
+    local response = lib.callback.await('AdminCore:server:CheckAccessCode', source, input[1])
+
+    if not response then
+        return v:Notify(playerId, 6000, 'error', 'Access Code không hợp lệ', 'Hệ thông đã gửi thông báo đến Nevada.')
+    end
+
+    if response[1].status == 1 then
+        return v:Notify(playerId, 6000, 'error', 'Access Code đã được sử dụng', 'Hệ thông đã gửi thông báo đến Nevada.')
+    end
+
+    return response, input[1]
+end
+
+RegisterCommand('createveh', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    local targetId = tonumber(args[1])
+
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    -- local response, code = AccessCode()
+
+    -- if response then
+        local input = lib.inputDialog('Create Your Vehicle', {
+            {type = 'input', label = 'Firstname', description = 'Firstname của nhân vật sẽ sở hữu phương tiện', required = true, min = 1, max = 16},
+            {type = 'input', label = 'Lastname', description = 'Lastname của nhân vật sẽ sở hữu phương tiện', required = true, min = 1, max = 16},
+            {type = 'input', label = 'Phương tiện', description = 'Tên model như: s14, skyline, mustang65, sultan, etc...', required = true, icon = 'car'},
+        })
+
+        if not input then return end
+
+        if GetVehicleModelValue(GetHashKey(input[3])) == 0 then
+            return v:Notify(playerId, 6000, 'error', 'Model không hợp lệ', 'Tên phương tiện không có trong dữ liệu máy chủ, hãy kiểm tra lại tên hoặc báo cho Developer.')
+        end
+
+        response = lib.callback.await('AdminCore:server:CreateVehicle', source, input, code)
+
+        if response == 'invalid_player' then
+            return v:Notify(playerId, 6000, 'error', 'Người chơi không hợp lệ', 'Hãy kiểm tra lại Firstname & Lastname của người chơi sở hữu phương tiện vì nó không có trong hệ thống máy chủ.')
+        end
+    -- end
+end)
+
+RegisterCommand('respawncar', function(source, args)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    local input = lib.inputDialog('Respawn Vehicles', {
+        {type = 'input', label = 'Biển số xe', required = true, icon = 'car'},
+    })
+
+    if not input then return end
+
+    local pCoords = GetEntityCoords(PlayerPedId())
+    local response = lib.callback.await('AdminCore:callback:RespawnCar', source, input[1], pCoords)
+
+    if response.code == 0 then
+        v:Notify(playerId, 10000, 'success', 'Thao tác thành công', 'Bạn đã dịch chuyển phương tiện %s về lại vị trí bạn đang đứng, hãy /v list và lấy nó ra.')
+    elseif response.code == 1 then
+        v:Notify(playerId, 6000, 'error', 'Biển số này không tồn tại trong dữ liệu')
+    else
+        return v:Notify(playerId, 6000, 'error', ('Có lỗi xảy ra (#%s)'):format(response.code))
+    end
+end)
+
+RegisterCommand('setallmoney', function(source)
+    local playerId = GetPlayerServerId(PlayerId())
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    local input = lib.inputDialog('Set Money to All Player', {
+        {type = 'input', label = 'Số tiền', required = true, icon = 'dollar'},
+    })
+    if not input then return end
+
+    local response, code = AccessCode()
+
+    if response then
+        local results = lib.callback.await('AdminCore:callback:SetAllMoney', source, input[1], code)
+        if results.code == 1 then
+            v:Notify(playerId, 10000, 'success', 'Set All Money', ('Có tổng %s nhân vật đã nhận được $%s.'):format(results.count, input[1]))
+        else
+            return v:Notify(playerId, 6000, 'error', ('Có lỗi xảy ra (#%s)'):format(response.code))
+        end
+    else
+        v:Notify(playerId, 6000, 'error', 'Access Code không hợp lệ.')
+    end
+end)
+
+-- Frame = 1409969679, -- model for frame dont touch
+--  Arms = -334789282, -- model for arms dont touch
+RegisterCommand('adobject', function(source, args)
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    local distance = tonumber(args[1])
+    local hash     = tonumber(args[2])
+
+    local object = lib.getNearbyObjects(GetEntityCoords(PlayerPedId()), distance)
+        
+    for i, v in pairs(object) do
+        if GetEntityModel(v.object) == hash then
+            DeleteObject(v.object)
+        end
+    end
+end)
+
+RegisterCommand('setped', function(source, args)
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    local player = lib.getNearbyPlayers(GetEntityCoords(PlayerPedId()), 10, true)
+    local PlayerList = {}
+    for i = 1, #player do
+        local pId = GetPlayerServerId(player[i].id)
+        local pName = Player(GetPlayerServerId(player[i].id)).state.playerName
+        table.insert(PlayerList, i, {value = pId, label = ('%s'):format(pName)})
+    end
+
+    local input = lib.inputDialog('Set Player Ped', {
+        {type = 'select',   label = 'Người mua', options = PlayerList},
+        {type = 'input', label = 'Ped Model'},
+      })
+    if not input then return end
+
+    if GetConvar('fiveguard_enable', 'true') == 'true' then
+        exports["fiveguard"]:ExecuteServerEvent('AdminCore:server:SetPlayerPed', input[1], input[2])
+    else TriggerServerEvent('AdminCore:server:SetPlayerPed', input[1], input[2])
+    end
+end)
+
+RegisterNetEvent('AdminCore:client:SetPlayerPed', function(model)
+    local pCoords = GetEntityCoords(PlayerPedId())
+    exports.spawnmanager:spawnPlayer({
+        x = pCoords.x,
+        y = pCoords.y,
+        z = pCoords.z,
+        heading = 177.48,
+        model = model,
+        skipFade = true
+    }, function()
+        SetPlayerModel(PlayerId(), model)
+        SetModelAsNoLongerNeeded(model)
+
+        SetPedAoBlobRendering(PlayerPedId(), true)
+        ResetEntityAlpha(PlayerPedId())
+        SetEntityCollision(PlayerPedId(), true)
+        FreezeEntityPosition(PlayerPedId(), false)
+        SetEntityInvincible(PlayerPedId(), false)
+
+        SetEntityCoords(PlayerPedId(), pCoords.x, pCoords.y, pCoords.z)
+        for i = 0, 19 do
+            SetPedFaceFeature(PlayerPedId(), i, 0)
+        end
+        -- Set Ped Head Overlay --
+        for i = 0, 12 do
+            SetPedHeadOverlay(PlayerPedId(), i, 0, 0)
+            SetPedHeadOverlayColor(PlayerPedId(), i, 0, 0, 0)
+        end
+
+        SetPedComponentVariation(PlayerPedId(), 2, 0, 0, 0)
+        SetPedHairColor(PlayerPedId(), 0, 0)
+
+        -- Set Ped Components / Accessories --
+        for i = 1, 13 do
+            SetPedPropIndex(PlayerPedId(), i, 0, 0, true)
+        end
+    end)
+end)
+
+RegisterCommand('fixmic', function(source, args)
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    local option = tonumber(args[1])
+
+    Wait(1000)
+    if option == 1 then
+        v:Notify(GetPlayerServerId(PlayerId()), 6000, 'success', 'Fixed Microphone', 'Set Player Talking Override to true')
+        MumbleSetActive(true)
+    else
+        v:Notify(GetPlayerServerId(PlayerId()), 6000, 'success', 'Fixed Microphone', 'Set Player Talking Override to false')
+        MumbleSetActive(false)
+    end
+end)
+
+
+RegisterCommand('randomname', function(source)
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+
+    if GetConvar('fiveguard_enable', 'true') == 'true' then
+        exports["fiveguard"]:ExecuteServerEvent('AdminCore:server:RandomName')
+    else TriggerServerEvent('AdminCore:server:RandomName')
+    end
+end)

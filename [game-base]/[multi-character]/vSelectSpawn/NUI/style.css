@@ -1,0 +1,253 @@
+body {
+    background-size: cover;
+    -webkit-user-select: none;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    cursor: context-menu;
+    /* animation: fadein 1s; */
+}
+
+.main-bg {
+    background-color: #32363cd7;
+    width: 639px;
+    height: 40.8%;
+    display: block;
+    margin: 0 auto;
+    /* padding: 10px 0; */
+}
+
+.main-bg p {
+    color: white;
+    font-family: Josefin Sans;
+    font-size: 16px;
+    text-align: center;
+    margin-left: -2%;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    margin: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #3a3a3a0c;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #141414a9;
+}
+
+.header {
+    background-color: #1a1c20;
+    background-size: 200% 200%;
+    background-position: 100% 100%;
+    margin: 16% auto 0;
+    width: 639px;
+    height: 35px;
+    animation: fade 10s ease infinite;
+    font-family: Josefin Sans;
+    color: #fff;
+    border-radius: 5px 5px 0 0;
+}
+
+.header p {
+    text-align: left;
+    padding: 10px;
+}
+
+.header p:before {
+    content: "\f3c5";
+    display: inline-block;
+    font-family: FontAwesome;
+    font-size: 14px;
+    padding-right: 10px;
+    padding-bottom: 6.5px;
+    padding-left: 4px;
+    vertical-align: middle;
+}
+
+.header div {
+    position: absolute;
+    top: 29.34%;
+    left: 31.8%;
+    font-size: 13px;
+    color: #727272dc;
+}
+
+.listmenu {
+    font-family: Josefin Sans;
+    background-color: #282b33;
+    color: #fff;
+    width: 639px;
+    height: 40.8%;
+    display: block;
+    margin: 0 auto;
+    border-top: 1px solid #838383;
+}
+
+.listmenu a {
+    display: inline-block;
+    text-align: center;
+    padding-top: 6px;
+    padding-bottom: 4px;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.listmenu a:hover {
+    color: #fff;
+}
+
+.active {
+    color: #fff;
+}
+
+.unactive {
+    color: #ffffff8e;
+}
+
+
+.content {
+    padding-bottom: 13px;
+    padding-left: 13px;
+    height: 300px;
+    min-height: 30px;
+    overflow-x: auto;
+    margin: auto;
+}
+
+.label {
+    display: inline-table;
+    width: 290px;
+    height: 150px;
+    margin: auto 0.65vh;
+    margin-top: 1.8vh;
+    border-radius: 3px;
+    filter: grayscale(100%);
+    opacity: 0.5;
+    text-shadow: rgba(0, 0, 0, 0.507) 0px 0 5px;
+}
+
+.label:hover {
+    transform: scale(1.04);
+    opacity: 1.0;
+    border: 1px solid #3ba2e7e7;
+    text-shadow: 0px 1px 2px black, 0px 0 1em black, 0px 0 0.2em black;
+    background: linear-gradient(#00000000, #3ba2e7e7);
+}
+
+.label p {
+    font-family: Arial;
+    text-align: left;
+    width: 90%;
+    margin: 10px auto;
+}
+
+.label-name:before {
+    content: "\f002";
+    display: inline-block;
+    font-family: FontAwesome;
+    padding-right: 10px;
+    padding-bottom: 5px;
+}
+
+.label-status:before {
+    content: "\f577";
+    display: inline-block;
+    font-family: FontAwesome;
+    padding-right: 10px;
+    padding-bottom: 5px;
+}
+
+
+.label span:after {
+    content: "\f044";
+    display: inline-block;
+    font-family: FontAwesome;
+    font-size: 10px;
+    padding-left: 5px;
+    padding-bottom: 3px;
+}
+
+.footer {
+    background-color: #1a1c20e0;
+    height: 25px;
+    text-align: right;
+    color: #fff;
+    padding: 10px;
+    margin: 0 auto;
+    border-radius: 0 0 5px 5px;
+    width: 619px;
+}
+
+.footer button {
+    font-family: Arial;
+    color: #fff;
+    font-weight: lighter;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    padding: 5px 15px;
+    text-align: center;
+}
+
+.buttonEntered {
+    background-color: #3ba2e7e7;
+}
+
+.buttonEntered:hover {
+    background-color: #348cc7e7;
+}
+
+.buttonSeconds {
+    background-color: rgba(245, 195, 87, 0.906);
+}
+
+.buttonSeconds:hover {
+    background-color: #c79e46e7;
+}
+
+.buttonRemove {
+    background-color: rgba(128, 48, 48, 0.906);
+}
+
+.buttonRemove:hover {
+    background-color: rgba(107, 40, 40, 0.906);
+}
+
+.buttonCancel {
+    background-color: #202020;
+}
+
+.buttonCancel:hover {
+    background-color: #0a0a0a;
+}
+
+hint {
+    width: 100%;
+    height: 10%;
+    display: block;
+    margin: 0 auto;
+    padding-top: 50px;
+    text-align: center;
+    font-family: 'Josefin Sans';
+    color: #fff;
+    text-shadow: 0px 0px 2px black, 0px 0 1em black, 0px 0 0.2em black;
+    position:absolute;
+    bottom: 2px;
+}
+
+@keyframes Fade {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadein {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

@@ -1,0 +1,157 @@
+.hud-tab-3 {
+    position: absolute;
+    top: 933px;
+    left: 310px;
+    display: flex;
+    padding-top: 4.2rem;
+}
+
+.vehicle {
+    padding-right: 2%;
+    background-color: rgb(27, 27, 27);
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    display: flex;
+}
+
+.vehicle name:before {
+    position: absolute;
+    color: #d1d1d1ea;
+    font-family: FontAwesome;
+    content: "\f1b9";
+    font-size: 15px;
+    padding: 0.4rem;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+    padding-left: 0.5rem;
+    width: 1rem;
+    background-color: rgb(27, 27, 27);
+}
+
+fuel icon {
+    /* color: #831919; */
+}
+
+fuel icon:before {
+    position: absolute;
+    /* color: #d32e2e; */
+    font-family: FontAwesome;
+    content: "\f52f";
+    font-size: 15px;
+    padding: 0.45rem;
+    padding-left: 0.45rem;
+    width: 1.1rem;
+}
+
+fuel bg {
+    background-color: rgb(27, 27, 27);
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    min-height: calc(10vh - 197px);
+}
+
+
+.fuel-value {
+    background-color: rgb(51, 51, 51);
+    height: 30px;
+    width: 5.5px;
+    position: absolute;
+    min-height: calc(10vh - 197px);
+}
+
+
+.seatbelt {
+    left: 2.2rem;
+    padding-right: 2%;
+    background-color: rgb(27, 27, 27);
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    display: flex;
+}
+
+seatbelt icon {
+    /* color: #831919; */
+}
+
+seatbelt icon:before {
+    position: absolute;
+    /* color: #d32e2e; */
+    font-family: FontAwesome;
+    content: "\f4fa";
+    font-size: 14px;
+    padding: 0.45rem;
+    padding-left: 0.45rem;
+    width: 1.1rem;
+}
+
+seatbelt bg {
+    background-color: rgb(27, 27, 27);
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    min-height: calc(10vh - 197px);
+}
+
+
+.speedo {
+    margin-left: 4.4rem;
+    padding-right: 2%;
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    display: flex;
+    
+}
+
+
+mph {
+    padding-right: 2%;
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    display: flex;
+    background-color: rgb(54, 54, 54);
+}
+
+.speedo mph:before {
+    position: absolute;
+    color: #d1d1d1ea;
+    font-family: Arial, Helvetica, sans-serif;
+    content: "MPH";
+    font-size: 10px;
+    width: 30px;
+    height: 30px;
+    padding-top: 0.55rem;
+    text-align: center;
+}
+
+mileage {
+    padding-right: 2%;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    background-color: rgb(54, 54, 54);
+}
+
+mileage bg {
+    padding-right: 2%;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    background-color: rgb(54, 54, 54);
+}
+
+.speedo mileage:before {
+    position: absolute;
+    color: #d1d1d1ea;
+    font-family: FontAwesome;
+    content: "\f624";
+    font-size: 15px;
+    width: 30px;
+    height: 30px;
+    padding-top: 0.45rem;
+    text-align: center;
+}

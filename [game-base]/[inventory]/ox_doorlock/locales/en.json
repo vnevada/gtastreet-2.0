@@ -1,0 +1,18 @@
+{
+  "unlocked_door": "Đã mở khóa cửa",
+  "locked_door": "Đã khóa cửa",
+  "lock_door": "[E] Lock door",
+  "unlock_door": "[E] Unlock door",
+  "door_lock": "Door lock",
+  "passcode": "Passcode",
+  "lockpick_broke": "Your lockpick broke",
+  "pick_lock": "Pick lock",
+  "add_lock": "Add doorlock",
+  "edit_lock": "Edit doorlock",
+  "remove_lock": "Remove doorlock",
+  "cannot_unlock": "Bạn không thể mở khóa cửa này",
+  "cannot_lock": "Bạn không thể khóa cửa này",
+  "create_modify_lock": "Create a doorlock, or modify an existing one",
+  "add_door_textui": "**Create new door**  \nInteract with [LMB]  \nCancel with [RMB]",
+  "command_closest": "Open UI directly to closest doorlock"
+}
