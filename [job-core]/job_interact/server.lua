@@ -1,0 +1,7 @@
+-- RegisterServerEvent('JobInteract:server:SendAmberAlert', function(icon, title, content)
+--     exports['lb-phone']:SendAmberAlert(source, {
+--         title = title, -- the title of the notification
+--         content = content, -- the description of the notification
+--         icon = icon, -- the icon of the notification (optional), "warning" or "danger"
+--     })
+-- end)

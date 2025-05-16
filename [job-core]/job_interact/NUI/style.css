@@ -1,0 +1,231 @@
+body {
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    -webkit-user-select: none; 
+    margin: 0;
+    padding: 0;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background-color: #3a3a3a0c;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #141414a9;
+}
+
+.container {
+    -webkit-animation: fadein 1s; /* Safari and Chrome */
+    cursor: context-menu;
+}
+
+.main {
+    background-color: #32363cc0;
+    border-left: 1.5px solid #32363cea;
+    border-bottom: 1.5px solid #32363cea;
+    border-right: 1.5px solid #32363cea;
+    width: 500px;
+    min-height: calc(10vh - 197px);
+    position: absolute;
+    margin-left: 37%;
+    margin-top: 0%;
+    /* border-radius: 0px 0px 5px 5px; */
+    border-radius: 0px 0px 5px 5px;
+    border-top: 1px solid #838383;
+}
+
+.main p {
+    margin-top: -5.5%;
+    margin-left: -2%;
+    color: white;
+    font-family: Josefin Sans;
+    font-size: 16px;
+    font-weight:normal;
+    text-align: center;
+}
+
+.header {
+    background-color: #1a1c20;
+    background-size: 200% 200%;
+    background-position: 100% 100%;  
+    margin-left: 37%;
+    margin-top: 16%;
+    width: 503px;
+    height: 35px;
+    animation: fade 10s ease infinite;
+    font-family: Josefin Sans;
+    color: #fff;
+    border-radius: 5px 5px 0px 0px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+
+    -webkit-animation: Fade 10s ease infinite;
+    -moz-animation: Fade 10s ease infinite;
+    animation: Fade 10s ease infinite;
+}
+
+.header p {
+    text-align: left;
+    padding-top: 10px;
+    padding-left: 10px;
+}
+
+.header p:before {
+    font-family: FontAwesome;
+    content: "\f0b1";
+    display: inline-block;
+    font-size:14px;
+    padding-right: 10px;
+    padding-bottom: 6.5px;
+    padding-left: 4px;
+    vertical-align: middle;
+}
+
+.header div {
+    position: absolute;
+    top: 29.34%;
+    left: 28.7%;
+    font-size:13px;
+    margin-left: 640px;
+    color:#727272dc;
+    font-family: FontAwesome;
+    content: "\f00d";
+    display: inline-block;
+    padding-right: 10px;
+    padding-bottom: 50px;
+    vertical-align: middle;
+}
+
+.header div:hover {
+    color:#633434dc;
+}
+
+.banner {
+    background-repeat: round;
+    background-image: url(images/LosSantosMap.png);
+    border: 1px solid #00000086;
+    margin: 12px;
+    border-radius: 3px;
+    height: 180px;
+}
+
+.title {
+    color: #fff;
+    top: 27%;
+    left: 50%;
+    font-family: Josefin Sans;
+    font-weight: bold;
+    text-align: center;
+    padding-top: 6vh;
+    font-size: 27px;
+    text-shadow: 0 0 5px rgb(0, 0, 0);
+}
+
+.description {
+    color: #4a8db4;
+    top: 34%;
+    left: 50%;
+    font-family: Josefin Sans;
+    font-weight: medium;
+    text-align: center;
+    padding-top: 1vh;
+    font-size: 18px;
+    text-shadow: 0 0 5px rgb(0, 0, 0);
+}
+
+.label {
+    border: 1px solid #000000c0;
+    background-color: #151516;
+    margin: 12px;
+    border-radius: 3px;
+}
+
+.label-text {
+    color:#fff;
+    font-family: Arial;
+    text-align: left;
+    font-weight: normal;
+    margin:13px;
+}
+
+.footer {
+    background-color: #1a1c20a4;
+    background-size: 200% 200%;
+    background-position: 100% 100%;  
+    height: 36px;
+    text-align: right;
+    color: #fff;
+    padding-right: 10px;
+    padding-top: 10px;
+    margin-right: -0.5px;
+    margin-left: -1px;
+    margin-bottom: -2px;
+    border-radius: 0px 0px 5px 5px;
+}
+
+.footer button {
+    font-family: Arial;
+    color: #fff;
+    font-weight: lighter;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    padding: 5px 15px;
+    text-align: center;
+}
+
+.buttonEntered {
+    background-color: #198ddbe7;
+}
+
+.buttonCancel {
+    background-color: #5e5e5ee7;
+}
+
+.buttonEntered:hover {
+    background-color: #2674a8e7;
+}
+
+.buttonCancel:hover {
+    background-color: #686868e7;
+    box-shadow: 5px #2674a8e7 inset;
+}
+
+@-webkit-keyframes Fade {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@-moz-keyframes Fade {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@keyframes Fade { 
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@keyframes fadein {
+    from {
+        opacity:0;
+    }
+    to {
+        opacity:1;
+    }
+}
+
+@-webkit-keyframes fadein { /* Safari and Chrome */
+    from {
+        opacity:0;
+    }
+    to {
+        opacity:1;
+    }
+}

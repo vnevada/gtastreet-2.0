@@ -1,0 +1,30 @@
+ESX.RegisterServerCallback('FishSell:server:GetData', function(source, cb, data)
+    local fishData = MySQL.query.await('SELECT * FROM fish_sellzone')
+    cb(fishData)
+end)
+
+ESX.RegisterServerCallback('FishSell:server:GetDataFromId', function(source, cb, id)
+    MySQL.Async.fetchAll('SELECT * FROM fish_sellzone WHERE id = ?', {tonumber(id)}, function(results)
+        cb(results)
+    end)
+end)
+
+RegisterServerEvent('FishSell:server:RemoveItem', function(playerId, item, count)
+    exports.ox_inventory:RemoveItem(playerId, item, count)
+end)
+
+ESX.RegisterServerCallback('FishSell:server:GetBoatItems', function(source, cb, plate)
+    local inventory = exports.ox_inventory:GetInventory('glove'..plate, false)
+    cb(inventory)
+end)
+
+RegisterServerEvent('FishSell:server:RemoteItemFromBoat', function(plate, item, count)
+    exports.ox_inventory:RemoveItem('glove'..plate, item, count)
+end)
+
+
+ESX.RegisterServerCallback('FishSell:server:GetSellZoneData', function(source, cb)
+    MySQL.Async.fetchAll('SELECT * FROM fish_sellzone', {}, function(results)
+        cb(results)
+    end)
+end)

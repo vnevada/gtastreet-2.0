@@ -1,0 +1,234 @@
+lib.callback.register('Trucker:callback:GetPlayerCrateCount', function(source)
+    local xPlayer = ESX.GetPlayerFromId(source)
+    if xPlayer then
+        local res = MySQL.query.await('SELECT trucker FROM users WHERE identifier = ?', {xPlayer.identifier})
+        res = json.decode(res[1].trucker)
+        return res.crateCount
+    end
+end)
+
+lib.callback.register('Trucker:callback:GetSupplies', function(source)
+    local response = MySQL.query.await('SELECT * FROM truck_supply')
+    return response
+end)
+
+lib.callback.register('Trucker:callback:GetDataSupplyFromId', function(source, id)
+    local response = MySQL.query.await('SELECT * FROM truck_supply WHERE id = ?', {id})
+    return response
+end)
+
+lib.callback.register('Trucker:callback:GetOrders', function(source)
+    local response = MySQL.query.await('SELECT * FROM truck_order')
+    return response
+end)
+
+lib.callback.register('Trucker:callback:GetDataOrderFromId', function(source, id)
+    local response = MySQL.query.await('SELECT * FROM truck_order WHERE id = ?', {id})
+    return response
+end)
+
+lib.callback.register('Trucker:callback:BackCrate', function(source, data)
+    local xPlayer = ESX.GetPlayerFromId(source)
+
+    if xPlayer then
+        local response = MySQL.query.await('SELECT * FROM truck_supply WHERE id = ?', {data.id})
+
+        while not response[1] do
+            response = MySQL.query.await('SELECT * FROM truck_supply WHERE id = ?', {data.id})
+            Wait(100)
+        end
+        response = response[1]
+
+        if response.stock then
+            MySQL.query.await('UPDATE truck_supply SET stock = ? WHERE id = ?', {response.stock + 1, data.id})
+            return {success = true}
+        end
+    end
+end)
+
+lib.callback.register('Trucker:callback:BuyCrate', function(source, data)
+    local xPlayer = ESX.GetPlayerFromId(source)
+
+    if xPlayer then
+        local response = MySQL.query.await('SELECT * FROM truck_supply WHERE id = ?', {data.id})
+
+        while not response[1] do
+            response = MySQL.query.await('SELECT * FROM truck_supply WHERE id = ?', {data.id})
+            Wait(100)
+        end
+        response = response[1]
+
+        if response.stock then
+            if response.stock < 1 then
+                return {success = false, type = 'error', title = 'Không thể mua thùng hàng', content = 'Nơi này không còn thùng hàng nào để bán cho bạn.'}
+            end
+            MySQL.query.await('UPDATE truck_supply SET stock = ? WHERE id = ?', {response.stock - 1, data.id})
+            return {success = true}
+        end
+    end
+end)
+
+lib.callback.register('Trucker:callback:SellCrate', function(source, data)
+    local xPlayer = source
+
+    if xPlayer then
+        local response = MySQL.query.await('SELECT * FROM truck_order WHERE id = ?', {data.id})
+        while not response[1] do
+            response = MySQL.query.await('SELECT * FROM truck_order WHERE id = ?', {data.id})
+            Wait(100)
+        end
+        response = response[1]
+        if response then
+            if response.stock < 1 then
+                return {success = false, type = 'error', title = 'Không thể bán thùng hàng', content = ('Nơi này không có yêu cầu thêm mặt hàng %s.'):format(response.items)}
+            end
+
+            MySQL.query.await('UPDATE truck_order SET stock = ? WHERE id = ?', {response.stock - 1, data.id})
+            return {success = true}
+        end
+    end
+end)
+
+
+lib.callback.register('Trucker:callback:SetOrderCoords', function(source, data)
+    local xPlayer = ESX.GetPlayerFromId(source) 
+    
+    if xPlayer then
+        MySQL.query.await('UPDATE truck_order SET posX = ?, posY = ?, posZ = ?, streetzone = ? WHERE id = ?', {data.coords.x, data.coords.y, data.coords.z, ('%s, %s'):format(data.street, data.zone), data.id})
+        return {success = true}
+    end
+end)
+
+lib.callback.register('Trucker:callback:UpdateOrderData', function(source, data)
+    local xPlayer = ESX.GetPlayerFromId(source) 
+    
+    if xPlayer then
+        local results = MySQL.query.await('SELECT * FROM truck_order WHERE id = ?', {data.id})
+
+        local name, price, items, stock = nil, nil, nil, nil
+    
+        if data.name == '' then name = results[1].name
+        else name = data.name end
+
+        if data.items == '' then items = results[1].items
+        else items = data.items end
+
+        if data.stock == nil then stock = results[1].stock
+        else stock = tonumber(data.stock) end
+
+        if data.price == nil then price = results[1].price
+        else price = data.price end
+
+        MySQL.query.await('UPDATE truck_order SET name = ?, price = ?, items = ?, stock = ? WHERE id = ?', {name, price, items, stock, data.id})
+
+        return { success = true, name = name, price = price, items = items, stock = stock }
+    end
+end)
+
+lib.callback.register('Trucker:callback:RemoveOrderData', function(source, id)
+    local xPlayer = ESX.GetPlayerFromId(source) 
+
+    local response = MySQL.query.await('SELECT * FROM truck_order WHERE id = ?', {id})
+
+    if xPlayer then
+        if response[1] then
+            MySQL.update('DELETE FROM truck_order WHERE id = ?', {id})
+            return {success = true}
+        end
+    end
+end)
+
+lib.callback.register('Trucker:callback:CreateData', function(source, type, coords)
+    local xPlayer = ESX.GetPlayerFromId(source) 
+
+    if xPlayer then
+        if type == 'order' then
+            MySQL.Async.insert('INSERT INTO truck_order (name, items, stock, price, streetzone, posX, posY, posZ) VALUES (@name, @items, @stock, @price, @streetzone, @posX, @posY, @posZ)', {
+                ['@name'] = tostring('Chưa thiết lập'),
+                ['@items'] = tostring('Chưa thiết lập'),
+                ['@stock'] = tostring(0),
+                ['@price'] = tonumber(999),
+                ['@streetzone'] = tostring('Chưa thiết lập'),
+                ['@posX'] = coords.x,
+                ['@posY'] = coords.y,
+                ['@posZ'] = coords.z,
+            },function(result)
+                return {success = true}
+            end)
+        else
+            MySQL.Async.insert('INSERT INTO truck_supply (name, items, stock, price, streetzone, posX, posY, posZ) VALUES (@name, @items, @stock, @price, @streetzone, @posX, @posY, @posZ)', {
+                ['@name'] = tostring('Chưa thiết lập'),
+                ['@items'] = tostring('Chưa thiết lập'),
+                ['@stock'] = tostring(0),
+                ['@price'] = tonumber(999),
+                ['@streetzone'] = tostring('Chưa thiết lập'),
+                ['@posX'] = coords.x,
+                ['@posY'] = coords.x,
+                ['@posZ'] = coords.x,
+            },function(result)
+                return {success = true}
+            end)
+        end
+    end
+end)
+
+lib.callback.register('Trucker:callback:SetSupplyCoords', function(source, data)
+    local xPlayer = ESX.GetPlayerFromId(source) 
+    
+    if xPlayer then
+        MySQL.query.await('UPDATE truck_supply SET posX = ?, posY = ?, posZ = ?, streetzone = ? WHERE id = ?', {data.coords.x, data.coords.y, data.coords.z, ('%s, %s'):format(data.street, data.zone), data.id})
+        return {success = true}
+    end
+end)
+
+lib.callback.register('Trucker:callback:UpdateSupplyData', function(source, data)
+    local xPlayer = ESX.GetPlayerFromId(source) 
+    
+    if xPlayer then
+        local results = MySQL.query.await('SELECT * FROM truck_supply WHERE id = ?', {data.id})
+
+        local name, price, items, stock = nil, nil, nil, nil
+    
+        if data.name == '' then name = results[1].name
+        else name = data.name end
+
+        if data.items == '' then items = results[1].items
+        else items = data.items end
+
+        if data.stock == nil then stock = results[1].stock
+        else stock = tonumber(data.stock) end
+
+        if data.price == nil then price = results[1].price
+        else price = data.price end
+
+        MySQL.query.await('UPDATE truck_supply SET name = ?, price = ?, items = ?, stock = ? WHERE id = ?', {name, price, items, stock, data.id})
+
+        return { success = true, name = name, price = price, items = items, stock = stock }
+    end
+end)
+
+lib.callback.register('Trucker:callback:RemoveSupplyData', function(source, id)
+    local xPlayer = ESX.GetPlayerFromId(source)
+
+    local response = MySQL.query.await('SELECT * FROM truck_supply WHERE id = ?', {id})
+
+    if xPlayer then
+        if response[1] then
+            MySQL.update('DELETE FROM truck_supply WHERE id = ?', {id})
+            return {success = true}
+        end
+    end
+end)
+
+lib.callback.register('Trucker:callback:SetEntityStateBag', function(source, entity, statebag, data)
+    local xPlayer = ESX.GetPlayerFromId(source)
+
+    if xPlayer then
+        entity = NetworkGetEntityFromNetworkId(entity)
+        if DoesEntityExist(entity) then
+            Entity(entity).state:set(statebag, data, true)
+            return {success = true}
+        end
+    end
+    return {success = false}
+end)

@@ -1,0 +1,12 @@
+local fishingBlip
+Citizen.CreateThread(function()
+    fishingBlip = AddBlipForCoord(vector3(-1751.459839, -1132.046997, 13.096245))
+    SetBlipSprite(fishingBlip, 317)
+    SetBlipDisplay(fishingBlip, 4)
+    SetBlipScale(fishingBlip, 0.8)
+    SetBlipColour(fishingBlip, 5)
+    SetBlipAsShortRange(fishingBlip, true)
+    BeginTextCommandSetBlipName("STRING")
+    AddTextComponentString("~y~Fishing")
+    EndTextCommandSetBlipName(fishingBlip)
+end)
