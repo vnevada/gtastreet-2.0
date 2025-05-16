@@ -1,0 +1,826 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+
+*,
+*::after,
+*::before {
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Rubik, sans-serif;
+    color: white;
+}
+
+body,html {
+    overflow:hidden;
+}
+
+$background: #21222C;
+
+.wrapper.centered {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#typinggame {
+
+    .error {
+        color: rgba(rgb(255, 92, 92), .8);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .success {
+        color: rgba(rgb(75, 207, 75), .8);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+
+    @for $i from 1 through 6 {
+        h#{$i} {
+            font-size: 2.35vh - (0.25 * $i);
+        }
+    }
+
+    p {
+        font-size: 1.5vh;
+        color: rgba(white, .5);
+        font-weight: 400;
+    }
+
+    .container {
+        width: 70vh;
+        background-color: $background;
+        border-radius: 10px;
+        padding: 2vh;
+        position: relative;
+        overflow: hidden;
+
+        .modal {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(rgb(23, 23, 23), .7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+
+            p {
+                color: rgba(white, .7);
+                text-shadow: 0 4px 10px rgba(black, .5);
+            }
+        }
+
+        .header {
+            svg {
+                font-size: 3vh;
+                fill: rgba(white, .5);
+            }
+        }
+    }
+
+    .timer {
+        margin-top: 2vh;
+        width: 100%;
+        height: 1vh;
+        background-color: rgba(white, .1);
+        overflow: hidden;
+        border-radius: 9999px;
+
+        .inside {
+            width: 50%;
+            height: 100%;
+            background-color: rgb(75, 207, 75);
+            box-shadow: 9px 0 10px rgba(rgb(75, 207, 75), .5);
+        }
+    }
+
+    .keys {
+        margin-top: 2vh;
+        display: grid;
+        gap: 1vh;
+        grid-template-columns: repeat(6, 1fr);
+
+        .key {
+            background-color: rgba(black, .2);
+            border: 1px solid rgba(white, .1);
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(black, .5);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            h1 {
+                font-size: 4vh;
+            }
+
+            &.pressed {
+                border: 1px solid rgba(rgb(92, 255, 92), .3);
+            }
+
+            &.failed {
+                border: 1px solid rgba(rgb(255, 92, 92), .5);
+
+            }
+        }
+    }
+
+    .flex-row {
+        display: flex;
+        gap: .5vh;
+        align-items: center;
+    }
+}
+
+#combinationlock {
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+
+    @keyframes combinationShake {
+        0% {
+            translate: 0.5px 0.5px;
+        }
+
+        10% {
+            translate: -0.5px -1px;
+        }
+
+        20% {
+            translate: -1.5px 0px;
+        }
+
+        30% {
+            translate: 1.5px 1px;
+        }
+
+        40% {
+            translate: 0.5px -0.5px;
+        }
+
+        50% {
+            translate: -0.5px 1px;
+        }
+
+        60% {
+            translate: -1.5px 0.5px;
+        }
+
+        70% {
+            translate: 1.5px 0.5px;
+        }
+
+        80% {
+            translate: -0.5px -0.5px;
+        }
+
+        90% {
+            translate: 0.5px 1px;
+        }
+
+        100% {
+            translate: 0.5px -1px;
+        }
+
+    }
+
+    .shake {
+        animation: combinationShake 0.5s infinite;
+    }
+
+    .error {
+        color: rgba(rgb(255, 92, 92), .8);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .success {
+        color: rgba(rgb(75, 207, 75), .8);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+
+    @for $i from 1 through 6 {
+        h#{$i} {
+            font-size: 2.35vh - (0.25 * $i);
+        }
+    }
+
+    p {
+        font-size: 1.5vh;
+        color: rgba(white, .5);
+        font-weight: 400;
+    }
+
+
+    .circle {
+        height: 30vh;
+    }
+
+    .arrow {
+        position: absolute;
+        z-index: 100;
+        rotate: 180deg;
+        top: -2.5%;
+        left: 50%;
+        translate: -50% -50%;
+        aspect-ratio: 1;
+        fill: white;
+        rotate: 90deg;
+        filter: drop-shadow(0 4px 10px rgba($background, .5));
+
+        &.left {
+            top: 45%;
+            left: -20%;
+            rotate: 180deg;
+        }
+
+        &.right {
+            top: 45%;
+            left: 120%;
+            rotate: 0deg;
+        }
+    }
+
+
+    .flex-row {
+        display: flex;
+        gap: .5vh;
+        align-items: center;
+    }
+
+    .locks {
+        display: flex;
+        justify-content: center;
+        gap: 1vh;
+        margin-top: 1vh;
+
+        .lock {
+            width: 3.5vh;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 2px solid white;
+            transition: background-color 250ms;
+
+            &.cracked {
+                background-color: white;
+            }
+        }
+    }
+}
+
+#lock {
+
+    $lockSize: 300px;
+    width: $lockSize;
+    height: $lockSize;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    background-color: rgba(black, .4);
+    border-radius: 50%;
+
+    .circle {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: $lockSize - 28px;
+        height: $lockSize - 28px;
+        margin-top: 2.5px;
+    }
+
+    .keyArea {
+        position: absolute;
+        left: 50%;
+        top: 11px;
+        translate: -50% 0;
+
+        width: 76px;
+        height: 24px;
+    }
+
+    .key {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        background: rgba(white, .4);
+        height: 192px;
+        width: 50px;
+        margin-left: 10px;
+        clip-path: path("M1 1H19.4509L19.2312 75.4452L39 87.635V141.619L19.2312 143.36L18.7919 165.563L39 176.011V193.426H1.21965L1 120.722H19.6705V99.8249L1.21965 87.4174L1 1Z");
+        display: flex;
+
+        .bar,
+        .indicator {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            background: white;
+        }
+
+        .bar {
+            z-index: 100;
+        }
+
+        .indicator {
+            z-index: 99;
+            background-color: #57E06B;
+        }
+    }
+
+    .pick {
+        width: 10px;
+        height: $lockSize / 2;
+        position: absolute;
+        top: 50%;
+        translate: 0 -100%;
+        left: 50%;
+        transform-origin: bottom;
+        rotate: 180deg;
+        margin-left: -2px;
+        z-index: 999;
+
+        svg {
+            height: 25px;
+            margin-top: 10px;
+        }
+    }
+}
+
+#angledlockpick {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+
+    @keyframes littleShake {
+        0% {
+            transform: translate(0.5px, 0.5px);
+        }
+
+        10% {
+            transform: translate(-0.5px, -1px);
+        }
+
+        20% {
+            transform: translate(-1.5px, 0px);
+        }
+
+        30% {
+            transform: translate(1.5px, 1px);
+        }
+
+        40% {
+            transform: translate(0.5px, -0.5px);
+        }
+
+        50% {
+            transform: translate(-0.5px, 1px);
+        }
+
+        60% {
+            transform: translate(-1.5px, 0.5px);
+        }
+
+        70% {
+            transform: translate(1.5px, 0.5px);
+        }
+
+        80% {
+            transform: translate(-0.5px, -0.5px);
+        }
+
+        90% {
+            transform: translate(0.5px, 1px);
+        }
+
+        100% {
+            transform: translate(0.5px, -1px);
+        }
+
+    }
+
+    .lock {
+        width: 200px;
+        height: 200px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        border: 5px solid rgba(white, .5);
+        border-radius: 50%;
+
+        &.shake {
+            animation: littleShake 0.5s infinite;
+        }
+    }
+
+    .pick {
+        width: 4px;
+        height: 100px;
+        background-color: white;
+        position: absolute;
+        top: 50%;
+        translate: 0 -100%;
+        left: 50%;
+        transform-origin: bottom;
+        rotate: 180deg;
+        margin-left: -2px;
+
+        .caret {
+            position: absolute;
+            color: white;
+
+            &.right {
+                left: 5px;
+            }
+
+            &.left {
+                right: 5px;
+            }
+        }
+    }
+
+    .locks {
+        width: 100%;
+        position: absolute;
+        top: calc(100% + 2rem);
+        display: flex;
+        gap: .5rem;
+        justify-content: center;
+
+        .indicatorLock {
+            height: 40px;
+            width: 15px;
+            outline: 2px solid white;
+            border-radius: 10px;
+
+            &.cracked {
+                background-color: white;
+            }
+        }
+    }
+}
+
+#timedAction {
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+
+    .locks {
+        position: absolute;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 1vh;
+        bottom: -5vh;
+    }
+
+    &>svg {
+        position: absolute;
+
+        &.circle {
+            path {
+                fill: rgba($background, .5);
+            }
+        }
+
+        &.area {
+            path {
+                fill: $background;
+            }
+
+        }
+
+        &.area,
+        &.pick {
+            left: 50%;
+            translate: -50% 0;
+            rotate: 146deg;
+        }
+
+    }
+}
+
+#quicktimeEvent {
+    .key {
+        width: 20vh;
+        height: 20vh;
+        background-color: $background;
+        border: 1px solid rgba(white, .1);
+        border-radius: 5px;
+        box-shadow: 0 4px 10px rgba(black, .5);
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        h1 {
+            text-transform: uppercase;
+            font-size: 4vh;
+        }
+
+        position:relative;
+
+        .timer {
+            top: calc(100% + 1vh);
+            position: absolute;
+            width: 100%;
+            height: 2vh;
+            background-color: rgba(black, .5);
+            border-radius: 5px;
+            overflow: hidden;
+
+            .inside {
+                width: 50%;
+                height: 100%;
+                background-color: rgb(75, 207, 75);
+                box-shadow: 9px 0 10px rgba(rgb(75, 207, 75), .5);
+            }
+        }
+    }
+}
+
+#buttonMashing {
+    flex-direction: column;
+    gap: 1vh;
+
+    * {
+        color: $background;
+    }
+
+    .key {
+        background-color: white;
+        font-size: 1.5vh;
+        font-weight: bold;
+        padding: 1vh 2vh;
+        border-radius: 5px;
+        border-bottom: 5px solid rgba(black, .5);
+        color: $background;
+    }
+
+    .bar {
+        width: 30%;
+        height: 3vh;
+        background-color: $background;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(black, .5);
+        position: relative;
+        overflow: hidden;
+
+        .inside {
+            width: 50%;
+            height: 100%;
+            background-color: rgb(75, 207, 75);
+            box-shadow: 9px 0 10px rgba(rgb(75, 207, 75), .5);
+        }
+    }
+
+}
+
+#timedButton {
+    .status {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        p {
+            font-size: 1.75vh;
+            opacity: .5;
+        }
+    }
+
+    .container {
+        width: 60vh;
+        height: 70vh;
+        border-radius: 10px;
+        background-color: $background;
+        position: relative;
+    }
+
+    .area {
+        width: 100%;
+        height: 10vh;
+        background-color: rgba(rgb(255, 111, 111), .2);
+    }
+
+    .header {
+        padding: 2vh;
+
+        p {
+            font-size: 1.75vh;
+            opacity: .5;
+        }
+
+    }
+
+    .key {
+        position: absolute;
+        bottom: 0;
+        margin-inline: 3vh;
+        font-size: 5vh;
+        line-height: .8;
+
+        &.pressable {
+            color: green;
+        }
+    }
+
+    h2 {
+        font-size: 2.5vh;
+    }
+
+    @keyframes colorBlink {
+        0% {
+            color: rgba(rgb(255, 111, 111), .2);
+        }
+
+        50% {
+            color: rgba(rgb(255, 111, 111), .5);
+        }
+
+        100% {
+            color: rgba(rgb(255, 111, 111), .2);
+        }
+    }
+
+    .blink {
+        animation: colorBlink 1s infinite;
+    }
+}
+
+#circleClick {
+    .circle {
+        position: absolute;
+        width: 10vh;
+        height: 10vh;
+        border-radius: 50%;
+        background-color: white;
+        box-shadow: 0 4px 10px rgba(black, .5);
+    }
+
+
+    .score {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        h1 {
+            font-size: 3vh;
+            color: black;
+        }
+    }
+}
+
+#memoryGame {
+    .board {
+        aspect-ratio: 1;
+        height: 70vh;
+        border-radius: 10px;
+        background-color: $background;
+        gap: 1vh;
+        padding: 5vh;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        .button {
+            aspect-ratio: 1;
+            background-color: rgba(129, 255, 133, .5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3vh;
+            color: $background;
+            box-shadow: 0 4px 10px rgba(black, .5);
+
+            &.preview {
+                background-color: rgb(129, 255, 133);
+            }
+        }
+    }
+}
+
+#timedBar {
+    .bar {
+        background-color: $background;
+        height: 2vh;
+        width: 50vh;
+        border-radius: 10px;
+        position: relative;
+
+        .area {
+            background-color: white;
+            height: 3vh;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            width: 5vh;
+            box-shadow: 0 4px 10px rgba(black, .5);
+        }
+
+        .key {
+            width: 1vh;
+            height: 3.5vh;
+            background-color: rgb(255, 113, 52);
+            box-shadow: 0 0 10px rgba(rgb(255, 113, 52), .5);
+            position: absolute;
+            top: 50%;
+            left: 1%;
+            translate: -50% -50%;
+            z-index: 9999;
+        }
+    }
+}
+
+#multipleLockpick {
+    flex-direction: column;
+
+    h1 {
+        font-size: 2vh;
+        margin-top: 5vh;
+
+        span.key {
+            background-color: white;
+            font-size: 1.5vh;
+            font-weight: bold;
+            padding: .5vh 1vh;
+            margin-inline: .5vh;
+            border-radius: 5px;
+            border-bottom: 5px solid rgba(black, .5);
+            color: $background;
+        }
+    }
+
+    & > div {
+        display:flex;
+        flex-direction: column;
+        align-items:center;
+    }
+
+    .container {
+        width:fit-content;
+        padding: 1vh;
+        height: 25vh;
+        border: 2vh solid white;
+        border-bottom: none;
+        border-radius: 5px;
+        display: grid;
+        gap: 1vh;
+
+        .cell {
+            width:3vh;
+            height: 100%;
+            position:relative;
+
+            &:nth-of-type(even) {
+                background-color: white;
+            }
+
+            &:nth-of-type(odd) {
+                background-color: rgba(white, .2);
+
+                .key {
+                    position: absolute;
+                    background-color: white;
+                    border-radius: 5px;
+                    height: 5vh;
+                    width: 100%;
+                    top:21vh;
+                    translate: 0 -100%;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="scripts/script.js"></script>
+    <title>2na_lockpick</title>
+  </head>
+  <body>
+    <div style="display: none" class="container">
+      <div class="background">
+        <div class="background-lights">
+         
+        </div>
+      </div>
+
+      <div class="wrapper">
+        <div class="instructions">
+          <div class="instruction">
+            <img src="images/icons/mouse.svg" alt="Mouse" /> Nhấp chuột trái vào
+            để xoay
+          </div>
+          <div class="instruction-seperator">
+            <hr />
+            <span
+              style="
+                color: #1da5df;
+                text-shadow: 0 0 40px #1da5df;
+                font-weight: bold;
+              "
+              >hoặc</span
+            >
+          </div>
+          <div class="instruction">
+            <div class="key-icons">
+              <div class="key-icon">W</div>
+              <div class="key-icon">S</div>
+            </div>
+            để xoay
+          </div>
+          <div class="instruction-seperator">
+            <hr />
+            <span
+              style="
+                color: #1da5df;
+                text-shadow: 0 0 40px #1da5df;
+                font-weight: bold;
+              "
+              >và</span
+            >
+          </div>
+          <div class="instruction">
+            <div class="key-icons">
+              <div class="key-icon">ENTER&nbsp;</div>
+            </div>
+            Để tiến hành Break
+          </div>
+        </div>
+
+        <div class="lockpick">
+          <div
+            class="lockpick-outer"
+            onmouseenter="updateRedzoneState(true)"
+            onmouseleave="updateRedzoneState(false)"
+          >
+            <div id="lockpick-handle" class="lockpick-handle"></div>
+          </div>
+          <div class="lockpick-inner">
+            <div class="lock-icon">
+              <div class="lock-icon-top"></div>
+              <div class="lock-icon-bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stages"></div>
+      </div>
+    </div>
+  </body>
+</html>

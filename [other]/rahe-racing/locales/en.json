@@ -1,0 +1,311 @@
+{
+  "label_race_start_track_type_sprint": "Chạy nhanh",
+  "label_race_start_track_type_circuit":  "Đường vòng",
+  "label_race_start_checkpoints": "điểm",
+  "label_race_start_lap_amount_singular":  "vòng",
+  "label_race_start_lap_amount_plural":  "vòng",
+  "label_race_start_competition": "~r~CUỘC THI",
+  "label_race_start_participation_fee": "Phí tham gia",
+  "label_race_start_vehicle_class": "Loại phương tiện",
+  "label_race_start_starts": "Cuộc đua bắt đầu trong",
+  "label_race_start_start_time": " giây",
+  "label_race_start_press": "Nhấn",
+  "label_join_button": "E",
+  "label_race_start_press_to_join": "để tham gia",
+  "label_race_start_waiting": "Đang chờ bắt đầu...",
+
+  "label_track_creation_point": "Point",
+  "label_track_creation_object": "Object",
+
+  "text_track_preview_race_start": "Bắt đầu",
+  "text_track_preview_race_finish": "Kết thúc",
+
+  "notification_chat_race_end": "Cuộc đua bạn tham gia đã kết thúc!",
+  "notification_chat_race_end_competition_participants": "Cuộc thi không thể bắt đầu vì không đủ số người tham gia tối thiểu.",
+
+  "notification_tablet_minimum_laps_required": "Khi cố gắng bắt đầu một cuộc đua đường vòng, số vòng tối thiểu phải là ít nhất hai.",
+  "notification_tablet_negative_participation_fee": "Phí tham gia không được âm.",
+  "notification_tablet_competition_class": "Khi bắt đầu một cuộc thi, phải chọn loại.",
+  "notification_tablet_race_starting": "Cuộc đua mới được tạo, bắt đầu trong %d giây.",
+
+  "notification_tablet_error_track_points": "Để tạo một đường đua mới, bạn phải đặt ít nhất ba điểm.",
+  "notification_tablet_error_track_name_length": "Tên đường đua phải từ 5 - 40 ký tự.",
+  "notification_tablet_error_track_desc_length": "Mô tả đường đua phải từ 10 - 50 ký tự.",
+  "notification_tablet_error_track_invalid_start": "Thời gian bắt đầu tối thiểu từ bây giờ phải ít nhất %s phút.",
+  "notification_tablet_error_type_missing": "Để tạo đường đua, bạn phải chọn loại.",
+  "notification_tablet_info_track_created": "Đường đua mới '%s' đã được tạo thành công.",
+  "notification_tablet_info_track_verified": "Đường đua '%s' hiện đã được xác minh cho trình tạo cuộc thi tự động.",
+  "notification_tablet_info_track_de_verified": "Đường đua '%s' đã bị hủy xác minh.",
+  "notification_tablet_info_track_favorited": "Đường đua '%s' hiện đã được đánh dấu yêu thích.",
+  "notification_tablet_info_track_unfavorited": "Đường đua '%s' đã bị hủy đánh dấu yêu thích.",
+
+  "notification_tablet_info_color_changed": "Màu sắc đã được thay đổi thành công.",
+  "notification_tablet_error_no_vehicle_for_class": "Bạn phải ở trong một phương tiện để xác định loại phương tiện.",
+  "notification_tablet_info_vehicle_class": "Phương tiện hiện tại của bạn thuộc loại '%s'.",
+
+  "time_weeks_singular": "tuần",
+  "time_weeks_plural": "tuần",
+
+  "time_days_singular": "ngày",
+  "time_days_plural": "ngày",
+
+  "time_hours_singular": "giờ",
+  "time_hours_plural": "giờ",
+
+  "text_chat_notification_join_not_allowed": "Bạn không được phép tham gia cuộc đua.",
+  "text_chat_notification_finished_race": "Cuộc đua kết thúc, bạn kiếm được $%d cho vị trí kết thúc của mình.",
+  "text_chat_notification_finished_race_as_winner": "Bạn là người chiến thắng cuộc đua và kiếm được $%d!",
+  "text_chat_notification_not_enough_money": "Bạn không đủ tiền để tham gia cuộc đua!",
+  "text_chat_notification_wrong_class": "Bạn không có phương tiện thuộc loại yêu cầu để tham gia cuộc đua!",
+  "text_chat_notification_not_identifier": "Bạn chưa xác định danh tính trong máy tính bảng đua xe!",
+  "text_chat_notification_countdown_started": "Đếm ngược đã bắt đầu, không thể tham gia cuộc đua.",
+  "text_chat_notification_track_creation_vehicle": "Tạo đường đua chỉ có thể khi đang ở trong phương tiện!",
+  "text_chat_notification_phasing_end": "Giai đoạn đang kết thúc!",
+  "text_chat_notification_you_finished": "Bạn đã hoàn thành [%s]",
+  "text_chat_notification_other_finished": "%s đã hoàn thành [%s]",
+  "text_tablet_event_competition_won": "Người chiến thắng cuộc thi trên đường đua '%s'",
+  "text_tablet_event_new_rating_tier": "Đạt mức xếp hạng mới (%s)",
+  "text_tablet_event_new_track": "Đã tạo đường đua mới '%s'",
+  
+  "text_tablet_deleted_track_title": "ĐƯỜNG ĐUA ĐÃ BỊ XÓA",
+  "text_tablet_deleted_track_description": "Đường đua bị xóa bởi người tạo.",
+  "text_tablet_time_ago": "trước",
+  
+  "text_profile_default_name": "Người lái xe %s",
+  
+  "text_tablet_driver_level_1": "Cruiser",
+  "text_tablet_driver_level_1400": "Rookie",
+  "text_tablet_driver_level_1500": "Driver",
+  "text_tablet_driver_level_1600": "Racer",
+  "text_tablet_driver_level_1700": "Host",
+  "text_tablet_driver_level_1850": "Alien",
+  "text_tablet_driver_level_2000": "Superstar",
+  "text_tablet_driver_level_2100": "God Tier",
+  
+  "notification_tablet_error_name_length": "Độ dài tên phải từ 3 - 15 ký tự.",
+  "notification_tablet_error_picture_format": "Định dạng URL nhập vào không được phép. Nhấp vào nút 'Tải lên' để truy cập trang web tải lên hình ảnh được đề xuất của chúng tôi.",
+  
+  "notification_tablet_info_name_changed": "Tên đã được thay đổi thành công.",
+  "notification_tablet_info_picture_changed": "Ảnh hồ sơ đã được thay đổi thành công.",
+  "notification_tablet_info_track_preview": "Xem trước đường đua được đánh dấu trên GPS của bạn trong 20 giây.",
+  "notification_tablet_info_track_start_point": "Điểm xuất phát đường đua đã được đánh dấu trên GPS của bạn.",
+  "notification_tablet_info_track_deleted": "Đường đua '%s' đã bị xóa.",
+  
+  "notification_tablet_competition_starting": "Cuộc thi đã được tạo, bắt đầu trong %d phút từ bây giờ.",
+  "notification_tablet_competition_not_enough_money": "Bạn không đủ tiền ($%s) để đặt giải thưởng.",
+  "notification_tablet_competition_no_result": "Cuộc thi không thể được tạo. Đường đua '%s' không có kết quả của lớp '%s' (để tính thời gian DNF).",
+  "notification_tablet_competition_invalid_lap_amount": "Đường đua '%s' có số vòng không hợp lệ. Số vòng phải từ %d-%d.",
+  "notification_tablet_competition_not_verified": "Cuộc thi không thể được tạo. Đường đua '%s' chưa được xác minh.",
+  
+  "notification_discord_competition_title": "Các cuộc thi mới do %s tạo ra!",
+  "notification_discord_competition_title_error": "Không thể tạo cuộc thi!",
+  "notification_discord_competition_description": "Hệ thống đua xe",
+  "notification_discord_competition_description_error": "Hệ thống không có đủ kết quả để tạo cuộc thi. Vui lòng truy cập trang tài liệu của chúng tôi để được trợ giúp: https://docs.rahe.dev/",
+  "notification_discord_competition_class": "class",
+  
+  "track_creation_title": "GHI LẠI ĐƯỜNG ĐUA",
+  
+  "track_creation_point_placement": "Đặt điểm",
+  "track_creation_object_placement": "Đặt đối tượng",
+  "track_creation_object_distance": "Khoảng cách đối tượng",
+  "track_creation_object_rotation": "Xoay đối tượng",
+  "track_creation_object_change": "Thay đổi đối tượng",
+  "track_creation_object_deletion": "Xóa",
+
+  "race_position": "Vị trí",
+  "race_lap": "Vòng",
+  "race_cp": "Điểm",
+  "race_time": "Thời gian",
+  
+  "race_current_lap": "Vòng hiện tại",
+  "race_best_lap": "Vòng tốt nhất",
+  "race_total_time": "Tổng thời gian",
+  
+  "general_header_home": "Trang chủ",
+  "general_header_tracks": "Đường đua",
+  "general_header_races": "Cuộc đua",
+  "general_header_leaderboard": "Bảng xếp hạng",
+  "general_header_profile": "Hồ sơ người dùng",
+  "general_header_leave": "Rời khỏi cuộc đua",
+
+
+  "home_tab_competitions": "Cuộc thi",
+  "home_tab_competitions_day": "Cuộc thi hàng ngày vào lúc 19:00!",
+  
+  "home_tab_welcome_text": "Chào mừng,",
+  "home_tab_summary_first": "Bạn đã tham gia cuộc thi lần cuối",
+  "home_tab_summary_second": "ngày",
+  "home_tab_summary_third": "trước, nơi bạn đạt vị trí",
+  "home_tab_summary_fourth": "",
+  "home_tab_summary_fifth": "Tổng cộng bạn đã tham gia",
+  "home_tab_summary_sixth": "lần",
+  "home_tab_summary_seventh": "và đạt được xếp hạng",
+  
+  "home_tab_events_header": "Sự kiện gần đây",
+  "home_tab_events_none": "Không có sự kiện nào để hiển thị.",
+  "home_tab_event_hours_ago": "giờ trước",
+  "home_tab_event_rating": "Xếp hạng ",
+
+
+  "tracks_tab_tracks": "Đường đua",
+  "tracks_tab_personal_tracks": "Cá nhân",
+  "tracks_tab_favorite_tracks": "Yêu thích",
+  "tracks_tab_verified_tracks": "Đã xác minh",
+  "tracks_tab_found_tracks": "Đã tìm thấy",
+  "tracks_tab_found_tracks_amount": "đường đua",
+  "tracks_tab_search_track": "Tên đường đua / người tạo..",
+  
+  "tracks_tab_track_information": "Thông tin đường đua",
+  "tracks_tab_new_race": "Cuộc đua mới",
+  "tracks_tab_legendary_tag": "Huyền thoại",
+  "tracks_tab_new_tag": "Mới",
+  "tracks_tab_popular_tag": "Phổ biến",
+  
+  "tracks_tab_details_track_information": "Thông tin đường đua",
+  "tracks_tab_details_points": "điểm",
+  "tracks_tab_details_objects": "đối tượng",
+  "tracks_tab_details_sprint": "Chạy nhanh",
+  "tracks_tab_details_circuit": "Vòng cua",
+  
+  "tracks_tab_details_times_driven": "Số lần đã lái",
+  "tracks_tab_details_finish_percentage": "Phần trăm hoàn thành",
+  "tracks_tab_details_people_finished": "Người đã lái",
+  
+  "tracks_tab_details_filter_best_results": "Kết quả tốt nhất của đường đua",
+  "tracks_tab_details_filter_all": "TẤT CẢ",
+  
+  "tracks_tab_details_deletion_modal_title": "Cảnh báo",
+  "tracks_tab_details_deletion_modal_description": "Bạn có chắc chắn muốn xóa đường đua này?",
+  "tracks_tab_details_deletion_modal_confirm": "Xóa",
+  "tracks_tab_details_deletion_modal_cancel": "Hủy",
+  
+  "tracks_tab_details_configuration_modal_title": "Cấu hình",
+  "tracks_tab_details_configuration_modal_description": "Chọn các thông số mong muốn cho đường đua.",
+  "tracks_tab_details_configuration_modal_laps": "Số lượng vòng",
+  "tracks_tab_details_configuration_modal_confirm": "Lưu",
+  "tracks_tab_details_configuration_modal_cancel": "Hủy",
+  
+  "tracks_tab_new_page_header": "Tạo đường đua mới",
+  "tracks_tab_new_info_header": "1. Thông tin đường đua",
+  "tracks_tab_new_info_description": "Nhập tên và mô tả cho đường đua, để các người lái khác biết điều gì sẽ xảy ra.",
+  "tracks_tab_new_info_name_input": "Tên đường đua..",
+  "tracks_tab_new_info_description_input": "Mô tả đường đua..",
+  "tracks_tab_new_info_track_type_sprint": "Chạy nhanh",
+  "tracks_tab_new_info_track_type_circuit": "Mạch",
+  "tracks_tab_new_race_type": "Loại cuộc đua",
+  "tracks_tab_new_race_type_normal": "Cơ bản",
+  "tracks_tab_new_race_type_competition": "Thi đấu",
+  "tracks_tab_new_object_header": "2. Điểm và đối tượng của đường đua",
+  "tracks_tab_new_object_description": "Lái xe xung quanh và đặt các điểm & đối tượng vào hệ thống. Đảm bảo rằng mọi thứ được đặt hợp lý cho các tay đua.",
+  "tracks_tab_new_object_delete_1": "Xóa điểm ",
+  "tracks_tab_new_object_delete_2": "và đối tượng",
+  "tracks_tab_new_object_mode_start": "Bật chế độ tạo đường đua",
+  "tracks_tab_new_object_mode_pause": "Tạm dừng chế độ tạo đường đua",
+  "tracks_tab_new_create_button": "Tạo đường đua",
+  
+  "tracks_tab_race_title": "Tạo một cuộc đua",
+  "tracks_tab_race_header": "Thiết lập đường đua",
+  "tracks_tab_race_description": "Enter desired settings for the race. Take the track length and other parameters into account.",
+  "tracks_tab_race_start_time": "Thời gian bắt đầu (giây)",
+  "tracks_tab_race_dnf_time": "Thời hạn khi có người về đích (s)",
+  "tracks_tab_laps": "Số vòng",
+  "tracks_tab_race_fee": "Phí tham gia ($)",
+  "tracks_tab_race_prize_pool": "Giải thưởng ($)",
+  "tracks_tab_race_competition_start_time": "Start time",
+  "tracks_tab_race_class": "Yêu cầu loại xe",
+  "tracks_tab_race_class_none": "None",
+  "tracks_tab_race_create_button": "Tạo đường đua",
+  "tracks_tab_found_races": "Có",
+  "tracks_tab_found_races_amount": "đường đua gần đây",
+  "tracks_tab_search_race": "Tìm kiếm đường đua...",
+
+  "tracks_tab_race_comp_header": "Competition series",
+  "tracks_tab_race_comp_description": "Create multiple competition races at once.",
+  "tracks_tab_race_approximate_start": "Approximate start",
+  "tracks_tab_race_estimated_duration": "Est. duration",
+  "tracks_tab_race_estimated_duration_minutes": "min",
+  "tracks_tab_race_add_race": "Add another race into the series..",
+  "tracks_tab_race_search": "Search for a track..",
+  "tracks_tab_race_results_hidden_pre": "Only up to six track can be displayed at once.",
+  "tracks_tab_race_results_hidden_aft": "tracks are currently hidden.",
+  "tracks_tab_race_results_hidden_disclaimer": "Try a more specific search phrase for better results..",
+
+
+  "races_tab_header_competitions": "Organized competitions",
+  "races_tab_competitions_none": "Currently no available competitions.",
+  "races_tab_comp_table_information": "TRACK INFORMATION",
+  "races_tab_comp_table_start": "START TIME",
+  "races_tab_comp_table_prizepool": "PRIZE POOL",
+  "races_tab_comp_table_class": "VEHICLE CLASS",
+  "races_tab_comp_table_organizer": "ORGANIZER",
+
+  "races_tab_header_races": "Các trận đua đã hoàn thành",
+  "races_tab_header_my_races": "Trận đua của tôi",
+
+  "races_tab_race_table_information": "Thông tin trận đua",
+  "races_tab_race_table_top": "Xếp hạng",
+  "races_tab_race_table_organizer": "Người tổ chức",
+  "races_tab_race_table_participation": "Thống kê",
+
+  "races_tab_race_table_drivers": "xe",
+  "races_tab_race_table_finished": "hoàn thành",
+
+  "races_tab_race_details_header": "Race results",
+  "races_tab_race_details_table_driver": "Driver",
+  "races_tab_race_details_table_time": "Time",
+  "races_tab_race_details_table_vehicle": "Vehicle",
+  "races_tab_race_details_table_rating": "Rating",
+  "races_tab_race_details_table_money": "Money",
+  "races_tab_race_details_table_class": "class",
+
+
+  "leader_tab_header_leaderboard": "Bảng xếp hạng",
+  "leader_tab_header_rating": " RATING",
+
+  "leader_tab_table_driver": "Người dùng",
+  "leader_tab_table_rating": "ELO RATING",
+  "leader_tab_normal_races": "Cơ bản (round)",
+  "leader_tab_comp_races": "Thi đấu (round)",
+  "leader_tab_avg_pos": "Vị trí trung bình",
+
+
+  "profile_tab_header_driver": "Driver",
+  "profile_tab_member_since": "Ngày tham gia:",
+
+  "profile_tab_button_name": "Đổi tên",
+  "profile_tab_picture_name": "Đổi hình ảnh",
+  "profile_tab_new_name_placeholder": "Nhập tên mới",
+  "profile_tab_new_picture_placeholder": "Địa chỉ hình ảnh",
+  "profile_tab_save": "Lưu",
+  "profile_tab_upload": "Tải lên",
+
+  "profile_tab_checkpoint_color": "Chọn màu cho CP",
+  "profile_tab_gps_color": "Chọn màu CP trên GPS",
+
+  "profile_tab_faq_title": "Tổ chức sáng lập ứng dụng",
+  "profile_tab_faq_desc": "Tuners đã đầu tư toàn bộ cho sự phát triển và ra đời của ứng dụng Racing.",
+
+  "profile_tab_faq_1_q": "How to raise my rating?",
+  "profile_tab_faq_1_a": "You can raise your rating only by participating in official competitions.\nDriving in normal races will not give you any rating. Give your best at the competitions, because a bad result\nmay also lower your rating.",
+
+  "profile_tab_faq_2_q": "How is the rating calculated?",
+  "profile_tab_faq_2_a": "The system calculates a rating change for every participant in a competition, \nusing the ELO principle. This means that in addition to your final position,\nother players and their ratings are taken into account too.",
+
+  "profile_tab_faq_3_q": "When do competitions take place?",
+  "profile_tab_faq_3_a": "An anonymous person organizes competitions for each\nday, which take place 19:00 - 22:00. The person also sponsors each race with a prize.\nThe competitions are inserted into the application every day at 14:00.",
+
+  "profile_tab_faq_4_q": "How are tracks selected for the competitions?",
+  "profile_tab_faq_4_a": "The anonymous man makes his choice randomly. A track qualifies for a certain\nclass competition only when it has been completed at least once by a vehicle which belongs to the specified class.",
+
+  "profile_tab_faq_5_q": "How to participate in competitions?",
+  "profile_tab_faq_5_a": "There is no need to pre-register for competitions. About one minute\nbefore the start, the starting point is opened and everyone can join. You must\nkeep in mind that you need a vehicle of the same class.",
+
+  "profile_tab_faq_6_q": "Can I organize competitions myself?",
+  "profile_tab_faq_6_a": "While normal races can be started by everyone, organizing competitions is not available for all.\nThe option is only available for drivers who\nhave reached a rating of at least 1700.",
+
+  "profile_tab_faq_7_q": "I achieved a high position, but still lost some rating. Why?",
+  "profile_tab_faq_7_a": "The ELO system takes into account\nother factors too. If you achieved a good position and did not gain ELO, then probably the\noverall level was low and the system predicted a better position for you.",
+
+  "profile_tab_faq_8_q": "What's the difference between a sprint and a circuit?",
+  "profile_tab_faq_8_a": "If you create a sprint race, then you won't have the chance to\nset the amount of laps. In case of a circuit, you are obliged to choose the amount of laps.\nThe minimum amount of laps must be at least two."
+}

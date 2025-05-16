@@ -1,0 +1,21 @@
+-- Citizen.CreateThread(function()
+-- 	while Config.RollPrevention do
+-- 		if(not globalIsPedInAnyVehicle)then
+-- 			Citizen.Wait(1)
+-- 			if IsPlayerFreeAiming(PlayerId()) then
+-- 				DisableControlAction(0, 22, 1) -- 22 is the INPUT_JUMP key
+-- 				DisableControlAction(0, 21, 1)
+-- 			end
+-- 			SetPedSuffersCriticalHits(PlayerPedId(), false)
+-- 		end
+-- 	end
+-- end)
+
+-- Citizen.CreateThread(function()
+-- 	while true do
+-- 		if IsPlayerFreeAiming(PlayerId()) then
+-- 			DisableControlAction(0, 22, 1) -- 22 is the INPUT_JUMP key
+-- 		end
+-- 		Citizen.Wait(100)
+-- 	end
+-- end)
