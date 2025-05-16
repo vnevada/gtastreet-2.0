@@ -1,0 +1,104 @@
+Config = {}
+
+Config.Lib = 'ox_lib'
+Config.TriggerSecurity = 'fiveguard'
+
+Config.ClientData = {}
+
+Config.Count = {
+    ['Brozen'] = 2,
+    ['Silver'] = 3,
+    ['Gold']   = 4,
+    ['Platinum'] = 5,
+    ['Diamond'] = 6,
+}
+
+Config.Graffiti = {
+    ['graffiti_vteam'] = {
+        name    = 'VTEAM',
+        hash    = `graffiti_vteam`,
+        folder  = 'general',
+    },
+
+    ['graffiti_freestyle_1'] = {
+        name    = 'Freestyle 1',
+        hash    = `graffiti_freestyle_1`,
+        folder  = 'gang',
+    },
+    ['graffiti_freestyle_2'] = {
+        name    = 'Freestyle 2',
+        hash    = `graffiti_freestyle_2`,
+        folder  = 'gang',
+    },
+    ['graffiti_freestyle_3'] = {
+        name    = 'Freestyle 3',
+        hash    = `graffiti_freestyle_3`,
+        folder  = 'gang',
+    },
+    ['graffiti_freestyle_4'] = {
+        name    = 'Freestyle 4',
+        hash    = `graffiti_freestyle_4`,
+        folder  = 'gang',
+    },
+    ['graffiti_freestyle_5'] = {
+        name    = 'Freestyle 5',
+        hash    = `graffiti_freestyle_5`,
+        folder  = 'gang',
+    },
+    ['graffiti_freestyle_6'] = {
+        name    = 'Freestyle 6',
+        hash    = `graffiti_freestyle_6`,
+        folder  = 'gang',
+    },
+    -- ['graffiti_gang_140'] = {
+    --     name    = '140 Gang',
+    --     hash    = `graffiti_gang_140`,
+    --     folder  = 'gang',
+    -- },
+    ['graffiti_gang_crips'] = {
+        name    = 'Crips Gang',
+        hash    = `graffiti_gang_crips`,
+        folder  = 'gang',
+    },
+    -- ['graffiti_gang_haclong'] = {
+    --     name    = 'Hac Long Gang',
+    --     hash    = `graffiti_gang_haclong`,
+    --     folder  = 'gang',
+    -- },
+    -- ['graffiti_gang_jgm'] = {
+    --     name    = 'Jagermeister Gang',
+    --     hash    = `graffiti_gang_jgm`,
+    --     folder  = 'gang',
+    -- },
+    ['graffiti_gang_hoover'] = {
+        name    = 'SS 117 Hoover',
+        hash    = `graffiti_gang_hoover`,
+        folder  = 'gang',
+    },
+    ['graffiti_gang_chernyymedved'] = {
+        name    = "Chernyy Medved'",
+        hash    = `graffiti_gang_chernyymedved`,
+        folder  = 'gang',
+    },
+    ['graffiti_gang_devilstreet'] = {
+        name    = 'Devil Street',
+        hash    = `graffiti_gang_devilstreet`,
+        folder  = 'gang',
+    },
+
+    ['graffiti_cardealership'] = {
+        name    = 'Premium Deluxe Motosport',
+        hash    = `graffiti_cardealership`,
+        folder  = 'business',
+    },
+    ['graffiti_tunershop'] = {
+        name    = 'Tunershop',
+        hash    = `graffiti_tunershop`,
+        folder  = 'business',
+    },
+    ['graffiti_bennys'] = {
+        name    = 'Benny\'s Original',
+        hash    = `graffiti_bennys`,
+        folder  = 'business',
+    },
+}

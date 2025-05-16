@@ -1,0 +1,5 @@
+RegisterCommand('pickupsnow', function(source)
+    ExecuteCommand('e pickup')
+    Wait(1000)
+    TriggerServerEvent('vSnowball:server:AddSnowball', source)
+end)

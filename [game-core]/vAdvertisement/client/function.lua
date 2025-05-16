@@ -1,0 +1,15 @@
+function Draw3DText(coords, text)
+    SetTextColour(255,255,255,255)
+    SetTextScale(0.3, 0.3)
+    SetTextFont(8)
+    SetTextDropshadow(0, 0, 0, 0, 255)
+    SetTextDropShadow()
+    SetTextOutline()
+    SetTextCentre(true)
+
+    BeginTextCommandDisplayText("STRING")
+    AddTextComponentSubstringPlayerName(text)
+    SetDrawOrigin(coords.x, coords.y, coords.z+0.4, 0)
+    EndTextCommandDisplayText(0.0, 0.0)
+    ClearDrawOrigin()
+end

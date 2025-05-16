@@ -1,0 +1,150 @@
+local Stash = {
+    { hook =    'jgm', stash = 'JGM001',  password =       'none',    coords = vector3(-1378.219, -594.601, 30.216), weight =   50000, slot =  30},
+    { hook =    'jgm', stash = 'JGM002',  password =    'JGM2404',    coords = vector3(-1378.168, -625.674, 35.896), weight =  100000, slot = 100},
+    { hook =    'jgm', stash = 'JGM003',  password =    'JGM1503',    coords = vector3(-1388.683, -632.066, 30.214), weight =  1000000, slot = 100},
+    { hook =    'jgm', stash = 'JGM004',  password =  'JGMMoneyy',    coords = vector3(-1375.408, -602.859, 30.217), weight =       1, slot =   2},
+
+    { hook =  'hayes', stash = 'HAYES01', password =    '9628447',    coords = vector3(-196.019, -1340.242, 34.899), weight =  100000, slot = 100},
+    { hook =  'hayes', stash = 'HAYES02', password =       'none',    coords = vector3(-224.226, -1319.968, 30.890), weight =   50000, slot =  30},
+    { hook =  'hayes', stash = 'HAYES03', password =       '2109',     coords = vector3(-196.862, -1332.128, 30.890), weight =   50000, slot =  50},
+
+    { hook = 'dimsum', stash = 'Dimsum',  password =       'DSOC',    coords = vector3(-672.557, -882.952, 24.644),  weight = 1000000, slot = 100},
+    { hook =   'lspd', stash = 'LSPD',    password =     'LSPD02',    coords = vector3(463.746, -993.916, 27.630),   weight = 1000000, slot = 100},
+
+
+    { hook =   'tdc', stash = 'TDC001',  password =    'Casin0@@',    coords = vector3(964.583, 21.815, 81.804),    weight = 0, slot = 3},
+    { hook =   'tdc', stash = 'TDC002',  password =  'Casinolock',    coords = vector3(948.553, 23.348, 78.794),    weight = 1000000, slot = 100},
+    { hook =   'tdc', stash = 'TDC003',  password =     'Barlock',    coords = vector3(964.583, 21.815, 81.804),    weight = 1000000, slot = 100},
+    { hook =   'tdc', stash = 'TDC004',  password =   'Chieflock',    coords =  vector3(931.038, 8.125, 81.106),    weight = 1000000, slot = 100},
+
+    { hook =   'krall', stash = 'CMBBPUB',  password =   'CMBKR',    coords =  vector3(1223.234, -420.747, 67.776),    weight = 1000000, slot = 100},
+
+    { hook =   'tuner', stash = 'TUNER1',   password = 'none', business = 'tuner', coords = vector3(123.991, -3007.784, 7.040), weight = 1000000, slot = 500}
+
+}
+
+lib.callback.register('AdvancedStash:server:GetStashes', function()
+    return Stash
+end)
+
+AddEventHandler('ox_inventory:closedInventory', function(playerId, inventoryId)
+    for i, v in pairs(Stash) do
+        if v.stash == inventoryId then
+            Player(playerId).state:set('OpenStash', false, true)
+            TriggerClientEvent('AdvancedStash:client:ClosedStash', playerId)
+        end
+    end
+end)
+
+AddEventHandler('onResourceStart', function(resourceName)
+    if resourceName == GetCurrentResourceName() then
+        for _, v in pairs(Stash) do
+            local stash = {
+                id = v.stash,
+                label = v.stash,
+                slots = v.slot,
+                weight = v.weight,
+                owner = false
+            }
+            -- print(stash.id, stash.label)
+            exports.ox_inventory:RegisterStash(stash.id, stash.label, stash.slots, stash.weight, stash.owner)
+        end
+    end
+end)
+
+AddEventHandler('ox_inventory:openedInventory', function(playerId, inventoryId)
+    for _, v in pairs(Stash) do
+        if inventoryId == v.stash then
+            local xPlayer = ESX.GetPlayerFromId(playerId)
+            local title = ('%s - Open Stash: %s'):format(xPlayer.getName(), v.stash)
+            local content = ('%s đã mở tủ đồ %s.'):format(xPlayer.getName(), v.stash)
+            AddLog(v.hook, 'green', title, content)         
+        end
+    end
+end)
+
+AddEventHandler('ox_inventory:closedInventory', function(playerId, inventoryId)
+    for _, v in pairs(Stash) do
+        if inventoryId == v.stash then
+            local xPlayer = ESX.GetPlayerFromId(playerId)
+            local title = ('%s - Closed Stash: %s'):format(xPlayer.getName(), v.stash)
+            local content = ('%s đã đóng tủ đồ %s.'):format(xPlayer.getName(), v.stash)
+            AddLog(v.hook, 'red', title, content)
+        end
+    end
+end)
+
+Citizen.CreateThread(function()
+    while GetResourceState('ox_inventory') ~= 'started' do Wait(500) end
+	exports.ox_inventory:registerHook('swapItems', function(payload)
+		local start, destination, move_type = payload.fromInventory, payload.toInventory, payload.toType
+		local count_bagpacks = exports.ox_inventory:GetItem(payload.source, 'backpack', nil, true)
+	
+        for _, v in pairs(Stash) do
+            if payload.fromInventory == v.stash then
+                local xPlayer = ESX.GetPlayerFromId(payload.source)
+
+                local metadata
+                if payload.fromSlot.name == 'vehiclekey' then
+                    metadata = ('\n\nChìa khóa xe: %s'):format(payload.fromSlot.metadata.plate)
+                end
+
+                local title = ('%s - Take from Stash: %s'):format(xPlayer.getName(), v.stash)
+                local content = ('%s đã lấy %s %s từ tủ đồ %s.%s'):format(xPlayer.getName(), payload.count, payload.fromSlot.label, v.stash, metadata)
+                AddLog(v.hook, 'red', title, content)
+            end
+
+            if payload.toInventory == v.stash then
+                local xPlayer = ESX.GetPlayerFromId(payload.source)
+
+                local metadata
+                if payload.fromSlot.name == 'vehiclekey' then
+                    metadata = ('\n\nChìa khóa xe: %s'):format(payload.fromSlot.metadata.plate)
+                end
+
+                local title = ('%s - Put to Stash: %s'):format(xPlayer.getName(), v.stash)
+                local content = ('%s đã cất %s %s vào tủ đồ %s.%s'):format(xPlayer.getName(), payload.count, payload.fromSlot.label, v.stash, metadata)
+                AddLog(v.hook, 'yellow', title, content)
+            end
+        end
+		
+		return true
+	end, {
+		print = false,
+	})
+end)
+
+local DiscordHook = {
+	['jgm'] 	= 'https://discord.com/api/webhooks/1242387936486625363/gzjLnbgCl3Yyof52CP-ekTZpBhOyorBXFPqbxxKZiPmQpMczjp6Vfj_gHn1pFrRlKnCP',
+    ['tdc'] 	= 'https://discord.com/api/webhooks/1280548767191269438/jESCQd5z_WUb9Fhoo4yoD7k3RB0fiCVSx_npzOUv3mZmLcDG8GDZkHFRN5-sBhy1DTCL',
+	['hayes'] 	= 'https://discord.com/api/webhooks/1242395147673796671/_tF_YFVZxEfDyhBIgSdII51VYvcJuzuT0j0t0TCwqDlKgVaa_KedKcxZKi3v19VXPX7A',
+	['lspd'] 	= 'https://discord.com/api/webhooks/1221271772536508566/TiOBm3pKhtKTpgeRPT28VS-gh1eIv5u1ZFrZstQE5GhaBxGd23dFlQ4OWsxHYTkgpeRb',
+}
+
+local hex = {
+	['green'] 	= 6533230,
+	['yellow'] 	= 16763661,
+	['red']		= 10375233,
+}
+
+function AddLog(hook, color, title, content)
+    if DiscordHook[hook] then
+        local timestamp = os.date("%X - %d/%m/%Y");
+        local embed = {
+                {
+                    ['color']       = hex[color],
+                    ['title']       = title,
+                    ['description'] = content,
+                    ['footer']      = {
+                        ['text']    = timestamp,
+                    },
+                }
+            }
+        PerformHttpRequest(DiscordHook[hook], function(err, text, headers)
+        end, 'POST', json.encode({username = 'GTA:S @ Stash Logs', embeds = embed}), { ['Content-Type'] = 'application/json' })
+    end
+end
+
+RegisterServerEvent('AdvacnedStash:server:AddLog', function(hook, color, title, content)
+	AddLog(hook, color, title, content)
+end)

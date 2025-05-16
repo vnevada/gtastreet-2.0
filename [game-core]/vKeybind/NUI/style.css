@@ -1,0 +1,115 @@
+body {
+    background-size: 50%;
+    -webkit-user-select: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    height: auto;
+}
+
+
+.container {
+    cursor: context-menu;
+}
+
+.main {
+    position: absolute;
+    top: 25em;
+    left: 1em;
+}
+
+.keybind {
+    font-size: 1em;
+    resize: none;
+    font-family: Arial, Helvetica, sans-serif;
+    display: block;
+    color:#ffffff;
+    padding-bottom: 0.5em;
+}
+
+.keybind a {
+    font-size: 1em;
+    font-weight: 500;
+    font-family: Josefin Sans;
+    color:#ffffff;
+    padding-left: 0.5em;
+}
+
+.F1:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    content: "F1";
+    margin-right: auto;
+    text-align: left;
+    background: #d3d3d3ad;
+    padding: 0.3em 0.4em;
+    border-radius: 3px;
+}
+
+.F2:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    content: "F2";
+    margin-right: auto;
+    text-align: center;
+    background: #d3d3d3ad;
+    padding: 0.3em;
+    border-radius: 3px;
+}
+
+.M:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    content: "M";
+    margin-right: auto;
+    text-align: center;
+    background: #d3d3d3ad;
+    padding: 0.3em 0.5em;
+    border-radius: 3px;
+}
+
+.ArrowUp:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    content: "\f062";
+    margin-right: auto;
+    text-align: center;
+    background: #d3d3d3ad;
+    padding: 0.3em 0.5em;
+    border-radius: 3px;
+}
+
+.B:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    content: "B";
+    margin-right: auto;
+    text-align: center;
+    background: #d3d3d3ad;
+    padding: 0.3em 0.5em;
+    border-radius: 3px;
+}
+
+
+.help:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    content: "\f05a";
+    margin-right: auto;
+    text-align: center;
+    background: #d3d3d3ad;
+    padding: 0.3em 0.4em;
+    border-radius: 3px;
+}
+
+.Hide:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    content: "\f070";
+    display: inline-block;
+    margin-right: auto;
+    text-align: center;
+    background: #d3d3d3ad;
+    padding: 0.3em 0.3em;
+    border-radius: 3px;
+}
