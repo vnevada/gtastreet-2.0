@@ -69,6 +69,28 @@ Citizen.CreateThread(function()
     BeginTextCommandSetBlipName("STRING")
     AddTextComponentString("Chernyy Medved Pub")
     EndTextCommandSetBlipName(GarbageBlip4)
+
+    -- GarbageBlip4 = AddBlipForCoord(vector3(926.47, -1560.25, 30.74))
+    -- SetBlipSprite(GarbageBlip4, 566)
+    -- SetBlipDisplay(GarbageBlip4, 4)
+    -- SetBlipScale(GarbageBlip4, 0.8)
+    -- SetBlipColour(GarbageBlip4, 5)
+    -- SetBlipAsShortRange(GarbageBlip4, true)
+    -- BeginTextCommandSetBlipName("STRING")
+    -- AddTextComponentString("~y~Builder Job")
+    -- EndTextCommandSetBlipName(GarbageBlip4)
+
+
+    -- GarbageBlip2 = AddBlipForCoord(vector3(926.146, -1560.034, 30.744))
+    -- SetBlipSprite(GarbageBlip2, 566)
+    -- SetBlipDisplay(GarbageBlip2, 4)
+    -- SetBlipScale(GarbageBlip2, 0.8)
+    -- SetBlipColour(GarbageBlip2, 0)
+    -- SetBlipAsShortRange(GarbageBlip2, true)
+    -- BeginTextCommandSetBlipName("STRING")
+    -- AddTextComponentString("~b~Builder")
+    -- EndTextCommandSetBlipName(GarbageBlip2)
+
 end)
 
 Citizen.CreateThread(function()

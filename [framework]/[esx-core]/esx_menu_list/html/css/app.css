@@ -1,0 +1,91 @@
+::-webkit-scrollbar {
+	width: 0px;
+	background: transparent;
+}
+
+.menu {
+	position: absolute;
+	font-family: 'Josefin Sans', sans-serif;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	background: #fffffff6;
+	overflow-y: auto;
+	max-height: 90%;
+	font-weight: 800;
+	color: rgb(24, 24, 24);
+}
+
+.menu button {
+	font-family: 'Josefin Sans', sans-serif;
+	color: rgba(48, 48, 48, 0.767);
+	padding: 3px 9px 0px 9px;
+	margin-left: 3px;
+	outline: none;
+	background: #c7c7c7;
+	font-weight: 800;
+	border: 2px solid #c7c7c7;
+	font-size: 14px !important;
+	text-transform: uppercase !important;
+}
+
+.menu button:hover {
+	font-weight: 500;
+	color: rgb(255, 255, 255);
+	background: #1c1c1c;
+	border: 2px solid #1c1c1c;
+	animation: 1s ease 0s infinite normal none running button-hover;
+}
+
+.menu>table {
+	border-spacing: 0px;
+	min-width: 400px;
+	background-color: transparent;
+}
+
+.menu>table>thead {
+	background: #1c1c1c;
+	color: #ffffff;
+	text-align: center;
+	text-transform: uppercase;
+	line-height: 20px;
+}
+
+.menu td {
+	font-weight: 500;
+	font-size: 14px;
+	text-align: center;
+	padding: 14px 14px 14px 14px;
+}
+
+.menu tbody tr td {
+	color: rgb(53, 53, 53) !important;
+	font-weight: 800;
+	font-size: 15px;
+}
+
+.menu tbody tr:nth-child(2n) {
+	color: rgb(0, 0, 0) !important;
+	font-weight: 800;
+	font-size: 15px;
+}
+
+.menu tbody tr:nth-child(2n+1) {
+	color: rgb(0, 0, 0) !important;
+	font-weight: 800;
+	font-size: 15px;
+}
+
+@keyframes button-hover {
+	0% {
+		opacity: 0.7;
+	}
+
+	50% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0.7;
+	}
+}

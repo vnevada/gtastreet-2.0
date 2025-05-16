@@ -1,0 +1,87 @@
+<html>
+	<head>
+		<script src="nui://game/ui/jquery.js" type="text/javascript"></script>
+		<link href="style.css" rel="stylesheet" type="text/css" />
+	</head>
+
+	<body>
+    <!--<div class="page-wrapper bg-gra-03 p-t-45 p-b-50"> -->
+	<form id="register">
+        <div class="wrapper wrapper--w790">
+            <div class="card card-5">
+                <div class="card-heading">
+                    <h2 class="title">TẠO NHÂN VẬT MỚI</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="form-row m-b-55">
+                            <div class="name">Tên nhân vật</div>
+                            <div class="value">
+                                <div class="row row-space">
+                                    <div class="col-2">
+                                        <div class="input-group-desc">
+                                            <input class="input--style-5" id="firstname" type="text" name="first_name">
+                                            <label class="label--desc">Tên (Firstname - Example: Tên_Họ)</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <div class="input-group-desc">
+                                            <input class="input--style-5" id="lastname" type="text" name="last_name">
+                                            <label class="label--desc">Họ (Lastname - Example: Tên_Họ)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="name">Ngày sinh</div>
+                            <div class="value">
+                                <div class="input-group">
+                                    <input class="input--style-5" id="dateofbirth" type="text" name="company">
+									<label class="label--desc">e.g. 27/10/1998</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row m-b-55">
+                            <div class="name">Chiều cao</div>
+                            <div class="value">
+                                <div class="row row-refine">
+                                    <div class="col-9">
+                                        <div class="input-group-desc">
+                                            <input class="input--style-5" id="height" type="text" name="height">
+                                            <label class="label--desc">Nếu là 1m8 hãy nhập 180 hoăc nhập giá trị số và vui lòng không thêm đơn vị sau số.</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row p-t-20">
+                            <label class="label label--block">Bạn muốn giới tính của nhân vật này là gì?</label>
+                            <div class="p-t-15">
+                                <label class="radio-container m-r-55">Nam
+                                    <input type="checkbox" class="sex" value="m" checked>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="radio-container">Nữ
+                                    <input type="checkbox" class="sex" value="f">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn--radius-2 btn--blue" type="submit">Khởi tạo nhân vật</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+	</form>
+    <!--</div>-->
+		<script src="script.js" type="text/javascript"></script>
+        <script>
+			$('input[type="checkbox"]').on('change', function() {
+			$('input[type="checkbox"]').not(this).prop('checked', false);
+			});
+		</script>
+	</body>
+</html>
