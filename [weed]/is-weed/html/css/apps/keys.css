@@ -1,0 +1,157 @@
+#keys-app {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#keys-app-navigation {
+    width: 18vw;
+    height: 2.5vh;
+    border-radius: 5px 5px 0px 0px;
+    background: #161616;
+    padding: 0 0.5vw;
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+}
+
+#keys-app-name {
+    font-family: 'Poppins-Light', sans-serif;
+    font-size: 0.52vw;
+    color: #FFFFFF;
+}
+
+#keys-app-exit {
+    height: 0.8vw;
+    width: auto;
+    cursor: pointer;
+}
+
+#keys-app-content-container {
+    width: 18vw;
+    height: 39.2vh;
+    border-radius: 0px 0px 5px 5px;
+    background: #222;
+    box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    padding: 0.5vw 0.5vw 0 0.5vw;
+}
+
+#keys-app-content-items {
+    display: flex;
+    flex-direction: column;
+    height: 90%;
+    overflow-y: auto;
+}
+
+#keys-app-content-items > div:not(:last-child) {
+    margin-bottom: 0.5vw;
+}
+
+#keys-app-item {
+    display: flex;
+    align-items: center;
+}
+
+#keys-app-item-bg {
+    width: 2.4vw;
+    height: 2.4vw;
+    border-radius: 5px;
+    background: radial-gradient(50% 50% at 50% 50%, #FBC17C 0%, #DC8F36 100%);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#keys-app-item-bg img {
+    width: 1.67vw;
+    height: 1.67vw;
+}
+
+#keys-app-item-texts {
+    margin-left: 0.3vw;
+}
+
+#keys-app-item-name {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.63vw;
+    color: #FFFFFF;
+}
+
+#keys-app-item-id {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.52vw;
+    color: #969696;
+}
+
+.keys-app-item-button-delete {
+    display: flex;
+    align-items: center;
+    gap: 0.2vw;
+    margin-left: auto;
+    border-radius: 4px;
+    background: radial-gradient(50% 50% at 50% 50%, #F25B5B 0%, #F25B5B 100%);
+    padding: 0.2vw 0.5vw;
+    cursor: pointer;
+}
+
+.keys-app-item-button-delete img {
+    width: 0.42vw;
+    height: 0.42vw;
+}
+
+#keys-app-item-button-delete-text {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#keys-app-content-add-keys {
+    margin-top: 0.5vw;
+    display: flex;
+}
+
+#keys-app-button-add-keys {
+    cursor: pointer;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.3vw;
+    border-radius: 4px;
+    background: radial-gradient(50% 50% at 50% 50%, #69D89C 0%, #4ABB7E 100%);
+    padding: 0.15vw 0.5vw;
+}
+
+#keys-app-button-add-keys img {
+    width: 0.42vw;
+    height: 0.42vw;
+}
+
+#keys-app-button-add-keys-text {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#keys-app-add-keys {
+    flex-grow: 1;
+    width: auto;
+    height: auto;
+    border: none; 
+    outline: none;
+    border-radius: 4px;
+    background-color: #383838;
+    padding: 0 0.5vw;
+    color: #BDBDBD;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.52vw;
+    margin-right: 0.2vw;
+}
+
+#keys-app-add-keys::-webkit-inner-spin-button,
+#keys-app-add-keys::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

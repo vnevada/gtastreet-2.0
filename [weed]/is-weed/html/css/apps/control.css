@@ -1,0 +1,176 @@
+#control-app {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#control-app-navigation {
+    width: 38vw;
+    height: 2.5vh;
+    border-radius: 5px 5px 0px 0px;
+    background: #161616;
+    padding: 0 0.5vw;
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+}
+
+#control-app-name {
+    font-family: 'Poppins-Light', sans-serif;
+    font-size: 0.52vw;
+    color: #FFFFFF;
+}
+
+#control-app-exit {
+    height: 0.8vw;
+    width: auto;
+    cursor: pointer;
+}
+
+#control-app-content-container {
+    width: 38vw;
+    border-radius: 0px 0px 5px 5px;
+    background: #222;
+    box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    padding: 1vw;
+}
+
+.control-app-header {
+    display: flex;
+    align-items: center;
+}
+
+.control-app-img {
+    width: 1.4vw;
+    height: 1.4vw;
+}
+
+.control-app-title {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.9vw;
+    color: #FFFFFF;
+    margin-left: 0.5vw;
+}
+
+.control-app-texts {
+    margin-top: 0.5vw;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.65vw;
+    color: #A6A6A6;
+    padding: 0.2vw;
+    padding-top: 0;
+    border-bottom: 1.5px white solid;
+}
+
+.control-app-texts span {
+    color: white;
+}
+
+.control-app-mode-container {
+    display: flex;
+    padding: 0 0.2vw;
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.65vw;
+    color: #A6A6A6;
+}
+
+.control-app-mode-container label {
+    margin-left: 0.5vw;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.radio-option input {
+    margin-right: 0.15vw;
+    background: transparent;
+    cursor: pointer;
+}
+
+.control-app-footer-flex {
+    margin-top: 0.3vw;
+    display: flex;
+    align-items: center;
+}
+
+#control-app-heater-container {
+    margin-top: 1.5vw;
+}
+
+.control-app-slider-container {
+    background-color: #535353;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    border-radius: 5px;
+    padding: 0.1vw 0.3vw;
+}
+
+.control-app-slider-text {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.55vw;
+    color: white;
+}
+
+/* slider */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 1vw;
+    height: 0.5vw;
+    margin-left: 0.2vw;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+  
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #A0A0A0;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 0.4vw;
+    width: 0.4vw;
+    left: 0.05vw;
+    bottom: 0.05vw;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+  
+input:checked + .slider {
+    background-color: #56E2AF;
+}
+  
+input:focus + .slider {
+    box-shadow: 0 0 1px #56E2AF;
+}
+
+input:checked + .slider:before {
+    transform: translateX(0.5vw);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+  
+.slider.round:before {
+    border-radius: 50%;
+}

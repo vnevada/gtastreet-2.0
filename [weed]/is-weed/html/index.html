@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>inside-weed</title>
+
+    <link rel="stylesheet" href="css/jquery/jquery-ui.min.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/apps/parts-shop.css">
+    <link rel="stylesheet" href="css/apps/keys.css">
+    <link rel="stylesheet" href="css/apps/settings.css">
+    <link rel="stylesheet" href="css/apps/darkweb.css">
+    <link rel="stylesheet" href="css/apps/bills.css">
+    <link rel="stylesheet" href="css/apps/control.css">
+</head>
+<body>
+    <div id="modal-create-lab">
+        <div id="modal-create-lab-nav">
+            <p id="modal-create-lab-title">Create a Weed Lab</p>
+            <img src="img/cross.png" id="modal-create-lab-exit">
+        </div>
+
+        <div class="modal-create-lab-option-title">
+            <img src="img/enter.png">
+            <p id="modal-create-lab-entrance">Entrance Location</p>
+        </div>
+        <p class="modal-create-lab-inputs-name modal-create-lab-coords">Coords</p>
+        <div class="modal-create-lab-inputs-container">
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-entrance-coords" data-coords="x" placeholder="0.0">
+                <p>X</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-entrance-coords" data-coords="y" placeholder="0.0">
+                <p>Y</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-entrance-coords" data-coords="z" placeholder="0.0">
+                <p>Z</p>
+            </div>
+            <img class="modal-create-lab-location" data-type="entrance" src="img/location.png">
+        </div>
+        <p class="modal-create-lab-inputs-name" id="modal-create-lab-heading">Heading</p>
+        <div class="modal-create-lab-input-container">
+            <input type="number" class="modal-create-lab-input modal-create-lab-entrance-coords" data-coords="heading" placeholder="0.0">
+        </div>
+
+        <!-- <div class="modal-create-lab-option-title">
+            <img id="modal-create-lab-delibery-img" src="img/delivery.png">
+            <p>Courier Vehicle Location</p>
+        </div>
+        <p class="modal-create-lab-inputs-name">Coords</p>
+        <div class="modal-create-lab-inputs-container">
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-delivery-coords" data-coords="x" placeholder="0.0">
+                <p>X</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-delivery-coords" data-coords="y" placeholder="0.0">
+                <p>Y</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-delivery-coords" data-coords="z" placeholder="0.0">
+                <p>Z</p>
+            </div>
+            <img class="modal-create-lab-location" data-type="delivery" src="img/location.png">
+        </div>
+        <p class="modal-create-lab-inputs-name">Heading</p>
+        <div class="modal-create-lab-input-container">
+            <input type="number" class="modal-create-lab-input modal-create-lab-delivery-coords" data-coords="heading" placeholder="0.0">
+        </div> -->
+
+        <div class="modal-create-lab-option-title">
+            <img id="modal-create-lab-delibery-img" src="img/vent-out.png">
+            <p id="modal-create-lab-ventilation">Venilation Out</p>
+        </div>
+        <p class="modal-create-lab-inputs-name modal-create-lab-coords">Coords</p>
+        <div class="modal-create-lab-inputs-container">
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-ventilation-coords" data-coords="x" placeholder="0.0">
+                <p>X</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-ventilation-coords" data-coords="y" placeholder="0.0">
+                <p>Y</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-ventilation-coords" data-coords="z" placeholder="0.0">
+                <p>Z</p>
+            </div>
+            <img class="modal-create-lab-location" data-type="ventilation" src="img/location.png">
+        </div>
+        <p class="modal-create-lab-inputs-name" id="modal-create-lab-rotation">Rotation</p>
+        <div class="modal-create-lab-inputs-container">
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-ventilation-coords" data-coords="rp" placeholder="0.0">
+                <p>P</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-ventilation-coords" data-coords="rr" placeholder="0.0">
+                <p>R</p>
+            </div>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-ventilation-coords" data-coords="ry" placeholder="0.0">
+                <p>Y</p>
+            </div>
+        </div>
+
+        <div id="modal-create-lab-price" class="modal-create-lab-option-title">
+            <img id="modal-create-lab-delibery-img" src="img/price-tag.png">
+            <p id="modal-create-lab-price-text">Laboratory price</p>
+        </div>
+        <div class="modal-create-lab-inputs-container">
+            <p id="modal-create-lab-price-syntax">$</p>
+            <div class="modal-create-lab-input-container">
+                <input type="number" class="modal-create-lab-input modal-create-lab-price" placeholder="0">
+            </div>
+        </div>
+
+        <div id="modal-create-lab-button">
+            <p id="modal-create-lab-button-text">Create lab</p>
+        </div>
+    </div>
+
+    <div id="modal-content">
+        <p id="modal-title">Title</p>
+        <p id="modal-text">Text</p>
+        <div id="modal-buttons">
+            <div id="modal-button-no">
+                <p id="modal-button-cancel-text">Cancel</p>
+            </div>
+            <div id="modal-button-yes">
+                <p id="modal-button-continue-text">Continue</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading-container">
+        <div id="loading-bg"></div>
+        <div id="loading-img"></div>
+        <p id="loading-tips">Tip: </p>
+        <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+
+    <div id="objects-info-container">
+        <p id="object-info-name">Object Name</p>
+        <div id="object-info-image-bg">
+            <img id="object-info-image" src="img/waterTank.png">
+        </div>
+        <p id="object-info-data"><span>0</span> Data</p>
+    </div>
+
+    <div id="plant-statistics-container">
+        <p id="plant-name">Plant Name</p>
+        <p id="plant-temp-title">Average Ripening Temperature</p>
+        <p id="plant-temp-data">0 Degrees Celsius</p>
+        <p id="plant-progress-grow-title">Growth Progress</p>
+        <div id="plant-progress-grow-bar">
+            <div id="plant-progress-grow-bar-fill"></div>
+        </div>
+        <p id="plant-progress-hydration-title">Hydration Progress</p>
+        <div id="plant-progress-hydration-bar">
+            <div id="plant-progress-hydration-bar-fill"></div>
+        </div>
+    </div>
+
+    <div id="build-mode-container">
+        <p id="build-mode-title">You are in build mode.</p>
+        <p id="build-mode-text">To cancel, type the /weed-build command again</p>
+    </div>
+
+    <div id="laptop-container"> <!-- Background laptop -->
+        <div id="laptop-wallpaper"> <!-- Wallpaper and all content in laptop -->
+                        
+            <div id="laptop-alert">
+                Testowy Alert
+            </div>
+
+            <div id="laptop-login-container">
+                <!-- <div id="laptop-login-avatar-container">
+                    <img src="img/person.png">
+                </div> -->
+
+                <!-- <div class="password-container">
+                    <input type="password" class="passwordInput" id="passwordInputDataFirst" placeholder="Password">
+                    <img src="img/eye.png" class="password-icon" id="iconToggle" onclick="togglePasswords()">
+                </div>
+                <div class="password-container">
+                    <input type="password" class="passwordInput" id="passwordInputDataSecond" placeholder="Re-enter password">
+                    <img src="img/next.png" class="password-icon" onclick="checkPasswords()">
+                </div>       -->
+                
+                <!-- <div class="password-container">
+                    <input type="password" class="passwordInput" id="passwordInputDataSecond" placeholder="Password">
+                    <img src="img/next.png" class="password-icon" onclick="checkLoginPassword()">
+                </div>  -->
+            </div>
+
+            <div id="laptop-content">
+                <div id="laptop-apps">
+
+                    <div class="laptop-app" data-app="parts-shop-app">
+                        <div class="laptop-app-icon-bg" id="laptop-app-parts">
+                            <img draggable="false" src="img/apps/cart.png">
+                        </div>
+                        <p class="laptop-app-name" id="laptop-shop-name">Parts Shop</p>
+                    </div>
+
+                    <div id="parts-shop-app" class="app-window"> <!-- Parts Shop Main App -->
+                        <div id="parts-app-browser-navigation">
+                            <p id="parts-app-name">Browser</p>
+                            <div id="parts-app-browser-domain">
+                                <p id="parts-app-domain">fw.parts-shop.pro</p>
+                            </div>
+                            <img draggable="false" id="parts-app-exit" class="app-exit" src="img/exit.png">
+                        </div>
+                        <div id="parts-app-browser-content">
+                            <div id="parts-app-content-navigation">
+                                <div class="parts-app-nav" data-nav="vents">
+                                    <img draggable="false" src="img/apps/parts-shop/house.png">
+                                    <p>House</p>
+                                </div>
+                                <div class="parts-app-nav" data-nav="garden">
+                                    <img draggable="false" src="img/apps/parts-shop/garden.png">
+                                    <p>Garden</p>
+                                </div>
+                            </div>
+
+                            <div id="parts-app-content-container">
+                                <!-- <div id="parts-app-content-vents" class="parts-app-content-category parts-app-category-active">
+                                    <p class="parts-app-content-name">Ventilations</p>
+    
+                                    <div class="parts-app-content-items">
+    
+                                        <div class="parts-app-content-item">
+                                            <div class="parts-app-content-img-bg">
+                                                <img draggable="false" src="img/apps/parts-shop/ventilation_item.png">
+                                            </div>
+                                            <div class="parts-app-content-data">
+                                                <div class="parts-app-content-data-desc">
+                                                    <p>Usage Time: <span>5 hours</span></p>
+                                                </div>
+                                                <div class="parts-app-content-data-down">
+                                                    <div class="parts-app-content-data-texts">
+                                                        <p class="parts-app-content-data-name">Ventilation kit</p>
+                                                        <p class="parts-app-content-data-price">$ 1.999</p>
+                                                    </div>
+                                                    <img draggable="false" src="img/apps/cart.png" class="parts-app-add-item-basket" data-name="Ventilation kit" data-price="1999" data-img="ventilation_item">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="parts-app-content-active-order">
+                                    <p>Active Order: <div id="active-order-data" title="x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit,">x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit, x1 Ventilation Kit"></div></p>
+                                    <div class="parts-app-content-active-order-cancel">
+                                        <p>Cancel Order</p>
+                                    </div>
+                                </div>
+
+                                <div id="parts-app-content-garden" class="parts-app-content-category">
+                                    <p class="parts-app-content-name">Garden</p>
+    
+                                    <div class="parts-app-content-items">
+    
+                                        <div class="parts-app-content-item">
+                                            <div class="parts-app-content-img-bg">
+                                                <img draggable="false" src="img/apps/parts-shop/pot_item.png">
+                                            </div>
+                                            <div class="parts-app-content-data">
+                                                <div class="parts-app-content-data-desc">
+                                                    <p>Usage Time: <span>2 hours</span></p>
+                                                </div>
+                                                <div class="parts-app-content-data-down">
+                                                    <div class="parts-app-content-data-texts">
+                                                        <p class="parts-app-content-data-name">Pot</p>
+                                                        <p class="parts-app-content-data-price">$ 39</p>
+                                                    </div>
+                                                    <img draggable="false" src="img/apps/cart.png" class="parts-app-add-item-basket" data-name="Pot" data-price="39" data-img="pot_item">
+                                                </div>
+                                            </div>
+                                        </div>
+    
+                                    </div>
+                                </div>
+
+                                <div id="parts-app-content-basket">
+                                    <p id="parts-app-basket-name">Basket</p>
+                                    <div id="parts-app-basket-items">
+    
+                                        <div class="parts-app-basket-item">
+                                            <div class="parts-app-basket-item-bg">
+                                                <img src="img/apps/parts-shop/ventilation_item.png">
+                                            </div>
+                                            <div class="parts-app-basket-item-texts">
+                                                <p class="parts-app-basket-item-name">Ventilation kit</p>
+                                                <div class="parts-app-basket-item-amount">
+                                                    <img class="parts-app-increase-amount" src="img/minus.png">
+                                                    <p class="parts-app-basket-item-amount-data">1</p>
+                                                    <img class="parts-app-decrease-amount" src="img/plus.png">
+                                                </div>
+                                            </div>
+                                            <p class="parts-app-basket-item-price">$ 1.999</p>
+                                        </div>
+                                        
+                                    </div>
+    
+                                    <div class="parts-app-basket-total">
+                                        <p class="parts-app-basket-total-price">Total: <span>$ 0.0</span></p>
+                                        <div class="parts-app-basket-total-pay">
+                                            <img draggable="false" src="img/order.png">
+                                            <p>Order</p>
+                                        </div>
+                                    </div> 
+                                    <!-- <p id="parts-app-basket-no-data">No products in your basket.</p>
+                                    <p id="parts-app-basket-active-order">You already have an active order.</p>
+                                </div> -->
+                            </div>
+                        </div> 
+                    </div>
+
+                    <div class="laptop-app" data-app="keys-app">
+                        <div class="laptop-app-icon-bg" id="laptop-app-keys">
+                            <img draggable="false" src="img/apps/key.png">
+                        </div>
+                        <p class="laptop-app-name" id="laptop-keys-name">Keys</p>
+                    </div>
+
+                    <div id="keys-app" class="app-window">
+                        <div id="keys-app-navigation">
+                            <p id="keys-app-name">Keys App</p>
+                            <img draggable="false" id="keys-app-exit" class="app-exit" src="img/exit.png">
+                        </div> 
+                        <div id="keys-app-content-container">
+                            <div id="keys-app-content-items">
+
+                                <div id="keys-app-item">
+                                    <div id="keys-app-item-bg">
+                                        <img draggable="false" src="img/person.png">
+                                    </div>
+                                    <div id="keys-app-item-texts">
+                                        <p id="keys-app-item-name">Michael Popcorn</p>
+                                        <p id="keys-app-item-id">ZGB71690</p>
+                                    </div>
+                                    <div class="keys-app-item-button-delete">
+                                        <img draggable="false" src="img/apps/key.png">
+                                        <p id="keys-app-item-button-delete-text">Delete key</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div id="keys-app-content-add-keys">
+                                <input type="number" id="keys-app-add-keys" placeholder="Player ID...">
+                                <div id="keys-app-button-add-keys">
+                                    <img draggable="false" src="img/apps/key.png">
+                                    <p id="keys-app-button-add-keys-text">Add key</p>
+                                </div>
+                            </div>  
+                        </div>
+                    </div>
+
+                    <div class="laptop-app" data-app="darkweb-app">
+                        <div class="laptop-app-icon-bg" id="laptop-app-darkweb">
+                            <img draggable="false" src="img/apps/radar.png">
+                        </div>
+                        <p class="laptop-app-name" id="laptop-darkweb-name">DarKWeb</p>
+                    </div>
+
+                    <div id="darkweb-app" class="app-window">
+                        <div id="darkweb-app-browser-navigation">
+                            <p id="parts-app-name">Browser</p>
+                            <div id="parts-app-browser-domain">
+                                <p id="parts-app-domain">7f3klz2wel5pul3bzt4i2syd.tomato</p>
+                            </div>
+                            <img draggable="false" id="parts-app-exit" class="app-exit" src="img/exit.png">
+                        </div>
+                        <div id="darkweb-app-content-container">
+                            <div id="darkweb-nav-container">
+                                <div id="darkweb-nav-post-data">
+                                    <p id="darkweb-nav-post-title">Post Title: 🌱 Elite Cannabis Seeds - Limited Stock! 🌱</p>
+                                    <p id="darkweb-nav-post-username">Username: SeedVaultMaster</p>
+                                </div>
+                                <div id="darkweb-nav-user-data-container">
+                                    <div id="darkweb-nav-user-data">
+                                        <p id="darkweb-nav-user-name">anonymous555</p>
+                                        <p id="darkweb-nav-user-rep">0 rep</p>
+                                    </div>
+                                    <img id="darkweb-nav-user-img" src="img/apps/darkweb/user.png">
+                                </div>
+                            </div>
+                            <div id="darkweb-content-container">
+                                <div id="darkweb-post-container">
+                                    <p id="darkweb-post-text">Hey everyone,<br>
+                                        Dropping in with this week’s top picks for premium cannabis seeds. Our strains are perfect for those looking to elevate their grow game. Check out what's on offer:<br>
+                                        1. Green Emperor - Vibrant growth, sativa dominance. Req: 0 rep points.<br>
+                                        2. Midnight Dream - Balanced, smooth high. Req: 20 rep points.<br>
+                                        3. Titan Indica - Deep relaxation, pure indica. Req: 30 rep points.<br><br>
+                                        
+                                        Why Us?<br>
+                                        • Stealth shipping.<br>
+                                        • Guaranteed quality.<br>
+                                        • Exclusive strains for high-rep members.<br>
+                                        DM SeedVaultMaster to order. Act fast - stock is limited!<br>
+                                        Trade safely and responsibly!
+                                    </p>
+    
+                                    <div id="darkweb-post-buttons-container">
+                                        <div class="darkweb-post-button-container">
+                                            <p class="darkweb-post-button-title">Green Emperor</p>
+                                            <div class="darkweb-post-button" data-rep="0" data-name="greenEmperor" data-label="Green Emperor" data-price="555">
+                                                <img class="darkweb-post-button-img" src="img/apps/cart.png">
+                                                <p class="darkweb-post-button-text">Add</p>
+                                            </div>
+                                        </div>
+                                        <div class="darkweb-post-button-container">
+                                            <p class="darkweb-post-button-title">Midnight Dream</p>
+                                            <div class="darkweb-post-button" data-rep="20" data-name="midnightDream" data-label="Midnight Dream" data-price="777">
+                                                <img class="darkweb-post-button-img" src="img/apps/cart.png">
+                                                <p class="darkweb-post-button-text">Add</p>
+                                            </div>
+                                        </div>
+                                        <div class="darkweb-post-button-container">
+                                            <p class="darkweb-post-button-title">Titan Indica</p>
+                                            <div class="darkweb-post-button" data-rep="30" data-name="titanIndica" data-label="Titan Indica" data-price="999">
+                                                <img class="darkweb-post-button-img" src="img/apps/cart.png">
+                                                <p class="darkweb-post-button-text">Add</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="darkweb-basket-container">
+                                    <!-- <p id="darkweb-basket-title">BASKET</p>
+                                    <div id="darkweb-basket-items">
+                                        <div class="darkweb-basket-item">
+                                            <p class="darkweb-basket-item-name">Green Emperor</p>
+                                            <input type="number" class="darkweb-basket-item-input" value="1">
+                                            <div id="darkweb-basket-item-decrease" class="darkweb-basket-item-edit">
+                                                <img class="darkweb-basket-item-amount-edit-img" src="img/minus.png">
+                                            </div>
+                                            <div id="darkweb-basket-item-increase" class="darkweb-basket-item-edit">
+                                                <img class="darkweb-basket-item-amount-edit-img" src="img/plus.png">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="darkweb-basket-order-button">
+                                        <img id="darkweb-basket-order-button-img" src="img/order.png">
+                                        <p id="darkweb-basket-oder-button-text">Order</p>
+                                    </div> -->
+                                    <div id="darkweb-basket-cancel-order">
+                                        Cancel Active Order
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="laptop-app" data-app="control-app">
+                        <div class="laptop-app-icon-bg" id="laptop-app-control">
+                            <img draggable="false" src="img/apps/panel.png">
+                        </div>
+                        <p class="laptop-app-name" id="laptop-control-name">Control Panel</p>
+                    </div>
+
+                    <div class="laptop-app" data-app="bills-app">
+                        <div class="laptop-app-icon-bg" id="laptop-app-bills">
+                            <img draggable="false" src="img/apps/bill.png">
+                        </div>
+                        <p class="laptop-app-name" id="laptop-bills-name">Bills</p>
+                    </div>
+
+                    <div class="laptop-app" data-app="settings-app">
+                        <div class="laptop-app-icon-bg" id="laptop-app-settings">
+                            <img draggable="false" src="img/apps/settings.png">
+                        </div>
+                        <p class="laptop-app-name" id="laptop-settings-name">Settings</p>
+                    </div>
+
+                    <div id="settings-app" class="app-window">
+                        <div id="settings-app-navigation">
+                            <p id="settings-app-name">Settings</p>
+                            <img draggable="false" id="settings-app-exit" class="app-exit" src="img/exit.png">
+                        </div> 
+                        <div id="settings-app-content-container">
+                            <p id="settings-app-change-password-title">Change Password</p>
+                            <div id="settings-app-change-password-input-container">
+                                <input type="password" id="settings-app-change-password" placeholder="Current password...">
+                                <img src="img/next.png" id="change-password-icon" onclick="changePasswordSettings()">
+                            </div>
+                            <p id="settings-app-change-password-title2">Sell Laboratory</p>
+                            <input type="text" id="settings-app-sell-player-id" class="settings-app-sell-laboratory" placeholder="Player ID">
+                            <input type="text" id="settings-app-sell-price" class="settings-app-sell-laboratory" placeholder="Price">
+                            <div id="settings-app-sell-container">
+                                <div id="settings-app-sell-laboratory-button-city">
+                                    <p id="settings-button-sell-city">Sell To City</p>
+                                </div>
+                                <div id="settings-app-sell-laboratory-button-player">
+                                    <p id="settings-button-sell-player">Sell To Player</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="control-app" class="app-window">
+                        <div id="control-app-navigation">
+                            <p id="control-app-name">Control Panel</p>
+                            <img draggable="false" id="control-app-exit" class="app-exit" src="img/exit.png">
+                        </div>   
+                        <div id="control-app-content-container">
+                            <div id="control-app-ventilation-container">
+                                <div class="control-app-header">
+                                    <img class="control-app-img" src="img/apps/control/fan.png">
+                                    <h1 class="control-app-title" id="control-app-ventilation-title">Ventilation</h1>
+                                </div>
+                                <div class="control-app-texts">
+                                    <p id="control-app-ventilation-type" class="control-app-data-text">Type: <span>None</span></p>
+                                    <p id="control-app-ventilation-status" class="control-app-data-text">Status: <span>Off</span></p>
+                                    <p id="control-app-ventilation-rpm" class="control-app-data-text">RPM: <span>0</span></p>
+                                    <p id="control-app-ventilation-usage" class="control-app-data-text">Usage Time: <span>0</span></p>
+                                    <p id="control-app-ventilation-power" class="control-app-data-text">Power Consumption: <span>0 Wat/min</span></p>
+                                </div>
+                                <div class="control-app-footer-flex">
+                                    <div class="control-app-mode-container">
+                                        <p class="control-app-mode-title">Mode:</p>
+                                        <label class="radio-option">
+                                            <input type="radio" name="ventilation" value="Economy">
+                                            <p class="control-app-economy-title">Economy</p>
+                                        </label>
+    
+                                        <label class="radio-option">
+                                            <input type="radio" name="ventilation" value="Balanced">
+                                            <p class="control-app-balanced-title">Balanced</p>
+                                        </label>
+                                        
+                                        <label class="radio-option">
+                                            <input type="radio" name="ventilation" value="Performance">
+                                            <p class="control-app-performance-title">Performance</p>
+                                        </label>
+                                    </div>
+                                    <div class="control-app-slider-container">
+                                        <p id="control-app-slider-ventilation" class="control-app-slider-text">Off</p>
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleSwitch" data-name="ventilation">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="control-app-heater-container">
+                                <div class="control-app-header">
+                                    <img class="control-app-img" src="img/apps/control/heater.png">
+                                    <h1 class="control-app-title" id="control-app-heater-title">Heater</h1>
+                                </div>
+                                <div class="control-app-texts">
+                                    <p id="control-app-heater-type" class="control-app-data-text">Type: <span>None</span></p>
+                                    <p id="control-app-heater-status" class="control-app-data-text">Status: <span>Off</span></p>
+                                    <p id="control-app-heater-temp" class="control-app-data-text">Room Temp: <span>0°F</span></p>
+                                    <p id="control-app-heater-usage" class="control-app-data-text">Usage Time: <span>0</span></p>
+                                    <p id="control-app-heater-power" class="control-app-data-text">Power Consumption: <span>0 Wat/min</span></p>                                   
+                                </div>
+                                <div class="control-app-footer-flex">
+                                    <div class="control-app-mode-container">
+                                        <p class="control-app-mode-title">Mode:</p>
+                                        <label class="radio-option">
+                                            <input type="radio" name="heater" value="Economy">
+                                            <p class="control-app-economy-title">Economy</p>
+                                        </label>
+    
+                                        <label class="radio-option">
+                                            <input type="radio" name="heater" value="Balanced">
+                                            <p class="control-app-balanced-title">Balanced</p>
+                                        </label>
+                                        
+                                        <label class="radio-option">
+                                            <input type="radio" name="heater" value="Performance">
+                                            <p class="control-app-performance-title">Performance</p>
+                                        </label>
+                                    </div>
+                                    <div class="control-app-slider-container">
+                                        <p id="control-app-slider-heater" class="control-app-slider-text">Off</p>
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleSwitch" data-name="heater">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>
+
+                    <div id="bills-app" class="app-window">
+                        <div id="bills-app-navigation">
+                            <p id="bills-app-name">Bills App</p>
+                            <img draggable="false" id="bills-app-exit" class="app-exit" src="img/exit.png">
+                        </div> 
+                        <div id="bills-app-content-container">
+                            <h1 id="bills-header">Documents:</h1>
+                            <p id="bills-no-bills">You have no bills.</p>
+                            <div id="bills-paper-container">
+                                <div id="bill-nav">
+                                    <img id="bill-nav-img" src="img/apps/bills/logo.png">
+                                    <div id="bill-nav-company-texts">
+                                        <p id="bill-nav-title">ENERGY STATEMENT</p>
+                                        <p id="bill-nav-company">LabPower.com/MyEnergy</p>
+                                    </div>
+                                    <div id="bill-nav-right-data">
+                                        <div class="bill-nav-left-column">
+                                            <p id="bill-nav-account">Account No:</p>
+                                            <p id="bill-nav-statement">Statement Date:</p>
+                                            <p id="bill-nav-due">Due Date:</p>
+                                        </div>
+                                        <div class="bill-nav-right-column">
+                                            <p id="bill-nav-account-data">123456789-1</p>
+                                            <p id="bill-nav-statement-data">00/00/0000</p>
+                                            <p id="bill-nav-due-data">00/00/0000</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="bill-content">
+                                    <div id="bill-content-left">
+                                        <p id="bill-content-service">Service For:</p>
+                                        <p id="bill-content-player-name">Player Name</p>
+                                        <p id="bill-content-street-name">Street Name</p>
+
+                                        <p id="bill-content-questions">Questions about your bill?</p>
+                                        <p id="bill-content-work-time">Monday-Friday 3 a.m.-4 a.m.</p>
+                                        <p id="bill-content-work-phone">Phone: 1-323-212-4222</p>
+                                        <p id="bill-content-work-website">LabPower.com/MyEnergy</p>
+                                    </div>
+                                    <div id="bill-content-right">
+                                        <p id="bill-content-summary">Your Account Summary</p>
+                                        <div class="bill-content-charge-flex">
+                                            <p class="bill-content-charge-text" id="bill-charge-text-1">Current LabPower Electric Delivery Charges</p>
+                                            <p id="bill-charge-amount-first" class="bill-content-charge-amount">$0</p>
+                                        </div>
+                                        <div class="bill-content-charge-flex">
+                                            <p class="bill-content-charge-text" id="bill-charge-text-2">Valley Energy Electric Generation Charges</p>
+                                            <p id="bill-charge-amount-second" class="bill-content-charge-amount">$0</p>
+                                        </div>
+                                        <div id="bill-content-total-flex">
+                                            <p id="bill-content-total-text">Total Amount Due <span>by 00/00/0000</span></p>
+                                            <p id="bill-content-total-amount">$0</p>
+                                        </div>
+                                        <div id="bill-content-button">
+                                            <img id="bill-content-button-img" src="img/wallet.png">
+                                            <p id="bill-content-button-text">Pay by bank</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>       
+                </div>
+
+                <div id="laptop-navigation">
+                    <div id="laptop-navigation-active-window">
+                        <img draggable="false" id="laptop-navigation-active-window-img" src="img/apps/cart.png">
+                        <div id="laptop-navigation-active-window-border"></div>
+                    </div>
+                    <div id="laptop-navigation-right">
+                        <div id="laptop-navigation-icons">
+                            <img draggable="false" src="img/wi-fi.png">
+                            <img draggable="false" src="img/speaker.png">
+                        </div>
+                        <div id="laptop-navigation-texts">
+                            <p id="laptop-navigation-time">00:00</p>
+                            <p id="laptop-navigation-date">00.00.0000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <audio id="clickSound" src="audio/click.mp3" preload="auto"></audio>
+    <script src="js/jquery/jquery.min.js"></script>
+    <script src="js/jquery/jquery-ui.min.js"></script>
+    <script src="js/translation.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/apps/parts-shop.js"></script>
+    <script src="js/apps/keys.js"></script>
+    <script src="js/apps/settings.js"></script>
+    <script src="js/apps/darkweb.js"></script>
+    <script src="js/apps/bills.js"></script>
+    <script src="js/apps/control.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+#darkweb-app {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#darkweb-app-browser-navigation {
+    width: 55vw;
+    height: 2.55svh;
+    border-radius: 5px 5px 0px 0px;
+    background: #161616;
+    padding: 0 0.5vw;
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+}
+
+#darkweb-app-content-container {
+    width: 55vw;
+    height: max-content;
+    border-radius: 0px 0px 5px 5px;
+    background: #222;
+    box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    padding: 0.5vw;
+}
+
+#darkweb-nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Poppins-Medium', sans-serif;
+}
+
+#darkweb-nav-post-title {
+    font-size: 0.57vw;
+    color: white;
+}
+
+#darkweb-nav-post-username {
+    font-size: 0.45vw;
+    color: #C5C5C5;
+}
+
+#darkweb-nav-user-data-container {
+    display: flex;
+    align-items: center;
+}
+
+#darkweb-nav-user-data {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.5vw;
+    text-align: right;
+}
+
+#darkweb-nav-user-name {
+    color: white;
+}
+
+#darkweb-nav-user-rep {
+    color: #C5C5C5;
+}
+
+#darkweb-nav-user-img {
+    width: 2vw;
+    height: 2vw;
+    margin-left: 0.3vw;
+}
+
+#darkweb-content-container {
+    display: flex;
+}
+
+#darkweb-post-container {
+    margin-top: 0.8vw;
+    width: 56.5%;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.55vw;
+    color: #C5C5C5;
+    line-height: 1.7;
+}
+
+#darkweb-post-text span {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: #ffffff;
+}
+
+#darkweb-post-buttons-container {
+    margin-top: 0.5vw;
+    display: flex;
+    gap: 1vw;
+    overflow-x: auto;
+}
+
+.darkweb-post-button-title {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.55vw;
+    color: #9E3EBF;
+    line-height: 1;
+}
+
+.darkweb-post-button {
+    margin-top: 0.2vw;
+    width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 0.2vw;
+    padding: 0.3vw 1.5vw;
+    background-color: #3C3C3C;
+    cursor: pointer;
+}
+
+.darkweb-post-button-img {
+    width: 0.6vw;
+    height: 0.6vw;
+}
+
+.darkweb-post-button-text {
+    line-height: 1;
+}
+
+#darkweb-basket-container {
+    position: relative;
+    margin-top: 0.8vw;
+    width: 43.5%;
+}
+
+#darkweb-basket-title {
+    text-align: right;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.65vw;
+    color: #FFFFFF;
+}
+
+#darkweb-basket-items {
+    max-height: 50%;
+    width: max-content;
+    margin-left: auto;
+    overflow-y: auto;
+}
+
+.darkweb-basket-item {
+    margin-top: 0.2vw;
+    display: flex;
+    align-items: center;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.5vw;
+    color: #C5C5C5;
+}
+
+.darkweb-basket-item-input {
+    margin-left: auto;
+    width: 3vw;
+    height: auto;
+    border: none; 
+    outline: none;
+    background: none;
+    text-align: right;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.5vw;
+    color: #C5C5C5;
+    cursor: none;
+}
+
+.darkweb-basket-item-input::-webkit-inner-spin-button,
+.darkweb-basket-item-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    margin-left: 0.2vw;
+}
+
+.darkweb-basket-item-edit {
+    height: 0.8vw;
+    width: 0.8vw;
+    background-color: #3C3C3C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.darkweb-basket-item-decrease {
+    margin-right: 0.2vw;
+}
+
+.darkweb-basket-item-amount-edit-img {
+    width: 0.3vw;
+    height: 0.3vw;
+}
+
+#darkweb-basket-order-button {
+    margin-left: auto;
+    margin-top: 0.5vw;
+    width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 0.2vw;
+    background-color: #3C3C3C;
+    padding: 0.3vw 0.5vw;
+    cursor: pointer;
+}
+
+#darkweb-basket-order-button-img {
+    width: 0.6vw;
+    height: 0.6vw;
+}
+
+#darkweb-basket-order-button-text {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.5vw;
+    color: white;
+}
+
+#darkweb-basket-cancel-order {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(50% 50% at 50% 50%, #F25B5B 0%, #D74444 100%);
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.5vw;
+    color: white;
+    padding: 0.15vw 0.5vw;
+    width: max-content;
+    cursor: pointer;
+}

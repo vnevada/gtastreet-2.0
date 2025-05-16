@@ -1,0 +1,1 @@
+AddTextEntry("WEAPON_BATON", "WEAPON_BATON")

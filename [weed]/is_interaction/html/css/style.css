@@ -1,0 +1,170 @@
+:root {
+    --main-color-hex: #257afa;
+    --main-color-rgba: rgb(37, 122, 250);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+#interaction-container {
+    position: relative;
+    display: flex;
+    margin-top: 50vh;
+    visibility: hidden;
+    background-color: yellow;
+}
+
+#button {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: rgba(22, 30, 45, 0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#button-key {
+    font-family: Josefin Sans, sans-serif;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+#options-container {
+    position: absolute;
+}
+
+#options-container .option {
+    position: absolute;
+    width: max-content;
+}
+
+.option {
+    max-width: 305px;
+    /* height: 45px; */
+    display: flex;
+    align-items: center;
+    background-color: rgba(22, 30, 45, 0.35);
+    border-radius: 4px;
+    padding: 9px 18px;
+    font-family: Josefin Sans, sans-serif;
+}
+
+.option i {
+    font-size: 17px;
+    color: rgba(217, 217, 217, 0.35);
+    margin-right: 10px;
+}
+
+.option-text {
+    padding-top: 1%;
+    font-family: Josefin Sans, sans-serif;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.option.active {
+    background-color: rgba(22, 30, 45, 0.85);
+}
+
+.option.active i {
+    color: var(--main-color-hex);
+    filter: drop-shadow(0px 0px 3px var(--main-color-rgba));
+}
+
+.option.active .option-text {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.option.hidden {
+    opacity: 0;
+}
+
+#scroll-icons {
+    position: absolute;
+    height: 45px;
+    display: flex;
+    flex-direction: column;
+}
+
+#scroll-icons i {
+    position: absolute;
+    color: #D9D9D9;
+    font-size: 22px;
+}
+
+#scroll-icons .active {
+    color: var(--main-color-hex);
+    filter: drop-shadow(0px 0px 3px var(--main-color-rgba));
+}
+
+#scroll-icons .fa-caret-up {
+    top: 6.5px;
+}
+
+#scroll-icons .fa-caret-down {
+    bottom: 6.5px;
+}
+
+.transform-scale-down {
+    transition: transform 0.1s ease; 
+    transform: scale(0.7);
+}
+
+#progress-bar-svg {
+    position: absolute;
+    scale: 1.45;
+    transform: rotate(-90deg);
+}
+
+/* #progress-bar-bg {
+    stroke: #7E7E7E;
+} */
+
+#progress-bar {
+    stroke: var(--main-color-hex);
+    stroke-dashoffset: 0;
+    stroke-linecap: round;
+    stroke-dasharray: 282.74;
+    stroke-dashoffset: 282.74; 
+}
+
+#square-bg {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: calc(50vh - 15px);
+}
+
+#square {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #257afa;
+    box-shadow: 0px 0px 5px 0px #257afa;
+    border-radius: 5px;
+}
+/* 
+#square::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    box-shadow: 0 0 0 5px #257afa;
+} */

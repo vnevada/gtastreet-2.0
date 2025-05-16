@@ -1,0 +1,402 @@
+#parts-shop-app {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#parts-app-browser-navigation {
+    width: 55vw;
+    height: 2.55svh;
+    border-radius: 5px 5px 0px 0px;
+    background: #161616;
+    padding: 0 0.5vw;
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+}
+
+#parts-app-name {
+    font-family: 'Poppins-Light', sans-serif;
+    font-size: 0.52vw;
+    color: #FFFFFF;
+}
+
+#parts-app-browser-domain {
+    width: 25vw;
+    height: 1.7vh;
+    border-radius: 3px;
+    background: #383838;
+    display: flex;
+    align-items: center;
+    padding: 0.3vw;
+}
+
+#parts-app-domain {
+    font-family: 'Poppins-Light', sans-serif;
+    font-size: 0.52vw;
+    color: #BCBCBC;
+}
+
+#parts-app-exit {
+    height: 0.8vw;
+    width: auto;
+    cursor: pointer;
+}
+
+#parts-app-browser-content {
+    width: 55vw;
+    height: 60vh;
+    border-radius: 0px 0px 5px 5px;
+    background: #222;
+    box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    padding: 0 1vw;
+}
+
+#parts-app-content-navigation {
+    height: 10%;
+    display: flex;
+    align-items: center;
+    gap: 0.8vw;
+}
+
+.parts-app-nav {
+    height: max-content;
+    border-radius: 4px;
+    background: #4C3C65;
+    display: flex;
+    align-items: center;
+    gap: 0.3vw;
+    padding: 0.2vw 0.4vw;
+    cursor: pointer;
+}
+
+.parts-app-nav img {
+    width: 0.56vw;
+    height: 0.56vw;
+}
+
+.parts-app-nav p {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#parts-app-nav-basket {
+    margin-left: auto;
+    font-family: 'Poppins-Medium', sans-serif;
+    background: radial-gradient(50% 50% at 50% 50%, #F25B5B 0%, #D74444 100%);
+}
+
+/* Vents Content */
+
+.parts-app-content-category {
+    display: none;
+    height: 90%;
+    width: 68%;
+}
+
+.parts-app-content-name {
+    height: 8%;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.99vw;
+    color: white;
+}
+
+.parts-app-content-items {
+    height: 92%;
+    display: flex;
+    gap: 1.3vw;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+.parts-app-content-img-bg {
+    width: 9.26vw;
+    height: 13vh;
+    border-radius: 5px 5px 0px 0px;
+    background: linear-gradient(180deg, #383838 0%, rgba(56, 56, 56, 0.00) 100%);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parts-app-content-img-bg img {
+    height: 4.69vw;
+    width: 4.69vw;
+}
+
+.parts-app-content-data {
+    width: 9.26vw;
+    border-radius: 0px 0px 5px 5px;
+    border-top: 1px solid #525252;
+    background: radial-gradient(50% 50% at 50% 50%, #383838 0%, #323232 100%);
+    padding: 0.3vw 0.5vw;
+}
+
+.parts-app-content-data-down {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.parts-app-content-data-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1vw;
+}
+
+.parts-app-content-data-desc {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.5vw;
+    color: white;
+    border-bottom: 1px solid #767676;
+    padding-bottom: 0.2vw;
+    margin-bottom: 0.3vw;
+}
+
+.parts-app-content-data-desc span {
+    font-family: 'Poppins-Regular', sans-serif;
+    color: #C5C5C5;
+}
+
+.parts-app-content-data-name {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+    line-height: 1;
+}
+
+.parts-app-content-data-price {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 0.57vw;
+    color: #35D863;
+    line-height: 1;
+}
+
+.parts-app-content-data img {
+    width: 0.73vw;
+    height: auto;
+    cursor: pointer;
+}
+
+.parts-app-category-active {
+    display: block !important;
+}
+
+.parts-app-content-active-order {
+    bottom: 0;
+    left: 1vw;
+    display: flex; /* display: flex; */
+    align-items: center;
+    position: absolute;
+    width: calc(68% - 2vw);
+    background-color: #1B1B1B;
+    border-radius: 3px;
+    padding: 0 0.5vw;
+    height: 8%;
+    font-size: 0.6vw;
+    font-family: 'Poppins-Medium', sans-serif;
+    color: white;
+}
+
+#active-order-data {
+    color: rgb(187, 187, 187);
+    font-family: 'Poppins-Light', sans-serif;
+    max-width: 80%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-left: 0.2vw;
+}
+
+#active-order-data span {
+    font-family: 'Poppins-Medium', sans-serif;
+    color: white;
+}
+
+.parts-app-content-active-order-cancel {
+    padding: 0.2vw 0.5vw;
+    border-radius: 4px;
+    background: radial-gradient(50% 50% at 50% 50%, #F25B5B 0%, #D74444 100%);
+    margin-left: auto;
+    cursor: pointer;
+}
+/* BASKET */
+
+#parts-app-content-basket {
+    flex-direction: column;
+    width: 32%;
+    background-color: #1B1B1B;
+    border-radius: 5px;
+    padding: 0.5vw;
+}
+
+#parts-app-basket-name {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.99vw;
+    color: white;
+    margin-bottom: 1vw;
+    text-align: right;
+}
+
+#parts-app-basket-items {
+    max-height: 80%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.parts-app-basket-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1vw;
+    padding-bottom: 1vw;
+    border-bottom: 1px solid #383838;
+}
+
+.parts-app-basket-item-bg {
+    width: 2.5vw;
+    height: 2.5vw;
+    border-radius: 5px;
+    background: radial-gradient(50% 50% at 50% 50%, #4A4A4A 0%, #393939 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parts-app-basket-item-bg img {
+    width: 1.77vw;
+    height: 1.77vw;
+}
+
+.parts-app-basket-item-texts {
+    margin-left: 0.5vw;
+}
+
+.parts-app-basket-item-name {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+.parts-app-basket-item-amount {
+    margin-top: 0.1vw;
+    display: flex;
+    align-items: center;
+}
+
+.parts-app-basket-item-amount-button {
+    width: 0.68vw;
+    height: 0.68vw;
+    border-radius: 2px;
+    background: var(--green-button, radial-gradient(50% 50% at 50% 50%, #69D89C 0%, #4ABB7E 100%));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parts-app-increase-amount, .parts-app-decrease-amount{
+    width: 0.4vw;
+    height: 0.4vw;
+    cursor: pointer;
+}
+
+.parts-app-basket-item-amount-data {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.52vw;
+    color: white;
+    margin: 0 0.3vw;
+    line-height: 0.1;
+}
+
+.parts-app-basket-item-price {
+    margin-left: auto;
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 0.57vw;
+    color: #35D863;
+}
+
+.parts-app-basket-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.parts-app-basket-total-price {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: #BFBFBF;
+}
+
+.parts-app-basket-total-price span {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    color: white;
+}
+
+.parts-app-basket-total-pay {
+    border-radius: 4px;
+    background: radial-gradient(50% 50% at 50% 50%, #69D89C 0%, #4ABB7E 100%);
+    display: flex;
+    align-items: center;
+    gap: 0.2vw;
+    padding: 0.2vw 0.5vw;
+    cursor: pointer;
+}
+
+.parts-app-basket-total-pay img {
+    width: 0.57vw;
+    height: 0.57vw;
+}
+
+.parts-app-basket-total-pay p {
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#parts-app-basket-no-data {
+    text-align: center;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#parts-app-basket-active-order {
+    text-align: center;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#parts-app-basket-active-order-total {
+    text-align: center;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#parts-app-basket-order-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.5vw;
+}
+
+#parts-app-basket-order-cancel {
+    width: max-content;
+    border-radius: 4px;
+    background: radial-gradient(50% 50% at 50% 50%, #F25B5B 0%, #D74444 100%);
+    padding: 0.2vw 0.5vw;
+    cursor: pointer;
+    font-family: 'Poppins-Medium', sans-serif;
+    font-size: 0.57vw;
+    color: white;
+}
+
+#parts-app-content-container {
+    display: flex;
+    height: calc(90% - 1vw);
+    position: relative;
+}

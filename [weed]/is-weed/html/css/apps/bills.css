@@ -1,0 +1,208 @@
+#bills-app {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#bills-app-navigation {
+    width: 29vw;
+    height: 2.56vh;
+    border-radius: 5px 5px 0px 0px;
+    background: #161616;
+    padding: 0 0.5vw;
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+}
+
+#bills-app-name {
+    font-family: 'Poppins-Light', sans-serif;
+    font-size: 0.52vw;
+    color: #FFFFFF;
+}
+
+#bills-app-exit {
+    height: 0.8vw;
+    width: auto;
+    cursor: pointer;
+}
+
+#bills-app-content-container {
+    width: 29vw;
+    border-radius: 0px 0px 5px 5px;
+    background: #222;
+    box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    padding: 0.5vw;
+}
+
+#bills-header {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.75vw;
+    color: white;
+    margin-bottom: 0.3vw;
+}
+
+#bills-paper-container {
+    display: none;
+    background-color: #E1E1E1;
+}
+
+#bills-no-bills {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.73vw;
+    color: white;
+}
+
+#bill-nav {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to right, #78AEB1 0%, #E1E1E1 100%);
+    padding: 0.3vw 0.5vw;
+}
+
+#bill-nav-img {
+    width: 1.5vw;
+    height: 1.5vw;
+}
+
+#bill-nav-company-texts {
+    line-height: 1;
+    margin-left: 0.5vw;
+}
+
+#bill-nav-title {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    font-size: 0.73vw;
+    color: #000000;
+}
+
+#bill-nav-company {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.55vw;
+    color: #707070;
+}
+
+#bill-nav-right-data {
+    margin-left: auto;
+    display: flex;
+}
+
+.bill-nav-right-flex {
+    display: flex;
+}
+
+.bill-nav-left-column {
+    text-align: right;
+    margin-right: 0.5vw;
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.55vw;
+    color: #161616;
+    line-height: 1.3;
+}
+
+.bill-nav-right-column {
+    text-align: right;
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.55vw;
+    color: #161616;
+    line-height: 1.3;
+}
+
+#bill-nav-due {
+    font-family: 'Poppins-SemiBold', sans-serif;
+}
+
+#bill-nav-due-data {
+    font-family: 'Poppins-SemiBold', sans-serif;
+}
+
+#bill-content {
+    padding: 0.3vw 0.5vw;
+    display: flex;
+}
+
+#bill-content-left {
+    width: max-content;
+    font-size: 0.6vw;
+    line-height: 1.2;
+    font-family: 'Poppins-Regular', sans-serif;
+}
+
+#bill-content-service {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    margin-bottom: 0.2vw;
+}
+
+#bill-content-questions {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    margin-top: 0.4vw;
+    margin-bottom: 0.2vw;
+    background-color: #B2B2B2;
+    padding: 0.1vw 0.1vw;
+}
+
+#bill-content-right {
+    margin-left: auto;
+    width: 60%;
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.6vw;
+    line-height: 1.2;
+}
+
+#bill-content-summary {
+    font-family: 'Poppins-SemiBold', sans-serif;
+    margin-bottom: 0.3vw;
+}
+
+.bill-content-charge-flex {
+    display: flex;
+    justify-content: space-between;
+}
+
+#bill-content-total-flex {
+    margin-top: 0.4vw;
+    display: flex;
+    justify-content: space-between;
+    border: 1px black solid;
+    padding: 0.1vw 0.2vw;
+}
+
+.bill-content-charge-amount {
+    margin-right: 0.2vw;
+}
+
+#bill-content-total-text {
+    font-family: 'Poppins-SemiBold', sans-serif;
+}
+
+#bill-content-total-text span {
+    font-family: 'Poppins-Regular', sans-serif;
+}
+
+#bill-content-total-amount {
+    font-family: 'Poppins-SemiBold', sans-serif;
+}
+
+#bill-content-button {
+    display: flex;
+    align-items: center;
+    background-color: #484848;
+    padding: 0.2vw 0.4vw;
+    width: max-content;
+    margin-left: auto;
+    margin-top: 0.5vw;
+    cursor: pointer;
+}
+
+#bill-content-button-img {
+    width: 0.4vw;
+    height: 0.4vw;
+}
+
+#bill-content-button-text {
+    font-family: 'Poppins-Regular', sans-serif;
+    font-size: 0.6vw;
+    color: white;
+    margin-left: 0.2vw;
+}

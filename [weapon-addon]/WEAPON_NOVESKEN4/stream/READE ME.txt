@@ -1,0 +1,1 @@
+path: GTA V/mods/update/update.rpf/dlc_patch/mpgunrunning/x64/models/cdimages/weapons.rpf
