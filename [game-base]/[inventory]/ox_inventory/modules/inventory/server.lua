@@ -2307,8 +2307,9 @@ function Inventory.GetSlotWithItem(inv, itemName, metadata, strict)
 
 	metadata = assertMetadata(metadata)
 	local tablematch = strict and table.matches or table.contains
-
+	print(metadata)
 	for _, slotData in pairs(inventory.items) do
+		print()
 		if slotData and slotData.name == item.name and (not metadata or tablematch(slotData.metadata, metadata)) then
             if not Items.UpdateDurability(inventory, slotData, item, nil, os.time()) then
                 return slotData

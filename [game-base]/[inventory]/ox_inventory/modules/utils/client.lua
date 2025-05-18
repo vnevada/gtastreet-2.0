@@ -139,7 +139,6 @@ function Utils.Waffensyncdisable(state)
 end
 
 Utils.WeaponWheelundHotbar = function(state)
-    print(state)
 	if state == nil then state = HotbarundWeaponWheel end
 	HotbarundWeaponWheel = state
 	Utils.WeaponWheel(state)

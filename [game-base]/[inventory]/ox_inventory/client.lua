@@ -7,10 +7,8 @@ local Utils = require 'modules.utils.client'
 local Weapon = require 'modules.weapon.client'
 local currentWeapon
 
-
 --Holgers Anpassungen
-
-HotbarundWeaponWheel = false
+HotbarundWeaponWheel = true
 EnableWeaponWheel = true
 Waffencache = {}
 
@@ -1564,6 +1562,9 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 
 			if HotbarundWeaponWheel then--by Holger
 				sleep = 0
+				DisableControlAction(0, 37, true)      -- Tab
+				DisableControlAction(0, 14, true)      -- Wheel lên
+				DisableControlAction(0, 15, true)      -- Wheel xuống
 				for i = 1, #hotbartasten do
 					if IsControlPressed(0, hotbartasten[i]) or IsDisabledControlPressed(0,hotbartasten[i]) then
 						DisableControlAction(0, hotbartasten[i], true)

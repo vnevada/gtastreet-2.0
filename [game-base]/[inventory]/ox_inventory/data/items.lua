@@ -731,6 +731,15 @@ return {
 		}
 	},
 
+	 ['simcard'] = {
+        label = 'Sim Card',
+        weight = 50,
+        stack = false,
+        close = true,
+        consume = 0,
+        server = { export = "lb-phone-simcards.simcard" },
+    },
+
 	['handcuff'] = {
 		label = 'Hand-Cuff',
 		weight = 425 ,
