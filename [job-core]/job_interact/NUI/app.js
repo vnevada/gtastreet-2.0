@@ -36,7 +36,6 @@ function MapToFirstUpper(string) {
 }
 
 function JobInteract(type, name, index) {
-    console.log(type)
     if (type == 'confirm') {
         $.post('https://job_interact/job_interact:confirm', JSON.stringify({name: name, index: index}));
     } else if (type == 'leave') {
