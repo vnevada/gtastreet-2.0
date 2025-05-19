@@ -126,11 +126,11 @@ body {
 }
 
 .message-text {
-    color:#fff;
+    color: #fff;
     font-family: Arial;
     text-align: center;
     font-weight: normal;
-    margin:13px;
+    margin: 13px;
 }
 
 .label {
@@ -181,6 +181,7 @@ body {
     padding-right: 10px;
     padding-bottom: 5px;
 }
+
 .label-owner:before {
     content: "\f007";
     display: inline-block;
@@ -231,6 +232,7 @@ body {
     padding-right: 10px;
     padding-bottom: 5px;
 }
+
 .item-price:before {
     content: "\24";
     display: inline-block;
@@ -238,6 +240,7 @@ body {
     padding-right: 10px;
     padding-bottom: 5px;
 }
+
 .item-stock:before {
     content: "\f02a";
     display: inline-block;
@@ -264,7 +267,8 @@ body {
     text-align: center;
 }
 
-#nav td, #nav th {
+#nav td,
+#nav th {
     padding: 8px;
     font-size: 15px;
     color: #c9c9c9dc;
@@ -292,11 +296,17 @@ body {
 }
 
 
-#nav tr:nth-child(odd)   { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#nav tr:nth-child(odd) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#nav tr:nth-child(even)  { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#nav tr:nth-child(even) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#nav tr:nth-child(1) { 
+#nav tr:nth-child(1) {
     top: 0;
     position: sticky;
     margin: 2vh;
@@ -399,7 +409,7 @@ input[type='text'] {
 }
 
 
-.footer{
+.footer {
     background-color: #1a1c20e0;
     width: 50%;
     height: 30px;
@@ -408,8 +418,9 @@ input[type='text'] {
     overflow-x: hidden;
     border-radius: 0 0 5px 5px;
     text-align: center;
-    padding-top:10px;
+    padding-top: 10px;
 }
+
 .footer a {
     margin-top: calc(20px - 0.5em);
     height: auto;
@@ -494,7 +505,8 @@ input[type='text'] {
     background-color: #0a0a0a;
 }
 
-.buttonConfirm, .buttonCancelSel {
+.buttonConfirm,
+.buttonCancelSel {
     background-color: #0a0a0a00;
 }
 
@@ -533,12 +545,202 @@ input[type='text'] {
 }
 
 @keyframes Fade {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 @keyframes fadein {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.shipment-ui {
+    display: none;
+    /* ẩn ban đầu */
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* ← canh giữa hoàn toàn */
+
+    width: 900px;
+    height: 600px;
+
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    flex-direction: row;
+    z-index: 9999;
+    /* đảm bảo nổi lên trên */
+}
+
+
+.shipment-map {
+    flex: 6;
+    background-color: #2b2b2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.shipment-list {
+    flex: 4;
+    background-color: #1d1f21;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    color: white;
+}
+
+.shipment-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #eee;
+    margin-bottom: 15px;
+}
+
+.shipment-entry {
+    display: flex;
+    background-color: #2a2c2f;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.shipment-entry:hover {
+    background-color: #383b40;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    transform: scale(1.01);
+    transition: 0.1s ease-in-out;
+}
+
+
+.shipment-entries {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 470px;
+    /* bạn có thể điều chỉnh theo UI */
+    padding-right: 5px;
+}
+
+
+
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #141414a9;
+}
+
+
+.shipment-icon {
+    width: 64px;
+    height: 32px;
+    margin-right: 15px;
+    border-radius: 6px;
+    color: #fff;
+    /* ✅ Bo tròn góc */
+    object-fit: cover;
+    /* ✅ Đảm bảo ảnh không bị méo */
+}
+
+.shipment-info {
+    flex: 1;
+}
+
+.shipment-title {
+    font-weight: bold;
+    color: #ffb400;
+}
+
+.shipment-sub,
+.shipment-loc {
+    display: block;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.shipment-extra {
+    text-align: right;
+    font-size: 14px;
+}
+
+.shipment-distance {
+    display: block;
+    color: #3ab4f2;
+}
+
+.shipment-price {
+    display: block;
+    color: #77dd77;
+    font-weight: bold;
+}
+
+.shipment-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-cancel {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-confirm {
+    opacity: 0.5;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background-color: #444;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background-color: #555;
+}
+
+.btn-confirm {
+    background-color: #3ab54a;
+    color: white;
+}
+
+.btn-confirm:hover {
+    background-color: #2e9d3c;
 }

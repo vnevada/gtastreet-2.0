@@ -164,6 +164,30 @@ function GetVehicleData(entity)
     return VehicleData or {}
 end
 
+function SelecteRoute()
+    SetNuiFocus(true, true)
+    print("[DEBUG] Routes gửi về UI: " .. json.encode(routes))
+    -- Gọi route trước, rồi gọi blip sau
+    lib.callback('Trucker:callback:GetAvailableRoutes', false, function(routes)
+        print("🔁 Nhận route từ server:", json.encode(routes))
+        
+        -- Gửi dữ liệu route lên UI và mở menu
+        SendNUIMessage({
+            action = "showShipmentUI",
+            data = routes
+        })
+
+        -- Tiếp tục gọi blip sau khi UI mở
+        lib.callback('vTrucker:getBlipPoints', false, function(blips)
+            print("📍 Blip data nhận được:", json.encode(blips))
+            SendNUIMessage({
+                action = "loadBlips",
+                data = blips
+            })
+        end)
+    end)
+end
+
 function StartShipment()
 
     local pCratecount = lib.callback.await('Trucker:callback:GetPlayerCrateCount', source)
@@ -176,8 +200,8 @@ function StartShipment()
     local VehicleData = Entity(VehicleEntity).state.Trucker
     if VehicleData then
         if VehicleData.Carrier then
-            if VehicleData.Carrier.Name == LocalPlayer.state.playerName then
-                if #VehicleData.Crates > 0 then
+            if VehicleData.Carrier == LocalPlayer.state.playerName then
+                if VehicleData.Crates and #VehicleData.Crates > 0 then
                     local alert = lib.alertDialog({
                         header = 'Hủy bỏ chuyến hàng hiện tại',
                         content = ('Bạn đang có %s thùng hàng chưa được giao trên xe này, bạn có muốn hủy bỏ chúng không?'):format(#VehicleData.Crates),
@@ -194,6 +218,8 @@ function StartShipment()
                         TriggerServerEvent('AdminLog:server:TruckerLog', 9843248, 'Hủy bỏ chuyến hàng', content)
                     else return
                     end
+                else
+                    SelecteRoute()
                 end
             else
                 return vlib:Notify(playerId, 6000, 'error', 'Không thể Start Shipment', 'Phương tiện này đang được sử dụng để vận chuyển hàng hóa, hãy /checkshipments để đánh dấu vị trí bạn muốn vận chuyển hoặc bán hàng.')
@@ -202,12 +228,8 @@ function StartShipment()
     end
 
 
-    VehicleData = {
-        Carrier = LocalPlayer.state.playerName,
-        Status = true
-    }
-    Entity(VehicleEntity).state:set('Trucker', VehicleData, true)
-    CheckShipments('supply')
+    SelecteRoute()
+
     -- ShowListSupply()
 end
 
@@ -299,3 +321,46 @@ function SetPlayerSupplyPoint(id)
     TriggerServerEvent('JobInteract:server:SendAmberAlert', 'trucker', 'Trucker Company', 'Hệ thống đã định vị nơi giao hàng bạn đã lựa chọn.')
     SetBlips('Trucker - Dia diem lay hang', vec3(SupplyPos.X, SupplyPos.Y, SupplyPos.Z))
 end
+
+local pickupBlip = nil
+RegisterNetEvent("vTrucker:client:StartRoute", function(data)
+    local supply = data.supply
+    local order = data.order
+
+    if pickupBlip then RemoveBlip(pickupBlip) end
+    if deliveryBlip then RemoveBlip(deliveryBlip) end
+
+    -- Vẽ blip lấy hàng
+    pickupBlip = AddBlipForCoord(supply.x, supply.y, supply.z or 0.0)
+    SetBlipSprite(pickupBlip, 478)
+    SetBlipColour(pickupBlip, 2) -- xanh lá
+    SetBlipScale(pickupBlip, 0.85)
+    SetBlipRoute(pickupBlip, true)
+    BeginTextCommandSetBlipName("STRING")
+    AddTextComponentString("~g~Diem lay hang: " .. supply.name)
+    EndTextCommandSetBlipName(pickupBlip)
+
+    -- Theo dõi đến gần điểm thì tạo blip giao hàng
+    CreateThread(function()
+        while pickupBlip do
+            Wait(1000)
+            local ped = PlayerPedId()
+            local coords = GetEntityCoords(ped)
+            local dist = #(coords - vector3(supply.x, supply.y, supply.z or 0.0))
+            if dist < 20.0 then
+                RemoveBlip(pickupBlip)
+
+                local deliveryBlip = AddBlipForCoord(order.x, order.y, order.z or 0.0)
+                SetBlipSprite(deliveryBlip, 478)
+                SetBlipColour(deliveryBlip, 3) -- xanh dương
+                SetBlipScale(deliveryBlip, 0.85)
+                SetBlipRoute(deliveryBlip, true)
+                BeginTextCommandSetBlipName("STRING")
+                AddTextComponentString("~b~Diem giao hang: " .. order.name)
+                EndTextCommandSetBlipName(deliveryBlip)
+                break
+            end
+        end
+    end)
+end)
+

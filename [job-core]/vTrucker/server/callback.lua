@@ -7,6 +7,58 @@ lib.callback.register('Trucker:callback:GetPlayerCrateCount', function(source)
     end
 end)
 
+lib.callback.register('Trucker:callback:GetAvailableRoutes', function(source)
+    local result = MySQL.query.await([[
+        SELECT 
+            ts.name AS supply_name, ts.posX AS supplyX, ts.posY AS supplyY,
+            to2.name AS order_name, to2.posX AS orderX, to2.posY AS orderY,
+            to2.items, to2.price
+        FROM truck_supply ts
+        JOIN truck_order to2 ON ts.items = to2.items
+        WHERE ts.stock > 0 AND to2.stock < 1000
+    ]])
+
+    if not result or #result == 0 then
+        return {}
+    end
+
+    local routes = {}
+    for _, row in ipairs(result) do
+        local dx = row.orderX - row.supplyX
+        local dy = row.orderY - row.supplyY
+        local distance = math.sqrt(dx * dx + dy * dy) / 100.0
+
+        table.insert(routes, {
+            item = row.items,
+            price = row.price,
+            distance = math.floor(distance * 10) / 10,
+            supply = {
+                name = row.supply_name,
+                x = row.supplyX,
+                y = row.supplyY
+            },
+            order = {
+                name = row.order_name,
+                x = row.orderX,
+                y = row.orderY
+            }
+        })
+    end
+
+    return routes
+end)
+
+lib.callback.register('vTrucker:getBlipPoints', function(source)
+    local supply = MySQL.query.await('SELECT id, name, posX, posY FROM truck_supply')
+    local order = MySQL.query.await('SELECT id, name, posX, posY FROM truck_order')
+    return {
+        supply = supply,
+        order = order
+    }
+end)
+
+
+
 lib.callback.register('Trucker:callback:GetSupplies', function(source)
     local response = MySQL.query.await('SELECT * FROM truck_supply')
     return response

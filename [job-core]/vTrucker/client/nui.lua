@@ -7,6 +7,11 @@ function CloseNUI()
     })
 end
 
+RegisterNUICallback("focus", function(data, cb)
+    SetNuiFocus(data.focus, data.focus)
+    cb({})
+end)
+
 RegisterNUICallback('CloseMenu', function(data, cb)
     CloseNUI()
     cb('ok')
@@ -40,60 +45,60 @@ RegisterNUICallback('trucker-selected-order', function(data, cb)
 end)
 
 function CheckShipments(type)
-    if type == 'supply' then
-        local SupplyData = lib.callback.await('Trucker:callback:GetSupplies')
-        SendNUIMessage({
-            display = true,
-            check = true,
-            nav = true,
-            type = 'supply',
-        })
-        SetNuiFocus(true, true)
-        for _, data in ipairs(SupplyData) do
-            local pCoords = GetEntityCoords(PlayerPedId())
-            local sCoords = vector3(data.posX, data.posY, data.posZ)
-            local distance = #(pCoords - sCoords)
-            SendNUIMessage({
-                display = true,
-                check = true,
-                nav = false,
-                type = 'supply',
-                id = data.id,
-                name        = ('%s #%s'):format(data.name, data.id),
-                item        = data.items,
-                stock       = data.stock,
-                price       = data.price,
-                location    = ('%s (%sm)'):format(data.streetzone, math.floor(distance))
-            })
-        end
-    else
-        local OrderData = lib.callback.await('Trucker:callback:GetOrders')
-        SendNUIMessage({
-            display = true,
-            check = true,
-            nav = true,
-            type = 'order',
-        })
-        SetNuiFocus(true, true)
+    -- if type == 'supply' then
+    --     local SupplyData = lib.callback.await('Trucker:callback:GetSupplies')
+    --     SendNUIMessage({
+    --         display = true,
+    --         check = true,
+    --         nav = true,
+    --         type = 'supply',
+    --     })
+    --     SetNuiFocus(true, true)
+    --     for _, data in ipairs(SupplyData) do
+    --         local pCoords = GetEntityCoords(PlayerPedId())
+    --         local sCoords = vector3(data.posX, data.posY, data.posZ)
+    --         local distance = #(pCoords - sCoords)
+    --         SendNUIMessage({
+    --             display = true,
+    --             check = true,
+    --             nav = false,
+    --             type = 'supply',
+    --             id = data.id,
+    --             name        = ('%s #%s'):format(data.name, data.id),
+    --             item        = data.items,
+    --             stock       = data.stock,
+    --             price       = data.price,
+    --             location    = ('%s (%sm)'):format(data.streetzone, math.floor(distance))
+    --         })
+    --     end
+    -- else
+    --     local OrderData = lib.callback.await('Trucker:callback:GetOrders')
+    --     SendNUIMessage({
+    --         display = true,
+    --         check = true,
+    --         nav = true,
+    --         type = 'order',
+    --     })
+    --     SetNuiFocus(true, true)
 
-        for _, data in ipairs(OrderData) do
-            local pCoords = GetEntityCoords(PlayerPedId())
-            local oCoords = vector3(data.posX, data.posY, data.posZ)
-            local distance = #(pCoords - oCoords)
-            SendNUIMessage({
-                display = true,
-                check = true,
-                nav = false,
-                type = 'order',
-                id = data.id,
-                name        = ('%s #%s'):format(data.name, data.id),
-                item        = data.items,
-                stock       = data.stock,
-                price       = data.price,
-                location    = ('%s (%sm)'):format(data.streetzone, math.floor(distance))
-            })
-        end
-    end
+    --     for _, data in ipairs(OrderData) do
+    --         local pCoords = GetEntityCoords(PlayerPedId())
+    --         local oCoords = vector3(data.posX, data.posY, data.posZ)
+    --         local distance = #(pCoords - oCoords)
+    --         SendNUIMessage({
+    --             display = true,
+    --             check = true,
+    --             nav = false,
+    --             type = 'order',
+    --             id = data.id,
+    --             name        = ('%s #%s'):format(data.name, data.id),
+    --             item        = data.items,
+    --             stock       = data.stock,
+    --             price       = data.price,
+    --             location    = ('%s (%sm)'):format(data.streetzone, math.floor(distance))
+    --         })
+    --     end
+    -- end
 end
 
 RegisterNUICallback('check-shipment', function(data, cb)
@@ -150,3 +155,36 @@ RegisterNUICallback('find-shipment', function(data, cb)
  
     cb('ok')
 end)
+
+RegisterNUICallback("takeRoute", function(data, cb)
+    local route = data.route
+    if not route then return end
+
+    SetNuiFocus(false, false)
+
+    -- Gửi thông tin cho client (có thể là chính mình)
+    TriggerEvent("vTrucker:client:StartRoute", {
+        supply = {
+            name = route.supply.name,
+            x = route.supply.x or 0.0,
+            y = route.supply.y or 0.0,
+            z = route.supply.z or 0.0
+        },
+        order = {
+            name = route.order.name,
+            x = route.order.x or 0.0,
+            y = route.order.y or 0.0,
+            z = route.order.z or 0.0
+        }
+    })
+
+    local VehicleEntity = GetVehiclePedIsIn(PlayerPedId())
+    VehicleData = {
+        Carrier = LocalPlayer.state.playerName,
+        Status = true
+    }
+    Entity(VehicleEntity).state:set('Trucker', VehicleData, true)
+
+    cb("ok")
+end)
+
