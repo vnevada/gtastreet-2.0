@@ -1,5 +1,5 @@
 RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
-    MySQL.Async.fetchAll('SELECT status FROM users WHERE identifier = @identifier', {
+    MySQL.Async.fetchAll('SELECT player_status FROM users WHERE identifier = @identifier', {
 		['@identifier'] = xPlayer.identifier
 	}, function(results)
         local results = json.decode(results[1].status)
@@ -41,7 +41,7 @@ end
 AddEventHandler('esx:playerDropped', function(playerId, reason)
     local status = GetPlayerStatus(playerId)
     local xPlayer = ESX.GetPlayerFromId(playerId)
-	MySQL.Async.fetchAll('SELECT status FROM users WHERE identifier = @identifier', {
+	MySQL.Async.fetchAll('SELECT player_status FROM users WHERE identifier = @identifier', {
 		['@identifier'] = xPlayer.identifier
 	}, function(results)
         local results = json.decode(results[1].status)

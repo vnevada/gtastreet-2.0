@@ -128,6 +128,7 @@ RegisterNetEvent('v-appearance:client:LoadPlayerSkinFromServerId', function(play
             local appearance = json.decode(cb.appearance)
             local clothes = json.decode(cb.clothes)
 
+            print(json.encode(appearance))
             -- Set Player - Ped/Model --
             if json.encode(cb.appearance) ~= 'null' then
                 local model = json.encode(appearance.model) or 'mp_m_freemode_01'

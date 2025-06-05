@@ -1,9 +1,10 @@
 function DecimalToHex(value)
+        if not value then return end
     if type(value) == "string" then
 		value = tonumber(value);
 	end
     -- print(value)
-	nHexVal = ("%X"):format(value) 
+    nHexVal = ("%X"):format(value) 
 	sHexVal = nHexVal.."";
 	return sHexVal;
 end
@@ -56,9 +57,6 @@ Citizen.CreateThread(function()
 end)
 
 ESX.RegisterServerCallback('vLogin:server:GetPlayerCharacter', function(src, cb, playerId)
-    print(GetPlayerIdentifierByType(src, 'license'))
-    print(src, playerId)
-    print(GetPlayerIdentifierByType(src, 'steam'))
     if not GetPlayerIdentifierByType(src, 'steam') then
         cb('noSteam')
         DropPlayer(src, 'Bạn cần mở Steam trước khi tham gia vào máy chủ.')
@@ -67,100 +65,100 @@ ESX.RegisterServerCallback('vLogin:server:GetPlayerCharacter', function(src, cb,
         local value, d = string.gsub(steamId, 'steam:', '')
         local license = string.gsub(tostring(GetPlayerIdentifierByType(src, 'license')), 'license:', '')
 
-        local charData = MySQL.query.await('SELECT * FROM users WHERE SteamId64 = ?', { tostring(tonumber(('%s'):format(value), 16)) })
+        local charData = MySQL.query.await('SELECT * FROM users WHERE steamid = ?', { tostring(tonumber(('%s'):format(value), 16)) })
 
         for i = 1, #charData do
-            -- if DecimalToHex(tonumber(charData[i].SteamId64)) == string.upper(value) then
-                -- print(charData[i].firstname, charData[i].lastname, string.find(charData[i].identifier, license))
-                if charData[i].registered == 0 then
-                    if not string.find(charData[i].identifier, license) then
-            
-                        encode = tostring(charData[i].SteamId64)
-                        identifier = string.gsub(encode, '%.0', '')
-                        identifier = string.gsub(identifier, '"', '')
-    
-                        if DecimalToHex(tonumber(charData[i].SteamId64)) == string.upper(value) then
-                            local register, charSlot = 0, 1
-                            local newCharData = MySQL.query.await('SELECT * FROM users', {})
-                            for d = 1, #newCharData do
-                                if string.find(newCharData[d].identifier, license) and charData[i].SteamId64 == newCharData[d].SteamId64 then
-                                    charSlot = charSlot + 1
-                                    if newCharData[d].firstname == charData[i].fistrname and charData[i].lastname == newCharData[d].lastname then
-                                        register = newCharData[d].registered
-                                    end
+            if charData[i].registered == 0 and charData[i].steamid then
+                print('1', charData[i].identifier)
+                if not charData[i].identifier then -- not string.find(charData[i].identifier, license)
+        
+                    encode = tostring(charData[i].steamid)
+                    identifier = string.gsub(encode, '%.0', '')
+                    identifier = string.gsub(identifier, '"', '')
+
+                    print('2', DecimalToHex(tonumber(charData[i].steamid)) == string.upper(value))
+
+                    if DecimalToHex(tonumber(charData[i].steamid)) == string.upper(value) then
+                        local register, charSlot = 0, 1
+                        local newCharData = MySQL.query.await('SELECT * FROM users', {})
+                        for d = 1, #newCharData do
+                            if newCharData[d].identifier and string.find(newCharData[d].identifier, license) and charData[i].steamid == newCharData[d].steamid then
+                                charSlot = charSlot + 1
+                                if newCharData[d].firstname == charData[i].fistrname and charData[i].lastname == newCharData[d].lastname then
+                                    register = newCharData[d].registered
                                 end
                             end
-                            local newIdentifier = ('char%s:%s'):format(charSlot, license)
-                            if register == 0 then
-                                local accounts = {money = 0, black_money = 0, bank = 5000}
-                                local defaultGroup = "user"
-                                local inventory = {{name = "money", count = 5000, slot = 1}}
-                                local job = "unemployed"
-                                local metadata = {armor = 0, health = 200}
-                                local position = { x = -154.338074, y = -973.922729, z = 269.135406}
-                                local status    = {{label = "hunger", value = 100}, {label = "thirst", value = 100}}
-                                local admin     = {rank = 0, name = "None"}
-                                local jobdata   = {side = "Không có", main = "Không có"}
-                                local faction   = {division = 0, name = "Không có", rank = 0, badgeNum = 0}
-                                local gang      = {division = 0, name = "Không có", rank = 0}
-                                local business  = {division = 0, name = "Không có", rank = 0}
-                                local trucker   = {crateCount = 0}
-                                local damages   = {}
-                                MySQL.query.await('UPDATE users SET identifier = ?, registered = 1, is_dead = 0,\
-                                                                    accounts = ?, `group` = ?, inventory = ?, `job` = ?, metadata = ?, position = ?,\
-                                                                    status = ?, admin = ?, jobdata = ?, faction = ?, gang = ?, business = ?, trucker = ?,\
-                                                                    damages = ?\
-                                                                    WHERE id = ?', {
-                                                newIdentifier,
-                                                json.encode(accounts), defaultGroup, json.encode(inventory), job, json.encode(metadata), json.encode(position),
-                                                json.encode(status), json.encode(admin), json.encode(jobdata), json.encode(faction), json.encode(gang),
-                                                json.encode(business), json.encode(trucker), json.encode(damages),
-                                                charData[i].id})
-                            end
                         end
-                    end
-                else
-                    if charData[i].vSecurity == 0 then
-                        local license = string.gsub(tostring(GetPlayerIdentifierByType(src, 'license')), 'license:', '')
-                        local lastSplit = string.find(charData[i].identifier, ':')
-                        
-                        if license ~= string.sub(charData[i].identifier, lastSplit+1, -1) then
-                            local newIdentifier = ('char%s:%s'):format(math.random(50, 100)+math.random(1, 10), license)
-
-                            local CharacterData = MySQL.query.await('SELECT * FROM users', {})
-                            for v = 1, #CharacterData do
-                                while CharacterData[v].identifier == newIdentifier do
-                                    local newId = math.random(50, 100)+math.random(math.random(1, 10), math.random(1, 10)) or math.random(15, 30)
-                                    print(newId)
-                                    newIdentifier = ('char%s:%s'):format(newId, license)
-                                end
-                            end
-                            MySQL.query.await('UPDATE users SET identifier = ? WHERE id = ?', {newIdentifier, charData[i].id})
-                            -- DropPlayer(src, ('VTEAM SECURITY: Hệ thống vừa cập nhật lại Identifier cho nhân vật %s %s, vui lòng tham gia lại máy chủ.'):format(charData[i].firstname, charData[i].lastname))
-                        end
-
-                        local CharacterData = MySQL.query.await('SELECT * FROM users', {})
-                        for v = 1, #CharacterData do
-                            print(charData[i].firstname, charData[i].lastname)
-                            if CharacterData[v].identifier == charData[i].identifier and CharacterData[v].firstname ~= charData[i].firstname then
-                                local newIdentifier = ('char%s:%s'):format(math.random(50, 100)+math.random(1, 10), license)
-
-                                while CharacterData[v].identifier == newIdentifier do
-                                    print('newIdentifier', newIdentifier)
-                                    Wait(100)
-                                end
-                                print('Final', newIdentifier)
-                                MySQL.query.await('UPDATE users SET identifier = ? WHERE id = ?', {newIdentifier, charData[i].id})
-                            end
-                        end
-                    else
-                        if string.find(charData[i].identifier, license) == nil then
-                            DropPlayer(src, ('VTEAM SECURITY: Hệ thống phát hiện Rockstar License của Computer này không trùng khớp với Rockstar License được liên kết với nhân vật %s %s.'):format(charData[i].firstname, charData[i].lastname))
-                            return
+                        local newIdentifier = ('char%s:%s'):format(charSlot, license)
+                        if register == 0 then
+                            local accounts = {money = 0, black_money = 0, bank = 5000}
+                            local defaultGroup = "user"
+                            local inventory = {{name = "money", count = 5000, slot = 1}}
+                            local job = "unemployed"
+                            local metadata = {armor = 0, health = 200}
+                            local position = { x = -154.338074, y = -973.922729, z = 269.135406}
+                            local status    = {{label = "hunger", value = 100}, {label = "thirst", value = 100}}
+                            local admin     = {rank = 0, name = "None"}
+                            local jobdata   = {side = "Không có", main = "Không có"}
+                            local faction   = {division = 0, name = "Không có", rank = 0, badgeNum = 0}
+                            local gang      = {division = 0, name = "Không có", rank = 0}
+                            local business  = {division = 0, name = "Không có", rank = 0}
+                            local trucker   = {crateCount = 0}
+                            local damages   = {}
+                            MySQL.query.await('UPDATE users SET identifier = ?, SteamId64 = ?, registered = 1, is_dead = 0,\
+                                                                accounts = ?, `group` = ?, inventory = ?, `job` = ?, metadata = ?, position = ?,\
+                                                                player_status = ?, admin = ?, jobdata = ?, faction = ?, gang = ?, business = ?, trucker = ?,\
+                                                                damages = ?\
+                                                                WHERE id = ?', {
+                                            newIdentifier, charData[i].steamid,
+                                            json.encode(accounts), defaultGroup, json.encode(inventory), job, json.encode(metadata), json.encode(position),
+                                            json.encode(status), json.encode(admin), json.encode(jobdata), json.encode(faction), json.encode(gang),
+                                            json.encode(business), json.encode(trucker), json.encode(damages),
+                                            charData[i].id})
                         end
                     end
                 end
-            -- end
+            -- else
+            --     if charData[i].vSecurity == 0 then
+            --         local license = string.gsub(tostring(GetPlayerIdentifierByType(src, 'license')), 'license:', '')
+            --         local lastSplit = string.find(charData[i].identifier, ':')
+                    
+            --         if license ~= string.sub(charData[i].identifier, lastSplit+1, -1) then
+            --             local newIdentifier = ('char%s:%s'):format(math.random(50, 100)+math.random(1, 10), license)
+
+            --             local CharacterData = MySQL.query.await('SELECT * FROM users', {})
+            --             for v = 1, #CharacterData do
+            --                 while CharacterData[v].identifier == newIdentifier do
+            --                     local newId = math.random(50, 100)+math.random(math.random(1, 10), math.random(1, 10)) or math.random(15, 30)
+            --                     print(newId)
+            --                     newIdentifier = ('char%s:%s'):format(newId, license)
+            --                 end
+            --             end
+            --             MySQL.query.await('UPDATE users SET identifier = ? WHERE id = ?', {newIdentifier, charData[i].id})
+            --             -- DropPlayer(src, ('VTEAM SECURITY: Hệ thống vừa cập nhật lại Identifier cho nhân vật %s %s, vui lòng tham gia lại máy chủ.'):format(charData[i].firstname, charData[i].lastname))
+            --         end
+
+            --         local CharacterData = MySQL.query.await('SELECT * FROM users', {})
+            --         for v = 1, #CharacterData do
+            --             print(charData[i].firstname, charData[i].lastname)
+            --             if CharacterData[v].identifier == charData[i].identifier and CharacterData[v].firstname ~= charData[i].firstname then
+            --                 local newIdentifier = ('char%s:%s'):format(math.random(50, 100)+math.random(1, 10), license)
+
+            --                 while CharacterData[v].identifier == newIdentifier do
+            --                     print('newIdentifier', newIdentifier)
+            --                     Wait(100)
+            --                 end
+            --                 print('Final', newIdentifier)
+            --                 MySQL.query.await('UPDATE users SET identifier = ? WHERE id = ?', {newIdentifier, charData[i].id})
+            --             end
+            --         end
+            --     else
+            --         if string.find(charData[i].identifier, license) == nil then
+            --             DropPlayer(src, ('VTEAM SECURITY: Hệ thống phát hiện Rockstar License của Computer này không trùng khớp với Rockstar License được liên kết với nhân vật %s %s.'):format(charData[i].firstname, charData[i].lastname))
+            --             return
+            --         end
+            --     end
+            end
         end
 
         Wait(100)
@@ -172,8 +170,9 @@ ESX.RegisterServerCallback('vLogin:server:GetPlayerCharacter', function(src, cb,
         local value, d = string.gsub(steamId, 'steam:', '')
 
         for i = 1, #charData do
-            local lastSplit = string.find(charData[i].identifier, ':')
-            if license == string.sub(charData[i].identifier, lastSplit+1, -1) and DecimalToHex(tonumber(charData[i].SteamId64)) == string.upper(value) then
+            -- local lastSplit = string.find(charData[i].identifier, ':')
+            -- if license == string.sub(charData[i].identifier, lastSplit+1, -1) and DecimalToHex(tonumber(charData[i].steamid)) == string.upper(value) then
+            if DecimalToHex(tonumber(charData[i].steamid)) == string.upper(value) then
                 table.insert(CharacterData, charData[i])
             end
         end
@@ -190,9 +189,9 @@ ESX.RegisterServerCallback('vLogin:server:GetPlayerData', function(src, cb, iden
     local charData = MySQL.query.await('SELECT * FROM users WHERE identifier = ?', {identifier})
 
     if charData[1].appearance == nil then
-        cb({appearance = true, sex = charData[1].sex})
+        cb({appearance = true, sex = charData[1].gender})
     else
-        cb({sex = charData[1].sex})
+        cb({sex = charData[1].gender})
     end
 end)
 

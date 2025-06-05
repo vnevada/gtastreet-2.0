@@ -108,7 +108,7 @@ RegisterNUICallback('SelectCharacter', function(data, cb)
     SetNuiFocus(false, false)
     ESX.TriggerServerCallback('vLogin:server:GetSexData', function(cb)
         local model = 'mp_m_freemode_01'
-        if cb[1].sex == 'f' then
+        if cb[1].gender == 'Nữ' then
             model = 'mp_f_freemode_01'
         end
         local pData = json.decode(cb[1].appearance)
@@ -236,4 +236,3 @@ RegisterCommand('fixprops', function()
         end
     end
 end)
-

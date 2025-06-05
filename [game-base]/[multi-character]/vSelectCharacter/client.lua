@@ -1,0 +1,391 @@
+local cam = nil
+local currentIndex = 1
+local spawnedPeds = {}
+
+-- local characterSlots = {
+--     {
+--         name = "Shadow Syed",
+--         job = "Auto Exotic - Recruit",
+--         dob = "04-09-1991",
+--         cid = 999,
+--         model = `mp_m_freemode_01`,
+--         coords = vector4(-2094.67, -1014.90, 8.98, 270.0),
+--         cam = {
+--             pos = vec3(-2091.95, -1015.78, 9.49),
+--             rot = vec3(-1.46, 0.0, 72.12)
+--         }
+--     },
+--     {
+--         name = "Markus Davis",
+--         job = "SAST - Officer",
+--         dob = "01-05-1990",
+--         cid = 1002,
+--         model = `mp_m_freemode_01`,
+--         coords = vector4(-2086.70, -1012.0, 8.57, 130.0),
+--         cam = {
+--             pos = vec3(-2088.79, -1013.90, 9.13),
+--             rot = vec3(-8.33, -0.00, -45.12)
+--         }
+--     },
+--     {
+--         name = "Damien Chou",
+--         job = "Founder - Son of Hiển",
+--         dob = "01-05-1990",
+--         cid = 1002,
+--         model = `mp_m_freemode_01`,
+--         coords = vector4(-2090.70, -1022.0, 8.57, 345.0),
+--         cam = {
+--             pos = vec3(-2089.66, -1019.00, 9.12),
+--             rot = vec3(-4.64, 0.00, 161.28)
+--         }
+--     }
+-- }
+
+local faceFeaturesId = {
+    ['noseWidth']        = 0,
+    ['noseBoneTwist']    = 1,
+    ['nosePeakHigh']     = 2,
+    ['nosePeakSize']     = 3,
+    ['noseBoneHigh']     = 4,
+    ['nosePeakLowering'] = 5,
+    ['eyeBrownHigh']     = 6,
+    ['eyeBrownForward']  = 7,
+    ['cheeksBoneHigh']   = 8,
+    ['cheeksWidth']      = 9,
+    ['cheeksBoneWidth']  = 10,
+    ['eyesOpening']      = 11,
+    ['lipsThickness']    = 12,
+    ['jawBoneWidth']     = 13,
+    ['jawBoneBackSize']  = 14,
+    ['chinBoneLowering'] = 15,
+    ['chinBoneLenght']   = 16,
+    ['chinBoneSize']     = 17,
+    ['chinHole']         = 18,
+    ['neckThickness']    = 19,
+}
+
+local headOverlays = {
+    ['blemishes']       = 0,
+    ['beard']           = 1,
+    ['eyebrows']        = 2,
+    ['ageing']          = 3,
+    ['makeUp']          = 4,
+    ['blush']           = 5,
+    ['complexion']      = 6,
+    ['sunDamage']       = 7,
+    ['lipstick']        = 8,
+    ['moleAndFreckles'] = 9,
+    ['chestHair']       = 10,
+    ['bodyBlemishes']   = 11,
+}
+
+local colourType = {
+    ['beard'] = 1,
+    ['eyebrows'] = 1,
+    ['makeUp'] = 0,
+    ['blush'] = 2,
+    ['lipstick'] = 2,
+    ['chestHair'] = 1,
+}
+
+local characterSlots = {}
+
+RegisterCommand("charselect", function()
+    SetNuiFocus(true, true)
+        SendNUIMessage({ action = "openUI" })
+    --     SetEntityCoords(PlayerPedId(), -2079.78, -1019.68, 8.97)
+    -- local res = lib.callback.await('vSelectCharacter:callback:GetDataCharacters', source)
+    -- characterSlots = res
+    -- print(characterSlots[1])
+    -- SelectCharacter()
+end)
+
+
+function SelectCharacter()
+    local char = characterSlots[1]
+    if not char then return end
+
+    if not cam then
+        cam = CreateCam("DEFAULT_SCRIPTED_CAMERA", true)
+        SetCamCoord(cam, char.cam.pos.x, char.cam.pos.y, char.cam.pos.z)
+        SetCamRot(cam, char.cam.rot.x, char.cam.rot.y, char.cam.rot.z)
+        SetCamActive(cam, true)
+        RenderScriptCams(true, true, 500, true, true)
+    else
+        local currentPos = GetCamCoord(cam)
+        local currentRot = GetCamRot(cam, 2)
+        smoothCameraMove(currentPos, char.cam.pos, currentRot, char.cam.rot, 750) -- 750ms
+    end
+        local results = spawnCharacters()
+
+
+    if results then
+        SetNuiFocus(true, true)
+        SendNUIMessage({ action = "openUI" })
+        SendNUIMessage({
+        action = "updateInfo",
+        name = char.name,
+        job = char.job,
+        gender = char.gender,
+        dob = char.dob,
+        currentIndex = currentIndex,
+        total = #characterSlots
+    })
+    end
+end
+
+function ReloadSkin(playerPed, id)
+    print(id)
+    local data = lib.callback.await('vSelectCharacter:callback:GetDataCharacter', source, id)
+
+    if data then
+        SetPedAoBlobRendering(playerPed, true)
+        ResetEntityAlpha(playerPed)
+        local appearance = json.decode(data[1].appearance)
+        local clothes = json.decode(data[1].clothes)
+
+        -- Set Player - Ped/Model --
+        print(data[1].appearance)
+        if json.encode(data[1].appearance) ~= 'null' then
+            local model = json.encode(appearance.model)
+            if IsModelInCdimage(model) and IsModelValid(model) then
+                RequestModel(model)
+                while not HasModelLoaded(model) do
+                    Wait(0)
+                end
+                SetPlayerModel(PlayerId(), model)
+                SetModelAsNoLongerNeeded(model)
+            end
+
+            -- Set Ped Head Blend --
+            local headBlend = appearance.headBlend
+            SetPedHeadBlendData(playerPed, headBlend.shapeFirst, headBlend.shapeSecond, headBlend.shapeThird, headBlend.skinFirst, headBlend.skinSecond, headBlend.skinThird, headBlend.shapeMix, headBlend.skinMix, headBlend.thirdMix, true)
+
+            -- Set Ped Face Feature --
+            local faceFeatures = appearance.faceFeatures
+            for i, v in pairs(faceFeatures) do
+                SetPedFaceFeature(playerPed, faceFeaturesId[i], v)
+            end
+            
+            -- Set Ped Head Overlay --
+            local headOverlay = appearance.headOverlays
+            for i, v in pairs(headOverlay) do
+                if v.color == 255 then
+                    SetPedHeadOverlay(playerPed, headOverlays[i], v.style, 0.0)
+                    SetPedHeadOverlayColor(playerPed, headOverlays[i], colourType[i] or 0, v.color, v.secondColor)
+                else
+                    SetPedHeadOverlay(playerPed, headOverlays[i], v.style, v.opacity)
+                    SetPedHeadOverlayColor(playerPed, headOverlays[i], colourType[i] or 0, v.color, v.secondColor)
+                end
+            end
+
+            -- Set Ped Components / Clothes --
+            for i = 1, #clothes.components do
+                cData = clothes.components[i]
+                if cData.components_id ~= 0 and cData.components_id ~= 2 then
+                    SetPedComponentVariation(playerPed, cData.component_id, cData.drawable, cData.texture, 0)
+                end
+            end
+
+            SetPedComponentVariation(playerPed, 2, appearance.hair.style, appearance.hair.texture, 0)
+            SetPedHairColor(playerPed, appearance.hair.color, appearance.hair.highlight)
+            SetPedEyeColor(playerPed, appearance.eyeColor)
+
+            -- Set Ped Components / Accessories --
+            for i = 1, #clothes.props do
+                pData = clothes.props[i]
+                SetPedPropIndex(playerPed, pData.prop_id, pData.drawable, 0, true)
+            end
+        end
+        SetEntityCollision(playerPed, true)
+        FreezeEntityPosition(playerPed, false)
+        SetEntityInvincible(playerPed, false)
+        return true
+    else
+        return false
+    end
+end
+
+function spawnCharacters()
+    for i, char in ipairs(characterSlots) do
+        RequestModel(char.model)
+        while not HasModelLoaded(char.model) do Wait(0) end
+
+
+        local ped = CreatePed(4, char.model, char.coords.x, char.coords.y, char.coords.z - 1.0, char.coords.w, false, true)
+        FreezeEntityPosition(ped, true)
+        SetEntityInvincible(ped, true)
+        SetBlockingOfNonTemporaryEvents(ped, true)
+        local results = ReloadSkin(ped, characterSlots[i].cid)
+
+        if not results then
+            DeletePed(ped)
+            ped = CreatePed(4, char.model, char.coords.x, char.coords.y, char.coords.z - 1.0, char.coords.w, false, true)
+            FreezeEntityPosition(ped, true)
+            SetEntityInvincible(ped, true)
+            SetBlockingOfNonTemporaryEvents(ped, true)
+        end
+        Wait(1500)
+        SetEntityCoords(ped, char.coords.x, char.coords.y, char.coords.z - 1.0)
+        SetEntityHeading(ped, char.coords.w)
+
+        -- Chọn animation theo nhân vật
+        if i == 3 then
+            TaskStartScenarioInPlace(ped, "PROP_HUMAN_SEAT_CHAIR", 0, true)
+        elseif i == 2 then
+            TaskStartScenarioInPlace(ped, "PROP_HUMAN_SEAT_CHAIR", 0, true)
+        else
+            TaskStartScenarioInPlace(ped, "WORLD_HUMAN_STAND_IMPATIENT", 0, true)
+        end
+
+        spawnedPeds[i] = ped
+    end
+    return true
+end
+
+function smoothCameraMove(fromPos, toPos, fromRot, toRot, duration)
+    local startTime = GetGameTimer()
+
+    CreateThread(function()
+        while true do
+            local now = GetGameTimer()
+            local progress = (now - startTime) / duration
+
+            if progress >= 1.0 then
+                SetCamCoord(cam, toPos.x, toPos.y, toPos.z)
+                SetCamRot(cam, toRot.x, toRot.y, toRot.z)
+                break
+            end
+            local x = fromPos.x + (toPos.x - fromPos.x) * progress
+            local y = fromPos.y + (toPos.y - fromPos.y) * progress
+            local z = fromPos.z + (toPos.z - fromPos.z) * progress
+
+            local rx = fromRot.x + (toRot.x - fromRot.x) * progress
+            local ry = fromRot.y + (toRot.y - fromRot.y) * progress
+            local rz = fromRot.z + (toRot.z - fromRot.z) * progress
+            SetCamCoord(cam, x, y, z)
+            SetCamRot(cam, rx, ry, rz)
+            Wait(0)
+        end
+    end)
+end
+
+function focusOnCharacter(index)
+    local char = characterSlots[index]
+    if not char then return end
+
+    if not cam then
+        cam = CreateCam("DEFAULT_SCRIPTED_CAMERA", true)
+        SetCamCoord(cam, char.cam.pos.x, char.cam.pos.y, char.cam.pos.z)
+        SetCamRot(cam, char.cam.rot.x, char.cam.rot.y, char.cam.rot.z)
+        SetCamActive(cam, true)
+        RenderScriptCams(true, true, 500, true, true)
+    else
+        local currentPos = GetCamCoord(cam)
+        local currentRot = GetCamRot(cam, 2)
+        smoothCameraMove(currentPos, char.cam.pos, currentRot, char.cam.rot, 750) -- 750ms
+    end
+
+    SendNUIMessage({
+        action = "updateInfo",
+        name = char.name,
+        job = char.job,
+        cid = char.cid,
+        dob = char.dob,
+        currentIndex = currentIndex,
+        total = #characterSlots
+    })
+end
+
+RegisterNUICallback("nextCharacter", function(_, cb)
+    currentIndex = currentIndex + 1
+    if currentIndex > #characterSlots then
+        currentIndex = 1 -- quay về nhân vật đầu
+    end
+
+    print(json.encode(characterSlots[currentIndex]))
+
+    focusOnCharacter(currentIndex)
+    cb({})
+end)
+
+
+RegisterNUICallback("prevCharacter", function(_, cb)
+    currentIndex = currentIndex - 1
+    if currentIndex < 1 then
+        currentIndex = #characterSlots -- quay về nhân vật cuối
+    end
+    focusOnCharacter(currentIndex)
+    cb({})
+end)
+
+
+RegisterNUICallback("selectCharacter", function(_, cb)
+    local char = characterSlots[currentIndex]
+    print("Selected: ", char.name)
+    SetNuiFocus(false, false)
+    SendNUIMessage({ action = "closeUI" })
+    RenderScriptCams(false, true, 500, true, true)
+    DestroyCam(cam, true)
+    for _, ped in ipairs(spawnedPeds) do
+        DeleteEntity(ped)
+    end
+    -- Hiện lại HUD
+    TriggerEvent("esx_hud:HudToggle", true)
+    DisplayRadar(true)
+    TriggerEvent('chat:toggleChat', true)
+    DestroyCam(cam)
+    cam = nil
+    cb({})
+end)
+
+RegisterCommand("savecam", function()
+    local camCoords = GetFinalRenderedCamCoord()
+    local camRot = GetFinalRenderedCamRot(2)
+
+    print(string.format("📍 Camera pos: vec3(%.2f, %.2f, %.2f)", camCoords.x, camCoords.y, camCoords.z))
+    print(string.format("🎯 Camera rot: vec3(%.2f, %.2f, %.2f)", camRot.x, camRot.y, camRot.z))
+end)
+
+RegisterCommand("getcoords", function()
+    local playerPed = PlayerPedId()
+    local coords = GetEntityCoords(playerPed)
+    print(("[TOẠ ĐỘ] Vị trí hiện tại: x = %.2f, y = %.2f, z = %.2f"):format(coords.x, coords.y, coords.z))
+end, false)
+
+
+RegisterCommand('reloadskin', function()
+    local playerId = GetPlayerServerId(PlayerId())
+    TriggerEvent('v-appearance:client:LoadPlayerSkinFromServerId', playerId)
+    for _, v in pairs(GetGamePool("CObject")) do
+        if IsEntityAttachedToEntity(PlayerPedId(), v) then
+            SetEntityAsMissionEntity(v, true, true)
+            DeleteObject(v)
+            DeleteEntity(v)
+        end
+    end
+    Wait(2000)
+    if LocalPlayer.state.InPrison then
+        TriggerEvent('vPrison:client:ReupdateClothing')
+    end
+end)
+
+RegisterCommand('fixprop', function()
+    for _, v in pairs(GetGamePool("CObject")) do
+        if IsEntityAttachedToEntity(PlayerPedId(), v) then
+            SetEntityAsMissionEntity(v, true, true)
+            DeleteObject(v)
+            DeleteEntity(v)
+        end
+    end
+end)
+
+RegisterCommand('fixprops', function()
+    for _, v in pairs(GetGamePool("CObject")) do
+        if IsEntityAttachedToEntity(PlayerPedId(), v) then
+            SetEntityAsMissionEntity(v, true, true)
+            DeleteObject(v)
+            DeleteEntity(v)
+        end
+    end
+end)
