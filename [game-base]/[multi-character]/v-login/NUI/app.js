@@ -1,16 +1,3 @@
-window.addEventListener('message', function (event) {
-    var item = event.data;
-    if (item.clear == true) {
-        $(".content").empty();
-    }
-    if (item.display == true) {
-        $(".container").show();
-    }
-    if (item.display == false) {
-        $(".container").fadeOut(100);
-    }
-});
-
 document.addEventListener('DOMContentLoaded', function () {
     $(".container").hide();
 });
@@ -51,22 +38,34 @@ function SelectedCharacter(firstName, lastName, identifier) {
 }
 
 window.addEventListener('message', function (event) {
-    var data = event.data;
-    if (data.display === true & data.type === 'selectChar') {
-        if (data.lastName !== undefined) {
-            $(".content").append(`
-                <div class="label" id='${data.firstName}${data.lastName}' onclick="SelectCharacter('${data.firstName}', '${data.lastName}', '${data.identifier}')" style="background-size: cover; background: linear-gradient(#00000000, #5a6a75);">
-                    <p class="label-name">${data.firstName} ${data.lastName}</p>
-                    <p class="label-status">Bình thường</p>
-                </div>
+    const data = event.data;
+
+    if (data.clear) {
+        $('.content').empty();
+    }
+
+    if (data.display === true) {
+        $('.container').show();
+
+        if (data.type === 'selectChar') {
+            if (data.lastName !== undefined) {
+                $('.content').append(`
+                    <div class="label" id='${data.firstName}${data.lastName}' onclick="SelectCharacter('${data.firstName}', '${data.lastName}', '${data.identifier}')" style="background-size: cover; background: linear-gradient(#00000000, #5a6a75);">
+                        <p class="label-name">${data.firstName} ${data.lastName}</p>
+                        <p class="label-status">Bình thường</p>
+                    </div>
+                `);
+            }
+            $('.hint').empty();
+            $('.hint').append(`
+            Gợi ý: Bấm phím E để hiển bảng chọn nhân vật nếu không có
             `);
         }
-        $(".hint").empty()
-        $(".hint").append(`
-        Gợi ý: Bấm phím E để hiển bảng chọn nhân vật nếu không có
-        `)
+    } else if (data.display === false) {
+        $('.container').fadeOut(100);
     }
-    if (data.clearHint === true) {
-        $(".hint").empty()
+
+    if (data.clearHint) {
+        $('.hint').empty();
     }
 });
