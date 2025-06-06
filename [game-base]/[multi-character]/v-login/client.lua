@@ -19,8 +19,8 @@ local Keys = {
 local canRelog = true
 
 Citizen.CreateThread(function()
-    while true do
-        Citizen.Wait(1)
+    while not playerLogin and not showMenu do
+        Citizen.Wait(500)
         if not playerLogin and not showMenu then
             local IsLoaded = ESX.IsPlayerLoaded()
             if canRelog then
