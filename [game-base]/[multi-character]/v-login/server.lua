@@ -4,9 +4,9 @@ function DecimalToHex(value)
 		value = tonumber(value);
 	end
     -- print(value)
-    nHexVal = ("%X"):format(value) 
-	sHexVal = nHexVal.."";
-	return sHexVal;
+    local nHexVal = ("%X"):format(value)
+    local sHexVal = nHexVal .. "";
+    return sHexVal;
 end
 
 -- value = 76561198918085620
