@@ -1,0 +1,260 @@
+/* Video Background */
+.video-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  /* Tỉ lệ 16:9: width = height * 16/9 */
+  width: calc(100vh * 16 / 9);
+  height: 100vh;
+  transform: translate(-50%, -50%);
+}
+
+
+
+
+.overlay { position: fixed; top:0; left:0; right:0; bottom:0; }
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  pointer-events: auto;
+}
+
+/* Cho .top-left thành hàng có wrap */
+.top-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;    /* logo và title thẳng hàng */
+}
+
+/* Logo + title */
+.logo-img {
+  margin-top: 30px;
+  width: 80px;
+  height: 80px;
+  margin-right: 12px;
+}
+.title-main {
+  margin-top: 27px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+
+.logo-social {
+  flex-basis: 100%;       /* chiếm trọn 1 dòng mới */
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  margin-left: 7px;
+
+}
+
+/* Kích thước icon */
+.logo-social .social-icon {
+  background: rgba(0, 0, 0, 0.616);
+  border-radius: 10px;
+  overflow: hidden;
+  width: 20px;
+  height: 20px;
+  padding: 10px;
+}
+.top-right {
+  background: rgba(0, 0, 0, 0.616);
+  border-radius: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+.top-right button {
+  font-style:inherit;
+  background: none;
+  border: none;
+  margin-left: 5px;
+  font-size: 1.2rem;
+  color: #ffffff;
+  opacity: 1;
+  padding: 10px 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+
+
+/* Corner Loading UI */
+.corner-ui {
+  position: absolute;
+  bottom: 25px; /* hoặc điều chỉnh cho vừa */
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  pointer-events: none;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Row 1: icons */
+.corner-icons {
+  display: flex;
+  gap: 6px;
+  margin-left: 5px;
+}
+
+.ui-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.616);
+  border: none;
+  border-radius: 20px;
+  padding: 6px;
+  margin-right: 6px;
+}
+.ui-btn .icon {
+  font-size: 1.8rem;
+  padding-right: 5px;
+  padding-left: 5px;
+  color: #fff;
+}
+.ui-btn .label {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 10px;
+  padding-right: 25px;
+  font-size: 1rem;
+  color: #fff;
+  margin-left: 4px;
+}
+
+/* Row 2: loading bar */
+.corner-loading {
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loading-text {
+  background: rgba(0, 0, 0, 0.616);
+  border-radius: 20px;
+  font-size: 1.2rem;
+  padding: 3px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 20px;
+  padding-right: 20px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.loading-track {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.616);
+  border-radius: 20px;
+  padding: 4.8px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  padding-left: 20px;
+  padding-right: 20px;
+  gap: 6px;                 
+}
+.spinner-dot {
+  width: 8px;
+  height: 8px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.progress-bar {
+  flex: 1;
+  width: 250px;
+  height: 8px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-inner {
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+  transition: width 0.2s linear;
+}
+
+.loading-percent {
+  font-size: 1.1rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Tab overlay chung */
+.tab-wrapper {
+  display: none; /* ẩn mặc định */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.6);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Khi active thì hiện */
+.tab-wrapper.active {
+  display: flex;
+}
+
+/* Lưới 3 cột */
+.tab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 30px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* Mỗi card */
+.tab-item {
+  background: rgba(20,20,20,0.85);
+  border-radius: 10px;
+  padding: 15px;
+  color: #fff;
+}
+.tab-item h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+.tab-item hr {
+  border: none;
+  border-top: 1px solid rgb(255, 255, 255);
+  margin: 5px 0;
+}
+.tab-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
