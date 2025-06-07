@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveM HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div id="vehicle-ui" style="display: none;">
+
+            <!-- Fuel bar-->
+            <img src="icons/fuel-icon.png" class="fuel-icon" id="fuel-icon" />
+            <div class="fuel-column">
+                <div class="fuel-fill" id="fuel-fill"></div>
+            </div>
+
+
+            <!-- Speed Number -->
+            <div class="speed-unit">MPH</div>
+            <div class="speed-display">
+                <span class="digit" id="digit-1">0</span>
+                <span class="digit" id="digit-2">0</span>
+                <span class="digit" id="digit-3">0</span>
+            </div>
+
+
+            <!-- Seatbelt -->
+            <img src="icons/seatbelt-red.png" class="seatbelt-icon" id="seatbelt-icon" />
+
+            <!-- Speed Bar -->
+            <div class="bar-group">
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+                <div class="bar-column"></div>
+            </div>
+
+            <!-- Street Name Label -->
+            <div class="street-name-label" id="street-name-label">
+                <span class="compass">SW</span>
+                <span class="dot"></span>
+                <span class="street-text">PALOMINO AVENUE</span>
+            </div>
+        </div>
+
+        <!-- Vehicle Control -->
+        <!-- <div class="vehicle-box">
+            <div class="vehicle-topbar">
+                <div class="vehicle-btn"><img src="icons/door-left.png" alt="left door"></div>
+                <div class="vehicle-btn"><img src="icons/door-right.png" alt="right door"></div>
+                <div class="vehicle-btn center-icon"><img src="icons/roof.png" alt="roof"></div>
+                <div class="vehicle-btn center-icon"><img src="icons/hood.png" alt="hood"></div>
+                <div class="vehicle-btn"><img src="icons/doorback-left.png" alt="trunk"></div>
+                <div class="vehicle-btn"><img src="icons/doorback-right.png" alt="rear door"></div>
+            </div>
+
+            <div class="vehicle-controls">
+                <div class="vehicle-side-btn">
+                    <img src="icons/light.png" alt="light" />
+                </div>
+
+                <div class="vehicle-image">
+                    <img src="icons/car-top.png" alt="car" />
+                </div>
+
+                <div class="vehicle-side-btn">
+                    <img src="icons/power.png" alt="power" />
+                </div>
+            </div>
+
+            <div class="seat-buttons">
+                <div class="seat-btn"><span class="seat-number">2</span><img src="icons/seat-2.png" alt="Seat 2" />
+                </div>
+                <div class="seat-btn"><span class="seat-number">3</span><img src="icons/seat-3.png" alt="Seat 3" />
+                </div>
+                <div class="seat-btn"><span class="seat-number">1</span><img src="icons/seat-1.png" alt="Seat 1" />
+                </div>
+                <div class="seat-btn"><span class="seat-number">4</span><img src="icons/seat-4.png" alt="Seat 4" />
+                </div>
+            </div>
+
+        </div> -->
+
+        <!-- Progress Bar -->
+
+
+
+        <div class="status-icons">
+
+            <div class="icon-wrapper">
+                <div class="heart-fill"></div>
+                <img src="icons/heart.png" class="heart-icon" />
+            </div>
+
+            <div class="icon-wrapper">
+                <div class="shield-fill"></div>
+                <img src="icons/shield.png" class="shield-icon" />
+            </div>
+
+            <div class="icon-wrapper">
+                <div class="brain-fill"></div>
+                <img src="icons/brain.png" class="brain-icon" />
+            </div>
+
+            <div class="icon-wrapper">
+                <div class="mic-fill"></div>
+                <img src="icons/mic.png" class="mic-icon" />
+            </div>
+
+            <div class="icon-wrapper">
+                <div class="burger-fill"></div>
+                <img src="icons/burger.png" class="burger-icon" />
+            </div>
+
+            <div class="icon-wrapper">
+                <div class="water-fill"></div>
+                <img src="icons/water.png" class="water-icon" />
+            </div>
+
+            <div class="icon-wrapper">
+                <div class="lungs-fill"></div>
+                <img src="icons/lungs.png" class="lungs-icon" />
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

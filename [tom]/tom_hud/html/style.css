@@ -1,0 +1,665 @@
+/* Reset & full-screen */
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: transparent;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Giao diện giả lập đúng kích thước 1920x1080 */
+.wrapper {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    background: transparent;
+}
+
+
+.fuel-icon {
+    width: 35px;
+    height: 33px;
+    position: absolute;
+    bottom: calc(2vw + 12px);
+    /* căn theo gear */
+    left: calc(20px + 20.5vw + 64px + 16px);
+    /* căn giữa với gear box */
+    z-index: 12;
+}
+
+.fuel-column {
+    width: 150px;
+    /* hoặc chiều ngang bạn muốn */
+    height: 10px;
+    background-color: #000;
+    border: 1px solid #000;
+    position: absolute;
+    bottom: calc(-1.5vw + 24px + 58px + 6px);
+    left: calc(20px + 13vw + 64px + 16px);
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+.fuel-fill {
+    height: 100%;
+    width: 100%;
+    /* sẽ bị cập nhật bằng JS */
+    background-color: white;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+
+
+.speed-unit {
+    font-family: "Oswald", sans-serif;
+    font-size: 30px;
+    color: white;
+    position: absolute;
+
+    /* Đặt ngang hàng với seatbelt */
+    bottom: calc(6vw);
+    /* căn theo gear */
+    left: calc(20px + 18.7vw + 64px + 16px);
+    /* bên phải cụm speed */
+    z-index: 10;
+    letter-spacing: 1px;
+}
+
+
+.speed-display {
+    display: flex;
+    font-family: "Oswald", sans-serif;
+    position: absolute;
+    bottom: calc(1.6vw + 24px + 58px + 6px);
+    /* căn theo gear */
+    left: calc(20px + 13vw + 64px + 16px);
+    /* bên phải gear box */
+    z-index: 10;
+}
+
+.digit {
+    font-size: 70px;
+    font-weight: 400;
+    color: white;
+    line-height: 1;
+}
+
+.digit.dim {
+    color: #636262;
+}
+
+.seatbelt-icon {
+    width: 25px;
+    height: 25px;
+    position: absolute;
+    bottom: calc(2.2vw + 24px + 87px);
+    /* gear-display bottom + height + spacing */
+    left: calc(20px + 17.3vw + (270px / 2) - (24px / 2));
+    /* căn giữa với gear box */
+    z-index: 12;
+}
+
+
+.bar-group {
+    position: absolute;
+    bottom: calc(1.8vw + 24px);
+    /* cùng hàng với minimap */
+    left: calc(30px + 16.17vw + 12px);
+    /* bên phải minimap */
+    width: 270px;
+    height: 58px;
+    display: flex;
+    gap: 4px;
+    z-index: 10;
+}
+
+
+.bar-column {
+    width: 7px;
+    height: 40px;
+    background-color: #ccc;
+    /* màu mặc định */
+    border-radius: 2px;
+    transition: background-color 0.3s;
+}
+
+
+.vehicle-box {
+    position: absolute;
+    bottom: calc(10.15vw + 3vw + 12px);
+    /* ✅ 10.15vw là chiều cao minimap, 1vw là khoảng cách đều đẹp */
+    left: 30px;
+    width: 16.67vw;
+    /* 320px / 1920px */
+    height: 14.1vw;
+    /* theo Figma */
+    background-color: #1f1f1fec;
+    border-radius: 10px;
+    border: 2px solid #020202;
+    z-index: 9;
+}
+
+.vehicle-topbar {
+    position: absolute;
+    top: 1vw;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15vw;
+    /* ~288px on 1920px screen */
+    height: 1.5vw;
+    /* ~29px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.2vw;
+}
+
+.vehicle-btn {
+    width: 2vw;
+    /* ≈ 38px */
+    height: 1.5vw;
+    /* ≈ 29px */
+    background-color: #1e1e1e;
+    /* màu đen xám như ảnh */
+    border: 1px solid #aaa;
+    /* viền trắng nhạt */
+    border-radius: 0.25vw;
+    /* bo nhẹ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.vehicle-btn:hover {
+    background-color: #2a2a2a;
+    /* sáng nhẹ khi hover */
+    border-color: #fff;
+    /* viền sáng rõ khi hover */
+}
+
+.vehicle-btn img {
+    width: 1vw;
+    /* icon nhỏ gọn, không đè mép */
+    height: auto;
+    filter: brightness(100);
+    /* làm icon trắng */
+    opacity: 1;
+}
+
+.vehicle-btn.center-icon img {
+    transform: rotate(90deg) scaleX(1.2);
+}
+
+.vehicle-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.4vw;
+    position: relative;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    padding: 0 0.5vw;
+    box-sizing: border-box;
+}
+
+
+.vehicle-side-btn {
+    width: 36px;
+    height: 29px;
+    background-color: #1e1e1e;
+    border: 1px solid #555;
+    border-radius: 6px;
+    /* bo nhẹ tương ứng */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+    /* ✅ không co lại khi xe to */
+    cursor: pointer;
+}
+
+
+.vehicle-side-btn:hover {
+    background-color: #2a2a2a;
+    border-color: #aaa;
+}
+
+.vehicle-side-btn img {
+    width: 19px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.vehicle-image {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    /* ✅ nằm dưới 2 nút 2 bên */
+}
+
+.vehicle-image img {
+    position: absolute;
+    /* ✅ ảnh không tham gia layout flex */
+    width: 9.5vw;
+    transform: rotate(270deg) translateY(0.8vw);
+    pointer-events: none;
+    /* ✅ không chắn hover */
+    z-index: 0;
+    /* ✅ dưới topbar và các nút */
+}
+
+.seat-buttons {
+    position: absolute;
+    bottom: 0vw;
+    /* ✅ canh dưới của vehicle-box */
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4vw;
+    z-index: 3;
+}
+
+
+.seat-btn {
+    position: relative;
+    width: 38px;
+    height: 29px;
+    background-color: #1e1e1e;
+    border: 1px solid #777;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.seat-btn:hover {
+    background-color: #333;
+    border-color: #aaa;
+}
+
+.seat-btn img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.seat-number {
+    position: absolute;
+    top: 4px;
+    left: 13px;
+    font-size: 11px;
+    color: white;
+    pointer-events: none;
+    z-index: 2;
+}
+
+
+
+.minimap {
+    width: 16.67vw;
+    height: 10.15vw;
+    background-color: transparent;
+    border: 3px solid black;
+    border-radius: 0.5vw;
+    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.4); */
+    position: absolute;
+    bottom: calc(1.8vw + 24px);
+    /* đẩy lên bằng chiều cao của icon + khoảng cách */
+    left: 30px;
+    z-index: 5;
+}
+
+/* Street label */
+
+.street-name-label {
+    position: absolute;
+    bottom: calc(1.8vw + 12vw);
+    /* nằm phía trên minimap */
+    left: 30px;
+    background-color: rgba(25, 25, 25, 0.445);
+    border-radius: 8px;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    color: white;
+    z-index: 20;
+    border: 1px solid grey;
+}
+
+.street-name-label .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #32CD32;
+    /* xanh lá */
+    margin-right: 8px;
+}
+
+.street-name-label .street-text {
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.street-name-label .compass {
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+
+
+
+/* HUD icon container */
+.status-icons {
+    display: flex;
+    gap: 0.4vw;
+    position: absolute;
+    bottom: 10px;
+
+    /* ✅ Canh theo minimap */
+    left: 25px;
+    width: 16.67vw;
+    /* giống minimap */
+    justify-content: space-between;
+
+    padding: 0 0.3vw;
+    /* lùi icon vào trong */
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.status-box {
+    width: calc(1.8vw);
+    height: calc(1.8vw);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #7c0e15;
+    /* ✅ background mặc định */
+    box-shadow: inset 0 0 0 4px #000;
+}
+
+.fill-wrapper {
+    position: absolute;
+    bottom: 3px;
+    left: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    /* ✅ vùng nằm gọn bên trong viền */
+    overflow: hidden;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.icon-wrapper {
+    position: relative;
+    width: calc(1.7vw);
+    height: calc(1.7vw);
+    border-radius: 8px;
+    background: linear-gradient(to top, #272727, #3B3B3B);
+    border: 2px solid #494949;
+    /* nền gradient tối */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    /* đổ bóng cho toàn khung */
+}
+
+.heart-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, #9E0000, #D62222);
+    border: 1px solid #F90607;
+    border-radius: 8px;
+    z-index: 1;
+    box-sizing: border-box;
+
+    /* GLOW đều 4 hướng */
+    box-shadow:
+        0 0 3px rgba(255, 0, 0, 0.8),
+        0 0 9px rgba(255, 0, 0, 0.6),
+        0 0 12px rgba(255, 0, 0, 0.4);
+
+
+    transition: height 0.3s ease;
+}
+
+.heart-icon {
+    position: relative;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    display: block;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.shield-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, #00658B, #3BBBEB);
+    border: 1px solid #27C3FE;
+    border-radius: 8px;
+    z-index: 1;
+    box-sizing: border-box;
+
+    /* GLOW đều 4 hướng */
+    box-shadow:
+        0 0 3px rgba(3, 250, 250, 0.8),
+        0 0 9px rgba(0, 247, 255, 0.6),
+        0 0 12px rgba(0, 255, 255, 0.4);
+
+
+    transition: height 0.3s ease;
+}
+
+.shield-icon {
+    position: relative;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    display: block;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.brain-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, #47275c, rgb(187, 135, 202));
+    border: 1px solid #BC93D7;
+    border-radius: 8px;
+    z-index: 1;
+    box-sizing: border-box;
+
+    /* GLOW đều 4 hướng */
+    box-shadow:
+        0 0 3px rgba(187, 135, 202, 0.8),
+        0 0 9px rgba(187, 135, 202, 0.6),
+        0 0 12px rgba(187, 135, 202, 0.4);
+
+
+    transition: height 0.3s ease;
+}
+
+.brain-icon {
+    position: relative;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    display: block;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.mic-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, #272727, rgb(59, 59, 59));
+    border: 1px solid rgb(73, 73, 73);
+    border-radius: 8px;
+    z-index: 1;
+    box-sizing: border-box;
+
+    /* GLOW đều 4 hướng */
+    box-shadow:
+        0 0 3px rgba(59, 59, 59, 0.8),
+        0 0 9px rgba(59, 59, 59, 0.6),
+        0 0 12px rgba(59, 59, 59, 0.4);
+
+
+    transition: height 0.3s ease;
+}
+
+.mic-icon {
+    position: relative;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    display: block;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.burger-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, #9c5800, rgb(255, 192, 0));
+    border: 1px solid #ffca27;
+    border-radius: 8px;
+    z-index: 1;
+    box-sizing: border-box;
+
+    /* GLOW đều 4 hướng */
+    box-shadow:
+        0 0 3px rgba(255, 192, 0, 0.8),
+        0 0 9px rgba(255, 192, 0, 0.6),
+        0 0 12px rgba(255, 192, 0, 0.4);
+
+
+    transition: height 0.3s ease;
+}
+
+.burger-icon {
+    position: relative;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    display: block;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.water-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, #4a88a5, rgb(133, 228, 255));
+    border: 1px solid #7ed0f0;
+    border-radius: 8px;
+    z-index: 1;
+    box-sizing: border-box;
+
+    /* GLOW đều 4 hướng */
+    box-shadow:
+        0 0 3px rgba(133, 228, 255, 0.8),
+        0 0 9px rgba(133, 228, 255, 0.6),
+        0 0 12px rgba(133, 228, 255, 0.4);
+
+
+    transition: height 0.3s ease;
+}
+
+.water-icon {
+    position: relative;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    display: block;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.lungs-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, #048096, rgb(0, 202, 215));
+    border: 1px solid #1dddf0;
+    border-radius: 8px;
+    z-index: 1;
+    box-sizing: border-box;
+
+    /* GLOW đều 4 hướng */
+    box-shadow:
+        0 0 3px rgba(0, 202, 215, 0.8),
+        0 0 9px rgba(0, 202, 215, 0.6),
+        0 0 12px rgba(0, 202, 215, 0.4);
+
+
+    transition: height 0.3s ease;
+}
+
+.lungs-icon {
+    position: relative;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    display: block;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
