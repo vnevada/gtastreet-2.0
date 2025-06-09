@@ -1,12 +1,13 @@
 fx_version 'cerulean'
 game 'gta5'
 
-loadscreen 'html/index.html'
 
 author 'v.k1ta'
 description 'GTA:S Loading Screen'
 
-ui_page 'html/index.html'
+loadscreen 'html/index.html'
+loadscreen_cursor 'yes'
+loadscreen_manual_shutdown 'yes'
 
 files {
   'html/index.html',

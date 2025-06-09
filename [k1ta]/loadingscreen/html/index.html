@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title>Loading...</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <!-- Video Background -->
 <div class="video-container">
   <iframe
@@ -52,17 +55,6 @@
       <span class="label">Shortcut</span>
     </button>
     </div>
-  <!-- Row 2: thanh loading -->
-<div class="corner-loading">
-  <span class="loading-text">Loading Assets:</span>
-  <div class="loading-track">
-    <span class="spinner-dot"></span>
-    <div class="progress-bar">
-    <div class="progress-inner" id="asset-bar">
-    </div>
-  </div>
-  <span class="loading-percent" id="asset-percent">0%</span>
-</div>
 
   <!-- Popup Panels -->
   <div class="tab-wrapper" id="tab-rules">
@@ -124,5 +116,16 @@
 
   <audio id="bg-music" src="../media/music.mp3" loop autoplay></audio>
   <script src="script.js"></script>
+
+<div id="loading-wrapper">
+    <div id="loading-text">Loading Assets:</div>
+    <div id="loading-container">
+        <div id="loading-bar-bg">
+            <div id="loading-bar-fill"></div>
+        </div>
+    </div>
+</div>
+
+
 </body>
 </html>

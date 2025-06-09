@@ -11,32 +11,7 @@ muteBtn.addEventListener('click', () => {
     icon.textContent = music.muted ? '🔇' : '🔊';
   }
 });
-// Progress bar sync
-let progress = 0;
-const bar       = document.getElementById('bar');
-const assetBar  = document.getElementById('asset-bar');
-const assetPct  = document.getElementById('asset-percent');
 
-function updateProgress(p) {
-  const pct = Math.min(100, Math.floor(p));
-  bar.style.width    = pct + '%';
-  assetBar.style.width = pct + '%';
-  assetPct.textContent = pct + '%';
-}
-
-function simulateProgress() {
-  progress += Math.random() * 10;
-  if (progress >= 100) {
-    updateProgress(100);
-    return;
-  }
-  updateProgress(progress);
-  setTimeout(simulateProgress, 200);
-}
-
-window.onload = () => {
-  setTimeout(simulateProgress, 500);
-};
 // Popup logic
 const tabBtns = document.querySelectorAll('.tab-btn');
 tabBtns.forEach(btn => {
@@ -48,6 +23,7 @@ tabBtns.forEach(btn => {
     panel.classList.toggle('active');
   });
 });
+
 // Đóng popup khi click ra ngoài grid
 document.querySelectorAll('.tab-wrapper').forEach(wrapper => {
   wrapper.addEventListener('click', e => {
@@ -55,4 +31,19 @@ document.querySelectorAll('.tab-wrapper').forEach(wrapper => {
       wrapper.classList.remove('active');
     }
   });
+});
+
+//Loading bar
+window.addEventListener('message', function(e) {
+    if (e.data.eventName === 'loadProgress') {
+        const fill = document.getElementById('loading-bar-fill');
+        if (fill) {
+            const percent = Math.floor(e.data.loadFraction * 100);
+            fill.style.width = percent + "%";
+        }
+
+        if (e.data.loadFraction >= 1.0) {
+            document.body.style.display = "none";
+        }
+    }
 });
