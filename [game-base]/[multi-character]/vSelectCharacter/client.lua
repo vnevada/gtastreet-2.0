@@ -89,19 +89,52 @@ local colourType = {
 }
 
 local characterSlots = {}
+local playerLogin = false
+
 
 RegisterCommand("charselect", function()
-    SetNuiFocus(true, true)
-        SendNUIMessage({ action = "openUI" })
-    --     SetEntityCoords(PlayerPedId(), -2079.78, -1019.68, 8.97)
-    -- local res = lib.callback.await('vSelectCharacter:callback:GetDataCharacters', source)
-    -- characterSlots = res
-    -- print(characterSlots[1])
-    -- SelectCharacter()
+    -- SetNuiFocus(true, true)
+        -- SendNUIMessage({ action = "openUI" })
+        SetEntityCoords(PlayerPedId(), -2079.78, -1019.68, 8.97)
+    local res = lib.callback.await('vSelectCharacter:callback:GetDataCharacters', source)
+    characterSlots = res
+    print(characterSlots[1])
+    SelectCharacter()
 end)
 
 
+Citizen.CreateThread(function()
+    while not playerLogin do
+        local IsLoaded = ESX.IsPlayerLoaded()
+        if IsLoaded then
+            TriggerServerEvent('esx_multicharacter:relog')
+            exports.spawnmanager:setAutoSpawn(false)
+            SelectCharacter()
+        else
+            exports.spawnmanager:setAutoSpawn(false)
+            SelectCharacter()
+        end
+    end
+end)
+
 function SelectCharacter()
+    Citizen.Wait(5000)
+    playerLogin = true
+
+    local model = 'mp_m_freemode_01'
+    exports.spawnmanager:forceRespawn()
+    exports.spawnmanager:spawnPlayer({
+        x = -2079.78,
+        y = -1019.68,
+        z = 8.95,
+        heading = 177.48,
+        model = model,
+        skipFade = true
+    }, function()
+    end)
+
+    local res = lib.callback.await('vSelectCharacter:callback:GetDataCharacters', source)
+    characterSlots = res
     local char = characterSlots[1]
     if not char then return end
 
@@ -135,7 +168,6 @@ function SelectCharacter()
 end
 
 function ReloadSkin(playerPed, id)
-    print(id)
     local data = lib.callback.await('vSelectCharacter:callback:GetDataCharacter', source, id)
 
     if data then
@@ -210,6 +242,10 @@ function spawnCharacters()
     for i, char in ipairs(characterSlots) do
         RequestModel(char.model)
         while not HasModelLoaded(char.model) do Wait(0) end
+
+        local entity = lib.getClosestPed(vec3(char.coords.x, char.coords.y, char.coords.z), 3)
+        
+        if entity then DeletePed(entity) end
 
 
         local ped = CreatePed(4, char.model, char.coords.x, char.coords.y, char.coords.z - 1.0, char.coords.w, false, true)
@@ -322,7 +358,7 @@ end)
 
 RegisterNUICallback("selectCharacter", function(_, cb)
     local char = characterSlots[currentIndex]
-    print("Selected: ", char.name)
+    print("Selected: ", char.name, char.identifier)
     SetNuiFocus(false, false)
     SendNUIMessage({ action = "closeUI" })
     RenderScriptCams(false, true, 500, true, true)
@@ -336,6 +372,53 @@ RegisterNUICallback("selectCharacter", function(_, cb)
     TriggerEvent('chat:toggleChat', true)
     DestroyCam(cam)
     cam = nil
+
+
+    local model = 'mp_m_freemode_01'
+    if char.gender == 'Nữ' then
+        model = 'mp_f_freemode_01'
+    end
+    exports.spawnmanager:forceRespawn()
+    exports.spawnmanager:spawnPlayer({
+        x = -2079.78,
+        y = -1019.68,
+        z = 8.95,
+        heading = 177.48,
+        model = model,
+        skipFade = true
+    }, function()
+        local lastSplit = string.find(char.identifier, ':')
+        local charId = string.sub(char.identifier, 0, lastSplit-1)
+        -- local charId = string.gsub(charId, 'char', '')
+        TriggerServerEvent('esx:server:loadPlayer', char.identifier, GetPlayerServerId(PlayerId()))
+
+        local data = lib.callback.await('vSelectCharacter:callback:GetPlayerData', source, char.identifier)
+        if data.appearance then
+            Wait(2000)
+            TriggerEvent('v-appearance:client:OpenCharacterCreation', GetPlayerServerId(PlayerId()))
+        else
+            TriggerEvent('v-appearance:client:LoadPlayerSkinFromServerId', GetPlayerServerId(PlayerId()))
+        end
+        FreezeEntityPosition(PlayerPedId(), true)
+        SetEntityInvincible(PlayerPedId(), true)
+        local alert = lib.alertDialog({
+            header = 'Xác nhận tham gia',
+            content = 'Để tránh trường hợp Bug Map khi đăng nhập, bạn hãy bấm Spawn khi xung quanh bạn đã tải xong Map.',
+            centered = true,
+            cancel = false,
+            labels = {
+                confirm = 'Spawn'
+            }
+        })
+
+        if alert then
+            FreezeEntityPosition(PlayerPedId(), false)
+            SetEntityInvincible(PlayerPedId(), false)
+        end
+
+        ExecuteCommand('reloadtattoo')
+    end)
+
     cb({})
 end)
 

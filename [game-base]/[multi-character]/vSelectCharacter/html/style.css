@@ -1,11 +1,45 @@
+/*
+ * CSS Styles for Card Buttons
+ * Author: Your Name/Company Name (Optional)
+ * Date: 2025-06-10 (Updated)
+ * Description: Styles for card buttons, including hover animations.
+ */
+
 body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: transparent;
-    overflow: hidden;
+    overflow: hidden; /* Ngăn scrollbar nếu nội dung tràn ra ngoài */
 }
 
+/* Class để ẩn phần tử - sử dụng khi display: none là cần thiết */
+.hidden {
+    display: none !important; /* Dùng !important để đảm bảo ghi đè các quy tắc khác */
+}
+
+/* ==========================================================================
+   Full Screen Gradient Overlay (Lớp phủ nền toàn màn hình)
+   ========================================================================== */
+.fullscreen-gradient-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, #001f3f00, #0539707e);
+    z-index: 99;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease-in-out, visibility 0.7s ease-in-out; /* GIỮ NGUYÊN */
+}
+
+.fullscreen-gradient-overlay.show {
+    opacity: 0.8;
+    visibility: visible;
+}
+/* Các phần tử UI trên cùng (nếu có) - hiện đang bị ẩn mặc định */
 .top-ui {
     display: none;
 }
@@ -14,15 +48,20 @@ body {
     display: none;
 }
 
+/* ==========================================================================
+   Character UI (Container chính cho Card và các nút điều hướng)
+   ========================================================================== */
 .char-ui {
+    z-index: 100;
     position: absolute;
-    bottom: 10%;
+    bottom: 10%; /* Điều chỉnh vị trí theo ý muốn */
     left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
+    transform: translateX(-50%); /* Căn giữa theo chiều ngang */
+    display: flex; /* Sử dụng flexbox để căn chỉnh các card và mũi tên */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    gap: 20px; /* Khoảng cách giữa các phần tử (mũi tên và card-wrapper) */
+    /* display: none; /* Ban đầu ẩn, sẽ được JS điều khiển */
 }
 
 .card-wrapper {
@@ -32,6 +71,8 @@ body {
     gap: 10px;
 }
 
+/* main-content-area có vẻ không được dùng trong HTML mới nhất bạn gửi,
+   nhưng nếu có, đây là style của nó */
 .main-content-area {
     display: flex;
     justify-content: center;
@@ -44,35 +85,35 @@ body {
     transform: translate(-50%, -50%);
     width: 90%;
     max-width: 1200px;
+    /* display: none; /* Ban đầu ẩn */
 }
 
-/* CARD CHÍNH */
+/* ==========================================================================
+   Character Card (Thẻ thông tin nhân vật)
+   ========================================================================== */
 .char-card {
-    background: rgba(26, 26, 26, 0.95);
+    background: rgba(26, 26, 26); /* Thêm độ mờ nhẹ cho nền card */
     border-radius: 12px;
-    padding: 20px; /* Giữ padding này */
-    width: 280px;
-    /* height: auto;  Đảm bảo chiều cao tự động để chứa nút */
-    height: 300px; /* Có thể đặt một chiều cao cố định hoặc min-height nếu bạn muốn card đồng đều */
+    padding: 20px;
+    width: 320px; /* Chiều rộng card, đã tăng để chứa chữ nút */
+    height: 300px; /* Chiều cao cố định của card */
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(0px);
-    -webkit-backdrop-filter: blur(0px);
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
     display: flex;
-    flex-direction: column; /* Quan trọng: Đảm bảo các phần tử con xếp dọc */
-    justify-content: space-between; /* Đẩy nội dung và nút ra hai đầu */
-    gap: 15px; /* Khoảng cách giữa header và nội dung chính */
+    flex-direction: column;
+    justify-content: space-between; /* Đẩy header và button-row ra hai đầu */
+    gap: 15px; /* Khoảng cách giữa các khối bên trong card */
     color: #FFFFFF;
     border: 1px solid rgba(50, 50, 50, 0.8);
 }
 
 .char-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-5px); /* Hiệu ứng nổi lên khi hover */
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .char-card.active-border {
-    border: 2px solid #00BFFF;
+    border: 2px solid #00BFFF; /* Viền sáng khi active */
     box-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
 }
 
@@ -84,29 +125,24 @@ body {
     gap: 15px;
     position: relative;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    /* margin-bottom: 15px;  Có thể thêm margin-bottom nếu cần */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Đường phân cách dưới header */
 }
 
-.card-header .icon-box {
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
+/* Avatar Box (nếu có) */
+.avatar-box {
+    width: 60px; /* Kích thước avatar */
+    height: 60px;
+    background: rgba(255, 255, 255, 0.08); /* Nền cho avatar */
+    border-radius: 50%; /* Hình tròn */
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    color: #00BFFF;
-    box-shadow: none;
+    overflow: hidden; /* Đảm bảo ảnh/nội dung không tràn ra ngoài */
+    /* Có thể thêm ảnh nền hoặc icon ở đây */
 }
 
-.card-header .icon-box.green-icon { color: #32CD32; }
-.card-header .icon-box.blue-icon { color: #00BFFF; }
-.card-header .icon-box.gray-icon { color: #9E9E9E; }
-
 .char-info {
-    flex-grow: 1;
+    flex-grow: 1; /* Cho phép nó mở rộng để chiếm không gian còn lại */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -118,6 +154,7 @@ body {
     color: #FFFFFF;
 }
 
+/* Các màu sắc cho status text (nếu bạn sử dụng) */
 .status-text.green { color: #32CD32; }
 .status-text.orange { color: #FFA500; }
 .status-text.blue { color: #00BFFF; }
@@ -136,87 +173,153 @@ body {
 #char-gender {
     font-size: 14px;
     margin: 5px 0;
-    color: #B0BEC5;
+    color: #B0BEC5; /* Màu chữ nhạt hơn cho thông tin chi tiết */
     line-height: 1.4;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 8px; /* Khoảng cách giữa icon và chữ */
 }
 
 #char-job .fas,
 #char-dob .fas,
 #char-gender .fas {
     font-size: 16px;
-    color: #9E9E9E;
-    width: 20px;
+    color: #9E9E9E; /* Màu icon */
+    width: 20px; /* Đảm bảo icon có chiều rộng cố định để căn chỉnh */
     text-align: center;
 }
 
-/* Các nút hiện nằm trong card, không cần margin-top: auto; ở đây nữa */
+/* ==========================================================================
+   Button Row (Hàng chứa các nút "Vào game" và "Xóa")
+   ========================================================================== */
 .button-row {
     display: flex; /* Đảm bảo các nút vẫn nằm cạnh nhau */
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: space-between; /* Tách các nút ra hai bên */
+    gap: 8px; /* Khoảng cách giữa các nút */
     width: 100%; /* Chiếm toàn bộ chiều rộng của card */
     border-radius: 10px;
     overflow: hidden;
-    /* margin-top: auto;  LOẠI BỎ CÁI NÀY! */
-    padding-top: 15px; /* Thêm padding trên để tách khỏi nội dung */
+    padding-top: 15px; /* Thêm padding trên để tách khỏi nội dung card */
 }
 
+/* General Button Styles (Áp dụng cho .select-btn và .delete-btn) */
 .select-btn,
 .delete-btn {
-    flex: 1;
-    padding: 12px 15px;
+    flex: 1; /* Chia đều không gian cho các nút trong button-row */
+    padding: 12px 15px; /* Khoảng đệm bên trong nút */
     font-size: 16px;
     border: none;
     cursor: pointer;
-    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     border-radius: 8px;
     color: #FFFFFF;
     font-weight: bold;
     text-align: center;
-    display: inline-flex;
+    display: inline-flex; /* Cho phép căn giữa nội dung (icon và chữ) */
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 8px; /* Khoảng cách giữa icon và chữ */
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(60, 60, 60, 0.5);
+
+    position: relative; /* Quan trọng cho hiệu ứng hover gradient */
+    overflow: hidden; /* Đảm bảo pseudo-element không tràn ra ngoài */
+
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+    min-width: 130px; /* Đảm bảo chiều rộng tối thiểu để chứa chữ và icon */
+    white-space: nowrap; /* Ngăn chữ xuống dòng */
 }
 
+/* Icon và Text/Content Styles bên trong nút */
 .select-btn .fas,
 .delete-btn .fas {
     font-size: 18px;
-    margin-right: 5px;
+    margin-right: 5px; /* Khoảng cách giữa icon và chữ */
+    position: relative;
+    z-index: 2; /* Đảm bảo nằm trên lớp phủ gradient */
+    color: inherit;
 }
 
-/* MÀU NÚT - giữ nguyên */
+.select-btn span,
+.delete-btn span {
+    position: relative;
+    z-index: 2; /* Đảm bảo nằm trên lớp phủ gradient */
+    color: inherit;
+}
+
+/* ==========================================================================
+   Specific Button Colors and Hover Effects
+   ========================================================================== */
+
+/* Select Button (Vào game!) */
 .select-btn {
-    background-color: #5cb85c; /* Màu xanh lá nhạt */
+    background-color: #5cb85c; /* Màu xanh lá nhạt (màu nền ban đầu) */
 }
+
+.select-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#359735, rgb(23, 87, 23)); /* Gradient mục tiêu khi hover */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 0;
+}
+
+.select-btn:hover::before {
+    opacity: 1; /* Hiện gradient khi hover */
+}
+
 .select-btn:hover {
-    background-color: #4cae4c; /* Đậm hơn khi hover */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px); /* Hiệu ứng nổi */
 }
 
+/* Delete Button (Xóa) */
 .delete-btn {
-    background-color: #d9534f; /* Màu đỏ đô nhạt (hơi cháy) */
-}
-.delete-btn:hover {
-    background-color: #d43f3a; /* Đậm hơn khi hover */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    background-color: #942723; /* Màu đỏ đô nhạt (base color) */
 }
 
-/* Các màu sắc cụ thể cho nút (Nếu bạn muốn nút có màu riêng biệt khi "active" hoặc cho các chức năng khác) */
+.delete-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#942723, #490907); /* Gradient mục tiêu khi hover */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 0;
+}
+
+.delete-btn:hover::before {
+    opacity: 1; /* Hiện gradient khi hover */
+}
+
+.delete-btn:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px); /* Hiệu ứng nổi */
+}
+
+/* ==========================================================================
+   Other Specific Button Styles (Nếu có các nút khác như Start, Active, Coming Soon)
+   ========================================================================== */
+
+/* Start Button (ví dụ nếu có nút Start riêng) */
 .start-btn {
-    background-color: #32CD32;
+    background-color: #359735;
     box-shadow: 0 0 15px rgba(50, 205, 50, 0.5), 0 0 25px rgba(50, 205, 50, 0.3);
 }
 .start-btn:hover {
-    background-color: #2BB62B;
+    background: linear-gradient(#359735, rgb(23, 87, 23));
     box-shadow: 0 0 20px rgba(50, 205, 50, 0.7), 0 0 30px rgba(50, 205, 50, 0.5);
 }
 
+/* Active Button (ví dụ nếu có nút đang được chọn hoặc active) */
 .active-btn {
     background-color: #00BFFF;
     box-shadow: 0 0 15px rgba(0, 191, 255, 0.5), 0 0 25px rgba(0, 191, 255, 0.3);
@@ -226,6 +329,7 @@ body {
     box-shadow: 0 0 20px rgba(0, 191, 255, 0.7), 0 0 30px rgba(0, 191, 255, 0.5);
 }
 
+/* Coming Soon Button (ví dụ cho các tính năng chưa ra mắt) */
 .coming-soon-btn {
     background-color: rgba(60, 60, 60, 0.6);
     color: #B0BEC5;
@@ -233,19 +337,22 @@ body {
     box-shadow: none;
 }
 
+/* ==========================================================================
+   Arrow (Mũi tên điều hướng)
+   ========================================================================== */
 .arrow {
     font-size: 45px;
     color: rgba(255, 255, 255, 0.6);
     cursor: pointer;
-    user-select: none;
+    user-select: none; /* Ngăn chặn chọn văn bản khi click */
     padding: 0 15px;
     transition: color 0.2s ease-in-out, text-shadow 0.2s ease-in-out;
     text-shadow: none;
 }
 
 .arrow:hover {
-    color: #FFFFFF;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    color: #FFFFFF; /* Sáng hơn khi hover */
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5); /* Đổ bóng nhẹ */
 }
 
 .arrow.left {
@@ -256,6 +363,7 @@ body {
     margin-left: 15px;
 }
 
+/* Card Icon (nếu có icon trong card-header ngoài avatar-box) */
 .card-icon {
     font-size: 28px;
     margin-right: 10px;

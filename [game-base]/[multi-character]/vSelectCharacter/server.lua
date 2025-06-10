@@ -56,11 +56,46 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
     local steamId = GetPlayerIdentifierByType(source, 'steam')
     local value, d = string.gsub(steamId, 'steam:', '')
 
+    local license = string.gsub(tostring(GetPlayerIdentifierByType(source, 'license')), 'license:', '')
+
     if HexToDecimal(value) and type(HexToDecimal(value)) == 'number' then
         local GetData = MySQL.query.await('SELECT * FROM users WHERE steamid = ?', {tostring(HexToDecimal(value))})
-
+        
         local CharData = {}
         for i, v in pairs(GetData) do
+            print(v.firstname, v.lastname)
+            if v.registered == 0 and v.steamid or not v.identifier then
+                encode = tostring(v.steamid)
+                identifier = string.gsub(encode, '%.0', '')
+                identifier = string.gsub(identifier, '"', '')
+                if DecimalToHex(tonumber(v.steamid)) == string.upper(value) then
+                    local newIdentifier = ('char%s:%s'):format(v.id or math.random(100, 200), license)
+                    local accounts = {money = 0, black_money = 0, bank = 5000}
+                    local defaultGroup = "user"
+                    local inventory = {{name = "money", count = 5000, slot = 1}}
+                    local job = "unemployed"
+                    local metadata = {armor = 0, health = 200}
+                    local position = { x = -154.338074, y = -973.922729, z = 269.135406}
+                    local status    = {{label = "hunger", value = 100}, {label = "thirst", value = 100}}
+                    local admin     = {rank = 0, name = "None"}
+                    local jobdata   = {side = "Không có", main = "Không có"}
+                    local faction   = {division = 0, name = "Không có", rank = 0, badgeNum = 0}
+                    local gang      = {division = 0, name = "Không có", rank = 0}
+                    local business  = {division = 0, name = "Không có", rank = 0}
+                    local trucker   = {crateCount = 0}
+                    local damages   = {}
+                    MySQL.query.await('UPDATE users SET identifier = ?, SteamId64 = ?, registered = 1, is_dead = 0,\
+                                                        accounts = ?, `group` = ?, inventory = ?, `job` = ?, metadata = ?, position = ?,\
+                                                        player_status = ?, admin = ?, jobdata = ?, faction = ?, gang = ?, business = ?, trucker = ?,\
+                                                        damages = ?\
+                                                        WHERE id = ?', {
+                                    newIdentifier, v.steamid,
+                                    json.encode(accounts), defaultGroup, json.encode(inventory), job, json.encode(metadata), json.encode(position),
+                                    json.encode(status), json.encode(admin), json.encode(jobdata), json.encode(faction), json.encode(gang),
+                                    json.encode(business), json.encode(trucker), json.encode(damages),
+                                    v.id})
+                end
+            end
 
             local model = `mp_m_freemode_01`
             if v.gender == 'Nữ' then
@@ -68,6 +103,7 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
             end
 
             CharData[i] = {
+                identifier = v.identifier,
                 name = ("%s %s"):format(v.firstname, v.lastname),
                 job = "Thất nghiệp",
                 dob = ("%s"):format(FormatDate(v.birthdate)),
@@ -78,7 +114,6 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                 cam = SpawnCoords[i].cam,
             }
         end
-        print(CharData[1].firstname)
         return CharData
     end
 end)
@@ -87,4 +122,13 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacter', function(sou
     local data = MySQL.query.await('SELECT * FROM users WHERE id = ?', {id})
     print(json.encode(data))
     return data
+end)
+
+lib.callback.register('vSelectCharacter:callback:GetPlayerData', function(source, identifier)
+    local data = MySQL.query.await('SELECT * FROM users WHERE identifier = ?', {identifier})
+    if data[1].appearance == nil then
+        return {appearance = true, sex = data[1].gender}
+    else
+        return {sex = data[1].gender}
+    end
 end)
