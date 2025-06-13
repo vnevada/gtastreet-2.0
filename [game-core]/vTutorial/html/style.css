@@ -1,0 +1,298 @@
+/* Import Google Font - Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #E2E4E8; /* Light text color */
+    margin: 0;
+    padding: 20px; /* Padding for spacing from screen edges */
+    display: flex; /* Kích hoạt Flexbox */
+    justify-content: flex-end; /* Đẩy container sang bên phải */
+    align-items: center; /* Quan trọng: Căn giữa container theo chiều dọc */
+    min-height: 100vh; /* Đảm bảo body chiếm toàn bộ chiều cao viewport */
+    box-sizing: border-box;
+    overflow-x: hidden; /* Ngăn chặn cuộn ngang */
+}
+
+.container {
+    background-color: #1e1f20; /* Main card background color */
+    border-radius: 12px;
+    padding: 20px 25px; /* Giữ padding này */
+    width: 100%;
+    max-width: 350px; /* Giữ kích thước nhỏ hơn bạn muốn */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+    border: 1px solid #37373d; /* Thin border */
+    position: relative; /* Giữ relative cho tab con */
+    /* Loại bỏ margin-top hoặc transform: translateY() khỏi container
+       vì align-items: center trên body đã xử lý việc căn giữa */
+    /* padding-bottom: 90px; // Nếu bạn đã thêm padding-bottom cho tab completed thì giữ lại, nếu không thì bỏ */
+}
+
+/* Header Section */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px; /* Reduced bottom margin */
+}
+
+.app-info {
+    display: flex;
+    align-items: center;
+}
+
+.app-icon {
+    width: 28px; /* Reduced icon size */
+    height: 28px;
+    border-radius: 8px; /* Slightly less rounded */
+    margin-right: 12px; /* Reduced margin */
+    background-color: #5C6BC0; /* Figma-like blue-purple color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.app-details h1 {
+    margin: 0;
+    font-size: 1.3em; /* Reduced font size */
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.app-details .subtitle {
+    margin: 0;
+    font-size: 0.8em; /* Reduced font size */
+    color: #9CA3AF; /* Lighter gray */
+}
+
+.status-tag {
+    background-color: #252629; /* Tag background color */
+    color: #447c52; /* Red tag text color */
+    padding: 6px 10px; /* Reduced padding */
+    border-radius: 8px;
+    font-size: 0.75em; /* Reduced font size */
+    font-weight: 500;
+}
+
+.status-tag.not-saved {
+    background-color: #252629;
+    color: #447c52;
+}
+
+.status-tag.in-progress {
+    background-color: #252629; /* Similar to tag background */
+    color: #FBBF24; /* Orange-yellow color */
+    padding: 5px 9px; /* Reduced padding for inline tags */
+    font-size: 0.7em; /* Reduced font size for inline tags */
+    border-radius: 6px;
+}
+
+
+/* Progress Section */
+.progress-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px; /* Reduced bottom margin */
+    gap: 15px; /* Reduced gap */
+}
+
+.progress-text {
+    font-size: 1.1em; /* Reduced font size */
+    font-weight: 500;
+    color: #ffffff;
+    width: 90px; /* Adjusted width */
+    flex-shrink: 0;
+}
+
+.progress-bar-wrapper {
+    flex-grow: 1;
+    background-color: #282b31; /* Bar background color */
+    height: 7px; /* Reduced thickness */
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #1e88df; /* Darker green for progress */
+    border-radius: 4px;
+}
+
+.days-left {
+    font-size: 0.85em; /* Reduced font size */
+    color: #9CA3AF;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Task Categories */
+.task-category {
+    background-color: #202227; /* Slightly different background for categories */
+    border-radius: 10px;
+    padding: 15px 18px; /* Reduced padding */
+    margin-bottom: 15px; /* Reduced bottom margin */
+    border: 1px solid #363D4B; /* Thin border */
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.category-header h2 {
+    margin: 0;
+    font-size: 1.1em; /* Reduced font size */
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.task-count {
+    font-size: 0.9em; /* Reduced font size */
+    color: #9CA3AF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.task-count .fas.fa-check-circle.completed {
+    color: #4c9b59; /* Dark green */
+    font-size: 1.1em;
+}
+
+.task-count i {
+    color: #8C95A7; /* Icon color */
+    font-size: 0.9em;
+}
+
+/* Task List and Items */
+.task-list {
+    margin-top: 15px;
+    border-top: 1px solid #363D4B;
+    padding-top: 15px;
+
+    max-height: 1000px;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding-top 0.4s ease-in-out, border-top 0.4s ease-in-out, margin-top 0.4s ease-in-out;
+    opacity: 1;
+}
+
+.task-list.hidden {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    border-top: none;
+    margin-top: 0;
+    pointer-events: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center; /* Vẫn giữ align-items: center */
+    margin-bottom: 12px;
+    font-size: 0.9em;
+    color: #E2E4E8;
+    line-height: 1.4; /* Đảm bảo line-height nhất quán */
+}
+
+.task-item:last-child {
+    margin-bottom: 0;
+}
+
+.task-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgb(60, 62, 73);
+    border-radius: 6px;
+    margin-right: 12px;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    flex-shrink: 0;
+    /* Loại bỏ vertical-align ở đây, để flexbox xử lý */
+}
+
+.task-item input[type="checkbox"]:checked {
+    background-color: #4c9b59;
+    border-color: #4c9b59;
+}
+
+.task-item input[type="checkbox"]:checked::before {
+    content: '\2713'; /* Checkmark character */
+    font-size: 14px;
+    color: #ffffff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+}
+
+.task-item span {
+    flex-grow: 1;
+    color: #E2E4E8;
+    /* line-height đã chuyển lên .task-item */
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: #8C95A7;
+}
+
+.task-item .fas.fa-check-square {
+    color: #4c9b59;
+    font-size: 1.1em; /* Giữ kích thước */
+    margin-right: 12px;
+    flex-shrink: 0;
+    /* Thêm thuộc tính này để điều chỉnh vị trí một cách nhỏ nhất nếu cần */
+    position: relative;
+    top: 0px; /* Điều chỉnh giá trị này nếu cần thiết (ví dụ: -1px, 1px) */
+    /* Loại bỏ vertical-align ở đây, để flexbox xử lý */
+}
+
+.task-item .task-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-left: 15px;
+    object-fit: cover;
+    background-color: #5C6BC0;
+    color: #fff;
+    font-size: 0.8em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Scrollable Wrapper for Task Categories */
+#task-categories-wrapper {
+    max-height: 300px; /* Maximum height before scrolling occurs */
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding-right: 10px; /* Padding to prevent scrollbar from sticking to the edge */
+
+    /* Custom Scrollbar Styles for WebKit (Chrome, Safari) */
+    scrollbar-width: thin; /* For Firefox */
+    scrollbar-color: #1e88df #25262c; /* thumb color track color for Firefox */
+}
+
+#task-categories-wrapper::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+}
+
+#task-categories-wrapper::-webkit-scrollbar-track {
+    background: #27292c; /* Color of the scrollbar track */
+    border-radius: 4px;
+}
+
+#task-categories-wrapper::-webkit-scrollbar-thumb {
+    background-color: #1e88df; /* Color of the scrollbar thumb */
+    border-radius: 4px;
+}
