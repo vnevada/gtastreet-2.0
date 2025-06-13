@@ -64,6 +64,6 @@ AddEventHandler('esx:playerDropped', function(playerId, reason)
             } 
         end
         print(tonumber(status.thirst), tonumber(status.hunger), json.encode(results))
-        MySQL.Async.fetchAll('UPDATE users SET status = ? WHERE identifier = ?', {json.encode(results), xPlayer.identifier})
+        MySQL.Async.fetchAll('UPDATE users SET player_status = ? WHERE identifier = ?', {json.encode(results), xPlayer.identifier})
 	end)
 end)

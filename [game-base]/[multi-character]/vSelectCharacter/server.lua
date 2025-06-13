@@ -9,6 +9,17 @@ function HexToDecimal(hexString)
     return math.floor(decimalNum)
 end
 
+function DecimalToHex(value)
+        if not value then return end
+    if type(value) == "string" then
+		value = tonumber(value);
+	end
+    -- print(value)
+    nHexVal = ("%X"):format(value) 
+	sHexVal = nHexVal.."";
+	return sHexVal;
+end
+
 function FormatDate(value)
     if type(value) ~= "number" or value == nil then
         print(string.format("ERROR: Invalid timestamp provided: %s. Expected a number.", tostring(value)))
@@ -54,7 +65,12 @@ local SpawnCoords = {
 lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(source)
 
     local steamId = GetPlayerIdentifierByType(source, 'steam')
+    print('steamId - debug dropped', steamId)
+    if not steamId then 
+        return DropPlayer(source, 'Bạn chưa mở Steam, hãy thoát FiveM và mở Steam trước khi vào máy chủ.')
+    end
     local value, d = string.gsub(steamId, 'steam:', '')
+    
 
     local license = string.gsub(tostring(GetPlayerIdentifierByType(source, 'license')), 'license:', '')
 
@@ -63,64 +79,67 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
         
         local CharData = {}
         for i, v in pairs(GetData) do
-            print(v.firstname, v.lastname)
-            if v.registered == 0 and v.steamid or not v.identifier then
-                encode = tostring(v.steamid)
-                identifier = string.gsub(encode, '%.0', '')
-                identifier = string.gsub(identifier, '"', '')
-                if DecimalToHex(tonumber(v.steamid)) == string.upper(value) then
-                    local newIdentifier = ('char%s:%s'):format(v.id or math.random(100, 200), license)
-                    local accounts = {money = 0, black_money = 0, bank = 5000}
-                    local defaultGroup = "user"
-                    local inventory = {{name = "money", count = 5000, slot = 1}}
-                    local job = "unemployed"
-                    local metadata = {armor = 0, health = 200}
-                    local position = { x = -154.338074, y = -973.922729, z = 269.135406}
-                    local status    = {{label = "hunger", value = 100}, {label = "thirst", value = 100}}
-                    local admin     = {rank = 0, name = "None"}
-                    local jobdata   = {side = "Không có", main = "Không có"}
-                    local faction   = {division = 0, name = "Không có", rank = 0, badgeNum = 0}
-                    local gang      = {division = 0, name = "Không có", rank = 0}
-                    local business  = {division = 0, name = "Không có", rank = 0}
-                    local trucker   = {crateCount = 0}
-                    local damages   = {}
-                    MySQL.query.await('UPDATE users SET identifier = ?, SteamId64 = ?, registered = 1, is_dead = 0,\
-                                                        accounts = ?, `group` = ?, inventory = ?, `job` = ?, metadata = ?, position = ?,\
-                                                        player_status = ?, admin = ?, jobdata = ?, faction = ?, gang = ?, business = ?, trucker = ?,\
-                                                        damages = ?\
-                                                        WHERE id = ?', {
-                                    newIdentifier, v.steamid,
-                                    json.encode(accounts), defaultGroup, json.encode(inventory), job, json.encode(metadata), json.encode(position),
-                                    json.encode(status), json.encode(admin), json.encode(jobdata), json.encode(faction), json.encode(gang),
-                                    json.encode(business), json.encode(trucker), json.encode(damages),
-                                    v.id})
+            if i < 4 then
+                if v.registered == 0 and v.steamid or not v.identifier then
+                    encode = tostring(v.steamid)
+                    identifier = string.gsub(encode, '%.0', '')
+                    identifier = string.gsub(identifier, '"', '')
+                    print(v.steamid)
+                    print(string.upper(value))
+                    if DecimalToHex(tonumber(v.steamid)) == string.upper(value) then
+                        local newIdentifier = ('char%s:%s'):format(v.id or math.random(100, 200), license)
+                        local accounts = {money = 0, black_money = 0, bank = 5000}
+                        local defaultGroup = "user"
+                        local inventory = {{name = "money", count = 5000, slot = 1}}
+                        local job = "unemployed"
+                        local metadata = {armor = 0, health = 200}
+                        local position = { x = -154.338074, y = -973.922729, z = 269.135406}
+                        local status    = {{label = "hunger", value = 100}, {label = "thirst", value = 100}}
+                        local admin     = {rank = 0, name = "None"}
+                        local jobdata   = {side = "Không có", main = "Không có"}
+                        local faction   = {division = 0, name = "Không có", rank = 0, badgeNum = 0}
+                        local gang      = {division = 0, name = "Không có", rank = 0}
+                        local business  = {division = 0, name = "Không có", rank = 0}
+                        local trucker   = {crateCount = 0}
+                        local damages   = {}
+                        MySQL.query.await('UPDATE users SET identifier = ?, SteamId64 = ?, registered = 1, is_dead = 0,\
+                                                            accounts = ?, `group` = ?, inventory = ?, `job` = ?, metadata = ?, position = ?,\
+                                                            player_status = ?, admin = ?, jobdata = ?, faction = ?, gang = ?, business = ?, trucker = ?,\
+                                                            damages = ?\
+                                                            WHERE id = ?', {
+                                        newIdentifier, v.steamid,
+                                        json.encode(accounts), defaultGroup, json.encode(inventory), job, json.encode(metadata), json.encode(position),
+                                        json.encode(status), json.encode(admin), json.encode(jobdata), json.encode(faction), json.encode(gang),
+                                        json.encode(business), json.encode(trucker), json.encode(damages),
+                                        v.id})
+                    end
                 end
-            end
 
-            local model = `mp_m_freemode_01`
-            if v.gender == 'Nữ' then
-                model = `mp_f_freemode_01`
-            end
+                local model = `mp_m_freemode_01`
+                if v.gender == 'Nữ' then
+                    model = `mp_f_freemode_01`
+                end
 
-            CharData[i] = {
-                identifier = v.identifier,
-                name = ("%s %s"):format(v.firstname, v.lastname),
-                job = "Thất nghiệp",
-                dob = ("%s"):format(FormatDate(v.birthdate)),
-                gender = ('%s'):format(v.gender),
-                cid = ('%s'):format(v.id),
-                model = model,
-                coords = SpawnCoords[i].coords,
-                cam = SpawnCoords[i].cam,
-            }
+                CharData[i] = {
+                    identifier = v.identifier,
+                    name = ("%s %s"):format(v.firstname, v.lastname),
+                    job = "Thất nghiệp",
+                    dob = ("%s"):format(FormatDate(v.birthdate)),
+                    gender = ('%s'):format(v.gender),
+                    cid = ('%s'):format(v.id),
+                    model = model,
+                    coords = SpawnCoords[i].coords,
+                    cam = SpawnCoords[i].cam,
+                }
+            end
         end
+
         return CharData
     end
 end)
 
 lib.callback.register('vSelectCharacter:callback:GetDataCharacter', function(source, id)
     local data = MySQL.query.await('SELECT * FROM users WHERE id = ?', {id})
-    print(json.encode(data))
     return data
 end)
 
