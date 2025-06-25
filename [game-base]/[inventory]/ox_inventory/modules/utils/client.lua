@@ -2,9 +2,6 @@ if not lib then return end
 
 local Utils = {}
 
-Utils.Waffensyncaus = false     --added by Holger
-
-
 function Utils.PlayAnim(wait, dict, name, blendIn, blendOut, duration, flag, rate, lockX, lockY, lockZ)
     lib.requestAnimDict(dict)
     TaskPlayAnim(cache.ped, dict, name, blendIn, blendOut, duration, flag, rate, lockX, lockY, lockZ)
@@ -109,11 +106,6 @@ local rewardTypes = 1 << 0 | 1 << 1 | 1 << 2 | 1 << 3 | 1 << 7 | 1 << 10
 
 -- Enables the weapon wheel, but disables the use of inventory weapons.
 -- Mostly used for weaponised vehicles, though could be called for "minigames"
-
-
-EnableWeaponWheel = true        --added by Holger
-SetWeaponsNoAutoswap(true)      --added by Holger
-SetWeaponsNoAutoreload(true)    --added by Holger
 function Utils.WeaponWheel(state)
     if client.disableweapons then state = true end
     if state == nil then state = EnableWeaponWheel end
@@ -121,7 +113,6 @@ function Utils.WeaponWheel(state)
     EnableWeaponWheel = state
     SetWeaponsNoAutoswap(not state)
     SetWeaponsNoAutoreload(not state)
-    Utils.WeaponWheelsyncen()       --added by Holger
 
     if client.suppresspickups then
         -- CLEAR_PICKUP_REWARD_TYPE_SUPPRESSION | SUPPRESS_PICKUP_REWARD_TYPE
@@ -129,53 +120,7 @@ function Utils.WeaponWheel(state)
     end
 end
 
---Holgers part starts
-
-
-function Utils.Waffensyncdisable(state)
-	if state == nil then state = Utils.Waffensyncaus end
-	Utils.Waffensyncaus = state
-	Utils.WeaponWheelsyncen()
-end
-
-Utils.WeaponWheelundHotbar = function(state)
-	if state == nil then state = HotbarundWeaponWheel end
-	HotbarundWeaponWheel = state
-	Utils.WeaponWheel(state)
-end
-
-Utils.WeaponWheelsyncen = function ()
-	Utils.ClearWeapons()
-	if not Utils.Waffensyncaus then		
-		Wait(500)
-		local items = exports.ox_inventory:GetPlayerItems()
-		if items ~=nil  then
-			Waffencache = nil
-			Waffencache = {}
-			for k,v in pairs(items) do
-				if string.sub(v.name,1,7) =="WEAPON_"  and v.name ~= "WEAPON_PETROLCAN" then
-					if HasPedGotWeapon(cache.ped,v.name,false) then
-						RemoveWeaponFromPed(cache.ped,v.name)
-					end
-					local hash = GetHashKey(v.name)
-					Waffencache[hash] = {}
-					Waffencache[hash].name = v.name
-					Waffencache[hash].slot = v.slot
-					Waffencache[hash].hash = hash
-
-					GiveWeaponToPed(cache.ped,v.name,1,false,false)
-				end
-			end
-		end
-	end
-end
-
-
-
 exports('weaponWheel', Utils.WeaponWheel)
-exports('Weaponsyncdisable', Utils.Waffensyncdisable)
---Holgers part ends
-exports('WeaponWheelandHotbar', Utils.WeaponWheelundHotbar)
 
 function Utils.CreateBlip(settings, coords)
     local blip = AddBlipForCoord(coords.x, coords.y, coords.z)

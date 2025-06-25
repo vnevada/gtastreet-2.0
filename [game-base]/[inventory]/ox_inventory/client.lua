@@ -7,14 +7,6 @@ local Utils = require 'modules.utils.client'
 local Weapon = require 'modules.weapon.client'
 local currentWeapon
 
---Holgers Anpassungen
-HotbarundWeaponWheel = true
-EnableWeaponWheel = true
-Waffencache = {}
-
---Holgers Anpassungen bis hier
-
-
 exports('getCurrentWeapon', function()
 	return currentWeapon
 end)
@@ -477,7 +469,7 @@ exports('useItem', useItem)
 
 ---@param slot number
 ---@return boolean?
-local function useSlot(slot, noAnim, dings) --dings added by Holger
+local function useSlot(slot, noAnim)
 	local item = PlayerData.inventory[slot]
 	if not item then return end
 
@@ -521,79 +513,40 @@ local function useSlot(slot, noAnim, dings) --dings added by Holger
 		if data.effect then
 			data:effect({name = item.name, slot = item.slot, metadata = item.metadata})
 		elseif data.weapon then
-			if not plyState.canUseWeapons then return end
-			if EnableWeaponWheel then -- if by Holger
-				if IsCinematicCamRendering() then SetCinematicModeActive(false) end
+			if EnableWeaponWheel or not plyState.canUseWeapons then return end
 
-				if currentWeapon then
-					if not currentWeapon.timer or currentWeapon.timer ~= 0 then return end
+			if IsCinematicCamRendering() then SetCinematicModeActive(false) end
 
-					local weaponSlot = currentWeapon.slot
+			if currentWeapon then
+                if not currentWeapon.timer or currentWeapon.timer ~= 0 then return end
 
-					if dings then -- if by Holger
-						
-						currentWeapon =  Weapon.Disarm(currentWeapon,false,true)
-					else						
-						currentWeapon =  Weapon.Disarm(currentWeapon)
-					end
+				local weaponSlot = currentWeapon.slot
+				currentWeapon = Weapon.Disarm(currentWeapon)
 
-
-					if weaponSlot == data.slot then return end
-				end
-
-				GiveWeaponToPed(playerPed, data.hash, 0, false, true)
-				SetCurrentPedWeapon(playerPed, data.hash, false)
-
-				if data.hash ~= GetSelectedPedWeapon(playerPed) then
-					lib.print.info(('failed to equip %s (cause unknown)'):format(item.name))
-					return lib.notify({ type = 'error', description = locale('cannot_use', data.label) })
-				end
-
-				RemoveWeaponFromPed(cache.ped, data.hash)
-
-				useItem(data, function(result)
-					if result then
-						local sleep
-						currentWeapon, sleep = Weapon.Equip(item, data, noAnim)
-
-						if sleep then Wait(sleep) end
-					end
-				end, noAnim)
-			else
-				if IsCinematicCamRendering() then SetCinematicModeActive(false) end
-
-				if currentWeapon then
-					if not currentWeapon.timer or currentWeapon.timer ~= 0 then return end
-
-					local weaponSlot = currentWeapon.slot
-						
-					currentWeapon =  Weapon.Disarm(currentWeapon)
-
-					if weaponSlot == data.slot then return end
-				end
-
-				GiveWeaponToPed(playerPed, data.hash, 0, false, true)
-				SetCurrentPedWeapon(playerPed, data.hash, false)
-
-				if data.hash ~= GetSelectedPedWeapon(playerPed) then
-					lib.print.info(('failed to equip %s (cause unknown)'):format(item.name))
-					return lib.notify({ type = 'error', description = locale('cannot_use', data.label) })
-				end
-
-				RemoveWeaponFromPed(cache.ped, data.hash)
-
-				useItem(data, function(result)
-					if result then
-						local sleep
-						currentWeapon, sleep = Weapon.Equip(item, data, noAnim)
-
-						if sleep then Wait(sleep) end
-					end
-				end, noAnim)
+				if weaponSlot == data.slot then return end
 			end
+
+            GiveWeaponToPed(playerPed, data.hash, 0, false, true)
+            SetCurrentPedWeapon(playerPed, data.hash, false)
+
+            if data.hash ~= GetSelectedPedWeapon(playerPed) then
+                lib.print.info(('failed to equip %s (cause unknown)'):format(item.name))
+                return lib.notify({ type = 'error', description = locale('cannot_use', data.label) })
+            end
+
+            RemoveWeaponFromPed(cache.ped, data.hash)
+
+			useItem(data, function(result)
+				if result then
+                    local sleep
+					currentWeapon, sleep = Weapon.Equip(item, data, noAnim)
+
+					if sleep then Wait(sleep) end
+				end
+			end, noAnim)
 		elseif currentWeapon then
 			if data.ammo then
-				if Utils.Waffensyncaus or currentWeapon.metadata.durability <= 0 then return end ----Holger replaced : EnableWeaponWheel to Utils.Waffensyncaus
+				if EnableWeaponWheel or currentWeapon.metadata.durability <= 0 then return end
 
 				local clipSize = GetMaxAmmoInClip(playerPed, currentWeapon.hash, true)
 				local currentAmmo = GetAmmoInPedWeapon(playerPed, currentWeapon.hash)
@@ -862,7 +815,7 @@ local function registerCommands()
 			if not shared.target and entityType == 3 then
 				local model = GetEntityModel(entity)
 
-				if Inventory.Dumpsters[model] then
+				if Inventory.Dumpsters:includes(model) then
 					return Inventory.OpenDumpster(entity)
 				end
 			end
@@ -878,7 +831,7 @@ local function registerCommands()
 		description = locale('reload_weapon'),
 		defaultKey = 'r',
 		onPressed = function(self)
-			if not currentWeapon or Utils.Waffensyncaus or not canUseItem(true) then return end ---Holger changed   EnableWeaponWheel  to Utils.Waffensyncaus
+			if not currentWeapon or EnableWeaponWheel or not canUseItem(true) then return end
 
 			if currentWeapon.ammo then
 				if currentWeapon.metadata.durability > 0 then
@@ -899,7 +852,7 @@ local function registerCommands()
 		description = locale('disable_hotbar'),
 		defaultKey = client.keys[3],
 		onPressed = function()
-			if (EnableWeaponWheel and not HotbarundWeaponWheel) or IsNuiFocused() or lib.progressActive() then return end --Holger added: and not HotbarundWeaponWheel
+			if EnableWeaponWheel or IsNuiFocused() or lib.progressActive() then return end
 			SendNUIMessage({ action = 'toggleHotbar' })
 		end
 	})
@@ -910,7 +863,7 @@ local function registerCommands()
 			description = locale('use_hotbar', i),
 			defaultKey = tostring(i),
 			onPressed = function()
-				if invOpen or (EnableWeaponWheel and not HotbarundWeaponWheel) or not invHotkeys or IsNuiFocused() then return end --Holger added: and not HotbarundWeaponWheel
+				if invOpen or EnableWeaponWheel or not invHotkeys or IsNuiFocused() then return end
 				useSlot(i)
 			end
 		})
@@ -974,20 +927,12 @@ local function updateInventory(data, weight)
 
 			local curItem = PlayerData.inventory[item.slot]
 
-			if curItem and curItem.name then  -- if changed by Holger
-				if itemCount[curItem.name] == nil then
-					itemCount[curItem.name] = {}
-				end
-				itemCount[curItem.name].count = (itemCount[curItem.name].count or 0) - curItem.count
-				itemCount[curItem.name].slot = item.slot
+			if curItem and curItem.name then
+				itemCount[curItem.name] = (itemCount[curItem.name] or 0) - curItem.count
 			end
 
-			if item.count then	-- if changed by Holger
-				if itemCount[item.name] == nil then
-					itemCount[item.name] = {}
-				end
-				itemCount[item.name].count = (itemCount[item.name].count or 0) + item.count
-				itemCount[item.name].slot = item.slot
+			if item.count then
+				itemCount[item.name] = (itemCount[item.name] or 0) + item.count
 			end
 
 			changes[item.slot] = item.count and item or false
@@ -1000,43 +945,15 @@ local function updateInventory(data, weight)
 
     if weight ~= PlayerData.weight then client.setPlayerData('weight', weight) end
 
-	for itemName, dings in pairs(itemCount) do --changed count to dings  	Holger
+	for itemName, count in pairs(itemCount) do
 		local item = Items(itemName)
-		
 
         if item then
-            item.count += dings.count --added dings. 	Holger
-
-			------------Holgers Anpassungen
-			if string.sub(item.name,1,7) =="WEAPON_"  and item.name ~= "WEAPON_PETROLCAN"  and item.count  >0 and not HasPedGotWeapon(cache.ped,item.name,false) then
-				local hash = GetHashKey(item.name)
-				Waffencache[hash] = {}
-				Waffencache[hash].name = item.name
-				Waffencache[hash].slot = dings.slot
-				Waffencache[hash].hash = hash
-				
-				RemoveWeaponFromPed(cache.ped,item.name)
-				GiveWeaponToPed(cache.ped,item.name,1,false,false) 
-			elseif string.sub(item.name,1,7) =="WEAPON_" and item.count  == 0 then
-				local loeschdas
-				for k,v in pairs(Waffencache) do
-					if v.name ==item.name then
-						loeschdas = k
-					end
-				end
-				Waffencache[loeschdas] = nil
-				if currentWeapon and currentWeapon.name == item.name then
-					currentWeapon = Weapon.Disarm(currentWeapon, false,"lurch")
-				else
-					RemoveWeaponFromPed(cache.ped,item.name)
-				end 
-			end
-
-			-----Holgers Anpassungen ende
+            item.count += count
 
             TriggerEvent('ox_inventory:itemCount', item.name, item.count)
 
-            if dings.count < 0 then --added dings.	Holger
+            if count < 0 then
                 if shared.framework == 'esx' then
                     TriggerEvent('esx:removeInventoryItem', item.name, item.count)
                 end
@@ -1044,7 +961,7 @@ local function updateInventory(data, weight)
                 if item.client?.remove then
                     item.client.remove(item.count)
                 end
-            elseif dings.count > 0 then --added dings.	Holger
+            elseif count > 0 then
                 if shared.framework == 'esx' then
                     TriggerEvent('esx:addInventoryItem', item.name, item.count)
                 end
@@ -1245,29 +1162,16 @@ local function setStateBagHandler(stateId)
 	setStateBagHandler = nil
 end
 
-local waraus = false		--Holger added
-
 lib.onCache('seat', function(seat)
-	--Holgers part start
-	if currentWeapon then
-		Weapon.Disarm(currentWeapon,true)
-	end
-	Utils.ClearWeapons()
-	Utils.WeaponWheelsyncen()
-	--Holgers part stop
 	if seat then
 		local hasWeapon = GetCurrentPedVehicleWeapon(cache.ped)
 
-		if hasWeapon and not EnableWeaponWheel then  	--Holger added and not EnableWeaponWheel 
-			waraus = true								--Holger added
+		if hasWeapon then
 			return Utils.WeaponWheel(true)
 		end
 	end
 
-	if waraus then --Holger added
-		Utils.WeaponWheel(false)
-		waraus = false	--Holger added
-	end		--Holger added
+	Utils.WeaponWheel(false)
 end)
 
 lib.onCache('vehicle', function()
@@ -1479,7 +1383,7 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 			Utils.DeleteEntity(client.parachute[1])
 			client.parachute = false
 		end
---[[ 
+
 		if EnableWeaponWheel then return end
 
 		local weaponHash = GetSelectedPedWeapon(playerPed)
@@ -1507,7 +1411,7 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 			if weaponType ~= 0 and weaponType ~= `GROUP_UNARMED` then
 				Weapon.Disarm(currentWeapon, true)
 			end
-		end ]] --disabled by Holger
+		end
 	end, 200)
 
 	local playerId = cache.playerId
@@ -1521,16 +1425,11 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 	local DisableControlAction = DisableControlAction
 	local IsPedShooting = IsPedShooting
 	local IsControlJustReleased = IsControlJustReleased
-	local IsControlPressed = IsControlPressed		--added by Holger
-	local IsDisabledControlPressed = IsDisabledControlPressed		--added by Holger
-	local hotbartasten = {157,158,160,164,165}		--added by Holger
 
 	client.tick = SetInterval(function()
 		DisablePlayerVehicleRewards(playerId)
-		local sleep = 100		--sleep by Holger
 
 		if invOpen then
-			sleep = 0
 			DisableAllControlActions(0)
 			HideHudAndRadarThisFrame()
 
@@ -1546,34 +1445,18 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 			if invBusy then
 				DisableControlAction(0, 23, true)
 				DisableControlAction(0, 36, true)
-				sleep = 0
 			end
 
 			if usingItem or invOpen or IsPedCuffed(playerPed) then
 				DisablePlayerFiring(playerId, true)
-				sleep = 0
 			end
 
 			if not EnableWeaponWheel then
 				HudWeaponWheelIgnoreSelection()
 				DisableControlAction(0, 37, true)
-				sleep = 0
 			end
 
-			if HotbarundWeaponWheel then--by Holger
-				sleep = 0
-				DisableControlAction(0, 37, true)      -- Tab
-				DisableControlAction(0, 14, true)      -- Wheel lên
-				DisableControlAction(0, 15, true)      -- Wheel xuống
-				for i = 1, #hotbartasten do
-					if IsControlPressed(0, hotbartasten[i]) or IsDisabledControlPressed(0,hotbartasten[i]) then
-						DisableControlAction(0, hotbartasten[i], true)
-					end
-				end
-			end--by Holger
-
 			if currentWeapon and currentWeapon.timer then
-				sleep = 0
 				DisableControlAction(0, 80, true)
 				DisableControlAction(0, 140, true)
 
@@ -1663,9 +1546,6 @@ RegisterNetEvent('ox_inventory:setPlayerInventory', function(currentDrops, inven
 					currentWeapon.timer = GetGameTimer() + 200
 				end
 			end
-		end		
-		if sleep > 0 then --- sleep by Holger
-			Wait(sleep)
 		end
 	end)
 
@@ -2023,59 +1903,3 @@ lib.callback.register('ox_inventory:getVehicleData', function(netid)
 		return GetEntityModel(entity), GetVehicleClass(entity)
 	end
 end)
-
-
-
-
-
-
------------------HOLGERS Anpassungen------------------
-CreateThread(function()
-	local hash 
-	while true do
-		if EnableWeaponWheel and not Utils.Waffensyncaus then
-			local  temphash = GetSelectedPedWeapon(cache.ped)
-			if hash ~= temphash then
-				if Waffencache[temphash] then
-					useSlot(Waffencache[temphash].slot,"lurchig",true)
-					Wait(100)
-				else	
-					if temphash ~= -1569615261 and Weapon.WeaponByHash[temphash] then
-						RemoveWeaponFromPed(cache.ped, temphash)
-					elseif currentWeapon then
-						currentWeapon = Weapon.Disarm(currentWeapon,false,true)
-						--Wait(100)
-					end
-				end
-				hash = temphash
-			end
-		elseif Utils.Waffensyncaus then
-			local  temphash = GetSelectedPedWeapon(cache.ped)			
-			if hash ~= temphash then
-				if temphash ~= -1569615261 and hash ~= -1569615261  and Weapon.WeaponByHash[temphash] then
-					Weapon.triggerAnimation(hash,temphash,false)
-					Weapon.triggerAnimation(hash,temphash,true)
-				elseif hash == -1569615261 and temphash ~= -1569615261 and Weapon.WeaponByHash[temphash] then
-					Weapon.triggerAnimation(hash,temphash,true)
-				elseif temphash == -1569615261 then
-					Weapon.triggerAnimation(hash,temphash,false)					
-					GiveWeaponToPed(playerPed, -1569615261, 0, false, true)
-				end
-				hash = temphash
-			end
-		else
-			Wait(900)
-		end
-
-		Wait(100)
-	end
-
-end)
-
-
-
-
-
-
-
------------------HOLGERS Anpassungen bis hier------------------

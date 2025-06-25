@@ -1,13 +1,10 @@
---[[ FX Information ]] --
 fx_version 'cerulean'
 use_experimental_fxv2_oal 'yes'
 lua54 'yes'
 game 'gta5'
-
---[[ Resource Information ]] --
 name 'ox_inventory'
 author 'Overextended'
-version '2.39.1'
+version '2.44.1'
 repository 'https://github.com/overextended/ox_inventory'
 description 'Slot-based inventory with item metadata support'
 
@@ -19,6 +16,12 @@ dependencies {
 }
 
 shared_script '@ox_lib/init.lua'
+
+ox_libs {
+    'locale',
+    'table',
+    'math',
+}
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
@@ -35,7 +38,6 @@ files {
     'locales/*.json',
     'web/build/index.html',
     'web/build/assets/*.js',
-    'web/build/fonts/*.ttf',
     'web/build/assets/*.css',
     'web/images/*.png',
     'modules/**/shared.lua',

@@ -88,16 +88,16 @@ local ox_inventory = exports[shared.resource]
 -- Clientside item use functions
 -----------------------------------------------------------------------------------------------
 
--- Item('bandage', function(data, slot)
--- 	local maxHealth = GetEntityMaxHealth(cache.ped)
--- 	local health = GetEntityHealth(cache.ped)
--- 	ox_inventory:useItem(data, function(data)
--- 		if data then
--- 			SetEntityHealth(cache.ped, math.min(maxHealth, math.floor(health + maxHealth / 16)))
--- 			lib.notify({ description = 'You feel better already' })
--- 		end
--- 	end)
--- end)
+Item('bandage', function(data, slot)
+	local maxHealth = GetEntityMaxHealth(cache.ped)
+	local health = GetEntityHealth(cache.ped)
+	ox_inventory:useItem(data, function(data)
+		if data then
+			SetEntityHealth(cache.ped, math.min(maxHealth, math.floor(health + maxHealth / 16)))
+			lib.notify({ description = 'You feel better already' })
+		end
+	end)
+end)
 
 Item('armour', function(data, slot)
 	if GetPedArmour(cache.ped) < 100 then
@@ -138,12 +138,22 @@ Item('parachute', function(data, slot)
 				GiveWeaponToPed(cache.ped, chute, 0, true, false)
 				SetPedGadget(cache.ped, chute, true)
 				lib.requestModel(1269906701)
-				client.parachute = CreateParachuteBagObject(cache.ped, true, true)
+				client.parachute = {CreateParachuteBagObject(cache.ped, true, true), slot?.metadata?.type or -1}
 				if slot.metadata.type then
 					SetPlayerParachuteTintIndex(PlayerData.id, slot.metadata.type)
 				end
 			end
 		end)
+	end
+end)
+
+Item('phone', function(data, slot)
+	local success, result = pcall(function()
+		return exports.npwd:isPhoneVisible()
+	end)
+
+	if success then
+		exports.npwd:setPhoneVisible(not result)
 	end
 end)
 
@@ -194,64 +204,9 @@ Item('clothing', function(data, slot)
 	end)
 end)
 
--- Item('casualfishingrod', function(data, slot)
--- 	ox_inventory:useItem(data, function(data)
--- 		if data then
--- 			if lib.progressBar({
--- 				duration = 5000,
--- 				label = 'Đang lấy cần câu',
--- 				useWhileDead = false,
--- 				canCancel = true,
--- 			}) then
--- 				if data.metadata.durability < 1 then return exports.core_function:SendErrorMessage(cache.serverId, 'Cần câu của bạn ~r~đã hư~w~, bạn không thể câu bằng cần câu này nữa.') end
--- 				TriggerServerEvent('fishing:server:SetRodDurability', cache.serverId, 'casualfishingrod', slot)
--- 				TriggerEvent('vFishing:client:StartFish')
--- 				TriggerEvent('fishing:client:GetFishingRod', cache.serverId, 'casualfishingrod')
--- 			else end
--- 		end
--- 	end)
--- end)
-
--- Item('midfishingrod', function(data, slot)
--- 	ox_inventory:useItem(data, function(data)
--- 		if data then
--- 			if lib.progressBar({
--- 				duration = 4000,
--- 				label = 'Đang lấy cần câu',
--- 				useWhileDead = false,
--- 				canCancel = true,
--- 			}) then
--- 				if data.metadata.durability < 1 then return exports.core_function:SendErrorMessage(cache.serverId, 'Cần câu của bạn ~r~đã hư~w~, bạn không thể câu bằng cần câu này nữa.') end
--- 				TriggerServerEvent('fishing:server:SetRodDurability', cache.serverId, 'midfishingrod', slot)
--- 				TriggerEvent('fishing:client:UseItem', cache.serverId, data)
--- 				TriggerEvent('fishing:client:GetFishingRod', cache.serverId, 'midfishingrod')
--- 			else end
--- 		end
--- 	end)
--- end)
-
--- Item('topfishingrod', function(data, slot)
--- 	ox_inventory:useItem(data, function(data)
--- 		if data then
--- 			if lib.progressBar({
--- 				duration = 3000,
--- 				label = 'Đang lấy cần câu',
--- 				useWhileDead = false,
--- 				canCancel = true,
--- 			}) then
--- 				if data.metadata.durability < 1 then return exports.core_function:SendErrorMessage(cache.serverId, 'Cần câu của bạn ~r~đã hư~w~, bạn không thể câu bằng cần câu này nữa.') end
--- 				TriggerServerEvent('fishing:server:SetRodDurability', cache.serverId, 'topfishingrod', slot)
--- 				TriggerEvent('fishing:client:UseItem', cache.serverId, data)
--- 				TriggerEvent('fishing:client:GetFishingRod', cache.serverId, 'topfishingrod')
--- 			else end
--- 		end
--- 	end)
--- end)
-
 Item('housekey', function(data, slot)
     TriggerEvent('0R:Houses:Client:OpenHouseDoor', slot)
 end)
-
 -----------------------------------------------------------------------------------------------
 
 exports('Items', function(item) return getItem(nil, item) end)
