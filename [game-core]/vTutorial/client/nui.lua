@@ -21,7 +21,7 @@ local roadmapData = {
             { id = "cv4", text = "Đến vị trí công việc Trucker Delivery", completed = false }
         },
         isExpanded = true
-    }
+    },
     {
         categoryName = "Nâng cao",
         tasks = {
@@ -81,42 +81,34 @@ RegisterNUICallback('uiReady', function(data, cb)
     cb('ok')
 end)
 
-Citizen.CreateThread(function()
-    Wait(1000)
-     local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
-    SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
+-- -- Lệnh để mở/đóng UI (ví dụ)
+-- RegisterCommand('openroadmap', function(source, args)
+--     local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
+--     -- SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
+--     SendNUIMessage({
+--         type = 'uiVisible',
+--         visible = isVisible
+--     })
+
+--     if isVisible then
+--         sendRoadmapDataToNUI() -- Gửi dữ liệu khi UI mở
+--     end
+-- end, false)
+
+RegisterNetEvent('vTutorial:client:ShowTutorial', function()
+    SetNuiFocus(false, false)
     SendNUIMessage({
         type = 'uiVisible',
-        visible = isVisible
+        visible = true
     })
-
-    if isVisible then
-        sendRoadmapDataToNUI() -- Gửi dữ liệu khi UI mở
-    end
 end)
 
+function CheckPlayerTask(taskid) -- CheckPlayerTask('nc5')
+    local results = lib.callback.await('vTutorial:callback:CheckPlayerTask', source, taskid)
+    return results -- trả về true là hoàn thành task, trả về false là chưa hoặc taskid ko đúng.
+end
 
--- Lệnh để mở/đóng UI (ví dụ)
-RegisterCommand('openroadmap', function(source, args)
-    local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
-    -- SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
-    SendNUIMessage({
-        type = 'uiVisible',
-        visible = isVisible
-    })
-
-    if isVisible then
-        sendRoadmapDataToNUI() -- Gửi dữ liệu khi UI mở
-    end
-end, false)
-
--- Đảm bảo UI ẩn khi script khởi tạo
-AddEventHandler('onClientResourceStart', function(resourceName)
-    if resourceName == GetCurrentResourceName() then
-        SetNuiFocus(false, false)
-        SendNUIMessage({
-            type = 'uiVisible',
-            visible = false
-        })
-    end
-end)
+function SetPlayerTask(taskid, boolen) -- CheckPlayerTask('nc5')
+    local results = lib.callback.await('vTutorial:callback:SetPlayerTask', source, taskid, boolen)
+    return results -- trả về true là set thành công, trả về false là có lỗi xảy ra (không đúng taskid)
+end
