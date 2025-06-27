@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gas Station Manager - SocAI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span>Gas Station Panel</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="menu-header">MANAGER</li>
+                    <li><a href="#" id="gasStationLink" class="sidebar-link active"><i class="fas fa-gas-pump"></i> Gas Station Management</a></li> <li><a href="#" id="managerListLink" class="sidebar-link"><i class="fas fa-users-cog"></i> Danh Sách Quản Lý</a></li>
+                    </ul>
+            </nav>
+            </aside>
+
+        <main class="main-content">
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h3>Gas Station Management</h3>
+                    <div class="actions">
+                        <button class="btn-secondary" id="addFuelDispenserMainBtn"><i class="fas fa-plus"></i> Create Fuel Dispenser</button>
+                        <button class="btn-primary" id="addGasStationBtn"><i class="fas fa-plus"></i> Create Gas Station</button>
+                    </div>
+                </div>
+
+                <div class="search-and-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="mainSearchInput" placeholder="Search Gas Stations or Fuel Dispensers...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="gasStationTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th>Dispensers</th>
+                                <th>Manager</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="pagination-btn" disabled>&leftarrow; Previous</button>
+                    <span class="page-numbers">1</span>
+                    <button class="pagination-btn">Next &rightarrow;</button>
+                </div>
+            </section>
+
+            <section class="detail-section" id="gasStationDetailView" style="display: none;">
+                <div class="section-header">
+                    <h3 id="detailStationName"></h3>
+                    <div class="actions">
+                        <button class="btn-secondary" id="backToStationsBtn"><i class="fas fa-arrow-left"></i> Back to Stations</button>
+                        <button class="btn-primary" id="addFuelDispenserBtn"><i class="fas fa-plus"></i> Create Fuel Dispenser</button>
+                    </div>
+                </div>
+
+                <div class="detail-info">
+                    <p><strong>Address:</strong> <span id="detailStationAddress"></span></p>
+                    <p><strong>Status:</strong> <span id="detailStationStatus"></span></p>
+                </div>
+
+                <h4>Fuel Dispensers</h4>
+                <div class="table-container">
+                    <table class="data-table" id="fuelDispenserTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Fuel Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+
+                <h4>Lịch sử Đổ Xăng</h4>
+                <div class="table-container">
+                    <table class="data-table" id="fuelTransactionTable">
+                        <thead>
+                            <tr>
+                                <th>Trụ Bơm</th>
+                                <th>Người Đổ</th>
+                                <th>Lượng (Lít)</th>
+                                <th>Loại Nhiên liệu</th>
+                                <th>Thời gian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fuelTransactionTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="manager-list-section" style="display: none;">
+                <div class="section-header">
+                    <h3>Danh Sách Người Quản Lý Trạm Xăng</h3>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="managerListTable">
+                        <thead>
+                            <tr>
+                                <th>Tên Trạm</th>
+                                <th>Người Quản Lý</th>
+                            </tr>
+                        </thead>
+                        <tbody id="managerListTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="gasStationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="gasStationModalTitle">Create Gas Station</h2>
+            <form id="gasStationForm">
+                <input type="hidden" id="gasStationId">
+                <div class="form-group">
+                    <label for="stationName">Name:</label>
+                    <input type="text" id="stationName" required>
+                </div>
+                <div class="form-group">
+                    <label for="stationAddress">Address:</label>
+                    <input type="text" id="stationAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="stationStatus">Status:</label>
+                    <select id="stationStatus">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="stationManager">Người Quản Lý:</label>
+                    <input type="text" id="stationManager" placeholder="Nhập tên hoặc ID người quản lý">
+                </div>
+                <button type="submit" class="btn-primary">Save Gas Station</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="fuelDispenserModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="fuelDispenserModalTitle">Create Fuel Dispenser</h2>
+            <form id="fuelDispenserForm">
+                <input type="hidden" id="dispenserId">
+                <div class="form-group">
+                    <label for="dispenserStationIdSelect">Gas Station:</label>
+                    <select id="dispenserStationIdSelect" required>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label for="dispenserName">Name:</label>
+                    <input type="text" id="dispenserName" required>
+                </div>
+                <div class="form-group">
+                    <label for="fuelType">Fuel Type:</label>
+                    <select id="fuelType">
+                        <option value="Gasoline 95">Gasoline 95</option>
+                        <option value="Gasoline E5">Gasoline E5</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Premium Diesel">Premium Diesel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dispenserStatus">Status:</label>
+                    <select id="dispenserStatus">
+                        <option value="Operational">Operational</option>
+                        <option value="Out of Order">Out of Order</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Fuel Dispenser</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="customTooltip" class="custom-tooltip"></div>
+    <script src="script.js"></script>
+</body>
+</html>

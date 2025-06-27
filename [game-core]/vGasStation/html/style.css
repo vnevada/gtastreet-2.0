@@ -1,0 +1,606 @@
+:root {
+    --bg-dark: #1e1e2d;
+    --bg-card: #27293d;
+    --text-color: #e0e0e0;
+    --text-light: #a0a0a0;
+    --accent-color: #6c5ce7; /* Purple */
+    --accent-light: #8e7dff;
+    --border-color: #3a3f5a;
+    --input-bg: #3a3f5a;
+    --hover-bg: #33364f;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+}
+
+/* Thêm box-sizing cho tất cả các phần tử để đảm bảo nhất quán */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    /* overflow: hidden; - Có thể bỏ hoặc giữ tùy thuộc vào hiệu ứng bạn muốn khi nội dung tràn */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    height: 90%;
+    max-height: 800px;
+    margin: 0 auto;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px; /* Chiều rộng cố định */
+    background-color: var(--bg-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Căn nội dung từ trên xuống */
+    border-right: 1px solid var(--border-color);
+    box-sizing: border-box;
+    /* height: 100%; - Có thể thêm nếu cần đảm bảo chiều cao */
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.sidebar .logo img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+.sidebar .logo span {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.sidebar .main-nav ul,
+.sidebar .settings-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar .main-nav li,
+.sidebar .settings-section li {
+    margin-bottom: 10px;
+}
+
+.sidebar .main-nav a,
+.sidebar .settings-section a {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar .main-nav a:hover,
+.sidebar .settings-section a:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-color);
+}
+
+.sidebar .main-nav a i,
+.sidebar .settings-section a i {
+    margin-right: 10px;
+    color: var(--text-light);
+}
+
+/* Style cho trạng thái active của link sidebar (BASIC HƠN) */
+.sidebar .main-nav a.active {
+    background-color: var(--hover-bg); /* Màu nền giống hover */
+    color: var(--text-color); /* Màu chữ cơ bản */
+    font-weight: bold; /* Giữ đậm */
+    box-shadow: none; /* XÓA HIỆU ỨNG VẠCH BÊN TRÁI */
+}
+
+.sidebar .main-nav a.active i {
+    color: var(--accent-color); /* Giữ màu icon như bình thường hoặc màu accent */
+}
+
+
+.sidebar .menu-header {
+    color: var(--text-light);
+    font-size: 12px;
+    text-transform: uppercase;
+    margin: 20px 0 10px 0;
+    padding-left: 15px;
+}
+
+.sidebar .footer-info {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.sidebar .user-profile {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 15px;
+}
+
+.sidebar .user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.sidebar .user-profile p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.sidebar .user-profile span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.sidebar .user-profile i {
+    margin-left: auto;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.sidebar .copyright {
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    background-color: var(--bg-dark);
+    padding: 30px;
+    overflow-y: auto; /* Enable scrolling for main content */
+    border-radius: 0 15px 15px 0; /* Bo tròn góc phải cho khớp với container */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header .actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-light);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-color);
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--hover-bg);
+}
+
+.search-and-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    flex-grow: 1;
+    margin-right: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 14px;
+    box-sizing: border-box; /* Đảm bảo box-sizing cho input */
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+/* Table Styles */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse; /* Rất quan trọng để các đường viền hợp nhất */
+    color: var(--text-color);
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 15px;
+    vertical-align: middle; /* Căn giữa nội dung theo chiều dọc */
+    height: 50px; /* ĐẶT CHIỀU CAO CỐ ĐỊNH CHO TẤT CẢ TH VÀ TD */
+    line-height: 1.2; /* Đảm bảo line-height nhất quán */
+    /* border-bottom đã được di chuyển sang thead th và tbody tr */
+}
+
+/* Thêm border-bottom cho THÔNG TIN HEADER CỦA BẢNG */
+.data-table thead th {
+    background-color: var(--input-bg);
+    font-weight: normal;
+    color: var(--text-light);
+    text-transform: uppercase;
+    font-size: 13px;
+    /* height: 50px; - Đã được đặt ở .data-table th, td */
+    border-bottom: 1px solid var(--border-color); /* Thêm lại border-bottom cho header */
+}
+
+/* Thêm border-bottom cho TR của TBODY */
+.data-table tbody tr {
+    border-bottom: 1px solid var(--border-color); /* Đảm bảo mỗi hàng có đường viền dưới */
+}
+
+/* Căn giữa tất cả tiêu đề cột */
+.data-table th {
+    text-align: center;
+}
+
+/* Căn giữa tất cả nội dung ô trừ Name và Address của GasStationTable */
+.data-table tbody td {
+    text-align: center;
+}
+
+/* Các cột Name và Address của GasStationTable vẫn căn trái */
+.data-table#gasStationTable tbody td:nth-child(1), /* Cột Name */
+.data-table#gasStationTable tbody td:nth-child(2) { /* Cột Address */
+    text-align: center;
+}
+
+/* Căn giữa tiêu đề cột ACTIONS của Gas Station Management */
+.data-table#gasStationTable th:nth-child(6) {
+    text-align: center;
+}
+
+/* Căn giữa nội dung ô ACTIONS của Gas Station Management */
+.data-table#gasStationTable td:nth-child(6) {
+    text-align: center;
+}
+
+/* Căn giữa tiêu đề cột của Fuel Dispenser Table */
+.data-table#fuelDispenserTable th:nth-child(4) {
+    text-align: center;
+}
+
+/* Căn giữa nội dung ô ACTIONS của Fuel Dispenser Table */
+.data-table#fuelDispenserTable td:nth-child(4) {
+    text-align: center;
+}
+
+/* Căn giữa tiêu đề cột của Fuel Transaction Table */
+.data-table#fuelTransactionTable th:nth-child(1),
+.data-table#fuelTransactionTable th:nth-child(2),
+.data-table#fuelTransactionTable th:nth-child(3),
+.data-table#fuelTransactionTable th:nth-child(4),
+.data-table#fuelTransactionTable th:nth-child(5) {
+    text-align: center;
+}
+
+/* Căn giữa nội dung ô của Fuel Transaction Table */
+.data-table#fuelTransactionTable td:nth-child(1),
+.data-table#fuelTransactionTable td:nth-child(2),
+.data-table#fuelTransactionTable td:nth-child(3),
+.data-table#fuelTransactionTable td:nth-child(4),
+.data-table#fuelTransactionTable td:nth-child(5) {
+    text-align: center;
+}
+
+/* Căn giữa tiêu đề cột của Manager List Table */
+.data-table#managerListTable th:nth-child(1),
+.data-table#managerListTable th:nth-child(2) {
+    text-align: center;
+}
+
+/* Căn giữa nội dung ô của Manager List Table */
+.data-table#managerListTable td:nth-child(1),
+.data-table#managerListTable td:nth-child(2) {
+    text-align: center;
+}
+
+
+.data-table tbody tr:hover {
+    background-color: var(--hover-bg);
+}
+
+.data-table .actions-cell button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.data-table .actions-cell button:hover {
+    background-color: var(--hover-bg);
+    color: var(--accent-color);
+}
+
+.data-table .actions-cell .delete-btn:hover {
+    color: var(--danger-color);
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.data-table .actions-cell {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+}
+
+.data-table .status-badge {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.data-table .status-badge.active, .data-table .status-badge.operational {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: var(--success-color);
+}
+
+.data-table .status-badge.inactive, .data-table .status-badge.outoforder {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: var(--danger-color);
+}
+
+.data-table .status-badge.maintenance {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.pagination-btn {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 0 5px;
+    transition: background-color 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--hover-bg);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination .page-numbers {
+    padding: 0 10px;
+    font-size: 14px;
+}
+
+/* Detail View */
+.detail-info {
+    background-color: var(--input-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.detail-info p {
+    margin: 5px 0;
+    color: var(--text-light);
+}
+
+.detail-info strong {
+    color: var(--text-color);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-button {
+    color: var(--text-light);
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.modal h2 {
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: calc(100% - 20px);
+    padding: 12px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.3);
+}
+
+.modal .btn-primary {
+    width: fit-content;
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 12px 30px;
+    font-size: 16px;
+}
+
+/* Custom Tooltip Styles */
+.custom-tooltip {
+    position: fixed;
+    background-color: #3e3e4f;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.custom-tooltip::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background-color: #3e3e4f;
+    z-index: -1;
+}
+
+.custom-tooltip.show {
+    opacity: 1;
+    visibility: visible;
+}
