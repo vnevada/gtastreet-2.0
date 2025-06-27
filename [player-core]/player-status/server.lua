@@ -2,7 +2,7 @@ RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
     MySQL.Async.fetchAll('SELECT player_status FROM users WHERE identifier = @identifier', {
 		['@identifier'] = xPlayer.identifier
 	}, function(results)
-        local results = json.decode(results[1].status)
+        local results = json.decode(results[1].player_status)
 
         local thirst, hunger = 0, 0
         if results then
@@ -44,7 +44,7 @@ AddEventHandler('esx:playerDropped', function(playerId, reason)
 	MySQL.Async.fetchAll('SELECT player_status FROM users WHERE identifier = @identifier', {
 		['@identifier'] = xPlayer.identifier
 	}, function(results)
-        local results = json.decode(results[1].status)
+        local results = json.decode(results[1].player_status)
         if status.thirst and status.hunger then
             if tonumber(status.thirst) > 0 and tonumber(status.hunger) > 0 then
                 results = {
@@ -63,7 +63,6 @@ AddEventHandler('esx:playerDropped', function(playerId, reason)
                 {label = 'thirst', value = 10}
             } 
         end
-        print(tonumber(status.thirst), tonumber(status.hunger), json.encode(results))
         MySQL.Async.fetchAll('UPDATE users SET player_status = ? WHERE identifier = ?', {json.encode(results), xPlayer.identifier})
 	end)
 end)

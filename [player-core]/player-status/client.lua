@@ -62,6 +62,7 @@ CreateThread(function()
         local IsLoaded = ESX.IsPlayerLoaded()
         if IsLoaded then
             if not LocalPlayer.state.isAFK and not LocalPlayer.state.Starving and not LocalPlayer.state.UsingHeroine then
+                print(LocalPlayer.state.Hunger, LocalPlayer.state.Thirst)
                 if LocalPlayer.state.Hunger <= 0 or LocalPlayer.state.Thirst <= 0 then
                     if GetEntityHealth(PlayerPedId()) > (GetEntityMaxHealth(PlayerPedId()) - 80) then
                         SetEntityHealth(PlayerPedId(), GetEntityHealth(PlayerPedId()) - 1)
@@ -127,10 +128,6 @@ exports('usingWater', function(data, slot)
 end)
 
 exports('usingBurger', function(data, slot)
-    print(json.encode(data))
-    for i, v in pairs(data) do
-        print(i, json.encode(v))
-    end
     -- -- if data.durability < 1 then return exports.core_function:Notify(GetPlayerServerId(PlayerId()), 6000, 'error', 'Vật phẩm đã hết hạn sử dụng.', '') end
     exports.ox_inventory:useItem(data, function(data)
 		if data then
