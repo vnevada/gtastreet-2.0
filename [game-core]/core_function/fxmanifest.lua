@@ -13,6 +13,8 @@ server_script {
 }
 
 exports {
+    'Random',
+    
     'noAccess',
     'GetPlayerAdmin',
     'GetPlayerModerator',
