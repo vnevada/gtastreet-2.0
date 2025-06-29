@@ -72,3 +72,12 @@ lib.callback.register('vTutorial:callback:SetPlayerTask', function(source, taski
         return Status
     end
 end)
+
+lib.callback.register('vTutorial:callback:GetPlayerTask', function(source)
+    local xPlayer = ESX.GetPlayerFromId(source)
+    if xPlayer then
+        local response = MySQL.query.await('SELECT tutorial_data FROM users WHERE identifier = ?', {xPlayer.identifier})
+        local TutorialData = json.decode(response[1].tutorial_data)
+        return TutorialData
+    end
+end)

@@ -21,10 +21,10 @@ local roadmapData = {
 
 -- Hàm gửi dữ liệu roadmap xuống NUI
 local function sendRoadmapDataToNUI()
-    -- Gửi dữ liệu xuống JavaScript (ui.html/script.js)
+    local results = lib.callback.await('vTutorial:callback:GetPlayerTask', source)
     SendNUIMessage({
         type = "setRoadmapData",
-        data = roadmapData -- Gửi toàn bộ roadmapData
+        data = results -- Gửi toàn bộ roadmapData
     })
 end
 
