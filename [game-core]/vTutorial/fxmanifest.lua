@@ -11,7 +11,8 @@ client_scripts {
 
 exports {
     'CheckPlayerTask',
-    'SetPlayerTask'
+    'SetPlayerTask',
+    'StartTutorial'
 }
 
 server_script {

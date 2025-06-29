@@ -496,6 +496,7 @@ function SelectPayment(playerId, price, reason, prop)
                 CreateVehicleRental(playerId, prop, price)
                 Wait(100)
                 TriggerServerEvent("VehicleRental:server:UpdateDataToAll")
+
                 menu.close()
             end
         elseif data.value == 'payment_bank' then

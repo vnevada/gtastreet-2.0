@@ -4,36 +4,19 @@ local roadmapData = {
     {
         categoryName = "Khởi đầu",
         tasks = {
-            { id = "kd1", text = "Thuê phương tiện bất kỳ", completed = false },
-            { id = "kd2", text = "Mua 1 chiếc điện thoại tại 24/7", completed = false },
-            { id = "kd3", text = "Đăng ký ID Card tại Los Santos Hall", completed = false },
-            { id = "kd4", text = "Thi bằng lái", completed = false },
-            { id = "kd5", text = "Hướng dẫn mua phương tiện cá nhân", completed = false },
-        },
-        isExpanded = true
-    },
-    {
-        categoryName = "Công việc",
-        tasks = {
-            { id = "cv1", text = "Đến vị trí công việc Pizza Delivery", completed = false },
-            { id = "cv2", text = "Đến vị trí công việc Go Postal", completed = false },
-            { id = "cv3", text = "Đến vị trí công việc Garbage Collector", completed = false },
-            { id = "cv4", text = "Đến vị trí công việc Trucker Delivery", completed = false }
-        },
-        isExpanded = true
-    },
-    {
-        categoryName = "Nâng cao",
-        tasks = {
-            { id = "nc1", text = "Tìm hiểu về Black Market & Territory (Turf)", completed = false },
-            { id = "nc2", text = "Tìm hiểu về cách đóng phạt & trình báo với Police", completed = false },
-            { id = "nc3", text = "Mua bảo hiểm và chữa trị tại bệnh viện", completed = false },
-            { id = "nc4", text = "Tập luyện & sức khỏe", completed = false },
-            { id = "nc5", text = "Đầu tư sinh lời", completed = false },
+            { id = "kd1", text = "Thuê 1 phương tiện bất kỳ", completed = false },
+            { id = "kd2", text = "Mua 1 vật phẩm bất kỳ tại Mart", completed = false },
+            { id = "kd3", text = "Đăng ký ID Card tại Mission Row Police Station", completed = false },
+            { id = "kd4", text = "Tiến hành thi bằng lái", completed = false },
+            { id = "kd5", text = "Hãy mua 1 phương tiện bất kỳ", completed = false },
+            { id = "kd6", text = "Tiến hành thao tác đậu phương tiện", completed = false },
+            { id = "kd7", text = "Đăng ký bảo hiệm tại bệnh viện", completed = false },
+            { id = "kd8", text = "Đến Gym và tập một bài bất kỳ", completed = false },
+            { id = "kd9", text = "Tiến hành đầu tư thử một lần", completed = false },
+            { id = "kd10", text = "Tiến hành thuê 1 căn chung cư bất kỳ", completed = false },
         },
         isExpanded = true
     }
-    -- Thêm các category khác tại đây
 }
 
 -- Hàm gửi dữ liệu roadmap xuống NUI
@@ -112,3 +95,8 @@ function SetPlayerTask(taskid, boolen) -- CheckPlayerTask('nc5')
     local results = lib.callback.await('vTutorial:callback:SetPlayerTask', source, taskid, boolen)
     return results -- trả về true là set thành công, trả về false là có lỗi xảy ra (không đúng taskid)
 end
+
+-- if not CheckPlayerTask('kd1') then -- Check thử task này player đã hoàn thành chưa, nếu chưa thì sẽ set completed
+--     SetPlayerTask('kd1', true)
+--     print('Bạn đã thuê xe thành công và đã hoàn thành nhiệm vụ.')
+-- end

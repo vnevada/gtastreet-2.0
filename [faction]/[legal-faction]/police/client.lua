@@ -485,31 +485,31 @@ RegisterCommand('radio3', function(source, args)
     end
 end)
 
-RegisterCommand('g', function(source, args)
-    local IsLoaded = ESX.IsPlayerLoaded()
-    if IsLoaded then
-        if LocalPlayer.state.ToggleOOC == 0 then return exports.core_function:SendErrorMessage(playerId, 'Bạn đang ~r~tắt kênh Faction OOC~w~, hãy ~r~/caidat~w~ để mở lại kênh này.') end
-        local len = string.len(tostring(table.concat(args, " ")))
-        if LocalPlayer.state.factionType ~= 'gov' then return v:SendErrorMessage(playerId, 'Bạn không ở trong tổ chức thuộc ~r~Government~w~.') end
-        if len == 0 then return v:ArgsNull('/g(roup) [nội dung]', 'Radio OOC dành cho các tổ chức Government.') end
+-- RegisterCommand('g', function(source, args)
+--     local IsLoaded = ESX.IsPlayerLoaded()
+--     if IsLoaded then
+--         if LocalPlayer.state.ToggleOOC == 0 then return exports.core_function:SendErrorMessage(playerId, 'Bạn đang ~r~tắt kênh Faction OOC~w~, hãy ~r~/caidat~w~ để mở lại kênh này.') end
+--         local len = string.len(tostring(table.concat(args, " ")))
+--         if LocalPlayer.state.factionType ~= 'gov' then return v:SendErrorMessage(playerId, 'Bạn không ở trong tổ chức thuộc ~r~Government~w~.') end
+--         if len == 0 then return v:ArgsNull('/g(roup) [nội dung]', 'Radio OOC dành cho các tổ chức Government.') end
 
-        local playerRank = LocalPlayer.state.factionRank
-        local division = LocalPlayer.state.factionDiv
-        local colour  = LocalPlayer.state.factionColour
-        local factionName = LocalPlayer.state.factionName
-        if type(playerRank) == 'number' then
-            playerRank = GetFactionRank(playerRank)
-        end
-        local message     = ('** (( (%s) %s %s: %s ))'):format(cache.serverId, playerRank, LocalPlayer.state.playerName, table.concat(args, " "))
-        if division then
-            if type(division) == 'number' then
-                division = GetFactionDivision(division)
-            end
-            message     = ('** (( (%s) %s (%s) %s: %s ))'):format(cache.serverId, playerRank, division, LocalPlayer.state.playerName, table.concat(args, " "))
-        end
-        TriggerServerEvent('FactionEvent:server:FactionOOCChat', cache.serverId, factionName, colour, message)
-    end
-end)
+--         local playerRank = LocalPlayer.state.factionRank
+--         local division = LocalPlayer.state.factionDiv
+--         local colour  = LocalPlayer.state.factionColour
+--         local factionName = LocalPlayer.state.factionName
+--         if type(playerRank) == 'number' then
+--             playerRank = GetFactionRank(playerRank)
+--         end
+--         local message     = ('** (( (%s) %s %s: %s ))'):format(cache.serverId, playerRank, LocalPlayer.state.playerName, table.concat(args, " "))
+--         if division then
+--             if type(division) == 'number' then
+--                 division = GetFactionDivision(division)
+--             end
+--             message     = ('** (( (%s) %s (%s) %s: %s ))'):format(cache.serverId, playerRank, division, LocalPlayer.state.playerName, table.concat(args, " "))
+--         end
+--         TriggerServerEvent('FactionEvent:server:FactionOOCChat', cache.serverId, factionName, colour, message)
+--     end
+-- end)
 
 RegisterCommand('atc', function(source, args)
     local IsLoaded = ESX.IsPlayerLoaded()
