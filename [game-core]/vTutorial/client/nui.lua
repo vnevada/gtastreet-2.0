@@ -33,10 +33,6 @@ RegisterNUICallback('taskUpdated', function(data, cb)
     local taskId = data.taskId
     local completed = data.completed
     local taskName = data.taskName
-
-    print(string.format("Task ID '%s' updated to completed: %s", taskId, tostring(completed)))
-    print(string.format("Task Name: %s", taskName))
-
     -- Cập nhật roadmapData trong Lua
     for i, category in ipairs(roadmapData) do
         for j, task in ipairs(category.tasks) do
@@ -64,19 +60,19 @@ RegisterNUICallback('uiReady', function(data, cb)
     cb('ok')
 end)
 
--- -- Lệnh để mở/đóng UI (ví dụ)
--- RegisterCommand('openroadmap', function(source, args)
---     local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
---     -- SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
---     SendNUIMessage({
---         type = 'uiVisible',
---         visible = isVisible
---     })
+-- Lệnh để mở/đóng UI (ví dụ)
+RegisterCommand('openroadmap', function(source, args)
+    local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
+    -- SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
+    SendNUIMessage({
+        type = 'uiVisible',
+        visible = isVisible
+    })
 
---     if isVisible then
---         sendRoadmapDataToNUI() -- Gửi dữ liệu khi UI mở
---     end
--- end, false)
+    if isVisible then
+        sendRoadmapDataToNUI() -- Gửi dữ liệu khi UI mở
+    end
+end, false)
 
 RegisterNetEvent('vTutorial:client:ShowTutorial', function()
     SetNuiFocus(false, false)
