@@ -1,0 +1,299 @@
+ESX = exports['es_extended']:getSharedObject()
+
+RegisterCommand('giveclothes', function(source, args)
+    local genderArg = args[1] and args[1]:lower()
+    local clothType = args[2] and args[2]:lower()
+    local id = tonumber(args[3])
+    local variant = tonumber(args[4]) or 1
+
+    if not genderArg or not clothType or not id then
+        TriggerClientEvent('chat:addMessage', source, {
+            args = {
+                '^1Cú pháp:',
+                '/giveclothes [male|female] [jacket|pants|shoes|hat|accessory] [id] [biến thể]'
+            }
+        })
+        return
+    end
+
+    if genderArg ~= "male" and genderArg ~= "female" then
+        TriggerClientEvent('chat:addMessage', source, {
+            args = { '^1Lỗi:', 'Giới tính không hợp lệ. Dùng male hoặc female.' }
+        })
+        return
+    end
+
+    local configMap = {
+        jacket = Config.Jackets,
+        pants = Config.Pants,
+        shoes = Config.Shoes,
+        hat = Config.Hats,
+        gloves = Config.Gloves,
+        earring = Config.Earrings,
+        bag = Config.Bags,
+        chain = Config.Chains,
+        watch = Config.Watches,
+        glasses = Config.Glasses,
+        bracelet = Config.Bracelets,
+        mask = Config.Masks
+    }
+
+    local labelMap = {
+        jacket = 'Áo Khoác',
+        pants = 'Quần',
+        shoes = 'Giày',
+        hat = 'Nón',
+        gloves = 'Găng Tay',
+        earring = 'Bông Tai',
+        bag = 'Túi',
+        chain = 'Dây Chuyền',
+        watch = 'Đồng Hồ',
+        glasses = 'Kính',
+        bracelet = 'Vòng Tay',
+        mask = 'Khẩu Trang'
+    }
+
+    local typeConfig = configMap[clothType]
+    if not typeConfig or not typeConfig[id] or not typeConfig[id][genderArg] then
+        TriggerClientEvent('chat:addMessage', source, {
+            args = { '^1Lỗi:', ('Không tìm thấy ID %s cho giới tính %s.'):format(id, genderArg) }
+        })
+        return
+    end
+
+    local entry = typeConfig[id][genderArg][variant]
+    if not entry or not entry.drawable then
+        TriggerClientEvent('chat:addMessage', source, {
+            args = { '^1Lỗi:', ('Không tìm thấy biến thể %s cho ID %s (%s).'):format(variant, id, genderArg) }
+        })
+        return
+    end
+
+    local drawable = entry.drawable
+    local texture = entry.texture or 0
+
+    local metadata = {
+        id = id,
+        gender = genderArg,
+        texture = texture,
+        drawable = drawable,
+        label = ('%s ID %s - Màu %s'):format(labelMap[clothType], id, texture),
+        imageurl = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png", genderArg, clothType, id, texture),
+        description = Config.Descriptions[clothType] and Config.Descriptions[clothType][id] or nil
+    }
+
+    print('[DEBUG SERVER] Đang thêm item:')
+    print('  gender:', genderArg)
+    print('  type:', clothType)
+    print('  id:', id)
+    print('  variant:', variant)
+    print('  drawable:', drawable)
+    print('  texture:', texture)
+    print('  image:', metadata.imageurl)
+
+    local success = exports.ox_inventory:AddItem(source, clothType, 1, metadata)
+    if not success then
+        TriggerClientEvent('chat:addMessage', source, {
+            args = { '^1Lỗi:', 'Không thể thêm item vào inventory (có thể full hoặc lỗi).' }
+        })
+        return
+    end
+
+    TriggerClientEvent('chat:addMessage', source, {
+        args = {
+            '^2Thành công:',
+            ('Đã nhận %s ID %s - Màu %s (%s)'):format(labelMap[clothType], id, texture, genderArg)
+        }
+    })
+end, false)
+
+
+-------------------------- SHOP QUAN AO -------------------------------------------
+
+RegisterNetEvent('tom_clothes:sellItem', function(name, slot)
+    local xPlayer = ESX.GetPlayerFromId(source)
+    local item = exports.ox_inventory:GetSlot(source, slot)
+
+    if not item or item.name ~= name then return end
+
+    local id = item.metadata and item.metadata.id
+    local price = Config.ClothesSellPrices[name] and Config.ClothesSellPrices[name][id]
+
+    if not price then return end
+
+    exports.ox_inventory:RemoveItem(source, name, 1, nil, slot)
+    xPlayer.addMoney(price)
+    TriggerClientEvent('esx:showNotification', source, ('💰 Bạn đã bán %s với giá $%s'):format(item.metadata.label, price))
+end)
+
+ESX.RegisterServerCallback('tom_clothes:getRandomClothes', function(source, cb, gender)
+    gender = gender or "male"
+    local allItems = {}
+
+    local function capitalize(str)
+        return (str:gsub("^%l", string.upper))
+    end
+
+    -- Shuffle function
+    local function shuffle(tbl)
+        for i = #tbl, 2, -1 do
+            local j = math.random(1, i)
+            tbl[i], tbl[j] = tbl[j], tbl[i]
+        end
+    end
+
+    local categories = {
+        pants = { label = "Quần" },
+        jacket = { label = "Áo" },
+        shoes = { label = "Giày" },
+        hat = { label = "Nón" },
+        gloves = { label = "Găng Tay" },
+        earring = { label = "Bông Tai" },
+        bag = { label = "Túi" },
+        chain = { label = "Dây Chuyền" },
+        watch = { label = "Đồng Hồ" },
+        glasses = { label = "Kính" },
+        bracelet = { label = "Vòng Tay" },
+        mask = { label = "Khẩu Trang" }
+    }
+
+    local configMap = {
+        pants = "Pants",
+        jacket = "Jackets",
+        shoes = "Shoes",
+        hat = "Hats",
+        gloves = "Gloves",
+        earring = "Earrings",
+        bag = "Bags",
+        chain = "Chains",
+        watch = "Watches",
+        glasses = "Glasses",
+        bracelet = "Bracelets",
+        mask = "Masks"
+    }
+
+    for clothType, info in pairs(categories) do
+        local configName = configMap[clothType]
+        local config = Config[configName]
+
+        if config then
+            local validIds = {}
+            for id, entry in pairs(config) do
+                if entry[gender] and entry[gender][1] then
+                    table.insert(validIds, id)
+                end
+            end
+
+            shuffle(validIds)
+
+            local maxItems = 15
+            local added = 0
+            local index = 1
+
+            while added < maxItems and index <= #validIds do
+                local id = validIds[index]
+                index = index + 1
+
+                local entry = config[id][gender][1]
+                if entry then
+                    local texture = entry.texture or 0
+
+                    table.insert(allItems, {
+                        id = id,
+                        name = clothType,
+                        label = info.label .. " ID " .. id,
+                        description = Config.Descriptions[clothType] and Config.Descriptions[clothType][id] or ("Mẫu #" .. id),
+                        price = math.random(250, 500),
+                        image = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png", gender, clothType, id, texture),
+                        drawable = entry.drawable,
+                        texture = entry.texture or 0,
+                        slot = clothType -- dùng chính loại làm slot luôn
+                    })
+
+
+                    added = added + 1
+                end
+            end
+        end
+    end
+
+    cb(allItems)
+end)
+
+RegisterServerEvent("tom_clothes:handleCheckout")
+AddEventHandler("tom_clothes:handleCheckout", function(cart)
+    local xPlayer = ESX.GetPlayerFromId(source)
+    if not xPlayer then return end
+
+    local total = 0
+    for _, item in ipairs(cart) do
+        total = total + (item.price or 0)
+    end
+
+    if xPlayer.getMoney() < total then
+        TriggerClientEvent("ox_lib:notify", source, {
+            type = "error",
+            description = "Bạn không đủ tiền để thanh toán!"
+        })
+        return
+    end
+
+    xPlayer.removeMoney(total)
+
+    for _, item in ipairs(cart) do
+        local clothType = item.name
+        local gender = item.gender or "male" -- fallback mặc định
+        local id = item.id
+        local drawable = item.drawable
+        local texture = item.texture or 0
+
+        local labelMap = {
+            jacket = 'Áo Khoác',
+            pants = 'Quần',
+            shoes = 'Giày',
+            hat = 'Nón',
+            gloves = 'Găng Tay',
+            earring = 'Bông Tai',
+            bag = 'Túi',
+            chain = 'Dây Chuyền',
+            watch = 'Đồng Hồ',
+            glasses = 'Kính',
+            bracelet = 'Vòng Tay',
+            mask = 'Khẩu Trang'
+        }
+
+        local label = ('%s ID %s - Màu %s'):format(labelMap[clothType] or "Trang Phục", id, texture)
+
+        local metadata = {
+            id = id,
+            gender = gender,
+            texture = texture,
+            drawable = drawable,
+            label = label,
+            imageurl = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png", gender, clothType, id, texture),
+            description = Config.Descriptions[clothType] and Config.Descriptions[clothType][id] or nil
+        }
+
+        local success = exports.ox_inventory:AddItem(source, clothType, 1, metadata)
+        if not success then
+            TriggerClientEvent('ox_lib:notify', source, {
+                type = "error",
+                description = ("Không thể thêm %s vào túi đồ."):format(clothType)
+            })
+        end
+    end
+
+    TriggerClientEvent("ox_lib:notify", source, {
+        type = "success",
+        description = "Mua hàng thành công! Đã thêm vào túi đồ."
+    })
+end)
+
+
+
+
+
+
+
+
+

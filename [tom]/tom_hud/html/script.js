@@ -86,6 +86,9 @@ window.addEventListener("message", (event) => {
     case "show":
       document.querySelector(".wrapper").style.display = "block";
       break;
+    case "micTalking":
+      setMicTalking(data.talking);
+      break;
     case "hide":
       document.querySelector(".wrapper").style.display = "none";
       break;
@@ -114,13 +117,24 @@ window.addEventListener("message", (event) => {
     case "updateSeatbelt": {
       const icon = document.getElementById("seatbelt-icon");
       if (icon)
-        icon.style.filter = data.status
-          ? "grayscale(0%) brightness(1.5) sepia(1) hue-rotate(80deg) saturate(200%)"
-          : "none";
+        icon.src = data.status
+          ? "icons/seatbelt-green.png"
+          : "icons/seatbelt-red.png";
       break;
     }
   }
 });
+
+function setMicTalking(isTalking) {
+  const micIcon = document.querySelector(".mic-icon");
+  const wrapper = micIcon?.parentElement;
+
+  //console.log("[MIC DEBUG] Nhận micTalking:", isTalking); // ✅ Log ra
+
+  if (wrapper) {
+    wrapper.classList.toggle("mic-talking", isTalking);
+  }
+}
 
 function updateAllStatus(status) {
   if (typeof status.health === "number")

@@ -1,4 +1,4 @@
--- ✅ Tối ưu hóa bởi ChatGPT
+-- ✅ Tối ưu và sửa lỗi bởi ChatGPT
 
 ESX = exports["es_extended"]:getSharedObject()
 
@@ -7,6 +7,7 @@ local lastSpeed = -1
 local lastInVehicle = false
 local lastStatus = {}
 local voiceLevel = 1 -- 1: 30%, 2: 60%, 3: 100%
+local seatbeltOn = false
 
 RegisterNetEvent('hud:toggle', function()
     isHudVisible = not isHudVisible
@@ -18,6 +19,16 @@ RegisterCommand("togglehud", function()
     isHudVisible = not isHudVisible
     SendNUIMessage({ action = isHudVisible and 'show' or 'hide' })
 end, false)
+
+RegisterNetEvent('hud:forceHide', function()
+    SendNUIMessage({ action = 'hide' })
+    DisplayRadar(false)
+end)
+
+RegisterNetEvent('hud:forceShow', function()
+    SendNUIMessage({ action = 'show' })
+    DisplayRadar(true)
+end)
 
 RegisterKeyMapping("togglehud", "Toggle HUD", "keyboard", "F11")
 
@@ -47,7 +58,7 @@ end)
 
 CreateThread(function()
     while true do
-        Wait(1500)
+        Wait(500)
         local ped = PlayerPedId()
         if not DoesEntityExist(ped) then return end
 
@@ -57,27 +68,26 @@ CreateThread(function()
         local armor = GetPedArmour(ped)
         local oxy = math.floor((GetPlayerUnderwaterTimeRemaining(PlayerId()) / 10.0) * 100)
 
+        local hunger = type(LocalPlayer.state.Hunger) == "number" and LocalPlayer.state.Hunger or 100
+        local thirst = type(LocalPlayer.state.Thirst) == "number" and LocalPlayer.state.Thirst or 100
+
         local dir = heading < 45 or heading >= 315 and "N" or heading < 135 and "E" or heading < 225 and "S" or "W"
         local street = GetStreetNameFromHashKey(GetStreetNameAtCoord(coords.x, coords.y, coords.z))
 
-        TriggerEvent('esx_status:getStatus', 'hunger', function(hungerStatus)
-            TriggerEvent('esx_status:getStatus', 'thirst', function(thirstStatus)
-                local status = {
-                    health = health,
-                    armor = armor,
-                    hunger = math.floor((hungerStatus.val or 0) / 10000),
-                    thirst = math.floor((thirstStatus.val or 0) / 10000),
-                    oxy = oxy,
-                    direction = dir,
-                    street = street
-                }
+        local status = {
+            health = health,
+            armor = armor,
+            hunger = hunger,
+            thirst = thirst,
+            oxy = oxy,
+            direction = dir,
+            street = street
+        }
 
-                if json.encode(status) ~= json.encode(lastStatus) then
-                    lastStatus = status
-                    SendNUIMessage({ action = "updateAll", data = status })
-                end
-            end)
-        end)
+        if json.encode(status) ~= json.encode(lastStatus) then
+            lastStatus = status
+            SendNUIMessage({ action = "updateAll", data = status })
+        end
     end
 end)
 
@@ -86,27 +96,39 @@ CreateThread(function()
         Wait(1000)
         local ped = PlayerPedId()
         local inVehicle = IsPedInAnyVehicle(ped, false)
+
         if inVehicle ~= lastInVehicle then
             lastInVehicle = inVehicle
             SendNUIMessage({ action = "toggleVehicleUI", show = inVehicle })
+
+            -- Thêm dòng này để xử lý minimap
+            DisplayRadar(inVehicle)
         end
     end
 end)
+
 
 CreateThread(function()
     while true do
         Wait(250)
         local ped = PlayerPedId()
         local veh = GetVehiclePedIsIn(ped, false)
-        if veh ~= 0 and GetPedInVehicleSeat(veh, -1) == ped then
+        if veh ~= 0 then
             local fuel = Entity(veh).state.fuel or 0.0
+
+            -- ✅ Luôn hiển thị radar nếu đang ngồi trong xe (dù là ghế phụ)
             DisplayRadar(true)
-            SetVehicleEngineOn(veh, fuel > 0.1, fuel <= 0.1, true)
+
+            -- ✅ Chỉ set engine nếu là tài xế
+            if GetPedInVehicleSeat(veh, -1) == ped then
+                SetVehicleEngineOn(veh, fuel > 0.1, fuel <= 0.1, true)
+            end
         else
             DisplayRadar(false)
         end
     end
 end)
+
 
 CreateThread(function()
     while true do
@@ -122,25 +144,18 @@ CreateThread(function()
                 SendNUIMessage({ action = "updateSpeed", speed = speed, speedBar = percentSpeed, fuel = fuel })
             end
         end
-
-        if IsControlJustPressed(0, 29) then
-            seatbeltOn = not seatbeltOn
-            SendNUIMessage({ action = "updateSeatbelt", status = seatbeltOn })
-            TriggerEvent('chat:addMessage', { args = { seatbeltOn and '^2✅ Seatbelt On' or '^1❌ Seatbelt Off' } })
-        end
     end
 end)
 
-local wasPaused = false
-
-Citizen.CreateThread(function()
+CreateThread(function()
+    local wasPaused = false
     while true do
         Wait(500)
-
-        if IsPauseMenuActive() and not wasPaused then
+        local isPaused = IsPauseMenuActive()
+        if isPaused and not wasPaused then
             wasPaused = true
             SendNUIMessage({ action = 'hide' })
-        elseif not IsPauseMenuActive() and wasPaused then
+        elseif not isPaused and wasPaused then
             wasPaused = false
             if isHudVisible then
                 SendNUIMessage({ action = 'show' })
@@ -149,6 +164,19 @@ Citizen.CreateThread(function()
     end
 end)
 
+CreateThread(function()
+    local lastTalking = false
+    while true do
+        Wait(300)
+        local isTalking = NetworkIsPlayerTalking(PlayerId())
+
+        if isTalking ~= lastTalking then
+            lastTalking = isTalking
+            -- print("[MIC DEBUG] Đang nói:", isTalking) -- ✅ In ra console
+            SendNUIMessage({ action = "micTalking", talking = isTalking })
+        end
+    end
+end)
 
 RegisterCommand("togglemic", function()
     voiceLevel = voiceLevel % 3 + 1
@@ -158,51 +186,88 @@ RegisterCommand("togglemic", function()
     NetworkSetTalkerProximity(proximity)
     SendNUIMessage({ action = "updateMic", mic = micPercent })
 
-    TriggerEvent('chat:addMessage', {
-        color = { 0, 200, 255 },
-        args = { "[Voice]", "🎙️ Voice Level: " .. micPercent .. "%" }
-    })
+    -- TriggerEvent('chat:addMessage', {
+    --     color = { 0, 200, 255 },
+    --     args = { "[Voice]", "🎙️ Voice Level: " .. micPercent .. "%" }
+    -- })
 end, false)
 
 RegisterKeyMapping("togglemic", "🔊 Đổi chế độ mic (voice proximity)", "keyboard", "Z")
 
-RegisterCommand("setfuel", function(_, args)
-    local ped = PlayerPedId()
-    local veh = GetVehiclePedIsIn(ped, false)
-    if veh and veh ~= 0 then
-        local amount = tonumber(args[1]) or 100
-        Entity(veh).state:set('fuel', math.min(math.max(amount, 0), 100), true)
-        print(("⛽ Đã đặt fuel = %s%%"):format(amount))
-    else
-        print("❌ Bạn không ở trong xe.")
-    end
-end, false)
+-- RegisterCommand("setfuel", function(_, args)
+--     local ped = PlayerPedId()
+--     local veh = GetVehiclePedIsIn(ped, false)
+--     if veh and veh ~= 0 then
+--         local amount = tonumber(args[1]) or 100
+--         Entity(veh).state:set('fuel', math.min(math.max(amount, 0), 100), true)
+--         -- print(("⛽ Đã đặt fuel = %s%%"):format(amount))
+--     else
+--         -- print("❌ Bạn không ở trong xe.")
+--     end
+-- end, false)
 
-for _, stat in ipairs({"thirst", "hunger"}) do
-    RegisterCommand("set"..stat, function(_, args)
-        local percent = tonumber(args[1])
-        if percent then
-            local clamped = math.min(100, math.max(0, percent))
-            TriggerEvent('esx_status:set', stat, clamped * 10000)
-            TriggerEvent('chat:addMessage', {
-                color = stat == "hunger" and {0,255,0} or {0,255,255},
-                args = {"["..stat:sub(1,1):upper()..stat:sub(2).."]", "Đã set "..stat..": "..clamped.."%"}
-            })
-        else
-            TriggerEvent('chat:addMessage', {
-                color = {255, 0, 0},
-                args = {"["..stat.."]", "❌ Gõ đúng định dạng: /set"..stat.." 80"}
-            })
-        end
-    end, false)
-end
+-- for _, stat in ipairs({"thirst", "hunger"}) do
+--     RegisterCommand("set"..stat, function(_, args)
+--         local percent = tonumber(args[1])
+--         if percent then
+--             local clamped = math.min(100, math.max(0, percent))
+--             TriggerEvent('esx_status:set', stat, clamped * 10000)
 
-RegisterCommand("setarmor", function(_, args)
-    local amount = tonumber(args[1])
-    if amount then
-        SetPedArmour(PlayerPedId(), amount)
-        TriggerEvent('chat:addMessage', { color = { 0, 255, 0 }, args = { "[HUD]", "🛡️ Đã set giáp: " .. amount } })
-    else
-        TriggerEvent('chat:addMessage', { color = { 255, 0, 0 }, args = { "[HUD]", "❌ Vui lòng nhập số. Ví dụ: /setarmor 50" } })
+--             -- Đồng bộ lại LocalPlayer.state
+--             if stat == "hunger" then
+--                 LocalPlayer.state:set("Hunger", clamped, true)
+--             elseif stat == "thirst" then
+--                 LocalPlayer.state:set("Thirst", clamped, true)
+--             end
+--             TriggerEvent('chat:addMessage', {
+--                 color = stat == "hunger" and {0,255,0} or {0,255,255},
+--                 args = {"["..stat:sub(1,1):upper()..stat:sub(2).."]", "Đã set "..stat..": "..clamped.."%"}
+--             })
+--         else
+--             TriggerEvent('chat:addMessage', {
+--                 color = {255, 0, 0},
+--                 args = {"["..stat.."]", "❌ Gõ đúng định dạng: /set"..stat.." 80"}
+--             })
+--         end
+--     end, false)
+-- end
+
+-- RegisterCommand("setarmor", function(_, args)
+--     local amount = tonumber(args[1])
+--     if amount then
+--         SetPedArmour(PlayerPedId(), amount)
+--         TriggerEvent('chat:addMessage', { color = { 0, 255, 0 }, args = { "[HUD]", "🛡️ Đã set giáp: " .. amount } })
+--     else
+--         TriggerEvent('chat:addMessage', { color = { 255, 0, 0 }, args = { "[HUD]", "❌ Vui lòng nhập số. Ví dụ: /setarmor 50" } })
+--     end
+-- end, false)
+
+RegisterNetEvent("seatbelt:statusUpdate", function(state)
+    seatbeltOn = state
+    SendNUIMessage({
+        action = "updateSeatbelt",
+        status = seatbeltOn
+    })
+end)
+
+CreateThread(function()
+    while true do
+        Wait(500)
+        local ped = PlayerPedId()
+        SetEntityInvincible(ped, false)
+        SetPedCanRagdoll(ped, true)
+        SetPedRagdollBlockingFlags(ped, 0)
     end
-end, false)
+end)
+
+CreateThread(function()
+    while true do
+        Wait(1000)
+        local ped = PlayerPedId()
+        print("------- [PED STATUS DEBUG] -------")
+        print("Health:", GetEntityHealth(ped))
+        print("IsPedRagdoll:", IsPedRagdoll(ped))
+        print("CanPedRagdoll:", CanPedRagdoll(ped))
+        print("KnockedOffVehicle Flag 32:", GetPedConfigFlag(ped, 32, true))
+    end
+end)
