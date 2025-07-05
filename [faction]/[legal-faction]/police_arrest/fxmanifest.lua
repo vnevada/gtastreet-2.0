@@ -8,6 +8,10 @@ client_scripts {
     'client.lua'
 }
 
+exports {
+    'IsPlayerInArrest',
+}
+
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
     'server.lua'

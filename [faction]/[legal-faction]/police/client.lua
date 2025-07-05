@@ -1059,12 +1059,15 @@ end)
 -- end
 
 --------------------- ARREST EVENT // COMMANDS ---------------------
+
 RegisterCommand('arrest', function(source, args)
     local IsLoaded = ESX.IsPlayerLoaded()
     if IsLoaded then
-        if LocalPlayer.state.factionCategory ~= 'police' then return v:SendErrorMessage(playerId, 'Bạn không ở trong tổ chức ~r~Police~w~.') end
-        local targetId = GetPlayerInDirection(PlayerPedId(), 2.5)
+        if LocalPlayer.state.factionCategory ~= 'police' then return v:SendErrorMessage(playerId, 'Bạn không ở trong tổ chức ~r~Police~w~.') end        
 
+        if not exports.police_arrest:IsPlayerInArrest() then return v:SendErrorMessage(playerId, 'Bạn không ở khu vực ~r~bắt giam~w~.') end
+        local targetId = GetPlayerInDirection(PlayerPedId(), 2.5)
+        
         if not targetId then return v:SendErrorMessage(playerId, 'Đối tượng ~r~không xác định~w~, hãy ~r~đứng gần~w~ và ~r~nhìn về hướng đối tượng~w~ muốn bắt giam.') end
         
         local input = lib.inputDialog('Arrest Note', {

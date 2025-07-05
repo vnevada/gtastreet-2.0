@@ -1,20 +1,13 @@
 local ArrestData = {}
 local SERVER = {}
 
-AddEventHandler('onResourceStart', function(resourceName)
-    if resourceName == GetCurrentResourceName() then
-        SERVER:UpdateArrestPoint()
-    end
-end)
-
-RegisterServerEvent('PoliceArrest:server:UpdateArrestPoint', function(playerId)
-    SERVER:UpdateArrestPoint(playerId)
-end)
-
-function SERVER:UpdateArrestPoint(playerId)
+lib.callback.register('PoliceArrest:callback:UpdateArrestPoint', function(source)
     local results = MySQL.query.await('SELECT * FROM arrest_point')
-    ArrestData = results
-    TriggerClientEvent('PoliceArrest:client:UpdateArrestPoint', playerId or -1, ArrestData)
+    return results
+end)
+
+function UpdateArrestPoint()
+    TriggerClientEvent('PoliceArrest:client:UpdateArrestPoint', -1)
 end
 
 RegisterServerEvent('PoliceArrest:server:CreateArrest', function(playerId, name, coords)
@@ -32,7 +25,7 @@ RegisterServerEvent('PoliceArrest:server:CreateArrest', function(playerId, name,
         ['@createby'] = xPlayer.getName()
     })
     Wait(50)
-    SERVER:UpdateArrestPoint()
+    UpdateArrestPoint()
 end)
 
 RegisterServerEvent('PoliceArrest:server:EditArrest', function(arrestId, data)

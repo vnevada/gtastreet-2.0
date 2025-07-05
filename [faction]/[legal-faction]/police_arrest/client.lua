@@ -54,11 +54,18 @@ function draw3dText(coords, text)
     ClearDrawOrigin()
 end
 
+local InArrest = false
+
+function IsPlayerInArrest()
+    return InArrest
+end
+
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        local Sleep = 10000
         if json.encode(ArrestData) == '[]' then
-            CLIENT:UpdateArrestPoint(playerId)
+            CLIENT:UpdateArrestPoint()
+            Sleep = 100
         else
             for i = 1, #ArrestData do
                 local coords = json.decode(ArrestData[i].coords)
@@ -66,13 +73,18 @@ Citizen.CreateThread(function()
                 local arrestCoords = vector3(coords.x, coords.y, coords.z)
                 local dist = #(playerCoords - arrestCoords)
                 if dist < 20 then
+                    Sleep = 5
                     if dist < 3.5 then
+                        if not InArrest then InArrest = true end
                         draw3dText(arrestCoords, ('['..ArrestData[i].name..'] Arrest Point #%s~n~~w~/arrest'):format(ArrestData[i].id))
+                    else
+                        if InArrest then InArrest = false end
                     end
                     DrawMarker(1, arrestCoords - vector(0.0,0.0,1.0), 0.0, 0.0, 0.0, 0, 0.0, 0.0, 1.0, 1.0, 1.0, 95, 123, 153, 255, false, false, 2, true, false, false, false)
                 end
             end
         end
+        Wait(Sleep)
     end
 end)
 
@@ -80,8 +92,9 @@ RegisterNetEvent('PoliceArrest:client:UpdateArrestPoint', function(data)
     ArrestData = data
 end)
 
-function CLIENT:UpdateArrestPoint(playerId)
-    TriggerServerEvent('PoliceArrest:server:UpdateArrestPoint', GetPlayerServerId(PlayerId()))
+function CLIENT:UpdateArrestPoint()
+    ArrestData = lib.callback.await('PoliceArrest:callback:UpdateArrestPoint', source)
+    return true
 end
 
 function CLIENT:GetArrestCoords(arrestId)
@@ -101,7 +114,7 @@ RegisterCommand('arrestconfig', function(source)
 end)
 
 function CLIENT:ShowMenu(playerId)
-    CLIENT:UpdateArrestPoint(playerId)
+    CLIENT:UpdateArrestPoint()
     local elements = {
         head = {'#', 'Arrest', ''},
         rows = {}
