@@ -75,6 +75,7 @@ function SendClientMessage(serverId, r, g, b, message)
     TriggerServerEvent('CoreFunction:server:SendClientMessage', serverId, r, g, b, message)
 end
 
+
 RegisterNetEvent('CoreFunction:client:SendClientMessage', function(playerId, r, g, b, message)
 	TriggerEvent('chatMessage', "", {r, g, b}, message)
 	-- local myID = PlayerId()
@@ -207,6 +208,21 @@ function ShowNotice(msg)
         type = 'bottomLeft',
         timeout = 1,
     })
+end
+
+local seed = os.time() + math.floor(GetGameTimer() * 1000)
+
+local function xorshift32()
+    seed = seed ~ (seed << 13)
+    seed = seed ~ (seed >> 17)
+    seed = seed ~ (seed << 5)
+    return seed & 0xFFFFFFFF
+end
+
+function Random(min, max)
+    local rand = xorshift32()
+    local normalized = (rand / 0xFFFFFFFF)
+    return math.floor(normalized * (max - min + 1)) + min
 end
 
 function format_int(amount)
