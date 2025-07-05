@@ -2249,4 +2249,213 @@ return {
         weight = 20,
 		stack = true,
     },
+    	["boombox"] = {
+		label = 'Boombox',
+		weight = 1000,
+		stack = false,
+		close = true,
+		consume = false,
+		client = {
+			export = 'tom_boombox.useBoombox' -- ? dÔøΩng dÔøΩng tÔøΩn resource c?a b?n
+		}
+	},
+
+	["id_card"] = {
+		label = 'ID Card',
+		weight = 1,
+		stack = false,
+		close = true,
+		description = 'Gi·∫•y T·ªù T√πy Th√¢n',
+		client = {
+			export = 'tom_id.useIDCard'
+		}
+	},
+
+	["driver_license"] = {
+		label = 'B·∫±ng L√°i',
+		weight = 1,
+		stack = false,
+		close = true,
+		description = 'B·∫±ng L√°i Xe',
+		client = {
+			export = 'tom_id.useDriverLicense'
+		}
+	},
+
+	["giaychungnhan"] = {
+		label = 'Gi·∫•y Ch·ª©ng Nh·∫≠n',
+		weight = 1,
+		stack = false,
+		description = 'Ho√†n Th√†nh B√†i Thi Th·ª±c H√†nh L√°i Xe',
+	},
+
+-- Clothes Item --
+
+	-- Jackets
+	['jacket'] = {
+		label = '¡o Kho·c',
+		weight = 500,
+		stack = false,
+		close = true,
+		description = 'Chi?c ·o kho·c m?c du?c',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Pants
+	['pants'] = {
+		label = 'Qu?n',
+		weight = 500,
+		stack = false,
+		close = true,
+		description = 'Chi?c qu?n m?c du?c',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Shoes
+	['shoes'] = {
+		label = 'Gi‡y',
+		weight = 500,
+		stack = false,
+		close = true,
+		description = 'Chi?c gi‡y m?c du?c',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Hats
+	['hat'] = {
+		label = 'NÛn',
+		weight = 500,
+		stack = false,
+		close = true,
+		description = 'Chi?c nÛn m?c du?c',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Gloves
+	['gloves'] = {
+		label = 'Gang Tay',
+		weight = 200,
+		stack = false,
+		close = true,
+		description = 'Gang tay d? gi? ?m ho?c th?i trang.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Earring
+	['earring'] = {
+		label = 'BÙng Tai',
+		weight = 100,
+		stack = false,
+		close = true,
+		description = 'Trang s?c tai d?p m?t.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Bag
+	['bag'] = {
+		label = 'T˙i',
+		weight = 300,
+		stack = false,
+		close = true,
+		description = 'T˙i deo lung ho?c vai.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Chain
+	['chain'] = {
+		label = 'D‚y Chuy?n',
+		weight = 100,
+		stack = false,
+		close = true,
+		description = 'D‚y chuy?n deo c? th?i trang.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Bracelet
+	['bracelet'] = {
+		label = 'VÚng Tay',
+		weight = 100,
+		stack = false,
+		close = true,
+		description = 'VÚng deo tay nh? g?n.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Mask
+	['mask'] = {
+		label = 'Kh?u Trang',
+		weight = 100,
+		stack = false,
+		close = true,
+		description = 'Kh?u trang b?o v? ho?c th?i trang.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Watch
+	['watch'] = {
+		label = '–?ng H?',
+		weight = 150,
+		stack = false,
+		close = true,
+		description = '–?ng h? deo tay sang tr?ng.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
+
+	-- Glasses
+	['glasses'] = {
+		label = 'KÌnh',
+		weight = 120,
+		stack = false,
+		close = true,
+		description = 'KÌnh th?i trang ho?c kÌnh r‚m.',
+		type = 'item',
+		client = {
+			event = 'tom_clothes:useClothes'
+		},
+		allowMetadata = true
+	},
 }
