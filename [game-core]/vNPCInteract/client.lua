@@ -120,6 +120,32 @@ local npcList = {
         soundUrl  = "https://files.catbox.moe/eqk4a6.mp3",
         offsetX   = 0.2,
         subtitleSpeed = 17
+    },
+
+    -- NPC Shop Nam
+    {
+        model     = "a_m_y_vinewood_02",
+        coords    = vector3(80.169, -1387.777, 29.376),
+        heading   = 182.296,
+        scenario  = "WORLD_HUMAN_STAND_IMPATIENT",
+        name      = "Tony",
+        subtitle  = "Chào anh! hôm nay anh muốn mua gì?",
+        soundUrl  = "https://audio.jukehost.co.uk/5KdzwoBQHUDo7FQvLZUQQWEQ2yBbsuCf",
+        action    = "shop_clothing_male",
+        subtitleSpeed = 24
+    },
+
+    -- NPC Shop Nữ
+    {
+        model     = "a_f_y_bevhills_01",
+        coords    = vector3(76.020, -1387.650, 29.376),
+        heading   = 171.526,
+        scenario  = "WORLD_HUMAN_STAND_MOBILE",
+        name      = "Linda",
+        subtitle  = "Chào chị yêu! Hôm nay tụi em mới về vài mẫu cực xinh luôn á~",
+        soundUrl  = "https://audio.jukehost.co.uk/5BQ0Hdvo2gqGtwtLGVyKrlg00K8kSZ0z",
+        action    = "shop_clothing_female",
+        subtitleSpeed = 24
     }
 }
 
@@ -139,6 +165,13 @@ local subtitleTimer    = 0
 local subtitleStartX   = 0.5
 local wrapMaxChars     = math.floor((1.0 - 2 * marginX) / charWidth)
 
+-- ╔═ NPC Shop ════════════════════════════════════════════════
+local npcActions = {}
+
+function RegisterNpcAction(actionName, callback)
+    npcActions[actionName] = callback
+end
+
 -- ╔═ SPAWN NHIỀU NPC ════════════════════════════════════════════════
 local spawnedNpcs = {}
 CreateThread(function()
@@ -153,6 +186,7 @@ CreateThread(function()
         SetBlockingOfNonTemporaryEvents(ped, true)
 
         npc.ped = ped
+        npc.isTalking = false
         table.insert(spawnedNpcs, npc)
     end
 end)
@@ -235,30 +269,24 @@ CreateThread(function()
                 local pCoords = GetEntityCoords(playerPed)
                 local nCoords = GetEntityCoords(npc.ped)
 
-                if #(pCoords - nCoords) < 5.0 then
-                    Sleep = 5
+                if #(pCoords - nCoords) < 5.0 and not npc.isTalking then
                     Draw3DText(nCoords.x, nCoords.y, nCoords.z + 0.9, "[~g~E~s~] Talk")
                 end
 
-                if #(pCoords - nCoords) < 2.0 and IsControlJustReleased(0, 38) then
+                if #(pCoords - nCoords) < 2.0 
+                   and IsControlJustReleased(0, 38) 
+                   and not npc.isTalking then
+                    npc.isTalking = true
                     if npc.name == 'Nurse Nancy' then
                         if not exports.vTutorial:CheckPlayerTask('kd7') then
                             exports.vTutorial:SetPlayerTask('kd7', true)
                             exports.vTutorial:StartTutorial()
                         end
                     end
-                    local now = GetGameTimer()
-                    npc.lastTalk = npc.lastTalk or 0
 
                     local subtitleLen = #npc.subtitle or 0
                     local speed = npc.subtitleSpeed or 30
                     local duration = math.floor((subtitleLen / speed) * 1000 + 1000)
-
-                    if now - npc.lastTalk < duration then return end
-                    npc.lastTalk = now
-
-                    local xSound = exports.xsound
-                    local soundId = "npc_" .. tostring(nCoords)
 
                     if npc.scenario then
                         TaskStartScenarioInPlace(npc.ped, npc.scenario, 0, true)
@@ -285,11 +313,16 @@ CreateThread(function()
                         hold = subtitleHold
                     })
 
+                    if npc.action and npcActions[npc.action] then
+                        npcActions[npc.action]() -- gọi hàm tương ứng đã đăng ký
+                    end
+
                     CreateThread(function()
                         Wait(duration)
                         ClearPedTasks(npc.ped)
                         ClearFacialIdleAnimOverride(npc.ped)
                         SendNUIMessage({ action = "hideSubtitle" })
+                        npc.isTalking = false
                     end)
                     
                     exports.vTutorial:StartTutorial()
