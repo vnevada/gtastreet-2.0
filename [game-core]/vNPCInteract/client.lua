@@ -339,3 +339,5 @@ CreateThread(function()
         end
     end
 end)
+
+exports("RegisterNpcAction", RegisterNpcAction)
