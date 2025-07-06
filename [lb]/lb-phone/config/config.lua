@@ -506,7 +506,7 @@ Config.AutoFollow.Trendy.Accounts = {} -- array of usernames to automatically fo
 Config.AutoBackup = true -- should the phone automatically create a backup when you get a new phone?
 
 Config.Post = {} -- What apps should send posts to discord? You can set your webhooks in server/webhooks.lua
-Config.Post.Birdy = true -- Announce new posts on Birdy?
+Config.Post.Birdy = false -- Announce new posts on Birdy?
 Config.Post.InstaPic = true -- Anmnounce new posts on InstaPic?
 Config.Post.Accounts = {
     Birdy = {

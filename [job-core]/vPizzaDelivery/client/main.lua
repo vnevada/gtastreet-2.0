@@ -74,12 +74,13 @@ function StartJob()
     end
 
     local Results = nil
-    ESX.Game.SpawnVehicle("foodbike", vec3(Coords.x, Coords.y, Coords.z), Coords.w , function(vehicle)
+    ESX.Game.SpawnVehicle("faggio", vec3(Coords.x, Coords.y, Coords.z), Coords.w , function(vehicle)
         local vPlate = "PIZZA" .. playerId
         SetVehicleNumberPlateText(vehicle, vPlate)
         Results = true
     end)
 
+    print(Results)
     while not Results do Wait(100) end
 
     local vData = {
