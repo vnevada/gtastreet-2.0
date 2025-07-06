@@ -40,6 +40,30 @@ MySQL.ready(function()
 	TriggerClientEvent('d3x_vehicleshop:sendVehicles', -1, Vehicles)
 end)
 
+function GetRandomVehicles(amount)
+	local vehicles = MySQL.Sync.fetchAll('SELECT * FROM vehicles')
+	local randomVehicles = {}
+
+	math.randomseed(os.time())
+	for i = 1, amount do
+		local index = math.random(1, #vehicles)
+		local vehicle = vehicles[index]
+
+		-- Gắn category label nếu có
+		for j=1, #Categories do
+			if Categories[j].name == vehicle.category then
+				vehicle.categoryLabel = Categories[j].label
+				break
+			end
+		end
+
+		table.insert(randomVehicles, vehicle)
+	end
+
+	return randomVehicles
+end
+
+
 function MapToRGBColour(colour)
     local r, g, b = nil, nil, nil
     local count = 1
@@ -71,6 +95,14 @@ end
 
 ESX.RegisterServerCallback('d3x_vehicleshop:buyVehicle', function(src, cb, vehicleName, color, price)
 	local xPlayer = ESX.GetPlayerFromId(src)
+
+	if xPlayer.getMoney() < price then
+		cb({ success = false, message = 'Không đủ tiền để mua xe!' })
+		return
+	end
+
+	-- Trừ tiền trước
+	xPlayer.removeMoney(price)
 
 	local chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
     local length = 8
@@ -118,7 +150,14 @@ ESX.RegisterServerCallback('d3x_vehicleshop:buyVehicle', function(src, cb, vehic
         ['@coords'] = json.encode(coords),
         ['@health'] = json.encode(vehicleHealth)
     })
-	cb({plate = randomString})
+
+	cb({ success = true, plate = randomString })
+end)
+
+
+ESX.RegisterServerCallback('d3x_vehicleshop:getRandomVehicles', function(source, cb)
+	local randomVehicles = GetRandomVehicles(9)
+	cb(randomVehicles)
 end)
 
 RegisterServerEvent('vehicleshop:server:removevehicle')
@@ -210,3 +249,98 @@ AddEventHandler('d3x_vehicleshop:setJobVehicleState', function(plate, state)
 		end
 	end)
 end)
+
+RegisterNetEvent("d3x_vehicleshop:PreviewVehicle")
+AddEventHandler("d3x_vehicleshop:PreviewVehicle", function(model)
+    local src = source
+
+    -- GỠ BỎ CHẶN BUCKET — vì mỗi người đã ở bucket riêng
+    print("[DEBUG] PreviewVehicle request từ người chơi", src, "model:", model)
+
+    -- GỬI ĐẾN CLIENT ĐỂ SPAWN PREVIEW
+    TriggerClientEvent("d3x_vehicleshop:SpawnPreviewVehicle", src, model)
+end)
+
+RegisterNetEvent("d3x_vehicleshop:SetPreviewBucket")
+AddEventHandler("d3x_vehicleshop:SetPreviewBucket", function()
+    local src = source
+    local bucket = 1000 + src
+    SetPlayerRoutingBucket(src, bucket)
+    print("[DEBUG] SetPreviewBucket → player", src, "đã vào bucket", bucket)
+end)
+
+RegisterNetEvent("d3x_vehicleshop:endTestDrive")
+AddEventHandler("d3x_vehicleshop:endTestDrive", function()
+    TriggerClientEvent("d3x_vehicleshop:resetTestDrive", source)
+end)
+
+
+RegisterNetEvent("d3x_vehicleshop:ResetBucket")
+AddEventHandler("d3x_vehicleshop:ResetBucket", function()
+    local src = source
+    print("[DEBUG] ResetBucket received from player:", src)
+    CreateThread(function()
+        Wait(500) -- đợi client hoàn tất tele và xử lý
+        SetPlayerRoutingBucket(src, 0)
+        print("[DEBUG] [FORCE] Reset bucket for player", src, "→", GetPlayerRoutingBucket(src))
+    end)
+end)
+
+local lastRun = 0
+
+function IsWednesdayNoonVN()
+    local now = os.date("!*t") -- UTC time
+    now.hour = now.hour + 7    -- Chuyển sang giờ Việt Nam (GMT+7)
+
+    -- Điều chỉnh khi giờ vượt quá 24
+    if now.hour >= 24 then
+        now.hour = now.hour - 24
+        now.wday = now.wday + 1
+        if now.wday > 7 then now.wday = 1 end
+    end
+
+    return now.wday == 4 and now.hour == 12 -- Thứ 4 là wday = 4
+end
+
+Citizen.CreateThread(function()
+    while true do
+        Wait(60000) -- kiểm tra mỗi phút
+
+        if IsWednesdayNoonVN() then
+            local now = os.time()
+
+            if now - lastRun > 3600 then -- đảm bảo chỉ random 1 lần trong 1 giờ
+                print("[VEHICLESHOP] Đang random danh sách xe mới (Thứ 4 12h VN)")
+
+                local randomVehicles = GetRandomVehicles(9)
+                Vehicles = randomVehicles -- cập nhật list
+                TriggerClientEvent('d3x_vehicleshop:sendVehicles', -1, Vehicles)
+
+                lastRun = now
+            end
+        end
+    end
+end)
+
+RegisterCommand("forcerandomvehicles", function(source, args, rawCommand)
+    -- Nếu từ trong game, kiểm tra quyền admin (nếu có)
+    if source ~= 0 then
+        local xPlayer = ESX.GetPlayerFromId(source)
+        if not xPlayer or xPlayer.getGroup() ~= "admin" then
+            TriggerClientEvent("chat:addMessage", source, {
+                color = {255, 0, 0},
+                multiline = true,
+                args = {"System", "Bạn không có quyền sử dụng lệnh này!"}
+            })
+            return
+        end
+    end
+
+    print("[ADMIN] Đang ép random danh sách xe...")
+
+    local randomVehicles = GetRandomVehicles(9)
+    Vehicles = randomVehicles
+    TriggerClientEvent('d3x_vehicleshop:sendVehicles', -1, Vehicles)
+
+    print("[ADMIN] Danh sách xe đã được random và gửi cho client.")
+end, false)

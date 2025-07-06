@@ -436,8 +436,9 @@ function Client.SetPlayerCompleted()
         exports.citizen_licenses:CreateLicenses()
         v:SendClientMessage(playerId, 255, 255, 255, ('~y~Driving Instructor:~s~ Congrats! Bạn đã ~g~Pass~s~ phần thi bằng lái với mức điểm ~g~%s~s~.'):format(data.score))
 
-        if LocalPlayer.state.Tutorial == 3 then
-            exports.vTutorial:StartTutorial(true)
+        if not exports.vTutorial:CheckPlayerTask('kd4') then
+            exports.vTutorial:SetPlayerTask('kd4', true)
+            exports.vTutorial:StartTutorial()
         end
     else
         if vehicleDamaged then

@@ -27,35 +27,35 @@ end
 
 local Tasks = {
     ['kd1'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(-1042.235, -2666.854, 13.830),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến vị trí được đánh dấu để thuê phương tiện.',
             '~y~[Tutorial]~s~ Bạn hãy ngồi lên 1 phương tiện đang được cho thuê, để tiến hành thuê phương tiện.'
         }
     },
     ['kd2'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(27.111, -1354.312, 29.342),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến 1 cửa hàng tiện lợi hoặc siêu thị để mua vật phẩm.',
             '~y~[Tutorial]~s~ Hãy đi vào trong cửa hàng để tiến hành mua 1 vật phẩm bất kỳ.'
         }
     },
     ['kd3'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(412.569, -979.555, 29.429),
         MessageHint = {
             '~y~[Tutorial]~s~ Đến Mission Row Police Station để tiến hành đăng ký ID Card.',
             '~y~[Tutorial]~s~ Bạn hãy vào bên trong Police Station để làm đơn đăng ký.'
         }
     },
     ['kd4'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(-266.622, -684.742, 33.391),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy di chuyển đến Driving School để đăng ký thi bằng lái.',
             '~y~[Tutorial]~s~ Hãy đi đến Driving Test Point để tiến hành đăng ký thi bằng lái.'
         }
     },
     ['kd5'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(-61.281, -1093.654, 26.511),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy di chuyển đến Car Dealership để mua phương tiện cho riêng bạn.',
             '~y~[Tutorial]~s~ Hãy vào bên trong để mua phương tiện bất kỳ, không cần mua phương tiện giá quá đắt.'
@@ -67,27 +67,27 @@ local Tasks = {
         }
     },
     ['kd7'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(336.920, -1402.269, 32.509),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến bệnh viện để tiến hành đăng ký bảo hiêm cá nhân.',
             '~y~[Tutorial]~s~ Bạn hãy vào bên trong sảnh bệnh viện để tiến hành đăng ký bảo hiểm.'
         }
     },
     ['kd8']  = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(-1206.238, -1554.173, 4.373),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến nơi tập Gym để tiến hành thực hiện 1 bài tập cơ bản.',
         }
     },
     ['kd9'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
+        Coords = vector3(-114.996, -607.968, 36.280),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến khu dành cho nhà đầu tư để tiến hành đầu tư 1 lần cho biết nhé.',
         }
     },
     ['kd10'] = {
-        Coords = vector3(-490.045, -619.438, 31.174),
-        MessageHint = {
+        Coords = vector3(278.698, -1124.161, 29.396),
+        MessageHint = { 
             '~y~[Tutorial]~s~ Hãy di chuyển đến chung cư bất kỳ để tiến hành thuê 1 căn chung cư cho riêng bạn.',
             '~y~[Tutorial]~s~ Bạn hãy tương tác thuê chung cư ở bên ngoài điểm ra vào chung cư.'
         }
@@ -97,20 +97,59 @@ local Tasks = {
 
 StartTutorial = function()
     local CurrentTask = nil
-    for i, v in pairs(Tasks) do
-        if not CheckPlayerTask(v) then
-            CurrentTask = v
+    for i = 1, 10 do
+        if i == 1 and not CheckPlayerTask('kd1') then
+            CurrentTask = 'kd1'
+            break
         end
+        if i == 1 and not CheckPlayerTask('kd2') then
+            CurrentTask = 'kd2'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd3') then
+            CurrentTask = 'kd3'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd4') then
+            CurrentTask = 'kd4'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd5') then
+            CurrentTask = 'kd5'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd6') then
+            CurrentTask = 'kd6'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd7') then
+            CurrentTask = 'kd7'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd8') then
+            CurrentTask = 'kd8'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd9') then
+            CurrentTask = 'kd9'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd10') then
+            CurrentTask = 'kd10'
+            break
+        end
+
     end
     if not CurrentTask then return end
 
+    ShowPlayerTask()
     if not CheckPlayerTask(CurrentTask) then -- KD1 // Thuê 1 phương tiện bất kỳ
         if Tasks[CurrentTask].Coords then
             local Coords = Tasks[CurrentTask].Coords -- Vị trí Blip sẽ hiển thị
             CreateBlip(Coords)
 
-            if Tasks.MessageHint[1] then
-                vlib:SendClientMessage(playerId, 255, 255, 255, Tasks.MessageHint[1])
+            if Tasks[CurrentTask].MessageHint[1] then
+                vlib:SendClientMessage(playerId, 255, 255, 255, Tasks[CurrentTask].MessageHint[1])
             end
 
             while true do
@@ -120,8 +159,8 @@ StartTutorial = function()
                 if dist < 100 then
                     if dist < 10 then
                         RemoveBlip(TutorialBlip)
-                        if Tasks.MessageHint[2] then
-                            vlib:SendClientMessage(playerId, 255, 255, 255, Tasks.MessageHint[2])
+                        if Tasks[CurrentTask].MessageHint[2] then
+                            vlib:SendClientMessage(playerId, 255, 255, 255, Tasks[CurrentTask].MessageHint[2])
                         end
                         break
                     end
@@ -131,8 +170,8 @@ StartTutorial = function()
                 Citizen.Wait(Sleep)
             end
         else
-            if Tasks.MessageHint[1] then
-                vlib:SendClientMessage(playerId, 255, 255, 255, Tasks.MessageHint[1])
+            if Tasks[CurrentTask].MessageHint[1] then
+                vlib:SendClientMessage(playerId, 255, 255, 255, Tasks[CurrentTask].MessageHint[1])
             end
         end
         return

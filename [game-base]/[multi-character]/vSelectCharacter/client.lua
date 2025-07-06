@@ -327,6 +327,7 @@ function focusOnCharacter(index)
         name = char.name,
         job = char.job,
         cid = char.cid,
+        gender = char.gender,
         dob = char.dob,
         currentIndex = currentIndex,
         total = #characterSlots

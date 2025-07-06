@@ -44,7 +44,10 @@ end
 local repeatCounter = 0
 
 AddEventHandler("s-gym:startExercise", function(name, table)
-    
+    if not exports.vTutorial:CheckPlayerTask('kd8') then
+        exports.vTutorial:SetPlayerTask('kd8', true)
+        exports.vTutorial:StartTutorial()
+    end
     local propDuration = 5000 
     local ped = PlayerPedId()
     local pedCoords = GetEntityCoords(ped)

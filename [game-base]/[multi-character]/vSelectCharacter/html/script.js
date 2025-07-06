@@ -80,10 +80,11 @@ window.addEventListener("message", (event) => {
 
   if (data.action === "updateInfo") {
     // Cập nhật thông tin nhân vật trên card
-    if (charName) charName.innerText = data.name || "Tên không xác định";
-    if (charJob) charJob.innerText = "Công việc: " + (data.job || "Không rõ");
-    if (charDob) charDob.innerText = "Ngày sinh: " + (data.dob || "01-01-2000");
-    if (charGender) charGender.innerText = "Giới tính: " + (data.gender || "Nam");
+    if (charName) charName.innerText = data.name || "Chưa thể tải dữ liệu";
+    if (charJob) charJob.innerText = "Công việc: " + (data.job || "Chưa thể tải dữ liệu");
+    if (charDob) charDob.innerText = "Ngày sinh: " + (data.dob || "Chưa thể tải dữ liệu");
+    console.log(data.gender)
+    if (charGender) charGender.innerText = "Giới tính: " + (data.gender || "Chưa thể tải dữ liệu");
 
     // Cập nhật số slot (nếu bạn có phần tử #char-slot-count và dữ liệu slot)
     if (charSlotCount && "currentIndex" in data && "total" in data) {

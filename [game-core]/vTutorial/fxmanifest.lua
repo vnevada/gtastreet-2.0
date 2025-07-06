@@ -10,6 +10,7 @@ client_scripts {
 }
 
 exports {
+    'ShowPlayerTask',
     'CheckPlayerTask',
     'SetPlayerTask',
     'StartTutorial'

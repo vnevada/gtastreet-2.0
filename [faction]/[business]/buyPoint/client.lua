@@ -115,8 +115,9 @@ RegisterNUICallback('BuyItem', function(data, cb)
                             TriggerServerEvent('BuyPoint:server:PlayerBuyItem', data, amount)
                         end
                         
-                        if LocalPlayer.state.Tutorial == 7 then
-                            exports.vTutorial:StartTutorial(true)
+                        if not exports.vTutorial:CheckPlayerTask('kd2') then
+                            exports.vTutorial:SetPlayerTask('kd2', true)
+                            exports.vTutorial:StartTutorial()
                         end
                     end
                     break

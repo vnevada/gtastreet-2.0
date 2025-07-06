@@ -74,13 +74,33 @@ RegisterCommand('openroadmap', function(source, args)
     end
 end, false)
 
-RegisterNetEvent('vTutorial:client:ShowTutorial', function()
-    SetNuiFocus(false, false)
+function ShowPlayerTask()
     SendNUIMessage({
         type = 'uiVisible',
         visible = true
     })
+    sendRoadmapDataToNUI()
+
+    ControlNUI()
+end
+
+RegisterNUICallback("altPressed", function(data, cb)
+    Wait(500)
+    SetNuiFocus(false, false)
+    Wait(500)
+    ControlNUI()
+    cb({})
 end)
+
+function ControlNUI()
+    while not IsNuiFocused() do
+        Wait(10)
+        if IsControlPressed(0, 19) then -- 19 = LEFT ALT
+            print('a')
+            SetNuiFocus(true, true)
+        end
+    end
+end
 
 function CheckPlayerTask(taskid) -- CheckPlayerTask('nc5')
     local results = lib.callback.await('vTutorial:callback:CheckPlayerTask', source, taskid)
@@ -89,10 +109,13 @@ end
 
 function SetPlayerTask(taskid, boolen) -- CheckPlayerTask('nc5')
     local results = lib.callback.await('vTutorial:callback:SetPlayerTask', source, taskid, boolen)
+    sendRoadmapDataToNUI()
     return results -- trả về true là set thành công, trả về false là có lỗi xảy ra (không đúng taskid)
 end
+
 
 -- if not CheckPlayerTask('kd1') then -- Check thử task này player đã hoàn thành chưa, nếu chưa thì sẽ set completed
 --     SetPlayerTask('kd1', true)
 --     print('Bạn đã thuê xe thành công và đã hoàn thành nhiệm vụ.')
 -- end
+

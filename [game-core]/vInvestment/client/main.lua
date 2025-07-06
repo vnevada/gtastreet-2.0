@@ -124,7 +124,13 @@ function SetPlayerInvesting(data)
     TriggerNetEvent('vInvestment:server:RemoveItem', 'money', data.price)
     vlib:SendClientMessage(playerId, 255, 255, 255, ('~y~[Investment]~s~ Bạn đã tiến hành đầu tư loại ~y~%s~s~ và bây giờ ~r~bạn cần Online liên tục trong %s giờ~s~ để nhận được lợi nhuận.'):format(data.type, data.hours, Until.Function.FormatNumber(data.profit)))
     vlib:SendClientMessage(playerId, 255, 255, 255, '~s~(( Hãy sử dụng lệnh ~y~/my invest~s~ để kiểm tra thông tin đầu tư của bạn ))')
+
+    if not exports.vTutorial:CheckPlayerTask('kd9') then
+        exports.vTutorial:SetPlayerTask('kd9', true)
+        exports.vTutorial:StartTutorial()
+    end
 end
+
 
 function FinishInvestment(status, reason)
     local playerId = GetPlayerServerId(PlayerId())

@@ -273,6 +273,7 @@ RegisterCommand('trunk', function(source)
 end)
 
 function OpenGlovebox(vehicle, tdistance)
+	exports.ox_inventory:closeInventory()
 	local playerId = GetPlayerServerId(PlayerId())
 	if GetVehicleNumberPlateText(vehicle) ~= nil then
 		if string.find(GetVehicleNumberPlateText(vehicle), 'GC') == nil and string.find(GetVehicleNumberPlateText(vehicle), 'GP') == nil then
@@ -294,6 +295,10 @@ function OpenGlovebox(vehicle, tdistance)
 end
 
 RegisterNetEvent('VehicleCore:client:CloseTrunk', function(plate)
+	if GetVehiclePedIsIn(PlayerPedId(), false) < 1 then
+		ClearPedTasksImmediately(PlayerPedId())
+	end
+	exports.ox_inventory:closeInventory()
 	for i, v in pairs(ESX.Game.GetVehicles()) do
 		if GetVehicleNumberPlateText(v) == plate then
 			Wait(1000)

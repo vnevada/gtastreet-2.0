@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (task.completed) {
                         checkboxHtml = `<i class="fas fa-check-square"></i>`;
                     } else {
-                        checkboxHtml = `<input type="checkbox" data-task-id="${task.id}" ${task.completed ? 'checked' : ''}>`;
+                        checkboxHtml = `<input type="checkbox" disabled data-task-id="${task.id}" ${task.completed ? 'checked' : ''}>`;
                     }
 
                     let statusTagHtml = '';
@@ -200,4 +200,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Gọi hàm render ban đầu với dữ liệu rỗng (hoặc mặc định)
     renderRoadmap();
+});
+
+window.addEventListener('keydown', function (event) {
+    if (event.code === 'AltLeft') {
+        // Gửi message về Lua
+        fetch(`https://${GetParentResourceName()}/altPressed`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({})
+        });
+    }
 });

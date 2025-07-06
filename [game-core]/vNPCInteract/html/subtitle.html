@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Subtitle</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        #subtitleBox {
+            position: absolute;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 80vw;
+            text-align: center;
+            font-size: 1.6em;
+            color: white;
+            text-shadow: 1px 1px 3px black;
+            word-wrap: break-word;
+            line-height: 1.5em;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="subtitleBox"></div>
+
+    <script>
+        let fullText = "", speed = 30, index = 0, timer = null;
+
+        const subtitleBox = document.getElementById('subtitleBox');
+
+        window.addEventListener('message', function (event) {
+            const data = event.data;
+
+            if (data.action === "showSubtitle") {
+                fullText = data.text;
+                speed = data.speed || 30;
+                index = 0;
+                subtitleBox.innerText = "";
+                clearInterval(timer);
+                timer = setInterval(() => {
+                    index++;
+                    subtitleBox.innerText = fullText.substring(0, index);
+                    if (index >= fullText.length) {
+                        clearInterval(timer);
+                        setTimeout(() => {
+                            subtitleBox.innerText = "";
+                        }, data.hold || 5000);
+                    }
+                }, 1000 / speed);
+            }
+
+            if (data.action === "hideSubtitle") {
+                subtitleBox.innerText = "";
+                clearInterval(timer);
+            }
+        });
+    </script>
+</body>
+
+</html>

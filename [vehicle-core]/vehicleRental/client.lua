@@ -463,8 +463,9 @@ RegisterNetEvent('vehicle_rental:client:SendMessageRental', function(msg, plate)
     vfunc:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255,  "~s~Sử dụng ~y~/v list~s~ để lấy/cất phương tiện.")
     TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), plate)
 
-    if LocalPlayer.state.Tutorial == 1 then
-        exports.vTutorial:StartTutorial(true)
+    if not exports.vTutorial:CheckPlayerTask('kd1') then
+        exports.vTutorial:SetPlayerTask('kd1', true)
+        exports.vTutorial:StartTutorial()
     end
 end)
 
@@ -496,7 +497,6 @@ function SelectPayment(playerId, price, reason, prop)
                 CreateVehicleRental(playerId, prop, price)
                 Wait(100)
                 TriggerServerEvent("VehicleRental:server:UpdateDataToAll")
-
                 menu.close()
             end
         elseif data.value == 'payment_bank' then

@@ -1,148 +1,156 @@
+let isTestDriving = false;
+
+// Đóng shop
 function CloseShop() {
-    $("#wrapper").html('');
-	$("#shopmenu").hide();
-    $.post('http://d3x_vehicleshop/CloseMenu');
+  $.post("https://d3x_vehicleshop/CloseMenu");
+  $(".vehicle-info-box").fadeOut(200);
+  $(".vehicle-categories").fadeOut(200);
 }
 
+$(document).ready(function () {
+  // Ẩn UI ban đầu
+  $(".vehicle-info-box").hide();
+  $(".vehicle-categories").hide();
 
-$(document).keyup(function(e) {
-     if (e.key === "Escape") {
-        CloseShop()
+  // ESC để đóng UI
+  $(document).keyup(function (e) {
+    if (e.key === "Escape") {
+      $.post("https://d3x_vehicleshop/closeUI", JSON.stringify({}));
+      CloseShop();
     }
-});
+  });
 
-$(document).ready(function(){
+  // Nghe message từ Lua
+  window.addEventListener("message", function (event) {
+    const data = event.data;
 
-    var page = 1;
-    var mpage = 0;
-    var cars = []
-    var result
+    if (data.action === "showUI") {
+      $(".vehicle-info-box").fadeIn(200);
+      $(".vehicle-categories").fadeIn(200);
 
-    function LoadCarsPage()
-    {
-        let index = 0
-        let count = 1
-        var html = ``
-        page = 1
-        mpage = 0
-        
-        $('#price_min').attr('value',result[0].price)
-        $('#price_max').attr('value',result[result.length -1].price) 
-        $("#shopmenu").show();
-        $("#wrapper").html(' ');
-        mpage = Math.ceil(result.length / 6)
-            for (let n_page = 0; n_page < Math.ceil(result.length / 6); n_page++) {
-                count = 0;
-                html += `
-                <div id="page-`+ (n_page+1) +`">
-                <div class="row row-cols-1 row-cols-md-3">`
-                while (index < result.length && count < 6) {
-                    
-                    var car = result[index];
-                    html += `<div class="col-4 mb-4">
-                                <div class="card h-100">
-                                    <img src="imgs/${car.model}.png" class="card-img-top" alt="`+car.name+`">
-                                    <div class="card-body">
-                                        <h5 class="card-title">`+car.name+`</h5>
-                                        <p class="card-text">Loại: <b>`+car.categoryLabel+`</b></p>
-                                        <p class="card-text">Giá: <b>$`+car.price+`</b></p>
-                                    </div>
-                                    <div class="card-footer bg-white border-0 ">
-                                        <button type="button" id="action1" data-value="buy" data-price="`+ car.price +`" data-model="`+ car.model +`" class="btn btn-danger w-auto btn-lg buy">Mua</button>
-                                        <button type="button" id="action2" data-value="test-drive" data-model="`+ car.model +`" class="btn btn-success w-auto float-right btn-lg test-drive">Sử dụng thử</button>
-                                    </div>
-                                </div>
-                            </div>`
-                    index++;
-                    count++;
-                }
+      if (data.cars && data.cars.length > 0) {
+        $(".vehicle-list").empty();
+        let html = "";
 
-                html += `</div> </div>`
+        const maxCarsToShow = 9;
+        const carsToDisplay = data.cars.slice(0, maxCarsToShow);
 
-                $("#wrapper").append(html)
-                html = ``
-                if (n_page+1 != page) {
-                    $("#page-" +(n_page + 1)).hide();
-                }
+        carsToDisplay.forEach((car) => {
+          const category = (
+            car.categoryLabel ||
+            car.category ||
+            "N/A"
+          ).toUpperCase();
+          html += `
+    <div class="vehicle-card" data-model="${car.model}">
+      <div class="vehicle-header">
+        <span class="vehicle-name">${car.name}</span>
+      </div>
+      <img class="vehicle-img" src="imgs/${car.model}.png" alt="${car.name}" />
+      <div class="vehicle-price">$${car.price.toLocaleString()}</div>
+    </div>
+  `;
+        });
 
-                
-
-            }
-            $('#n-pag').html(page+ '/' + mpage)
+        $(".vehicle-list").html(html).fadeIn(200); // 👉 Quan trọng!
+      }
     }
 
-    $("#body").on('click', ':button', function () {
-        if($(this).data('value') == null)
-            return;
-        $("#shopmenu").hide();
-        $("#wrapper").html('');
-        
-        if($(this).data('value') == "buy") {
-            $.post('http://d3x_vehicleshop/BuyVehicle', JSON.stringify({model: $(this).data('model'), price: $(this).data('price')}));
+    if (data.action === "resetTestDrive") {
+      isTestDriving = false;
+      console.log(
+        "[UI DEBUG] Received resetTestDrive → isTestDriving set to false"
+      );
+    }
+
+    if (data.action === "hideUI") {
+      CloseShop();
+    }
+
+    if (data.action === "setVehicleInfo") {
+      $(".info-vehicle-name").text(data.name);
+      $(".vehicle-type").text(data.type);
+
+      $(".speed-value").text(data.speed);
+      $(".speed-bar").css("width", data.speedPercent);
+
+      $(".accel-value").text(data.accel);
+      $(".accel-bar").css("width", data.accelPercent);
+
+      $(".brake-value").text(data.brake);
+      $(".brake-bar").css("width", data.brakePercent);
+
+      $(".btn-buy").text(`Buy – $${data.price}`);
+      $(".btn-buy").data("model", data.model);
+      $(".btn-buy").data("price", data.price);
+      $(".btn-testdrive").data("model", data.model);
+    }
+  });
+
+  // Mua xe
+  $(document).on("click", ".btn-buy", function () {
+    const model = $(this).data("model");
+    const price = $(this).data("price");
+    const color = "rgb(255, 255, 255)"; // hoặc lấy từ thanh chọn màu nếu bạn có
+
+    $.post(
+      "https://d3x_vehicleshop/BuyVehicle",
+      JSON.stringify({
+        model: model,
+        color: color,
+        price: price,
+      }),
+      function (data) {
+        if (data.success) {
+          // Thành công
+          SendNUIMessage({ action: "purchaseSuccess", plate: data.plate });
+          CloseShop();
+        } else {
+          // ❌ Không đủ tiền → đóng UI
+          $.post(
+            "https://d3x_vehicleshop/ForceClose",
+            JSON.stringify({
+              reason: data.message,
+            })
+          );
         }
-        else if($(this).data('value') == "test-drive")
-            $.post('http://d3x_vehicleshop/TestDrive', JSON.stringify({model: $(this).data('model')}));
-    });
+      }
+    );
+  });
 
-    $('#search').click(function() {
-        var min = $('#price_min').val()
-        var max = $('#price_max').val()
-        console.log(min,max)
-        result = cars.filter(a => a.price >= min && a.price <= max)
-        
-        LoadCarsPage()
-    })
+  // Test drive
+  $(document).on("click", ".btn-testdrive", function () {
+    const model = $(this).data("model");
+    isTestDriving = true; // ✅ đánh dấu đang test
+    $.post("https://d3x_vehicleshop/TestDrive", JSON.stringify({ model }));
+    CloseShop();
+  });
 
-    $("#close").click(function() {
-        CloseShop()
-    });
+  // Click vào card xe để xem chi tiết
+  $(document).on("click", ".vehicle-card", function (e) {
+    if (
+      $(e.target).hasClass("btn-buy") ||
+      $(e.target).hasClass("btn-testdrive")
+    )
+      return;
 
-    $("#page-prv").click(function () {
+    $(".vehicle-card").removeClass("selected-card");
+    $(this).addClass("selected-card");
 
-        $("#page-"+page).hide();
-        if (page > 1) {
-            page--;
-        }
-        $("#page-"+page).show();
-        $('#n-pag').html(page+ '/' + mpage)
-        
-    });
-    $('#brand').on('change', function (){
-        var brand = this.value
-        if(brand != -1)
-            result = cars.filter(c => c.category == brand)
-        else
-            result = cars
-        LoadCarsPage()
-    })
+    const model = $(this).data("model");
 
-    $("#page-nxt").click(function () {
-        $("#page-"+page).hide();
-        if (page < mpage) {
-            page++;
-        }
-        $("#page-"+page).show();
-        $('#n-pag').html(page+ '/' + mpage)
-    });
-    
-    window.addEventListener('message', function(event) {
-        var data = event.data;
-        
-        if (data.close == true) {
-            return CloseShop()
-        }
+    // Gửi yêu cầu hiển thị thông tin xe
+    $.post(
+      "https://d3x_vehicleshop/RequestVehicleInfo",
+      JSON.stringify({ model })
+    );
 
-        var categories = data.categories
-        cars = data.cars
-        result = cars
-        result.sort(function (a, b) {
-            return a.price - b.price;
-        });
-        $('#brand').html(`<option selected value="-1">Tất cả</option>`)
-        categories.forEach(element => {
-            $('#brand').append(`<option value="${element.name}">${element.label}</option>`)
-        });
-        
-        LoadCarsPage()
-    });
+    // ✅ CHỈ preview nếu KHÔNG test drive
+    if (!isTestDriving) {
+      $.post(
+        "https://d3x_vehicleshop/PreviewVehicle",
+        JSON.stringify({ model })
+      );
+    }
+  });
 });
