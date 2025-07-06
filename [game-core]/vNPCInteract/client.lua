@@ -146,6 +146,31 @@ local npcList = {
         soundUrl  = "https://audio.jukehost.co.uk/5BQ0Hdvo2gqGtwtLGVyKrlg00K8kSZ0z",
         action    = "shop_clothing_female",
         subtitleSpeed = 24
+    },
+    -- NPC Shop Nam
+    {
+        model     = "a_m_y_vinewood_02",
+        coords    = vector3(-812.735, -600.977, 30.275),
+        heading   = 319.724,
+        scenario  = "WORLD_HUMAN_STAND_IMPATIENT",
+        name      = "Tony",
+        subtitle  = "Chào anh! hôm nay anh muốn mua gì?",
+        soundUrl  = "https://audio.jukehost.co.uk/5KdzwoBQHUDo7FQvLZUQQWEQ2yBbsuCf",
+        action    = "shop_clothing_male_luxury",
+        subtitleSpeed = 24
+    },
+
+    -- NPC Shop Nữ
+    {
+        model     = "a_f_y_bevhills_01",
+        coords    = vector3(-797.051, -603.692, 30.275),
+        heading   = 60.771,
+        scenario  = "WORLD_HUMAN_STAND_MOBILE",
+        name      = "Linda",
+        subtitle  = "Chào chị yêu! Hôm nay tụi em mới về vài mẫu cực xinh luôn á~",
+        soundUrl  = "https://audio.jukehost.co.uk/5BQ0Hdvo2gqGtwtLGVyKrlg00K8kSZ0z",
+        action    = "shop_clothing_female_luxury",
+        subtitleSpeed = 24
     }
 }
 

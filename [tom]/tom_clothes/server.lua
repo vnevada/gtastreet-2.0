@@ -126,21 +126,18 @@ RegisterNetEvent('tom_clothes:sellItem', function(name, slot)
     TriggerClientEvent('esx:showNotification', source, ('💰 Bạn đã bán %s với giá $%s'):format(item.metadata.label, price))
 end)
 
-ESX.RegisterServerCallback('tom_clothes:getRandomClothes', function(source, cb, gender)
+ESX.RegisterServerCallback('tom_clothes:getRandomClothes', function(source, cb, gender, isLuxury)
     gender = gender or "male"
     local allItems = {}
 
-    local function capitalize(str)
-        return (str:gsub("^%l", string.upper))
-    end
-
-    -- Shuffle function
     local function shuffle(tbl)
         for i = #tbl, 2, -1 do
             local j = math.random(1, i)
             tbl[i], tbl[j] = tbl[j], tbl[i]
         end
     end
+
+    local useLuxury = isLuxury == true or isLuxury == "true"
 
     local categories = {
         pants = { label = "Quần" },
@@ -157,69 +154,78 @@ ESX.RegisterServerCallback('tom_clothes:getRandomClothes', function(source, cb, 
         mask = { label = "Khẩu Trang" }
     }
 
-    local configMap = {
-        pants = "Pants",
-        jacket = "Jackets",
-        shoes = "Shoes",
-        hat = "Hats",
-        gloves = "Gloves",
-        earring = "Earrings",
-        bag = "Bags",
-        chain = "Chains",
-        watch = "Watches",
-        glasses = "Glasses",
-        bracelet = "Bracelets",
-        mask = "Masks"
-    }
-
     for clothType, info in pairs(categories) do
-        local configName = configMap[clothType]
-        local config = Config[configName]
-
-        if config then
-            local validIds = {}
-            for id, entry in pairs(config) do
-                if entry[gender] and entry[gender][1] then
-                    table.insert(validIds, id)
+        local items = {}
+        if useLuxury then
+            local config = Config.LuxuryItems[clothType]
+            if config then
+                for id, entry in pairs(config) do
+                    local data = entry[gender]
+                    if data then
+                        table.insert(items, {
+                            id = id,
+                            name = clothType,
+                            label = entry.desc or (info.label .. " #" .. id),
+                            description = entry.desc or ("Mẫu #" .. id),
+                            price = entry.price or 1500,
+                            image = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png?v=4", gender, clothType, data.drawable, data.texture or 0),
+                            drawable = data.drawable,
+                            texture = data.texture or 0,
+                            slot = clothType
+                        })
+                    end
                 end
             end
+        else
+            local configMap = {
+                pants = "Pants",
+                jacket = "Jackets",
+                shoes = "Shoes",
+                hat = "Hats",
+                gloves = "Gloves",
+                earring = "Earrings",
+                bag = "Bags",
+                chain = "Chains",
+                watch = "Watches",
+                glasses = "Glasses",
+                bracelet = "Bracelets",
+                mask = "Masks"
+            }
 
-            shuffle(validIds)
+            local configName = configMap[clothType]
+            local config = Config[configName]
 
-            local maxItems = 15
-            local added = 0
-            local index = 1
-
-            while added < maxItems and index <= #validIds do
-                local id = validIds[index]
-                index = index + 1
-
-                local entry = config[id][gender][1]
-                if entry then
-                    local texture = entry.texture or 0
-
-                    table.insert(allItems, {
-                        id = id,
-                        name = clothType,
-                        label = info.label .. " ID " .. id,
-                        description = Config.Descriptions[clothType] and Config.Descriptions[clothType][id] or ("Mẫu #" .. id),
-                        price = math.random(250, 500),
-                        image = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png?v=%d", gender, clothType, id, texture, 4),
-                        drawable = entry.drawable,
-                        texture = entry.texture or 0,
-                        slot = clothType
-                    })
-
-
-
-                    added = added + 1
+            if config then
+                for id, entry in pairs(config) do
+                    if entry[gender] and entry[gender][1] then
+                        local item = entry[gender][1]
+                        table.insert(items, {
+                            id = id,
+                            name = clothType,
+                            label = info.label .. " ID " .. id,
+                            description = Config.Descriptions[clothType] and Config.Descriptions[clothType][id] or ("Mẫu #" .. id),
+                            price = math.random(250, 500),
+                            image = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png?v=4", gender, clothType, id, item.texture or 0),
+                            drawable = item.drawable,
+                            texture = item.texture or 0,
+                            slot = clothType
+                        })
+                    end
                 end
             end
+        end
+
+        shuffle(items)
+
+        for i = 1, math.min(15, #items) do
+            table.insert(allItems, items[i])
         end
     end
 
     cb(allItems)
 end)
+
+
 
 RegisterServerEvent("tom_clothes:handleCheckout")
 AddEventHandler("tom_clothes:handleCheckout", function(cart)

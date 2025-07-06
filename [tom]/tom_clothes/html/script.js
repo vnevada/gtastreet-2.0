@@ -9,6 +9,7 @@ const previewPrice = document.getElementById("previewPrice");
 
 let currentItem = null;
 let cartItemsList = [];
+let isLuxuryShop = false;
 
 function renderProducts(category = null) {
   productDisplay.innerHTML = "";
@@ -16,10 +17,14 @@ function renderProducts(category = null) {
   fetch(`https://${GetParentResourceName()}/getClothesFromServer`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ gender: selectedGender }),
+    body: JSON.stringify({
+      gender: selectedGender,
+      isLuxury: isLuxuryShop,
+    }),
   })
     .then((res) => res.json())
-    .then((items) => {
+    .then((response) => {
+      const items = response.items || [];
       let filtered = category
         ? items.filter((item) => item.name === category)
         : items;
@@ -202,9 +207,10 @@ window.addEventListener("message", function (event) {
 
   if (data.action === "showItems") {
     selectedGender = data.gender || "male";
+    isLuxuryShop = data.isLuxury || false;
     document.body.classList.remove("hidden");
     document.body.classList.add("active");
-    renderProducts("jacket"); // hoặc 'hoodie'
+    renderProducts("jacket");
   }
 
   if (data.type === "hideUI") {

@@ -7,6 +7,13 @@ local selectedGender = 'male'
 local originalOutfit = nil
 local clothingCam = nil
 
+RegisterNetEvent("tom_clothes:openLuxuryShop")
+AddEventHandler("tom_clothes:openLuxuryShop", function(gender)
+    openSellClothesUI(gender, true) -- ✅ phải truyền `true` ở đây
+end)
+
+
+
 RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
     print('[DEBUG] tom_clothes:useClothes called')
     print('[DEBUG] item:', json.encode(item))
@@ -449,6 +456,9 @@ end)
 
 local maleShop = vec3(-163.5, -303.1, 39.7)     -- toạ độ Shop Nam
 local femaleShop = vec3(-160.0, -300.0, 39.7)   -- toạ độ Shop Nữ -- đổi theo map
+local luxuryShopMale = vec3(-140.0, -260.0, 43.5)     -- Shop Nam Luxury
+local luxuryShopFemale = vec3(-138.0, -258.0, 43.5)   -- Shop Nữ Luxury
+
 
 CreateThread(function()
     while true do
@@ -459,14 +469,27 @@ CreateThread(function()
         if #(coords - maleShop) < 2.0 then
             ESX.ShowHelpNotification("🧍 Nhấn ~INPUT_CONTEXT~ để mở Shop Đồ Nam")
             if IsControlJustReleased(0, 38) then
-                openSellClothesUI("male")
+                openSellClothesUI("male", false)
             end
         elseif #(coords - femaleShop) < 2.0 then
             ESX.ShowHelpNotification("👩 Nhấn ~INPUT_CONTEXT~ để mở Shop Đồ Nữ")
             if IsControlJustReleased(0, 38) then
-                openSellClothesUI("female")
+                openSellClothesUI("female", false)
             end
         end
+
+        if #(coords - luxuryShopMale) < 2.0 then
+            ESX.ShowHelpNotification("💎 Nhấn ~INPUT_CONTEXT~ để mở Shop Luxury Nam")
+            if IsControlJustReleased(0, 38) then
+                TriggerEvent("tom_clothes:openLuxuryShop", "male")
+            end
+        elseif #(coords - luxuryShopFemale) < 2.0 then
+            ESX.ShowHelpNotification("💎 Nhấn ~INPUT_CONTEXT~ để mở Shop Luxury Nữ")
+            if IsControlJustReleased(0, 38) then
+                TriggerEvent("tom_clothes:openLuxuryShop", "female")
+            end
+        end
+
     end
 end)
 
@@ -505,16 +528,19 @@ end
 
 local uiOpen = false
 
-function openSellClothesUI(gender)
+function openSellClothesUI(gender, isLuxury)
     if uiOpen then return end
     uiOpen = true
 
     selectedGender = gender
+    isLuxury = isLuxury or false -- 👈 đảm bảo luôn có giá trị boolean
+
     local items = {}
     local inventory = exports.ox_inventory:Items()
 
     SetEntityHeading(PlayerPedId(), 180.0)
 
+    -- Preload hình ảnh item để bán (nếu có)
     for _, item in pairs(inventory) do
         local id = item.metadata and item.metadata.id
         local type = item.name
@@ -527,32 +553,40 @@ function openSellClothesUI(gender)
                 slot = item.slot,
                 price = Config.ClothesSellPrices[type][id],
                 image = image,
-                gender = item.metadata.gender -- 👈 Thêm dòng này
+                gender = item.metadata.gender
             })
         end
     end
 
+    -- Lưu lại outfit hiện tại
     local ped = PlayerPedId()
     originalOutfit = {
-        jacket = { d = GetPedDrawableVariation(ped, 11), t = GetPedTextureVariation(ped, 11) },
-        pants = { d = GetPedDrawableVariation(ped, 4), t = GetPedTextureVariation(ped, 4) },
-        shoes = { d = GetPedDrawableVariation(ped, 6), t = GetPedTextureVariation(ped, 6) },
-        gloves = { d = GetPedDrawableVariation(ped, 3), t = GetPedTextureVariation(ped, 3) },
-        mask = { d = GetPedDrawableVariation(ped, 1), t = GetPedTextureVariation(ped, 1) },
-        bag = { d = GetPedDrawableVariation(ped, 5), t = GetPedTextureVariation(ped, 5) },
-        chain = { d = GetPedDrawableVariation(ped, 7), t = GetPedTextureVariation(ped, 7) },
-        hat = { d = GetPedPropIndex(ped, 0), t = GetPedPropTextureIndex(ped, 0) },
-        glasses = { d = GetPedPropIndex(ped, 1), t = GetPedPropTextureIndex(ped, 1) },
-        earring = { d = GetPedPropIndex(ped, 2), t = GetPedPropTextureIndex(ped, 2) },
-        watch = { d = GetPedPropIndex(ped, 6), t = GetPedPropTextureIndex(ped, 6) },
-        bracelet = { d = GetPedPropIndex(ped, 7), t = GetPedPropTextureIndex(ped, 7) }
+        jacket    = { d = GetPedDrawableVariation(ped, 11), t = GetPedTextureVariation(ped, 11) },
+        pants     = { d = GetPedDrawableVariation(ped, 4),  t = GetPedTextureVariation(ped, 4) },
+        shoes     = { d = GetPedDrawableVariation(ped, 6),  t = GetPedTextureVariation(ped, 6) },
+        gloves    = { d = GetPedDrawableVariation(ped, 3),  t = GetPedTextureVariation(ped, 3) },
+        mask      = { d = GetPedDrawableVariation(ped, 1),  t = GetPedTextureVariation(ped, 1) },
+        bag       = { d = GetPedDrawableVariation(ped, 5),  t = GetPedTextureVariation(ped, 5) },
+        chain     = { d = GetPedDrawableVariation(ped, 7),  t = GetPedTextureVariation(ped, 7) },
+        hat       = { d = GetPedPropIndex(ped, 0), t = GetPedPropTextureIndex(ped, 0) },
+        glasses   = { d = GetPedPropIndex(ped, 1), t = GetPedPropTextureIndex(ped, 1) },
+        earring   = { d = GetPedPropIndex(ped, 2), t = GetPedPropTextureIndex(ped, 2) },
+        watch     = { d = GetPedPropIndex(ped, 6), t = GetPedPropTextureIndex(ped, 6) },
+        bracelet  = { d = GetPedPropIndex(ped, 7), t = GetPedPropTextureIndex(ped, 7) }
     }
 
-
+    -- Gửi dữ liệu lên UI
     SetNuiFocus(true, true)
-    SendNUIMessage({ action = 'showItems', gender = gender, items = items })
+    SendNUIMessage({
+        action = 'showItems',
+        gender = gender,
+        isLuxury = isLuxury or false -- 👈 rất quan trọng để phân biệt
+    })
+
     CreateClothingCam()
 end
+
+
 
 function CreateClothingCam()
     if clothingCam then return end
@@ -615,11 +649,15 @@ RegisterNUICallback('sellItem', function(data, cb)
     cb('ok')
 end)
 
-RegisterNUICallback('getClothesFromServer', function(_, cb)
-    ESX.TriggerServerCallback('tom_clothes:getRandomClothes', function(items)
-        cb(items)
-    end, selectedGender) -- ✅ truyền đúng gender
+RegisterNUICallback("getClothesFromServer", function(data, cb)
+    local gender = data.gender or "male"
+    local isLuxury = data.isLuxury or false
+    ESX.TriggerServerCallback("tom_clothes:getRandomClothes", function(items)
+        cb({ items = items })
+    end, gender, isLuxury) -- 👈 Gửi isLuxury vào server
 end)
+
+
 
 RegisterNUICallback("tryClothesOnPed", function(data, cb)
     local ped = PlayerPedId()

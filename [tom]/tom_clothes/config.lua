@@ -417,8 +417,8 @@ Config.Glasses = {
 
 
 Config.Bracelets = {
-    [1] = { male = { { drawable = 1, texture = 0 } }, female = { { drawable = 1, texture = 0 } } },
-    [2] = { male = { { drawable = 2, texture = 0 } }, female = { { drawable = 2, texture = 0 } } },
+    [1] = { male = { { drawable = 2, texture = 0 } }, female = { { drawable = 2, texture = 0 } } },
+    [2] = { male = { { drawable = 3, texture = 0 } }, female = { { drawable = 3, texture = 0 } } },
 }
 
 Config.Masks = {
@@ -489,7 +489,17 @@ Config.Masks = {
 }
 
 
-
+Config.LuxuryItems = {
+    jacket = {
+        [101] = { price = 1000, desc = "Áo Vest Cao Cấp", male = { drawable = 50, texture = 0 }, female = { drawable = 60, texture = 0 } },
+    },
+    watch = {
+        [201] = { price = 1500, desc = "Rolex Chính Hãng", male = { drawable = 30, texture = 0 }, female = { drawable = 40, texture = 0 } },
+    },
+    glasses = {
+        [301] = { price = 1200, desc = "Kính Gucci", male = { drawable = 10, texture = 0 }, female = { drawable = 20, texture = 0 } },
+    }
+}
 
 function GetGender()
     return GetEntityModel(PlayerPedId()) == GetHashKey("mp_m_freemode_01") and 'male' or 'female'
