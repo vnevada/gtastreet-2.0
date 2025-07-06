@@ -417,8 +417,8 @@ Config.Glasses = {
 
 
 Config.Bracelets = {
-    [1] = { male = { { drawable = 2, texture = 0 } }, female = { { drawable = 2, texture = 0 } } },
-    [2] = { male = { { drawable = 3, texture = 0 } }, female = { { drawable = 3, texture = 0 } } },
+    [1] = { male = { { drawable = 1, texture = 0 } }, female = { { drawable = 1, texture = 0 } } },
+    [2] = { male = { { drawable = 2, texture = 0 } }, female = { { drawable = 2, texture = 0 } } },
 }
 
 Config.Masks = {
