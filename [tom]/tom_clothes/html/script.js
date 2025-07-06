@@ -231,3 +231,16 @@ document.addEventListener("keydown", function (event) {
     closeUI();
   }
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const slider = document.getElementById("rotationSlider");
+  if (slider) {
+    slider.addEventListener("input", function () {
+      fetch(`https://${GetParentResourceName()}/updateRotation`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ heading: parseFloat(slider.value) }),
+      });
+    });
+  }
+});

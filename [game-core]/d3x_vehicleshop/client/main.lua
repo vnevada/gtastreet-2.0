@@ -306,10 +306,6 @@ end
 			v:FinePlayerCash(playerId, data.price)
 			v:SendClientMessage(playerId, 255, 255, 255, ('~y~[Vehicle Buy]~w~ Bạn đã mua phương tiện ~y~%s~w~ với giá ~g~$%s~w~, hãy ~y~/v list~w~ để lấy phương tiện.'):format(model, format_int(data.price)))
 
-            if not exports.vTutorial:CheckPlayerTask('kd5') then
-                exports.vTutorial:SetPlayerTask('kd5', true)
-                exports.vTutorial:StartTutorial()
-            end
 			-- ✅ Debug vị trí và teleport
 			-- ✅ TELE về
 			if originalPlayerPos then

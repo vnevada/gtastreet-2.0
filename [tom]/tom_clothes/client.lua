@@ -5,6 +5,7 @@ local currentGloves, currentEarring, currentBag, currentChain, currentWatch, cur
 local currentTexture = nil
 local selectedGender = 'male'
 local originalOutfit = nil
+local clothingCam = nil
 
 RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
     print('[DEBUG] tom_clothes:useClothes called')
@@ -45,6 +46,7 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             end
             ESX.ShowNotification(('👕 Đã cởi Áo ID %s'):format(id))
             currentJacket = nil
+            SaveCurrentClothesToServer()
         else
             PlayClothingAnim()
             Wait(800)
@@ -52,6 +54,7 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             ESX.ShowNotification(('✅ Đã mặc Áo ID %s'):format(id))
             currentJacket = id
             currentTexture = texture
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'pants' then
@@ -62,10 +65,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             SetPedComponentVariation(ped, 4, 21, 0, 2)
             ESX.ShowNotification(('👖 Đã cởi Quần ID %s'):format(id))
             currentPants = nil
+            SaveCurrentClothesToServer()
         else
             SetPedComponentVariation(ped, 4, drawable, texture, 2)
             ESX.ShowNotification(('✅ Đã mặc Quần ID %s'):format(id))
             currentPants = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'shoes' then
@@ -76,10 +81,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             SetPedComponentVariation(ped, 6, 34, 0, 2)
             ESX.ShowNotification(('👟 Đã tháo Giày ID %s'):format(id))
             currentShoes = nil
+            SaveCurrentClothesToServer()
         else
             SetPedComponentVariation(ped, 6, drawable, texture, 2)
             ESX.ShowNotification(('✅ Đã mang Giày ID %s'):format(id))
             currentShoes = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'hat' then
@@ -90,10 +97,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             ClearPedProp(ped, 0)
             ESX.ShowNotification(('🧢 Đã tháo Nón ID %s'):format(id))
             currentHat = nil
+            SaveCurrentClothesToServer()
         else
             SetPedPropIndex(ped, 0, drawable, texture, true)
             ESX.ShowNotification(('✅ Đã đội Nón ID %s'):format(id))
             currentHat = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'gloves' then
@@ -104,10 +113,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             SetPedComponentVariation(ped, 3, 15, 0, 2)
             ESX.ShowNotification(('🧤 Đã tháo Găng Tay ID %s'):format(id))
             currentGloves = nil
+            SaveCurrentClothesToServer()
         else
             SetPedComponentVariation(ped, 3, drawable, texture, 2)
             ESX.ShowNotification(('✅ Đã đeo Găng Tay ID %s'):format(id))
             currentGloves = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'earring' then
@@ -118,10 +129,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             ClearPedProp(ped, 2)
             ESX.ShowNotification(('✨ Đã tháo Bông Tai ID %s'):format(id))
             currentEarring = nil
+            SaveCurrentClothesToServer()
         else
             SetPedPropIndex(ped, 2, drawable, texture, true)
             ESX.ShowNotification(('✅ Đã đeo Bông Tai ID %s'):format(id))
             currentEarring = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'bag' then
@@ -132,10 +145,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             SetPedComponentVariation(ped, 5, 0, 0, 2)
             ESX.ShowNotification(('🎒 Đã tháo Túi ID %s'):format(id))
             currentBag = nil
+            SaveCurrentClothesToServer()
         else
             SetPedComponentVariation(ped, 5, drawable, texture, 2)
             ESX.ShowNotification(('✅ Đã đeo Túi ID %s'):format(id))
             currentBag = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'chain' then
@@ -146,10 +161,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             SetPedComponentVariation(ped, 7, 0, 0, 2)
             ESX.ShowNotification(('📿 Đã tháo Dây Chuyền ID %s'):format(id))
             currentChain = nil
+            SaveCurrentClothesToServer()
         else
             SetPedComponentVariation(ped, 7, drawable, texture, 2)
             ESX.ShowNotification(('✅ Đã đeo Dây Chuyền ID %s'):format(id))
             currentChain = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'watch' then
@@ -160,10 +177,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             ClearPedProp(ped, 6)
             ESX.ShowNotification(('⌚ Đã tháo Đồng Hồ ID %s'):format(id))
             currentWatch = nil
+            SaveCurrentClothesToServer()
         else
             SetPedPropIndex(ped, 6, drawable, texture, true)
             ESX.ShowNotification(('✅ Đã đeo Đồng Hồ ID %s'):format(id))
             currentWatch = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'glasses' then
@@ -174,10 +193,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             ClearPedProp(ped, 1)
             ESX.ShowNotification(('🕶️ Đã tháo Kính ID %s'):format(id))
             currentGlasses = nil
+            SaveCurrentClothesToServer()
         else
             SetPedPropIndex(ped, 1, drawable, texture, true)
             ESX.ShowNotification(('✅ Đã đeo Kính ID %s'):format(id))
             currentGlasses = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'bracelet' then
@@ -188,10 +209,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             ClearPedProp(ped, 7)
             ESX.ShowNotification(('🧿 Đã tháo Vòng Tay ID %s'):format(id))
             currentBracelet = nil
+            SaveCurrentClothesToServer()
         else
             SetPedPropIndex(ped, 7, drawable, texture, true)
             ESX.ShowNotification(('✅ Đã đeo Vòng Tay ID %s'):format(id))
             currentBracelet = id
+            SaveCurrentClothesToServer()
         end
 
     elseif name == 'mask' then
@@ -202,10 +225,12 @@ RegisterNetEvent('tom_clothes:useClothes', function(slot, item)
             SetPedComponentVariation(ped, 1, 0, 0, 2)
             ESX.ShowNotification(('😷 Đã tháo Khẩu Trang ID %s'):format(id))
             currentMask = nil
+            SaveCurrentClothesToServer()
         else
             SetPedComponentVariation(ped, 1, drawable, texture, 2)
             ESX.ShowNotification(('✅ Đã đeo Khẩu Trang ID %s'):format(id))
             currentMask = id
+            SaveCurrentClothesToServer()
         end
 
     else
@@ -230,6 +255,7 @@ CreateThread(function()
                 ESX.ShowNotification('👕 Đã cởi áo vì không còn trong túi đồ.')
                 print('[DEBUG] Auto remove jacket ID', currentJacket)
                 currentJacket = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -241,6 +267,7 @@ CreateThread(function()
                 ESX.ShowNotification('👖 Đã cởi quần vì không còn trong túi đồ.')
                 print('[DEBUG] Auto remove pants ID', currentPants)
                 currentPants = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -252,6 +279,7 @@ CreateThread(function()
                 ESX.ShowNotification('👟 Đã tháo giày vì không còn trong túi đồ.')
                 print('[DEBUG] Auto remove shoes ID', currentShoes)
                 currentShoes = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -263,6 +291,7 @@ CreateThread(function()
                 ESX.ShowNotification('🧢 Đã tháo nón vì không còn trong túi đồ.')
                 print('[DEBUG] Auto remove hat ID', currentHat)
                 currentHat = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -272,6 +301,7 @@ CreateThread(function()
                 SetPedComponentVariation(ped, 3, 15, 0, 2)
                 ESX.ShowNotification('🧤 Đã tháo Găng Tay vì không còn trong túi đồ.')
                 currentGloves = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -281,6 +311,7 @@ CreateThread(function()
                 ClearPedProp(ped, 2)
                 ESX.ShowNotification('✨ Đã tháo Bông Tai vì không còn trong túi đồ.')
                 currentEarring = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -290,6 +321,7 @@ CreateThread(function()
                 SetPedComponentVariation(ped, 5, 0, 0, 2)
                 ESX.ShowNotification('🎒 Đã tháo Túi vì không còn trong túi đồ.')
                 currentBag = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -299,6 +331,7 @@ CreateThread(function()
                 SetPedComponentVariation(ped, 7, 0, 0, 2)
                 ESX.ShowNotification('📿 Đã tháo Dây Chuyền vì không còn trong túi đồ.')
                 currentChain = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -308,6 +341,7 @@ CreateThread(function()
                 ClearPedProp(ped, 6)
                 ESX.ShowNotification('⌚ Đã tháo Đồng Hồ vì không còn trong túi đồ.')
                 currentWatch = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -317,6 +351,7 @@ CreateThread(function()
                 ClearPedProp(ped, 1)
                 ESX.ShowNotification('🕶️ Đã tháo Kính vì không còn trong túi đồ.')
                 currentGlasses = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -326,6 +361,7 @@ CreateThread(function()
                 ClearPedProp(ped, 7)
                 ESX.ShowNotification('🧿 Đã tháo Vòng Tay vì không còn trong túi đồ.')
                 currentBracelet = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -335,6 +371,7 @@ CreateThread(function()
                 SetPedComponentVariation(ped, 1, 0, 0, 2)
                 ESX.ShowNotification('😷 Đã tháo Khẩu Trang vì không còn trong túi đồ.')
                 currentMask = nil
+                SaveCurrentClothesToServer()
             end
         end
 
@@ -358,6 +395,43 @@ end
 function IsPedMale(ped)
     return GetEntityModel(ped) == GetHashKey("mp_m_freemode_01")
 end
+
+function SaveCurrentClothesToServer()
+    local ped = PlayerPedId()
+
+    local clothesData = {
+        components = {},
+        props = {}
+    }
+
+    for i = 0, 11 do
+        table.insert(clothesData.components, {
+            component_id = i,
+            drawable = GetPedDrawableVariation(ped, i),
+            texture = GetPedTextureVariation(ped, i)
+        })
+    end
+
+    for i = 0, 7 do
+        local drawable = GetPedPropIndex(ped, i)
+        if drawable ~= -1 then
+            table.insert(clothesData.props, {
+                prop_id = i,
+                drawable = drawable,
+                texture = GetPedPropTextureIndex(ped, i)
+            })
+        end
+    end
+
+    local jsonString = json.encode(clothesData)
+
+    -- ✅ Thêm log để debug
+    print("[DEBUG] SaveCurrentClothesToServer triggered!")
+    print("[DEBUG] Sending clothes data to server:", jsonString)
+
+    TriggerServerEvent("tom_clothes:saveClothes", jsonString)
+end
+
 
 
 
@@ -439,6 +513,8 @@ function openSellClothesUI(gender)
     local items = {}
     local inventory = exports.ox_inventory:Items()
 
+    SetEntityHeading(PlayerPedId(), 180.0)
+
     for _, item in pairs(inventory) do
         local id = item.metadata and item.metadata.id
         local type = item.name
@@ -475,8 +551,33 @@ function openSellClothesUI(gender)
 
     SetNuiFocus(true, true)
     SendNUIMessage({ action = 'showItems', gender = gender, items = items })
+    CreateClothingCam()
 end
 
+function CreateClothingCam()
+    if clothingCam then return end
+
+    local ped = PlayerPedId()
+    local coords = GetEntityCoords(ped)
+    local heading = GetEntityHeading(ped)
+
+    -- Tính toán vị trí camera lùi ra phía sau một chút
+    local offset = GetOffsetFromEntityInWorldCoords(ped, 0.0, 2.0, 0.5)
+
+    clothingCam = CreateCam("DEFAULT_SCRIPTED_CAMERA", true)
+    SetCamCoord(clothingCam, offset.x, offset.y, offset.z)
+    PointCamAtEntity(clothingCam, ped)
+    SetCamActive(clothingCam, true)
+    RenderScriptCams(true, true, 500, true, true)
+end
+
+function DestroyClothingCam()
+    if clothingCam then
+        RenderScriptCams(false, true, 500, true, true)
+        DestroyCam(clothingCam, false)
+        clothingCam = nil
+    end
+end
 
 
 RegisterNUICallback('close', function(_, cb)
@@ -504,6 +605,7 @@ RegisterNUICallback('close', function(_, cb)
         SetPedPropIndex(ped, 7, originalOutfit.bracelet.d, originalOutfit.bracelet.t, true)
     end
 
+    DestroyClothingCam()
     cb('ok')
 end)
 
@@ -564,5 +666,33 @@ RegisterNUICallback("checkoutCart", function(data, cb)
     TriggerServerEvent("tom_clothes:handleCheckout", data.cart)
     cb("ok")
 end)
+
+CreateThread(function()
+    Wait(1000)
+
+    -- Shop Nam
+    pcall(function()
+        exports.tom_npc:RegisterNpcAction("shop_clothing_male", function()
+            openSellClothesUI("male")
+        end)
+    end)
+
+    -- Shop Nữ
+    pcall(function()
+        exports.tom_npc:RegisterNpcAction("shop_clothing_female", function()
+            openSellClothesUI("female")
+        end)
+    end)
+end)
+
+RegisterNUICallback("updateRotation", function(data, cb)
+    local ped = PlayerPedId()
+    local heading = tonumber(data.heading)
+    if heading then
+        SetEntityHeading(ped, heading % 360.0) -- 🔥 Đảm bảo luôn nằm trong 0–359°
+    end
+    cb("ok")
+end)
+
 
 

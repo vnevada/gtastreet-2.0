@@ -61,7 +61,11 @@ function updateSpeedDisplay(speed) {
 
 function updateFuelLevel(percent) {
   const fill = document.getElementById("fuel-fill");
-  if (!fill) return;
+  if (!fill || percent === undefined || percent === null || percent < 0) {
+    fill.style.width = "0%";
+    fill.style.backgroundColor = "transparent"; // Ẩn màu
+    return;
+  }
   const clamped = Math.max(0, Math.min(100, percent));
   fill.style.width = `${clamped}%`;
   fill.style.backgroundColor =

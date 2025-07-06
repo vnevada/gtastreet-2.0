@@ -22,17 +22,36 @@ end, false)
 
 RegisterNetEvent('hud:forceHide', function()
     SendNUIMessage({ action = 'hide' })
-    DisplayRadar(false)
 end)
 
 RegisterNetEvent('hud:forceShow', function()
     SendNUIMessage({ action = 'show' })
-    DisplayRadar(true)
 end)
+
 
 RegisterKeyMapping("togglehud", "Toggle HUD", "keyboard", "F11")
 
 Functions = Functions or {}
+
+function IsElectricVehicle(vehicle)
+    local class = GetVehicleClass(vehicle)
+    -- Một số class phổ biến của xe điện như: 13 (công nghiệp), 8 (xe thể thao điện)
+    -- Nhưng chuẩn nhất là dựa vào tên model
+    local electricModels = {
+        [`teslax`] = true,
+        [`tezeract`] = true,
+        [`cyclone`] = true,
+        [`voltic`] = true,
+        [`raiden`] = true,
+        [`iwagen`] = true,
+        [`neon`] = true,
+        [`dilettante`] = true
+        -- Thêm các model xe điện custom nếu bạn có
+    }
+
+    local model = GetEntityModel(vehicle)
+    return electricModels[model] == true
+end
 
 function Functions.loadMinimap(state)
     DisplayRadar(state)
@@ -120,7 +139,7 @@ CreateThread(function()
             DisplayRadar(true)
 
             -- ✅ Chỉ set engine nếu là tài xế
-            if GetPedInVehicleSeat(veh, -1) == ped then
+            if GetPedInVehicleSeat(veh, -1) == ped and not IsElectricVehicle(veh) then
                 SetVehicleEngineOn(veh, fuel > 0.1, fuel <= 0.1, true)
             end
         else
@@ -141,7 +160,15 @@ CreateThread(function()
                 lastSpeed = speed
                 local percentSpeed = math.min(math.floor(speed), 100)
                 local fuel = Entity(veh).state.fuel or 0.0
-                SendNUIMessage({ action = "updateSpeed", speed = speed, speedBar = percentSpeed, fuel = fuel })
+                local showFuel = not IsElectricVehicle(veh)
+                local fuelValue = showFuel and fuel or -1
+                SendNUIMessage({
+                    action = "updateSpeed",
+                    speed = speed,
+                    speedBar = percentSpeed,
+                    fuel = fuelValue
+                })
+
             end
         end
     end
@@ -248,26 +275,4 @@ RegisterNetEvent("seatbelt:statusUpdate", function(state)
         action = "updateSeatbelt",
         status = seatbeltOn
     })
-end)
-
-CreateThread(function()
-    while true do
-        Wait(500)
-        local ped = PlayerPedId()
-        SetEntityInvincible(ped, false)
-        SetPedCanRagdoll(ped, true)
-        SetPedRagdollBlockingFlags(ped, 0)
-    end
-end)
-
-CreateThread(function()
-    while true do
-        Wait(1000)
-        local ped = PlayerPedId()
-        print("------- [PED STATUS DEBUG] -------")
-        print("Health:", GetEntityHealth(ped))
-        print("IsPedRagdoll:", IsPedRagdoll(ped))
-        print("CanPedRagdoll:", CanPedRagdoll(ped))
-        print("KnockedOffVehicle Flag 32:", GetPedConfigFlag(ped, 32, true))
-    end
 end)

@@ -204,11 +204,12 @@ ESX.RegisterServerCallback('tom_clothes:getRandomClothes', function(source, cb, 
                         label = info.label .. " ID " .. id,
                         description = Config.Descriptions[clothType] and Config.Descriptions[clothType][id] or ("Mẫu #" .. id),
                         price = math.random(250, 500),
-                        image = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png", gender, clothType, id, texture),
+                        image = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png?v=%d", gender, clothType, id, texture, 4),
                         drawable = entry.drawable,
                         texture = entry.texture or 0,
-                        slot = clothType -- dùng chính loại làm slot luôn
+                        slot = clothType
                     })
+
 
 
                     added = added + 1
@@ -288,6 +289,42 @@ AddEventHandler("tom_clothes:handleCheckout", function(cart)
         description = "Mua hàng thành công! Đã thêm vào túi đồ."
     })
 end)
+
+RegisterNetEvent("tom_clothes:saveClothes", function(jsonData)
+    local src = source
+    local xPlayer = ESX.GetPlayerFromId(src)
+    if not xPlayer then
+        print("[SERVER] ❌ Không tìm thấy xPlayer từ source:", src)
+        return
+    end
+
+    -- ✅ In toàn bộ identifier để kiểm tra
+    print("[DEBUG] GetPlayerIdentifiers:")
+    local identifier = xPlayer.getIdentifier()
+
+    if not identifier then
+        print("[SERVER] ❌ Không lấy được identifier từ xPlayer.")
+        return
+    end
+
+
+    -- ✅ Tiếp tục lưu đồ
+    print("[SERVER] 🔄 Đang lưu clothes cho:", identifier)
+    print("[SERVER] 📦 Dữ liệu gửi lên:", jsonData)
+
+    exports.oxmysql:update('UPDATE users SET clothes = ? WHERE identifier = ?', {
+        jsonData, identifier
+    }, function(affectedRows)
+        if affectedRows > 0 then
+            print("[SERVER] ✅ Lưu clothes thành công.")
+        else
+            print("[SERVER] ⚠️ Không có dòng nào bị ảnh hưởng. Có thể sai identifier hoặc cột 'clothes' không tồn tại.")
+        end
+    end)
+end)
+
+
+
 
 
 

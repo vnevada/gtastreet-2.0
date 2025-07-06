@@ -2,6 +2,24 @@ if not lib then return end
 
 local Inventory = {}
 
+local function table_matches(t1, t2)
+	local type1, type2 = type(t1), type(t2)
+	if type1 ~= type2 then return false end
+	if type1 ~= 'table' and type2 ~= 'table' then return t1 == t2 end
+
+	for k1,v1 in pairs(t1) do
+	   local v2 = t2[k1]
+	   if v2 == nil or not table_matches(v1,v2) then return false end
+	end
+
+	for k2,v2 in pairs(t2) do
+	   local v1 = t1[k2]
+	   if v1 == nil or not table_matches(v1,v2) then return false end
+	end
+
+	return true
+end
+
 ---@type table<any, OxInventory>
 local Inventories = {}
 
@@ -1108,7 +1126,7 @@ function Inventory.AddItem(inv, item, count, metadata, slot, cb)
 		local slotData = inv.items[slot]
 		slotMetadata, slotCount = Items.Metadata(inv.id, item, metadata and table.clone(metadata) or {}, count)
 
-		if not slotData or (item.stack and slotData.name == item.name and table.matches(slotData.metadata, slotMetadata)) then
+		if not slotData or (item.stack and slotData.name == item.name and table_matches(slotData.metadata, slotMetadata)) then
 			toSlot = slot
 		end
 	end
@@ -1120,7 +1138,7 @@ function Inventory.AddItem(inv, item, count, metadata, slot, cb)
 		for i = 1, inv.slots do
 			local slotData = items[i]
 
-			if item.stack and slotData ~= nil and slotData.name == item.name and table.matches(slotData.metadata, slotMetadata) then
+			if item.stack and slotData ~= nil and slotData.name == item.name and table_matches(slotData.metadata, slotMetadata) then
 				toSlot = i
 				break
 			elseif not item.stack and not slotData then
@@ -1269,7 +1287,7 @@ function Inventory.GetItemSlots(inv, item, metadata, strict)
 	local totalCount, slots, emptySlots = 0, {}, inv.slots
 
 	if strict == nil then strict = true end
-	local tablematch = strict and table.matches or table.contains
+	local tablematch = strict and table_matches or table.contains
 
 	for k, v in pairs(inv.items) do
 		emptySlots -= 1
@@ -1606,7 +1624,44 @@ local function dropItem(source, playerInventory, fromData, data)
 	end
 
 	if server.syncInventory then server.syncInventory(playerInventory) end
+	local fromInventory = exports.ox_inventory:GetInventory(playerInventory.id, true)
 
+	local fromDataLogs = ('\n\n[%s Inventory]\n'):format(playerInventory.label)
+	for i, v in pairs(fromInventory.items) do
+		fromDataLogs = ('%s[%s] %s (Item: %s - Count: %s)\n'):format(fromDataLogs, v.slot, v.label, v.name, v.count)
+		if v.metadata.durability then
+			local metadata = ''
+			if v.metadata.serial then metadata = ('%sSerial: %s '):format(metadata, v.metadata.serial) end
+			if v.metadata.ammo 	then metadata = ('%sAmmo: %s '):format(metadata, v.metadata.ammo) end
+			if v.metadata.registered then metadata = ('%sRegistered: %s '):format(metadata, v.metadata.registered) end
+			if v.metadata.durability then metadata = ('%sĐộ bền: %s '):format(metadata, v.metadata.durability) end
+
+			fromDataLogs = ('%s> %s\n\n'):format(fromDataLogs, metadata)
+		end
+	end
+	
+	local toInventory = exports.ox_inventory:GetInventory(dropId, false)
+	local toDataLog = ('\n\n[%s]\n'):format(dropId)
+	for i, v in pairs(toInventory.items) do
+		toDataLog = ('%s[%s] %s (Item: %s - Count: %s)\n'):format(toDataLog, v.slot, v.label, v.name, v.count)
+		if v.metadata.durability then
+			local metadata = ''
+			if v.metadata.serial then metadata = ('%sSerial: %s '):format(metadata, v.metadata.serial) end
+			if v.metadata.ammo 	then metadata = ('%sAmmo: %s '):format(metadata, v.metadata.ammo) end
+			if v.metadata.registered then metadata = ('%sRegistered: %s '):format(metadata, v.metadata.registered) end
+			if v.metadata.durability then metadata = ('%sĐộ bền: %s '):format(metadata, v.metadata.durability) end
+
+			toDataLog = ('%s> %s\n\n'):format(toDataLog, metadata)
+		end
+	end
+
+	local fromLabel = playerInventory.label
+	local toLabel	= dropId
+	local color 	= 10375233
+	local title 	= ('%s > %s - Create Drop Item (#1)'):format(fromLabel, toLabel)
+	local content 	= ('%s đã vứt **%s %s** xuống đất (%s)%s%s'):format(fromLabel, data.count, toData.name, toLabel, fromDataLogs, toDataLog)
+
+	TriggerEvent('AdminLog:server:InventoryLogs', color, title, content)
 	return true, {
 		weight = playerInventory.weight,
 		items = {
@@ -1721,7 +1776,7 @@ lib.callback.register('ox_inventory:swapItems', function(source, data)
 				count = data.count,
 			}
 
-			if toData and ((toData.name ~= fromData.name) or not toData.stack or (not table.matches(toData.metadata, fromData.metadata))) then
+			if toData and ((toData.name ~= fromData.name) or not toData.stack or (not table_matches(toData.metadata, fromData.metadata))) then
 				-- Swap items
 				local toWeight = not sameInventory and (toInventory.weight - toData.weight + fromData.weight) or 0
 				local fromWeight = not sameInventory and (fromInventory.weight + toData.weight - fromData.weight) or 0
@@ -1759,6 +1814,49 @@ lib.callback.register('ox_inventory:swapItems', function(source, data)
 						if server.loglevel > 0 then
 							lib.logger(playerInventory.owner, 'swapSlots', ('%sx %s transferred from "%s" to "%s" for %sx %s'):format(fromData.count, fromData.name, fromInventory.owner and fromInventory.label or fromInventory.id, toInventory.owner and toInventory.label or toInventory.id, toData.count, toData.name))
 						end
+						local fromInventoryData = exports.ox_inventory:GetInventory(fromInventory.id, false)
+
+						local fromDataLogs = ('\n\n[%s Inventory]\n'):format(fromInventory.label)
+						if fromInventoryData then
+							for i, v in pairs(fromInventoryData.items) do
+								fromDataLogs = ('%s%s (Item: %s - Count: %s)\n'):format(fromDataLogs, v.label, v.name, v.count)
+								if v.metadata.durability then
+									local metadata = ''
+									if v.metadata.serial then metadata = ('%sSerial: %s | '):format(metadata, v.metadata.serial) end
+									if v.metadata.ammo 	then metadata = ('%sAmmo: %s | '):format(metadata, v.metadata.ammo) end
+									if v.metadata.registered then metadata = ('%sRegistered: %s | '):format(metadata, v.metadata.registered) end
+									if v.metadata.durability then metadata = ('%sĐộ bền: %s | '):format(metadata, v.metadata.durability) end
+
+									fromDataLogs = ('%s> %s\n\n'):format(fromDataLogs, metadata)
+								end
+							end
+						end
+						
+						local toInventoryData = exports.ox_inventory:GetInventory(toInventory.id, false)
+						local toDataLogs = ('\n\n[%s]\n'):format(toInventory.id)
+						if toInventoryData then
+							for i, v in pairs(toInventoryData.items) do
+								toDataLogs = ('%s%s (Item: %s - Count: %s)\n'):format(toDataLogs, v.label, v.name, v.count)
+								if v.metadata.durability then
+									local metadata = ''
+									if v.metadata.serial then metadata = ('%sSerial: %s | '):format(metadata, v.metadata.serial) end
+									if v.metadata.ammo 	then metadata = ('%sAmmo: %s | '):format(metadata, v.metadata.ammo) end
+									if v.metadata.registered then metadata = ('%sRegistered: %s | '):format(metadata, v.metadata.registered) end
+									if v.metadata.durability then metadata = ('%sĐộ bền: %s | '):format(metadata, v.metadata.durability) end
+
+									toDataLogs = ('%s> %s\n'):format(toDataLogs, metadata)
+								end
+							end
+						end
+
+						local fromLabel = fromInventory.owner and fromInventory.label or fromInventory.id
+						local toLabel	= toInventory.owner and toInventory.label or toInventory.id
+						local color 	= 10375233
+						local title 	= ('%s > %s - Drop Item (2)'):format(fromLabel, toLabel)
+						local content 	= ('%s đã vứt **%s %s** xuống đất (%s)%s%s'):format(fromLabel, toData.count, toData.name, toLabel, fromDataLogs, toDataLogs)
+
+						TriggerEvent('AdminLog:server:InventoryLogs', color, title, content)
+
 					else return false, 'cannot_carry' end
 				else
 					if not TriggerEventHooks('swapItems', hookPayload) then return end
@@ -1766,7 +1864,7 @@ lib.callback.register('ox_inventory:swapItems', function(source, data)
 					toData, fromData = Inventory.SwapSlots(fromInventory, toInventory, data.fromSlot, data.toSlot)
 				end
 
-			elseif toData and toData.name == fromData.name and table.matches(toData.metadata, fromData.metadata) then
+			elseif toData and toData.name == fromData.name and table_matches(toData.metadata, fromData.metadata) then
 				-- Stack items
 				toData.count += data.count
 				fromData.count -= data.count
@@ -1802,6 +1900,48 @@ lib.callback.register('ox_inventory:swapItems', function(source, data)
 						if server.loglevel > 0 then
 							lib.logger(playerInventory.owner, 'swapSlots', ('%sx %s transferred from "%s" to "%s"'):format(data.count, fromData.name, fromInventory.owner and fromInventory.label or fromInventory.id, toInventory.owner and toInventory.label or toInventory.id))
 						end
+												local fromInventoryData = exports.ox_inventory:GetInventory(fromInventory.id, false)
+
+						local fromDataLogs = ('\n\n[%s Inventory]\n'):format(fromInventory.label)
+						if fromInventoryData then
+							for i, v in pairs(fromInventoryData.items) do
+								fromDataLogs = ('%s%s (Item: %s - Count: %s)\n'):format(fromDataLogs, v.label, v.name, v.count)
+								if v.metadata.durability then
+									local metadata = ''
+									if v.metadata.serial then metadata = ('%sSerial: %s | '):format(metadata, v.metadata.serial) end
+									if v.metadata.ammo 	then metadata = ('%sAmmo: %s | '):format(metadata, v.metadata.ammo) end
+									if v.metadata.registered then metadata = ('%sRegistered: %s | '):format(metadata, v.metadata.registered) end
+									if v.metadata.durability then metadata = ('%sĐộ bền: %s | '):format(metadata, v.metadata.durability) end
+
+									fromDataLogs = ('%s> %s\n\n'):format(fromDataLogs, metadata)
+								end
+							end
+						end
+						
+						local toInventoryData = exports.ox_inventory:GetInventory(toInventory.id, false)
+						local toDataLogs = ('\n\n[%s]\n'):format(toInventory.id)
+						if toInventoryData then
+							for i, v in pairs(toInventoryData.items) do
+								toDataLogs = ('%s%s (Item: %s - Count: %s)\n'):format(toDataLogs, v.label, v.name, v.count)
+								if v.metadata.durability then
+									local metadata = ''
+									if v.metadata.serial then metadata = ('%sSerial: %s | '):format(metadata, v.metadata.serial) end
+									if v.metadata.ammo 	then metadata = ('%sAmmo: %s | '):format(metadata, v.metadata.ammo) end
+									if v.metadata.registered then metadata = ('%sRegistered: %s | '):format(metadata, v.metadata.registered) end
+									if v.metadata.durability then metadata = ('%sĐộ bền: %s | '):format(metadata, v.metadata.durability) end
+
+									toDataLogs = ('%s> %s\n'):format(toDataLogs, metadata)
+								end
+							end
+						end
+
+						local fromLabel = fromInventory.owner and fromInventory.label or fromInventory.id
+						local toLabel	= toInventory.owner and toInventory.label or toInventory.id
+						local color 	= 10375233
+						local title 	= ('%s > %s - Drop Item (#3)'):format(fromLabel, toLabel)
+						local content 	= ('%s đã vứt **%s %s** xuống đất (%s)%s%s'):format(fromLabel, data.count, fromData.name, toLabel, fromDataLogs, toDataLogs)
+
+						TriggerEvent('AdminLog:server:InventoryLogs', color, title, content)
 					end
 
 					fromData.weight = fromSlotWeight
@@ -1852,6 +1992,49 @@ lib.callback.register('ox_inventory:swapItems', function(source, data)
 						if server.loglevel > 0 then
 							lib.logger(playerInventory.owner, 'swapSlots', ('%sx %s transferred from "%s" to "%s"'):format(data.count, fromData.name, fromInventory.owner and fromInventory.label or fromInventory.id, toInventory.owner and toInventory.label or toInventory.id))
 						end
+												local fromInv = exports.ox_inventory:GetInventory(fromInventory.id, true)
+						local fromDataLogs = ('\n\n[%s Inventory]\n'):format(fromInventory.label)
+						if fromInv then
+							for i, v in pairs(fromInv.items) do
+								fromDataLogs = ('%s[%s] %s (Item: %s - Count: %s)\n'):format(fromDataLogs, v.slot, v.label, v.name, v.count)
+								if v.metadata.durability then
+									local metadata = ''
+									if v.metadata.serial then metadata = ('%sSerial: %s | '):format(metadata, v.metadata.serial) end
+									if v.metadata.ammo 	then metadata = ('%sAmmo: %s | '):format(metadata, v.metadata.ammo) end
+									if v.metadata.registered then metadata = ('%sRegistered: %s | '):format(metadata, v.metadata.registered) end
+									if v.metadata.durability then metadata = ('%sĐộ bền: %s | '):format(metadata, v.metadata.durability) end
+
+									fromDataLogs = ('%s> %s\n\n'):format(fromDataLogs, metadata)
+								end
+							end
+						else
+							fromDataLogs = ('%sEmpty'):format(fromDataLogs)
+						end
+
+						local toInventoryData = exports.ox_inventory:GetInventory(toInventory.id, false)
+						local toDataLogs = ('\n\n[%s Inventory]\n'):format(toInventory.label)
+						for i, v in pairs(toInventoryData.items) do
+							toDataLogs = ('%s[%s] %s (Item: %s - Count: %s)\n'):format(toDataLogs, v.slot, v.label, v.name, v.count)
+							if v.metadata.durability then
+								local metadata = ''
+								if v.metadata.serial then metadata = ('%sSerial: %s | '):format(metadata, v.metadata.serial) end
+								if v.metadata.ammo 	then metadata = ('%sAmmo: %s | '):format(metadata, v.metadata.ammo) end
+								if v.metadata.registered then metadata = ('%sRegistered: %s | '):format(metadata, v.metadata.registered) end
+								if v.metadata.durability then metadata = ('%sĐộ bền: %s | '):format(metadata, v.metadata.durability) end
+
+								toDataLogs = ('%s> %s\n'):format(toDataLogs, metadata)
+							end
+						end
+
+						local fromLabel = fromInventory.label
+						local toLabel	= toInventory.label
+						local color 	= 16763661
+						local title 	= ('%s > %s - Swap Item'):format(fromLabel, toLabel)
+						local content 	= ('%s đã chuyển **%s %s** sang (%s)\n\n\
+										    -------- TÚI ĐỒ TRƯỚC KHI SWAP --------\
+											%s%s'):format(fromLabel, data.count, fromData.name, toLabel, fromDataLogs, toDataLogs)
+
+						TriggerEvent('AdminLog:server:InventoryLogs', color, title, content)
 					end
 
 					fromData.count -= data.count
@@ -2137,7 +2320,7 @@ function Inventory.GetSlotForItem(inv, itemName, metadata)
 	for i = 1, inventory.slots do
 		local slotData = items[i]
 
-		if item.stack and slotData and slotData.name == item.name and table.matches(slotData.metadata, metadata) then
+		if item.stack and slotData and slotData.name == item.name and table_matches(slotData.metadata, metadata) then
 			return i
 		elseif not item.stack and not slotData and not emptySlot then
 			emptySlot = i
@@ -2161,7 +2344,7 @@ function Inventory.GetSlotWithItem(inv, itemName, metadata, strict)
 	if not inventory or not item then return end
 
 	metadata = assertMetadata(metadata)
-	local tablematch = strict and table.matches or table.contains
+	local tablematch = strict and table_matches or table.contains
 
 	for _, slotData in pairs(inventory.items) do
 		if slotData and slotData.name == item.name and (not metadata or tablematch(slotData.metadata, metadata)) then
@@ -2199,7 +2382,7 @@ function Inventory.GetSlotsWithItem(inv, itemName, metadata, strict)
 	metadata = assertMetadata(metadata)
 	local response = {}
 	local n = 0
-	local tablematch = strict and table.matches or table.contains
+	local tablematch = strict and table_matches or table.contains
 
 	for _, slotData in pairs(inventory.items) do
 		if slotData and slotData.name == item.name and (not metadata or tablematch(slotData.metadata, metadata)) then
@@ -2248,7 +2431,7 @@ function Inventory.GetItemCount(inv, itemName, metadata, strict)
 
 	metadata = assertMetadata(metadata)
 	local count = 0
-	local tablematch = strict and table.matches or table.contains
+	local tablematch = strict and table_matches or table.contains
 
 	for _, slotData in pairs(inventory.items) do
 		if slotData and slotData.name == item.name and (not metadata or tablematch(slotData.metadata, metadata)) then
@@ -2464,7 +2647,46 @@ local function giveItem(playerId, slot, target, count)
 					if server.loglevel > 0 then
 						lib.logger(fromInventory.owner, 'giveItem', ('"%s" gave %sx %s to "%s"'):format(fromInventory.label, count, data.name, toInventory.label))
 					end
+					local fromInventoryData = exports.ox_inventory:GetInventory(fromInventory.id, true)
 
+					local fromDataLogs = ('\n\n[%s Inventory]\n'):format(fromInventory.label)
+					for i, v in pairs(fromInventoryData.items) do
+						fromDataLogs = ('%s[%s] %s (Item: %s - Count: %s)\n'):format(fromDataLogs, v.slot, v.label, v.name, v.count)
+						if v.metadata.durability then
+							local metadata = ''
+							if v.metadata.serial then metadata = ('%sSerial: %s '):format(metadata, v.metadata.serial) end
+							if v.metadata.ammo 	then metadata = ('%sAmmo: %s '):format(metadata, v.metadata.ammo) end
+							if v.metadata.registered then metadata = ('%sRegistered: %s '):format(metadata, v.metadata.registered) end
+							if v.metadata.durability then metadata = ('%sĐộ bền: %s '):format(metadata, v.metadata.durability) end
+
+							fromDataLogs = ('%s> %s\n\n'):format(fromDataLogs, metadata)
+						end
+					end
+
+					local toInventoryData = exports.ox_inventory:GetInventory(toInventory.id, false)
+					local toDataLogs = ('\n\n[%s Inventory]\n'):format(toInventory.label)
+					for i, v in pairs(toInventoryData.items) do
+						toDataLogs = ('%s[%s] %s (Item: %s - Count: %s)\n'):format(toDataLogs, v.slot, v.label, v.name, v.count)
+						if v.metadata.durability then
+							local metadata = ''
+							if v.metadata.serial then metadata = ('%sSerial: %s '):format(metadata, v.metadata.serial) end
+							if v.metadata.ammo 	then metadata = ('%sAmmo: %s '):format(metadata, v.metadata.ammo) end
+							if v.metadata.registered then metadata = ('%sRegistered: %s '):format(metadata, v.metadata.registered) end
+							if v.metadata.durability then metadata = ('%sĐộ bền: %s '):format(metadata, v.metadata.durability) end
+
+							toDataLogs = ('%s> %s\n'):format(toDataLogs, metadata)
+						end
+					end
+
+					local fromLabel = fromInventory.label
+					local toLabel	= toInventory.label
+					local color 	= 16763661
+					local title 	= ('%s > %s - Đưa vật phẩm'):format(fromLabel, toLabel)
+					local content 	= ('%s đã chuyển **%s %s** sang (%s)\n\n\
+										-------- TÚI ĐỒ SAU KHI GIVE --------\
+										%s%s'):format(fromLabel, count, data.name, toLabel, fromDataLogs, toDataLogs)
+
+					TriggerEvent('AdminLog:server:InventoryLogs', color, title, content)
 					return
 				end
 			end

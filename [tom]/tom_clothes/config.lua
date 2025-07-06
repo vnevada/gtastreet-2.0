@@ -103,50 +103,17 @@ Config.Jackets = {
     [7] = {
         female = { { drawable = 7, texture = 0 } }
     },
-    [8] = {
-        female = { { drawable = 8, texture = 0 } }
-    },
     [9] = {
         female = { { drawable = 9, texture = 0 } }
     },
-    [10] = {
-        female = { { drawable = 10, texture = 0 } }
-    },
     [11] = {
-        female = {
-            { drawable = 11, texture = 0 },
-            { drawable = 11, texture = 26 }
-        }
+        female = { { drawable = 11, texture = 0 } }
     },
     [13] = {
         female = { { drawable = 13, texture = 0 } }
     },
-    [14] = {
-        female = { { drawable = 14, texture = 0 } }
-    },
-    [15] = {
-        female = { { drawable = 15, texture = 0 } }
-    },
-    [16] = {
-        female = { { drawable = 16, texture = 0 } }
-    },
-    [17] = {
-        female = { { drawable = 17, texture = 0 } }
-    },
-    [18] = {
-        female = { { drawable = 18, texture = 0 } }
-    },
-    [19] = {
-        female = { { drawable = 19, texture = 0 } }
-    },
-    [20] = {
-        female = { { drawable = 20, texture = 0 } }
-    },
-    [24] = {
-        female = { { drawable = 24, texture = 0 } }
-    },
-    [25] = {
-        female = { { drawable = 25, texture = 0 } }
+    [63] = {
+        female = { { drawable = 63, texture = 0 } }
     },
     [72] = {
         male = { { drawable = 72, texture = 0 } }
@@ -163,10 +130,14 @@ Config.Jackets = {
     [157] = {
         male = { { drawable = 157, texture = 0 } }
     },
+    [164] = {
+        female = { { drawable = 164, texture = 0 } }
+    },
     [167] = {
         male = { { drawable = 167, texture = 0 } }
     }
 }
+
 
 
 Config.Pants = {
@@ -185,12 +156,6 @@ Config.Pants = {
         male   = { { drawable = 3, texture = 0 } },
         female = { { drawable = 3, texture = 0 } }
     },
-    [4] = {
-        female = { { drawable = 4, texture = 0 } }
-    },
-    [5] = {
-        male = { { drawable = 5, texture = 0 } }
-    },
     [6] = {
         male   = { { drawable = 6, texture = 0 } },
         female = { { drawable = 6, texture = 0 } }
@@ -198,14 +163,8 @@ Config.Pants = {
     [7] = {
         female = { { drawable = 7, texture = 0 } }
     },
-    [8] = {
-        female = { { drawable = 8, texture = 0 } }
-    },
     [9] = {
         female = { { drawable = 9, texture = 0 } }
-    },
-    [10] = {
-        female = { { drawable = 10, texture = 0 } }
     },
     [11] = {
         female = { { drawable = 11, texture = 0 } }
@@ -213,29 +172,8 @@ Config.Pants = {
     [12] = {
         female = { { drawable = 12, texture = 0 } }
     },
-    [14] = {
-        female = { { drawable = 14, texture = 0 } }
-    },
-    [15] = {
-        female = { { drawable = 15, texture = 0 } }
-    },
     [16] = {
         female = { { drawable = 16, texture = 0 } }
-    },
-    [17] = {
-        female = { { drawable = 17, texture = 0 } }
-    },
-    [18] = {
-        female = { { drawable = 18, texture = 0 } }
-    },
-    [19] = {
-        female = { { drawable = 19, texture = 0 } }
-    },
-    [20] = {
-        female = { { drawable = 20, texture = 0 } }
-    },
-    [21] = {
-        female = { { drawable = 21, texture = 0 } }
     },
     [25] = {
         male = { { drawable = 25, texture = 0 } }
@@ -256,10 +194,8 @@ Config.Pants = {
 
 
 
+
 Config.Shoes = {
-    [0] = {
-        female = { { drawable = 0, texture = 0 } }
-    },
     [1] = {
         male   = { { drawable = 1, texture = 0 } },
         female = { { drawable = 1, texture = 0 } }
@@ -276,8 +212,7 @@ Config.Shoes = {
         female = { { drawable = 4, texture = 0 } }
     },
     [5] = {
-        male   = { { drawable = 5, texture = 0 } },
-        female = { { drawable = 5, texture = 0 } }
+        male   = { { drawable = 5, texture = 0 } }
     },
     [6] = {
         female = { { drawable = 6, texture = 0 } }
@@ -285,41 +220,17 @@ Config.Shoes = {
     [7] = {
         female = { { drawable = 7, texture = 0 } }
     },
-    [8] = {
-        female = { { drawable = 8, texture = 0 } }
-    },
-    [9] = {
-        female = { { drawable = 9, texture = 0 } }
-    },
     [10] = {
         female = { { drawable = 10, texture = 0 } }
     },
     [11] = {
         female = { { drawable = 11, texture = 0 } }
     },
-    [13] = {
-        female = { { drawable = 13, texture = 0 } }
-    },
     [14] = {
         female = { { drawable = 14, texture = 0 } }
     },
     [15] = {
         female = { { drawable = 15, texture = 0 } }
-    },
-    [16] = {
-        female = { { drawable = 16, texture = 0 } }
-    },
-    [17] = {
-        female = { { drawable = 17, texture = 0 } }
-    },
-    [18] = {
-        female = { { drawable = 18, texture = 0 } }
-    },
-    [19] = {
-        female = { { drawable = 19, texture = 0 } }
-    },
-    [20] = {
-        female = { { drawable = 20, texture = 0 } }
     },
     [21] = {
         male = { { drawable = 21, texture = 0 } }
@@ -343,10 +254,8 @@ Config.Shoes = {
 
 
 
+
 Config.Hats = {
-    [0] = {
-        female = { { drawable = 0, texture = 0 } } -- earmuff
-    },
     [2] = {
         male = { { drawable = 2, texture = 0 } }
     },
@@ -358,34 +267,15 @@ Config.Hats = {
         male = { { drawable = 5, texture = 0 } },
         female = { { drawable = 5, texture = 0 } }
     },
-    [6] = {
-        female = { { drawable = 6, texture = 0 } }
-    },
     [7] = {
         female = { { drawable = 7, texture = 0 } }
     },
-    [9] = {
-        female = { { drawable = 9, texture = 0 } }
-    },
     [12] = {
-        male = { { drawable = 12, texture = 0 } },
-        female = { { drawable = 12, texture = 0 } }
-    },
-    [13] = {
-        female = { { drawable = 13, texture = 0 } }
+        male = { { drawable = 12, texture = 0 } }
     },
     [14] = {
         male = { { drawable = 14, texture = 0 } },
         female = { { drawable = 14, texture = 0 } }
-    },
-    [15] = {
-        female = { { drawable = 15, texture = 0 } }
-    },
-    [16] = {
-        female = { { drawable = 16, texture = 0 } }
-    },
-    [20] = {
-        female = { { drawable = 20, texture = 0 } }
     },
     [21] = {
         female = { { drawable = 21, texture = 0 } }
@@ -393,37 +283,20 @@ Config.Hats = {
     [22] = {
         female = { { drawable = 22, texture = 0 } }
     },
-    [23] = {
-        female = { { drawable = 23, texture = 0 } }
+    [54] = {
+        female = { { drawable = 54, texture = 0 } }
     },
-    [25] = {
-        male = { { drawable = 25, texture = 0 } }
+    [81] = {
+        female = { { drawable = 81, texture = 0 } }
     },
-    [26] = {
-        female = { { drawable = 26, texture = 0 } }
+    [135] = {
+        female = { { drawable = 135, texture = 0 } }
     },
-    [27] = {
-        female = { { drawable = 27, texture = 0 } }
-    },
-    [28] = {
-        female = { { drawable = 28, texture = 0 } }
-    },
-    [29] = {
-        female = { { drawable = 29, texture = 0 } }
-    },
-    [36] = {
-        female = { { drawable = 36, texture = 0 } }
-    },
-    [50] = {
-        male = { { drawable = 50, texture = 0 } }
-    },
-    [55] = {
-        male = { { drawable = 55, texture = 0 } }
-    },
-    [96] = {
-        male = { { drawable = 96, texture = 0 } }
+    [155] = {
+        female = { { drawable = 155, texture = 0 } }
     }
 }
+
 
 
 
@@ -448,18 +321,38 @@ Config.Chains = {
 }
 
 Config.Watches = {
-    [3]  = { male = { { drawable = 3, texture = 0 } } },
-    [4]  = { male = { { drawable = 4, texture = 0 } } },
+    [2]  = { female = { { drawable = 2, texture = 0 } } },
+    [3]  = {
+        male = { { drawable = 3, texture = 0 } },
+        female = { { drawable = 3, texture = 0 } }
+    },
+    [4]  = {
+        male = { { drawable = 4, texture = 0 } },
+        female = { { drawable = 4, texture = 0 } }
+    },
+    [5]  = { female = { { drawable = 5, texture = 0 } } },
     [6]  = { male = { { drawable = 6, texture = 0 } } },
-    [9]  = { female = { { drawable = 19, texture = 0 } } }, -- bạn từng khai báo
-    [10] = { male = { { drawable = 10, texture = 0 } }, female = { { drawable = 20, texture = 0 } } }, -- bạn từng khai báo
-    [19] = { male = { { drawable = 19, texture = 0 } } },
-    [20] = { male = { { drawable = 20, texture = 0 } } },
+    [7]  = { female = { { drawable = 7, texture = 0 } } },
+    [10] = {
+        male = { { drawable = 10, texture = 0 } }
+    },
+    [19] = {
+        male = { { drawable = 19, texture = 0 } },
+        female = { { drawable = 19, texture = 0 } }
+    },
+    [20] = {
+        male = { { drawable = 20, texture = 0 } },
+        female = { { drawable = 20, texture = 0 } }
+    },
+    [21] = { female = { { drawable = 21, texture = 0 } } },
+    [22] = { female = { { drawable = 22, texture = 0 } } },
+    [23] = { female = { { drawable = 23, texture = 0 } } },
     [30] = { male = { { drawable = 30, texture = 0 } } },
     [31] = { male = { { drawable = 31, texture = 0 } } },
     [32] = { male = { { drawable = 32, texture = 0 } } },
     [33] = { male = { { drawable = 33, texture = 0 } } }
 }
+
 
 
 
@@ -605,8 +498,8 @@ end
 function GetJacketDrawable(id)
     local gender = GetGender()
     local jacket = Config.Jackets[id]
-    if jacket and jacket[gender] then
-        return jacket[gender].drawable, jacket[gender].texture
+    if jacket and jacket[gender] and jacket[gender][1] then
+        return jacket[gender][1].drawable, jacket[gender][1].texture
     end
     return 15, 0 -- fallback
 end
@@ -614,8 +507,8 @@ end
 function GetPantsDrawable(id)
     local gender = GetGender()
     local pants = Config.Pants[id]
-    if pants and pants[gender] then
-        return pants[gender].drawable, pants[gender].texture
+    if pants and pants[gender] and pants[gender][1] then
+        return pants[gender][1].drawable, pants[gender][1].texture
     end
     return 21, 0
 end
@@ -623,8 +516,8 @@ end
 function GetShoesDrawable(id)
     local gender = GetGender()
     local shoes = Config.Shoes[id]
-    if shoes and shoes[gender] then
-        return shoes[gender].drawable, shoes[gender].texture
+    if shoes and shoes[gender] and shoes[gender][1] then
+        return shoes[gender][1].drawable, shoes[gender][1].texture
     end
     return 34, 0
 end
@@ -632,8 +525,8 @@ end
 function GetHatDrawable(id)
     local gender = GetGender()
     local hat = Config.Hats[id]
-    if hat and hat[gender] then
-        return hat[gender].drawable, hat[gender].texture
+    if hat and hat[gender] and hat[gender][1] then
+        return hat[gender][1].drawable, hat[gender][1].texture
     end
     return -1, 0
 end
@@ -709,4 +602,5 @@ function GetMaskDrawable(id)
     end
     return -1, 0
 end
+
 
