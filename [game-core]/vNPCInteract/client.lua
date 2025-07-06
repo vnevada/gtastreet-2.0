@@ -238,7 +238,7 @@ end
 CreateThread(function()
     local lastTick = GetGameTimer()
     while true do
-        local Sleep = 10000
+        Wait(0)
         local now = GetGameTimer()
         local dt = now - lastTick
         lastTick = now
@@ -264,19 +264,20 @@ CreateThread(function()
         -- VẼ 3D TEXT VÀ TƯƠNG TÁC
         for _, npc in ipairs(spawnedNpcs) do
             if npc.ped and DoesEntityExist(npc.ped) then
-                Sleep = 5000
                 local playerPed = PlayerPedId()
-                local pCoords = GetEntityCoords(playerPed)
-                local nCoords = GetEntityCoords(npc.ped)
+                local pCoords   = GetEntityCoords(playerPed)
+                local nCoords   = GetEntityCoords(npc.ped)
 
+                -- Hiển thị [E] Talk khi gần và NPC không đang nói
                 if #(pCoords - nCoords) < 5.0 and not npc.isTalking then
                     Draw3DText(nCoords.x, nCoords.y, nCoords.z + 0.9, "[~g~E~s~] Talk")
                 end
 
+                -- Bắt phím E tương tác khi gần và NPC không đang nói
                 if #(pCoords - nCoords) < 2.0 
                    and IsControlJustReleased(0, 38) 
                    and not npc.isTalking then
-                    npc.isTalking = true
+
                     if npc.name == 'Nurse Nancy' then
                         if not exports.vTutorial:CheckPlayerTask('kd7') then
                             exports.vTutorial:SetPlayerTask('kd7', true)
@@ -284,10 +285,14 @@ CreateThread(function()
                         end
                     end
 
-                    local subtitleLen = #npc.subtitle or 0
-                    local speed = npc.subtitleSpeed or 30
-                    local duration = math.floor((subtitleLen / speed) * 1000 + 1000)
+                    npc.isTalking = true  -- Đánh dấu đang nói
 
+                    -- Tính thời gian hiển thị subtitle
+                    local subtitleText = npc.subtitle or ""
+                    local speed        = npc.subtitleSpeed or 30
+                    local duration     = math.floor((#subtitleText / speed) * 1000 + 1000)
+
+                    -- Phát scenario hoặc animation
                     if npc.scenario then
                         TaskStartScenarioInPlace(npc.ped, npc.scenario, 0, true)
                     elseif npc.animDict and npc.animName then
@@ -296,39 +301,41 @@ CreateThread(function()
                         TaskPlayAnim(npc.ped, npc.animDict, npc.animName, 8.0, -8.0, -1, 1, 0, false, false, false)
                     end
 
-                    -- Làm miệng NPC như đang nói
+                    -- Facial animation để NPC “mở miệng”
                     PlayFacialAnim(npc.ped, "mic_chatter", "facials@gen_male@variations@normal")
 
-                    if xSound:soundExists(soundId) then
-                        xSound:Destroy(soundId)
+                    -- Xử lý âm thanh
+                    local soundId = "npc_" .. tostring(nCoords)
+                    if exports.xsound and exports.xsound:soundExists(soundId) then
+                        exports.xsound:Destroy(soundId)
                     end
+                    exports.xsound:PlayUrlPos(soundId, npc.soundUrl, 0.5, nCoords)
+                    exports.xsound:Distance(soundId, 15.0)
 
-                    xSound:PlayUrlPos(soundId, npc.soundUrl, 0.5, nCoords)
-                    xSound:Distance(soundId, 15.0)
-
+                    -- Hiển thị subtitle qua NUI
                     SendNUIMessage({
                         action = "showSubtitle",
-                        text = ("%s: %s"):format(npc.name or "NPC", npc.subtitle),
-                        speed = npc.subtitleSpeed or 30,
-                        hold = subtitleHold
+                        text   = ("%s: %s"):format(npc.name or "NPC", subtitleText),
+                        speed  = speed,
+                        hold   = duration
                     })
 
                     if npc.action and npcActions[npc.action] then
                         npcActions[npc.action]() -- gọi hàm tương ứng đã đăng ký
                     end
 
+                    -- Thread con để reset sau khi xong
                     CreateThread(function()
                         Wait(duration)
                         ClearPedTasks(npc.ped)
                         ClearFacialIdleAnimOverride(npc.ped)
                         SendNUIMessage({ action = "hideSubtitle" })
-                        npc.isTalking = false
+                        npc.isTalking = false  -- Cho phép tương tác lại
                     end)
-                    
-                    exports.vTutorial:StartTutorial()
+
+                    -- exports.vTutorial:StartTutorial()
                 end
             end
         end
-        Wait(Sleep)
     end
 end)

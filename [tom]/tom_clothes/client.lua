@@ -672,14 +672,14 @@ CreateThread(function()
 
     -- Shop Nam
     pcall(function()
-        exports.tom_npc:RegisterNpcAction("shop_clothing_male", function()
+        exports.vNPCInteract:RegisterNpcAction("shop_clothing_male", function()
             openSellClothesUI("male")
         end)
     end)
 
     -- Shop Nữ
     pcall(function()
-        exports.tom_npc:RegisterNpcAction("shop_clothing_female", function()
+        exports.vNPCInteract:RegisterNpcAction("shop_clothing_female", function()
             openSellClothesUI("female")
         end)
     end)
