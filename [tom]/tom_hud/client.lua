@@ -1,5 +1,5 @@
 -- ✅ Tối ưu và sửa lỗi bởi ChatGPT
-
+-- Test
 ESX = exports["es_extended"]:getSharedObject()
 
 local isHudVisible = true
