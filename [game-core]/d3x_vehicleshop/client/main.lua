@@ -1,3 +1,6 @@
+local v = exports.core_function
+
+
 local Keys = {
   ["ESC"] = 322, ["F1"] = 288, ["F2"] = 289, ["F3"] = 170, ["F5"] = 166, ["F6"] = 167, ["F7"] = 168, ["F8"] = 169, ["F9"] = 56, ["F10"] = 57,
   ["~"] = 243, ["1"] = 157, ["2"] = 158, ["3"] = 160, ["4"] = 164, ["5"] = 165, ["6"] = 159, ["7"] = 161, ["8"] = 162, ["9"] = 163, ["-"] = 84, ["="] = 83, ["BACKSPACE"] = 177,
@@ -84,7 +87,7 @@ function OpenVehicleShopUI()
 	TriggerServerEvent("d3x_vehicleshop:SetPreviewBucket")
     Wait(200)
 	LocalPlayer.state:set("ToggleKeybind", 0, true)
-	exports.vKeybind:HideKeybind()
+	-- exports.vKeybind:HideKeybind()
     SetNuiFocus(true, true)
 
     local camCoords = vector3(-46.61, -1102.71, 26.84)
@@ -271,7 +274,6 @@ RegisterNUICallback('BuyVehicle', function(data, cb)
 	local model = data.model
 	local playerPed = PlayerPedId()
 	local playerId = GetPlayerServerId(PlayerId())
-	local v = exports.core_function
 	IsInShopMenu = false
 
 	print("[DEBUG] BuyVehicle callback bắt đầu")
@@ -289,10 +291,11 @@ RegisterNUICallback('BuyVehicle', function(data, cb)
 
 	if v:GetPlayerCash(playerId) < data.price then
 	print("[DEBUG] Người chơi không đủ tiền, có:", v:GetPlayerCash(playerId), "cần:", data.price)
-	v:SendErrorMessage(playerId, ('Bạn ~r~không có đủ tiền~w~ để mua phương tiện ~r~%s~w~.'):format(model))
-	cb({ success = false, message = "❌ Bạn không có đủ tiền để mua xe!" }) -- ✅ THÊM
-	return
-end
+    
+        v:SendErrorMessage(playerId, ('Bạn ~r~không có đủ tiền~w~ để mua phương tiện ~r~%s~w~.'):format(model))
+        cb({ success = false, message = "❌ Bạn không có đủ tiền để mua xe!" }) -- ✅ THÊM
+        return
+    end
 
 
 	ESX.TriggerServerCallback('d3x_vehicleshop:buyVehicle', function(cb)
@@ -302,6 +305,11 @@ end
 			if data.model ~= 'bmx' then
 				TriggerServerEvent('VehicleControl:server:SetPlayerKeys', playerId, cb.plate)
 			end
+
+            if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd5') then
+                exports.vTutorial:SetPlayerTask('kd5', true)
+                exports.vTutorial:StartTutorial()
+            end
 
 			v:FinePlayerCash(playerId, data.price)
 			v:SendClientMessage(playerId, 255, 255, 255, ('~y~[Vehicle Buy]~w~ Bạn đã mua phương tiện ~y~%s~w~ với giá ~g~$%s~w~, hãy ~y~/v list~w~ để lấy phương tiện.'):format(model, format_int(data.price)))

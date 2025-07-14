@@ -626,7 +626,7 @@ function RemoveVehicle(vehiclePlate, vehicleName, garage)
             return vfunc:SendErrorMessage(playerId, 'Bạn ~r~không ở gần vị trí~w~ phương tiện bạn đang đậu.')
         end
 
-        if not exports.vTutorial:CheckPlayerTask('kd6') then
+        if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd6') then
             exports.vTutorial:SetPlayerTask('kd6', true)
             exports.vTutorial:StartTutorial()
         end

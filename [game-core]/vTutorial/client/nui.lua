@@ -61,7 +61,7 @@ RegisterNUICallback('uiReady', function(data, cb)
 end)
 
 -- Lệnh để mở/đóng UI (ví dụ)
-RegisterCommand('openroadmap', function(source, args)
+RegisterCommand('tutorial', function(source, args)
     local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
     -- SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
     SendNUIMessage({
@@ -81,26 +81,26 @@ function ShowPlayerTask()
     })
     sendRoadmapDataToNUI()
 
-    ControlNUI()
+    -- ControlNUI()
 end
 
 RegisterNUICallback("altPressed", function(data, cb)
     Wait(500)
     SetNuiFocus(false, false)
     Wait(500)
-    ControlNUI()
+    -- ControlNUI()
     cb({})
 end)
 
-function ControlNUI()
-    while not IsNuiFocused() do
-        Wait(10)
-        if IsControlPressed(0, 19) then -- 19 = LEFT ALT
-            print('a')
-            SetNuiFocus(true, true)
-        end
-    end
-end
+-- function ControlNUI()
+--     while not IsNuiFocused() do
+--         Wait(10)
+--         if IsControlPressed(0, 19) then -- 19 = LEFT ALT
+--             print('a')
+--             SetNuiFocus(true, true)
+--         end
+--     end
+-- end
 
 function CheckPlayerTask(taskid) -- CheckPlayerTask('nc5')
     local results = lib.callback.await('vTutorial:callback:CheckPlayerTask', source, taskid)

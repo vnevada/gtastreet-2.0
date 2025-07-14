@@ -274,7 +274,7 @@ body {
 
 /* Scrollable Wrapper for Task Categories */
 #task-categories-wrapper {
-    max-height: 300px; /* Maximum height before scrolling occurs */
+    max-height: 450px; /* Maximum height before scrolling occurs */
     overflow-y: auto; /* Enable vertical scrolling */
     padding-right: 10px; /* Padding to prevent scrollbar from sticking to the edge */
 

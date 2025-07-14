@@ -552,6 +552,11 @@ function Client.SetPlayerCompleted()
     ClearVariable()
     TriggerEvent('VehicleControl:client:RemoveKey', 'DRVT' .. playerId)
     TriggerServerEvent('DrivingTest:server:ClearVehicle', playerId)
+
+    if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd4') then
+        exports.vTutorial:SetPlayerTask('kd4', true)
+        exports.vTutorial:StartTutorial()
+    end
 end
 
 CreateThread(function()

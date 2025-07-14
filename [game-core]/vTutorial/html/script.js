@@ -202,15 +202,15 @@ document.addEventListener('DOMContentLoaded', () => {
     renderRoadmap();
 });
 
-window.addEventListener('keydown', function (event) {
-    if (event.code === 'AltLeft') {
-        // Gửi message về Lua
-        fetch(`https://${GetParentResourceName()}/altPressed`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({})
-        });
-    }
-});
+// window.addEventListener('keydown', function (event) {
+//     if (event.code === 'AltLeft') {
+//         // Gửi message về Lua
+//         fetch(`https://${GetParentResourceName()}/altPressed`, {
+//             method: 'POST',
+//             headers: {
+//                 'Content-Type': 'application/json'
+//             },
+//             body: JSON.stringify({})
+//         });
+//     }
+// });

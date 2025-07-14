@@ -73,7 +73,7 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
     
 
     local license = string.gsub(tostring(GetPlayerIdentifierByType(source, 'license')), 'license:', '')
-
+    print(tostring(HexToDecimal(value)))
     if HexToDecimal(value) and type(HexToDecimal(value)) == 'number' then
         local GetData = MySQL.query.await('SELECT * FROM users WHERE steamid = ?', {tostring(HexToDecimal(value))})
         
@@ -133,7 +133,7 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                 }
             end
         end
-
+        print(json.encode(CharData))
         return CharData
     end
 end)

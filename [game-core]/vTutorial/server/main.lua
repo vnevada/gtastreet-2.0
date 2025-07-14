@@ -1,7 +1,7 @@
 RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
-    local response = MySQL.query.await('SELECT tutorial, appearance FROM users WHERE identifier = ?', {xPlayer.identifier})
+    local response = MySQL.query.await('SELECT tutorial_data, appearance FROM users WHERE identifier = ?', {xPlayer.identifier})
     
-    local TutorialData = json.decode(response[1].tutorial)
+    local TutorialData = json.decode(response[1].tutorial_data)
 
     local Status = false
     for i, v in pairs(TutorialData) do

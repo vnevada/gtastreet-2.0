@@ -813,6 +813,13 @@ return {
 			ammoname = 'ammo-rocket'
 		},
 
+		['WEAPON_LESSLAUNCHER'] = {
+			label = 'Less Launcher',
+			weight = 2380,
+			durability = 0.1,
+			ammoname = 'ammo-40mm'
+		},
+
 		['WEAPON_LESSLETHAL'] = {
 			label = 'Less Lethal Green',
 			weight = 2380,
@@ -2254,6 +2261,11 @@ return {
 
 		['ammo-beanbag'] = {
 			label = "12-Gauge Beanbag",
+			weight = 40,
+		},
+
+		['ammo-40mm'] = {
+			label = "40mm Beanbag",
 			weight = 40,
 		},
 	}

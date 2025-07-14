@@ -347,7 +347,7 @@ function Client.Functions.PurchaseRoom(roomId, rentDay)
     if not Client.Player.inApartment then return end
     Client.Functions.TriggerServerCallback("0r-apartment:Server:PurchaseRoom", function(response)
         if not response.error then
-            if not exports.vTutorial:CheckPlayerTask('kd10') then
+            if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd10') then
                 exports.vTutorial:SetPlayerTask('kd10', true)
                 exports.vTutorial:StartTutorial()
             end

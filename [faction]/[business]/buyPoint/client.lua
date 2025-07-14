@@ -115,7 +115,7 @@ RegisterNUICallback('BuyItem', function(data, cb)
                             TriggerServerEvent('BuyPoint:server:PlayerBuyItem', data, amount)
                         end
                         
-                        if not exports.vTutorial:CheckPlayerTask('kd2') then
+                        if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd2') then
                             exports.vTutorial:SetPlayerTask('kd2', true)
                             exports.vTutorial:StartTutorial()
                         end

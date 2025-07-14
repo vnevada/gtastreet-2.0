@@ -339,9 +339,6 @@ RegisterNUICallback("nextCharacter", function(_, cb)
     if currentIndex > #characterSlots then
         currentIndex = 1 -- quay về nhân vật đầu
     end
-
-    print(json.encode(characterSlots[currentIndex]))
-
     focusOnCharacter(currentIndex)
     cb({})
 end)

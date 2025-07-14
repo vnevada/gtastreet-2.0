@@ -149,7 +149,7 @@ function CreateIdentity()
     TriggerServerEvent('CitizenIdentity:server:CreateIdentity', playerId, mugshot)
     v:SendClientMessage(playerId, 255, 255, 255, '~b~Identity Card~w~: Bạn đã ~b~đăng ký Identity Card~w~ và ~b~chính thức~w~ là công dân tại ~b~Los Santos, San Andreas~w~.')
 
-    if not exports.vTutorial:CheckPlayerTask('kd3') then
+    if GetResourceState('vTutorial'):find("start") ~= nil and  not exports.vTutorial:CheckPlayerTask('kd3') then
         exports.vTutorial:SetPlayerTask('kd3', true)
         exports.vTutorial:StartTutorial()
     end
