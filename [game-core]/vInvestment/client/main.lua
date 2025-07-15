@@ -127,7 +127,7 @@ function SetPlayerInvesting(data)
 
     if GetResourceState('vTutorial'):find("start") ~= nil and  not exports.vTutorial:CheckPlayerTask('kd9') then
         exports.vTutorial:SetPlayerTask('kd9', true)
-        exports.vTutorial:StartTutorial()
+        TriggerEvent('vTutorial:client:StartTutorial')
     end
 end
 

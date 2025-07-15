@@ -349,7 +349,7 @@ function Client.Functions.PurchaseRoom(roomId, rentDay)
         if not response.error then
             if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd10') then
                 exports.vTutorial:SetPlayerTask('kd10', true)
-                exports.vTutorial:StartTutorial()
+                TriggerEvent('vTutorial:client:StartTutorial')
             end
             Client.Functions.SendNotify(_t("game.room_purchased", roomId), "success")
         else

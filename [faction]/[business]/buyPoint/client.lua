@@ -113,12 +113,12 @@ RegisterNUICallback('BuyItem', function(data, cb)
                             v:SendErrorMessage(data.playerId, 'Bạn ~r~không thể sở hữu nhiều balo~w~ trong Inventory.')
                         else
                             TriggerServerEvent('BuyPoint:server:PlayerBuyItem', data, amount)
+                            if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd2') then
+                                exports.vTutorial:SetPlayerTask('kd2', true)
+                                TriggerEvent('vTutorial:client:StartTutorial')
+                            end
                         end
                         
-                        if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd2') then
-                            exports.vTutorial:SetPlayerTask('kd2', true)
-                            exports.vTutorial:StartTutorial()
-                        end
                     end
                     break
                 end

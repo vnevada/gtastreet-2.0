@@ -306,7 +306,7 @@ CreateThread(function()
                     if npc.name == 'Nurse Nancy' then
                         if GetResourceState('vTutorial'):find("start") ~= nil and  not exports.vTutorial:CheckPlayerTask('kd7') then
                             exports.vTutorial:SetPlayerTask('kd7', true)
-                            exports.vTutorial:StartTutorial()
+                            TriggerEvent('vTutorial:client:StartTutorial')
                         end
                     end
 

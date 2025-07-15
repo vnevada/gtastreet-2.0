@@ -465,7 +465,7 @@ RegisterNetEvent('vehicle_rental:client:SendMessageRental', function(msg, plate)
 
     if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd1') then
         exports.vTutorial:SetPlayerTask('kd1', true)
-        exports.vTutorial:StartTutorial()
+        TriggerEvent('vTutorial:client:StartTutorial')
     end
 end)
 

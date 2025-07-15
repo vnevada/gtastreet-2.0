@@ -27,6 +27,10 @@ ClearBlip = function()
     end
 end
 
+RegisterNetEvent('vTutorial:client:StartTutorial', function()
+    StartTutorial()
+end)
+
 local Tasks = {
     ['kd1'] = {
         Coords = vector3(-1042.235, -2666.854, 13.830),

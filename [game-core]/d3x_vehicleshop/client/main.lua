@@ -308,7 +308,7 @@ RegisterNUICallback('BuyVehicle', function(data, cb)
 
             if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd5') then
                 exports.vTutorial:SetPlayerTask('kd5', true)
-                exports.vTutorial:StartTutorial()
+                TriggerEvent('vTutorial:client:StartTutorial')
             end
 
 			v:FinePlayerCash(playerId, data.price)
@@ -357,14 +357,16 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        local Sleep = 10000
         if IsInShopMenu and LocalPlayer.state.isRansack then
             SetNuiFocus(false, false)
             SendNUIMessage({
                 close = true
             })
             IsInShopMenu = false
+            Sleep = 100
         end
+        Wait(Sleep)
     end
 end)
 
@@ -468,17 +470,18 @@ end
 
 
 Citizen.CreateThread(function() 
-	
 	while true do
-		Citizen.Wait(0)
+		local Sleep = 10000
 		local coords      = GetEntityCoords(PlayerPedId())
 		for k,v in pairs(Config.Zones) do
 			if v.Type == 36 then
 				if #(coords - v.Pos) <= 8 then
+                    Sleep = 5
 					Draw3DText(v.Pos.x, v.Pos.y, v.Pos.z, _U('watch_catalog'),0.4)
 				end
 			end
 		end
+        Citizen.Wait(Sleep)
 	end
 end)
 
@@ -515,19 +518,18 @@ end)
 -- Key controls
 Citizen.CreateThread(function()
 	while true do
-		Citizen.Wait(10)
+		local Sleep = 10000
 
 		if CurrentAction == nil then
-			Citizen.Wait(500)
+			Sleep = 1000
 		else
+            Sleep = 5
 			if IsControlJustReleased(0, Keys['E']) then
 				if CurrentAction == 'shop_menu' then
 					if LocalPlayer.state.isRansack then
 						exports.core_function:SendErrorMessage(GetPlayerServerId(PlayerId()), 'Bạn ~r~không thể~w~ xem xe khi đang bị lục soát.')
 						return
 					end
-
-					print('a')
 					originalPlayerPos = GetEntityCoords(PlayerPedId())
 					OpenVehicleShopUI()
 
@@ -542,6 +544,7 @@ Citizen.CreateThread(function()
 				CurrentAction = nil
 			end
 		end
+        Citizen.Wait(Sleep)
 	end
 end)
 

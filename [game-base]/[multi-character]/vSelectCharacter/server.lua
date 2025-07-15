@@ -120,6 +120,7 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                     model = `mp_f_freemode_01`
                 end
 
+                TriggerClientEvent('vSelectCharacter:client:debug', v.identifier)
                 CharData[i] = {
                     identifier = v.identifier,
                     name = ("%s %s"):format(v.firstname, v.lastname),

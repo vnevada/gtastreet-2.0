@@ -60,10 +60,13 @@ RegisterNUICallback('uiReady', function(data, cb)
     cb('ok')
 end)
 
+local isVisible = false
 -- Lệnh để mở/đóng UI (ví dụ)
 RegisterCommand('tutorial', function(source, args)
-    local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
+    -- local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
     -- SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
+
+    isVisible = not isVisible
     SendNUIMessage({
         type = 'uiVisible',
         visible = isVisible

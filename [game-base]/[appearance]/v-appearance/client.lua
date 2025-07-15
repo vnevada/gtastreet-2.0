@@ -55,7 +55,7 @@ RegisterNUICallback('character-creation-finished', function(data, callback)
         LocalPlayer.state:set('Thirst', 100, true)
         Wait(500)
         FreezeEntityPosition(playerPed, false)
-        exports.vTutorial:StartTutorial(false)
+        TriggerEvent('vTutorial:client:StartTutorial')
 
     end, GetPlayerServerId(PlayerId()))
     callback('')

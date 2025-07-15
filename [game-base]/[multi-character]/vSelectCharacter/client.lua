@@ -470,3 +470,8 @@ RegisterCommand('fixprops', function()
         end
     end
 end)
+
+RegisterNetEvent('vSelectCharacter:client:debug', function(content)
+    print(content)
+    return
+end)

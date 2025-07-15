@@ -628,7 +628,7 @@ function RemoveVehicle(vehiclePlate, vehicleName, garage)
 
         if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd6') then
             exports.vTutorial:SetPlayerTask('kd6', true)
-            exports.vTutorial:StartTutorial()
+            TriggerEvent('vTutorial:client:StartTutorial')
         end
 
         ------------------------- SAVED VEHICLE COLOUR -------------------------

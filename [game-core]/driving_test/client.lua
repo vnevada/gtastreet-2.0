@@ -535,9 +535,10 @@ function Client.SetPlayerCompleted()
     if isPassed then
         TriggerServerEvent('DrivingTest:GiveGiayChungNhan', LocalPlayer.state.playerName)
         v:SendClientMessage(playerId, 255, 255, 255, ('~y~Tony:~s~ Congrats! Bạn đã ~g~Pass~s~ phần thi bằng lái với mức điểm ~g~%s~s~.'):format(data.score))
-
-        if LocalPlayer.state.Tutorial == 3 then
-            exports.vTutorial:StartTutorial(true)
+        
+        if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd4') then
+            exports.vTutorial:SetPlayerTask('kd4', true)
+            TriggerEvent('vTutorial:client:StartTutorial')
         end
     else
         if vehicleDamaged then
@@ -553,10 +554,6 @@ function Client.SetPlayerCompleted()
     TriggerEvent('VehicleControl:client:RemoveKey', 'DRVT' .. playerId)
     TriggerServerEvent('DrivingTest:server:ClearVehicle', playerId)
 
-    if GetResourceState('vTutorial'):find("start") ~= nil and not exports.vTutorial:CheckPlayerTask('kd4') then
-        exports.vTutorial:SetPlayerTask('kd4', true)
-        exports.vTutorial:StartTutorial()
-    end
 end
 
 CreateThread(function()

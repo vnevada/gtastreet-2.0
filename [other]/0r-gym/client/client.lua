@@ -46,7 +46,7 @@ local repeatCounter = 0
 AddEventHandler("s-gym:startExercise", function(name, table)
     if GetResourceState('vTutorial'):find("start") ~= nil and  not exports.vTutorial:CheckPlayerTask('kd8') then
         exports.vTutorial:SetPlayerTask('kd8', true)
-        exports.vTutorial:StartTutorial()
+        TriggerEvent('vTutorial:client:StartTutorial')
     end
     local propDuration = 5000 
     local ped = PlayerPedId()
