@@ -1,0 +1,259 @@
+@font-face {
+    font-family: 'Karstar';
+    src: url('Karstar.ttf') format('truetype');
+}
+
+/* Màn hình chuẩn FiveM UI 1920x1080 */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    background-image: url('body_bg.png');
+    /* nếu bạn có nền tổng */
+    background-size: cover;
+    background-position: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.ui-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Thẻ ID Card giữa màn hình */
+.id-card {
+    width: 400px;
+    height: 250px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url('background.png');
+    /* nền trong thẻ */
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.id-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.945);
+    /* lớp làm sáng ID */
+    z-index: 0;
+}
+
+/* Nền watermark mờ bên trong ID */
+.id-watermark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Cờ đặt góc trái trên cùng */
+.flags-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+.flags {
+    display: flex;
+    gap: 6px;
+}
+
+.flags img {
+    width: 38px;
+    height: 26px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.flag-text {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.2;
+}
+
+.flag-text .line1 {
+    font-size: 11px;
+    font-weight: 900;
+    color: #444;
+}
+
+.flag-text .line2 {
+    font-size: 9px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* ✅ Bọc cả hình + text */
+.flag-underlay-wrapper {
+    position: absolute;
+    top: 50px;
+    left: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 2;
+}
+
+/* ✅ Ảnh avatar */
+.flag-underlay {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: brightness(1.05) contrast(1.1);
+    pointer-events: none;
+}
+
+/* ✅ Text bên cạnh ảnh */
+.flag-underlay-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.4;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Logo đặt ở góc trên bên phải */
+.logo-corner {
+    position: absolute;
+    top: -30px;
+    left: 310px;
+    width: 60px;
+    /* tuỳ chỉnh theo kích thước bạn muốn */
+    height: auto;
+}
+
+.info-value {
+    font-size: 9px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+
+.FN-line {
+    font-size: 9px;
+    font-style: italic;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 4px;
+    /* khoảng cách dưới dòng NAME */
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.pair-label-add {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+    margin-top: 3px;
+}
+
+.pair-value-add {
+    font-size: 12px;
+    max-width: 250px;
+}
+
+.align-right {
+    margin-left: 60px;
+    text-align: right;
+}
+
+.surname-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-flag {
+    height: 30px;
+    /* 👈 bạn có thể điều chỉnh kích thước */
+    width: auto;
+    margin-left: 8px;
+}
+
+.id-signature-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    gap: 20px;
+    align-items: baseline;
+}
+
+.pair-label {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.pair-value {
+    font-weight: bold;
+}
+
+.pair-block .pair-value {
+    font-size: 15px;
+}
+
+.pair-value-signature {
+    font-family: 'Karstar', cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 45px;
+    color: #222;
+    line-height: 1;
+    /* giảm chiều cao dòng */
+    margin-top: -6px;
+    /* đẩy chữ lên gần label */
+    margin-left: 20px;
+    /* 👇 Thêm 2 dòng này */
+    letter-spacing: 2px;
+    /* kéo ngang */
+    display: inline-block;
+    /* để scaleX hoạt động đúng */
+}
