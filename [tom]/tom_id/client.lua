@@ -42,7 +42,7 @@ Citizen.CreateThread(function()
 
                     if not exports.vTutorial:CheckPlayerTask('kd3') then
                         exports.vTutorial:SetPlayerTask('kd3', true)
-                        TriggerClientEvent('vTutorial:client:StartTutorial')
+                        TriggerEvent('vTutorial:client:StartTutorial')
                     end
                 end
             end

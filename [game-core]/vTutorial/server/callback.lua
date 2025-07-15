@@ -39,11 +39,8 @@ lib.callback.register('vTutorial:callback:CheckPlayerTask', function(source, tas
         local Status = false
         for i, v in pairs(TutorialData) do
             for k, data in pairs(v.tasks) do
-                print(data.id == taskid, data.id, taskid)
-                print(data.completed)
                 if data.id == taskid then
                     Status = data.completed
-                    print('task' .. data.text, data.completed)
                 end
             end
         end
@@ -62,7 +59,6 @@ lib.callback.register('vTutorial:callback:SetPlayerTask', function(source, taski
                 if data.id == taskid then
                     data.completed = boolen
                     Status = true
-                    print('task' .. data.text, data.completed)
                 end
             end
         end

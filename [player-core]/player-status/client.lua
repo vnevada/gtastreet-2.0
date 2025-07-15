@@ -62,7 +62,6 @@ CreateThread(function()
         local IsLoaded = ESX.IsPlayerLoaded()
         if IsLoaded then
             if not LocalPlayer.state.isAFK and not LocalPlayer.state.Starving and not LocalPlayer.state.UsingHeroine then
-                print(LocalPlayer.state.Hunger, LocalPlayer.state.Thirst)
                 if LocalPlayer.state.Hunger <= 0 or LocalPlayer.state.Thirst <= 0 then
                     if GetEntityHealth(PlayerPedId()) > (GetEntityMaxHealth(PlayerPedId()) - 80) then
                         SetEntityHealth(PlayerPedId(), GetEntityHealth(PlayerPedId()) - 1)

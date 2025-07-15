@@ -55,7 +55,6 @@ end)
 
 -- Lắng nghe sự kiện từ JavaScript (khi UI đã sẵn sàng)
 RegisterNUICallback('uiReady', function(data, cb)
-    print("UI is ready, sending initial roadmap data.")
     sendRoadmapDataToNUI() -- Gửi dữ liệu ngay khi UI sẵn sàng
     cb('ok')
 end)

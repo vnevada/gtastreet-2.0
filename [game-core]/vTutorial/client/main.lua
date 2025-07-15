@@ -75,7 +75,7 @@ local Tasks = {
     ['kd7'] = {
         Coords = vector3(336.920, -1402.269, 32.509),
         MessageHint = {
-            '~y~[Tutorial]~s~ Hãy đến bệnh viện để tiến hành đăng ký bảo hiêm cá nhân.',
+            '~y~[Tutorial]~s~ Hãy đến bệnh viện để tiến hành đăng ký bảo hiêm cá nhân (Hiện tại hãy tương tác với NPC ở trước bệnh viện).',
             '~y~[Tutorial]~s~ Bạn hãy vào bên trong sảnh bệnh viện để tiến hành đăng ký bảo hiểm.'
         }
     },

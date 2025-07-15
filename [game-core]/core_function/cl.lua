@@ -210,9 +210,8 @@ function ShowNotice(msg)
     })
 end
 
-local seed = os.time() + math.floor(GetGameTimer() * 1000)
-
 local function xorshift32()
+	local seed = lib.callback.await('CoreFunction:callback:GetSeed', GetPlayerServerId(PlayerId()))
     seed = seed ~ (seed << 13)
     seed = seed ~ (seed >> 17)
     seed = seed ~ (seed << 5)

@@ -14,6 +14,7 @@ end)
 RegisterNetEvent('RoleplayCommands:server:ProxMessage', function(playerId, id, type, message)
     local xPlayer = ESX.GetPlayerFromId(playerId)
     local playerName = xPlayer.getName()
+    print(xPlayer.getName())
 
     if type == 'b' then
         if Player(id).state.ToggleOOC == 1 then
@@ -24,8 +25,6 @@ RegisterNetEvent('RoleplayCommands:server:ProxMessage', function(playerId, id, t
             end
         else return end
     elseif type == 'me' or type == 'melow' then
-        playerName = 'Nick'
-        ('TEST 123123 %s'):format(playerName)
         message = ('* %s %s'):format(playerName, message)
     elseif type == 'do' or type == 'dolow' then
         message = ('* %s (( %s ))'):format(message, playerName)

@@ -120,8 +120,8 @@ function CloseVehicleShopUI()
     isUIOpen = false
 
     -- Hiện lại HUD
-    LocalPlayer.state:set("ToggleKeybind", 1, true)
-    exports.vKeybind:ShowKeybind()
+    -- LocalPlayer.state:set("ToggleKeybind", 1, true)
+    -- exports.vKeybind:ShowKeybind()
 
     -- Tắt NUI
     SetNuiFocus(false, false)
@@ -265,11 +265,10 @@ function format_int(amount)
 end
 
 RegisterNUICallback('BuyVehicle', function(data, cb)
-	if LocalPlayer.state.isRansack then 
+    CloseVehicleShopUI()
+    if LocalPlayer.state.isRansack then 
 		return exports.core_function:SendErrorMessage(GetPlayerServerId(PlayerId()), 'Bạn ~r~không thể thực hiện~w~ hành động này khi đang bị lục soát.') 
 	end
-
-	SetNuiFocus(false, false)
 
 	local model = data.model
 	local playerPed = PlayerPedId()
@@ -343,17 +342,13 @@ RegisterNUICallback('BuyVehicle', function(data, cb)
 
 			isUIOpen = false
 			isRotating = false
-			TriggerServerEvent('d3x_vehicleshop:ResetBucket')
-			SendNUIMessage({ action = "hide" })
-
+            TriggerServerEvent('d3x_vehicleshop:ResetBucket')
 			print("[DEBUG] Đã hoàn tất callback BuyVehicle")
 		else
 			print("[DEBUG] ❌ Server callback không trả về plate, mua thất bại?")
 		end
 	end, model, input[1], data.price)
 end)
-
-
 
 Citizen.CreateThread(function()
     while true do

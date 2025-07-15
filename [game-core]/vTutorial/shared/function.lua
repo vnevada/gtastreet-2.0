@@ -42,7 +42,6 @@ Until.Function.Debug = function(string, toServer)
     if toServer then
         TriggerServerEvent('vInvestment:server:SendServerDebug', string)
     end
-    print(string)
 end
 
 ---@param amount number format number 1000 to 1,000
