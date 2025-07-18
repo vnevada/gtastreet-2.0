@@ -5,8 +5,9 @@ RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
 
     local Status = false
     for i, v in pairs(TutorialData) do
-        for _, k in pairs(v.task) do
-            if not _.completed then
+        print(json.encode(response[1].tutorial_data))
+        for _, k in pairs(v.tasks) do
+            if not k.completed then
                 Status = true
             end
         end

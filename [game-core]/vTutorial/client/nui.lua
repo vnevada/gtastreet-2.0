@@ -65,6 +65,10 @@ RegisterCommand('tutorial', function(source, args)
     -- local isVisible = not IsNuiFocused() -- Kiểm tra trạng thái NUI hiện tại
     -- SetNuiFocus(isVisible, isVisible) -- Mở/đóng NUI focus
 
+    ShowPlayerTask()
+end, false)
+
+function ShowPlayerTask()
     isVisible = not isVisible
     SendNUIMessage({
         type = 'uiVisible',
@@ -74,14 +78,6 @@ RegisterCommand('tutorial', function(source, args)
     if isVisible then
         sendRoadmapDataToNUI() -- Gửi dữ liệu khi UI mở
     end
-end, false)
-
-function ShowPlayerTask()
-    SendNUIMessage({
-        type = 'uiVisible',
-        visible = true
-    })
-    sendRoadmapDataToNUI()
 
     -- ControlNUI()
 end
