@@ -63,9 +63,9 @@ return {
 		}
 	},
 
-	['dirty_money'] = {
-		label = 'Dirty Money',
-	},
+	-- ['dirty_money'] = {
+	-- 	label = 'Dirty Money',
+	-- },
 
 	['burger'] = {
 		label = 'Burger',
@@ -301,16 +301,16 @@ return {
 		}
 	},
 
-	['lockpick'] = {
-		label = 'Lockpick',
-		weight = 160,
-		durability = 100,
-		client = {
-			export = 'vContainerRobbery.lockpick'
-		},
-		consume = 0.1,
-		close = true,
-	},	
+	-- ['lockpick'] = {
+	-- 	label = 'Lockpick',
+	-- 	weight = 160,
+	-- 	durability = 100,
+	-- 	client = {
+	-- 		export = 'vContainerRobbery.lockpick'
+	-- 	},
+	-- 	consume = 0.1,
+	-- 	close = true,
+	-- },	
 
 	['money'] = {
 		label = 'Money',
@@ -381,12 +381,12 @@ return {
 		close = true,
 	},
 
-	["cannabis"] = {
-		label = "Cannabis",
-		weight = 3,
-		stack = true,
-		close = true,
-	},
+	-- ["cannabis"] = {
+	-- 	label = "Cannabis",
+	-- 	weight = 3,
+	-- 	stack = true,
+	-- 	close = true,
+	-- },
 
 	["carokit"] = {
 		label = "Body Kit",
@@ -458,12 +458,12 @@ return {
 		close = true,
 	},
 
-	["marijuana"] = {
-		label = "Marijuana",
-		weight = 2,
-		stack = true,
-		close = true,
-	},
+	-- ["marijuana"] = {
+	-- 	label = "Marijuana",
+	-- 	weight = 2,
+	-- 	stack = true,
+	-- 	close = true,
+	-- },
 
 	["medikit"] = {
 		label = "Medikit",
@@ -536,31 +536,6 @@ return {
 	},
 
 	-- Weapon Components by Jonhien (v.cartier) --
-
-	["suppressor"] = {
-		label = "Standard Suppressor",
-		weight = 1,
-		stack = false,
-		close = true,
-	},
-	["flashlight"] = {
-		label = "Standard Flashlight",
-		weight = 1,
-		stack = false,
-		close = true,
-	},
-	["grip"] = {
-		label = "Standard Grip",
-		weight = 1,
-		stack = false,
-		close = true,
-	},
-	["skin"] = {
-		label = "Standard Skin",
-		weight = 1,
-		stack = false,
-		close = true,
-	},
 
 	------------------------------------------ FISHING ------------------------------------------
 	['casualfishingrod'] = {
@@ -797,92 +772,92 @@ return {
 		stack = false
 	},
 
-	["weed"] = {
-		label = "Búp cần sa (OG)",
-		description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
-		weight = 1,
-		degrade = 7200,
-		stack = true,
-		client = {
-			export = 'if-drugs.weed',
-		},
-	},
-
-	["indoor_weed"] = {
-		label = "Búp cần sa (Indoor)",
-		description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
-		weight = 1,
-		degrade = 7200,
-		stack = true,
-		client = {
-			export = 'if-drugs.indoor_weed',
-		},
-	},
-
-	-- ["vaccine"] = {
-	-- 	label = "Vaccine",
-	-- 	description = 'Bạn có thể dùng để điều trị nhiễm bệnh từ đại dịch.',
-	-- 	weight = 10,
+	-- ["weed"] = {
+	-- 	label = "Búp cần sa (OG)",
+	-- 	description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
+	-- 	weight = 1,
+	-- 	degrade = 7200,
+	-- 	stack = true,
 	-- 	client = {
-	-- 		export = 'vHalloween.usingVaccine',
+	-- 		export = 'if-drugs.weed',
 	-- 	},
-	-- 	consume = 0.5,
 	-- },
 
+	-- ["indoor_weed"] = {
+	-- 	label = "Búp cần sa (Indoor)",
+	-- 	description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
+	-- 	weight = 1,
+	-- 	degrade = 7200,
+	-- 	stack = true,
+	-- 	client = {
+	-- 		export = 'if-drugs.indoor_weed',
+	-- 	},
+	-- },
 
-	["vrow"] = {
-		label = "Giấy cuốn cần sa",
-		description = 'Dùng để cuốn Búp cần sa thành 1 điếu cần',
-		weight = 13,
-		stack = true
-	},
+	-- -- ["vaccine"] = {
+	-- -- 	label = "Vaccine",
+	-- -- 	description = 'Bạn có thể dùng để điều trị nhiễm bệnh từ đại dịch.',
+	-- -- 	weight = 10,
+	-- -- 	client = {
+	-- -- 		export = 'vHalloween.usingVaccine',
+	-- -- 	},
+	-- -- 	consume = 0.5,
+	-- -- },
 
-	["joint"] = {
-		label = "Điếu cần sa",
-		description = 'Tác dụng: Hồi lại 1 lương máu tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
-		weight = 14,
-		stack = true,
-		client = {
-			export = 'if-drugs.joint',
-		},
-	},
 
-	["cocaine"] = {
-		label = "Á phiện trắng",
-		description = 'Tác dụng: Giảm các sát thương từ các loại vũ khí trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
-		weight = 10,
-		stack = true,
-		client = {
-			export = 'if-drugs.cocaine',
-		},
-	},
+	-- ["vrow"] = {
+	-- 	label = "Giấy cuốn cần sa",
+	-- 	description = 'Dùng để cuốn Búp cần sa thành 1 điếu cần',
+	-- 	weight = 13,
+	-- 	stack = true
+	-- },
 
-	["heroine"] = {
-		label = "Bạch phiến",
-		description = 'Tác dụng: Không còn thấy đói/khát trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
-		weight = 10,
-		stack = true,
-		client = {
-			export = 'if-drugs.heroine',
-		},
-	},
+	-- ["joint"] = {
+	-- 	label = "Điếu cần sa",
+	-- 	description = 'Tác dụng: Hồi lại 1 lương máu tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
+	-- 	weight = 14,
+	-- 	stack = true,
+	-- 	client = {
+	-- 		export = 'if-drugs.joint',
+	-- 	},
+	-- },
 
-	["meth"] = {
-		label = "Methamphetamine",
-		description = 'Tác dụng: Tăng 1 lượng giáp tối đa (dưới 50 giáp) tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
-		weight = 10,
-		stack = true,
-		client = {
-			export = 'if-drugs.meth',
-		},
-	},
+	-- ["cocaine"] = {
+	-- 	label = "Á phiện trắng",
+	-- 	description = 'Tác dụng: Giảm các sát thương từ các loại vũ khí trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
+	-- 	weight = 10,
+	-- 	stack = true,
+	-- 	client = {
+	-- 		export = 'if-drugs.cocaine',
+	-- 	},
+	-- },
 
-	["methadone"] = {
-		label = "Methadone",
-		description = 'Tác dụng: Giảm độ nghiện của nhân vật',
-		weight = 10,
-		stack = true
-	},
+	-- ["heroine"] = {
+	-- 	label = "Bạch phiến",
+	-- 	description = 'Tác dụng: Không còn thấy đói/khát trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
+	-- 	weight = 10,
+	-- 	stack = true,
+	-- 	client = {
+	-- 		export = 'if-drugs.heroine',
+	-- 	},
+	-- },
+
+	-- ["meth"] = {
+	-- 	label = "Methamphetamine",
+	-- 	description = 'Tác dụng: Tăng 1 lượng giáp tối đa (dưới 50 giáp) tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
+	-- 	weight = 10,
+	-- 	stack = true,
+	-- 	client = {
+	-- 		export = 'if-drugs.meth',
+	-- 	},
+	-- },
+
+	-- ["methadone"] = {
+	-- 	label = "Methadone",
+	-- 	description = 'Tác dụng: Giảm độ nghiện của nhân vật',
+	-- 	weight = 10,
+	-- 	stack = true
+	-- },
 
 	["spraycan"] = {
 		label = "Spray Can",
@@ -1474,163 +1449,6 @@ return {
 			export = 'vFakePlate.PlacePlate',
 		}
 	},
-
-	['blueprint_glock19'] = {
-		label = 'Bản vẽ Glock-19',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_glock19g1'] = {
-		label = 'Bản vẽ Glock-19 G1',
-		weight = 5,
-		stack = true,
-	},
-	
-	['blueprint_tec9'] = {
-		label = 'Bản vẽ TEC-9',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_b1911'] = {
-		label = 'Bản vẽ Beretta 1911',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_drako'] = {
-		label = 'Bản vẽ Drako',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_g17g4t'] = {
-		label = 'Bản vẽ Glock-17 G4T',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_glocksemi'] = {
-		label = 'Bản vẽ Glock-Semi',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_hkc45'] = {
-		label = 'Bản vẽ HKC-45',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_hkmp5k'] = {
-		label = 'Bản vẽ H&K MP5K',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_j941psl'] = {
-		label = 'Bản vẽ J941PSL',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_kscmp9t'] = {
-		label = 'Bản vẽ KSC MP9 TAN',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_mb500'] = {
-		label = 'Bản vẽ Mossberg 500',
-		weight = 5,
-		stack = true,
-	},
-
-	['blueprint_renetti'] = {
-		label = 'Bản vẽ Renetti',
-		weight = 5,
-		stack = true,
-	},
-	
-	['glock19_frame'] = {
-		label = 'Khung Glock-19',
-		weight = 2380,
-		stack = true,
-	},
-
-	['glock19g1_frame'] = {
-		label = 'Khung Glock-19 G1',
-		weight = 2380,
-		stack = true,
-	},
-
-	['tec9_frame'] = {
-		label = 'Khung TEC-9',
-		weight = 2380,
-		stack = true,
-	},
-
-	['drako_frame'] = {
-		label = 'Khung Drako',
-		weight = 2380,
-		stack = true,
-	},
-
-	['b1911_frame'] = {
-		label = 'Khung B1911',
-		weight = 2380,
-		stack = true,
-	},
-
-	['glocksemi_frame'] = {
-		label = 'Khung Glock-Semi',
-		weight = 2380,
-		stack = true,
-	},
-
-	['glock17g4t_frame'] = {
-		label = 'Khung Glock-17 G4T',
-		weight = 2380,
-		stack = true,
-	},
-
-	['hkc45_frame'] = {
-		label = 'Khung HK Compact 45',
-		weight = 2380,
-		stack = true,
-	},
-
-	['hkmp5k_frame'] = {
-		label = 'Khung H&K MP5K',
-		weight = 2380,
-		stack = true,
-	},
-
-	['j941psl_frame'] = {
-		label = 'Khung J941PSL',
-		weight = 2380,
-		stack = true,
-	},
-
-	['kscmp9t_frame'] = {
-		label = 'Khung KSC MP9 TAN',
-		weight = 2380,
-		stack = true,
-	},
-
-	['mb500_frame'] = {
-		label = 'Khung Mossberg-500',
-		weight = 2380,
-		stack = true,
-	},
-
-	['renetti_frame'] = {
-		label = 'Khung Renetti Pistol',
-		weight = 2380,
-		stack = true,
-	},
-
 
 	['boombox_1'] = {
 		label = 'Simple Boombox',
@@ -2293,11 +2111,19 @@ return {
 
 	-- Jackets
 	['jacket'] = {
+<<<<<<< HEAD
+		label = '�o Kho�c',
+		weight = 500,
+		stack = false,
+		close = true,
+		description = 'Chi?c �o kho�c m?c du?c',
+=======
 		label = '�o Kho�c',
 		weight = 500,
 		stack = false,
 		close = true,
 		description = 'Chi?c �o kho�c m?c du?c',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2321,11 +2147,19 @@ return {
 
 	-- Shoes
 	['shoes'] = {
+<<<<<<< HEAD
+		label = 'Gi�y',
+		weight = 500,
+		stack = false,
+		close = true,
+		description = 'Chi?c gi�y m?c du?c',
+=======
 		label = 'Gi�y',
 		weight = 500,
 		stack = false,
 		close = true,
 		description = 'Chi?c gi�y m?c du?c',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2335,11 +2169,19 @@ return {
 
 	-- Hats
 	['hat'] = {
+<<<<<<< HEAD
+		label = 'N�n',
+		weight = 500,
+		stack = false,
+		close = true,
+		description = 'Chi?c n�n m?c du?c',
+=======
 		label = 'N�n',
 		weight = 500,
 		stack = false,
 		close = true,
 		description = 'Chi?c n�n m?c du?c',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2363,7 +2205,11 @@ return {
 
 	-- Earring
 	['earring'] = {
+<<<<<<< HEAD
+		label = 'B�ng Tai',
+=======
 		label = 'B�ng Tai',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		weight = 100,
 		stack = false,
 		close = true,
@@ -2377,11 +2223,19 @@ return {
 
 	-- Bag
 	['bag'] = {
+<<<<<<< HEAD
+		label = 'T�i',
+		weight = 300,
+		stack = false,
+		close = true,
+		description = 'T�i deo lung ho?c vai.',
+=======
 		label = 'T�i',
 		weight = 300,
 		stack = false,
 		close = true,
 		description = 'T�i deo lung ho?c vai.',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2391,11 +2245,19 @@ return {
 
 	-- Chain
 	['chain'] = {
+<<<<<<< HEAD
+		label = 'D�y Chuy?n',
+		weight = 100,
+		stack = false,
+		close = true,
+		description = 'D�y chuy?n deo c? th?i trang.',
+=======
 		label = 'D�y Chuy?n',
 		weight = 100,
 		stack = false,
 		close = true,
 		description = 'D�y chuy?n deo c? th?i trang.',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2405,11 +2267,19 @@ return {
 
 	-- Bracelet
 	['bracelet'] = {
+<<<<<<< HEAD
+		label = 'V�ng Tay',
+		weight = 100,
+		stack = false,
+		close = true,
+		description = 'V�ng deo tay nh? g?n.',
+=======
 		label = 'V�ng Tay',
 		weight = 100,
 		stack = false,
 		close = true,
 		description = 'V�ng deo tay nh? g?n.',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2433,11 +2303,19 @@ return {
 
 	-- Watch
 	['watch'] = {
+<<<<<<< HEAD
+		label = '�?ng H?',
+		weight = 150,
+		stack = false,
+		close = true,
+		description = '�?ng h? deo tay sang tr?ng.',
+=======
 		label = '�?ng H?',
 		weight = 150,
 		stack = false,
 		close = true,
 		description = '�?ng h? deo tay sang tr?ng.',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2447,11 +2325,19 @@ return {
 
 	-- Glasses
 	['glasses'] = {
+<<<<<<< HEAD
+		label = 'K�nh',
+		weight = 120,
+		stack = false,
+		close = true,
+		description = 'K�nh th?i trang ho?c k�nh r�m.',
+=======
 		label = 'K�nh',
 		weight = 120,
 		stack = false,
 		close = true,
 		description = 'K�nh th?i trang ho?c k�nh r�m.',
+>>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'

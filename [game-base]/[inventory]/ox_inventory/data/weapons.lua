@@ -29,105 +29,8 @@ return {
 		-- 	ammoname = 'ammo-paint',
 		-- },
 
-		['WEAPON_CLEAVER'] = {
-			label = 'Cleaver',
-			weight = 600,
-			throwable = false,
-		},
-
-		['WEAPON_KATANA2'] = {
-			label = 'Katana',
-			weight = 1250,
-			throwable = false,
-		},
-		['WEAPON_KATANA3'] = {
-			label = 'Japanese Katana',
-			weight = 1250,
-			throwable = false,
-		},
-
-		['WEAPON_MACHETTE2'] = {
-			label = 'Machette 2',
-			weight = 1000,
-			throwable = false,
-		},
-
-		['WEAPON_HORSEPINK'] = {
-			label = 'Horse Pink',
-			weight = 1000,
-			throwable = false,
-		},
-
-		['WEAPON_KITCHENKNIFE'] = {
-			label = 'Kitchen Knife',
-			weight = 600,
-			throwable = false,
-		},
-		
-		['WEAPON_DIGISCANNER'] = {
-			label = 'Signal Booster',
-			weight = 600,
-			throwable = false,
-		},
-
-		['WEAPON_HK45B'] = {
-			label = 'Pistol HK5B',
-			weight = 3000,
-			durability = 0.2,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_GLOCK17'] = {
-			label = 'Glock-17',
-			weight = 3000,
-			durability = 0.2,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_GLOCK18C'] = {
-			label = 'Glock-18C',
-			weight = 3000,
-			durability = 0.1,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_GLOCK19'] = {
-			label = 'Glock-19 Gen 4',
-			weight = 3000,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_GLOCK19G1'] = {
-			label = 'Glock-19 Gen 1',
-			weight = 3000,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
 		['WEAPON_GLOCK20'] = {
 			label = 'Glock-20',
-			weight = 3000,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_B1911'] = {
-			label = 'Beretta 1911',
-			weight = 960,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_GLOCKSEMI'] = {
-			label = 'Glock Semi',
-			weight = 960,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_GLOCK17G4T'] = {
-			label = 'Glock-17 Gen 4 TAN',
 			weight = 3000,
 			durability = 0.4,
 			ammoname = 'ammo-9',
@@ -146,74 +49,11 @@ return {
 			durability = 0.4,
 			ammoname = 'ammo-9',
 		},
-
-		['WEAPON_J941PSL'] = {
-			label = 'IWI Jericho 941 PSL',
-			weight = 720,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_RENETTI'] = {
-			label = 'Renetti Pistol',
-			weight = 1300,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_MB500'] = {
-			label = 'Mossberg 500',
-			weight = 3400,
-			durability = 0.4,
-			ammoname = 'ammo-shotgun',
-		},
-
-		['WEAPON_MB590'] = {
-			label = 'Mossberg 590A1',
-			weight = 3400,
-			durability = 0.4,
-			ammoname = 'ammo-shotgun',
-		},
-
-		['WEAPON_KSCMP9T'] = {
-			label = 'KSC MP9 TAN',
-			weight = 1700,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_DRAKO'] = {
-			label = 'Drako',
-			weight = 2700,
-			durability = 0.4,
-			ammoname = 'ammo-rifle2',
-		},
-
-		['WEAPON_FN509'] = {
-			label = 'FN 509',
-			weight = 3000,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
-
-		['WEAPON_TEC9'] = {
-			label = 'Intratect TEC-9',
-			weight = 3230,
-			durability = 0.4,
-			ammoname = 'ammo-9'
-		},
 		
 		['WEAPON_BATON'] = {
 			label = 'Baton',
 			weight = 300,
 			durability = 0.1,
-		},
-
-		['WEAPON_REMINGTON'] = {
-			label = 'Remington',
-			weight = 5000,
-			durability = 0.2,
-			ammoname = 'ammo-shotgun'
 		},
 
 		['WEAPON_HK416A'] = {
@@ -223,53 +63,11 @@ return {
 			ammoname = 'ammo-rifle2',
 		},
 
-		['WEAPON_M16A2'] = {
-			label = 'M16A2',
-			weight = 8000,
-			durability = 0.03,
-			ammoname = 'ammo-rifle2',
-		},
-
-		['WEAPON_XMR'] = {
-			label = 'Victus XMR',
-			weight = 12700,
-			durability = 0.3,
-			ammoname = 'ammo-heavysniper'
-		},
-
-		['WEAPON_BATTLERIFLE'] = {
-			label = 'Battle Rifle',
-			weight = 3300,
-			durability = 0.03,
-			ammoname = 'ammo-rifle2',
-		},
-
-		['WEAPON_SNOWLAUNCHER'] = {
-			label = 'Snowball Launcher',
-			weight = 1000,
-			durability = 0.03,
-			ammoname = 'WEAPON_SNOWBALL',
-		},
-
-		['WEAPON_TECPISTOL'] = {
-			label = 'Tactical SMG',
-			weight = 1500,
-			durability = 0.075,
-			ammoname = 'ammo-9',
-		},
-
 		['WEAPON_ADVANCEDRIFLE'] = {
 			label = 'Advanced Rifle',
 			weight = 3100,
 			durability = 0.03,
 			ammoname = 'ammo-rifle',
-		},
-
-		['WEAPON_APPISTOL'] = {
-			label = 'AP Pistol',
-			weight = 1400,
-			durability = 0.1,
-			ammoname = 'ammo-9',
 		},
 
 		['WEAPON_ASSAULTRIFLE'] = {
@@ -306,23 +104,23 @@ return {
 			throwable = true,
 		},
 
-		['WEAPON_BAT'] = {
-			label = 'Bat',
-			weight = 1134,
-			durability = 0.1,
-		},
+		-- ['WEAPON_BAT'] = {
+		-- 	label = 'Bat',
+		-- 	weight = 1134,
+		-- 	durability = 0.1,
+		-- },
 
-		['WEAPON_BATTLEAXE'] = {
-			label = 'Battle Axe',
-			weight = 6500,
-			durability = 0.1,
-		},
+		-- ['WEAPON_BATTLEAXE'] = {
+		-- 	label = 'Battle Axe',
+		-- 	weight = 6500,
+		-- 	durability = 0.1,
+		-- },
 
-		['WEAPON_BOTTLE'] = {
-			label = 'Bottle',
-			weight = 350,
-			durability = 0.1,
-		},
+		-- ['WEAPON_BOTTLE'] = {
+		-- 	label = 'Bottle',
+		-- 	weight = 350,
+		-- 	durability = 0.1,
+		-- },
 
 		['WEAPON_BULLPUPRIFLE'] = {
 			label = 'Bullpup Rifle',
@@ -428,17 +226,17 @@ return {
 			ammoname = 'ammo-rifle2'
 		},
 
-		['WEAPON_CROWBAR'] = {
-			label = 'Crowbar',
-			weight = 2500,
-			durability = 0.1,
-		},
+		-- ['WEAPON_CROWBAR'] = {
+		-- 	label = 'Crowbar',
+		-- 	weight = 2500,
+		-- 	durability = 0.1,
+		-- },
 
-		['WEAPON_DAGGER'] = {
-			label = 'Dagger',
-			weight = 800,
-			durability = 0.1,
-		},
+		-- ['WEAPON_DAGGER'] = {
+		-- 	label = 'Dagger',
+		-- 	weight = 800,
+		-- 	durability = 0.1,
+		-- },
 
 		['WEAPON_DBSHOTGUN'] = {
 			label = 'Double Barrel Shotgun',
@@ -492,11 +290,11 @@ return {
 			durability = 0.1,
 		},
 
-		['WEAPON_GOLFCLUB'] = {
-			label = 'Golf Club',
-			weight = 330,
-			durability = 0.1,
-		},
+		-- ['WEAPON_GOLFCLUB'] = {
+		-- 	label = 'Golf Club',
+		-- 	weight = 330,
+		-- 	durability = 0.1,
+		-- },
 
 		['WEAPON_GRENADE'] = {
 			label = 'Grenade',
@@ -518,17 +316,17 @@ return {
 			ammoname = 'ammo-45'
 		},
 
-		['WEAPON_HAMMER'] = {
-			label = 'Hammer',
-			weight = 1200,
-			durability = 0.1,
-		},
+		-- ['WEAPON_HAMMER'] = {
+		-- 	label = 'Hammer',
+		-- 	weight = 1200,
+		-- 	durability = 0.1,
+		-- },
 
-		['WEAPON_HATCHET'] = {
-			label = 'Hatchet',
-			weight = 1000,
-			durability = 0.1,
-		},
+		-- ['WEAPON_HATCHET'] = {
+		-- 	label = 'Hatchet',
+		-- 	weight = 1000,
+		-- 	durability = 0.1,
+		-- },
 
 		['WEAPON_HEAVYRIFLE'] = {
 			label = 'Heavy Rifle',
@@ -587,23 +385,23 @@ return {
 			ammoname = 'ammo-heavysniper'
 		},
 
-		['WEAPON_KNIFE'] = {
-			label = 'Knife',
-			weight = 300,
-			durability = 0.1,
-		},
+		-- ['WEAPON_KNIFE'] = {
+		-- 	label = 'Knife',
+		-- 	weight = 300,
+		-- 	durability = 0.1,
+		-- },
 
-		['WEAPON_KNUCKLE'] = {
-			label = 'Knuckle Dusters',
-			weight = 300,
-			durability = 0.1,
-		},
+		-- ['WEAPON_KNUCKLE'] = {
+		-- 	label = 'Knuckle Dusters',
+		-- 	weight = 300,
+		-- 	durability = 0.1,
+		-- },
 
-		['WEAPON_MACHETE'] = {
-			label = 'Machete',
-			weight = 1000,
-			durability = 0.1,
-		},
+		-- ['WEAPON_MACHETE'] = {
+		-- 	label = 'Machete',
+		-- 	weight = 1000,
+		-- 	durability = 0.1,
+		-- },
 
 		['WEAPON_MACHINEPISTOL'] = {
 			label = 'Machine Pistol',
@@ -733,11 +531,11 @@ return {
 			ammoname = 'ammo-9'
 		},
 
-		['WEAPON_POOLCUE'] = {
-			label = 'Pool Cue',
-			weight = 146,
-			durability = 0.1,
-		},
+		-- ['WEAPON_POOLCUE'] = {
+		-- 	label = 'Pool Cue',
+		-- 	weight = 146,
+		-- 	durability = 0.1,
+		-- },
 
 		['WEAPON_CANDYCANE'] = {
 			label = 'Candy Cane',
@@ -920,12 +718,12 @@ return {
 			ammoname = 'ammo-shotgun'
 		},
 
-		['WEAPON_SWITCHBLADE'] = {
-			label = 'Switchblade',
-			weight = 300,
-			durability = 0.1,
-			anim = { 'anim@melee@switchblade@holster', 'unholster', 200, 'anim@melee@switchblade@holster', 'holster', 600 },
-		},
+		-- ['WEAPON_SWITCHBLADE'] = {
+		-- 	label = 'Switchblade',
+		-- 	weight = 300,
+		-- 	durability = 0.1,
+		-- 	anim = { 'anim@melee@switchblade@holster', 'unholster', 200, 'anim@melee@switchblade@holster', 'holster', 600 },
+		-- },
 
 		['WEAPON_VINTAGEPISTOL'] = {
 			label = 'Vintage Pistol',
@@ -969,591 +767,6 @@ return {
 	},
 
 	Components = {
-
-		['g18c_mag2'] = {
-			label = 'Glock-18C - Extended Mag',
-			weight = 120,
-			type = 'magazine',
-			client = {
-				component = {
-					`COMPONENT_GLOCK18C_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['g19g1_mag2'] = {
-			label = 'Glock-19 G1 - Extended Mag',
-			weight = 120,
-			type = 'magazine',
-			client = {
-				component = {
-					`COMPONENT_GLOCK19G1_CLIP_01`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['g20_mag2'] = {
-			label = 'Glock-20 - Extended Mag',
-			weight = 120,
-			type = 'magazine',
-			client = {
-				component = {
-					`COMPONENT_GLOCK20_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-		['g20_flashlight'] = {
-			label = 'Glock 20 - Flashlight',
-			weight = 120,
-			type = 'flashlight',
-			client = {
-				component = {
-					`COMPONENT_AT_GLOCK20_FLSH`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['tec9i_mag2'] = {
-			label = 'Intratect TEC-9 - Flashlight',
-			weight = 120,
-			type = 'magazine',
-			client = {
-				component = {
-					`COMPONENT_TEC9I_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['renetti_mag1'] = {
-			label = 'Renetti - Extended Mag',
-			weight = 120,
-			type = 'magazine',
-			client = {
-				component = {
-					`COMPONENT_RENETTI_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['renetti_supp'] = {
-			label = 'Renetti - Suppressor',
-			weight = 280,
-			type = 'muzzle',
-			client = {
-				component = {
-					`COMPONENT_AT_PI_RENETTI_SUPP`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['kscmp9tan_supp'] = {
-			label = 'KSC MP9 TAN - Suppressor',
-			weight = 280,
-			type = 'muzzle',
-			client = {
-				component = {
-					`COMPONENT_AT_AR_KSCMP9TAN_SUPP`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['kscmp9tan_mag1'] = {
-			label = 'KSC MP9 TAN - Extended Mag',
-			weight = 120,
-			type = 'magazine',
-			client = {
-				component = {
-					`COMPONENT_KSCMP9TAN_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['kscmp9tan_scope'] = {
-			label = 'KSC MP9 TAN - Macro Scope',
-			type = 'sight',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_KSCMP9TAN_SCOPE_MACRO`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_flashlight'] = {
-			label = 'Tactical Flashlight',
-			weight = 120,
-			type = 'flashlight',
-			client = {
-				component = {
-					`COMPONENT_AT_AR_FLSH`,
-					`COMPONENT_AT_AR_FLSH_REH`,
-					`COMPONENT_AT_PI_FLSH`,
-					`COMPONENT_AT_PI_FLSH_02`,
-					`COMPONENT_AT_PI_FLSH_03`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_suppressor_light'] = {
-			label = 'Suppressor',
-			weight = 280,
-			type = 'muzzle',
-			client = {
-                image = 'at_suppressor.png',
-				component = {
-					`COMPONENT_AT_PI_SUPP`,
-					`COMPONENT_AT_PI_SUPP_02`,
-					`COMPONENT_CERAMICPISTOL_SUPP`,
-					`COMPONENT_PISTOLXM3_SUPP`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_suppressor_heavy'] = {
-			label = 'Tactical Suppressor',
-			weight = 280,
-			type = 'muzzle',
-			client = {
-                image = 'at_suppressor.png',
-				component = {
-					`COMPONENT_AT_AR_SUPP`,
-					`COMPONENT_AT_AR_SUPP_02`,
-					`COMPONENT_AT_SR_SUPP`,
-					`COMPONENT_AT_SR_SUPP_03`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_grip'] = {
-			label = 'Grip',
-			type = 'grip',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_AR_AFGRIP`,
-					`COMPONENT_AT_AR_AFGRIP_02`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_barrel'] = {
-			label = 'Heavy Barrel',
-			type = 'barrel',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_AR_BARREL_02`,
-					`COMPONENT_AT_BP_BARREL_02`,
-					`COMPONENT_AT_CR_BARREL_02`,
-					`COMPONENT_AT_MG_BARREL_02`,
-					`COMPONENT_AT_MRFL_BARREL_02`,
-					`COMPONENT_AT_SB_BARREL_02`,
-					`COMPONENT_AT_SC_BARREL_02`,
-					`COMPONENT_AT_SR_BARREL_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_extended_pistol'] = {
-			label = 'Extended Pistol Clip',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_extended.png',
-				component = {
-					`COMPONENT_APPISTOL_CLIP_02`,
-					`COMPONENT_CERAMICPISTOL_CLIP_02`,
-					`COMPONENT_COMBATPISTOL_CLIP_02`,
-					`COMPONENT_HEAVYPISTOL_CLIP_02`,
-					`COMPONENT_PISTOL_CLIP_02`,
-					`COMPONENT_PISTOL_MK2_CLIP_02`,
-					`COMPONENT_PISTOL50_CLIP_02`,
-					`COMPONENT_SNSPISTOL_CLIP_02`,
-					`COMPONENT_SNSPISTOL_MK2_CLIP_02`,
-					`COMPONENT_VINTAGEPISTOL_CLIP_02`,
-                    `COMPONENT_TECPISTOL_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_extended_smg'] = {
-			label = 'Extended SMG Clip',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_extended.png',
-				component = {
-					`COMPONENT_ASSAULTSMG_CLIP_02`,
-					`COMPONENT_COMBATPDW_CLIP_02`,
-					`COMPONENT_MACHINEPISTOL_CLIP_02`,
-					`COMPONENT_MICROSMG_CLIP_02`,
-					`COMPONENT_MINISMG_CLIP_02`,
-					`COMPONENT_SMG_CLIP_02`,
-					`COMPONENT_SMG_MK2_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_extended_shotgun'] = {
-			label = 'Extended Shotgun Clip',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_extended2.png',
-				component = {
-					`COMPONENT_ASSAULTSHOTGUN_CLIP_02`,
-					`COMPONENT_HEAVYSHOTGUN_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_extended_rifle'] = {
-			label = 'Extended Rifle Clip',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_extended2.png',
-				component = {
-					`COMPONENT_ADVANCEDRIFLE_CLIP_02`,
-					`COMPONENT_ASSAULTRIFLE_CLIP_02`,
-					`COMPONENT_ASSAULTRIFLE_MK2_CLIP_02`,
-					`COMPONENT_BULLPUPRIFLE_CLIP_02`,
-					`COMPONENT_BULLPUPRIFLE_MK2_CLIP_02`,
-					`COMPONENT_CARBINERIFLE_CLIP_02`,
-					`COMPONENT_CARBINERIFLE_MK2_CLIP_02`,
-					`COMPONENT_COMPACTRIFLE_CLIP_02`,
-					`COMPONENT_HEAVYRIFLE_CLIP_02`,
-					`COMPONENT_MILITARYRIFLE_CLIP_02`,
-					`COMPONENT_SPECIALCARBINE_CLIP_02`,
-					`COMPONENT_SPECIALCARBINE_MK2_CLIP_02`,
-					`COMPONENT_TACTICALRIFLE_CLIP_02`,
-					`COMPONENT_BATTLERIFLE_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_extended_mg'] = {
-			label = 'Extended MG Clip',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_drum.png',
-				component = {
-					`COMPONENT_GUSENBERG_CLIP_02`,
-					`COMPONENT_MG_CLIP_02`,
-					`COMPONENT_COMBATMG_CLIP_02`,
-					`COMPONENT_COMBATMG_MK2_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_extended_sniper'] = {
-			label = 'Extended Sniper Clip',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_extended2.png',
-				component = {
-					`COMPONENT_HEAVYSNIPER_MK2_CLIP_02`,
-					`COMPONENT_MARKSMANRIFLE_CLIP_02`,
-					`COMPONENT_MARKSMANRIFLE_MK2_CLIP_02`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_drum_smg'] = {
-			label = 'SMG Drum',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_drum.png',
-				component = {
-					`COMPONENT_COMBATPDW_CLIP_03`,
-					`COMPONENT_MACHINEPISTOL_CLIP_03`,
-					`COMPONENT_SMG_CLIP_03`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_drum_shotgun'] = {
-			label = 'Shotgun Drum',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_drum.png',
-				component = {
-					`COMPONENT_HEAVYSHOTGUN_CLIP_03`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_clip_drum_rifle'] = {
-			label = 'Rifle Drum',
-			type = 'magazine',
-			weight = 280,
-			client = {
-                image = 'at_clip_drum.png',
-				component = {
-					`COMPONENT_ASSAULTRIFLE_CLIP_03`,
-					`COMPONENT_COMPACTRIFLE_CLIP_03`,
-					`COMPONENT_CARBINERIFLE_CLIP_03`,
-					`COMPONENT_SPECIALCARBINE_CLIP_03`,
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_compensator'] = {
-			label = 'Compensator',
-			type = 'muzzle',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_PI_COMP`,
-					`COMPONENT_AT_PI_COMP_02`,
-					`COMPONENT_AT_PI_COMP_03`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_macro'] = {
-			label = 'Macro Scope',
-			type = 'sight',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_SCOPE_MACRO`,
-					`COMPONENT_AT_SCOPE_MACRO_02`,
-					`COMPONENT_AT_SCOPE_MACRO_MK2`,
-					`COMPONENT_AT_SCOPE_MACRO_02_MK2`,
-					`COMPONENT_AT_SCOPE_MACRO_02_SMG_MK2`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_small'] = {
-			label = 'Small Scope',
-			type = 'sight',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_SCOPE_SMALL`,
-					`COMPONENT_AT_SCOPE_SMALL_02`,
-					`COMPONENT_AT_SCOPE_SMALL_MK2`,
-					`COMPONENT_AT_SCOPE_SMALL_SMG_MK2`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_medium'] = {
-			label = 'Medium Scope',
-			type = 'sight',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_SCOPE_MEDIUM`,
-					`COMPONENT_AT_SCOPE_MEDIUM_MK2`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_large'] = {
-			label = 'Large Scope',
-			type = 'sight',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_SCOPE_LARGE_MK2`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_advanced'] = {
-			label = 'Advanced Scope',
-			type = 'sight',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_SCOPE_MAX`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_nv'] = {
-			label = 'NV Scope',
-			type = 'sight',
-			weight = 420,
-			client = {
-				component = {
-					`COMPONENT_AT_SCOPE_NV`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_thermal'] = {
-			label = 'Thermal Scope',
-			type = 'sight',
-			weight = 420,
-			client = {
-				component = {
-					`COMPONENT_AT_SCOPE_THERMAL`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_scope_holo'] = {
-			label = 'Holographic Sight',
-			type = 'sight',
-			weight = 280,
-			client = {
-				component = {
-					`COMPONENT_AT_PI_RAIL`,
-					`COMPONENT_AT_PI_RAIL_02`,
-					`COMPONENT_AT_SIGHTS`,
-					`COMPONENT_AT_SIGHTS_SMG`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_flat'] = {
-			label = 'Flat Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_01`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_tactical'] = {
-			label = 'Tactical Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_02`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_fat'] = {
-			label = 'Fat Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_03`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_precision'] = {
-			label = 'Precision Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_04`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_heavy'] = {
-			label = 'Heavy Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_05`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_slanted'] = {
-			label = 'Slanted Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_06`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_split'] = {
-			label = 'Split Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_07`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_squared'] = {
-			label = 'Squared Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_08`
-				},
-				usetime = 2500
-			}
-		},
-
-		['at_muzzle_bell'] = {
-			label = 'Bell Muzzle',
-			type = 'muzzle',
-			weight = 80,
-			client = {
-				component = {
-					`COMPONENT_AT_MUZZLE_09`
-				},
-				usetime = 2500
-			}
-		},
 
 		['at_skin_luxe'] = {
 			label = 'Luxury Weapon Kit',
