@@ -88,7 +88,7 @@ function BackCrate(data)
 
     while not response do
         response = lib.callback.await('Trucker:callback:GetDataSupplyFromId', source, data.id)
-        print('Trucker Debug: Get Supply Data (#1) From ID:', data.id)
+        -- print('Trucker Debug: Get Supply Data (#1) From ID:', data.id)
         Wait(100)
     end
 
@@ -152,7 +152,7 @@ function BuyCrate(data)
 
     while not response do
         response = lib.callback.await('Trucker:callback:GetDataSupplyFromId', source, data.id)
-        print('Trucker Debug: Get Supply Data (#2) From ID:', data.id)
+        -- print('Trucker Debug: Get Supply Data (#2) From ID:', data.id)
         Wait(100)
     end
     response = response[1]
@@ -225,7 +225,7 @@ function SellCrate(data)
 
     while not response do
         response = lib.callback.await('Trucker:callback:GetDataOrderFromId', source, data.id)
-        print('Trucker Debug: Get Order Data (#1) From ID:', data.id)
+        -- print('Trucker Debug: Get Order Data (#1) From ID:', data.id)
         Wait(100)
     end
     response = response[1]

@@ -47,7 +47,7 @@ local Tasks = {
         }
     },
     ['kd3'] = {
-        Coords = vector3(412.569, -979.555, 29.429),
+        Coords = vector3(453.539, -980.940, 30.661),
         MessageHint = {
             '~y~[Tutorial]~s~ Đến Mission Row Police Station để tiến hành đăng ký ID Card.',
             '~y~[Tutorial]~s~ Bạn hãy vào bên trong Police Station để làm đơn đăng ký.'

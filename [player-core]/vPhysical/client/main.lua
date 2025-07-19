@@ -2,7 +2,8 @@ local currentClipset = nil
 
 function SetMovementClipset(ped, clipset, blend)
     if not clipset then
-        return currentClipset = clipset
+        currentClipset = clipset
+        return
     end
     RequestAnimSet(clipset)
     while not HasAnimSetLoaded(clipset) do
@@ -25,7 +26,7 @@ Citizen.CreateThread(function()
         local Sleep = 10000
         if LocalPlayer.state.Physical then
             local In = {
-                Vehicle = GetVehiclePedIsIn(PlayerPedId(), false) > 0
+                Vehicle = GetVehiclePedIsIn(PlayerPedId(), false) > 0,
                 Job     = LocalPlayer.state.InJob
             }
             if GetEntitySpeed(PlayerPedId()) > 1.0 and not In.Vehicle then
@@ -49,9 +50,6 @@ Citizen.CreateThread(function()
                 LocalPlayer.state:set('Physical', value + 2, true)
                 Sleep = 30000
             end
-
-            SetMovementClipset(PlayerPedId(), "move_m@drunk@verydrunk", 1.0)
-
             if LocalPlayer.state.Physical < 10 then
                 SetRunSprintMultiplierForPlayer(PlayerId(), 0.5) -- Bình thường là 1.0
                 if not GetCurrentClipset() then 
@@ -70,7 +68,7 @@ Citizen.CreateThread(function()
             end
 
         end
-        Wait(1000)
+        Wait(Sleep)
     end
 end)
 

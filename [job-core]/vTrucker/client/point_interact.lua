@@ -327,7 +327,6 @@ Citizen.CreateThread(function()
                                         local results = false
                                         local players = lib.getNearbyPlayers(GetEntityCoords(PlayerPedId()), 20, true)
                                         for i, v in pairs(players) do
-                                            print(Player(GetPlayerServerId(v.id)).state.playerName, VehicleData.Carrier, Player(GetPlayerServerId(v.id)).state.playerName == VehicleData.Carrier)
                                             if Player(GetPlayerServerId(v.id)).state.playerName == VehicleData.Carrier then
                                                 results = true
                                             end

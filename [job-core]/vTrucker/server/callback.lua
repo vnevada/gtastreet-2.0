@@ -15,7 +15,7 @@ lib.callback.register('Trucker:callback:GetAvailableRoutes', function(source)
             to2.items, to2.price
         FROM truck_supply ts
         JOIN truck_order to2 ON ts.items = to2.items
-        WHERE ts.stock > 0 AND to2.stock < 1000
+        WHERE ts.stock > 0 AND to2.stock < 5000
     ]])
 
     if not result or #result == 0 then
@@ -56,8 +56,6 @@ lib.callback.register('vTrucker:getBlipPoints', function(source)
         order = order
     }
 end)
-
-
 
 lib.callback.register('Trucker:callback:GetSupplies', function(source)
     local response = MySQL.query.await('SELECT * FROM truck_supply')

@@ -16,7 +16,7 @@ function Draw3DText(coords, text)
     ClearDrawOrigin()
 end
 
-local coords = vector3(442.867, -982.085, 31.778)
+local coords = vector3(452.351, -977.250, 30.661)
 
 Citizen.CreateThread(function()
 	while true do

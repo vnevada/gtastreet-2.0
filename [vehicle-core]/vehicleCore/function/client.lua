@@ -238,7 +238,7 @@ RegisterKeyMapping('trunk', 'Engine - Khoi dong xe', 'keyboard', 'E')
 
 
 local TrunkData = {
-	[`foodbike`] = {distance = 10}
+	[`faggio`] = {distance = 10}
 }
 
 RegisterCommand('trunk', function(source)
@@ -277,7 +277,8 @@ function OpenGlovebox(vehicle, tdistance)
 	local playerId = GetPlayerServerId(PlayerId())
 	if GetVehicleNumberPlateText(vehicle) ~= nil then
 		if string.find(GetVehicleNumberPlateText(vehicle), 'GC') == nil and string.find(GetVehicleNumberPlateText(vehicle), 'GP') == nil then
-			if tdistance < 1 then
+			print(tdistance)
+			if tdistance < 1.1 then
 				if GetVehicleDoorLockStatus(vehicle) == 2 or Entity(vehicle).state.Locked then
 					return exports.core_function:Notify(playerId, 6000, 'error', 'Phương tiện đã bị khóa', 'Bạn không thể mở cốp xe phương tiện đang bị khóa.')
 				else
@@ -295,10 +296,10 @@ function OpenGlovebox(vehicle, tdistance)
 end
 
 RegisterNetEvent('VehicleCore:client:CloseTrunk', function(plate)
+	exports.ox_inventory:closeInventory()
 	if GetVehiclePedIsIn(PlayerPedId(), false) < 1 then
 		ClearPedTasksImmediately(PlayerPedId())
 	end
-	exports.ox_inventory:closeInventory()
 	for i, v in pairs(ESX.Game.GetVehicles()) do
 		if GetVehicleNumberPlateText(v) == plate then
 			Wait(1000)
@@ -306,4 +307,11 @@ RegisterNetEvent('VehicleCore:client:CloseTrunk', function(plate)
 			break
 		end
 	end
+end)
+
+RegisterCommand('testglove', function(source)
+	local vehicle = GetVehiclePedIsIn(PlayerPedId(), false)
+local plate = GetVehicleNumberPlateText(vehicle):gsub("%s+", "")
+
+exports.ox_inventory:openInventory('glovebox', { id = plate })
 end)

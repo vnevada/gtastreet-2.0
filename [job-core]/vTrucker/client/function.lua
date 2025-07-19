@@ -166,10 +166,10 @@ end
 
 function SelecteRoute()
     SetNuiFocus(true, true)
-    print("[DEBUG] Routes gửi về UI: " .. json.encode(routes))
+    -- print("[DEBUG] Routes gửi về UI: " .. json.encode(routes))
     -- Gọi route trước, rồi gọi blip sau
     lib.callback('Trucker:callback:GetAvailableRoutes', false, function(routes)
-        print("🔁 Nhận route từ server:", json.encode(routes))
+        -- print("🔁 Nhận route từ server:", json.encode(routes))
         
         -- Gửi dữ liệu route lên UI và mở menu
         SendNUIMessage({

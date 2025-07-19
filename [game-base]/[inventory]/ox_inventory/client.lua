@@ -44,6 +44,7 @@ plyState:set('invHotkeys', false, false)
 plyState:set('canUseWeapons', false, false)
 
 local function canOpenInventory()
+	print(PlayerData.loaded)
     if not PlayerData.loaded then
         return shared.info('cannot open inventory', '(player inventory has not loaded)')
     end
@@ -151,6 +152,7 @@ function client.openInventory(inv, data)
 		-- end
 	end
 
+	print(inv)
 	if inv == 'dumpster' and cache.vehicle then
 		return lib.notify({ id = 'inventory_right_access', type = 'error', description = locale('inventory_right_access') })
 	end
@@ -243,6 +245,7 @@ function client.openInventory(inv, data)
     end
 
     -- Stash does not exist
+	print(left, right, accessError, inv)
     if not left then
         if left == false then return false end
 
