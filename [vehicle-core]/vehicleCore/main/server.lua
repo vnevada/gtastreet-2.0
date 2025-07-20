@@ -22,10 +22,10 @@ end
 
 local vehiclePersonal = {}
 
-RegisterNetEvent("vehiclePersonal:server:UpdateDataToAll", function()
-    vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
-    TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", -1, vehiclePersonal)
-end)
+-- RegisterNetEvent("vehiclePersonal:server:UpdateDataToAll", function()
+--     vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
+--     TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", -1, vehiclePersonal)
+-- end)
 
 RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
     vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
