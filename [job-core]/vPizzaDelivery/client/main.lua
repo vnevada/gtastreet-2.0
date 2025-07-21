@@ -280,7 +280,7 @@ FindHouse = function()
                 Wait(100)
             end
 
-            GuestOrder.Price = #(GetEntityCoords(PlayerPedId()) - vec3(GuestOrder.Coords.x, GuestOrder.Coords.y, GuestOrder.Coords.z)) * Config.PizzaBox.RewardsRate
+            GuestOrder.Price = #(GetEntityCoords(PlayerPedId()) - vec3(GuestOrder.Coords.x, GuestOrder.Coords.y, GuestOrder.Coords.z)) * Config.PizzaBox.RewardsRate + 3
 
             RemoveBlip(GuestOrder.Blip)
             GuestOrder.Blip = AddBlipForCoord(vec3(GuestOrder.Coords.x, GuestOrder.Coords.y, GuestOrder.Coords.z))

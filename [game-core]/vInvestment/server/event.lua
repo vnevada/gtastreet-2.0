@@ -31,6 +31,7 @@ RegisterNetEvent('vInvestment:server:AddItem', function(item, count, durability)
         end
     end
 
+    local xPlayer = ESX.GetPlayerFromId(source)
     if Until.Function.HasResource(Config.Inventory) then
         if Config.Inventory == 'ox_inventory' then
             local metadata = {}

@@ -289,19 +289,6 @@ RegisterNetEvent('RealisticVehicleFailure:client:StartRepair', function(type)
 	end
 end)
 
-Citizen.CreateThread(function()
-    while true do
-        Wait(0)
-		local vehicleId = GetVehiclePedIsIn(PlayerPedId(), false)
-
-		if vehicleId ~= 0 then
-			if Entity(vehicleId).state.RepairVehicle then
-				Draw2DText(('~w~[Sua phuong tien con ~r~%s~w~ giay]'):format(Entity(vehicleId).state.RepairTimeleft), 4, 0.45, 0.8, 1)
-			end
-		end
-    end
-end)
-
 function Draw2DText(content, font, x, y, align)
     SetTextJustification(align)
     SetTextFont(font)
@@ -403,7 +390,8 @@ end)
 if cfg.torqueMultiplierEnabled or cfg.preventVehicleFlip or cfg.limpMode then
 	Citizen.CreateThread(function()
 		while true do
-			Citizen.Wait(0)
+			local veh = GetVehiclePedIsIn(PlayerPedId(), false)
+			local Sleep = 10000
 			if cfg.torqueMultiplierEnabled or cfg.sundayDriver or cfg.limpMode then
 				if pedInSameVehicleLast then
 					local factor = 1.0
@@ -474,6 +462,7 @@ if cfg.torqueMultiplierEnabled or cfg.preventVehicleFlip or cfg.limpMode then
 						factor = cfg.limpModeMultiplier
 					end
 					SetVehicleEngineTorqueMultiplier(vehicle, factor)
+					Sleep = 10
 				end
 			end
 			if cfg.preventVehicleFlip then
@@ -481,8 +470,10 @@ if cfg.torqueMultiplierEnabled or cfg.preventVehicleFlip or cfg.limpMode then
 				if (roll > 75.0 or roll < -75.0) and GetEntitySpeed(vehicle) < 2 then
 					DisableControlAction(2,59,true) -- Disable left/right
 					DisableControlAction(2,60,true) -- Disable up/down
+					Sleep = 5
 				end
 			end
+			Wait(Sleep)
 		end
 	end)
 end

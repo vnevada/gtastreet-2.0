@@ -581,7 +581,7 @@ ESX.RegisterServerCallback('tom_id:getAllSubmissions', function(source, cb)
     local job = xPlayer.getJob() and xPlayer.getJob().name or "unknown"
     local submissions = {}
 
-    if job == "police" then
+    if Player(source).state.factionCategory == "police" then
         -- Cảnh sát: lấy tất cả đơn
         exports.oxmysql:query("SELECT * FROM id_cards", {}, function(idResults)
             for _, row in ipairs(idResults) do

@@ -35,17 +35,17 @@ Config.Coords = {
 
 Config.PizzaBox = {
     Item = 'pizza_box',
-    Price = 10,
-    RewardsRate = 0.2,
+    Price = 3,
+    RewardsRate = 0.025,
 }
 
 Config.Vehicles = {
-    [1] = { model = 'foodbike', hash = `foodbike` },
-    [2] = { model = 'foodbike', hash = `foodbike` },
+    [1] = { model = 'faggio', hash = `faggio` },
+    [2] = { model = 'faggio', hash = `faggio` },
 }
 
 Config.VehiclesAllow = {
-    [`foodbike`] = true
+    [`faggio`] = true
 }
 
 Config.Guest = {

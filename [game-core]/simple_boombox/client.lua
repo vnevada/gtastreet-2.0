@@ -125,7 +125,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        local Sleep = 10000
         for i, v in pairs(Boombox) do
             local playerCoords  = GetEntityCoords(PlayerPedId())
             local boomboxCoords = vector3(v.coords.x, v.coords.y, v.coords.z)
@@ -133,8 +133,10 @@ Citizen.CreateThread(function()
             if dist < 5 then
                 FreezeEntityPosition(NetToObj(v.entity), true)
                 Draw3DText(GetEntityCoords(NetToObj(v.entity))-vector(0.0,0.0,0.3), ('%s~n~Volumne: %.1f/1.0'):format(v.id, v.volume, v.distance))
+                Sleep = 3
             end
         end
+        Wait(Sleep)
     end
 end)
 

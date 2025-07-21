@@ -108,6 +108,7 @@ end)
 
 Citizen.CreateThread(function()
 	while true do
+		local Sleep = 10000
 		if carry.InProgress then
 			if carry.type == "beingcarried" then
 				if not IsEntityPlayingAnim(PlayerPedId(), carry.personCarried.animDict, carry.personCarried.anim, 3) then
@@ -118,7 +119,8 @@ Citizen.CreateThread(function()
 					TaskPlayAnim(PlayerPedId(), carry.personCarrying.animDict, carry.personCarrying.anim, 8.0, -8.0, 100000, carry.personCarrying.flag, 0, false, false, false)
 				end
 			end
+			Sleep = 5
 		end
-		Wait(0)
+		Wait(Sleep)
 	end
 end)

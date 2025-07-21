@@ -484,7 +484,7 @@ end)
 -- Enter / Exit marker events
 Citizen.CreateThread(function ()
 	while true do
-		Citizen.Wait(0)
+		local Sleep = 10000
 
 		local coords      = GetEntityCoords(PlayerPedId())
 		local isInMarker  = false
@@ -498,6 +498,7 @@ Citizen.CreateThread(function ()
 		end
 
 		if isInMarker  then
+            Sleep = 5
 			HasAlreadyEnteredMarker = true
 			LastZone                = currentZone
 			TriggerEvent('d3x_vehicleshop:hasEnteredMarker', currentZone)
@@ -507,6 +508,7 @@ Citizen.CreateThread(function ()
 			HasAlreadyEnteredMarker = false
 			TriggerEvent('d3x_vehicleshop:hasExitedMarker', LastZone)
 		end
+        Wait(Sleep)
 	end
 end)
 

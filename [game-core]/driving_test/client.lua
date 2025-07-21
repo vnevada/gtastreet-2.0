@@ -558,6 +558,7 @@ end
 
 CreateThread(function()
     while true do
+        local Sleep = 5000
         if escorting then
             DisableControlAction(0, 30, true)  -- Di chuyển trái/phải
             DisableControlAction(0, 31, true)  -- Tiến/lùi
@@ -571,8 +572,9 @@ CreateThread(function()
             DisableControlAction(0, 289, true) -- F2
             DisableControlAction(0, 170, true) -- F3
             DisableControlAction(0, 167, true) -- F6
+            Sleep = 1
         end
-        Wait(0)
+        Wait(Sleep)
     end
 end)
 
@@ -650,7 +652,7 @@ end
 CreateThread(function()
     local lastWarning = 0
     while true do
-        Wait(0)
+        local Sleep = 10000
         if data.vehicle and IsPedInVehicle(PlayerPedId(), data.vehicle, false) and not exports.vehicleSeatbelt:GetPlayerSeatbelt() then
             -- Chặn điều khiển xe
             DisableControlAction(0, 32, true) -- W
@@ -667,7 +669,9 @@ CreateThread(function()
                 v:SendClientMessage(playerId, 255, 0, 0, "~r~Hãy thắt dây an toàn (phím B hoặc /seatbelt) để điều khiển xe.")
                 lastWarning = GetGameTimer()
             end
+            Sleep = 2
         end
+        Wait(Sleep)
     end
 end)
 

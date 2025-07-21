@@ -153,16 +153,19 @@ end)
 
 Citizen.CreateThread(function()
 	while true do
+		local Sleep = 2000
 		if takeHostage.type == "agressor" then
 			if not IsEntityPlayingAnim(PlayerPedId(), takeHostage.agressor.animDict, takeHostage.agressor.anim, 3) then
 				TaskPlayAnim(PlayerPedId(), takeHostage.agressor.animDict, takeHostage.agressor.anim, 8.0, -8.0, 100000, takeHostage.agressor.flag, 0, false, false, false)
+				Sleep = 1
 			end
 		elseif takeHostage.type == "hostage" then
 			if not IsEntityPlayingAnim(PlayerPedId(), takeHostage.hostage.animDict, takeHostage.hostage.anim, 3) then
 				TaskPlayAnim(PlayerPedId(), takeHostage.hostage.animDict, takeHostage.hostage.anim, 8.0, -8.0, 100000, takeHostage.hostage.flag, 0, false, false, false)
+				Sleep = 1
 			end
 		end
-		Wait(0)
+		Wait(Sleep)
 	end
 end)
 
@@ -183,6 +186,7 @@ end
 
 Citizen.CreateThread(function()
 	while true do 
+		local Sleep = 5000
 		if takeHostage.type == "agressor" then
 			DisableControlAction(0,24,true) -- disable attack
 			DisableControlAction(0,25,true) -- disable aim
@@ -216,6 +220,7 @@ Citizen.CreateThread(function()
 				Wait(100)
 				SetPedShootsAtCoord(PlayerPedId(), 0.0, 0.0, 0.0, 0)
 			end
+			Sleep = 1
 		elseif takeHostage.type == "hostage" then 
 			DisableControlAction(0,21,true) -- disable sprint
 			DisableControlAction(0,24,true) -- disable attack
@@ -240,7 +245,8 @@ Citizen.CreateThread(function()
 			DisableControlAction(0,270,true)
 			DisableControlAction(0,35,true) -- disable move right
 			DisableControlAction(0,271,true)
+			Sleep = 1
 		end
-		Wait(0)
+		Wait(Sleep)
 	end
 end)

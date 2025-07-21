@@ -71,6 +71,6 @@ Citizen.CreateThread(function()
 			beltOn = false
 			speedBuffer[1], speedBuffer[2] = 0.0, 0.0
 		end
-		Citizen.Wait(0)
+		Citizen.Wait(10)
 	end
 end)

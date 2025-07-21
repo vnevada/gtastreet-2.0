@@ -27,18 +27,21 @@ local vehiclePersonal = {}
 --     TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", -1, vehiclePersonal)
 -- end)
 
-RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
-    vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
-    TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", player, vehiclePersonal)
-end)
+-- RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
+--     vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
+--     TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", player, vehiclePersonal)
+-- end)
 
 RegisterNetEvent('VehiclePersonal:server:UpdateDataToPlayer', function(playerId)
+    print(source, GetPlayerName(source), 'đang yêu cầu Event từ phía Server (VehiclePersonal:server:UpdateDataToPlayer)')
     vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
-    TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", playerId, vehiclePersonal)
+    TriggerLatentClientEvent('vehiclePersonal:client:UpdateDataToAll', playerId, 50000, vehiclePersonal)
+
+    -- TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", playerId, vehiclePersonal)
 end)
 
 ESX.RegisterServerCallback('VehicleCore:server:CheckVehicleAvaliable', function(source, callback, plate)
-    local response = MySQL.query.await('SELECT * FROM vehicle_core WHERE plate = ?', {plate})
+    local response = MySQL.query.await('SELECT status FROM vehicle_core WHERE plate = ?', {plate})
     local valid = false
     for i, v in pairs(GetAllVehicles()) do
         local vPlate = GetVehicleNumberPlateText(v)
@@ -93,8 +96,8 @@ ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicles', function(
     local identifier = GetIdentifier(playerId)
     local xPlayer = ESX.GetPlayerFromId(playerId)
 
-    local pData = MySQL.query.await('SELECT * FROM users WHERE identifier = ?', {identifier})
-    local VehicleData = MySQL.query.await('SELECT * FROM vehicle_core WHERE identifier = ?', {pData[1].id})
+    local pData = MySQL.query.await('SELECT id FROM users WHERE identifier = ?', {identifier})
+    local VehicleData = MySQL.query.await('SELECT plate, status FROM vehicle_core WHERE identifier = ?', {pData[1].id})
 
     for i, v in pairs(GetAllVehicles()) do
         for _, vData in pairs(VehicleData) do
@@ -128,6 +131,7 @@ ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicles', function(
 end)
 
 ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicle', function(source, callback, plate)
+    print(source, GetPlayerName(source), 'đang yêu cầu Callback từ phía Server (vehiclePersonal:server:GetPlayerVehicle)')
     MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = @plate', {['@plate'] = plate
     }, function(results)
         callback(results[1])
@@ -141,13 +145,14 @@ ESX.RegisterServerCallback('vehiclePersonal:server:UpdateStatusSpawn', function(
         Entity(entity).state:set('LockLevel', alarm, true)
     end
 
-    local response = MySQL.query.await('SELECT * FROM vehicle_core WHERE plate = ?', {vehiclePlate})
+    local response = MySQL.query.await('SELECT garage FROM vehicle_core WHERE plate = ?', {vehiclePlate})
 
     if exports.mechGarage:CheckGarage(response[1].garage) then
         MySQL.query.await('UPDATE vehicle_core SET status = 1, garage = "BetsyoneilMall" WHERE plate = ?', {vehiclePlate})
     else
         MySQL.query.await('UPDATE vehicle_core SET status = 1 WHERE plate = ?', {vehiclePlate})
     end    
+    print(source, GetPlayerName(source), 'đang yêu cầu Callback từ phía Server (vehiclePersonal:server:UpdateStatusSpawn)')
     response = MySQL.query.await('SELECT * FROM vehicle_core WHERE plate = ?', {vehiclePlate})
     TriggerEvent("VehiclePersonal:server:UpdateDataToPlayer", source)
     callback(response[1])
@@ -160,7 +165,7 @@ ESX.RegisterServerCallback('vehiclePersonal:server:UpdateOnlyStatusDespawn', fun
 end)
 
 ESX.RegisterServerCallback('vehiclePersonal:server:UpdateStatusDespawn', function(source, callback, vehiclePlate, coords, colour, colour2, tires, body, windows, health, fuel, garage)
-    MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = @plate', {['@plate'] = vehiclePlate
+    MySQL.Async.fetchAll('SELECT tires, body, windows FROM vehicle_core WHERE plate = @plate', {['@plate'] = vehiclePlate
     }, function(results)
         ----------------------------- VEHICLE TIRES -----------------------------
         dataTires = json.decode(results[1].tires)
@@ -239,7 +244,7 @@ AddEventHandler("vehiclePersonal:server:DeleteEntityVehicle", function(plate)
 end)
 
 RegisterServerEvent('vehiclePersonal:server:UpdateExpireRental', function(plate)
-    MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = @plate', {['@plate'] = plate
+    MySQL.Async.fetchAll('SELECT rental, name, plate FROM vehicle_core WHERE plate = @plate', {['@plate'] = plate
     }, function(results)
         if json.encode(results) ~= '[]' then
             local dataRental = json.decode(results[1].rental)
@@ -273,7 +278,7 @@ RegisterServerEvent('vehiclePersonal:server:RemoveVehicleRental', function(id, p
             DeleteEntity(globalVehicles[i])
         end
     end
-    local data = MySQL.query.await('SELECT * FROM vehicle_core WHERE plate = @plate', {['@plate'] = plate})
+    local data = MySQL.query.await('SELECT name, plate FROM vehicle_core WHERE plate = @plate', {['@plate'] = plate})
 
     local content = ('Phương tiện **%s** (Plate: **%s**) đã bị xóa vì người thuê xe không gia hạn.'):format(data[1].name or 'Không xác định', data[1].plate)
     TriggerEvent('AdminLog:server:RentalLogs', 10369833, 'Xóa phương tiện', content)
@@ -358,7 +363,7 @@ local vehRent = {}
 
 Citizen.CreateThread(function()
     while true do
-        local data = MySQL.query.await('SELECT * FROM vehicle_core')
+        local data = MySQL.query.await('SELECT status, plate, fakeplate, coords, health, colour, colour2, tires, body, windows, name, fuel, tuner_data, insurance FROM vehicle_core')
         vehRent = data
         local Sleep = 30000
         for i, results in pairs(data) do
@@ -465,7 +470,7 @@ end)
 Citizen.CreateThread(function()
     while true do
         local Sleep = 60000
-        local data = MySQL.query.await('SELECT * FROM vehicle_core')
+        local data = MySQL.query.await('SELECT rental, type, id, plate FROM vehicle_core')
         for i = 1, #data do
             local rental = json.decode(data[i].rental)
             if data[i].type == 'rental' then
@@ -488,7 +493,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        local data = MySQL.query.await('SELECT * FROM vehicle_core')
+        local data = MySQL.query.await('SELECT status, plate, fakeplate FROM vehicle_core')
         local Sleep = 60000
         for i, results in pairs(data) do
             if results.status == 1 then
@@ -520,7 +525,7 @@ AddEventHandler('onResourceStart', function(resourceName)
     if (GetCurrentResourceName() ~= resourceName) then
         return
     end
-    local response = MySQL.query.await('SELECT * FROM vehicle_core WHERE status = 1 AND type = "personal"')
+    local response = MySQL.query.await('SELECT plate, fakeplate, garage, health FROM vehicle_core WHERE status = 1 AND type = "personal"')
     for i, results in pairs(response) do
         local health = nil
         for _, v in pairs(GetAllVehicles()) do

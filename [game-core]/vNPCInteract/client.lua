@@ -263,7 +263,7 @@ end
 CreateThread(function()
     local lastTick = GetGameTimer()
     while true do
-        Wait(0)
+        local Sleep = 5000
         local now = GetGameTimer()
         local dt = now - lastTick
         lastTick = now
@@ -289,6 +289,7 @@ CreateThread(function()
         -- VẼ 3D TEXT VÀ TƯƠNG TÁC
         for _, npc in ipairs(spawnedNpcs) do
             if npc.ped and DoesEntityExist(npc.ped) then
+                Sleep = 1
                 local playerPed = PlayerPedId()
                 local pCoords   = GetEntityCoords(playerPed)
                 local nCoords   = GetEntityCoords(npc.ped)
@@ -362,6 +363,7 @@ CreateThread(function()
                 end
             end
         end
+        Wait(Sleep)
     end
 end)
 

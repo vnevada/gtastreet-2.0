@@ -1,6 +1,6 @@
 local ESX = exports["es_extended"]:getSharedObject()
-local cityhall = vector3(453.5, -980.9, 339.9) -- vị trí đăng ký giấy tờ
-local CityHallCoords = vector3(453.539, -980.940, 30.661, 339.943)
+local cityhall = vector3(453.5, -980.9, 30.661) -- vị trí đăng ký giấy tờ
+local CityHallCoords = vector3(453.539, -980.940, 30.661)
 
 -- Vòng lặp kiểm tra người chơi ở gần City Hall để hiển thị thông báo đăng ký
 Citizen.CreateThread(function()
