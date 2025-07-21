@@ -246,7 +246,7 @@ end)
 Citizen.CreateThread(function()
     while true do
         local Sleep = 10000
-        local data = MySQL.query.await('SELECT * FROM vehicle_rental')
+        local data = MySQL.query.await('SELECT plate, vehicle FROM vehicle_rental')
         
         for i, results in pairs(data) do
             local dataRental = json.decode(results.vehicle)
@@ -275,8 +275,8 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        local RentData = MySQL.query.await('SELECT * FROM vehicle_rental')
-        local Sleep = 1000
+        local RentData = MySQL.query.await('SELECT plate, vehicle FROM vehicle_rental')
+        local Sleep = 30000
         for i, results in pairs(RentData) do
                 
             local vehicle = GetAllVehicles()
@@ -293,6 +293,7 @@ Citizen.CreateThread(function()
                                 Sleep = 0
                                 if not IsPedAPlayer(GetPedInVehicleSeat(vehicle[v], -1)) then
                                     TaskLeaveVehicle(GetPedInVehicleSeat(vehicle[v], -1), vehicle[v], 0)
+                                    Sleep = 5
                                 end
                             end
                         end

@@ -33,7 +33,7 @@ local vehiclePersonal = {}
 -- end)
 
 RegisterNetEvent('VehiclePersonal:server:UpdateDataToPlayer', function(playerId)
-    print(source, GetPlayerName(source), 'đang yêu cầu Event từ phía Server (VehiclePersonal:server:UpdateDataToPlayer)')
+    print(playerId, GetPlayerName(playerId), 'đang yêu cầu Event từ phía Server (VehiclePersonal:server:UpdateDataToPlayer)')
     vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
     TriggerLatentClientEvent('vehiclePersonal:client:UpdateDataToAll', playerId, 50000, vehiclePersonal)
 
@@ -97,7 +97,7 @@ ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicles', function(
     local xPlayer = ESX.GetPlayerFromId(playerId)
 
     local pData = MySQL.query.await('SELECT id FROM users WHERE identifier = ?', {identifier})
-    local VehicleData = MySQL.query.await('SELECT plate, status FROM vehicle_core WHERE identifier = ?', {pData[1].id})
+    local VehicleData = MySQL.query.await('SELECT * FROM vehicle_core WHERE identifier = ?', {pData[1].id})
 
     for i, v in pairs(GetAllVehicles()) do
         for _, vData in pairs(VehicleData) do
@@ -326,46 +326,46 @@ RegisterServerEvent('vehiclePersonal:server:RenewVehicleRental', function(player
     TriggerClientEvent('vehiclePersonal:client:SendMessageRental', playerId, playerId, time)
 end)
 
-Citizen.CreateThread(function()
-    while true do
-        local response = MySQL.query.await('SELECT plate FROM vehicle_core')
-        local Sleep = 60000
-        if response then
-            Sleep = 10000
-            for _, data in pairs(response) do
-                if data.plate then
-                    for i, v in pairs(GetAllVehicles()) do
-                        if DoesEntityExist(v) and StringTrim(GetVehicleNumberPlateText(v)) == StringTrim(data.plate) then
-                            for _, d in pairs(GetAllVehicles()) do
-                                if DoesEntityExist(d) and StringTrim(GetVehicleNumberPlateText(d)) == StringTrim(data.plate) then
-                                    -- print(GetVehicleNumberPlateText(v), GetVehicleNumberPlateText(d), v, d)
-                                    if GetVehicleNumberPlateText(v) == GetVehicleNumberPlateText(d) and v ~= d and GetEntityModel(d) == GetEntityModel(v) then
-                                        DeleteEntity(d)
-                                        -- MySQL.Async.fetchAll('UPDATE vehicle_core SET status = 0 WHERE plate = ? OR fakeplate = ?', {
-                                        --     GetVehicleNumberPlateText(d), Entity(d).state.RealPlate
-                                        -- })
+-- Citizen.CreateThread(function()
+--     while true do
+--         local response = MySQL.query.await('SELECT plate FROM vehicle_core')
+--         local Sleep = 60000
+--         if response then
+--             for _, data in pairs(response) do
+--                 if data.plate then
+--                     Sleep = 10000
+--                     for i, v in pairs(GetAllVehicles()) do
+--                         if DoesEntityExist(v) and StringTrim(GetVehicleNumberPlateText(v)) == StringTrim(data.plate) then
+--                             for _, d in pairs(GetAllVehicles()) do
+--                                 if DoesEntityExist(d) and StringTrim(GetVehicleNumberPlateText(d)) == StringTrim(data.plate) then
+--                                     -- print(GetVehicleNumberPlateText(v), GetVehicleNumberPlateText(d), v, d)
+--                                     if GetVehicleNumberPlateText(v) == GetVehicleNumberPlateText(d) and v ~= d and GetEntityModel(d) == GetEntityModel(v) then
+--                                         DeleteEntity(d)
+--                                         -- MySQL.Async.fetchAll('UPDATE vehicle_core SET status = 0 WHERE plate = ? OR fakeplate = ?', {
+--                                         --     GetVehicleNumberPlateText(d), Entity(d).state.RealPlate
+--                                         -- })
 
-                                        TriggerEvent('AdminLog:server:AddLog', 'vehremove', 'red', ('Phương tiện %s (%s) đã bị xóa vì có sự trùng khớp.'):format(GetEntityModel(d), GetVehicleNumberPlateText(d)))
-                                        Wait(5000)
-                                    end
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-        end
-        Citizen.Wait(Sleep)
-    end
-end)
+--                                         TriggerEvent('AdminLog:server:AddLog', 'vehremove', 'red', ('Phương tiện %s (%s) đã bị xóa vì có sự trùng khớp.'):format(GetEntityModel(d), GetVehicleNumberPlateText(d)))
+--                                         Wait(5000)
+--                                     end
+--                                 end
+--                             end
+--                         end
+--                     end
+--                 end
+--             end
+--         end
+--         Citizen.Wait(Sleep)
+--     end
+-- end)
 
 local vehRent = {}
 
 Citizen.CreateThread(function()
     while true do
-        local data = MySQL.query.await('SELECT status, plate, fakeplate, coords, health, colour, colour2, tires, body, windows, name, fuel, tuner_data, insurance FROM vehicle_core')
+        local data = MySQL.query.await('SELECT * FROM vehicle_core WHERE status = 1')
         vehRent = data
-        local Sleep = 30000
+        local Sleep = 60000
         for i, results in pairs(data) do
             if results.status == 1 then 
                 local vehicle = GetAllVehicles()
@@ -470,7 +470,7 @@ end)
 Citizen.CreateThread(function()
     while true do
         local Sleep = 60000
-        local data = MySQL.query.await('SELECT rental, type, id, plate FROM vehicle_core')
+        local data = MySQL.query.await('SELECT rental, type, id, plate FROM vehicle_core WHERE type = "rental"')
         for i = 1, #data do
             local rental = json.decode(data[i].rental)
             if data[i].type == 'rental' then
@@ -493,7 +493,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        local data = MySQL.query.await('SELECT status, plate, fakeplate FROM vehicle_core')
+        local data = MySQL.query.await('SELECT status, plate, fakeplate FROM vehicle_core WHERE status = 1')
         local Sleep = 60000
         for i, results in pairs(data) do
             if results.status == 1 then

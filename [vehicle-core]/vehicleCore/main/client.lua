@@ -302,33 +302,33 @@ function GetVehiclePersonalData()
     return vehiclePersonal
 end
 
--- Citizen.CreateThread(function()
---     while true do
---         local Sleep = 5000
---         local IsLoaded = ESX.IsPlayerLoaded()
---         if IsLoaded then
---             local vehicle = ESX.Game.GetVehicles()
---             for d = 1, #vehiclePersonal do
---                 for i = 1, #vehicle do
---                     if vehiclePersonal[d].status == 1 and vehiclePersonal[d].type == 'rental' then
---                         if StringTrim(GetVehicleNumberPlateText(vehicle[i])) == StringTrim(vehiclePersonal[d].plate) then
---                             local rental = json.decode(vehiclePersonal[d].rental)
---                             if rental.status == 0 then
---                                 if IsPedInVehicle(PlayerPedId(), vehicle[i], true) then
---                                     local playerId = GetPlayerServerId(PlayerId())
---                                     exports.core_function:Notify(playerId, 10000, 'error', 'Phương tiện đã hết hạn', 'Nếu bạn là chủ phương tiện hãy /v list để gia hạn.')
---                                     TaskLeaveVehicle(PlayerPedId(), vehicle[i], 1)
---                                     Sleep = 0
---                                 end
---                             end
---                         end
---                     end
---                 end
---             end
---         end
---         Citizen.Wait(Sleep)
---     end
--- end)
+Citizen.CreateThread(function()
+    while true do
+        local Sleep = 5000
+        local IsLoaded = ESX.IsPlayerLoaded()
+        if IsLoaded then
+            local vehicle = ESX.Game.GetVehicles()
+            for d = 1, #vehiclePersonal do
+                for i = 1, #vehicle do
+                    if vehiclePersonal[d].status == 1 and vehiclePersonal[d].type == 'rental' then
+                        if StringTrim(GetVehicleNumberPlateText(vehicle[i])) == StringTrim(vehiclePersonal[d].plate) then
+                            local rental = json.decode(vehiclePersonal[d].rental)
+                            if rental.status == 0 then
+                                if IsPedInVehicle(PlayerPedId(), vehicle[i], true) then
+                                    local playerId = GetPlayerServerId(PlayerId())
+                                    exports.core_function:Notify(playerId, 10000, 'error', 'Phương tiện đã hết hạn', 'Nếu bạn là chủ phương tiện hãy /v list để gia hạn.')
+                                    TaskLeaveVehicle(PlayerPedId(), vehicle[i], 1)
+                                    Sleep = 0
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        Citizen.Wait(Sleep)
+    end
+end)
 
 function format_int(amount)
 	local formatted = amount

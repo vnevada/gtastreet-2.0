@@ -194,29 +194,30 @@ end)
 Citizen.CreateThread(function()
 	while true do
 		local Sleep = 10000
-		-- for _, item in pairs(repairCfg.mechanics) do
-		-- 	local coords = vector3(item.x, item.y, item.z)
-		-- 	local distance = #(coords - GetEntityCoords(PlayerPedId()))
-		-- 	if distance <= 10 then
-		-- 		-- if serverHour then
-		-- 			-- if serverHour > 0 and serverHour < 18 then
-		-- 				Draw3DText(coords, '~w~Bam phim ~g~[E]~w~ de sua xe~n~~g~$50~w~/1 lan sua chua')
-		-- 				if IsControlPressed(1, 38) then
-		-- 					TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'citizen')
-		-- 					Wait(1000)
-		-- 				end
-		-- 			end
-		-- 		-- else
-		-- 			-- serverHour = lib.callback.await('RealisticVehicleFailure:client:GetTime')
-		-- 		-- end
-		-- 	-- end
-		-- end
+		for _, item in pairs(repairCfg.mechanics) do
+			Sleep = 3
+			local coords = vector3(item.x, item.y, item.z)
+			local distance = #(coords - GetEntityCoords(PlayerPedId()))
+			if distance <= 10 then
+				-- if serverHour then
+					-- if serverHour > 0 and serverHour < 18 then
+						Draw3DText(coords, '~w~Bam phim ~g~[E]~w~ de sua xe~n~~g~$50~w~/1 lan sua chua')
+						if IsControlPressed(1, 38) then
+							TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'citizen')
+							Wait(1000)
+						end
+					end
+				-- else
+					-- serverHour = lib.callback.await('RealisticVehicleFailure:client:GetTime')
+				-- end
+			-- end
+		end
 
 		if LocalPlayer.state.factionCategory == 'police' then
 			Sleep = 3
 			local coords = {
-				vector3(453.298004, -1022.281311, 28.419512),
-				vector3(446.864, -985.005, 43.691)
+				vector3(447.235, -975.876, 30.661),
+				-- vector3(446.864, -985.005, 43.691)
 			}
 			for i = 1, #coords do
 				local distance = #(coords[i] - GetEntityCoords(PlayerPedId()))
