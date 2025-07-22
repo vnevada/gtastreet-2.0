@@ -70,7 +70,7 @@ function Functions.loadMinimap(state)
 end
 
 CreateThread(function()
-    Wait(2000)
+    Wait(1000)
     SendNUIMessage({ action = 'show' })
     Functions.loadMinimap(true)
 end)

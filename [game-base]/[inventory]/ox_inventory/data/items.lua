@@ -2111,19 +2111,11 @@ return {
 
 	-- Jackets
 	['jacket'] = {
-<<<<<<< HEAD
 		label = 'ï¿½o Khoï¿½c',
 		weight = 500,
 		stack = false,
 		close = true,
 		description = 'Chi?c ï¿½o khoï¿½c m?c du?c',
-=======
-		label = 'Áo Khoác',
-		weight = 500,
-		stack = false,
-		close = true,
-		description = 'Chi?c áo khoác m?c du?c',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2147,19 +2139,11 @@ return {
 
 	-- Shoes
 	['shoes'] = {
-<<<<<<< HEAD
 		label = 'Giï¿½y',
 		weight = 500,
 		stack = false,
 		close = true,
 		description = 'Chi?c giï¿½y m?c du?c',
-=======
-		label = 'Giày',
-		weight = 500,
-		stack = false,
-		close = true,
-		description = 'Chi?c giày m?c du?c',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2169,19 +2153,11 @@ return {
 
 	-- Hats
 	['hat'] = {
-<<<<<<< HEAD
 		label = 'Nï¿½n',
 		weight = 500,
 		stack = false,
 		close = true,
 		description = 'Chi?c nï¿½n m?c du?c',
-=======
-		label = 'Nón',
-		weight = 500,
-		stack = false,
-		close = true,
-		description = 'Chi?c nón m?c du?c',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2205,11 +2181,7 @@ return {
 
 	-- Earring
 	['earring'] = {
-<<<<<<< HEAD
 		label = 'Bï¿½ng Tai',
-=======
-		label = 'Bông Tai',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		weight = 100,
 		stack = false,
 		close = true,
@@ -2223,19 +2195,11 @@ return {
 
 	-- Bag
 	['bag'] = {
-<<<<<<< HEAD
 		label = 'Tï¿½i',
 		weight = 300,
 		stack = false,
 		close = true,
 		description = 'Tï¿½i deo lung ho?c vai.',
-=======
-		label = 'Túi',
-		weight = 300,
-		stack = false,
-		close = true,
-		description = 'Túi deo lung ho?c vai.',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2245,19 +2209,11 @@ return {
 
 	-- Chain
 	['chain'] = {
-<<<<<<< HEAD
 		label = 'Dï¿½y Chuy?n',
 		weight = 100,
 		stack = false,
 		close = true,
 		description = 'Dï¿½y chuy?n deo c? th?i trang.',
-=======
-		label = 'Dây Chuy?n',
-		weight = 100,
-		stack = false,
-		close = true,
-		description = 'Dây chuy?n deo c? th?i trang.',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2267,19 +2223,11 @@ return {
 
 	-- Bracelet
 	['bracelet'] = {
-<<<<<<< HEAD
 		label = 'Vï¿½ng Tay',
 		weight = 100,
 		stack = false,
 		close = true,
 		description = 'Vï¿½ng deo tay nh? g?n.',
-=======
-		label = 'Vòng Tay',
-		weight = 100,
-		stack = false,
-		close = true,
-		description = 'Vòng deo tay nh? g?n.',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2303,19 +2251,11 @@ return {
 
 	-- Watch
 	['watch'] = {
-<<<<<<< HEAD
 		label = 'ï¿½?ng H?',
 		weight = 150,
 		stack = false,
 		close = true,
 		description = 'ï¿½?ng h? deo tay sang tr?ng.',
-=======
-		label = 'Ð?ng H?',
-		weight = 150,
-		stack = false,
-		close = true,
-		description = 'Ð?ng h? deo tay sang tr?ng.',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
@@ -2325,19 +2265,11 @@ return {
 
 	-- Glasses
 	['glasses'] = {
-<<<<<<< HEAD
 		label = 'Kï¿½nh',
 		weight = 120,
 		stack = false,
 		close = true,
 		description = 'Kï¿½nh th?i trang ho?c kï¿½nh rï¿½m.',
-=======
-		label = 'Kính',
-		weight = 120,
-		stack = false,
-		close = true,
-		description = 'Kính th?i trang ho?c kính râm.',
->>>>>>> 39cca514c9bc2ad97bbe43f19925812f34d17361
 		type = 'item',
 		client = {
 			event = 'tom_clothes:useClothes'
