@@ -69,7 +69,7 @@ RegisterCommand('skipems', function(source, args)
     ExecuteCommand(('me đang được bác sĩ đưa lên xe và chở về bệnh viện.'):format(name))
 
     DoScreenFadeOut(5000)
-    RespawnPlayer(PlayerPedId(), vector3(294.561, -1448.652, 29.968), 247.5)
+    RespawnPlayer(PlayerPedId(), vector3(353.788, -1398.192, 32.504), 247.5)
     FreezeEntityPosition(PlayerPedId(), true)
     while not IsScreenFadedOut() do
         Wait(50)
