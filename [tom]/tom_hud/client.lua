@@ -119,9 +119,6 @@ CreateThread(function()
         if inVehicle ~= lastInVehicle then
             lastInVehicle = inVehicle
             SendNUIMessage({ action = "toggleVehicleUI", show = inVehicle })
-
-            -- Thêm dòng này để xử lý minimap
-            DisplayRadar(inVehicle)
         end
     end
 end)
