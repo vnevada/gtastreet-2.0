@@ -64,6 +64,8 @@ function Functions.loadMinimap(state)
     SetMinimapComponentPosition("minimap_mask", "L", "B", 0.0, -0.01, 0.128, 0.20)
     SetMinimapComponentPosition("minimap_blur", "L", "B", -0.01, 0.035, 0.262, 0.300)
     SetBlipAlpha(GetNorthRadarBlip(), 0)
+    SetRadarBigmapEnabled(true, false)
+    Wait(5000)
     SetRadarBigmapEnabled(false, false)
 end
 
