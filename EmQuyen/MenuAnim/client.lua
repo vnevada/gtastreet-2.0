@@ -1,5 +1,21 @@
+local function GetMenuPosition()
+    local resX, resY = GetActiveScreenResolution()
+    local x = resX - 400 
+    local y = 10         
+    return { x = x, y = y }
+end
+
+local menuPosition = GetMenuPosition()
+local menuHeader = "shopui_title_sm_hangar"
+
+if Config.CustomMenuEnabled then
+    local txd = CreateRuntimeTxd('Custom_Menu_Head')
+    CreateRuntimeTextureFromImage(txd, 'Custom_Menu_Head', 'header.png')
+    menuHeader = "Custom_Menu_Head"
+end
+
 local menuPool = NativeUI.CreatePool()
-local mainMenu = NativeUI.CreateMenu("animation", "~b~ANIM")
+local mainMenu = NativeUI.CreateMenu("animation", "~b~ANIM", menuPosition.x, menuPosition.y, menuHeader, menuHeader)
 menuPool:Add(mainMenu)
 
 local animOptions = Config.AnimOptions or {}
@@ -14,14 +30,17 @@ end
 local options = {"gangsign", "nygang", "normal"}
 
 for _, option in ipairs(options) do
-    local sub = menuPool:AddSubMenu(mainMenu, "Anim: " .. option)
+    local sub = menuPool:AddSubMenu(mainMenu, "Anim: " .. option, "", true, true)
+    sub.X = menuPosition.x
+    sub.Y = menuPosition.y
+    sub:SetMenuWidthOffset(-100)
     local animList = animOptions[option]
     local animItems = {}
 
     if animList then
         for _, anim in ipairs(animList) do
             if anim.label and anim.dict and anim.name then
-                local item = NativeUI.CreateItem(anim.label, "Thuc hien anim")
+                local item = NativeUI.CreateItem(anim.label, "thuc hien")
                 sub:AddItem(item)
                 table.insert(animItems, anim)
             end
@@ -41,18 +60,18 @@ for _, option in ipairs(options) do
                     if HasAnimDictLoaded(animData.dict) then
                         TaskPlayAnim(PlayerPedId(), animData.dict, animData.name, 8.0, -8.0, -1, 49, 0, false, false, false)
                     else
-                        ShowNotification("Khong tai duoc dict: " .. animData.dict)
+                        ShowNotification("khong tai duoc: " .. animData.dict)
                     end
                 else
-                    ShowNotification("Anim khong hop le.")
+                    ShowNotification("anim khong hop le.")
                 end
             end)
             if not ok then
-                ShowNotification("Loi xay ra: " .. tostring(err))
+                ShowNotification("loi xay ra: " .. tostring(err))
             end
         end
     else
-        ShowNotification("Khong tim thay danh sach anim cho: " .. option)
+        ShowNotification("khong tim thay danh sach: " .. option)
     end
 
     table.insert(subMenus, sub)
