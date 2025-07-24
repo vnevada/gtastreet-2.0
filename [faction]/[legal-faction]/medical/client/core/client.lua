@@ -185,7 +185,7 @@ RegisterCommand('loadpt', function(source, args)
     end
 end)
 
-local deliverptCoords = vector3(294.215118, -590.096436, 43.129063)
+local deliverptCoords = vector3(305.719, -1433.155, 29.851)
 
 Citizen.CreateThread(function()
 	while true do
@@ -313,7 +313,7 @@ function Draw3DText(coords, text)
 end
 
 local HospitalPoint = {
-    {id = 1, coords = vector3(305.404, -595.939, 43.158)}
+    {id = 1, coords = vector3(355.742, -1396.705, 32.504)}
 }
 
 local HospitalRandom = {
