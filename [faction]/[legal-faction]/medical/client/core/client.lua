@@ -318,12 +318,13 @@ local HospitalPoint = {
 
 local HospitalRandom = {
     {
-        {coords = vector3(353.333, -1399.542, 32.504), heading = 340.541},
-        {coords = vector3(353.333, -1399.542, 32.504), heading = 338.611},
-        {coords = vector3(353.333, -1399.542, 32.504), heading = 337.821},
-        {coords = vector3(353.333, -1399.542, 32.504), heading = 159.609},
-        {coords = vector3(353.333, -1399.542, 32.504), heading = 158.676},
-        {coords = vector3(353.333, -1399.542, 32.504), heading = 156.525},
+        {coords = vector3(364.617, -1403.313, 33.502), heading = 135.891},
+        {coords = vector3(365.157, -1402.762, 33.502), heading = 135.891},
+        {coords = vector3(367.707, -1404.925, 33.502), heading = 135.891},
+        {coords = vector3(361.423, -1407.339, 33.502), heading = 135.891},
+        {coords = vector3(370.097, -1407.054, 33.502), heading = 135.891},
+        {coords = vector3(372.707, -1409.282, 33.502), heading = 135.891},
+        {coords = vector3(369.180, -1413.791, 33.502), heading = 135.891},
     }    
 }
 

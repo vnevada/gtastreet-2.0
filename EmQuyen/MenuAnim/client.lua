@@ -60,7 +60,7 @@ end
 
 menuPool:RefreshIndex()
 
-RegisterCommand("menuanim", function()
+RegisterCommand("animlist", function()
     mainMenu:Visible(not mainMenu:Visible())
 end, false)
 
