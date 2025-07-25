@@ -12,14 +12,19 @@ files {
     'html/js/jquery/*.js',
     'html/js/*.js'
 }
-    
+
 client_scripts {
     'config.lua',
     'client/main.lua',
     'client/exports.lua'
 }
 
+exports {
+    'GetLibObject' 
+}
+
 escrow_ignore {
     'config.lua'
 }
+
 dependency '/assetpacks'
