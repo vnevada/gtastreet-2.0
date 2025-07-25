@@ -67,18 +67,47 @@ Citizen.CreateThread(function()
     end
 end)
 
-RegisterCommand('makefaction', function(source, args)
-    local playerId = GetPlayerServerId(PlayerId())
+RegisterCommand('makefaction', function(_, args)
     local targetId = tonumber(args[1])
+    local playerId = GetPlayerServerId(PlayerId())
+
+    if not targetId then return print("⚠️ Bạn cần nhập ID người chơi.") end
 
     if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
 
-    if LocalPlayer.state.AdminOnDuty == nil then return v:SendErrorMessage(playerId, 'Bạn ~r~cần phải bật Duty~w~ của Admin trước khi thực hiện lệnh này.') end
+    if not v:GetPlayerOnline(targetId) then 
+        return v:SendClientMessage(playerId, 255, 255, 255, '~r~Người chơi không tồn tại.') 
+    end
 
-    if not v:GetPlayerOnline(targetId) then return v:SendClientMessage(playerId, 255, 255, 255, '~r~Warning~w~: Người chơi ~r~không tồn tại~w~, vui lòng kiểm tra lại.') end
+    if not LocalPlayer.state.AdminOnDuty then 
+        return v:SendErrorMessage(playerId, 'Bạn cần bật Duty trước.') 
+    end
 
-    SelectFaction(playerId, targetId)
+    TriggerServerEvent('admin:makefaction:getFactions', targetId)
 end)
+
+RegisterNetEvent('admin:makefaction:showFactionMenu', function(factions, targetId)
+    local options = {}
+    for _, faction in pairs(factions) do
+        table.insert(options, {
+            title = faction.name .. " (" .. faction.type .. ")",
+            description = "ID: " .. faction.id,
+            icon = "users",
+            onSelect = function()
+                TriggerServerEvent('admin:makefaction:assignFaction', targetId, faction)
+            end
+        })
+    end
+
+    lib.registerContext({
+        id = 'makefaction_menu',
+        title = 'Chọn Faction cho người chơi',
+        options = options
+    })
+
+    lib.showContext('makefaction_menu')
+end)
+
 
 function SelectFaction(playerId, targetId)
     local FactionData = exports.faction_panel.ExportFactionData()

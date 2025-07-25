@@ -89,6 +89,7 @@ $(document).ready(function () {
 
   // Mua xe
   $(document).on("click", ".btn-buy", function () {
+    
     const model = $(this).data("model");
     const price = $(this).data("price");
     const color = "rgb(255, 255, 255)"; // hoặc lấy từ thanh chọn màu nếu bạn có

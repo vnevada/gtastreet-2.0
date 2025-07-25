@@ -185,7 +185,7 @@ RegisterCommand('loadpt', function(source, args)
     end
 end)
 
-local deliverptCoords = vector3(294.215118, -590.096436, 43.129063)
+local deliverptCoords = vector3(305.719, -1433.155, 29.851)
 
 Citizen.CreateThread(function()
 	while true do
@@ -313,17 +313,18 @@ function Draw3DText(coords, text)
 end
 
 local HospitalPoint = {
-    {id = 1, coords = vector3(305.404, -595.939, 43.158)}
+    {id = 1, coords = vector3(355.742, -1396.705, 32.504)}
 }
 
 local HospitalRandom = {
     {
-        {coords = vector3(326.070, -574.360, 44.206), heading = 340.541},
-        {coords = vector3(323.026, -572.956, 44.206), heading = 338.611},
-        {coords = vector3(329.204, -575.070, 44.206), heading = 337.821},
-        {coords = vector3(331.327, -569.581, 44.206), heading = 159.609},
-        {coords = vector3(328.411, -568.287, 44.206), heading = 158.676},
-        {coords = vector3(325.551, -567.333, 44.206), heading = 156.525},
+        {coords = vector3(364.617, -1403.313, 33.502), heading = 135.891},
+        {coords = vector3(365.157, -1402.762, 33.502), heading = 135.891},
+        {coords = vector3(367.707, -1404.925, 33.502), heading = 135.891},
+        {coords = vector3(361.423, -1407.339, 33.502), heading = 135.891},
+        {coords = vector3(370.097, -1407.054, 33.502), heading = 135.891},
+        {coords = vector3(372.707, -1409.282, 33.502), heading = 135.891},
+        {coords = vector3(369.180, -1413.791, 33.502), heading = 135.891},
     }    
 }
 

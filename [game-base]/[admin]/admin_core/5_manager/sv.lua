@@ -416,3 +416,63 @@ lib.callback.register('AdminCore:callback:SetAllMoney', function(source, money, 
 
     return { code =  2 }
 end)
+
+RegisterServerEvent('admin:makefaction:getFactions', function(targetId)
+    local src = source
+    local factions = MySQL.query.await('SELECT * FROM faction WHERE type = "gov"')
+    TriggerClientEvent('admin:makefaction:showFactionMenu', src, factions, targetId)
+end)
+RegisterServerEvent('admin:makefaction:assignFaction', function(targetId, faction)
+    local src = source
+    local targetPlayer = ESX.GetPlayerFromId(targetId)
+    if not targetPlayer then return end
+
+    local data = {
+        name = faction.name,
+        rank = 1,
+        division = 0
+    }
+
+    if faction.type == 'gov' then
+        MySQL.query.await('UPDATE users SET faction = ? WHERE identifier = ?', {json.encode(data), targetPlayer.identifier})
+    elseif faction.type == 'gang' then
+        MySQL.query.await('UPDATE users SET gang = ? WHERE identifier = ?', {json.encode(data), targetPlayer.identifier})
+    elseif faction.type == 'business' then
+        MySQL.query.await('UPDATE users SET business = ? WHERE identifier = ?', {json.encode(data), targetPlayer.identifier})
+    end
+
+    local FactionData = MySQL.query.await('SELECT * FROM faction WHERE id = ?', {faction.id})
+    local permissions = json.decode(FactionData[1].permission or '[]')
+
+    for i = #permissions, 1, -1 do
+        if permissions[i].name == targetPlayer.getName() then
+            table.remove(permissions, i)
+        end
+    end
+
+    table.insert(permissions, {
+        name = targetPlayer.getName(),
+        leader = true,
+        members = true,
+        role = true,
+        radio = true,
+        gun = true
+    })
+
+    MySQL.query.await('UPDATE faction SET permission = ? WHERE id = ?', {
+        json.encode(permissions), faction.id
+    })
+
+
+    TriggerEvent('FactionEvent:server:UpdatePlayerStatebag', targetId)
+
+    TriggerClientEvent('chat:addMessage', src, {
+        color = {0, 255, 0},
+        args = {'[Admin]', 'Đã thêm người chơi vào faction ' .. faction.name}
+    })
+
+    TriggerClientEvent('chat:addMessage', targetId, {
+        color = {255, 255, 0},
+        args = {'[Faction]', 'Bạn đã được thêm vào ' .. faction.name .. ' với đầy đủ quyền.'}
+    })
+end)

@@ -101,9 +101,6 @@ ESX.RegisterServerCallback('d3x_vehicleshop:buyVehicle', function(src, cb, vehic
 		return
 	end
 
-	-- Trừ tiền trước
-	xPlayer.removeMoney(price)
-
 	local chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
     local length = 8
     local randomString = ''
