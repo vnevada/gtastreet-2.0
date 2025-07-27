@@ -3,7 +3,7 @@ local drawMessage = {}
 function draw2DText(string, posY, alpha, x)
 	SetTextFont(4)
 	SetTextProportional(1)
-	SetTextScale(0.4, 0.4)
+	SetTextScale(0.1, 0.1)
 	SetTextColour(136, 175, 128, alpha)
 	SetTextDropShadow(0, 0, 0, 0, 255)
 	SetTextEdge(1, 0, 0, 0, 255)
@@ -11,7 +11,7 @@ function draw2DText(string, posY, alpha, x)
 	SetTextOutline()
     SetTextJustification(0)
 	BeginTextCommandDisplayText("STRING")
-    AddTextComponentSubstringPlayerName(string)
+    AddTextComponentSubstringPlayerName('<font face="Roboto">' .. string .. '</font>')
     EndTextCommandDisplayText(x or 0.48, 0.55-posY)
 end
 

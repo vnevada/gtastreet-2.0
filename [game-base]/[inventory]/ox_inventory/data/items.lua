@@ -571,86 +571,102 @@ return {
 
 	['baitlura'] = {
 		label = 'Mồi câu cá',
-		degrade = 2880,
 		weight = 2,
+		durability = 100,
 		stack = true,
 		close = true,
 	},
 	
 	['fish_bluegill'] = {
         label = 'Cá mang xanh',
+        weight = 300,
+		degrade = 4320,
+        stack = true,
+		description = 'Rất phổ biến ở hồ đô thị/hồ công viên, dễ câu, kích cỡ nhỏ.',
+    },
+	['fish_largemouthbass'] = {
+		label = 'Cá vược miệng rộng',
+        weight = 1500,
+		degrade = 4320,
+        stack = true,
+		description = 'Hay xuất hiện ở kênh ven khu dân cư yên tĩnh, ăn mồi sống.',
+	},
+	['fish_seabass'] = {
+		label = 'Cá chẽm',
+        weight = 3000,
+		degrade = 4320, -- 4320 phút = 3 ngày
+        stack = true,
+		description = 'Hay xuất hiện ở kênh ven khu dân cư yên tĩnh, ăn mồi sống.',
+	},
+	['fish_stripedbass'] = {
+		label = 'Cá vược vằn',
+        weight = 4000,
+		degrade = 4320,
+        stack = true,
+		description = 'Câu ở cửa sông/cảng, đặc biệt hiệu quả buổi sáng.',
+	},
+	['fish_salmon'] = {
+		label = 'Cá hồi',
+        weight = 5000,
+		degrade = 4320,
+        stack = true,
+		description = 'Chỉ xuất hiện khi thời tiết lạnh hoặc vùng nước luân chuyển mạnh.',
+	},
+	['fish_tilapia'] = {
+		label = 'Cá rô phi',
+        weight = 1000,
+		degrade = 4320,
+        stack = true,
+		description = 'Cá phổ biến ở nước lợ và cống sạch.',
+	},
+	['fish_urbancatfish'] = {
+		label = 'Cá trê đô thị',
+        weight = 2000,
+		degrade = 4320,
+        stack = true,
+		description = 'Rất phổ biến trong kênh cống, ăn tạp.',
+	},
+	['fish_urbancarp'] = {
+		label = 'Cá chép gù',
+        weight = 1000,
+		degrade = 4320,
+        stack = true,
+		description = 'Hay xuất hiện gần cầu, ven hồ bẩn.',
+	},
+	['fish_scad'] = {
+		label = 'Cá nục',
+        weight = 1000,
+		degrade = 4320,
+        stack = true,
+		description = 'Đôi khi trôi dạt từ cảng, câu được nếu dùng mồi sống.',
+	},
+	['fish_smelt'] = {
+		label = 'Cá đục',
+        weight = 1000,
+		degrade = 4320,
+        stack = true,
+		description = 'Cá nhỏ, xuất hiện gần cống ra biển.',
+	},
+	['fish_bowfin'] = {
+		label = 'Cá lóc Mỹ',
+        weight = 3000,
+		degrade = 4320,
+        stack = true,
+		description = 'Hung dữ, có thể xuất hiện gần vùng nước tù.',
+	},
+	['fish_urbanmyth'] = {
+		label = 'Cá mập con',
+        weight = 5000,
+		degrade = 4320,
+        stack = true,
+		description = 'Trôi từ cảng Long Beach... nhưng chưa ai thấy rõ cả.',
+	},
+	['garbage_bag'] = {
+		label = 'Bao rác/vật ô nhiễm',
         weight = 100,
         stack = true,
-    },
-    ['fish_pinksalmon'] = {
-        label = 'Cá hồi hồng',
-        weight = 200,
-        stack = true,
-    },
-    ['fish_americanshad'] = {
-        label = 'Cá trích Mỹ',
-        weight = 100,
-        stack = true,
-    },
-    ['fish_brooktrout'] = {
-        label = 'Cá hồi suối',
-        weight = 200,
-        stack = true,
-    },
-    ['fish_steelhead'] = {
-        label = 'Cá hồi vân',
-        weight = 100,
-        stack = true,
-    },
-    ['fish_salmon'] = {
-        label = 'Cá hồi',
-        weight = 400,
-        stack = true,
-    },
-    ['fish_largemouthbass'] = {
-        label = 'Cá vược miệng rộng',
-        weight = 250,
-        stack = true,
-    },
-    ['fish_calicobass'] = {
-        label = 'Cá chẽm',
-        weight = 300,
-        stack = true,
-    },
-    ['fish_stripedbass'] = {
-        label = 'Cá vược vằn',
-        weight = 300,
-        stack = true,
-    },
-    ['fish_chinooksalmon'] = {
-        label = 'Cá hồi Chinook',
-        weight = 300,
-        stack = true,
-    },
-    ['fish_pufferfish'] = {
-        label = 'Cá Nóc',
-        weight = 200,
-        stack = true,
-    },
+	},
 
-
-	['evidence_bag'] = {
-		label = 'Filled Evidence Bag',
-		weight = 100,
-		stack = false,
-	},
-	
-	['empty_evidence_bag'] = {
-		label = 'Empty Evidence Bag',
-		weight = 100,
-		stack = true,
-	},
-	
-	['bullet_case'] = {
-		label = 'Vỏ đạn',
-		weight = 3,
-		stack = true,
-	},
 
 	['pizza_box'] = {
 		label = 'Pizza Box',
@@ -2079,32 +2095,32 @@ return {
 	},
 
 	["id_card"] = {
-		label = 'ID Card',
+		label = 'Identity Card',
 		weight = 1,
 		stack = false,
 		close = true,
-		description = 'Giấy Tờ Tùy Thân',
+		description = 'Giấy tờ tùy thân',
 		client = {
 			export = 'tom_id.useIDCard'
 		}
 	},
 
 	["driver_license"] = {
-		label = 'Bằng Lái',
+		label = 'Driving License',
 		weight = 1,
 		stack = false,
 		close = true,
-		description = 'Bằng Lái Xe',
+		description = 'Bằng lái xe',
 		client = {
 			export = 'tom_id.useDriverLicense'
 		}
 	},
 
 	["giaychungnhan"] = {
-		label = 'Giấy Chứng Nhận',
+		label = 'Giấy chứng nhận',
 		weight = 1,
 		stack = false,
-		description = 'Hoàn Thành Bài Thi Thực Hành Lái Xe',
+		description = 'Hoàn thành bài thi bằng lái xe',
 	},
 
 -- Clothes Item --
@@ -2275,5 +2291,19 @@ return {
 			event = 'tom_clothes:useClothes'
 		},
 		allowMetadata = true
+	},
+
+	["cannabis"] = {
+		label = "Cannabis",
+		weight = 3,
+		stack = true,
+		close = true,
+	},
+
+	["marijuana"] = {
+		label = "Marijuana",
+		weight = 2,
+		stack = true,
+		close = true,
 	},
 }

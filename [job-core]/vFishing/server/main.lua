@@ -1,5 +1,5 @@
 RegisterServerEvent('fishing:server:SetPlayerFish', function(source, FishingName)
-    exports.ox_inventory:AddItem(source, 'fish_'..FishingName, 1)
+    exports.ox_inventory:AddItem(source, FishingName, 1)
 end)
 
 RegisterServerEvent('fishing:server:SetRodDurability', function(playerId, FishingRod, data)
@@ -11,7 +11,17 @@ RegisterServerEvent('fishing:server:SetRodDurability', function(playerId, Fishin
 end)
 
 RegisterServerEvent('fishing:server:RemoveBait', function(source)
-    exports.ox_inventory:RemoveItem(source, 'baitlura', 1)
+    local results = true
+    local item = exports.ox_inventory:GetInventory(source, true)
+    for i, v in pairs(item.items) do
+        if string.match(v.name, "baitlura") then
+            print(json.encode(v))
+            if v.metadata.durability >= 10 then
+                exports.ox_inventory:SetDurability(source, v.slot, v.metadata.durability-10)
+                break
+            end
+        end
+    end
 end)
 
 lib.callback.register('Fishing:callback:RemoveItem', function(source, item, slot, count)

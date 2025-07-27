@@ -205,18 +205,19 @@ function ConfigFish(source, dataID)
     ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'configFishZone_data', elements, function(data, menu)
         if data.value == 'config_casual' then
             local input = lib.inputDialog('Thay đổi vật phẩm Order', {
-                { type = 'select', label = 'Lựa chọn cá', options = {
-                        { value = 'fish_bluegill',      label = 'Cá mang xanh' },
-                        { value = 'fish_pinksalmon',    label = 'Cá hồi hồng' },
-                        { value = 'fish_americanshad',  label = 'Cá trích Mỹ'},
-                        { value = 'fish_brooktrout',    label = 'Cá hồi suối'},
-                        { value = 'fish_steelhead',     label = 'Cá hồi vân'},
-                        { value = 'fish_salmon',        label = 'Cá hồi'},
-                        { value = 'fish_largemouthbass',label = 'Cá vược miệng rộng'},
-                        { value = 'fish_calicobass',    label = 'Cá chẽm'},
-                        { value = 'fish_stripedbass',   label = 'Cá vược vằn'},
-                        { value = 'fish_chinooksalmon', label = 'Cá hồi Chinook'},
-                        { value = 'fish_pufferfish',    label = 'Cá Nóc'}
+                { type = 'select', label = 'Lựa chọn cá', options = {        
+                        { value = 'fish_tilapia',        label = "Cá rô phi"},
+                        { value = 'fish_urbancatfish',   label = "Cá trê đô thị"},
+                        { value = 'fish_urbancarp',      label = "Cá chép gù"},
+                        { value = 'fish_bluegill',       label = "Cá mang xanh"},
+                        { value = 'fish_scad',           label = "Cá nục"},
+                        { value = 'fish_largemouthbass', label = "Cá vược miệng rộng"},
+                        { value = 'fish_smelt',          label = "Cá đục"},
+                        { value = 'fish_seabass',        label = "Cá chẽm"},
+                        { value = 'fish_stripedbass',    label = "Cá vược vằn"},
+                        { value = 'fish_bowfin',         label = "Cá lóc Mỹ"},
+                        { value = 'fish_salmon',         label = "Cá hồi"},
+                        { value = 'fish_urbanmyth',      label = "Cá mập con"},
                     }
                 },
                 {type = 'number', label = 'Price', description = 'Vui lòng nhập giá tiền là giá trị số - e.g. 100, 200', icon = 'dollar-sign'},

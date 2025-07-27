@@ -151,7 +151,7 @@ ESX.RegisterServerCallback('esx_ambulancejob:removeItemsAfterRPDeath', function(
 	local xPlayer = ESX.GetPlayerFromId(source)
 
 	if Config.OxInventory and Config.RemoveItemsAfterRPDeath then
-		exports.ox_inventory:ClearInventory(xPlayer.source, {'phone', 'housekey', 'money', 'idcard', 'licenses', 'tablet', 'vehiclekey'})
+		exports.ox_inventory:ClearInventory(xPlayer.source, {'phone', 'housekey', 'money', 'id_card', 'driver_license', 'giaychungnhan', 'tablet', 'vehiclekey'})
 		return cb()
 	end
 

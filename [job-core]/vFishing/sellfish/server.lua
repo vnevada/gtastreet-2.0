@@ -28,3 +28,21 @@ ESX.RegisterServerCallback('FishSell:server:GetSellZoneData', function(source, c
         cb(results)
     end)
 end)
+
+lib.callback.register('vFishing:callback:GetPlayerFish', function(source)
+    local results = true
+    local item = exports.ox_inventory:GetInventory(source, true)
+    for i, v in pairs(item.items) do
+        if string.match(v.name, "^fish_") then
+            if v.metadata.durability < 1 then
+                results = false
+                break
+            end
+        end
+    end
+    return results
+end)
+
+lib.callback.register('vFishing:callback:GetRealTime', function(source)
+    return tonumber(os.date('%H'))
+end)
