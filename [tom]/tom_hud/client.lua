@@ -89,6 +89,7 @@ CreateThread(function()
 
         local hunger = type(LocalPlayer.state.Hunger) == "number" and LocalPlayer.state.Hunger or 100
         local thirst = type(LocalPlayer.state.Thirst) == "number" and LocalPlayer.state.Thirst or 100
+        local stamina = math.floor(GetPlayerSprintStaminaRemaining(PlayerId()))
 
         local dir = heading < 45 or heading >= 315 and "N" or heading < 135 and "E" or heading < 225 and "S" or "W"
         local street = GetStreetNameFromHashKey(GetStreetNameAtCoord(coords.x, coords.y, coords.z))
@@ -100,6 +101,7 @@ CreateThread(function()
             thirst = thirst,
             oxy = oxy,
             direction = dir,
+            stamina = stamina,
             street = street
         }
 
