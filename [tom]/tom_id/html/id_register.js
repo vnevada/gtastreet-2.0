@@ -216,43 +216,46 @@
       }
 
       licenseContainer.classList.remove("hidden");
-      licenseContainer.scrollTo(0, 0); // <‒ bảo đảm luôn mở ở top
+      licenseContainer.scrollTo(0, 0); // Đảm bảo mở ở đầu giao diện
 
-      hide(idCardForm); // tránh form cũ đẩy nội dung xuống
+      // Ẩn toàn bộ view trước đó (fix lỗi treo UI)
+      const allViews = document.querySelectorAll(".view");
+      allViews.forEach((v) => {
+        v.classList.remove("active");
+        v.style.display = "none"; // 💥 Thêm dòng này để reset UI
+      });
+
+      // Ẩn các form nếu còn mở
+      hide(idCardForm);
       hide(driverLicenseForm);
 
-      // ✅ Fix quan trọng: đảm bảo hiển thị lại UI đúng
-      show(document.getElementById("idCardView"), "block");
-      show(document.getElementById("documentSelectionView"), "flex");
-      show(document.getElementById("carouselSection"), "flex");
+      // Hiển thị lại phần Documents mặc định
+      const docSelection = document.getElementById("documentSelectionView");
+      const carouselSection = document.getElementById("carouselSection");
+      const idCardView = document.getElementById("idCardView");
+
+      show(idCardView, "block");
+      show(docSelection, "flex");
+      show(carouselSection, "flex");
+
+      docSelection.classList.add("active");
 
       window.currentJob = data.job || "unknown";
       window.currentFirstname = data.firstname || "";
       window.currentLastname = data.lastname || "";
       window.currentIdentifier = data.identifier || "";
 
-      const docSelection = document.getElementById("documentSelectionView");
-      const allViews = document.querySelectorAll(".view");
-      allViews.forEach((v) => v.classList.remove("active"));
-      if (docSelection) docSelection.classList.add("active");
-
-      // 👉 Thêm dòng này để đảm bảo Documents hiển thị
-      show(documentSelectionView, "flex");
-      show(carouselSection, "flex");
-
+      // Kích hoạt tab Documents
       document
         .querySelectorAll(".nav-item")
         .forEach((el) => el.classList.remove("active"));
       const docTab = document.querySelector('.nav-item[data-view="idCard"]');
       if (docTab) docTab.classList.add("active");
 
+      // Hiện các tab dành cho police nếu đúng job
       $$(".police-only").forEach((el) => {
         el.style.display = data.job === "police" ? "flex" : "none";
       });
-
-      // // console.log(
-      //   `[DEBUG] ✅ Hiển thị giao diện lựa chọn giấy tờ cho: ${window.currentFirstname} ${window.currentLastname}`
-      // );
     }
 
     // Mở bảng danh sách người gần để gửi ID của mình cho họ
