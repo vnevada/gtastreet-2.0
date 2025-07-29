@@ -268,14 +268,21 @@ RegisterKeyMapping("togglemic", "🔊 Đổi chế độ mic (voice proximity)",
 --     end
 -- end, false)
 
-RegisterNetEvent("seatbelt:statusUpdate", function(state)
-    seatbeltOn = state
-    SendNUIMessage({
-        action = "updateSeatbelt",
-        status = seatbeltOn
-    })
-end)
+-- Hàm toggle seatbelt
+function ToggleSeatbelt()
+    seatbeltOn = not seatbeltOn
+    TriggerEvent("seatbelt:statusUpdate", seatbeltOn) -- gọi event cập nhật
+end
 
+-- Keybind: B để toggle seatbelt
+CreateThread(function()
+    while true do
+        Wait(0)
+        if IsControlJustPressed(0, 29) then -- phím B (mặc định là 29)
+            ToggleSeatbelt()
+        end
+    end
+end)
 
 
 
