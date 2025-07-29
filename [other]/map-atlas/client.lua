@@ -109,27 +109,6 @@ function SetAirAmount(amount)
 end
 
 Citizen.CreateThread(function()
-  MinimapScaleform.scaleform = RequestScaleformMovie("minimap")
-  SetRadarBigmapEnabled(true, false)
-  Wait(0)
-  SetRadarBigmapEnabled(false, false)
-end)
-
-Citizen.CreateThread(function()
-  local minimap = RequestScaleformMovie("minimap")
-  SetRadarBigmapEnabled(true, false)
-  Wait(0)
-  SetRadarBigmapEnabled(false, false)
-  while true do
-      Wait(0)
-      SetRadarZoom(1100)
-DisplayRadar(true)
-      ScaleformMovieMethodAddParamInt(3)
-      EndScaleformMovieMethod()
-  end
-end)
-
-Citizen.CreateThread(function()
     SetMapZoomDataLevel(0, 0.96, 0.9, 0.08, 0.0, 0.0) -- Level 0
     SetMapZoomDataLevel(1, 1.6, 0.9, 0.08, 0.0, 0.0) -- Level 1
     SetMapZoomDataLevel(2, 8.6, 0.9, 0.08, 0.0, 0.0) -- Level 2
@@ -139,4 +118,49 @@ Citizen.CreateThread(function()
     SetMapZoomDataLevel(6, 450.0, 0.0, 0.1, 1.0, 1.0) -- ZOOM_LEVEL_INTERIOR
     SetMapZoomDataLevel(7, 4.5, 0.0, 0.0, 0.0, 0.0) -- ZOOM_LEVEL_GALLERY
     SetMapZoomDataLevel(8, 11.0, 0.0, 0.0, 2.0, 3.0) -- ZOOM_LEVEL_GALLERY_MAXIMIZE
+end)
+
+Citizen.CreateThread(function()
+    -- 1) Replace mask + texture chỉ 1 lần khi resource khởi động
+    RequestStreamedTextureDict("squaremap", false)
+    while not HasStreamedTextureDictLoaded("squaremap") do Wait(150) end
+    SetMinimapClipType(0)
+    AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "squaremap", "radarmasksm")
+    AddReplaceTexture("platform:/textures/graphics", "radarmask1g",   "squaremap", "radarmasksm")
+    SetBlipAlpha(GetNorthRadarBlip(), 0)
+
+    -- 2) Load scaleform minimap một lần
+    MinimapScaleform.scaleform = RequestScaleformMovie("minimap")
+    while not HasScaleformMovieLoaded(MinimapScaleform.scaleform) do Wait(0) end
+
+    -- 3) Vòng lặp chính: chỉ show/minimap khi đang đi xe
+    local wasInVeh = false
+    while true do
+        Wait(0)
+        local ped = PlayerPedId()
+        local inVeh = IsPedInAnyVehicle(ped, false)
+
+        if inVeh and not wasInVeh then
+            -- khi mới vừa lên xe, ép render minimap lần đầu
+            SetRadarBigmapEnabled(true, false)
+            Wait(0)
+            SetRadarBigmapEnabled(false, false)
+        end
+
+        wasInVeh = inVeh
+
+        if inVeh then
+            -- đang lái thì show minimap, set zoom và scaleform
+            DisplayRadar(true)
+            SetRadarZoom(1100)
+
+            -- nếu muốn custom zoom-level via scaleform
+            BeginScaleformMovieMethod(MinimapScaleform.scaleform, "SET_ZOOM_LEVEL")
+            ScaleformMovieMethodAddParamInt(3)  -- ví dụ chọn level 3
+            EndScaleformMovieMethod()
+        else
+            -- xuống xe thì tắt hẳn
+            DisplayRadar(false)
+        end
+    end
 end)
