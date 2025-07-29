@@ -275,3 +275,9 @@ RegisterNetEvent("seatbelt:statusUpdate", function(state)
         status = seatbeltOn
     })
 end)
+
+
+
+
+
+
