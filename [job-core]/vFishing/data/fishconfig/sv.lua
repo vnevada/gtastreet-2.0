@@ -127,12 +127,10 @@ ESX.RegisterServerCallback('sellFishData:server:UpdateStatus', function(source, 
 end)
 
 ESX.RegisterServerCallback('sellFishData:server:GetFishData', function(source, cb, dataID, fishType)
-    MySQL.Async.fetchAll('SELECT * FROM fish_sellzone WHERE id = ?', {dataID}, function(results)
-        Casual = json.decode(results[1].CasualFish)
-        Mid = json.decode(results[1].MidFish)
-        Top = json.decode(results[1].TopFish)
-        cb({Casual = Casual, Mid = Mid, Top = Top})
-    end)
+
+    local results = MySQL.query.await('SELECT * FROM fish_sellzone WHERE id = ?', {dataID})
+
+    cb({CasualFish = results[1].CasualFish, MidFish = Mid, TopFish = Top})
 end)
 
 ESX.RegisterServerCallback('sellFishData:server:RemoveData', function(source, cb, dataID)

@@ -61,7 +61,7 @@ Config.ItemRewards = {
     {rate = 18, name = "Cá chép gù",            item = 'fish_urbancarp'},
     {rate = 15, name = "Cá nục",                item = 'fish_scad'},
     {rate = 12, name = "Cá đục",                item = 'fish_smelt'},
-    {rate = 6,  name = "Cá lóc Mỹ",             item = 'fish_bowfin'},
+    {rate = 6,  name = "Cá lóc",                item = 'fish_bowfin'},
     {rate = 1,  name = "Cá mập con",            item = 'fish_urbanmyth'},
     {rate = 8,  name = "Bao rác/vật ô nhiễm",   item = 'garbage_bag'},
 }

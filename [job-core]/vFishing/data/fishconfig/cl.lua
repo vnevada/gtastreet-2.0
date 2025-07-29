@@ -215,7 +215,7 @@ function ConfigFish(source, dataID)
                         { value = 'fish_smelt',          label = "Cá đục"},
                         { value = 'fish_seabass',        label = "Cá chẽm"},
                         { value = 'fish_stripedbass',    label = "Cá vược vằn"},
-                        { value = 'fish_bowfin',         label = "Cá lóc Mỹ"},
+                        { value = 'fish_bowfin',         label = "Cá lóc"},
                         { value = 'fish_salmon',         label = "Cá hồi"},
                         { value = 'fish_urbanmyth',      label = "Cá mập con"},
                     }
@@ -238,8 +238,12 @@ function ConfigFish(source, dataID)
 
         elseif data.value == 'ExportChatCasual' then
             ESX.TriggerServerCallback('sellFishData:server:GetFishData', function(cb)
+                print(json.encode(cb.CasualFish))
                 vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ('~s~------------ ~s~THÔNG KÊ CÁ ~b~CASUAL~s~ TẠI ĐIỂM BÁN CÁ ~b~#%s~s~ ------------'):format(dataID))
-                for i, v in ipairs(cb.Casual) do
+
+                local decode = json.decode(cb.CasualFish)
+                print(json.encode(decode))
+                for i, v in ipairs(json.decode(cb.CasualFish)) do
                     vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ('~b~%s~s~ - Price: ~b~$%s'):format(json.encode(v.fishName):gsub("\"", ""), json.encode(v.price)))
                 end
                 TriggerServerEvent('Fishing:server:UpdateDataToAll')
@@ -278,7 +282,7 @@ function ConfigFish(source, dataID)
         elseif data.value == 'ExportChatMid' then
             ESX.TriggerServerCallback('sellFishData:server:GetFishData', function(cb)
                 vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ('~s~------------ ~s~THÔNG KÊ CÁ ~b~MID~s~ TẠI ĐIỂM BÁN CÁ ~b~#%s~s~ ------------'):format(dataID))
-                for i, v in ipairs(cb.Mid) do
+                for i, v in ipairs(cb.MidFish) do
                     vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ('~b~%s~s~ - Price: ~b~$%s'):format(json.encode(v.fishName):gsub("\"", ""), json.encode(v.price)))
                 end
                 TriggerServerEvent('Fishing:server:UpdateDataToAll')
@@ -316,7 +320,7 @@ function ConfigFish(source, dataID)
         elseif data.value == 'ExportChatTop' then
             ESX.TriggerServerCallback('sellFishData:server:GetFishData', function(cb)
                 vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ('~s~------------ ~s~THÔNG KÊ CÁ ~b~TOP~s~ TẠI ĐIỂM BÁN CÁ ~b~#%s~s~ ------------'):format(dataID))
-                for i, v in ipairs(cb.Top) do
+                for i, v in ipairs(cb.TopFish) do
                     vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ('~b~%s~s~ - Price: ~b~$%s'):format(json.encode(v.fishName):gsub("\"", ""), json.encode(v.price)))
                 end
                 TriggerServerEvent('Fishing:server:UpdateDataToAll')

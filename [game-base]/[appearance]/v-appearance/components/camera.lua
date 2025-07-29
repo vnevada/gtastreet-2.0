@@ -32,7 +32,7 @@ end)
 
 function OpenCharacterCreation(playerId)
     ESX.TriggerServerCallback('v-appearance:server:GetPlayerSex', function(cb)
-        if cb == 'f' then 
+        if cb == 'Nữ' then 
             local model = 'mp_f_freemode_01'
             if IsModelInCdimage(model) and IsModelValid(model) then
                 RequestModel(model)

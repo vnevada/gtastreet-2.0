@@ -5,7 +5,6 @@ RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
 
     local Status = false
     for i, v in pairs(TutorialData) do
-        print(json.encode(response[1].tutorial_data))
         for _, k in pairs(v.tasks) do
             if not k.completed then
                 Status = true
@@ -86,54 +85,53 @@ RegisterNetEvent('vTutorial:server:debug', function(id)
     end
 end)
 
-Citizen.CreateThread(function()
-    local response = MySQL.query.await('SELECT tutorial_data FROM users')
+-- Citizen.CreateThread(function()
+--     local response = MySQL.query.await('SELECT tutorial_data FROM users')
     
 
-    for i, v in pairs(response) do
-        local TutorialData = json.decode(v.tutorial_data)
+--     for i, v in pairs(response) do
+--         local TutorialData = json.decode(v.tutorial_data)
 
-        local Status = false
-        for i, v in pairs(TutorialData) do
-            for k, data in pairs(v.tasks) do
-                if Status then break end
-                Status = true
-                if data.id == 'kd1' then
-                    data.text = 'Thuê 1 phương tiện bất kỳ'
-                end
-                if data.id == 'kd2' then
-                    data.text = 'Mua 1 vật phẩm bất kỳ tại Mart'
-                end
-                if data.id == 'kd3' then
-                    data.text = 'Đăng ký ID Card tại Mission Row Police Station'
-                end
-                if data.id == 'kd4' then
-                    data.text = 'Tiến hành thi bằng lái'
-                end
-                if data.id == 'kd5' then
-                    data.text = 'Hãy mua 1 phương tiện bất kỳ'
-                end
-                if data.id == 'kd6' then
-                    data.text = 'Tiến hành thao tác đậu phương tiện'
-                end
-                if data.id == 'kd7' then
-                    data.text = 'Đăng ký bảo hiểm tại bệnh viện'
-                end
-                if data.id == 'kd8' then
-                    data.text = 'Đến Gym và tập một bài bất kỳ'
-                end
-                if data.id == 'kd9' then
-                    data.text = 'Tiến hành đầu tư thử một lần'
-                end
-                if data.id == 'kd10' then
-                    data.text = 'Tiến hành thuê 1 căn chung cư bất kỳ'
-                end
-            end
-        end
+--         local Status = false
+--         for i, v in pairs(TutorialData) do
+--             for k, data in pairs(v.tasks) do
+--                 if Status then break end
+--                 Status = true
+--                 if data.id == 'kd1' then
+--                     data.text = 'Thuê 1 phương tiện bất kỳ'
+--                 end
+--                 if data.id == 'kd2' then
+--                     data.text = 'Mua 1 vật phẩm bất kỳ tại Mart'
+--                 end
+--                 if data.id == 'kd3' then
+--                     data.text = 'Đăng ký ID Card tại Mission Row Police Station'
+--                 end
+--                 if data.id == 'kd4' then
+--                     data.text = 'Tiến hành thi bằng lái'
+--                 end
+--                 if data.id == 'kd5' then
+--                     data.text = 'Hãy mua 1 phương tiện bất kỳ'
+--                 end
+--                 if data.id == 'kd6' then
+--                     data.text = 'Tiến hành thao tác đậu phương tiện'
+--                 end
+--                 if data.id == 'kd7' then
+--                     data.text = 'Đăng ký bảo hiểm tại bệnh viện'
+--                 end
+--                 if data.id == 'kd8' then
+--                     data.text = 'Đến Gym và tập một bài bất kỳ'
+--                 end
+--                 if data.id == 'kd9' then
+--                     data.text = 'Tiến hành đầu tư thử một lần'
+--                 end
+--                 if data.id == 'kd10' then
+--                     data.text = 'Tiến hành thuê 1 căn chung cư bất kỳ'
+--                 end
+--             end
+--         end
         
-        if Status then
-            MySQL.query.await('UPDATE users SET tutorial_data = ? WHERE identifier = ?', {json.encode(TutorialData), v.identifier})
-        end
-    end
-    print('done')
-end)
+--         if Status then
+--             MySQL.query.await('UPDATE users SET tutorial_data = ? WHERE identifier = ?', {json.encode(TutorialData), v.identifier})
+--         end
+--     end
+-- end)

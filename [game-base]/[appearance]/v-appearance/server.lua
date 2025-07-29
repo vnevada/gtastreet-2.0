@@ -17,8 +17,8 @@ end)
 
 ESX.RegisterServerCallback('v-appearance:server:GetPlayerSex', function(src, cb, playerId)
     local xPlayer = ESX.GetPlayerFromId(playerId)
-    MySQL.Async.fetchAll('SELECT sex FROM users WHERE identifier = ?', {xPlayer.identifier}, function(results)
-        cb(results[1].sex)
+    MySQL.Async.fetchAll('SELECT gender FROM users WHERE identifier = ?', {xPlayer.identifier}, function(results)
+        cb(results[1].gender)
     end)
 end)
 
@@ -42,10 +42,10 @@ RegisterServerEvent('v-appearance:server:UpdatedPlayerData', function(serverId, 
 
     local sex 
     MySQL.Async.fetchAll('SELECT * FROM users WHERE identifier = ?', {xPlayer.identifier}, function(results)
-        sex = results[1].sex
+        sex = results[1].gender
         
-        local model
-        if sex == 'f' then model = "mp_f_freemode_01"
+        local model = 'mp_m_freemode_01'
+        if sex == 'Nữ' then model = "mp_f_freemode_01"
         else model = 'mp_m_freemode_01' end
 
         local head = data.appearance

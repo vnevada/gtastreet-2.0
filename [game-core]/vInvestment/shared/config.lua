@@ -33,11 +33,11 @@ Config.Logs = {
 Config.InvestType = {
     -- { status = true, icon = "fa-user", color = "#4E8A5E", title = "New Class", price = 50, profit = 150, hours = 1 },
     
-    { status = true, limit = Config.Limit.Enable, icon = "fa-bolt", color = "#5492D1", title = "Đầu tư 1 giờ (#1)", price = 500, profit = 1000, hours = 1 },
-    { status = true, limit = Config.Limit.Enable, icon = "fa-sun", color = "#3a97a6", title = "Đầu tư 2 giờ (#1)", price = 500, profit = 1500, hours = 2 },
-    { status = true, limit = Config.Limit.Enable, icon = "fa-feather", color = "#7c943e", title = "Đầu tư 3 giờ (#1)", price = 500, profit = 2000, hours = 3 },
-    { status = true, limit = Config.Limit.Enable, icon = "fa-fire", color = "#d63113", title = "Đầu tư 6 giờ (#1)", price = 3000, profit = 6000, hours = 6 },
-    { status = true, limit = Config.Limit.Enable, icon = "fa-star", color = "#fca242", title = "Đầu tư 12 giờ (#1)", price = 5000, profit = 10000, hours = 12 },
+    { status = true, limit = Config.Limit.Enable, icon = "fa-bolt", color = "#5492D1", title = "Đầu tư 1 giờ (#1)", price = 1000, profit = 1200, hours = 1 },
+    { status = true, limit = Config.Limit.Enable, icon = "fa-sun", color = "#3a97a6", title = "Đầu tư 2 giờ (#1)", price = 2000, profit = 2600, hours = 2 },
+    { status = true, limit = Config.Limit.Enable, icon = "fa-feather", color = "#7c943e", title = "Đầu tư 3 giờ (#1)", price = 2500, profit = 3400, hours = 3 },
+    { status = true, limit = Config.Limit.Enable, icon = "fa-fire", color = "#d63113", title = "Đầu tư 4 giờ (#1)", price = 3000, profit = 4500, hours = 4 },
+    { status = true, limit = Config.Limit.Enable, icon = "fa-star", color = "#fca242", title = "Đầu tư 5 giờ (#1)", price = 4000, profit = 6000, hours = 5 },
 }
 
 -- Config.InvestType = {

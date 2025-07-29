@@ -575,6 +575,7 @@ return {
 		durability = 100,
 		stack = true,
 		close = true,
+		consume = 0.10
 	},
 	
 	['fish_bluegill'] = {
@@ -648,7 +649,7 @@ return {
 		description = 'Cá nhỏ, xuất hiện gần cống ra biển.',
 	},
 	['fish_bowfin'] = {
-		label = 'Cá lóc Mỹ',
+		label = 'Cá lóc',
         weight = 3000,
 		degrade = 4320,
         stack = true,

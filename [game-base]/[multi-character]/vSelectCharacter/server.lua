@@ -65,7 +65,6 @@ local SpawnCoords = {
 lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(source)
 
     local steamId = GetPlayerIdentifierByType(source, 'steam')
-    print('steamId - debug dropped', steamId)
     if not steamId then 
         return DropPlayer(source, 'Bạn chưa mở Steam, hãy thoát FiveM và mở Steam trước khi vào máy chủ.')
     end
@@ -73,7 +72,6 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
     
 
     local license = string.gsub(tostring(GetPlayerIdentifierByType(source, 'license')), 'license:', '')
-    print(tostring(HexToDecimal(value)))
     if HexToDecimal(value) and type(HexToDecimal(value)) == 'number' then
         local GetData = MySQL.query.await('SELECT * FROM users WHERE steamid = ?', {tostring(HexToDecimal(value))})
         
@@ -84,8 +82,6 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                     encode = tostring(v.steamid)
                     identifier = string.gsub(encode, '%.0', '')
                     identifier = string.gsub(identifier, '"', '')
-                    print(v.steamid)
-                    print(string.upper(value))
                     if DecimalToHex(tonumber(v.steamid)) == string.upper(value) then
                         local newIdentifier = ('char%s:%s'):format(v.id or math.random(100, 200), license)
                         local accounts = {money = 0, black_money = 0, bank = 5000}
@@ -116,7 +112,7 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                 end
 
                 local model = `mp_m_freemode_01`
-                if v.gender == 'Nữ' then
+                if tostring(v.gender) == 'Nữ' then
                     model = `mp_f_freemode_01`
                 end
 
@@ -134,7 +130,6 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                 }
             end
         end
-        print(json.encode(CharData))
         return CharData
     end
 end)

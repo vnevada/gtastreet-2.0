@@ -11,7 +11,7 @@ local zones = {
 local LSFDBlip = nil
 
 Citizen.CreateThread(function()
-    LSFDBlip = AddBlipForCoord(vector3(306.228485, -595.254150, 43.291836))
+    LSFDBlip = AddBlipForCoord(vector3(343.599, -1398.725, 32.509))
     SetBlipSprite(LSFDBlip, 61)
     SetBlipDisplay(LSFDBlip, 4)
     SetBlipScale(LSFDBlip, 0.8)

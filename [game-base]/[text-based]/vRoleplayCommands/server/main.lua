@@ -14,8 +14,6 @@ end)
 RegisterNetEvent('RoleplayCommands:server:ProxMessage', function(playerId, id, type, message)
     local xPlayer = ESX.GetPlayerFromId(playerId)
     local playerName = xPlayer.getName()
-    print(xPlayer.getName())
-
     if type == 'b' then
         if Player(id).state.ToggleOOC == 1 then
             if Player(playerId).state.AdminOnDuty then
