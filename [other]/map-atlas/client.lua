@@ -108,26 +108,26 @@ function SetAirAmount(amount)
   EndScaleformMovieMethod()
 end
 
-Citizen.CreateThread(function()
-  MinimapScaleform.scaleform = RequestScaleformMovie("minimap")
-  SetRadarBigmapEnabled(true, false)
-  Wait(0)
-  SetRadarBigmapEnabled(false, false)
-end)
+-- Citizen.CreateThread(function()
+--   MinimapScaleform.scaleform = RequestScaleformMovie("minimap")
+--   SetRadarBigmapEnabled(true, false)
+--   Wait(0)
+--   SetRadarBigmapEnabled(false, false)
+-- end)
 
-Citizen.CreateThread(function()
-  local minimap = RequestScaleformMovie("minimap")
-  SetRadarBigmapEnabled(true, false)
-  Wait(0)
-  SetRadarBigmapEnabled(false, false)
-  while true do
-      Wait(0)
-      SetRadarZoom(1100)
-DisplayRadar(true)
-      ScaleformMovieMethodAddParamInt(3)
-      EndScaleformMovieMethod()
-  end
-end)
+-- Citizen.CreateThread(function()
+--   local minimap = RequestScaleformMovie("minimap")
+--   SetRadarBigmapEnabled(true, false)
+--   Wait(0)
+--   SetRadarBigmapEnabled(false, false)
+--   while true do
+--       Wait(0)
+--       SetRadarZoom(1100)
+-- DisplayRadar(true)
+--       ScaleformMovieMethodAddParamInt(3)
+--       EndScaleformMovieMethod()
+--   end
+-- end)
 
 Citizen.CreateThread(function()
     SetMapZoomDataLevel(0, 0.96, 0.9, 0.08, 0.0, 0.0) -- Level 0
