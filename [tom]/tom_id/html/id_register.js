@@ -575,6 +575,18 @@
   confirmYes.addEventListener("click", () => {
     confirmPopup.classList.add("hidden");
     const data = Object.fromEntries(new FormData(idCardForm));
+
+    // 🛠 Thêm avatar nếu có
+    const idCardAvatarSrc = $("#avatarPreview").src;
+    if (
+      idCardAvatarSrc &&
+      !idCardAvatarSrc.includes("avatar_placeholder.png")
+    ) {
+      data.avatar = idCardAvatarSrc;
+    } else {
+      data.avatar = "";
+    }
+
     fetch(`https://${GetParentResourceName()}/submitForm`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -588,6 +600,18 @@
   driverLicenseForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(driverLicenseForm));
+
+    // 🛠 Thêm avatar URL thủ công vì không có trong form
+    const driverAvatarSrc = $("#driverAvatarPreview").src;
+    if (
+      driverAvatarSrc &&
+      !driverAvatarSrc.includes("avatar_placeholder.png")
+    ) {
+      data.avatar = driverAvatarSrc;
+    } else {
+      data.avatar = "";
+    }
+
     fetch(`https://${GetParentResourceName()}/submitDriverLicense`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

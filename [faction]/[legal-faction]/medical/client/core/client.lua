@@ -236,7 +236,7 @@ RegisterCommand('socuu', function(source, args)
 
     local input = lib.inputDialog('Dialog title', {
         {type = 'number', label = 'Player ID', description = 'Nhập ID của người chơi', icon = 'user'},
-        {type = 'number', label = 'Chi phí', description = 'Nhập số tiền mà họ phải trả (Min: $10 - Max: $100)', icon = 'dollar', min = 10, max = 100},
+        {type = 'number', label = 'Chi phí', description = 'Nhập số tiền mà họ phải trả (Min: $10 - Max: $100)', icon = 'dollar', min = 10, max = 150},
 
     })
 

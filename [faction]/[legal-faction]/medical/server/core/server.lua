@@ -116,13 +116,24 @@ RegisterServerEvent('Medical:server:HealingPlayer', function(data)
         TriggerClientEvent('esx_ambulancejob:revive', data[1])
         TriggerClientEvent('Medical:client:HealingPlayer', data[1])
 
-        if exports.ox_inventory:GetItemCount(xTarget.playerId, 'money') < data[2] or 100 then
+        local cost = data[2] or 100
+        local targetMoney = exports.ox_inventory:GetItemCount(xTarget.source, 'money')
+
+        if targetMoney < cost then
             return TriggerClientEvent('CoreFunction:client:SendErrorMessage', source, source, 'Người này ~r~không có đủ tiền~w~ để điều trị.')
         end
-        exports.ox_inventory:RemoveItem(xTarget.playerId, 'money', data[2] or 100)
-        exports.ox_inventory:AddItem(xPlayer.playerId, 'money', data[2] or 100)
 
-        local content = ('%s **%s** (#%s) đã sơ cứu cho **%s** với giá là $%s.'):format(Player(source).state.factionRank, xPlayer.getName(), Player(source).state.factionBadgeNum, xTarget.getName(), data[2] or 100)
+        exports.ox_inventory:RemoveItem(xTarget.source, 'money', cost)
+        exports.ox_inventory:AddItem(xPlayer.source, 'money', cost)
+        exports.ox_inventory:RemoveItem(xPlayer.source, 'medkit', 1)
+
+        local content = ('%s **%s** (#%s) đã sơ cứu cho **%s** với giá là $%s.'):format(
+            Player(source).state.factionRank,
+            xPlayer.getName(),
+            Player(source).state.factionBadgeNum,
+            xTarget.getName(),
+            cost
+        )
         TriggerEvent('Faction:server:LockerLogs', Player(source).state.factionCategory, 10236197, 'Sơ cứu người chơi', content)
     end
 end)
