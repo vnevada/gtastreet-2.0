@@ -42,14 +42,15 @@ $(document).ready(function () {
             "N/A"
           ).toUpperCase();
           html += `
-    <div class="vehicle-card" data-model="${car.model}">
-      <div class="vehicle-header">
-        <span class="vehicle-name">${car.name}</span>
-      </div>
-      <img class="vehicle-img" src="imgs/${car.model}.png" alt="${car.name}" />
-      <div class="vehicle-price">$${car.price.toLocaleString()}</div>
+  <div class="vehicle-card" data-model="${car.model}">
+    <div class="vehicle-header">
+      <span class="vehicle-name">${car.name}</span>
     </div>
-  `;
+    <span class="vehicle-stock">${car.stock || 0} left</span>
+    <img class="vehicle-img" src="imgs/${car.model}.png" alt="${car.name}" />
+    <div class="vehicle-price">$${car.price.toLocaleString()}</div>
+  </div>
+`;
         });
 
         $(".vehicle-list").html(html).fadeIn(200); // 👉 Quan trọng!
@@ -89,7 +90,6 @@ $(document).ready(function () {
 
   // Mua xe
   $(document).on("click", ".btn-buy", function () {
-    
     const model = $(this).data("model");
     const price = $(this).data("price");
     const color = "rgb(255, 255, 255)"; // hoặc lấy từ thanh chọn màu nếu bạn có
