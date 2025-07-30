@@ -79,7 +79,7 @@ local function showIDCardFor(source)
 
     local firstname = xPlayer.get("firstName")
     local lastname  = xPlayer.get("lastName")
-    print(("[tom_id] DEBUG: showIDCardFor %s %s src=%s"):format(firstname, lastname, source))
+    --print(("[tom_id] DEBUG: showIDCardFor %s %s src=%s"):format(firstname, lastname, source))
 
     exports.oxmysql:query([[
         SELECT *, DATE_FORMAT(created_at, '%Y-%m-%d') AS formatted_created_at
@@ -139,7 +139,7 @@ local function showDriverLicenseFor(source)
     if not xPlayer then return end
 
     local identifier = xPlayer.getIdentifier()
-    print(("[tom_id] DEBUG: showDriverLicenseFor identifier=%s src=%s"):format(identifier, source))
+    --print(("[tom_id] DEBUG: showDriverLicenseFor identifier=%s src=%s"):format(identifier, source))
 
     exports.oxmysql:query([[
         SELECT
@@ -179,7 +179,7 @@ local function showDriverLicenseFor(source)
                 viewer       = "self"
             })
         else
-            print(("[tom_id] ERROR: No driver_license for identifier=%s"):format(identifier))
+            --print(("[tom_id] ERROR: No driver_license for identifier=%s"):format(identifier))
             TriggerClientEvent("chat:addMessage", source, {
                 args = { "^1Driver License", "Không tìm thấy giấy phép lái xe của bạn!" }
             })
@@ -199,7 +199,7 @@ RegisterNetEvent('tom_id:saveIdCard', function(data)
     local identifier = xPlayer.getIdentifier()
 
     if not data.firstName or not data.lastName or not data.phoneNumber then
-        print("[ERROR] Thiếu dữ liệu khi lưu ID Card.")
+        --print("[ERROR] Thiếu dữ liệu khi lưu ID Card.")
         return
     end
 
@@ -224,7 +224,7 @@ RegisterNetEvent('tom_id:saveIdCard', function(data)
         if insertId then
             TriggerClientEvent('tom_id:onSaved', _src, 'ID Card đã được lưu (ID='..insertId..'). Đang chờ duyệt.')
         else
-            print("[ERROR] Không insert được vào id_cards.")
+            --print("[ERROR] Không insert được vào id_cards.")
         end
     end)
 end)
@@ -238,7 +238,7 @@ RegisterNetEvent('tom_id:saveDriverLicense', function(data)
     local identifier = xPlayer.getIdentifier()
 
     if not data.firstName or not data.lastName or not data.phoneNumber then
-        print("[ERROR] Thiếu dữ liệu khi lưu Driver License.")
+        --print("[ERROR] Thiếu dữ liệu khi lưu Driver License.")
         return
     end
 
@@ -263,26 +263,26 @@ RegisterNetEvent('tom_id:saveDriverLicense', function(data)
         if insertId then
             TriggerClientEvent('tom_id:onSaved', _src, 'Driver License đã được lưu (ID='..insertId..'). Đang chờ duyệt.')
         else
-            print("[ERROR] Không insert được vào driver_licenses.")
+            --print("[ERROR] Không insert được vào driver_licenses.")
         end
     end)
 end)
 
 RegisterNetEvent("tom_id:useIDCard", function()
     local src = source
-    print("[SERVER] 🪪 Người chơi dùng ID Card | Source:", src)
+    --print("[SERVER] 🪪 Người chơi dùng ID Card | Source:", src)
     TriggerClientEvent("tom_id:openNearbyList", src, "idcard")
 end)
 
 RegisterNetEvent("tom_id:useDriverLicense", function()
     local src = source
-    print("[SERVER] 🚗 Người chơi dùng Driver License | Source:", src)
+    --print("[SERVER] 🚗 Người chơi dùng Driver License | Source:", src)
     TriggerClientEvent("tom_id:openNearbyList", src, "driverlicense")
 end)
 
 RegisterNetEvent("tom_id:openNearbyList", function(docType)
     local src = source
-    print("[SERVER] 📥 Nhận yêu cầu mở danh sách gần từ client:", src, "| Loại:", docType)
+    --print("[SERVER] 📥 Nhận yêu cầu mở danh sách gần từ client:", src, "| Loại:", docType)
     TriggerClientEvent("tom_id:openNearbyList", src, docType)
 end)
 
@@ -304,16 +304,16 @@ end)
 
 RegisterNetEvent("tom_id:showMyOwnID", function(data)
     local src = source
-    print("[SERVER] 📥 Đã nhận showMyOwnID:", json.encode(data))
+    --print("[SERVER] 📥 Đã nhận showMyOwnID:", json.encode(data))
 
     local docType = data and data.docType or "idcard"
-    print("[SERVER] 👉 Loại giấy tờ được yêu cầu:", docType)
+    --print("[SERVER] 👉 Loại giấy tờ được yêu cầu:", docType)
 
     if docType == "driverlicense" then
-        print("[SERVER] 👉 Gọi showDriverLicenseFor")
+        --print("[SERVER] 👉 Gọi showDriverLicenseFor")
         showDriverLicenseFor(src)
     else
-        print("[SERVER] 👉 Gọi showIDCardFor")
+        --print("[SERVER] 👉 Gọi showIDCardFor")
         showIDCardFor(src)
     end
 end)
@@ -451,7 +451,7 @@ RegisterNetEvent("tom_id:sendMyLicenseToTarget", function(targetId)
                     viewer    = "target"
                 }
 
-                print(("[tom_id] DEBUG licenseClass (share): %s"):format(license.licenseClass))
+                --print(("[tom_id] DEBUG licenseClass (share): %s"):format(license.licenseClass))
                 -- Gửi cho người xem
                 TriggerClientEvent("tom_id:showDriverLicense", targetId, licenseData)
 
@@ -481,7 +481,7 @@ local function handleSubmission(type, id, newStatus)
 
         generator(function(uniqueID)
             if not uniqueID then
-                print(("[tom_id] ERROR: Không thể tạo ID Number cho %s id=%s"):format(type, id))
+                --print(("[tom_id] ERROR: Không thể tạo ID Number cho %s id=%s"):format(type, id))
                 return
             end
 
@@ -489,7 +489,7 @@ local function handleSubmission(type, id, newStatus)
                 ("UPDATE %s SET status = ?, id_number = ? WHERE id = ?"):format(tableName),
                 { newStatus, uniqueID, id },
                 function(res)
-                    print(("[tom_id] %s id=%s => %s (gán id_number=%s)"):format(type, id, newStatus, uniqueID))
+                    --print(("[tom_id] %s id=%s => %s (gán id_number=%s)"):format(type, id, newStatus, uniqueID))
                     refreshSubmissions(src)
                 end
             )
@@ -501,7 +501,7 @@ local function handleSubmission(type, id, newStatus)
             ("UPDATE %s SET status = ? WHERE id = ?"):format(tableName),
             { newStatus, id },
             function(res)
-                print(("[tom_id] %s id=%s => %s"):format(type, id, newStatus))
+                --print(("[tom_id] %s id=%s => %s"):format(type, id, newStatus))
                 refreshSubmissions(src)
             end
         )
@@ -581,25 +581,36 @@ ESX.RegisterServerCallback('tom_id:getAllSubmissions', function(source, cb)
     local job = xPlayer.getJob() and xPlayer.getJob().name or "unknown"
     local submissions = {}
 
+    --print("[DEBUG] factionCategory:", Player(source).state.factionCategory)
+
+    -- 🔧 Hàm lọc dữ liệu an toàn
+    local function safeValue(value, fallback)
+        if type(value) == "userdata" or type(value) == "function" then
+            return fallback or nil
+        else
+            return value
+        end
+    end
+
     if Player(source).state.factionCategory == "police" then
-        -- Cảnh sát: lấy tất cả đơn
+        -- ✅ Cảnh sát lấy tất cả đơn
         exports.oxmysql:query("SELECT * FROM id_cards", {}, function(idResults)
             for _, row in ipairs(idResults) do
                 table.insert(submissions, {
-                    id = row.id,
+                    id = safeValue(row.id),
                     type = "ID Card",
-                    name = row.lastname .. " " .. row.firstname,
-                    identifier = row.identifier, -- ✅ Thêm dòng này
-                    date = row.created_at or os.date("%Y-%m-%d"),
-                    status = row.status,
-                    collected = row.collected,
+                    name = safeValue(row.lastname, "") .. " " .. safeValue(row.firstname, ""),
+                    identifier = safeValue(row.identifier),
+                    date = safeValue(row.created_at, os.date("%Y-%m-%d")),
+                    status = safeValue(row.status),
+                    collected = safeValue(row.collected),
                     details = {
-                        phoneNumber = row.phoneNumber,
-                        gender = row.gender,
-                        dob = row.dob,
-                        address = row.address,
-                        features = row.features or "N/A",
-                        avatar = row.avatar_url
+                        phoneNumber = safeValue(row.phoneNumber),
+                        gender = safeValue(row.gender),
+                        dob = safeValue(row.dob),
+                        address = safeValue(row.address),
+                        features = safeValue(row.features, "N/A"),
+                        avatar = safeValue(row.avatar_url)
                     }
                 })
             end
@@ -607,48 +618,49 @@ ESX.RegisterServerCallback('tom_id:getAllSubmissions', function(source, cb)
             exports.oxmysql:query("SELECT * FROM driver_licenses", {}, function(dlResults)
                 for _, row in ipairs(dlResults) do
                     table.insert(submissions, {
-                        id = row.id,
+                        id = safeValue(row.id),
                         type = "Driver License",
-                        name = row.lastname .. " " .. row.firstname,
-                        identifier = row.identifier, -- ✅ Thêm dòng này
-                        date = row.created_at or row.dob,
-                        status = row.status,
-                        collected = row.collected,
+                        name = safeValue(row.lastname, "") .. " " .. safeValue(row.firstname, ""),
+                        identifier = safeValue(row.identifier),
+                        date = safeValue(row.created_at, row.dob),
+                        status = safeValue(row.status),
+                        collected = safeValue(row.collected),
                         details = {
-                            phoneNumber = row.phoneNumber,
-                            gender = row.gender,
-                            dob = row.dob,
-                            address = row.address,
+                            phoneNumber = safeValue(row.phoneNumber),
+                            gender = safeValue(row.gender),
+                            dob = safeValue(row.dob),
+                            address = safeValue(row.address),
                             features = "N/A",
-                            avatar = row.avatar_url
+                            avatar = safeValue(row.avatar_url)
                         }
                     })
                 end
 
+                --print("[DEBUG] ✅ Tổng số đơn gửi về client:", #submissions)
                 cb(submissions)
             end)
         end)
     else
-        -- Người chơi: chỉ lấy đúng identifier của mình
+        -- ✅ Người chơi chỉ lấy đơn của chính mình
         local identifier = xPlayer.getIdentifier()
 
         exports.oxmysql:query("SELECT * FROM id_cards WHERE identifier = ?", {identifier}, function(idResults)
             for _, row in ipairs(idResults) do
                 table.insert(submissions, {
-                    id = row.id,
+                    id = safeValue(row.id),
                     type = "ID Card",
-                    name = row.lastname .. " " .. row.firstname,
-                    identifier = row.identifier, -- ✅ Thêm dòng này
-                    date = row.created_at or os.date("%Y-%m-%d"),
-                    status = row.status,
-                    collected = row.collected,
+                    name = safeValue(row.lastname, "") .. " " .. safeValue(row.firstname, ""),
+                    identifier = safeValue(row.identifier),
+                    date = safeValue(row.created_at, os.date("%Y-%m-%d")),
+                    status = safeValue(row.status),
+                    collected = safeValue(row.collected),
                     details = {
-                        phoneNumber = row.phoneNumber,
-                        gender = row.gender,
-                        dob = row.dob,
-                        address = row.address,
-                        features = row.features or "N/A",
-                        avatar = row.avatar_url
+                        phoneNumber = safeValue(row.phoneNumber),
+                        gender = safeValue(row.gender),
+                        dob = safeValue(row.dob),
+                        address = safeValue(row.address),
+                        features = safeValue(row.features, "N/A"),
+                        avatar = safeValue(row.avatar_url)
                     }
                 })
             end
@@ -656,20 +668,20 @@ ESX.RegisterServerCallback('tom_id:getAllSubmissions', function(source, cb)
             exports.oxmysql:query("SELECT * FROM driver_licenses WHERE identifier = ?", {identifier}, function(dlResults)
                 for _, row in ipairs(dlResults) do
                     table.insert(submissions, {
-                        id = row.id,
+                        id = safeValue(row.id),
                         type = "Driver License",
-                        name = row.lastname .. " " .. row.firstname,
-                        identifier = row.identifier, -- ✅ Thêm dòng này
-                        date = row.created_at or row.dob,
-                        status = row.status,
-                        collected = row.collected,
+                        name = safeValue(row.lastname, "") .. " " .. safeValue(row.firstname, ""),
+                        identifier = safeValue(row.identifier),
+                        date = safeValue(row.created_at, row.dob),
+                        status = safeValue(row.status),
+                        collected = safeValue(row.collected),
                         details = {
-                            phoneNumber = row.phoneNumber,
-                            gender = row.gender,
-                            dob = row.dob,
-                            address = row.address,
+                            phoneNumber = safeValue(row.phoneNumber),
+                            gender = safeValue(row.gender),
+                            dob = safeValue(row.dob),
+                            address = safeValue(row.address),
                             features = "N/A",
-                            avatar = row.avatar_url
+                            avatar = safeValue(row.avatar_url)
                         }
                     })
                 end
@@ -679,6 +691,7 @@ ESX.RegisterServerCallback('tom_id:getAllSubmissions', function(source, cb)
         end)
     end
 end)
+
 
 
 RegisterNetEvent('tom_id:markAsCollected', function(type, id)

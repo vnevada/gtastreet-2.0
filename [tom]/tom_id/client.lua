@@ -17,33 +17,54 @@ Citizen.CreateThread(function()
                 DrawText3D(cityhall.x, cityhall.y, cityhall.z + 0.5, "<font face='Roboto'>[~g~E~s~]Đăng ký giấy tờ</font>")
 
                 if IsControlJustReleased(0, 38) then
-                    print("[DEBUG] 🔘 Nhấn phím E gần City Hall")
+                    --print("[DEBUG] 🔘 Nhấn phím E gần City Hall")
                     local playerData = ESX.GetPlayerData()
                     local job = playerData.job and playerData.job.name or "unknown"
+                    local faction = LocalPlayer.state.factionCategory or "unknown"
                     local firstname = playerData.firstName or ""
                     local lastname = playerData.lastName or ""
                     local identifier = playerData.identifier or ""
-                    
+
+                    --print("[DEBUG] Gửi job:", job)
+                    --print("[DEBUG] Gửi factionCategory:", faction)
+
                     SetNuiFocus(true, true)
                     SendNUIMessage({
                         type = "openLicenseUI",
                         job = job,
+                        factionCategory = faction, -- 👈 đúng rồi
                         firstname = firstname,
                         lastname = lastname,
                         identifier = identifier
                     })
 
                     ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
+                        local playerData = ESX.GetPlayerData()
+                        local job = playerData.job and playerData.job.name or "unknown"
+                        local faction = LocalPlayer.state.factionCategory or "unknown"
+
+                        --print("[DEBUG] 🔍 Số lượng đơn:", #result)
+                        for i, item in ipairs(result) do
+                            --print("[DEBUG] ➤", i, json.encode(item))
+                        end
+
+                        --print("[DEBUG] ➕ Gửi job:", job)
+                        --print("[DEBUG] ➕ Gửi factionCategory:", faction)
+
                         SendNUIMessage({
                             type = "refreshSubmissionList",
-                            submissions = result
+                            submissions = result,
+                            job = job,
+                            factionCategory = faction
                         })
                     end)
 
-                    if not exports.vTutorial:CheckPlayerTask('kd3') then
-                        exports.vTutorial:SetPlayerTask('kd3', true)
-                        TriggerEvent('vTutorial:client:StartTutorial')
-                    end
+
+
+                    -- if not exports.vTutorial:CheckPlayerTask('kd3') then
+                    --     exports.vTutorial:SetPlayerTask('kd3', true)
+                    --     TriggerEvent('vTutorial:client:StartTutorial')
+                    -- end
                 end
             end
         end
@@ -54,21 +75,21 @@ end)
 
 -- Khi dùng ID Card
 exports('useIDCard', function(data, slot)
-    print("[CLIENT] 🔵 Dùng ID Card")
+    --print("[CLIENT] 🔵 Dùng ID Card")
     TriggerServerEvent("tom_id:openNearbyList", "idcard")
     return false
 end)
 
 -- Khi dùng Driver License
 exports('useDriverLicense', function(data, slot)
-    print("[CLIENT] 🟡 Dùng Driver License")
+    --print("[CLIENT] 🟡 Dùng Driver License")
     TriggerServerEvent("tom_id:openNearbyList", "driverlicense")
     return false
 end)
 
 
 RegisterNetEvent("tom_id:openNearbyList", function(docType)
-    print("[CLIENT] 📬 Nhận yêu cầu mở danh sách với loại:", docType)
+    --print("[CLIENT] 📬 Nhận yêu cầu mở danh sách với loại:", docType)
     currentDocType = docType or "idcard"
 
     local ped = PlayerPedId()
@@ -152,14 +173,14 @@ end)
 
 RegisterNUICallback("showMyOwnID", function(data, cb)
     local docType = data and data.docType or "idcard"
-    print("[CLIENT] 🟢 NUI gọi showMyOwnID | docType:", docType)
+    --print("[CLIENT] 🟢 NUI gọi showMyOwnID | docType:", docType)
     TriggerServerEvent("tom_id:showMyOwnID", { docType = docType })
     cb({})
 end)
 
 
 RegisterNetEvent("tom_id:showIDCard", function(data)
-  print("[CLIENT] ✅ Nhận ID Card:", json.encode(data))
+  --print("[CLIENT] ✅ Nhận ID Card:", json.encode(data))
   SendNUIMessage({
     type      = "showIDCard",      -- <--- phải khớp JS: data.type === "showIDCard"
     avatar    = data.avatar,
@@ -176,7 +197,7 @@ RegisterNetEvent("tom_id:showIDCard", function(data)
 end)
 
 RegisterNetEvent("tom_id:showDriverLicense", function(data)
-  print("[CLIENT] ✅ Nhận Driver License:", json.encode(data))
+  --print("[CLIENT] ✅ Nhận Driver License:", json.encode(data))
   SendNUIMessage({
     type      = "showDriverLicense", -- <--- khớp JS: data.type === "showDriverLicense"
     avatar    = data.avatar,
@@ -222,14 +243,25 @@ RegisterNetEvent("tom_id:onSaved", function(msg)
 
     -- Lấy lại submissions để cập nhật giao diện
     ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
+        local playerData = ESX.GetPlayerData()
+        local job = playerData.job and playerData.job.name or "unknown"
+        local faction = LocalPlayer.state.factionCategory or "unknown"
+
+        --print("[DEBUG] Gửi job (onSaved):", job)
+        --print("[DEBUG] Gửi factionCategory (onSaved):", faction)
+
         SendNUIMessage({
             type = "refreshSubmissionList",
-            submissions = result
+            submissions = result,
+            job = job,
+            factionCategory = faction
         })
     end)
 end)
 
+
 RegisterNetEvent("tom_id:refreshAllSubmissions", function(submissions)
+    --print("[DEBUG] 👮 Gửi refreshSubmissionList về NUI:", json.encode(submissions))
     SendNUIMessage({
         type = "refreshSubmissionList",
         submissions = submissions
@@ -285,11 +317,11 @@ end)
 
 RegisterNetEvent("tom_id:showIDCard")
 AddEventHandler("tom_id:showIDCard", function(data)
-    print("[CLIENT] ✅ Nhận ID Card từ server:", json.encode(data))
+    --print("[CLIENT] ✅ Nhận ID Card từ server:", json.encode(data))
 
     SendNUIMessage({
         type = "showIDCard",
-        avatar = data.avatar_url,
+        avatar = data.avatar_url or data.avatar, -- ✅ thêm fallback
         firstname = data.firstname,
         lastname = data.lastname,
         dob = data.dob,
@@ -302,10 +334,11 @@ AddEventHandler("tom_id:showIDCard", function(data)
     })
 end)
 
+
 -- Khi server gửi license về, đẩy xuống NUI
 RegisterNetEvent("tom_id:showDriverLicense")
 AddEventHandler("tom_id:showDriverLicense", function(data)
-    print("[CLIENT] ✅ Nhận Driver License từ server:", json.encode(data))
+    --print("[CLIENT] ✅ Nhận Driver License từ server:", json.encode(data))
     SendNUIMessage({
         type      = "showDriverLicense",    -- khớp với id_register.js
         avatar    = data.avatar_url or data.avatar,

@@ -105,8 +105,8 @@
           show(submitBtn, "inline-flex");
           break;
         case "firearmsCard":
-          updateTitle("Firearms License");
-          showPopupMessage("🔒 Firearms License hiện chưa khả dụng.");
+          updateTitle("Hướng Dẫn Tạo ID");
+          showPopupMessage("🔒 Liên hệ Police.");
           break;
       }
     })
@@ -254,7 +254,10 @@
 
       // Hiện các tab dành cho police nếu đúng job
       $$(".police-only").forEach((el) => {
-        el.style.display = data.job === "police" ? "flex" : "none";
+        el.style.display =
+          data.job === "police" || data.factionCategory === "police"
+            ? "flex"
+            : "none";
       });
     }
 
@@ -359,8 +362,23 @@
 
     // Làm mới danh sách submissions
     if (data.type === "refreshSubmissionList") {
+      // Gán lại job/faction để đảm bảo đúng khi NUI mở lần đầu
+      window.currentJob = data.job || window.currentJob || "unknown";
+      window.factionCategory =
+        data.factionCategory || window.factionCategory || "unknown";
+
+      console.log("[DEBUG] ✅ currentJob:", window.currentJob);
+      console.log("[DEBUG] ✅ factionCategory:", window.factionCategory);
+      console.log("[DEBUG] ✅ submissions:", data.submissions?.length || 0);
+
+      // Luôn render phần của người chơi
       renderMySubmissionsFromData(data.submissions);
-      if (window.currentJob === "police") {
+
+      // Nếu là police (theo job hoặc faction), render bảng quản lý
+      if (
+        window.currentJob === "police" ||
+        window.factionCategory === "police"
+      ) {
         renderPoliceSubmissionsFromData(data.submissions);
       }
     }
