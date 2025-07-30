@@ -51,17 +51,17 @@ Config.SellingRate = {
 }
 
 Config.ItemRewards = {
-    {rate = 15, name = 'Cá mang xanh',          item = 'fish_bluegill'},
-    {rate = 12, name = ' Cá vược miệng rộng',   item = 'fish_largemouthbass'},
     {rate = 8,  name = "Cá chẽm",               item = 'fish_seabass'},
-    {rate = 5,  name = "Cá vược vằn",           item = 'fish_stripedbass'},
-    {rate = 3,  name = "Cá hồi",                item = 'fish_salmon'},
-    {rate = 25, name = "Cá rô phi",             item = 'fish_tilapia'},
-    {rate = 20, name = "Cá trê đô thị",         item = 'fish_urbancatfish'},
-    {rate = 18, name = "Cá chép gù",            item = 'fish_urbancarp'},
-    {rate = 15, name = "Cá nục",                item = 'fish_scad'},
+    {rate = 6,  name = "Cá vược vằn",           item = 'fish_stripedbass'},
+    {rate = 4,  name = "Cá hồi",                item = 'fish_salmon'},
+    {rate = 14, name = "Cá nục",                item = 'fish_scad'},
     {rate = 12, name = "Cá đục",                item = 'fish_smelt'},
-    {rate = 6,  name = "Cá lóc",                item = 'fish_bowfin'},
     {rate = 1,  name = "Cá mập con",            item = 'fish_urbanmyth'},
-    {rate = 8,  name = "Bao rác/vật ô nhiễm",   item = 'garbage_bag'},
+    {rate = 5,  name = "Bao rác/vật ô nhiễm",   item = 'garbage_bag'},
+    {rate = 12, name = "Cá thu",                item = 'fish_mackerel'},
+    {rate = 12, name = "Cá mòi",                item = 'fish_sardine'},
+    {rate = 9,  name = "Cá lưỡi trâu",          item = 'fish_halibut'},
+    {rate = 7,  name = "Cá mú",                 item = 'fish_rockfish'}, 
+    {rate = 5,  name = "Cá cơm",                item = 'fish_anchovy'},
+    {rate = 5,  name = "Cá đù trắng",           item = 'fish_whitecroaker'},
 }

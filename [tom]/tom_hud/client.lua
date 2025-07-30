@@ -274,16 +274,12 @@ function ToggleSeatbelt()
     TriggerEvent("seatbelt:statusUpdate", seatbeltOn) -- gọi event cập nhật
 end
 
--- Keybind: B để toggle seatbelt
-CreateThread(function()
-    while true do
-        Wait(0)
-        if IsControlJustPressed(0, 29) then -- phím B (mặc định là 29)
-            ToggleSeatbelt()
-        end
-    end
+RegisterNetEvent('tom_hud:seatbelt', function(isOn)
+    SendNUIMessage({
+        action = "updateSeatbelt",
+        status = isOn
+    })
 end)
-
 
 
 

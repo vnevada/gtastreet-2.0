@@ -35,6 +35,7 @@ function SetSeatBelt()
 
 		beltOn = not beltOn
 		PlaySoundFrontend(-1, "Faster_Click", "RESPAWN_ONLINE_SOUNDSET", 1)
+		TriggerEvent('tom_hud:seatbelt', beltOn)
 	end
 end
 
@@ -70,6 +71,7 @@ Citizen.CreateThread(function()
 			wasInCar = false
 			beltOn = false
 			speedBuffer[1], speedBuffer[2] = 0.0, 0.0
+			TriggerEvent('tom_hud:seatbelt', false)
 		end
 		Citizen.Wait(10)
 	end
