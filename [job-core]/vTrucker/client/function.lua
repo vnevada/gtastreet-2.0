@@ -323,15 +323,18 @@ function SetPlayerSupplyPoint(id)
 end
 
 local pickupBlip = nil
+local deliveryBlip = nil
 RegisterNetEvent("vTrucker:client:StartRoute", function(data)
     local supply = data.supply
     local order = data.order
+    print(json.encode(data))
 
     if pickupBlip then RemoveBlip(pickupBlip) end
     if deliveryBlip then RemoveBlip(deliveryBlip) end
 
     -- Vẽ blip lấy hàng
-    pickupBlip = AddBlipForCoord(supply.x, supply.y, supply.z or 0.0)
+    
+    pickupBlip = AddBlipForCoord(supply.x, supply.y, supply.z)
     SetBlipSprite(pickupBlip, 478)
     SetBlipColour(pickupBlip, 2) -- xanh lá
     SetBlipScale(pickupBlip, 0.85)
@@ -343,14 +346,13 @@ RegisterNetEvent("vTrucker:client:StartRoute", function(data)
     -- Theo dõi đến gần điểm thì tạo blip giao hàng
     CreateThread(function()
         while pickupBlip do
-            Wait(1000)
+            local Sleep = 1000
             local ped = PlayerPedId()
             local coords = GetEntityCoords(ped)
-            local dist = #(coords - vector3(supply.x, supply.y, supply.z or 0.0))
+            local dist = #(coords - vector3(supply.x, supply.y, supply.z))
             if dist < 20.0 then
                 RemoveBlip(pickupBlip)
-
-                local deliveryBlip = AddBlipForCoord(order.x, order.y, order.z or 0.0)
+                deliveryBlip = AddBlipForCoord(order.x, order.y, order.z)
                 SetBlipSprite(deliveryBlip, 478)
                 SetBlipColour(deliveryBlip, 3) -- xanh dương
                 SetBlipScale(deliveryBlip, 0.85)
@@ -360,6 +362,7 @@ RegisterNetEvent("vTrucker:client:StartRoute", function(data)
                 EndTextCommandSetBlipName(deliveryBlip)
                 break
             end
+            Wait(Sleep)
         end
     end)
 end)

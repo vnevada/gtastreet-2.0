@@ -566,7 +566,7 @@ return {
 		client = {
 			export = 'vFishing.UseTopRod'
 		},
-		consume = 0.005,
+		consume = 0.01,
 	},
 
 	['baitlura'] = {
@@ -574,93 +574,80 @@ return {
 		weight = 2,
 		durability = 100,
 		stack = true,
-		close = true,
 		consume = 0.10
 	},
 	
-	['fish_bluegill'] = {
-        label = 'Cá mang xanh',
-        weight = 300,
-		degrade = 4320,
-        stack = true,
-		description = 'Rất phổ biến ở hồ đô thị/hồ công viên, dễ câu, kích cỡ nhỏ.',
-    },
-	['fish_largemouthbass'] = {
-		label = 'Cá vược miệng rộng',
-        weight = 1500,
-		degrade = 4320,
-        stack = true,
-		description = 'Hay xuất hiện ở kênh ven khu dân cư yên tĩnh, ăn mồi sống.',
-	},
 	['fish_seabass'] = {
-		label = 'Cá chẽm',
-        weight = 3000,
-		degrade = 4320, -- 4320 phút = 3 ngày
+        label = 'Cá chẽm',
+        weight = 3500,
+		degrade = 2880,
         stack = true,
-		description = 'Hay xuất hiện ở kênh ven khu dân cư yên tĩnh, ăn mồi sống.',
-	},
+    },
 	['fish_stripedbass'] = {
 		label = 'Cá vược vằn',
         weight = 4000,
-		degrade = 4320,
+		degrade = 2880,
         stack = true,
-		description = 'Câu ở cửa sông/cảng, đặc biệt hiệu quả buổi sáng.',
-	},
-	['fish_salmon'] = {
-		label = 'Cá hồi',
-        weight = 5000,
-		degrade = 4320,
-        stack = true,
-		description = 'Chỉ xuất hiện khi thời tiết lạnh hoặc vùng nước luân chuyển mạnh.',
-	},
-	['fish_tilapia'] = {
-		label = 'Cá rô phi',
-        weight = 1000,
-		degrade = 4320,
-        stack = true,
-		description = 'Cá phổ biến ở nước lợ và cống sạch.',
-	},
-	['fish_urbancatfish'] = {
-		label = 'Cá trê đô thị',
-        weight = 2000,
-		degrade = 4320,
-        stack = true,
-		description = 'Rất phổ biến trong kênh cống, ăn tạp.',
-	},
-	['fish_urbancarp'] = {
-		label = 'Cá chép gù',
-        weight = 1000,
-		degrade = 4320,
-        stack = true,
-		description = 'Hay xuất hiện gần cầu, ven hồ bẩn.',
 	},
 	['fish_scad'] = {
 		label = 'Cá nục',
-        weight = 1000,
-		degrade = 4320,
+        weight = 2500,
+		degrade = 2880, -- 4320 phút = 3 ngày
         stack = true,
-		description = 'Đôi khi trôi dạt từ cảng, câu được nếu dùng mồi sống.',
 	},
 	['fish_smelt'] = {
 		label = 'Cá đục',
-        weight = 1000,
-		degrade = 4320,
+        weight = 2300,
+		degrade = 2880,
         stack = true,
-		description = 'Cá nhỏ, xuất hiện gần cống ra biển.',
 	},
-	['fish_bowfin'] = {
-		label = 'Cá lóc',
+	['fish_mackerel'] = {
+		label = 'Cá thu',
         weight = 3000,
-		degrade = 4320,
+		degrade = 2880,
         stack = true,
-		description = 'Hung dữ, có thể xuất hiện gần vùng nước tù.',
+	},
+	['fish_sardine'] = {
+		label = 'Cá mòi',
+        weight = 2000,
+		degrade = 2880,
+        stack = true,
+	},
+	['fish_halibut'] = {
+		label = 'Cá lưỡi trâu',
+        weight = 4500,
+		degrade = 2880,
+        stack = true,
+	},
+	['fish_rockfish'] = {
+		label = 'Cá mú',
+        weight = 4500,
+		degrade = 2880,
+        stack = true,
+	},
+	['fish_salmon'] = {
+		label = 'Cá hồi',
+        weight = 5500,
+		degrade = 2880,
+        stack = true,
+	},
+	['fish_anchovy'] = {
+		label = 'Cá cơm',
+        weight = 1800,
+		degrade = 2880,
+        stack = true,
+	},
+	['fish_whitecroaker'] = {
+		label = 'Cá đù trắng',
+        weight = 2500,
+		degrade = 2880,
+        stack = true,
 	},
 	['fish_urbanmyth'] = {
 		label = 'Cá mập con',
-        weight = 5000,
-		degrade = 4320,
+        weight = 6000,
+		degrade = 2880,
         stack = true,
-		description = 'Trôi từ cảng Long Beach... nhưng chưa ai thấy rõ cả.',
 	},
 	['garbage_bag'] = {
 		label = 'Bao rác/vật ô nhiễm',

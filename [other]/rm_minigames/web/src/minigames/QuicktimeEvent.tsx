@@ -15,7 +15,7 @@ const QuicktimeEvent = ({ keySequence }: { keySequence: Key[] }) => {
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
             if (!currentKey) return
-            if (e.key === currentKey.key.toLowerCase()) {
+            if (e.key.toLowerCase() === currentKey.key.toLowerCase()) {
                 setStatus({ displayed: false, success: true })
             } else {
                 timerControls.stop()

@@ -166,15 +166,15 @@ RegisterNUICallback("takeRoute", function(data, cb)
     TriggerEvent("vTrucker:client:StartRoute", {
         supply = {
             name = route.supply.name,
-            x = route.supply.x or 0.0,
-            y = route.supply.y or 0.0,
-            z = route.supply.z or 0.0
+            x = route.supply.x,
+            y = route.supply.y,
+            z = route.supply.z
         },
         order = {
             name = route.order.name,
-            x = route.order.x or 0.0,
-            y = route.order.y or 0.0,
-            z = route.order.z or 0.0
+            x = route.order.x,
+            y = route.order.y,
+            z = route.order.z
         }
     })
 

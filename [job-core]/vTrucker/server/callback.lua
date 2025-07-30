@@ -10,8 +10,8 @@ end)
 lib.callback.register('Trucker:callback:GetAvailableRoutes', function(source)
     local result = MySQL.query.await([[
         SELECT 
-            ts.name AS supply_name, ts.posX AS supplyX, ts.posY AS supplyY,
-            to2.name AS order_name, to2.posX AS orderX, to2.posY AS orderY,
+            ts.name AS supply_name, ts.posX AS supplyX, ts.posY AS supplyY, ts.posZ AS supplyZ,
+            to2.name AS order_name, to2.posX AS orderX, to2.posY AS orderY, to2.posZ AS orderZ,
             to2.items, to2.price
         FROM truck_supply ts
         JOIN truck_order to2 ON ts.items = to2.items
@@ -35,12 +35,14 @@ lib.callback.register('Trucker:callback:GetAvailableRoutes', function(source)
             supply = {
                 name = row.supply_name,
                 x = row.supplyX,
-                y = row.supplyY
+                y = row.supplyY,
+                z = row.supplyZ
             },
             order = {
                 name = row.order_name,
                 x = row.orderX,
-                y = row.orderY
+                y = row.orderY,
+                z = row.supplyZ
             }
         })
     end

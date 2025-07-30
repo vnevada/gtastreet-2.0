@@ -191,7 +191,7 @@ RegisterNetEvent('vFishing:client:StartFishing', function()
 
         -- PlayerData.FishingData.Seconds = math.random(1000, 3000) -- 25 -30
 
-    PlayerData.FishingData.Seconds = math.random(45000, 100000) -- 25 -30
+    PlayerData.FishingData.Seconds = math.random(25000, 30000) -- 25 -30
     -- if PlayerData.InBoat then PlayerData.FishingData.Seconds = math.random(17000, 25000) end
 
     local count = 1
@@ -204,6 +204,8 @@ RegisterNetEvent('vFishing:client:StartFishing', function()
 
         local results = CheckAFK()
         if results then return end
+
+        print(PlayerData.FishingData.Seconds)
 
         if PlayerData.FishingData.Seconds > 0 then
             PlayerData.FishingData.Seconds -= 10
@@ -220,7 +222,7 @@ RegisterNetEvent('vFishing:client:StartFishing', function()
         end
         PlayerData.FishingData.Pressed = true
         PlayerData.FishingData.Seconds = 5000
-
+        print(PlayerData.FishingData.Seconds)
         Wait(PlayerData.FishingData.Seconds)
         local success = exports['rm_minigames']:buttonMashing(6, 15)
         if success then
@@ -282,7 +284,7 @@ function RandomFish()
     local Random = exports.core_function:Random(1, 100)
     print('Tỉ lệ Random')
     local FishFilter = {}
-    table.insert(FishFilter, {item = "fish_tilapia", name = 'Cá rô phi'})
+    table.insert(FishFilter, {item = "fish_scad", name = 'Cá nục'})
     for i, v in pairs(Config.ItemRewards) do
         print(('Random: %s - Tỉ lệ: %s of %s'):format(Random, v.rate, v.item))
         if Random <= v.rate then

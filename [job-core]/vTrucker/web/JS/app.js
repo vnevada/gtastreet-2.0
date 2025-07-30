@@ -487,13 +487,13 @@ function TakeSelectedRoute() {
             name: route.supply.name,
             x: route.supply.x,
             y: route.supply.y,
-            z: 0.0,
+            z: route.supply.z,
           },
           order: {
             name: route.order.name,
             x: route.order.x,
             y: route.order.y,
-            z: 0.0,
+            z: route.order.z,
           },
         },
       })

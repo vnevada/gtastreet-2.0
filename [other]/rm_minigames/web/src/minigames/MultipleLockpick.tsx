@@ -85,6 +85,7 @@ const MultipleLockpick = ({ locales, keyPositions, missCount = DEFAULT_MISS_COUN
 
     useEffect(() => {
         setTimeout(() => {
+            if (gameState === "playing") return;
             window.postMessage({
                 type: "UnloadMinigame",
                 url: "multipleLockpickStatus",
@@ -92,7 +93,7 @@ const MultipleLockpick = ({ locales, keyPositions, missCount = DEFAULT_MISS_COUN
                     success: gameState === "success" ? true : false
                 }
             }, "*")
-        }, 5000)
+        }, 2000)
     }, [gameState])
 
     useEffect(() => {
