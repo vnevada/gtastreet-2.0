@@ -205,21 +205,24 @@ function ConfigFish(source, dataID)
     ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'configFishZone_data', elements, function(data, menu)
         if data.value == 'config_casual' then
             local input = lib.inputDialog('Thay đổi vật phẩm Order', {
-                { type = 'select', label = 'Lựa chọn cá', options = {        
-                        { value = 'fish_tilapia',        label = "Cá rô phi"},
-                        { value = 'fish_urbancatfish',   label = "Cá trê đô thị"},
-                        { value = 'fish_urbancarp',      label = "Cá chép gù"},
-                        { value = 'fish_bluegill',       label = "Cá mang xanh"},
-                        { value = 'fish_scad',           label = "Cá nục"},
-                        { value = 'fish_largemouthbass', label = "Cá vược miệng rộng"},
-                        { value = 'fish_smelt',          label = "Cá đục"},
-                        { value = 'fish_seabass',        label = "Cá chẽm"},
-                        { value = 'fish_stripedbass',    label = "Cá vược vằn"},
-                        { value = 'fish_bowfin',         label = "Cá lóc"},
-                        { value = 'fish_salmon',         label = "Cá hồi"},
-                        { value = 'fish_urbanmyth',      label = "Cá mập con"},
+                { 
+                    type = 'select', 
+                    label = 'Lựa chọn cá', 
+                    options = {        
+                        { value = 'fish_seabass',       label = "Cá chẽm" },
+                        { value = 'fish_stripedbass',   label = "Cá vược vằn" },
+                        { value = 'fish_salmon',        label = "Cá hồi" },
+                        { value = 'fish_scad',          label = "Cá nục" },
+                        { value = 'fish_smelt',         label = "Cá đục" },
+                        { value = 'fish_urbanmyth',     label = "Cá mập con" },
+                        { value = 'fish_mackerel',      label = "Cá thu" },
+                        { value = 'fish_sardine',       label = "Cá mòi" },
+                        { value = 'fish_halibut',       label = "Cá lưỡi trâu" },
+                        { value = 'fish_rockfish',      label = "Cá mú" },
+                        { value = 'fish_anchovy',       label = "Cá cơm" },
+                        { value = 'fish_whitecroaker',  label = "Cá đù trắng" },
                     }
-                },
+                }
                 {type = 'number', label = 'Price', description = 'Vui lòng nhập giá tiền là giá trị số - e.g. 100, 200', icon = 'dollar-sign'},
             })
             if not input then return end
