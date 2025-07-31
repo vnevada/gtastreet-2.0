@@ -20,15 +20,6 @@ RegisterCommand("togglehud", function()
     SendNUIMessage({ action = isHudVisible and 'show' or 'hide' })
 end, false)
 
-RegisterNetEvent('hud:forceHide', function()
-    SendNUIMessage({ action = 'hide' })
-end)
-
-RegisterNetEvent('hud:forceShow', function()
-    SendNUIMessage({ action = 'show' })
-end)
-
-
 RegisterKeyMapping("togglehud", "Toggle HUD", "keyboard", "F11")
 
 Functions = Functions or {}
