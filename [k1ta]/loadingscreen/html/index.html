@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Loading...</title>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- Video Background -->
-<div class="video-container">
+  <!-- Video Background -->
+  <!-- <div class="video-container">
   <iframe
     id="bg-video"
     src="https://www.youtube.com/embed/xoG9OHSfXm4?autoplay=1&mute=1&loop=1&playlist=xoG9OHSfXm4&controls=0&rel=0&modestbranding=1"
@@ -20,114 +22,133 @@
     allow="autoplay; fullscreen"
     allowfullscreen>
   </iframe>
-</div>
+</div> -->
 
+  <!-- Background Slideshow -->
+  <div id="bg-container">
+    <div class="bg-layer" id="bg1"></div>
+    <div class="bg-layer" id="bg2"></div>
+  </div>
 
   <div class="overlay">
-<!-- Top Bar -->
-<div class="top-bar">
-  <div class="top-left">
-    <img src="../images/logo.png" alt="Logo" class="logo-img">
-    <span class="title-main">GTA:STREET - Heavy Roleplay</span>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="top-left">
+        <img src="../images/logo.png" alt="Logo" class="logo-img">
+        <span class="title-main">GTA:STREET - Heavy Roleplay</span>
 
-    <!-- Bọc icon vào đây để nó xuống dòng -->
-    <div class="logo-social">
-      <a href="https://www.facebook.com/gtastreetrp" target="_blank" rel="noopener noreferrer">
-        <img src="../images/fanpage.png"  alt="Fanpage"   class="social-icon"></a>
-      <a href="https://discord.gg/yyXSXXq9TY" target="_blank" rel="noopener noreferrer">
-        <img src="../images/discord.jpg"  alt="Discord"  class="social-icon"></a>
-      <a href="https://www.tiktok.com/@gtastreet2025" target="_blank" rel="noopener noreferrer">
-        <img src="../images/tiktok.png"   alt="TikTok"   class="social-icon"></a>
-    </div>
-  </div>
-    <div class="top-right">
-    <button class="tab-btn" data-target="tab-rules">Rules</button>
-    <button class="tab-btn" data-target="tab-update">Update</button>
-    </div>
-
-<!-- Corner UI (mới) -->
-<div class="corner-ui">
-  <div class="corner-icons">
-    <button id="mute-btn" class="ui-btn">
-      <span class="icon">🔊</span>
-    </button>
-    <button id="shortcut-btn" class="ui-btn tab-btn" data-target="tab-shortcut">
-      <span class="icon">⌨️</span>
-      <span class="label">Shortcut</span>
-    </button>
-    </div>
-
-  <!-- Popup Panels -->
-  <div class="tab-wrapper" id="tab-rules">
-    <div class="tab-grid">
-      <div class="tab-item">
-        <h3>Tôn trọng Staffs</h3><hr>
-        <p>Luôn tôn trọng đội ngũ phát triễn và vận hành máy chủ GTA:STREET.</p>
-      </div>
-      <div class="tab-item">
-        <h3>Không quấy rối</h3><hr>
-        <p>Mọi hành vi quấy rối, bao gồm bắt nạt, phân biệt đối xử hoặc ngôn từ kích động thù địch, đều không được dung thứ và sẽ bị cấm.</p>
-      </div>
-      <div class="tab-item">
-        <h3>Thắc mắc thì hỏi</h3><hr>
-        <p>Nếu bạn cần hỗ trợ hoặc có bất kỳ câu hỏi nào, đừng ngần ngại hỏi. Chúng tôi ở đây để hỗ trợ bạn.</p>
-      </div>
-      <div class="tab-item">
-        <h3>Đừng phá luật</h3><hr>
-        <p>Thực hiện theo quy định. Chúng được đưa ra để đảm bảo máy chủ chạy trơn tru và công bằng cho tất cả người chơi.</p>
-      </div>
-      <div class="tab-item">
-        <h3>Báo cáo vấn đề</h3><hr>
-        <p>Nếu bạn gặp bất kỳ vấn đề nào hoặc chứng kiến ​​hành vi vi phạm quy định, hãy báo cáo ngay với chúng tôi. Sự hợp tác của bạn giúp duy trì một môi trường tích cực.</p>
-      </div>
-      <div class="tab-item">
-        <h3>Luôn cập nhật</h3><hr>
-        <p>Luôn cập nhật các quy tắc và thông báo của máy chủ. Việc không biết các quy tắc không phải là cái cớ để vi phạm chúng.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="tab-wrapper" id="tab-update">
-    <div class="tab-grid">
-      <!-- Thêm các card update của bạn vào đây -->
-      <div class="tab-item">
-        <h3>Server v2.0<h3><hr>
-        <p>– Thêm xe mới, sửa lỗi teleport</p>
-      </div>
-      <div class="tab-item">
-        <h3>Patch Notes</h3><hr>
-        <p>– Cải thiện hiệu suất, tối ưu map</p>
-      </div>
-      <!-- ... -->
-    </div>
-  </div>
-
-  <div class="tab-wrapper" id="tab-shortcut">
-    <div class="tab-grid">
-      <!-- Thêm các card update của bạn vào đây -->
-      <div class="tab-item">
-        <h3>GTA:STREET - Phím tắt</h3><hr>
-        <p>F2 - Túi đồ <br>
-           F5 - Radial Menu <br>
-           FA: <br>
-           FU:
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <audio id="bg-music" src="../media/music.mp3" loop autoplay></audio>
-  <script src="script.js"></script>
-
-<div id="loading-wrapper">
-    <div id="loading-text">Loading Assets:</div>
-    <div id="loading-container">
-        <div id="loading-bar-bg">
-            <div id="loading-bar-fill"></div>
+        <!-- Bọc icon vào đây để nó xuống dòng -->
+        <div class="logo-social">
+          <a href="https://www.facebook.com/gtastreetrp" target="_blank" rel="noopener noreferrer">
+            <img src="../images/fanpage.png" alt="Fanpage" class="social-icon"></a>
+          <a href="https://discord.gg/yyXSXXq9TY" target="_blank" rel="noopener noreferrer">
+            <img src="../images/discord.jpg" alt="Discord" class="social-icon"></a>
+          <a href="https://www.tiktok.com/@gtastreet2025" target="_blank" rel="noopener noreferrer">
+            <img src="../images/tiktok.png" alt="TikTok" class="social-icon"></a>
         </div>
-    </div>
-</div>
+      </div>
+      <div class="top-right">
+        <button class="tab-btn" data-target="tab-rules">Rules</button>
+        <button class="tab-btn" data-target="tab-update">Update</button>
+      </div>
+
+      <!-- Corner UI (mới) -->
+      <div class="corner-ui">
+        <div class="corner-icons">
+          <button id="mute-btn" class="ui-btn">
+            <span class="icon">🔊</span>
+          </button>
+          <button id="shortcut-btn" class="ui-btn tab-btn" data-target="tab-shortcut">
+            <span class="icon">⌨️</span>
+            <span class="label">Shortcut</span>
+          </button>
+        </div>
+
+        <!-- Popup Panels -->
+        <div class="tab-wrapper" id="tab-rules">
+          <div class="tab-grid">
+            <div class="tab-item">
+              <h3>Tôn trọng Staffs</h3>
+              <hr>
+              <p>Luôn tôn trọng đội ngũ phát triễn và vận hành máy chủ GTA:STREET.</p>
+            </div>
+            <div class="tab-item">
+              <h3>Không quấy rối</h3>
+              <hr>
+              <p>Mọi hành vi quấy rối, bao gồm bắt nạt, phân biệt đối xử hoặc ngôn từ kích động thù địch, đều không được
+                dung thứ và sẽ bị cấm.</p>
+            </div>
+            <div class="tab-item">
+              <h3>Thắc mắc thì hỏi</h3>
+              <hr>
+              <p>Nếu bạn cần hỗ trợ hoặc có bất kỳ câu hỏi nào, đừng ngần ngại hỏi. Chúng tôi ở đây để hỗ trợ bạn.</p>
+            </div>
+            <div class="tab-item">
+              <h3>Đừng phá luật</h3>
+              <hr>
+              <p>Thực hiện theo quy định. Chúng được đưa ra để đảm bảo máy chủ chạy trơn tru và công bằng cho tất cả
+                người chơi.</p>
+            </div>
+            <div class="tab-item">
+              <h3>Báo cáo vấn đề</h3>
+              <hr>
+              <p>Nếu bạn gặp bất kỳ vấn đề nào hoặc chứng kiến ​​hành vi vi phạm quy định, hãy báo cáo ngay với chúng
+                tôi. Sự hợp tác của bạn giúp duy trì một môi trường tích cực.</p>
+            </div>
+            <div class="tab-item">
+              <h3>Luôn cập nhật</h3>
+              <hr>
+              <p>Luôn cập nhật các quy tắc và thông báo của máy chủ. Việc không biết các quy tắc không phải là cái cớ để
+                vi phạm chúng.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-wrapper" id="tab-update">
+          <div class="tab-grid">
+            <!-- Thêm các card update của bạn vào đây -->
+            <div class="tab-item">
+              <h3>Server v2.0<h3>
+                  <hr>
+                  <p>– Thêm xe mới, sửa lỗi teleport</p>
+            </div>
+            <div class="tab-item">
+              <h3>Patch Notes</h3>
+              <hr>
+              <p>– Cải thiện hiệu suất, tối ưu map</p>
+            </div>
+            <!-- ... -->
+          </div>
+        </div>
+
+        <div class="tab-wrapper" id="tab-shortcut">
+          <div class="tab-grid">
+            <!-- Thêm các card update của bạn vào đây -->
+            <div class="tab-item">
+              <h3>GTA:STREET - Phím tắt</h3>
+              <hr>
+              <p>F2 - Túi đồ <br>
+                F5 - Radial Menu <br>
+                FA: <br>
+                FU:
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <audio id="bg-music" loop autoplay></audio>
+        <script src="script.js"></script>
+
+        <div id="loading-wrapper">
+          <div id="loading-text">Loading Assets:</div>
+          <div id="loading-container">
+            <div id="loading-bar-bg">
+              <div id="loading-bar-fill"></div>
+            </div>
+          </div>
+        </div>
 
 
 </body>
+
 </html>
