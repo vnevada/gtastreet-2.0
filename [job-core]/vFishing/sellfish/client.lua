@@ -297,7 +297,7 @@ RegisterNUICallback('fishing-sell-fish', function(data, cb)
     end
 
     exports['vteam_2dtext']:Show2DText('+$'..format_int(SellingPrice))
-    vfunc:GivePlayerCash(GetPlayerServerId(PlayerId()), SellingPrice)
+    TriggerServerEvent('FishSell:server:GiveCash', GetPlayerServerId(PlayerId()), SellingPrice)
 
     Wait(1000)
     local aInv = '[Inventory sau khi bán]\n'
@@ -368,7 +368,7 @@ RegisterNUICallback('fishing-sell-all-fish', function(data, cb)
                     
                     vfunc:SendClientMessage(playerId, 255, 255, 255, ("~b~[Sell Fish]~w~ Tổng bán được: ~b~$%s~w~/~b~%s~w~ con cá."):format(format_int(total.price), total.fish))
             
-                    vfunc:GivePlayerCash(playerId, math.floor(total.price))
+                    TriggerServerEvent('FishSell:server:GiveCash', playerId, math.floor(total.price))
 
                     sum = beforeMoney+total.price
                     info = ('%sTiền mặt sau khi bán: **$%s**\nSố tiền thu được: **$%s**\n\n'):format(info, int(sum), int(sum-beforeMoney))
@@ -461,7 +461,7 @@ RegisterNUICallback('fishing-sell-all-fish', function(data, cb)
             end
 
 
-            vfunc:GivePlayerCash(playerId, SellingPrice)
+            TriggerServerEvent('FishSell:server:GiveCash', playerId, SellingPrice)
 
             sum = beforeMoney+SellingPrice
             info = ('%sTiền mặt sau khi bán: **$%s**\nSố tiền thu được: **$%s**\n\n'):format(info, int(sum), int(sum-beforeMoney))
@@ -518,7 +518,7 @@ local Checkpoint = {
 }
 
 RegisterNUICallback('fishing-find-coords', function(data, cb)
-    SetPlayerBlips('~r~Dia diem ban ca', 358, 1, vector3(data.x, data.y, data.z))
+    SetPlayerBlips('~r~<font face="Roboto">Địa điểm bán cá</font>', 358, 1, vector3(data.x, data.y, data.z))
     cb('ok')
 end)
 

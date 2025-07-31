@@ -46,3 +46,10 @@ end)
 lib.callback.register('vFishing:callback:GetRealTime', function(source)
     return tonumber(os.date('%H'))
 end)
+
+RegisterNetEvent('FishSell:server:GiveCash', function(playerId, amount)
+    local xPlayer = ESX.GetPlayerFromId(playerId)
+    if xPlayer then
+        xPlayer.addMoney(amount)
+    end
+end)

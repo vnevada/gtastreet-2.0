@@ -8,7 +8,7 @@ function Draw3DText(coords, text)
     SetTextCentre(true)
 
     BeginTextCommandDisplayText("STRING")
-    AddTextComponentSubstringPlayerName(text)
+    AddTextComponentString('<font face="Roboto">'..text..'</font>')
     SetDrawOrigin(coords.x, coords.y, coords.z+0.4, 0)
     EndTextCommandDisplayText(0.0, 0.0)
     ClearDrawOrigin()
