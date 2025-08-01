@@ -119,6 +119,5 @@ ESX.RegisterServerCallback('CoreFunction:server:FindPlayer', function(src, cb, n
 end)
 
 lib.callback.register('CoreFunction:callback:GetSeed', function(source)
-    local seed = os.time() + math.floor(GetGameTimer() * 1000)
-    return seed
+    return os.time() + math.floor(GetGameTimer() * 1000) or os.time() + math.floor(GetGameTimer() / 1000)
 end)
