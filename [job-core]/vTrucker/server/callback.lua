@@ -23,32 +23,37 @@ lib.callback.register('Trucker:callback:GetAvailableRoutes', function(source)
     end
 
     local routes = {}
+
     for _, row in ipairs(result) do
         local dx = row.orderX - row.supplyX
         local dy = row.orderY - row.supplyY
         local distance = math.sqrt(dx * dx + dy * dy) / 100.0
+
+        -- 🛠 Chuẩn hóa order name (gỡ bỏ từ "Order" nếu có)
+        local cleanOrderName = row.order_name:gsub("^Order%s+", ""):gsub("^%s+", "")
 
         table.insert(routes, {
             item = row.items,
             price = row.price,
             distance = math.floor(distance * 10) / 10,
             supply = {
-                name = row.supply_name,
+                name = "Supply " .. row.items, -- ví dụ: Supply Drink
                 x = row.supplyX,
                 y = row.supplyY,
                 z = row.supplyZ
             },
             order = {
-                name = row.order_name,
+                name = "Order " .. row.items .. " - " .. cleanOrderName, -- ví dụ: Order Drink - Elgin Ave
                 x = row.orderX,
                 y = row.orderY,
-                z = row.supplyZ
+                z = row.orderZ
             }
         })
     end
 
     return routes
 end)
+
 
 lib.callback.register('vTrucker:getBlipPoints', function(source)
     local supply = MySQL.query.await('SELECT id, name, posX, posY FROM truck_supply')
