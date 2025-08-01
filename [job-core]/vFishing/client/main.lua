@@ -271,7 +271,11 @@ function SetPlayerFish(Boat)
         GivePlayerFish(GetPlayerServerId(PlayerId()), results[1].item)
         exports['vteam_2dtext']:Show2DText('+1 '..results[1].name)
     else
-        local random = exports.core_function:Random(1, tonumber(#results))
+        local random = 1
+        if not results or type(#results) == 'number' or tonumber(#results) == 1 then
+            random = 1
+        else random = exports.core_function:Random(1, tonumber(#results))
+        end
         results = results[random]
         GivePlayerFish(GetPlayerServerId(PlayerId()), results.item)
         exports['vteam_2dtext']:Show2DText('+1 '..results.name)
