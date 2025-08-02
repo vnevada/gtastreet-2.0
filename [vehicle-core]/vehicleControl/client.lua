@@ -12,6 +12,8 @@ local Keys = {
 	["LEFT"] = 174, ["RIGHT"] = 175, ["TOP"] = 27, ["DOWN"] = 173,
 	["NENTER"] = 201, ["N4"] = 108, ["N5"] = 60, ["N6"] = 107, ["N+"] = 96, ["N-"] = 97, ["N7"] = 117, ["N8"] = 61, ["N9"] = 118
 }
+local LastLocalEngineState = {}
+local LastEngineState = {}
 
 RegisterCommand('givekeys', function(source, args)
     local playerId = GetPlayerServerId(PlayerId())
@@ -101,77 +103,137 @@ function IsCar(vehicle)
 end	
 
 RegisterNetEvent('VehicleControl:client:Engine', function()
-    local playerId = GetPlayerServerId(PlayerId())
-    local vehicleId = GetVehiclePedIsIn(PlayerPedId(), false)
+    local ped = PlayerPedId()
+    local vehicleId = GetVehiclePedIsIn(ped, false)
     if vehicleId == 0 then return end
-    if not CheckPlayerHasKeys(vehicleId) then return v:SendErrorMessage(playerId, 'Bạn ~r~không có chìa khóa~w~ của phương tiện này.') end
-    if GetVehicleClass(vehicleId) == 13 then return v:SendErrorMessage(playerId, 'Phương tiện này ~r~không có động cơ~w~.') end
 
-    if GetIsVehicleEngineRunning(vehicleId) then
-        ExecuteCommand(('ame da tat dong co phuong tien %s.'):format(GetVehicleName(vehicleId)))
+       -- Chỉ ghế lái mới được phép+   
+    if GetPedInVehicleSeat(vehicleId, -1) ~= ped then
+       return v:Notify(GetPlayerServerId(PlayerId()), 6000, 'error',
+        'Bạn phải là người lái để bật/tắt động cơ.')
+    end
+
+    local playerId = GetPlayerServerId(PlayerId())
+    local plate = GetVehicleNumberPlateText(vehicleId)
+
+    if not CheckPlayerHasKeys(vehicleId) then 
+        return v:SendErrorMessage(playerId, 'Bạn ~r~không có chìa khóa~w~ của phương tiện này.') 
+    end
+
+    if GetVehicleClass(vehicleId) == 13 then 
+        return v:SendErrorMessage(playerId, 'Phương tiện này ~r~không có động cơ~w~.') 
+    end
+
+    -- ✅ Lấy trạng thái nhớ cục bộ, ưu tiên không chờ state
+    local currentState = LastLocalEngineState[plate]
+    if currentState == nil then
+        currentState = GetIsVehicleEngineRunning(vehicleId) -- fallback an toàn hơn state
+    end
+
+    print("[DEBUG] /engine pressed. Remembered engine state:", currentState)
+
+    if currentState then
+        ExecuteCommand(('ame đã tắt động cơ phương tiện xe %s.'):format(GetVehicleName(vehicleId)))
         SetVehicleEngine(vehicleId, false)
     else
-        ExecuteCommand(('ame da khoi dong phuong tien %s.'):format(GetVehicleName(vehicleId)))
+        ExecuteCommand(('ame đã khởi động phương tiện xe %s.'):format(GetVehicleName(vehicleId)))
         SetVehicleEngine(vehicleId, true)
     end
 end)
 
-RegisterKeyMapping('engine', 'Engine - Khoi dong xe', 'keyboard', 'up')
+RegisterKeyMapping('engine', 'Khởi động/tắt động cơ', 'keyboard', 'up')
+RegisterCommand('engine', function()
+    TriggerEvent('VehicleControl:client:Engine')
+end, false)
 
-RegisterCommand('engine', function(source)
-    local playerId = GetPlayerServerId(PlayerId())
-    local vehicleId = GetVehiclePedIsIn(PlayerPedId(), false)
-    if vehicleId == 0 then return end
+-- RegisterCommand('engine', function(source)
+--     local playerId = GetPlayerServerId(PlayerId())
+--     local vehicleId = GetVehiclePedIsIn(PlayerPedId(), false)
+--     if vehicleId == 0 then return end
 
-    if GetVehicleClass(vehicleId) == 13 then return v:SendErrorMessage(playerId, 'Phương tiện này ~r~không có động cơ~w~.') end
+--     if GetVehicleClass(vehicleId) == 13 then return v:SendErrorMessage(playerId, 'Phương tiện này ~r~không có động cơ~w~.') end
 
-    local Key = false
-    if LocalPlayer.state.GarbageVehicle == vehicleId and not Key then Key = true end
-    if LocalPlayer.state.GoPostalVehicle == vehicleId and not Key then Key = true end
-    if CheckPlayerHasKeys(vehicleId) and not Key then Key = true end
+--     local Key = false
+--     if LocalPlayer.state.GarbageVehicle == vehicleId and not Key then Key = true end
+--     if LocalPlayer.state.GoPostalVehicle == vehicleId and not Key then Key = true end
+--     if CheckPlayerHasKeys(vehicleId) and not Key then Key = true end
 
-    if Key then
-        if GetPedInVehicleSeat(GetVehiclePedIsIn(PlayerPedId()), -1) == PlayerPedId() then
-            Entity(vehicleId).state:set('AlarmOn', false, true)
+--     if Key then
+--         if GetPedInVehicleSeat(GetVehiclePedIsIn(PlayerPedId()), -1) == PlayerPedId() then
+--             Entity(vehicleId).state:set('AlarmOn', false, true)
 
-            if GetIsVehicleEngineRunning(vehicleId) then
-                SetVehicleEngine(vehicleId, false)
-                ExecuteCommand(('ame da tat dong co phuong tien %s.'):format(GetVehicleName(vehicleId)))
-            else
-                SetVehicleEngine(vehicleId, true)
-                ExecuteCommand(('ame da khoi dong phuong tien %s.'):format(GetVehicleName(vehicleId)))
-            end
-        else
-            return v:Notify(playerId, 6000, 'error', 'Không thể khởi động phương tiện', 'Bạn không thể khởi động phương tiện khi đang ngồi ghế phụ.')
-        end
-    else
-        return v:SendErrorMessage(playerId, 'Bạn ~r~không có chìa khóa~w~ của phương tiện này.') 
-    end
-end)
+--             if GetIsVehicleEngineRunning(vehicleId) then
+--                 SetVehicleEngine(vehicleId, false)
+--                 ExecuteCommand(('ame da tat dong co phuong tien %s.'):format(GetVehicleName(vehicleId)))
+--             else
+--                 SetVehicleEngine(vehicleId, true)
+--                 ExecuteCommand(('ame da khoi dong phuong tien %s.'):format(GetVehicleName(vehicleId)))
+--             end
+--         else
+--             return v:Notify(playerId, 6000, 'error', 'Không thể khởi động phương tiện', 'Bạn không thể khởi động phương tiện khi đang ngồi ghế phụ.')
+--         end
+--     else
+--         return v:SendErrorMessage(playerId, 'Bạn ~r~không có chìa khóa~w~ của phương tiện này.') 
+--     end
+-- end)
 
 function SetVehicleEngine(vehicleId, boolen)
+    local plate = GetVehicleNumberPlateText(vehicleId)
+
+    print("[DEBUG] SetVehicleEngine", vehicleId, "TargetState:", boolen)
+
+    -- Bật/tắt engine thực tế
     SetVehicleEngineOn(vehicleId, boolen, true, false)
+    SetVehicleUndriveable(vehicleId, not boolen)
+    SetVehicleBrakeLights(vehicleId, not boolen)
+    FreezeEntityPosition(vehicleId, not boolen)
+
+    -- ✅ Đồng bộ state để các client khác thấy
     Entity(vehicleId).state:set('Engine', boolen, true)
+
+    -- ✅ Cập nhật bộ nhớ engine chính (thread sử dụng)
+    LastEngineState = LastEngineState or {}
+    LastEngineState[plate] = boolen
+    LastLocalEngineState[plate] = boolen
+
+    -- ✅ Cập nhật trạng thái engine tại local (button sử dụng)
+    LastLocalEngineState = LastLocalEngineState or {}
+    LastLocalEngineState[plate] = boolen
+
+    print("[DEBUG] Final States -> EngineRunning:", GetIsVehicleEngineRunning(vehicleId), 
+          "Undriveable:", not boolen, 
+          "Frozen:", IsEntityPositionFrozen(vehicleId))
 end
+
 
 Citizen.CreateThread(function()
 	while true do
 		local Sleep = 5000
         local IsLoaded = ESX.IsPlayerLoaded()
 		if IsLoaded then
-            local vehicles = ESX.Game.GetVehicles()
-            for i, vehicle in pairs(vehicles) do
-                if Entity(vehicle).state.Engine then
-                    if not GetIsVehicleEngineRunning(vehicle) then
-                        SetVehicleEngineOn(vehicle, true, true, false)
-                        Sleep = 10
-                    end
-                end
-                if Entity(vehicle).state.Engine == false then
-                    if GetIsVehicleEngineRunning(vehicle) then
-                        SetVehicleEngineOn(vehicle, false, true, false)
-                        -- print(('[Clientside Debug] %s đã bị khóa phương tiện Auto Locked #1 - Status Engine: %s'):format(GetVehicleNumberPlateText(vehicle), Entity(vehicle).state.Engine))
-                        Sleep = 10
+            local ped = PlayerPedId()
+            if IsPedInAnyVehicle(ped, false) then
+                local vehicle = GetVehiclePedIsIn(ped, false)
+                local plate = GetVehicleNumberPlateText(vehicle)
+
+                if DoesEntityExist(vehicle) then
+                    local engineState = Entity(vehicle).state.Engine
+                    if engineState ~= nil then
+                        if LastEngineState[plate] ~= engineState then
+                            LastEngineState[plate] = engineState
+
+                            if engineState then
+                                print("[DEBUG] Force ON engine:", plate)
+                                SetVehicleEngineOn(vehicle, true, true, false)
+                                SetVehicleUndriveable(vehicle, false)
+                                FreezeEntityPosition(vehicle, false)
+                            else
+                                print("[DEBUG] Force OFF engine:", plate)
+                                SetVehicleEngineOn(vehicle, false, true, false)
+                                SetVehicleUndriveable(vehicle, true)
+                                FreezeEntityPosition(vehicle, true)
+                            end
+                        end
                     end
                 end
             end
@@ -180,6 +242,8 @@ Citizen.CreateThread(function()
         Citizen.Wait(Sleep)
 	end
 end)
+
+
 
 -------------------------------------- LOCKED --------------------------------------
 function Draw2DText(string, alpha)
