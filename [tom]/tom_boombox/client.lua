@@ -552,25 +552,12 @@ function carryBoombox()
         -- stop theo dõi âm thanh cũ
         boomboxSounds[id]   = nil
     else
-        hasItem("boombox", function(has)
-            if not has then
-                TriggerEvent("chat:addMessage", {
-                    color = {255, 0, 0},
-                    args = {"[Boombox]", "❌ Bạn không có boombox trong túi!"}
-                })
-                return
-            end
-
-            -- nếu có thì mới tạo
-            local model = `prop_boombox_01`
-            loadModel(model)
-            obj = CreateObject(model, GetEntityCoords(ped), true, false, false)
-            sendServer("boombox:removeItemFromInventory", "boombox", 1)
-
-            -- gọi phần còn lại của carry logic trong callback này
-            completeCarry(obj)
-        end)
-        return -- chặn carry logic tiếp theo chạy ngay
+        -- ❌ Không cho lấy từ inventory nữa
+        TriggerEvent("chat:addMessage", {
+            color = {255, 0, 0},
+            args = {"[Boombox]", "❌ Bạn chỉ có thể cầm boombox khi nó đã được đặt ra!"}
+        })
+        return
     end
 
     -- 3️⃣ Animation & attach lên vai

@@ -112,8 +112,17 @@ Config.Jackets = {
     [13] = {
         female = { { drawable = 13, texture = 0 } }
     },
+    [14] = {
+        male = { { drawable = 14, texture = 0 } }
+    },
     [63] = {
         female = { { drawable = 63, texture = 0 } }
+    },
+    [66] = {
+        male = { { drawable = 66, texture = 0 } }
+    },
+    [68] = {
+        male = { { drawable = 68, texture = 0 } }
     },
     [72] = {
         male = { { drawable = 72, texture = 0 } }
@@ -127,6 +136,36 @@ Config.Jackets = {
     [79] = {
         male = { { drawable = 79, texture = 0 } }
     },
+    [84] = {
+        male = { { drawable = 84, texture = 0 } }
+    },
+    [90] = {
+        male = { { drawable = 90, texture = 0 } }
+    },
+    [105] = {
+        male = { { drawable = 105, texture = 0 } }
+    },
+    [112] = {
+        male = { { drawable = 112, texture = 0 } }
+    },
+    [123] = {
+        male = { { drawable = 123, texture = 0 } }
+    },
+    [124] = {
+        male = { { drawable = 124, texture = 0 } }
+    },
+    [125] = {
+        male = { { drawable = 125, texture = 0 } }
+    },
+    [126] = {
+        male = { { drawable = 126, texture = 0 } }
+    },
+    [127] = {
+        male = { { drawable = 127, texture = 0 } }
+    },
+    [154] = {
+        male = { { drawable = 154, texture = 0 } }
+    },
     [157] = {
         male = { { drawable = 157, texture = 0 } }
     },
@@ -135,6 +174,63 @@ Config.Jackets = {
     },
     [167] = {
         male = { { drawable = 167, texture = 0 } }
+    },
+    [171] = {
+        male = { { drawable = 171, texture = 0 } }
+    },
+    [184] = {
+        male = { { drawable = 184, texture = 0 } }
+    },
+    [205] = {
+        male = { { drawable = 205, texture = 0 } }
+    },
+    [225] = {
+        male = { { drawable = 225, texture = 0 } }
+    },
+    [226] = {
+        male = { { drawable = 226, texture = 0 } }
+    },
+    [229] = {
+        male = { { drawable = 229, texture = 0 } }
+    },
+    [253] = {
+        male = { { drawable = 253, texture = 0 } }
+    },
+    [261] = {
+        male = { { drawable = 261, texture = 0 } }
+    },
+    [262] = {
+        male = { { drawable = 262, texture = 0 } }
+    },
+    [306] = {
+        male = { { drawable = 306, texture = 0 } }
+    },
+    [308] = {
+        male = { { drawable = 308, texture = 0 } }
+    },
+    [334] = {
+        male = { { drawable = 334, texture = 0 } }
+    },
+    [335] = {
+        male = { { drawable = 335, texture = 0 } }
+    },
+    [343] = {
+        male = { { drawable = 343, texture = 0 } }
+    },
+    [350] = {
+        male = { { drawable = 350, texture = 0 } }
+    },
+    [357] = {
+        male = { { drawable = 357, texture = 0 } }
+    },
+    [382] = {
+        male = { { drawable = 382, texture = 0 } }
+    },
+    [388] = {
+        male = { { drawable = 388, texture = 0 } }
+    },
+    [389] = {
+        male = { { drawable = 389, texture = 0 } }
     }
 }
 
@@ -311,8 +407,38 @@ Config.Earrings = {
 }
 
 Config.Bags = {
-    [1] = { male = { { drawable = 5, texture = 0 } }, female = { { drawable = 15, texture = 0 } } },
-    [2] = { male = { { drawable = 6, texture = 0 } }, female = { { drawable = 16, texture = 0 } } },
+    [40] = {
+        male = {
+            { drawable = 40, texture = 0 }
+        },
+        female = {
+            { drawable = 40, texture = 0 }
+        }
+    },
+    [44] = {
+        male = {
+            { drawable = 44, texture = 0 }
+        },
+        female = {
+            { drawable = 44, texture = 0 }
+        }
+    },
+    [82] = {
+        male = {
+            { drawable = 82, texture = 0 }
+        },
+        female = {
+            { drawable = 82, texture = 0 }
+        }
+    },
+    [86] = {
+        male = {
+            { drawable = 86, texture = 0 }
+        },
+        female = {
+            { drawable = 86, texture = 0 }
+        }
+    },
 }
 
 Config.Chains = {
@@ -345,8 +471,14 @@ Config.Watches = {
         female = { { drawable = 20, texture = 0 } }
     },
     [21] = { female = { { drawable = 21, texture = 0 } } },
-    [22] = { female = { { drawable = 22, texture = 0 } } },
-    [23] = { female = { { drawable = 23, texture = 0 } } },
+    [22] = { male = { { drawable = 22, texture = 0 } }, female = { { drawable = 22, texture = 0 } } },
+    [23] = { male = { { drawable = 23, texture = 0 } }, female = { { drawable = 23, texture = 0 } } },
+    [24] = { female = { { drawable = 24, texture = 0 } } },
+    [25] = { female = { { drawable = 25, texture = 0 } } },
+    [26] = { female = { { drawable = 26, texture = 0 } } },
+    [27] = { female = { { drawable = 27, texture = 0 } } },
+    [28] = { female = { { drawable = 28, texture = 0 } } },
+    [29] = { female = { { drawable = 29, texture = 0 } } },
     [30] = { male = { { drawable = 30, texture = 0 } } },
     [31] = { male = { { drawable = 31, texture = 0 } } },
     [32] = { male = { { drawable = 32, texture = 0 } } },
@@ -417,75 +549,221 @@ Config.Glasses = {
 
 
 Config.Bracelets = {
-    [1] = { male = { { drawable = 2, texture = 0 } }, female = { { drawable = 2, texture = 0 } } },
-    [2] = { male = { { drawable = 3, texture = 0 } }, female = { { drawable = 3, texture = 0 } } },
+    [0] = {
+        male = {
+            { drawable = 0, texture = 0 }
+        },
+        female = {
+            { drawable = 0, texture = 0 }
+        }
+    },
+    [1] = {
+        male = {
+            { drawable = 1, texture = 0 }
+        },
+        female = {
+            { drawable = 1, texture = 0 }
+        }
+    },
+    [2] = {
+        male = {
+            { drawable = 2, texture = 0 }
+        },
+        female = {
+            { drawable = 2, texture = 0 }
+        }
+    },
+    [3] = {
+        male = {
+            { drawable = 3, texture = 0 }
+        },
+        female = {
+            { drawable = 3, texture = 0 }
+        }
+    },
+    [4] = {
+        male = {
+            { drawable = 4, texture = 0 }
+        },
+        female = {
+            { drawable = 4, texture = 0 }
+        }
+    },
+    [5] = {
+        male = {
+            { drawable = 5, texture = 0 }
+        },
+        female = {
+            { drawable = 5, texture = 0 }
+        }
+    },
+    [6] = {
+        male = {
+            { drawable = 6, texture = 0 }
+        },
+        female = {
+            { drawable = 6, texture = 0 }
+        }
+    },
+    [7] = {
+        male = {
+            { drawable = 7, texture = 0 }
+        },
+        female = {
+            { drawable = 7, texture = 0 }
+        }
+    },
+    [8] = {
+        male = {
+            { drawable = 8, texture = 0 }
+        },
+        female = {
+            { drawable = 8, texture = 0 }
+        }
+    },
+    [9] = {
+        female = {
+            { drawable = 9, texture = 0 }
+        }
+    },
+    [10] = {
+        female = {
+            { drawable = 10, texture = 0 }
+        }
+    },
+    [11] = {
+        female = {
+            { drawable = 11, texture = 0 }
+        }
+    },
+    [12] = {
+        female = {
+            { drawable = 12, texture = 0 }
+        }
+    },
+    [13] = {
+        female = {
+            { drawable = 13, texture = 0 }
+        }
+    },
+    [14] = {
+        female = {
+            { drawable = 14, texture = 0 }
+        }
+    },
+    [15] = {
+        female = {
+            { drawable = 15, texture = 0 }
+        }
+    },
 }
 
 Config.Masks = {
-    [1] = { female = { { drawable = 1, texture = 0 } } },
-    [2] = { female = { { drawable = 2, texture = 0 } } },
-    [4] = { female = { { drawable = 4, texture = 0 } } },
-    [6] = { female = { { drawable = 6, texture = 0 } } },
-    [7] = { female = { { drawable = 7, texture = 0 } } },
-    [8] = { female = { { drawable = 8, texture = 0 } } },
-    [11] = { female = { { drawable = 11, texture = 0 } } },
-    [12] = { female = { { drawable = 12, texture = 0 } } },
-    [13] = { female = { { drawable = 13, texture = 0 } } },
-    [14] = { female = { { drawable = 14, texture = 0 } } },
-    [15] = { female = { { drawable = 15, texture = 0 } } },
-    [16] = { female = { { drawable = 16, texture = 0 } } },
-    [27] = { female = { { drawable = 27, texture = 0 } } },
-    [28] = { female = { { drawable = 28, texture = 0 } } },
-    [29] = { female = { { drawable = 29, texture = 0 } } },
-    [30] = { female = { { drawable = 30, texture = 0 } } },
-    [32] = { female = { { drawable = 32, texture = 0 } } },
-    [34] = { female = { { drawable = 34, texture = 0 } } },
-    [35] = { female = { { drawable = 35, texture = 0 } } },
-    [36] = { female = { { drawable = 36, texture = 0 } } },
-    [37] = { female = { { drawable = 37, texture = 0 } } },
-    [38] = { female = { { drawable = 38, texture = 0 } } },
-    [40] = { female = { { drawable = 40, texture = 0 } } },
-    [46] = { female = { { drawable = 46, texture = 0 } } },
-    [50] = { female = { { drawable = 50, texture = 0 } } },
-    [51] = { female = { { drawable = 51, texture = 0 } } },
-    [52] = { female = { { drawable = 52, texture = 0 } } },
-    [53] = { female = { { drawable = 53, texture = 0 } } },
-    [54] = { female = { { drawable = 54, texture = 0 } } },
-    [55] = { female = { { drawable = 55, texture = 0 } } },
-    [56] = { female = { { drawable = 56, texture = 0 } } },
-    [57] = { female = { { drawable = 57, texture = 0 } } },
-    [58] = { female = { { drawable = 58, texture = 0 } } },
-    [89] = { female = { { drawable = 89, texture = 0 } } },
-    [90] = { female = { { drawable = 90, texture = 0 } } },
-    [104] = { female = { { drawable = 104, texture = 0 } } },
-    [105] = { female = { { drawable = 105, texture = 0 } } },
-    [106] = { female = { { drawable = 106, texture = 0 } } },
-    [111] = { female = { { drawable = 111, texture = 0 } } },
-    [114] = { female = { { drawable = 114, texture = 0 } } },
-    [115] = { female = { { drawable = 115, texture = 0 } } },
-    [116] = { female = { { drawable = 116, texture = 0 } } },
-    [117] = { female = { { drawable = 117, texture = 0 } } },
-    [118] = { female = { { drawable = 118, texture = 0 } } },
-    [119] = { female = { { drawable = 119, texture = 0 } } },
-    [122] = { female = { { drawable = 122, texture = 0 } } },
-    [126] = { female = { { drawable = 126, texture = 0 } } },
-    [128] = { female = { { drawable = 128, texture = 0 } } },
-    [129] = { female = { { drawable = 129, texture = 0 } } },
-    [130] = { female = { { drawable = 130, texture = 0 } } },
-    [132] = { female = { { drawable = 132, texture = 0 } } },
-    [133] = { female = { { drawable = 133, texture = 0 } } },
-    [175] = { female = { { drawable = 175, texture = 0 } } },
-    [178] = { female = { { drawable = 178, texture = 0 } } },
-    [179] = { female = { { drawable = 179, texture = 0 } } },
-    [183] = { female = { { drawable = 183, texture = 0 } } },
-    [185] = { female = { { drawable = 185, texture = 0 } } },
-    [187] = { female = { { drawable = 187, texture = 0 } } },
-    [208] = { female = { { drawable = 208, texture = 0 } } },
-    [212] = { female = { { drawable = 212, texture = 0 } } },
-    [213] = { female = { { drawable = 213, texture = 0 } } },
-    [234] = { female = { { drawable = 234, texture = 0 } } },
-    [235] = { female = { { drawable = 235, texture = 0 } } },
-    [236] = { female = { { drawable = 236, texture = 0 } } }
+     [4] = {
+        male = {
+            { drawable = 4, texture = 0 }
+        }
+    },
+    [6] = {
+        male = {
+            { drawable = 6, texture = 0 }
+        }
+    },
+    [11] = {
+        male = {
+            { drawable = 11, texture = 0 }
+        }
+    },
+    [14] = {
+        male = {
+            { drawable = 14, texture = 0 }
+        }
+    },
+    [15] = {
+        male = {
+            { drawable = 15, texture = 0 }
+        }
+    },
+    [16] = {
+        male = {
+            { drawable = 16, texture = 0 }
+        }
+    },
+    [29] = {
+        male = {
+            { drawable = 29, texture = 0 }
+        }
+    },
+    [35] = {
+        male = {
+            { drawable = 35, texture = 0 }
+        }
+    },
+    [36] = {
+        male = {
+            { drawable = 36, texture = 0 }
+        }
+    },
+    [37] = {
+        male = {
+            { drawable = 37, texture = 0 }
+        }
+    },
+    [38] = {
+        male = {
+            { drawable = 38, texture = 0 }
+        }
+    },
+    [50] = {
+        male = {
+            { drawable = 50, texture = 0 }
+        }
+    },
+    [51] = {
+        male = {
+            { drawable = 51, texture = 0 }
+        }
+    },
+    [52] = {
+        male = {
+            { drawable = 52, texture = 0 }
+        }
+    },
+    [53] = {
+        male = {
+            { drawable = 53, texture = 0 }
+        }
+    },
+    [54] = {
+        male = {
+            { drawable = 54, texture = 0 }
+        }
+    },
+    [57] = {
+        male = {
+            { drawable = 57, texture = 0 }
+        }
+    },
+    [111] = {
+        male = {
+            { drawable = 111, texture = 0 }
+        }
+    },
+    [119] = {
+        male = {
+            { drawable = 119, texture = 0 }
+        }
+    },
+    [169] = {
+        male = {
+            { drawable = 169, texture = 0 }
+        }
+    },
+    [185] = {
+        male = {
+            { drawable = 185, texture = 0 }
+        }
+    },
 }
 
 
