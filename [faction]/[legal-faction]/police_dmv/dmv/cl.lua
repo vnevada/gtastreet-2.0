@@ -1,113 +1,125 @@
-local v = exports.core_function
 local DMV = {}
 DMV.Location = vec3(409.058594, -1622.738525, 29.291927)
 DMV.InPoint = false
-local playerId = GetPlayerServerId(PlayerId())
 
 function GetPlayerFromDistance(playerPed, coords)
-    local playerCoords = GetEntityCoords(playerPed)
-    return #(playerCoords - coords)
+    return #(GetEntityCoords(playerPed) - coords)
 end
 
 function format_int(amount)
-	local formatted = amount
-	while true do  
-		formatted, k = string.gsub(formatted, "^(-?%d+)(%d%d%d)", '%1,%2')
-		if (k==0) then
-			break
-		end
-	end
-	return formatted
+    local formatted = tostring(amount)
+    while true do
+        formatted, k = string.gsub(formatted, "^(-?%d+)(%d%d%d)", '%1,%2')
+        if k == 0 then break end
+    end
+    return formatted
 end
 
-Citizen.CreateThread(function()
-	while true do
-		Wait(0)
-		local IsLoaded = ESX.IsPlayerLoaded()
-        if IsLoaded then
-			local playerCoords = GetEntityCoords(PlayerPedId())
-			
-			local dist = #(DMV.Location - playerCoords)
+-- Marker + Hint
+CreateThread(function()
+    while true do
+        Wait(0)
+        if ESX.IsPlayerLoaded() then
+            local dist = #(GetEntityCoords(PlayerPedId()) - DMV.Location)
             if dist < 15 then
                 if dist > 5 then DMV.InPoint = false end
-                if dist < 2 then 
-                    if not DMV.InPoint then
-                        v:SendClientMessage(playerId, 255, 255, 255, '~g~DMV~s~: Sử dụng lệnh ~g~/dmv~s~ để kiểm tra các phương tiện đang bị giam.')
-                        DMV.InPoint = true
-                    end
-                else
-                    if DMV.InPoint then DMV.InPoint = false end
+                if dist < 2 and not DMV.InPoint then
+                    lib.notify({ title = 'DMV', description = 'Dùng lệnh /dmv để kiểm tra phương tiện bị giam', type = 'inform' })
+                    DMV.InPoint = true
+                elseif dist >= 2 and DMV.InPoint then
+                    DMV.InPoint = false
                 end
-                DrawMarker(1, DMV.Location - vector(0.0,0.0,1.0), 0.0, 0.0, 0.0, 0, 0.0, 0.0, 1.0, 1.0, 1.0, 255, 255, 255, 255, false, false, 2, true, false, false, false)
+                DrawMarker(1, DMV.Location - vec3(0, 0, 1), 0, 0, 0, 0, 0, 0, 1.0, 1.0, 1.0, 255, 255, 255, 255, false, false, 2, true, false, false, false)
             end
-		end
-	end
+        end
+    end
 end)
 
-RegisterCommand('dmv', function(source)
-    if GetPlayerFromDistance(PlayerPedId(), DMV.Location) > 2 then return v:SendErrorMessage(playerId, 'Bạn không đứng gần ~r~trung tâm DMV~w~.') end
-    DMV:ShowMenu(playerId)
+RegisterCommand('dmv', function()
+    if GetPlayerFromDistance(PlayerPedId(), DMV.Location) > 2 then
+        return lib.notify({ title = 'Lỗi', description = 'Bạn không ở gần trung tâm DMV.', type = 'error' })
+    end
+    DMV:ShowMenu()
 end)
 
-function DMV:ShowMenu(playerId)
-    local elements = {
-        head = {'Phương tiện', 'Bị giam lúc', 'Officer Impound', 'Phí đóng phạt', ''},
-        rows = {}
-    }
-    local data = {}
-    local impounds = false
+function DMV:ShowMenu()
+    print('[DMV] Gọi server callback lấy danh sách xe bị giam...')
     ESX.TriggerServerCallback('PoliceDMV:server:CheckVehicle', function(data)
-        if json.encode(data) ~= '[]' then
-            for i = 1, #data do
-                if data[i].impound ~= '[]' then
-                    impounds = true
-                    local impound_data = json.decode(data[i].impound)
+        print('[DMV] Nhận dữ liệu từ server:')
+        print(json.encode(data))
+
+        local elements = {
+            head = {'Phương tiện', 'Bị giam lúc', 'Officer Impound', 'Phí đóng phạt', ''},
+            rows = {}
+        }
+
+        local impoundsExist = false
+
+        for _, veh in pairs(data) do
+            if veh.impound and veh.impound ~= '[]' then
+                local success, imp = pcall(json.decode, veh.impound)
+                if success and type(imp) == 'table' then
+                    print(('[DMV] Xe %s bị giam, lý do: %s, giá: %s'):format(veh.plate, tostring(imp.reason), tostring(imp.price)))
+                    impoundsExist = true
                     table.insert(elements.rows, {
-                        data = {plate = data[i].plate, results = impound_data.reason, price = impound_data.price},
+                        data = {plate = veh.plate, reason = imp.reason, price = imp.price},
                         cols = {
-                            tostring(data[i].name):upper() .. (' (%s)'):format(data[i].plate), impound_data.date, impound_data.officer, '$'..format_int(impound_data.price), '{{Nội dung|view_results}} {{Đóng phạt|payment}}',
+                            string.upper(veh.name or "UNKNOWN") .. (' (%s)'):format(veh.plate),
+                            imp.date or 'Không rõ',
+                            imp.officer or 'Không rõ',
+                            '$' .. format_int(imp.price or 0),
+                            '{{Lý do|view_results}} {{Đóng phạt|payment}}',
                         }
                     })
+                else
+                    print(('[DMV] Lỗi decode JSON impound cho xe %s'):format(veh.plate))
                 end
+            else
+                print(('[DMV] Xe %s không có impound hợp lệ'):format(veh.plate))
             end
         end
-    end, playerId)
-    Wait(100)
-    if not impounds then
-        ESX.UI.Menu.CloseAll()
-        return v:SendErrorMessage(playerId, 'Bạn ~r~không có~w~ phương tiện nào bị giam.')
-    end
-    ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_MainMenu', elements, function(data, menu)
-        if data.value == 'view_results' then
-            local elements = {
-                head = {'Lý do bị giam phương tiện'},
-                rows = {}
-            }
-            table.insert(elements.rows, {
-                data = {},
-                cols = {
-                    data.data.results,
-                }
-            })
-            ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_MainMenu_ViewResults', elements, function(data, menu)
-            end, function(data, menu)
-                menu.close()
-            end)
-        elseif data.value == 'payment' then
-            local impound_data = {
-                price = data.data.price,
-                plate = data.data.plate
-            }
-            ESX.TriggerServerCallback('PoliceDMV:server:Payment', function(callback)
-                if callback.results == 'false-money' then
-                    return v:SendErrorMessage(playerId, 'Bạn ~r~không có đủ tiên~w~ để thanh toán tiền phạt, số tiền còn thiếu là ~r~$'..format_int(callback.money)..'~w~.')
-                elseif callback.results == true then
-                    return v:SendClientMessage(playerId, 255, 255, 255,'~g~DMV Released~s~: Bạn đã ~g~đóng phạt~s~ cho DMV, ~g~/my veh~s~ để lấy phương tiện ra.')
-                end
 
-            end, impound_data)
+        if not impoundsExist then
+            print('[DMV] Không tìm thấy phương tiện nào bị giam!')
+            return lib.notify({ title = 'DMV', description = 'Bạn không có phương tiện nào bị giam.', type = 'error' })
         end
-    end, function(data, menu)
-        menu.close()
+
+        ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_MainMenu', elements, function(data, menu)
+            local plate = data.data.plate and data.data.plate:gsub("%s+", "") or ""
+            local reason = data.data.reason
+            local price = data.data.price
+
+            if data.value == 'view_results' then
+                ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_ViewReason', {
+                    head = {'Lý do bị giam'},
+                    rows = {
+                        { data = {}, cols = { reason } }
+                    }
+                }, function(data2, menu2)
+
+                end, function(menu2)
+                
+                    ESX.UI.Menu.CloseAll()
+                    DMV:ShowMenu()
+                end)
+
+            elseif data.value == 'payment' then
+                print(('[DMV] Yêu cầu đóng phạt cho xe %s với số tiền %s'):format(plate, tostring(price)))
+                ESX.TriggerServerCallback('PoliceDMV:server:Payment', function(callback)
+                    print('[DMV] Kết quả đóng phạt:', json.encode(callback))
+                    if callback.results == 'false-money' then
+                        return lib.notify({ title = 'Thiếu tiền', description = 'Bạn không đủ tiền, còn thiếu $' .. format_int(callback.money), type = 'error' })
+                    elseif callback.results == true then
+                        lib.notify({ title = 'DMV', description = 'Đã đóng phạt thành công. Dùng ~g~/myveh~s~ để lấy lại xe.', type = 'success' })
+                        ESX.UI.Menu.CloseAll()
+                    else
+                        lib.notify({ title = 'Lỗi', description = 'Không xác định từ server.', type = 'error' })
+                    end
+                end, { plate = plate, price = price })
+            end
+        end, function(data, menu)
+            ESX.UI.Menu.CloseAll()
+        end)
     end)
 end
+

@@ -1,37 +1,46 @@
-RegisterServerEvent('PoliceImpound:server:debug', function(playerPed, coords, vehicle)
-    local vehicles = GetAllVehicles()
-    for i = 1, #vehicles do
-        local vehicleCoords = GetEntityCoords(vehicles[i])
-        local dist = #(coords - vehicleCoords)
-        if dist < 5 then
-            print(vehicles[i], GetVehicleIndexFromEntityIndex(vehicle))
-        end
-    end
-end)
-
 ESX.RegisterServerCallback('PoliceImpound:server:CheckVehiclePersonal', function(src, callback, plate, data)
     local xPlayer = ESX.GetPlayerFromId(src)
-    MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = ?', {plate}, function(results)
-        print(json.encode(results), plate)
-        if json.encode(results) == '[]' then callback({results = 'false1'}) end
-        if results[1].type ~= 'personal' and results[1].type ~= 'business' then callback({results = 'false2'}) end
+    if not plate or not data then
+        print('[Impound] ❌ Thiếu plate hoặc dữ liệu impound.')
+        return callback({ results = 'error' })
+    end
 
-        local impound = {
+    MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = ?', {plate}, function(results)
+        if not results or not results[1] then
+            print('[Impound] ❌ Không tìm thấy phương tiện: ' .. tostring(plate))
+            return callback({ results = 'false1' })
+        end
+
+        local vehicle = results[1]
+        if vehicle.type ~= 'personal' and vehicle.type ~= 'business' then
+            print('[Impound] ❌ Phương tiện không hợp lệ: ' .. tostring(vehicle.type))
+            return callback({ results = 'false2' })
+        end
+
+        local impoundData = {
             officer = xPlayer.getName(),
-            price   = data.price,
-            reason  = data.reason,
+            price   = tonumber(data.price) or 0,
+            reason  = tostring(data.reason or 'Không rõ'),
             date    = os.date("%d/%m/%Y | %X"),
         }
 
-        MySQL.Async.fetchAll('UPDATE vehicle_core SET status = 0 WHERE plate = ?', {plate}, function(results)
-            MySQL.Async.fetchAll('UPDATE vehicle_core SET impound = ? WHERE plate = ?', {json.encode(impound), plate})
-            local vehicle = GetAllVehicles()
-            for i = 1, #vehicle do
-                if GetVehicleNumberPlateText(vehicle[i]) == plate then
-                    DeleteEntity(vehicle[i])
+        MySQL.Async.execute('UPDATE vehicle_core SET status = 0, impound = ? WHERE plate = ?', {
+            json.encode(impoundData),
+            plate
+        }, function(rowsChanged)
+            if rowsChanged > 0 then
+                for _, veh in ipairs(GetAllVehicles()) do
+                    if GetVehicleNumberPlateText(veh) == plate then
+                        DeleteEntity(veh)
+                        print('[Impound] ✅ Đã xoá phương tiện ngoài thế giới: ' .. plate)
+                        break
+                    end
                 end
+                return callback({ results = 'success' })
+            else
+                print('[Impound] ❌ Cập nhật thất bại cho plate: ' .. tostring(plate))
+                return callback({ results = 'error' })
             end
-            callback(true)
-        end)        
+        end)
     end)
 end)
