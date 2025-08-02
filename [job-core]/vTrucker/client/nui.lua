@@ -162,6 +162,7 @@ RegisterNUICallback("takeRoute", function(data, cb)
 
     SetNuiFocus(false, false)
 
+    print('route 2',json.encode(data))
     -- Gửi thông tin cho client (có thể là chính mình)
     TriggerEvent("vTrucker:client:StartRoute", {
         supply = {

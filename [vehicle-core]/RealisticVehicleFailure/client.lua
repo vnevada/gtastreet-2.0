@@ -176,7 +176,7 @@ function Draw3DText(coords, text)
     SetTextCentre(true)
 
     BeginTextCommandDisplayText("STRING")
-    AddTextComponentSubstringPlayerName(text)
+    AddTextComponentSubstringPlayerName('<font face="Roboto">'..text..'</font>')
     SetDrawOrigin(coords.x, coords.y, coords.z+0.4, 0)
     EndTextCommandDisplayText(0.0, 0.0)
     ClearDrawOrigin()
@@ -201,7 +201,7 @@ Citizen.CreateThread(function()
 			if distance <= 10 then
 				-- if serverHour then
 					-- if serverHour > 0 and serverHour < 18 then
-						Draw3DText(coords, '~w~Bam phim ~g~[E]~w~ de sua xe~n~~g~$50~w~/1 lan sua chua')
+						Draw3DText(coords, '~w~Bấm phím ~g~[E]~w~ để sửa xe~n~~g~$50~w~/1 lần sửa chữa')
 						if IsControlPressed(1, 38) then
 							TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'citizen')
 							Wait(1000)
@@ -222,7 +222,7 @@ Citizen.CreateThread(function()
 			for i = 1, #coords do
 				local distance = #(coords[i] - GetEntityCoords(PlayerPedId()))
 				if distance <= 5 then
-					Draw3DText(coords[i], '~w~Bam phim ~g~[E]~w~ de sua xe~n~~g~$50~w~/1 lan sua chua')
+					Draw3DText(coords[i], '~w~Bấm phím ~g~[E]~w~ để sửa xe~n~~g~$50~w~/1 lần sửa chữa')
 					if IsControlPressed(1, 38) then
 						TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'faction')
 						Wait(1000)
@@ -232,14 +232,12 @@ Citizen.CreateThread(function()
 		elseif  LocalPlayer.state.factionCategory == 'medic' then
 			Sleep = 3
 			local coords = {
-				vector3(-620.727, -106.984, 38.152),
-				vector3( 325.611, -555.489, 28.743),
-				vector3(-641.350,  -77.398, 40.114),
+				vector3(249.074, -1403.470, 30.587),
 			}
 			for i = 1, #coords do
 				local distance = #(coords[i] - GetEntityCoords(PlayerPedId()))
 				if distance <= 5 then
-					Draw3DText(coords[i], '~w~Bam phim ~g~[E]~w~ de sua xe~n~~g~$50~w~/1 lan sua chua')
+					Draw3DText(coords[i], '~w~Bấm phím ~g~[E]~w~ để sửa xe~n~~g~$50~w~/1 lần sửa chữa')
 					if IsControlPressed(1, 38) then
 						TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'faction')
 						Wait(1000)

@@ -570,7 +570,7 @@ return {
 	},
 
 	['baitlura'] = {
-		label = 'Mồi câu cá',
+		label = 'Hộp mồi câu cá',
 		weight = 2,
 		durability = 100,
 		stack = true,

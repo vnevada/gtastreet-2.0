@@ -1,52 +1,35 @@
 const locationCoords = {
-  // [Y, X] theo đúng Leaflet (tọa độ bạn lấy được từ bản đồ test)
-  "Buccaneer Way": [621.5, 4537.0],
-  "Innocence Blvd": [1772, 3782],
-  "Signal St F": [721, 3871],
-  "Mirror Park Blvd": [2430, 4570],
-  "Signal St C": [725, 3871],
-  "Plaice Pl": [918.5, 3729.5],
-  "Voodoo Place A": [4017, 2488.5],
-  "Voodoo Place C": [725, 3871],
-  "Chupacabra St": [1090.5, 3667],
-  "Voodoo Place W": [475, 3911.5],
-  "Calafia Rd": [5502, 4613],
-  "Senora Rd, Vinew": [3425.5, 4702],
-  "Strawberry Ave A": [1821.5, 3853.5],
-  "Palomino Ave D": [2053.5, 3284],
-  "West Mirror Driv": [2437, 4539.5],
-  "Clinton Ave": [2874, 4005.5],
-  "Eclipse Blvd": [2842.5, 3390],
-  "Calais Ave": [2178, 3424.5],
-  "Strawberry Ave C": [1726, 3804.5],
-  "Hawick Ave": [2507.5, 3832.5],
-  "Palomino Ave C": [1948, 3198.5],
-  "North Rockford C": [2172.5, 2985],
-  "South Rockford": [2493.5, 2806],
-  "Marathon Ave": [2234.5, 2854],
-  "North Archer Ave": [2811, 3708],
-  "Clinton Ave": [2860, 3815],
-  "Strangeways Dr": [2798, 3345],
-  "Milton Rd": [2864, 3384],
-  "San Vitus Blvd": [2790, 3569],
-  "Aguja St": [1753, 2983],
-  "Alta St": [2660, 3899],
-  "Palomino Ave F": [2078, 3305],
-  "Imagination Ct": [1965.5, 2964],
-  "North Rockford D": [3195.5, 2564],
-  "Great Ocean Hwy A": [2748, 1759],
-  "Great Ocean Hwy F": [2929, 1799],
-  "Palomino Fwy": [3333, 1657],
-  "La Puerta Fwy": [1495.5, 3382.5],
-  "Goma St": [1624.5, 2985.5],
-  "East Galileo Ave": [4601, 3783],
-  "Buen Vino Rd,": [4238.5, 2287],
-  "Davis Ave, Davis D": [701, 4285.5],
-  "Davis Ave, Davis E": [1690, 3860],
-  "Great Ocean Hwy W": [5914, 3006],
-  "Bahama West Mama": [2240.5, 2850],
-  "Burget Shot Mall": [2265, 3363.5],
-  "Ginger St Mall": [2265, 3363.5],
+  // ✅ Supply Points (1 điểm cho mỗi loại)
+  "Supply Drink": [618.5, 4536.0],
+  "Supply Food": [727.0, 3885.5],
+  "Supply Clothes": [755.0, 3883.0],
+  "Supply Alcohol": [4019.0, 2500.0],
+  "Supply Weapons": [469.0, 3924.0],
+  "Supply Drugs": [5523.0, 4632.0],
+  "Supply Eggs": [3412.0, 4701.0],
+
+  // ✅ Order Points
+  "Order Drink - Davis LTD 24/7": [1515.0, 3728.0],
+  "Order Drink - Strawberry LTD": [1807.0, 3760.0],
+  "Order Clothes - Strawberry Cloth": [1723.0, 3803.5],
+  "Order Drink - Strawberry Club": [1831.0, 3858.0],
+  "Order Drink - Little Seoul LTD": [2066.0, 3295.0],
+  "Order Food - Strawberry LTD": [1801.0, 3767.0],
+  "Order Food - Little Seoul Res": [2194.0, 3410.0],
+  "Order Clothes - Rockford Hills": [2560.5, 3306.0],
+  "Order Clothes - Morningwood Clo": [2492.0, 2828.0],
+  "Order Drink - Downtown LS": [2894.0, 3991.0],
+  "Order Food - Downtown Vinewoo": [2869.0, 3820.0],
+  "Order Eggs - Little Seoul": [2173.0, 3430.0],
+  "Order Eggs - Downtown Vinewoo": [2747.0, 4126.0],
+  "Order Eggs - Davis Lucky": [1696.0, 3860.0],
+  "Order Drugs - Burton Weed": [2626.0, 3692.0],
+  "Order Drugs - Vespuci Beach": [1633.0, 2995.0],
+  "Order Weapons - Pillbox Hill": [1935.0, 3759.0],
+  "Order Weapons - Little Seoul": [1935.0, 3759.0],
+  "Order Weapons - Rockfords Hill": [2406.0, 2904.0],
+  "Order Alcohol - Strawberry Ave": [1802.0, 3839.0],
+  "Order Alcohol - West Vinewood": [2869.0, 3384.0],
 };
 
 let ResourceName = "trucker";
@@ -326,6 +309,7 @@ window.addEventListener("message", function (event) {
   }
 
   if (data.action === "loadBlips") {
+    console.log("📍 Blip data nhận được:", data.data);
     const supply = data.data?.supply || [];
     const order = data.data?.order || [];
 
@@ -417,12 +401,11 @@ let pickupMarker;
 let deliveryMarker;
 
 function SelectRoute(index) {
-  const buttons = document.getElementsByClassName('btn-confirm');
+  const buttons = document.getElementsByClassName("btn-confirm");
   for (const btn of buttons) {
-    btn.addEventListener('click', TakeSelectedRoute);
+    btn.addEventListener("click", TakeSelectedRoute);
   }
-  document.getElementsByClassName('btn-confirm')[0].style.opacity = '1.0';
-
+  document.getElementsByClassName("btn-confirm")[0].style.opacity = "1.0";
 
   selectedRouteIndex = index;
   $(".shipment-entry").removeClass("active");
