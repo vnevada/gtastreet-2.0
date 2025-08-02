@@ -44,82 +44,106 @@ end)
 
 function DMV:ShowMenu()
     print('[DMV] Gọi server callback lấy danh sách xe bị giam...')
-    ESX.TriggerServerCallback('PoliceDMV:server:CheckVehicle', function(data)
-        print('[DMV] Nhận dữ liệu từ server:')
-        print(json.encode(data))
-
-        local elements = {
-            head = {'Phương tiện', 'Bị giam lúc', 'Officer Impound', 'Phí đóng phạt', ''},
-            rows = {}
-        }
-
-        local impoundsExist = false
-
-        for _, veh in pairs(data) do
-            if veh.impound and veh.impound ~= '[]' then
-                local success, imp = pcall(json.decode, veh.impound)
-                if success and type(imp) == 'table' then
-                    print(('[DMV] Xe %s bị giam, lý do: %s, giá: %s'):format(veh.plate, tostring(imp.reason), tostring(imp.price)))
-                    impoundsExist = true
-                    table.insert(elements.rows, {
-                        data = {plate = veh.plate, reason = imp.reason, price = imp.price},
-                        cols = {
-                            string.upper(veh.name or "UNKNOWN") .. (' (%s)'):format(veh.plate),
-                            imp.date or 'Không rõ',
-                            imp.officer or 'Không rõ',
-                            '$' .. format_int(imp.price or 0),
-                            '{{Lý do|view_results}} {{Đóng phạt|payment}}',
-                        }
-                    })
-                else
-                    print(('[DMV] Lỗi decode JSON impound cho xe %s'):format(veh.plate))
-                end
-            else
-                print(('[DMV] Xe %s không có impound hợp lệ'):format(veh.plate))
+    local ok, err = pcall(function()
+        ESX.TriggerServerCallback('PoliceDMV:server:CheckVehicle', function(data)
+            if type(data) ~= 'table' then
+                print('[DMV] Dữ liệu callback không hợp lệ!')
+                return lib.notify({ title = 'Lỗi', description = 'Không nhận được dữ liệu hợp lệ từ server.', type = 'error' })
             end
-        end
 
-        if not impoundsExist then
-            print('[DMV] Không tìm thấy phương tiện nào bị giam!')
-            return lib.notify({ title = 'DMV', description = 'Bạn không có phương tiện nào bị giam.', type = 'error' })
-        end
+            print('[DMV] Nhận dữ liệu từ server:')
+            print(json.encode(data))
 
-        ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_MainMenu', elements, function(data, menu)
-            local plate = data.data.plate and data.data.plate:gsub("%s+", "") or ""
-            local reason = data.data.reason
-            local price = data.data.price
+            local elements = {
+                head = {'Phương tiện', 'Bị giam lúc', 'Officer Impound', 'Phí đóng phạt', ''},
+                rows = {}
+            }
 
-            if data.value == 'view_results' then
-                ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_ViewReason', {
-                    head = {'Lý do bị giam'},
-                    rows = {
-                        { data = {}, cols = { reason } }
-                    }
-                }, function(data2, menu2)
+            local impoundsExist = false
 
-                end, function(menu2)
-                
-                    ESX.UI.Menu.CloseAll()
-                    DMV:ShowMenu()
-                end)
-
-            elseif data.value == 'payment' then
-                print(('[DMV] Yêu cầu đóng phạt cho xe %s với số tiền %s'):format(plate, tostring(price)))
-                ESX.TriggerServerCallback('PoliceDMV:server:Payment', function(callback)
-                    print('[DMV] Kết quả đóng phạt:', json.encode(callback))
-                    if callback.results == 'false-money' then
-                        return lib.notify({ title = 'Thiếu tiền', description = 'Bạn không đủ tiền, còn thiếu $' .. format_int(callback.money), type = 'error' })
-                    elseif callback.results == true then
-                        lib.notify({ title = 'DMV', description = 'Đã đóng phạt thành công. Dùng ~g~/myveh~s~ để lấy lại xe.', type = 'success' })
-                        ESX.UI.Menu.CloseAll()
+            for _, veh in pairs(data) do
+                if veh and veh.impound and veh.impound ~= '[]' then
+                    local success, imp = pcall(json.decode, veh.impound)
+                    if success and type(imp) == 'table' then
+                        impoundsExist = true
+                        table.insert(elements.rows, {
+                            data = {
+                                plate = veh.plate or '',
+                                reason = imp.reason or 'Không rõ',
+                                price = imp.price or 0
+                            },
+                            cols = {
+                                string.upper(veh.name or "UNKNOWN") .. (' (%s)'):format(veh.plate or "???"),
+                                imp.date or 'Không rõ',
+                                imp.officer or 'Không rõ',
+                                '$' .. format_int(imp.price or 0),
+                                '{{Lý do|view_results}} {{Đóng phạt|payment}}',
+                            }
+                        })
                     else
-                        lib.notify({ title = 'Lỗi', description = 'Không xác định từ server.', type = 'error' })
+                        print(('[DMV] Lỗi decode JSON impound cho xe %s'):format(veh.plate or 'UNKNOWN'))
                     end
-                end, { plate = plate, price = price })
+                else
+                    print(('[DMV] Xe %s không có impound hợp lệ'):format(veh.plate or 'UNKNOWN'))
+                end
             end
-        end, function(data, menu)
-            ESX.UI.Menu.CloseAll()
+
+            if not impoundsExist then
+                print('[DMV] Không tìm thấy phương tiện nào bị giam!')
+                return lib.notify({ title = 'DMV', description = 'Bạn không có phương tiện nào bị giam.', type = 'error' })
+            end
+
+            ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_MainMenu', elements, function(data, menu)
+                local plate = (data.data and data.data.plate and data.data.plate:gsub("%s+", "")) or ""
+                local reason = data.data and data.data.reason or "Không rõ"
+                local price = data.data and data.data.price or 0
+
+                if data.value == 'view_results' then
+                    ESX.UI.Menu.Open('list', GetCurrentResourceName(), 'DMV_ViewReason', {
+                        head = {'Lý do bị giam'},
+                        rows = {
+                            { data = {}, cols = { reason } }
+                        }
+                    }, function(data2, menu2)
+                        -- không làm gì khi chọn
+                    end, function(menu2)
+                        ESX.UI.Menu.CloseAll()
+                        DMV:ShowMenu()
+                    end)
+
+                elseif data.value == 'payment' then
+                    print(('[DMV] Yêu cầu đóng phạt cho xe %s với số tiền %s'):format(plate, tostring(price)))
+                    local ok2, err2 = pcall(function()
+                        ESX.TriggerServerCallback('PoliceDMV:server:Payment', function(callback)
+                            if type(callback) ~= 'table' then
+                                return lib.notify({ title = 'Lỗi', description = 'Phản hồi server không hợp lệ.', type = 'error' })
+                            end
+
+                            if callback.results == 'false-money' then
+                                return lib.notify({ title = 'Thiếu tiền', description = 'Bạn không đủ tiền, còn thiếu $' .. format_int(callback.money or 0), type = 'error' })
+                            elseif callback.results == true then
+                                lib.notify({ title = 'DMV', description = 'Đã đóng phạt thành công. Dùng ~g~/myveh~s~ để lấy lại xe.', type = 'success' })
+                                ESX.UI.Menu.CloseAll()
+                            else
+                                lib.notify({ title = 'Lỗi', description = 'Không xác định từ server.', type = 'error' })
+                            end
+                        end, { plate = plate, price = price })
+                    end)
+
+                    if not ok2 then
+                        print('[DMV] Lỗi khi xử lý đóng phạt:', err2)
+                        lib.notify({ title = 'Lỗi', description = 'Lỗi không xác định khi đóng phạt.', type = 'error' })
+                    end
+                end
+            end, function(data, menu)
+                ESX.UI.Menu.CloseAll()
+            end)
         end)
     end)
+
+    if not ok then
+        print('[DMV] Lỗi không xác định khi gọi ShowMenu:', err)
+        lib.notify({ title = 'Lỗi nghiêm trọng', description = 'Đã xảy ra lỗi khi hiển thị menu DMV.', type = 'error' })
+    end
 end
 
