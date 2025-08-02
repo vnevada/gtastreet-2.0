@@ -40,53 +40,55 @@ local Tasks = {
         }
     },
     ['kd2'] = {
-        Coords = vector3(27.111, -1354.312, 29.342),
+        Coords = vector3(32.626, -1345.646, 29.497)
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến 1 cửa hàng tiện lợi hoặc siêu thị để mua vật phẩm.',
             '~y~[Tutorial]~s~ Hãy đi vào trong cửa hàng để tiến hành mua 1 vật phẩm bất kỳ.'
         }
     },
     ['kd3'] = {
-        Coords = vector3(453.539, -980.940, 30.661),
+        Coords = vector3(427.419, -974.345, 30.709),
         MessageHint = {
             '~y~[Tutorial]~s~ Đến Mission Row Police Station để tiến hành đăng ký ID Card.',
             '~y~[Tutorial]~s~ Bạn hãy vào bên trong Police Station để làm đơn đăng ký.'
         }
     },
     ['kd4'] = {
-        Coords = vector3(-266.622, -684.742, 33.391),
+        Coords = vector3(-266.034, -696.717, 33.555),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy di chuyển đến Driving School để đăng ký thi bằng lái.',
             '~y~[Tutorial]~s~ Hãy đi đến Driving Test Point để tiến hành đăng ký thi bằng lái.'
         }
     },
     ['kd5'] = {
-        Coords = vector3(-61.281, -1093.654, 26.511),
+        Coords = vector3(-54.802, -1088.593, 26.422),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy di chuyển đến Car Dealership để mua phương tiện cho riêng bạn.',
             '~y~[Tutorial]~s~ Hãy vào bên trong để mua phương tiện bất kỳ, không cần mua phương tiện giá quá đắt.'
         }
     },
     ['kd6'] = {
+        Coords = vector3(215.790, -810.331, 30.723),
         MessageHint = {
+            '~y~[Tutorial]~s~ Hãy di chuyển đến địa điểm kế tiếp để được hướng dẫn đậu xe.',
             '~y~[Tutorial]~s~ Hãy đậu phương tiện của bạn thông qua câu lệnh ~y~/v list~s~.',
         }
     },
     ['kd7'] = {
-        Coords = vector3(336.920, -1402.269, 32.509),
+        Coords = vector3(337.377, -1402.766, 32.509),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến bệnh viện để tiến hành đăng ký bảo hiêm cá nhân (Hiện tại hãy tương tác với NPC ở trước bệnh viện).',
             '~y~[Tutorial]~s~ Bạn hãy vào bên trong sảnh bệnh viện để tiến hành đăng ký bảo hiểm.'
         }
     },
     ['kd8']  = {
-        Coords = vector3(-1206.238, -1554.173, 4.373),
+        Coords = vector3(-1196.093, -1568.021, 4.620),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến nơi tập Gym để tiến hành thực hiện 1 bài tập cơ bản.',
         }
     },
     ['kd9'] = {
-        Coords = vector3(-114.996, -607.968, 36.280),
+        Coords = vector3(-118.153, -607.231, 36.280),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến khu dành cho nhà đầu tư để tiến hành đầu tư 1 lần cho biết nhé.',
         }
