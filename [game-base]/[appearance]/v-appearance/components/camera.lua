@@ -98,8 +98,8 @@ function ExitCharacterCreation(playerId)
     DestroyCam(cam, true)
 
     FreezeEntityPosition(PlayerPedId(), false)
-    SetEntityCoords(PlayerPedId(), -490.175, -696.181, 33.215)
-    SetEntityHeading(PlayerPedId(), 359.022)
+    SetEntityCoords(PlayerPedId(), -1035.785, -2732.665, 13.756)
+    SetEntityHeading(PlayerPedId(), 330.606)
 	DoScreenFadeIn(1000)
     v:SetPlayerRoutingBucket(playerId, 0)
 end

@@ -261,6 +261,19 @@ function FinePlayerCash(playerId, count)
 	exports['vteam_2dtext']:Show2DText('~r~-$'..format_int(count))
 end
 
+function EnumeratePeds()
+    return coroutine.wrap(function()
+        local handle, ped = FindFirstPed()
+        if not handle or handle == -1 then return end
+        local success
+        repeat
+            coroutine.yield(ped)
+            success, ped = FindNextPed(handle)
+        until not success
+        EndFindPed(handle)
+    end)
+end
+
 Citizen.CreateThread(function()
 	while true do
 		local Sleep = 10000
@@ -283,6 +296,18 @@ Citizen.CreateThread(function()
 					DisableControlAction(1, 263, true)
 				end
 			end
+
+			local playerPed = PlayerPedId()
+
+			for ped in EnumeratePeds() do
+				if not IsPedAPlayer(ped) and DoesEntityExist(ped) then
+					-- Nếu không phải người chơi, và là NPC local
+					if GetEntityHealth(ped) > 100 then
+						SetEntityHealth(ped, 100) -- Giảm máu NPC còn 100
+					end
+				end
+			end
+
 		end
 		Citizen.Wait(Sleep)
 	end

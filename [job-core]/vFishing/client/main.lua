@@ -241,7 +241,6 @@ RegisterNetEvent('vFishing:client:StartFishing', function()
     
 end)
 
-
 RegisterCommand('stopfish', function(source)
     if not PlayerData.Fishing then return vlib:Notify(playerId, 20000, 'error', 'Không trong quá trình câu cá', 'Bạn chưa tiến hành quy trình câu cá để có thể thực hiện lệnh này.') end
     StopFishing()

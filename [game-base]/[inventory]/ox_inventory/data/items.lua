@@ -2071,7 +2071,7 @@ return {
         weight = 20,
 		stack = true,
     },
-    	["boombox"] = {
+    ["boombox"] = {
 		label = 'Boombox',
 		weight = 1000,
 		stack = false,
@@ -2291,6 +2291,13 @@ return {
 	["marijuana"] = {
 		label = "Marijuana",
 		weight = 2,
+		stack = true,
+		close = true,
+	},
+
+	["spikespack"] = {
+		label = "Spike Pack",
+		weight = 5000,
 		stack = true,
 		close = true,
 	},

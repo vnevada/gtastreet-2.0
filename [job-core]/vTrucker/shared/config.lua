@@ -42,7 +42,7 @@ Config.TruckVehicles = {
     [`BURRITO3`]    = { CrateCount =   380, MaxCrate =  5},
     [`theramtrx21`] = { CrateCount =   380, MaxCrate =  5},
     [`BOXVILLE3`]   = { CrateCount =  1880, MaxCrate =  8},
-    [`MULE3`]       = { CrateCount = 5880, MaxCrate = 12},
+    [`MULE3`]       = { CrateCount =  5880, MaxCrate = 12},
     [`BENSON`]      = { CrateCount = 14875, MaxCrate = 15},
     [`POUNDER`]     = { CrateCount = 33630, MaxCrate = 20},
 }
