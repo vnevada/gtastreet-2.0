@@ -97,12 +97,7 @@ ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicles', function(
     local xPlayer = ESX.GetPlayerFromId(playerId)
 
     local pData = MySQL.query.await('SELECT id FROM users WHERE identifier = ?', {identifier})
-    local VehicleData = MySQL.query.await([[
-        SELECT * FROM vehicle_core 
-        WHERE identifier = ? 
-        AND (impound IS NULL OR impound = '[]')
-    ]], {pData[1].id})
-
+    local VehicleData = MySQL.query.await('SELECT * FROM vehicle_core WHERE identifier = ?', {pData[1].id})
 
     for i, v in pairs(GetAllVehicles()) do
         for _, vData in pairs(VehicleData) do
