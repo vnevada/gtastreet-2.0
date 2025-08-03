@@ -18,7 +18,7 @@ end
 -- Marker + Hint
 CreateThread(function()
     while true do
-        Wait(0)
+        Wait(300)
         if ESX.IsPlayerLoaded() then
             local dist = #(GetEntityCoords(PlayerPedId()) - DMV.Location)
             if dist < 15 then
