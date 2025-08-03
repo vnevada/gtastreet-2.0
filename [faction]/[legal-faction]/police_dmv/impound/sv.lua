@@ -12,12 +12,14 @@ ESX.RegisterServerCallback('PoliceImpound:server:CheckVehiclePersonal', function
         end
 
         MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = ?', {plate}, function(results)
-            if not results or not results[1] then
+            -- Kiểm tra kết quả trả về
+            if not results or #results == 0 then
                 print('[Impound] Không tìm thấy phương tiện: ' .. tostring(plate))
                 return callback({ results = 'false1' })
             end
 
             local vehicle = results[1]
+            -- Kiểm tra loại xe
             if vehicle.type ~= 'personal' and vehicle.type ~= 'business' then
                 print('[Impound] Phương tiện không hợp lệ (type = ' .. tostring(vehicle.type) .. ')')
                 return callback({ results = 'false2' })
