@@ -33,14 +33,14 @@ end)
 
 local Tasks = {
     ['kd1'] = {
-        Coords = vector3(-1042.235, -2666.854, 13.830),
+        Coords = vector3(-1008.297, -2691.126, 13.989),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến vị trí được đánh dấu để thuê phương tiện.',
             '~y~[Tutorial]~s~ Bạn hãy ngồi lên 1 phương tiện đang được cho thuê, để tiến hành thuê phương tiện.'
         }
     },
     ['kd2'] = {
-        Coords = vector3(32.626, -1345.646, 29.497)
+        Coords = vector3(32.626, -1345.646, 29.497),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến 1 cửa hàng tiện lợi hoặc siêu thị để mua vật phẩm.',
             '~y~[Tutorial]~s~ Hãy đi vào trong cửa hàng để tiến hành mua 1 vật phẩm bất kỳ.'
@@ -99,7 +99,13 @@ local Tasks = {
             '~y~[Tutorial]~s~ Hãy di chuyển đến chung cư bất kỳ để tiến hành thuê 1 căn chung cư cho riêng bạn.',
             '~y~[Tutorial]~s~ Bạn hãy tương tác thuê chung cư ở bên ngoài điểm ra vào chung cư.'
         }
-    }
+    },
+    ['kd11'] = {
+        Coords = vector3(-43.325, -1231.502, 29.335),
+        MessageHint = { 
+            '~y~[Tutorial]~s~ Hãy đi đến gặp Smoke và nói chuyện.'
+        }
+    },
 
 }
 
@@ -144,6 +150,10 @@ StartTutorial = function()
         end
         if i == 1 and not CheckPlayerTask('kd10') then
             CurrentTask = 'kd10'
+            break
+        end
+        if i == 1 and not CheckPlayerTask('kd11') then
+            CurrentTask = 'kd11'
             break
         end
 
