@@ -59,6 +59,12 @@ AddEventHandler('d3x_vehicleshop:sendVehicles', function (vehicles)
 	Vehicles = vehicles
 end)
 
+RegisterNetEvent("d3x_vehicleshop:ShowVehicleShop")
+AddEventHandler("d3x_vehicleshop:ShowVehicleShop", function(vehicles)
+    OpenVehicleShopUI()
+end)
+
+
 function DeleteShopInsideVehicles()
 	while #LastVehicles > 0 do
 		local vehicle = LastVehicles[1]
@@ -84,10 +90,9 @@ end
 function OpenVehicleShopUI()
     if isUIOpen then return end
     isUIOpen = true
-	TriggerServerEvent("d3x_vehicleshop:SetPreviewBucket")
+    TriggerServerEvent("d3x_vehicleshop:SetPreviewBucket")
     Wait(200)
-	LocalPlayer.state:set("ToggleKeybind", 0, true)
-	-- exports.vKeybind:HideKeybind()
+    LocalPlayer.state:set("ToggleKeybind", 0, true)
     SetNuiFocus(true, true)
 
     local camCoords = vector3(-46.61, -1102.71, 26.84)
@@ -103,15 +108,20 @@ function OpenVehicleShopUI()
     FreezeEntityPosition(ped, true)
 
     ESX.TriggerServerCallback('d3x_vehicleshop:getCategories', function(categories)
-		Categories = categories
+        Categories = categories
 
-		SendNUIMessage({
-			action     = "showUI",
-			categories = Categories,
-			cars       = VehiclesRandom
-		})
-	end)
+        ESX.TriggerServerCallback('d3x_vehicleshop:getVehicles', function(vehicles)
+            Vehicles = vehicles
+
+            SendNUIMessage({
+                action     = "showUI",
+                categories = Categories,
+                cars       = Vehicles
+            })
+        end)
+    end)
 end
+
 
 
 
@@ -161,6 +171,12 @@ function CloseVehicleShopUI()
     -- Tắt quay camera
     isRotating = false
 end
+
+RegisterNUICallback("SetNuiFocus", function(data, cb)
+    local focus = data.focus == true
+    SetNuiFocus(focus, focus)
+    cb({})
+end)
 
 RegisterNUICallback('TestDrive', function(data, cb)
     SetNuiFocus(false, false)
@@ -310,7 +326,7 @@ RegisterNUICallback('BuyVehicle', function(data, cb)
                 TriggerEvent('vTutorial:client:StartTutorial')
             end
 
-			v:FinePlayerCash(playerId, data.price)
+			-- v:FinePlayerCash(playerId, data.price)
 			v:SendClientMessage(playerId, 255, 255, 255, ('~y~[Vehicle Buy]~w~ Bạn đã mua phương tiện ~y~%s~w~ với giá ~g~$%s~w~, hãy ~y~/v list~w~ để lấy phương tiện.'):format(model, format_int(data.price)))
 
 			-- ✅ Debug vị trí và teleport
@@ -464,21 +480,21 @@ function Draw3DText(x,y,z,text,scale)
 end
 
 
-Citizen.CreateThread(function() 
-	while true do
-		local Sleep = 10000
-		local coords      = GetEntityCoords(PlayerPedId())
-		for k,v in pairs(Config.Zones) do
-			if v.Type == 36 then
-				if #(coords - v.Pos) <= 8 then
-                    Sleep = 5
-					Draw3DText(v.Pos.x, v.Pos.y, v.Pos.z, _U('watch_catalog'),0.4)
-				end
-			end
-		end
-        Citizen.Wait(Sleep)
-	end
-end)
+-- Citizen.CreateThread(function() 
+-- 	while true do
+-- 		local Sleep = 10000
+-- 		local coords      = GetEntityCoords(PlayerPedId())
+-- 		for k,v in pairs(Config.Zones) do
+-- 			if v.Type == 36 then
+-- 				if #(coords - v.Pos) <= 8 then
+--                     Sleep = 5
+-- 					Draw3DText(v.Pos.x, v.Pos.y, v.Pos.z, _U('watch_catalog'),0.4)
+-- 				end
+-- 			end
+-- 		end
+--         Citizen.Wait(Sleep)
+-- 	end
+-- end)
 
 
 -- Enter / Exit marker events
@@ -719,5 +735,45 @@ RegisterNetEvent('d3x_vehicleshop:sendVehicles', function(vehicles)
         })
     end
 end)
+
+RegisterNUICallback("UpdateStockList", function(data, cb)
+    if not data or not data.updates then return cb({}) end
+
+    -- Gửi về server để xử lý
+    TriggerServerEvent("d3x_vehicleshop:updateStockBatch", data.updates)
+    cb({})
+end)
+
+-- client.lua
+RegisterNUICallback("UpdateSellList", function(data, cb)
+    for _, v in pairs(data.updates) do
+        TriggerServerEvent("d3x_vehicleshop:updateSellList", v.model, v.enabled, v.price)
+    end
+    cb({})
+end)
+
+
+
+RegisterCommand("setstock", function()
+    ESX.TriggerServerCallback('d3x_vehicleshop:getVehicles', function(vehicles)
+        SendNUIMessage({
+            action = "showStockManager",
+            vehicles = vehicles
+        })
+        SetNuiFocus(true, true)
+    end)
+end)
+
+RegisterNetEvent("showSellManagerUI", function(vehicles)
+    SendNUIMessage({
+        action = "showSellManager",
+        vehicles = vehicles
+    })
+    SetNuiFocus(true, true)
+end)
+
+
+
+
 
 

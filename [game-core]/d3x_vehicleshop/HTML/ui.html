@@ -71,6 +71,39 @@
 		<div class="vehicle-list"></div>
 	</div>
 
+	<div id="stock-manager" style="display: none;">
+		<div style="position: relative;">
+			<!-- Nút Đóng -->
+			<button id="close-stock-btn"
+				style="position:absolute; top:10px; right:15px; background:none; border:none; color:white; font-size:20px; cursor:pointer;">&times;</button>
+
+			<h3 style="text-align: center; margin-top: 0;">Cập nhật Stock xe</h3>
+
+			<div id="stock-list" style="max-height: 60vh; overflow-y: auto;"></div>
+
+			<div style="text-align: right; margin-top: 20px;">
+				<button id="update-stock-btn"
+					style="padding: 8px 14px; background: #ff9800; border: none; border-radius: 5px; color: black; font-weight: bold;">
+					Cập nhật
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="sell-manager" style="display:none;">
+		<div>
+			<h3>Chọn Xe Được Bán</h3>
+			<div id="sell-list"></div>
+			<div style="text-align: right; margin-top: 15px;">
+				<button id="save-sell-list"
+					style="padding: 8px 14px; background: #4caf50; border: none; border-radius: 5px; color: white; font-weight: bold;">Lưu
+					lại</button>
+			</div>
+		</div>
+	</div>
+
+
+
 	<script src="ui.js"></script>
 </body>
 
