@@ -25,14 +25,14 @@ globalConfig = {
     
 
 
-    {x = -4.770, y = -1667.303, z = 29.269, model = 'prop_arm_wrestle_01'},
+    {x = -4.770, y = -1667.303, z = 29.269, model = 'prop_arm_wrestle_01', heading = 140.0},
     {x = 0, y =0, z = 0, model = 'bkr_prop_clubhouse_arm_wrestle_01a'},
     {x = 0, y = 0, z = 0, model = 'bkr_prop_clubhouse_arm_wrestle_02a'},
 
 
   },
 
-  showBlipOnMap = false, -- Set to true to show blip for each table1
+  showBlipOnMap = false, -- Set to true to show blip for each table
 
   blip = { --Blip info
 
