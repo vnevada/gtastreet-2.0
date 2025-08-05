@@ -38,7 +38,47 @@ RemoveNPC = function(entity)
     end
 end
 
+-- Lưu id anchor theo entity để còn xoá/refresh
+local truckerAnchors = {}
+
+-- Gọi khi cần gỡ anchor (khi despawn NPC/prop, stop job, v.v.)
+function RemoveTruckerInteraction(entity)
+    local id = truckerAnchors[entity]
+    if id then
+        exports['tom_interaction']:RemoveEAnchor(id)
+        truckerAnchors[entity] = nil
+    end
+end
+
 JobInteraction = function(entity)
+    if not DoesEntityExist(entity) then return end
+
+    if Config.Interaction == 'tom_interaction' then
+        -- 🔁 Nếu entity đã có anchor, xoá trước để tránh trùng
+        if truckerAnchors[entity] then
+            exports['tom_interaction']:RemoveEAnchor(truckerAnchors[entity])
+            truckerAnchors[entity] = nil
+        end
+
+        -- ➕ Tạo anchor bám theo entity (E sẽ bám đúng đầu NPC/prop)
+        local id = exports['tom_interaction']:AddEAnchorAtEntity(entity, "Trucker Menu", {
+            offset         = vector3(0.0, 0.0, 0.9),  -- E nổi lên 1m
+            radius         = 2.0,                     -- bán kính bấm E
+            maxVisibleDist = 12.0,                    -- xa hơn thì ẩn E
+            requireLos     = true,                    -- chỉ hiện nếu nhìn thấy
+            callback       = function()
+                -- Người chơi nhấn E gần entity -> mở menu của bạn
+                ShowTruckerMenu()
+                -- Hoặc nếu muốn mở NUI interaction chung:
+                -- exports['tom_interaction']:OpenInteractionMenu()
+            end
+        })
+
+        truckerAnchors[entity] = id
+        return
+    end
+
+    -- Fallback: vẫn hỗ trợ lib cũ nếu còn dùng
     if Config.Interaction == 'is_interaction' then
         exports["is_interaction"]:removeLocalEntity(entity, Config.NPC.Interaction)
         exports["is_interaction"]:addInteractionLocalEntity(Config.NPC.Interaction, entity, {
@@ -66,6 +106,7 @@ JobInteraction = function(entity)
         })
     end
 end
+
 
 function ShowTruckerMenu()
     local playerJob = Player(playerId).state.mainJob
