@@ -413,7 +413,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        local sleep = 1000
         local pCoords = GetEntityCoords(PlayerPedId())
         for id, coord in pairs(boomboxCoords) do
             local d = #(pCoords - coord)
@@ -425,6 +425,7 @@ Citizen.CreateThread(function()
                 hasRequestedBoombox[id] = nil
             end
             if d < 2.0 then
+                sleep = 0
                 -- hiển thị prompt
                 DrawText3D(coord.x, coord.y, coord.z - 0.3, "[~g~E~s~] Open Boombox")
                 DrawText3D(coord.x, coord.y, coord.z - 0.2, "[~y~PgDn~s~] Pick up Boombox")
@@ -455,11 +456,15 @@ Citizen.CreateThread(function()
 
                     sendServer("boombox:addItemToInventory", "boombox", 1)
                 end
+            elseif d <= 20.0 then
+                sleep = math.min(sleep, 500)
             end
         end
         if IsControlJustReleased(0, Config.KeyCarryBoombox) then
             carryBoombox()
+            sleep = 0
         end
+        Wait(sleep)
     end
 end)
 
