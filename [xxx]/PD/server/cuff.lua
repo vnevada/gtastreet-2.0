@@ -1,0 +1,12 @@
+RegisterServerEvent("clientCuff:syncCuff", function(target, heading)
+    TriggerClientEvent("clientCuff:playAggressiveCuff", target, heading)
+    TriggerClientEvent("clientCuff:playCuffAnimPolice", source)
+    SetTimeout(600, function()
+        TriggerClientEvent("clientCuff:setCuffed", target, true)
+    end)
+end)
+
+RegisterServerEvent("clientCuff:syncUncuff", function(target)
+    TriggerClientEvent("clientCuff:playUncuffAnimPolice", source)
+    TriggerClientEvent("clientCuff:setCuffed", target, false)
+end)
