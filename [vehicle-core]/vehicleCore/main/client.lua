@@ -131,7 +131,7 @@ function Panel:VehicleMenu(type)
 
                 local count = false
                 for i, v in ipairs(callback) do
-                    if v.type == type then
+                    if v.type == type and (not v.impound or v.impound == 'null' or v.impound == '[]' or v.impound == '{}') then
                         count = true
                         local rental = json.decode(v.rental)
                         local vHealth = json.decode(v.health)

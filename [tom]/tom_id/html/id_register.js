@@ -518,17 +518,18 @@
         start + i
       })"><i class="fa-solid fa-eye"></i> Xem</button></td>
       <td>
-        <button class="btn btn-success btn-sm" onclick="approveSubmission(${
-          start + i
-        })" ${
-        status !== "pending" ? "disabled" : ""
-      }><i class="fa-solid fa-check"></i> Duyệt</button>
-        <button class="btn btn-danger btn-sm" onclick="rejectSubmission(${
-          start + i
-        })" ${
-        status !== "pending" ? "disabled" : ""
-      }><i class="fa-solid fa-xmark"></i> Từ chối</button>
-      </td>`;
+  <button class="btn btn-success btn-sm" onclick="approveSubmission(${
+    item.id
+  })" data-id="${item.id}" ${status !== "pending" ? "disabled" : ""}>
+    <i class="fa-solid fa-check"></i> Duyệt
+  </button>
+  <button class="btn btn-danger btn-sm" onclick="rejectSubmission(${
+    item.id
+  })" data-id="${item.id}" ${status !== "pending" ? "disabled" : ""}>
+    <i class="fa-solid fa-xmark"></i> Từ chối
+  </button>
+</td>
+`;
       policeTableBody.appendChild(row);
     });
 
@@ -548,7 +549,26 @@
     }
     container.innerHTML = "";
 
-    for (let i = 1; i <= totalPages; i++) {
+    const maxButtons = 5;
+    let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+    let endPage = startPage + maxButtons - 1;
+
+    if (endPage > totalPages) {
+      endPage = totalPages;
+      startPage = Math.max(1, endPage - maxButtons + 1);
+    }
+
+    // Dấu ... phía trước
+    if (startPage > 1) {
+      const dots = document.createElement("span");
+      dots.textContent = "...";
+      dots.style.color = "#888";
+      dots.style.padding = "4px";
+      container.appendChild(dots);
+    }
+
+    // Nút phân trang
+    for (let i = startPage; i <= endPage; i++) {
       const btn = document.createElement("button");
       btn.textContent = i;
       btn.className =
@@ -558,6 +578,15 @@
         renderPoliceSubmissionsFromData(realSubmissions, true);
       };
       container.appendChild(btn);
+    }
+
+    // Dấu ... phía sau
+    if (endPage < totalPages) {
+      const dots = document.createElement("span");
+      dots.textContent = "...";
+      dots.style.color = "#888";
+      dots.style.padding = "4px";
+      container.appendChild(dots);
     }
   }
 
@@ -690,10 +719,12 @@
     disableEditing();
   };
 
-  window.approveSubmission = (i) => {
-    const item = realSubmissions[i];
+  window.approveSubmission = (id) => {
+    const item = realSubmissions.find((sub) => sub.id === id);
+    if (!item) return showPopupMessage("Không tìm thấy đơn này.");
     if (item.status !== "pending")
       return showPopupMessage("Đơn này đã được xử lý.");
+
     fetch(`https://${GetParentResourceName()}/approveSubmission`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -701,18 +732,25 @@
     }).then(() => {
       showPopupMessage(`Đã duyệt đơn của ${item.name}!`);
       item.status = "approved";
-      const row = policeTableBody.children[i];
-      const tag = row.querySelector(".status-tag");
-      tag.textContent = "approved";
-      tag.className = "status-tag approved";
-      row.querySelectorAll("button").forEach((b) => (b.disabled = true));
+
+      const row = document
+        .querySelector(`button[data-id="${item.id}"]`)
+        ?.closest("tr");
+      if (row) {
+        const tag = row.querySelector(".status-tag");
+        tag.textContent = "approved";
+        tag.className = "status-tag approved";
+        row.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      }
     });
   };
 
-  window.rejectSubmission = (i) => {
-    const item = realSubmissions[i];
+  window.rejectSubmission = (id) => {
+    const item = realSubmissions.find((sub) => sub.id === id);
+    if (!item) return showPopupMessage("Không tìm thấy đơn này.");
     if (item.status !== "pending")
       return showPopupMessage("Đơn này đã được xử lý rồi.");
+
     fetch(`https://${GetParentResourceName()}/rejectSubmission`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -720,11 +758,16 @@
     }).then(() => {
       showPopupMessage(`Đã từ chối đơn của ${item.name}!`);
       item.status = "rejected";
-      const row = policeTableBody.children[i];
-      const tag = row.querySelector(".status-tag");
-      tag.textContent = "rejected";
-      tag.className = "status-tag rejected";
-      row.querySelectorAll("button").forEach((b) => (b.disabled = true));
+
+      const row = document
+        .querySelector(`button[data-id="${item.id}"]`)
+        ?.closest("tr");
+      if (row) {
+        const tag = row.querySelector(".status-tag");
+        tag.textContent = "rejected";
+        tag.className = "status-tag rejected";
+        row.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      }
     });
   };
 

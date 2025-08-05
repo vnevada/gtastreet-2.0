@@ -3,7 +3,7 @@ local Client = {}
 RegisterCommand('911', function(source)
     if exports.ox_inventory:GetItemCount('phone') < 1 then return exports.core_function:Notify(GetPlayerServerId(PlayerId()), 6000, 'error', 'Bạn không có điện thoại.') end
 
-    ExecuteCommand('ame dang lay dien thoai ra va yeu cau 911.')
+    -- ExecuteCommand('ame dang lay dien thoai ra va yeu cau 911.')
     Client.OpenMenu()
 end)
 

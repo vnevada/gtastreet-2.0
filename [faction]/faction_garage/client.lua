@@ -15,15 +15,21 @@ local NUI = {}
 --         end
 --     end, LocalPlayer.state.factionTag)
 -- end)
-local v = exports.core_function
-RegisterCommand('freset', function(source, args)
-    local playerId = GetPlayerServerId(PlayerId())
-    if exports.core_function:GetPlayerAdmin() < 5 then return v:noAccess(5) end
-    local len = string.len(tostring(table.concat(args, " ")))
-    if len == 0 then return v:ArgsNull('/freset [LSPD/LSFD]', 'Reset toàn bộ phương tiện tổ chức.') end
+RegisterCommand('freset', function(_, args)
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    if not args[1] then return v:ArgsNull('/freset [LSPD/LSFD]', 'Reset toàn bộ phương tiện tổ chức.') end
 
-    TriggerServerEvent('VehicleFaction:client:RestartVehicles', tostring(args[1]):upper() or 'LSPD')
+    local input = lib.inputDialog('Xác nhận reset phương tiện', {
+        { type = "input", label = "Gõ: 'reset'", required = true }
+    })
+
+    if not input or input[1]:lower() ~= "reset" then
+        return lib.notify({ type = 'error', description = 'Hủy thao tác reset.' })
+    end
+
+    TriggerServerEvent('VehicleFaction:server:RestartVehicles', string.upper(args[1]))
 end)
+
 
 
 RegisterNetEvent('VehicleFaction:client:ShowVehicleMenu', function(garageId, type)
@@ -400,3 +406,123 @@ end)
 --         end
 --     end
 -- end)
+-- Reload garage UI 
+function ReloadFactionGarage(garageId, type)
+    ESX.TriggerServerCallback('VehicleFaction:server:GetGarageData', function(cb)
+        NUI:ShowFactionVehicle(cb, garageId, type)
+    end, 'garage'..garageId, LocalPlayer.state.factionTag, type)
+end
+
+-- Thêm xe mới vào giao diện NUI
+RegisterNetEvent('FactionVehicle:client:AddVehicleToNUI', function(data)
+    SendNUIMessage({
+        display = true,
+        reset = false,
+        results = true,
+        plate = data.plate,
+        model = data.model,
+        garageId = data.garageId or 0,
+        status = data.status or 0,
+        lastDriver = data.lastDriver or "Chưa sử dụng",
+        type = data.type or 0
+    })
+end)
+
+-- Mở menu quản lý xe LSPD
+RegisterNetEvent("FactionVehicle:client:OpenLSPDMenu", function()
+    ESX.TriggerServerCallback('FactionVehicle:server:GetLSPDVehicles', function(vehicles)
+        local menuOptions = {}
+
+        -- Tuỳ chọn thêm xe
+        table.insert(menuOptions, {
+            title = 'Thêm xe mới',
+            icon = 'plus',
+            onSelect = function()
+                AddVehiclePrompt()
+            end
+        })
+
+        -- Danh sách xe hiện tại
+        if vehicles and #vehicles > 0 then
+            for _, v in pairs(vehicles) do
+                table.insert(menuOptions, {
+                    title = v.plate,
+                    description = 'Model: ' .. v.name,
+                    icon = 'car',
+                    onSelect = function()
+                        ConfirmDeleteVehicle(v.plate, v.name)
+                    end
+                })
+            end
+        end
+
+        lib.registerContext({
+            id = 'lspd_vehicle_list',
+            title = 'Danh sách xe LSPD',
+            options = menuOptions
+        })
+
+        lib.showContext('lspd_vehicle_list')
+    end)
+end)
+
+-- Hiển thị hộp thoại thêm xe
+function AddVehiclePrompt()
+    local input = lib.inputDialog('Thêm xe vào LSPD', {
+        {type = 'input', label = 'Model xe', placeholder = 'police3', required = true},
+        {type = 'input', label = 'Biển số', placeholder = 'LSPD001', required = true}
+    })
+
+    if not input then return end
+
+    local model = input[1]
+    local plate = input[2]
+
+    ESX.TriggerServerCallback('FactionVehicle:server:AddVehicle', function(result)
+        if result == true or (type(result) == "table" and result.success) then
+            lib.notify({type = 'success', description = 'Đã thêm xe mới vào LSPD!'})
+            ReloadFactionGarage(0, 0)
+        elseif type(result) == "table" and result.reason == "plate_exists" then
+            lib.notify({type = 'error', description = 'Biển số đã tồn tại! Vui lòng chọn biển khác.'})
+        else
+            lib.notify({type = 'error', description = 'Không thể thêm xe.'})
+        end
+    end, {
+        model = model,
+        plate = plate
+    })
+end
+
+
+function ConfirmDeleteVehicle(plate, model)
+    local yes = lib.alertDialog({
+        header = 'Xác nhận xóa xe',
+        content = ('Bạn có chắc muốn xóa xe %s (%s)?'):format(model, plate),
+        centered = true,
+        cancel = true
+    })
+
+    if yes == 'confirm' then
+        ESX.TriggerServerCallback('FactionVehicle:server:DeleteVehicle', function(result)
+            if result.success then
+                lib.notify({type = 'success', description = 'Xe đã bị xoá.'})
+                TriggerEvent("FactionVehicle:client:OpenLSPDMenu")
+            elseif result.reason == 'vehicle_in_use' then
+                lib.notify({type = 'error', description = 'Không thể xoá xe khi đang có người lái!'})
+            else
+                lib.notify({type = 'error', description = 'Xảy ra lỗi khi xoá xe.'})
+            end
+        end, plate)
+    end
+end
+
+
+-- Lệnh mở menu quản lý xe
+RegisterCommand("lspdvehicles", function()
+    local v = exports.core_function
+    if v:GetPlayerAdmin() < 5 then
+        return v:noAccess(5)
+    end
+
+    TriggerEvent("FactionVehicle:client:OpenLSPDMenu")
+end)

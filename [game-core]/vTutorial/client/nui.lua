@@ -14,6 +14,7 @@ local roadmapData = {
             { id = "kd8", text = "Đến Gym và tập một bài bất kỳ", completed = false },
             { id = "kd9", text = "Tiến hành đầu tư thử một lần", completed = false },
             { id = "kd10", text = "Tiến hành thuê 1 căn chung cư bất kỳ", completed = false },
+            { id = "kd11", text = "Hãy đi gặp Smoke và nói chuyện", completed = false },
         },
         isExpanded = true
     }

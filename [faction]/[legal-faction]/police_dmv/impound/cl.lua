@@ -1,150 +1,229 @@
-local v = exports.core_function
 local playerId = GetPlayerServerId(PlayerId())
 
-local ShowBlips = true
-local BlipDMV = nil
+local BlipDMV
+local Impound = {
+    Location = vector3(401.937988, -1632.121216, 29.291929),
+    InPoint = false
+}
 
-local Impound = {}
-Impound.Location = vector3(401.937988, -1632.121216, 29.291929)
-Impound.InPoint = false
+-- Tạo Blip một lần
+CreateThread(function()
+    while not ESX.IsPlayerLoaded() do Wait(100) end
+    BlipDMV = AddBlipForCoord(Impound.Location)
+    SetBlipSprite(BlipDMV, 569)
+    SetBlipColour(BlipDMV, 0)
+    SetBlipScale(BlipDMV, 1.0)
+    SetBlipDisplay(BlipDMV, 4)
+    SetBlipAsShortRange(BlipDMV, true)
+    BeginTextCommandSetBlipName("STRING")
+    AddTextComponentString("DMV")
+    EndTextCommandSetBlipName(BlipDMV)
+end)
 
-Citizen.CreateThread(function()
+-- Vẽ Marker và thông báo
+CreateThread(function()
     while true do
-        Citizen.Wait(1)
-        ------ BLIPS ------
-        if ShowBlips then
-            ShowBlips = false
-            BlipDMV = AddBlipForCoord(Impound.Location)
-            SetBlipSprite(BlipDMV, 569) -- https://docs.fivem.net/docs/game-references/blips/#blips
-            SetBlipColour(BlipDMV, 0) -- https://docs.fivem.net/docs/game-references/blips/#blip-colors
-            SetBlipScale(BlipDMV, 1.0)
-            SetBlipDisplay(BlipDMV, 4) -- https://docs.fivem.net/natives/?_0x9029B2F3DA924928
-            SetBlipAsShortRange(BlipDMV, true)
-            BeginTextCommandSetBlipName("STRING")
-            AddTextComponentString("DMV")
-            EndTextCommandSetBlipName(BlipDMV)
+        Wait(0)
+        if ESX.IsPlayerLoaded() and LocalPlayer.state.factionCategory == 'police' then
+            local dist = #(GetEntityCoords(PlayerPedId()) - Impound.Location)
+            if dist < 15 then
+                if dist > 5 then Impound.InPoint = false end
+                if dist < 2 and not Impound.InPoint then
+                    lib.notify({
+                        title = 'Giam xe',
+                        description = 'Sử dụng lệnh /impound để giam phương tiện.',
+                        type = 'inform'
+                    })
+                    Impound.InPoint = true
+                elseif dist >= 2 and Impound.InPoint then
+                    Impound.InPoint = false
+                end
+                DrawMarker(1, Impound.Location - vector3(0, 0, 1), 0, 0, 0, 0, 0, 0, 3.0, 3.0, 1.0, 255, 255, 255, 255, false, false, 2, true, false, false, false)
+            end
         end
     end
 end)
 
-Citizen.CreateThread(function()
-	while true do
-		Wait(0)
-		local IsLoaded = ESX.IsPlayerLoaded()
-        if IsLoaded then
-			local playerCoords = GetEntityCoords(PlayerPedId())
-			
-			if LocalPlayer.state.factionCategory == 'police' then
-				local dist = #(Impound.Location - playerCoords)
-				if dist < 15 then
-					if dist > 5 then Impound.InPoint = false end
-					if dist < 2 then 
-						if not Impound.InPoint then
-							v:SendClientMessage(playerId, 255, 255, 255, '~g~Impound Vehicle~s~: Sử dụng lệnh ~g~/impound~s~ để giam phương tiện.')
-							Impound.InPoint = true
-						end
-					else
-						if Impound.InPoint then Impound.InPoint = false end
-					end
-					DrawMarker(1, Impound.Location - vector(0.0,0.0,1.0), 0.0, 0.0, 0.0, 0, 0.0, 0.0, 3.0, 3.0, 1.0, 255, 255, 255, 255, false, false, 2, true, false, false, false)
-				end
-			end
-		end
-	end
-end)
-
 function GetVehicleInDirection(coordFrom, coordTo)
-	local rayHandle = CastRayPointToPoint(coordFrom.x, coordFrom.y, coordFrom.z, coordTo.x, coordTo.y, coordTo.z, 10, GetPlayerPed(-1), 0)
-	local a, b, c, d, vehicle = GetRaycastResult(rayHandle)
-	return vehicle
+    local rayHandle = CastRayPointToPoint(coordFrom, coordTo, 10, PlayerPedId(), 0)
+    local _, _, _, _, vehicle = GetRaycastResult(rayHandle)
+    return vehicle
 end
 
--- RegisterCommand('tow', function(source, args)
--- 	if tonumber(string.len(tostring(args[1]))) < 4 then
--- 		return v:ArgsNull('/tow [Vehicle ID]', 'Để đưa phương tiện gần đó lên phương tiện Flatbed, ~r~/dl~w~ để xem Vehicle ID')
--- 	end
+RegisterCommand('tow', function(_, args)
+    local playerPed = PlayerPedId()
+    local coordA = GetEntityCoords(playerPed, 1)
+    local coordB = GetOffsetFromEntityInWorldCoords(playerPed, 0.0, 5.0, 0.0)
+    local vehicle = GetVehicleInDirection(coordA, coordB)
+    local towmodel = GetHashKey('flatbed')
+    local isVehicleTow = IsVehicleModel(vehicle, towmodel)
 
---     local playerPed = PlayerPedId()
--- 	local coordA = GetEntityCoords(playerPed, 1)
--- 	local coordB = GetOffsetFromEntityInWorldCoords(playerPed, 0.0, 5.0, 0.0)
--- 	local vehicle = GetVehicleInDirection(coordA, coordB)
--- 	local towmodel = GetHashKey('flatbed')
--- 	local isVehicleTow = IsVehicleModel(vehicle, towmodel)
+    local targetVehicle = tonumber(args[1])
+    if not targetVehicle or string.len(tostring(targetVehicle)) < 4 then
+        return lib.notify({
+            title = 'Flatbed',
+            description = 'Sử dụng: /tow [Vehicle ID] (xem ID bằng /dl)',
+            type = 'error'
+        })
+    end
 
--- 	local targetVehicle = tonumber(args[1])
+    if not isVehicleTow then
+        return lib.notify({
+            title = 'Flatbed',
+            description = 'Bạn cần nhìn về phía xe Flatbed để sử dụng /tow.',
+            type = 'error'
+        })
+    end
 
--- 	local flatbedCoords = GetEntityCoords(vehicle)
--- 	local targetVehCoords = GetEntityCoords(targetVehicle)
+    local flatbedCoords = GetEntityCoords(vehicle)
+    local targetVehCoords = GetEntityCoords(targetVehicle)
 
--- 	if not isVehicleTow then return v:SendErrorMessage(playerId, 'Bạn ~r~cần nhìn về phía~w~ phương tiện ~r~Flatbed~w~ khi sử dụng ~r~lệnh /tow~w~.') end
--- 	if #(flatbedCoords-targetVehCoords) > 10 then return v:SendErrorMessage(playerId, ('Phương tiện ~r~%s~w~ cần ~r~phải ở gần~w~ phương tiện ~r~Flatbed~w~.'):format(targetVehicle)) end	
+    if #(flatbedCoords - targetVehCoords) > 10.0 then
+        return lib.notify({
+            title = 'Flatbed',
+            description = ('Phương tiện %s cần ở gần Flatbed hơn.'):format(targetVehicle),
+            type = 'error'
+        })
+    end
 
--- 	local towedPlate = Entity(vehicle).state.TowedVehicle
--- 	if towedPlate then return v:SendErrorMessage(playerId, 'Phương tiện này ~r~đang chở 1 phương tiện~w~, vui lòng bỏ xuống trước khi đưa phương tiện khác lên.') end
-	
--- 	if vehicle == targetVehicle then return v:SendErrorMessage(playerId, 'Vehicle ID ~r~không được trùng~w~ với ID phương tiện ~r~Flatbed~w~.') end
+    if vehicle == targetVehicle then
+        return lib.notify({
+            title = 'Flatbed',
+            description = 'Không thể kéo chính Flatbed.',
+            type = 'error'
+        })
+    end
 
--- 	local veh = ESX.Game.GetVehicles()
--- 	for i = 1, #veh do
--- 		if targetVehicle == veh[i] then
--- 			AttachEntityToEntity(targetVehicle, vehicle, 20, -0.5, -5.0, 1.0, 0.0, 0.0, 0.0, false, false, false, false, 20, true)
--- 			Entity(vehicle).state:set('TowedVehicle', GetVehicleNumberPlateText(targetVehicle), true)
--- 			break
--- 		end
--- 	end
--- end)
+    local towedPlate = Entity(vehicle).state.TowedVehicle
+    if towedPlate and towedPlate ~= '' and towedPlate ~= 'null' and towedPlate ~= '[]' and towedPlate ~= '{}' then
+        return lib.notify({
+            title = 'Flatbed',
+            description = 'Phương tiện này đang chở một phương tiện khác. Hãy bỏ xuống trước.',
+            type = 'error'
+        })
+    end
 
--- RegisterCommand('untow', function(source)
---     local playerPed = PlayerPedId()
-	
--- 	local coordA = GetEntityCoords(playerPed, 1)
--- 	local coordB = GetOffsetFromEntityInWorldCoords(playerPed, 0.0, 5.0, 0.0)
--- 	local vehicle = GetVehicleInDirection(coordA, coordB)
--- 	local towmodel = GetHashKey('flatbed')
--- 	local isVehicleTow = IsVehicleModel(vehicle, towmodel)
+    local veh = ESX.Game.GetVehicles()
+    for i = 1, #veh do
+        if targetVehicle == veh[i] then
+            AttachEntityToEntity(targetVehicle, vehicle, 20, -0.5, -5.0, 1.0, 0.0, 0.0, 0.0, false, false, false, false, 20, true)
+            Entity(vehicle).state:set('TowedVehicle', GetVehicleNumberPlateText(targetVehicle), true)
+            lib.notify({
+                title = 'Flatbed',
+                description = 'Phương tiện đã được đưa lên Flatbed.',
+                type = 'success'
+            })
+            break
+        end
+    end
+end)
 
--- 	if not isVehicleTow then return v:SendErrorMessage(playerId, 'Bạn ~r~cần nhìn về phía~w~ phương tiện ~r~Flatbed~w~ khi sử dụng ~r~lệnh /tow~w~.') end
 
--- 	if Entity(vehicle).state.TowedVehicle then
--- 		print(vehicle, Entity(vehicle).state.TowedVehicle)
--- 		local veh = ESX.Game.GetVehicles() 
--- 		local towedveh = Entity(vehicle).state.TowedVehicle
--- 		for i = 1, #veh do
--- 			print('untow', towedveh, GetVehicleNumberPlateText(veh[i]))
--- 			if towedveh == GetVehicleNumberPlateText(veh[i]) then
--- 				AttachEntityToEntity(veh[i], vehicle, 20, -0.5, -12.0, 1.0, 0.0, 0.0, 0.0, false, false, false, false, 20, true)
--- 				DetachEntity(veh[i], true, true)
--- 				Entity(vehicle).state:set('TowedVehicle', nil, true)
--- 				break
--- 			end
--- 		end
--- 	end
--- end)
+RegisterCommand('untow', function()
+    local ok, err = pcall(function()
+        local playerPed = PlayerPedId()
+        local coordA = GetEntityCoords(playerPed, 1)
+        local coordB = GetOffsetFromEntityInWorldCoords(playerPed, 0.0, 5.0, 0.0)
+        local vehicle = GetVehicleInDirection(coordA, coordB)
+        local towmodel = GetHashKey('flatbed')
+        local isVehicleTow = IsVehicleModel(vehicle, towmodel)
+
+        if not isVehicleTow then
+            return lib.notify({
+                title = 'Flatbed',
+                description = 'Bạn cần nhìn về phía xe Flatbed để sử dụng /untow.',
+                type = 'error'
+            })
+        end
+
+        local towedPlate = Entity(vehicle).state.TowedVehicle
+        if not towedPlate or towedPlate == '' or towedPlate == 'null' or towedPlate == '[]' or towedPlate == '{}' then
+            return lib.notify({
+                title = 'Flatbed',
+                description = 'Flatbed hiện không chở phương tiện nào.',
+                type = 'error'
+            })
+        end
+
+        local vehList = ESX.Game.GetVehicles()
+        local found = false
+        for i = 1, #vehList do
+            if towedPlate == GetVehicleNumberPlateText(vehList[i]) then
+                DetachEntity(vehList[i], true, true)
+                Entity(vehicle).state:set('TowedVehicle', nil, true)
+                found = true
+                lib.notify({
+                    title = 'Flatbed',
+                    description = 'Phương tiện đã được bỏ xuống khỏi Flatbed.',
+                    type = 'success'
+                })
+                break
+            end
+        end
+
+        if not found then
+            lib.notify({
+                title = 'Flatbed',
+                description = 'Không tìm thấy phương tiện đã được chở.',
+                type = 'error'
+            })
+        end
+    end)
+
+    if not ok then
+        print('[UNTOW] Lỗi không xác định:', err)
+    end
+end)
+
 
 RegisterCommand('impound', function()
-	if GetPlayerFromDistance(PlayerPedId(), Impound.Location) > 2 then return v:SendErrorMessage(playerId, 'Bạn không ở gần ~r~địa điểm giam xe~w~.') end
-	local playerPed = PlayerPedId()
-	local vehicle = GetVehiclePedIsIn(playerPed, false)
-	local towmodel = GetHashKey('flatbed')
-	local isVehicleTow = IsVehicleModel(vehicle, towmodel)
+    local ok, err = pcall(function()
+        local ped = PlayerPedId()
+        if #(GetEntityCoords(ped) - Impound.Location) > 2.0 then
+            return lib.notify({ title = 'Impound', description = 'Bạn không ở gần khu vực giam xe.', type = 'error' })
+        end
 
-	if not isVehicleTow then v:SendErrorMessage(playerId, 'Bạn ~r~cần ngồi trên~w~ phương tiện Flatbed để thực hiện lệnh này.') end
-	if Entity(vehicle).state.TowedVehicle == nil then v:SendErrorMessage(playerId, 'Bạn ~r~cần chất 1 phương tiện bất kỳ~w~ lên Flatbed mới có thể Impound.') end
-	local input = lib.inputDialog('Impound Vehicle', {
-		{type = 'input', label = 'Lý do giam', description = 'Hãy nhập lý do giam xe để chủ xe có thể xem tại DMV', required = true},
-		{type = 'number', label = 'Số tiền phạt', description = 'e.g. 8000 = $8,000', icon = 'dollar', required = true},
-	})
-	if not input then return end
+        local flatbed = GetVehiclePedIsIn(ped, false)
+        if not DoesEntityExist(flatbed) or not IsVehicleModel(flatbed, `flatbed`) then
+            return lib.notify({ title = 'Impound', description = 'Bạn phải ngồi trên Flatbed.', type = 'error' })
+        end
 
-	local data = {
-		reason 	= input[1],
-		price 	= input[2]
-	}
+        local plate = DoesEntityExist(flatbed) and Entity(flatbed).state.TowedVehicle
+        if not plate then
+            return lib.notify({ title = 'Impound', description = 'Flatbed không chở phương tiện nào.', type = 'error' })
+        end
 
-	ESX.TriggerServerCallback('PoliceImpound:server:CheckVehiclePersonal', function(callback)
-		if callback.results == 'false1' then return v:SendErrorMessage(playerId, 'Phương tiện này ~r~không có chủ sở hữu~w~.')
-		elseif callback.results == 'false2' then return v:SendErrorMessage(playerId, 'Bạn ~r~chỉ có thể giam~w~ phương tiện ~r~Personal~w~ hoặc ~r~Business~w~.')
-		end
-		Entity(vehicle).state:set('TowedVehicle', nil, true)
-	end, Entity(vehicle).state.TowedVehicle, data)
+        local input = lib.inputDialog('Giam phương tiện', {
+            { type = 'input', label = 'Lý do', required = true },
+            { type = 'number', label = 'Số tiền phạt', icon = 'dollar', required = true },
+        })
+
+        if not input or not input[1] or not input[2] then return end
+
+        local data = {
+            reason = input[1],
+            price = input[2]
+        }
+
+        ESX.TriggerServerCallback('PoliceImpound:server:CheckVehiclePersonal', function(cb)
+            if not cb or not cb.results then
+                return lib.notify({ title = 'Impound', description = 'Lỗi không xác định từ server.', type = 'error' })
+            end
+
+            if cb.results == 'false1' then
+                lib.notify({ title = 'Impound', description = 'Xe không có chủ.', type = 'error' })
+            elseif cb.results == 'false2' then
+                lib.notify({ title = 'Impound', description = 'Chỉ giam xe personal/business.', type = 'error' })
+            elseif cb.results == 'success' then
+                Entity(flatbed).state:set('TowedVehicle', nil, true)
+                lib.notify({ title = 'Impound', description = 'Đã giam phương tiện thành công.', type = 'success' })
+            else
+                lib.notify({ title = 'Impound', description = 'Có lỗi xảy ra khi giam phương tiện.', type = 'error' })
+            end
+        end, plate, data)
+    end)
+
+    if not ok then
+        print('[IMPOUND] Lỗi không xác định:', err)
+    end
 end)

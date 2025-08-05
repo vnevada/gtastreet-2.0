@@ -462,16 +462,18 @@ local luxuryShopFemale = vec3(-138.0, -258.0, 43.5)   -- Shop Nữ Luxury
 
 CreateThread(function()
     while true do
-        Wait(0)
+        local sleep = 500
         local ped = PlayerPedId()
         local coords = GetEntityCoords(ped)
 
         if #(coords - maleShop) < 2.0 then
+            sleep = 0
             ESX.ShowHelpNotification("🧍 Nhấn ~INPUT_CONTEXT~ để mở Shop Đồ Nam")
             if IsControlJustReleased(0, 38) then
                 openSellClothesUI("male", false)
             end
         elseif #(coords - femaleShop) < 2.0 then
+            sleep = 0
             ESX.ShowHelpNotification("👩 Nhấn ~INPUT_CONTEXT~ để mở Shop Đồ Nữ")
             if IsControlJustReleased(0, 38) then
                 openSellClothesUI("female", false)
@@ -479,17 +481,19 @@ CreateThread(function()
         end
 
         if #(coords - luxuryShopMale) < 2.0 then
+            sleep = 0
             ESX.ShowHelpNotification("💎 Nhấn ~INPUT_CONTEXT~ để mở Shop Luxury Nam")
             if IsControlJustReleased(0, 38) then
                 TriggerEvent("tom_clothes:openLuxuryShop", "male")
             end
         elseif #(coords - luxuryShopFemale) < 2.0 then
+            sleep = 0
             ESX.ShowHelpNotification("💎 Nhấn ~INPUT_CONTEXT~ để mở Shop Luxury Nữ")
             if IsControlJustReleased(0, 38) then
                 TriggerEvent("tom_clothes:openLuxuryShop", "female")
             end
         end
-
+        Wait(sleep)
     end
 end)
 
