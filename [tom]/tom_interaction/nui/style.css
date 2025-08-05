@@ -1,0 +1,272 @@
+:root {
+    --primary-color: #1e88e5;
+    --primary-light: rgba(30, 136, 229, 0.13);
+    --background-menu: #1a1f2b88;
+    --background-item: #2b324252;
+    --background-selected: #1565c0;
+    --background-hover: #3b4a5e;
+    --text-color: #f5faff;
+    --icon-color: #bbdefb;
+    --border-radius: 8px;
+    --transition-speed: 0.2s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.interaction-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* E Key Button Styles */
+.e-key-button {
+    width: 32px;
+    height: 32px;
+    background-color: #1a1f2b98;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(30, 136, 229, 0.8);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 10px rgba(30, 136, 229, 0.4);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.e-key-button:active {
+    transform: scale(0.95);
+}
+
+.e-key-wrapper {
+    display: none;
+    flex-direction: column;
+    /* E trên - caption dưới */
+    align-items: center;
+    /* canh giữa theo trục ngang */
+    position: fixed;
+    z-index: 10;
+    cursor: pointer;
+    transform: translate(-50%, -100%);
+    gap: 2px;
+    /* bỏ khoảng cách mặc định */
+}
+
+/* Caption ở dưới */
+.e-key-wrapper::after {
+    content: attr(data-label);
+    padding: 3px 8px;
+    /* gọn hơn */
+    margin-top: 2px;
+    /* tạo khoảng cách nhỏ 2px */
+    line-height: 1.2;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(17, 25, 40, 0.65);
+    border: 1px solid rgba(30, 136, 229, 0.45);
+    border-radius: 8px;
+    white-space: nowrap;
+    text-shadow: 0 0 6px rgba(30, 136, 229, 0.6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+/* Ẩn caption khi không có label */
+.e-key-wrapper:not([data-label])::after,
+.e-key-wrapper[data-label=""]::after {
+    display: none;
+}
+
+
+
+
+.e-key-animation {
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all var(--transition-speed) ease;
+    font-size: 20px;
+    color: white;
+    text-shadow: 0 0 6px var(--primary-color);
+    pointer-events: none;
+}
+
+.e-key-animation.show {
+    opacity: 1;
+    transform: translateX(5px);
+}
+
+/* Interaction Menu Styles */
+.interaction-menu {
+    position: absolute;
+    left: calc(100% + 15px);
+    width: 240px;
+    padding: 8px;
+    border-radius: var(--border-radius);
+    background-color: var(--background-menu);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: all var(--transition-speed) ease;
+    z-index: 5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.interaction-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Menu Items */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 6px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    /* background-color: var(--background-item); */
+    transition: all var(--transition-speed);
+    margin: 2px;
+    position: relative;
+}
+
+.menu-item:hover {
+    background-color: var(--background-hover);
+    transform: translateX(2px);
+}
+
+.menu-item.selected {
+    background-color: var(--background-selected);
+}
+
+.menu-icon {
+    font-size: 16px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin-right: 12px;
+    color: var(--icon-color);
+}
+
+.menu-label {
+    flex-grow: 1;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.submenu-arrow {
+    font-size: 12px;
+    color: var(--icon-color);
+    margin-left: 8px;
+    transition: transform var(--transition-speed);
+}
+
+/* Submenu Styles */
+.menu-item-with-sub {
+    position: relative;
+}
+
+.sub-options {
+    display: none;
+    position: absolute;
+    left: calc(100% + 15px);
+    top: 0;
+    width: 240px;
+    padding: 8px;
+    border-radius: var(--border-radius);
+    background-color: var(--background-menu);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: all var(--transition-speed) ease;
+}
+
+.sub-options.show {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.sub-option {
+    display: flex;
+    align-items: center;
+    /* background-color: var(--background-item); */
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    transition: all var(--transition-speed);
+    cursor: pointer;
+}
+
+.sub-option:hover {
+    background-color: var(--background-hover);
+    transform: translateX(2px);
+}
+
+.sub-label {
+    font-size: 14px;
+    font-weight: 500;
+    flex-grow: 1;
+}
+
+/* Thêm icon cho sub-option */
+.sub-option .sub-icon {
+    font-size: 14px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin-right: 12px;
+    color: var(--icon-color);
+}
+
+/* Active states */
+/* .menu-item-with-sub.active .submenu-arrow {
+    transform: rotate(90deg);
+} */
+
+/* Tạo khoảng trống khi hover vào submenu */
+/* .menu-item-with-sub:hover .sub-options {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+} */
+
+.menu-item-with-sub.active .sub-options {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}

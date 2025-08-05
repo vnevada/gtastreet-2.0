@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaction Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="interaction-wrapper">
+        <div class="e-key-wrapper" id="eKeyWrapper">
+            <div class="e-key-button">E</div>
+            <!-- <div class="e-key-animation" id="eKeyAnimation">
+                <i class="fa-solid fa-angles-right"></i>
+            </div> -->
+        </div>
+
+        <div class="interaction-menu" id="interactionMenu">
+            <div class="menu-item selected">
+                <i class="fa-solid fa-list-ul menu-icon"></i>
+                <span class="menu-label">Mở Kho Đồ</span>
+            </div>
+            <div class="menu-item">
+                <i class="fa-solid fa-car menu-icon"></i>
+                <span class="menu-label">Khóa Xe</span>
+            </div>
+            <div class="menu-branch">
+                <div class="menu-item-with-sub">
+                    <div class="menu-item" id="check-id">
+                        <i class="fa-solid fa-id-card menu-icon"></i>
+                        <span class="menu-label">Kiểm Tra Căn Cước</span>
+                        <i class="fa-solid fa-chevron-right submenu-arrow"></i>
+                    </div>
+
+                    <div class="sub-options" id="check-id-sub">
+                        <div class="sub-option">
+                            <div class="sub-label">Xem ID</div>
+                        </div>
+                        <div class="sub-option">
+                            <div class="sub-label">Xem License</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </div>
+</body>
+
+</html>
