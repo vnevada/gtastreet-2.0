@@ -112,9 +112,9 @@ window.addEventListener('message', function (event) {
 
             let model = firstUpper(data.model)
             $(".content").append(`
-                <div class="item" id='${data.plate}' onclick="SelectVehicle(${data.garageId}, '${data.plate}', '${data.model}', ${data.status})" style="background-repeat: round; background-position-x: 4rem; background-image: linear-gradient(to bottom, rgb(56 56 56 / 50%), rgb(121 121 151 / 50%)), url(imgs/${data.model}.png);">
+                <div class="item" id='${data.plate}' onclick="SelectVehicle(${data.garageId}, '${data.plate}', '${data.model}', ${data.status})" style="...">
                     <p class="item-name">${model} (${data.plate})</p>
-                    ${lastDriver}
+                    <p class="item-status">${data.lastDriver}</p>
                 </div>
             `);
             document.getElementById(data.plate).item = data.model

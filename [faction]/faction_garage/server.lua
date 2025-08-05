@@ -1,16 +1,20 @@
-RegisterServerEvent('VehicleFaction:client:RestartVehicles', function( tag)
+RegisterServerEvent('VehicleFaction:server:RestartVehicles', function(tag)
     local data = MySQL.query.await('SELECT * FROM vehicle_core WHERE type = ?', {tag})
 
-    for i, v in pairs(data) do
-        local vehicle = GetAllVehicles()
-        for i = 1, #vehicle do
-            if string.match(GetVehicleNumberPlateText(vehicle[i]), v.plate) then
-                DeleteEntity(vehicle[i])
+    for _, v in pairs(data) do
+        for _, veh in pairs(GetAllVehicles()) do
+            if string.match(GetVehicleNumberPlateText(veh), v.plate) then
+                local driver = GetPedInVehicleSeat(veh, -1)
+                if not IsPedAPlayer(driver) then
+                    DeleteEntity(veh)
+                end
             end
         end
     end
-    MySQL.Async.fetchAll('UPDATE vehicle_core SET status = 0 WHERE type = ?', {tag})
+
+    MySQL.update.await('UPDATE vehicle_core SET status = 0 WHERE type = ?', {tag})
 end)
+
 
 ESX.RegisterServerCallback('VehicleFaction:server:GetFactionData', function(source, cb, tag)
     local data = MySQL.query.await('SELECT * FROM faction WHERE tag = ?', {tag})
@@ -18,9 +22,21 @@ ESX.RegisterServerCallback('VehicleFaction:server:GetFactionData', function(sour
 end)
 
 ESX.RegisterServerCallback('VehicleFaction:server:GetGarageData', function(source, cb, id, tag, status)
-    local data = MySQL.query.await('SELECT * FROM vehicle_core WHERE identifier = ? AND type = ? AND status = ?', {id, tag, status})
+    local query
+    local params
+
+    if tag == 'LSPD' then
+        query = 'SELECT * FROM vehicle_core WHERE type = ? AND status = ?'
+        params = {tag, status}
+    else
+        query = 'SELECT * FROM vehicle_core WHERE identifier = ? AND type = ? AND status = ?'
+        params = {id, tag, status}
+    end
+
+    local data = MySQL.query.await(query, params)
     cb(data)
 end)
+
 
 ESX.RegisterServerCallback('VehicleFaction:server:GetFactionVehicle', function(source, cb, plate)
     local data = MySQL.query.await('SELECT * FROM vehicle_core WHERE plate = ?', {plate})
@@ -86,12 +102,120 @@ ESX.RegisterServerCallback('VehicleFaction:server:Despawn', function(source, cal
     end)
 end)
 
-lib.callback.register('VehicleFaction:server:GetVehicleFaction', function(source, tag)
-    local vehicles = {}
-    for i, v in pairs(GetAllVehicles()) do
-        if Entity(v).state.FactionVehicle == tag then
-            table.insert(vehicles, {plate = GetVehicleNumberPlateText(v), coords = GetEntityCoords(v)})
+ESX.RegisterServerCallback('FactionVehicle:server:GetLSPDVehicles', function(source, cb)
+    local data = MySQL.query.await('SELECT plate, name FROM vehicle_core WHERE type = ?', {'LSPD'})
+    cb(data)
+end)
+
+ESX.RegisterServerCallback('FactionVehicle:server:DeleteVehicle', function(source, cb, plate)
+    for _, veh in pairs(GetAllVehicles()) do
+        if GetVehicleNumberPlateText(veh) == plate then
+            local driver = GetPedInVehicleSeat(veh, -1)
+
+            if driver and IsPedAPlayer(driver) then
+                print(('[FactionVehicle] Không xóa được xe %s vì đang có người lái.'):format(plate))
+                return cb({ success = false, reason = 'vehicle_in_use' })
+            else
+                DeleteEntity(veh)
+            end
         end
     end
-    return vehicles
+
+    local deleted = MySQL.update.await('DELETE FROM vehicle_core WHERE plate = ? AND type = ?', {plate, 'LSPD'})
+    if deleted > 0 then
+        cb({ success = true })
+    else
+        cb({ success = false, reason = 'db_delete_fail' })
+    end
 end)
+
+
+ESX.RegisterServerCallback('FactionVehicle:server:AddVehicle', function(source, cb, data)
+    if not data or not data.model or not data.plate then
+        print('[FactionVehicle] Thiếu dữ liệu khi thêm xe.')
+        return cb(false)
+    end
+
+    local exists = MySQL.scalar.await('SELECT 1 FROM vehicle_core WHERE plate = ?', {data.plate})
+    if exists then
+        print(('[FactionVehicle] Biển số %s đã tồn tại, không thể thêm.'):format(data.plate))
+        return cb(false)
+    end
+
+    local tires = {
+        { name = "wheel_lf", id = 0, status = false },
+        { name = "wheel_rf", id = 1, status = false },
+        { name = "wheel_lm", id = 2, status = false },
+        { name = "wheel_rm", id = 3, status = false },
+        { name = "wheel_lr", id = 4, status = false },
+        { name = "wheel_rr", id = 5, status = false }
+    }
+
+    local body = {
+        { name = "door_lf", id = 0, status = 0 },
+        { name = "door_rf", id = 1, status = 0 },
+        { name = "door_lr", id = 2, status = 0 },
+        { name = "door_rr", id = 3, status = 0 },
+        { name = "hood",    id = 4, status = 0 },
+        { name = "trunk",   id = 5, status = 0 }
+    }
+
+    local windows = {
+        { name = "window_lf", id = 0, status = 1 },
+        { name = "window_rf", id = 1, status = 1 },
+        { name = "window_lr", id = 2, status = 1 },
+        { name = "window_rr", id = 3, status = 1 }
+    }
+
+    local coords = json.encode({
+        coords = {
+            x = 441.0,
+            y = -982.0,
+            z = 29.0,
+            heading = 90.0
+        }
+    })
+
+    local insert = MySQL.insert.await([[
+        INSERT INTO vehicle_core 
+            (name, type, plate, status, fuel, health, colour, colour2, coords, tires, body, windows, garage) 
+        VALUES 
+            (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ]], {
+        data.model,
+        'LSPD',
+        data.plate,
+        0,
+        100.0,
+        json.encode({ engine = 1000.0, body = 1000.0, tank = 1000.0 }),
+        json.encode({ r = 255, g = 255, b = 255 }),     
+        json.encode({ r = 0, g = 0, b = 0 }),    
+        coords,
+        json.encode(tires),
+        json.encode(body),
+        json.encode(windows),
+        'BetsyoneilMall'
+    })
+
+    if insert > 0 then
+        TriggerClientEvent('FactionVehicle:client:AddVehicleToNUI', source, {
+            plate = data.plate,
+            model = data.model,
+            garageId = 0,
+            status = 0,
+            lastDriver = "Chưa sử dụng",
+            type = 0
+        })
+        cb(true)
+    else
+        cb(false)
+    end
+end)
+
+
+
+
+
+
+
+
