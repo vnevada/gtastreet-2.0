@@ -264,6 +264,7 @@ end
 
 
 function SetPlayerFish(Boat)
+    StopFishing()
     local results = RandomFish()
 
     if #results == 1 then
@@ -279,8 +280,6 @@ function SetPlayerFish(Boat)
         GivePlayerFish(GetPlayerServerId(PlayerId()), results.item)
         exports['vteam_2dtext']:Show2DText('+1 '..results.name)
     end
-
-    StopFishing()
 end
 
 function RandomFish()

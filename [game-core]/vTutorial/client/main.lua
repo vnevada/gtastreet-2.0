@@ -40,7 +40,7 @@ local Tasks = {
         }
     },
     ['kd2'] = {
-        Coords = vector3(32.626, -1345.646, 29.497)
+        Coords = vector3(32.626, -1345.646, 29.497),
         MessageHint = {
             '~y~[Tutorial]~s~ Hãy đến 1 cửa hàng tiện lợi hoặc siêu thị để mua vật phẩm.',
             '~y~[Tutorial]~s~ Hãy đi vào trong cửa hàng để tiến hành mua 1 vật phẩm bất kỳ.'

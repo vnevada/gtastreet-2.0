@@ -603,3 +603,27 @@ RegisterCommand('randomname', function(source)
     else TriggerServerEvent('AdminCore:server:RandomName')
     end
 end)
+
+RegisterCommand('checkdata', function(source, args)
+    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+
+    local input = lib.inputDialog('Basic dialog', {'Firstname', 'Lastname'})
+    if not input then return end
+
+    local results = lib.callback.await('AdminCore:callback:GetPlayerVehicleData', source, 1, input)
+
+    if not results or not results.success then
+        if not results.title then
+            return v:Notify(GetPlayerServerId(PlayerId()), 6000, 'error', 'Không tìm thấy dữ liệu người dùng', 'Hãy kiểm tra lại tên của người chơi, hoặc dữ liệu Vehicle 1.0 của người chơi không có phương tiện.')
+        else
+            return v:Notify(GetPlayerServerId(PlayerId()), 6000, results.type, results.title, results.content)
+        end
+    end
+
+    if results.success and type(results.results) == 'table' then
+        v:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, ('~s~[Dữ liệu phương tiện của ~r~%s %s~s~ tại thời điểm GTA Street - Version 1.0]'):format(input[1], input[2]))
+        for i, data in pairs(results.results) do
+            v:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, ('~s~[~r~%s~s~] - Name: ~r~%s~s~ | Plate ~r~%s~s~ | Garage: ~r~%s~s~'):format(data.id, data.name, data.plate, data.garage))
+        end
+    end
+end)

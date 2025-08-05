@@ -476,3 +476,32 @@ RegisterServerEvent('admin:makefaction:assignFaction', function(targetId, factio
         args = {'[Faction]', 'Bạn đã được thêm vào ' .. faction.name .. ' với đầy đủ quyền.'}
     })
 end)
+
+
+lib.callback.register('AdminCore:callback:GetPlayerVehicleData', function(source, option, data)
+    local firstname, lastname = data[1], data[2]
+    if option == 1 then
+        local cResults = MySQL.query.await('SELECT id FROM users WHERE firstname = ? AND lastname = ?', {firstname, lastname})
+        if not cResults[1].id then return { succes = false, type = 'error', title = 'Không thể tim thấy tên người chơi', content = '' } end 
+        local vResults = MySQL.query.await('SELECT * FROM old_vehicle_core WHERE identifier = ?', {cResults[1].id})
+        return { success = true, results = vResults }
+    end
+
+end)
+
+
+-- Citizen.CreateThread(function()
+--     local firstname, lastname = 'Damien', 'Chou'
+--     local cResults = MySQL.query.await('SELECT id FROM users WHERE firstname = ? AND lastname = ?', {firstname, lastname})
+--     local vResults = MySQL.query.await('SELECT * FROM vehicle_core WHERE identifier = ?', {cResults[1].id})
+--     print(('Dữ liệu Vehicle Data của %s %s hiện tại:'):format(firstname, lastname))
+--     for i, v in pairs(vResults) do
+--         print(i, v.name, v.garage)
+--     end
+    
+--     local vResults = MySQL.query.await('SELECT * FROM old_vehicle_core WHERE identifier = ?', {cResults[1].id})
+--     print(('Dữ liệu Vehicle Data của %s %s vào phiên bản 1.0:'):format(firstname, lastname))
+--     for i, v in pairs(vResults) do
+--         print(i, v.name, v.garage)
+--     end
+-- end)
