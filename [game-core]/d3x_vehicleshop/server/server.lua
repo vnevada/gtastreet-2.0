@@ -20,7 +20,7 @@ end
 
 MySQL.ready(function()
 	Categories     = MySQL.Sync.fetchAll('SELECT * FROM vehicle_categories')
-	local vehicles = MySQL.Sync.fetchAll('SELECT * FROM vehicles')
+	local vehicles = MySQL.Sync.fetchAll('SELECT * FROM vehicles WHERE enabled = 1')
 
 	for i=1, #vehicles, 1 do
 		local vehicle = vehicles[i]
@@ -32,6 +32,9 @@ MySQL.ready(function()
 			end
 		end
 
+		-- ✅ Gắn stock (nếu thiếu thì mặc định là 0)
+		vehicle.stock = tonumber(vehicle.stock) or 0
+
 		table.insert(Vehicles, vehicle)
 	end
 
@@ -41,7 +44,7 @@ MySQL.ready(function()
 end)
 
 function GetRandomVehicles(amount)
-	local vehicles = MySQL.Sync.fetchAll('SELECT * FROM vehicles')
+	local vehicles = MySQL.Sync.fetchAll('SELECT * FROM vehicles WHERE enabled = 1')
 	local randomVehicles = {}
 
 	math.randomseed(os.time())
@@ -49,7 +52,6 @@ function GetRandomVehicles(amount)
 		local index = math.random(1, #vehicles)
 		local vehicle = vehicles[index]
 
-		-- Gắn category label nếu có
 		for j=1, #Categories do
 			if Categories[j].name == vehicle.category then
 				vehicle.categoryLabel = Categories[j].label
@@ -57,11 +59,15 @@ function GetRandomVehicles(amount)
 			end
 		end
 
+		-- ✅ Gắn stock nếu có
+		vehicle.stock = tonumber(vehicle.stock) or 0
+
 		table.insert(randomVehicles, vehicle)
 	end
 
 	return randomVehicles
 end
+
 
 
 function MapToRGBColour(colour)
@@ -93,63 +99,87 @@ function GetSQLId(xPlayer)
     return pData[1].id
 end
 
-ESX.RegisterServerCallback('d3x_vehicleshop:buyVehicle', function(src, cb, vehicleName, color, price)
+ESX.RegisterServerCallback('d3x_vehicleshop:buyVehicle', function(src, cb, vehicleModel, color, price)
 	local xPlayer = ESX.GetPlayerFromId(src)
 
-	if xPlayer.getMoney() < price then
-		cb({ success = false, message = 'Không đủ tiền để mua xe!' })
-		return
-	end
+	print("[DEBUG] Người chơi:", xPlayer.getName(), "| Mua model:", vehicleModel)
 
-	local chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-    local length = 8
-    local randomString = ''
+	MySQL.Async.fetchScalar('SELECT stock FROM vehicles WHERE model = @model', {
+		['@model'] = vehicleModel
+	}, function(stock)
+		stock = tonumber(stock) or 0
+		print("[DEBUG] Stock hiện tại:", stock)
 
-    charTable = {}
-    for c in chars:gmatch"." do
-        table.insert(charTable, c)
-    end
+		if stock <= 0 then
+			cb({ success = false, message = 'Xe này đã hết hàng!' })
+			return
+		end
 
-    for i = 1, length do
-        randomString = randomString .. charTable[math.random(1, #charTable)]
-    end
+		if xPlayer.getMoney() < price then
+			cb({ success = false, message = 'Không đủ tiền để mua xe!' })
+			return
+		end
 
-	local color = string.gsub(color, 'rgb', '')
-	color = string.gsub(color, '%(', '')
-	color = string.gsub(color, '%)', '')
+		local chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+		local length = 8
+		local randomString = ''
+		local charTable = {}
+		for c in chars:gmatch"." do table.insert(charTable, c) end
+		for i = 1, length do randomString = randomString .. charTable[math.random(1, #charTable)] end
 
-	color = MapToRGBColour(color)
-	color = {r = color.r, g = color.g, b = color.b}
+		color = string.gsub(color, 'rgb', ''):gsub('%(', ''):gsub('%)', '')
+		color = MapToRGBColour(color)
+		color = {r = color.r, g = color.g, b = color.b}
 
-    local vehicleHealth = {
-        ['engine'] = 1000.0,
-        ['body'] = 1000.0,
-        ['tank'] = 1000.0,
-    }
+		local coords = {
+			posX = -58.255501,
+			posY = -1108.519653,
+			posZ = 26.435665,
+			heading = 72.101615905762,
+		}
+		local vehicleHealth = {
+			engine = 1000.0,
+			body = 1000.0,
+			tank = 1000.0,
+		}
 
-	local coords = {
-		posX 	= -58.255501,
-		posY 	= -1108.519653,
-		posZ 	= 26.435665,
-		heading = 72.101615905762,
-	}
+		MySQL.insert.await('INSERT INTO vehicle_core (identifier, name, type, plate, status, colour, coords, health) VALUES\n\
+			(@identifier, @name, @type, @plate, 0, @colour, @coords, @health)', {
+			['@identifier'] = GetSQLId(xPlayer),
+			['@name'] = vehicleModel,
+			['@type'] = 'personal',
+			['@plate'] = randomString,
+			['@colour'] = json.encode(color),
+			['@coords'] = json.encode(coords),
+			['@health'] = json.encode(vehicleHealth)
+		})
 
-	local content = ('**%s** đã mua phương tiện **%s** (Plate: **%s**) với giá **$%s**.'):format(xPlayer.getName(), vehicleName, randomString, format_int(price))
-	TriggerEvent('AdminLog:server:DealershipLog', 16106026, 'Mua phương tiện', content)
+		xPlayer.removeMoney(price)
 
-    MySQL.insert.await('INSERT INTO vehicle_core (identifier, name, type, plate, status, colour, coords, health) VALUES\n\
-                                                 (@identifier, @name, @type, @plate, 0, @colour, @coords, @health)', {
-        ['@identifier'] = GetSQLId(xPlayer),
-        ['@name'] = vehicleName,
-        ['@type'] = 'personal',
-        ['@plate'] = randomString,
-        ['@colour'] = json.encode(color),
-        ['@coords'] = json.encode(coords),
-        ['@health'] = json.encode(vehicleHealth)
-    })
+		MySQL.Async.execute('UPDATE vehicles SET stock = stock - 1 WHERE model = @model', {
+			['@model'] = vehicleModel
+		}, function()
+			-- ✅ Cập nhật lại Vehicles để khi sendVehicles gửi thì đúng stock mới
+			local vehicles = MySQL.Sync.fetchAll('SELECT * FROM vehicles WHERE enabled = 1')
+			Vehicles = {} -- clear
+			for i=1, #vehicles, 1 do
+				local vehicle = vehicles[i]
+				for j=1, #Categories, 1 do
+					if Categories[j].name == vehicle.category then
+						vehicle.categoryLabel = Categories[j].label
+						break
+					end
+				end
+				vehicle.stock = tonumber(vehicle.stock) or 0
+				table.insert(Vehicles, vehicle)
+			end
+		end)
 
-	cb({ success = true, plate = randomString })
+		cb({ success = true, plate = randomString })
+	end)
 end)
+
+
 
 
 ESX.RegisterServerCallback('d3x_vehicleshop:getRandomVehicles', function(source, cb)
@@ -167,6 +197,15 @@ AddEventHandler('vehicleshop:server:removevehicle', function (plate)
 		end
 	end
 end)
+
+RegisterServerEvent("d3x_vehicleshop:RequestVehicleData")
+AddEventHandler("d3x_vehicleshop:RequestVehicleData", function()
+    local src = source
+    MySQL.Async.fetchAll("SELECT * FROM vehicles", {}, function(result)
+        TriggerClientEvent("d3x_vehicleshop:ShowVehicleShop", src, result)
+    end)
+end)
+
 
 RegisterServerEvent('d3x_vehicleshop:setVehicleOwnedPlayerId')
 AddEventHandler('d3x_vehicleshop:setVehicleOwnedPlayerId', function (playerId, vehicleProps)
@@ -202,8 +241,21 @@ ESX.RegisterServerCallback('d3x_vehicleshop:getCategories', function (source, cb
 end)
 
 ESX.RegisterServerCallback('d3x_vehicleshop:getVehicles', function (source, cb)
-	cb(Vehicles)
+	local vehicles = MySQL.Sync.fetchAll('SELECT * FROM vehicles WHERE enabled = 1')
+	for i=1, #vehicles, 1 do
+		local vehicle = vehicles[i]
+		for j=1, #Categories, 1 do
+			if Categories[j].name == vehicle.category then
+				vehicle.categoryLabel = Categories[j].label
+				break
+			end
+		end
+		vehicle.stock = tonumber(vehicle.stock) or 0
+	end
+
+	cb(vehicles)
 end)
+
 
 ESX.RegisterServerCallback('d3x_vehicleshop:getPlayerInventory', function (source, cb)
 	local xPlayer = ESX.GetPlayerFromId(source)
@@ -319,6 +371,61 @@ Citizen.CreateThread(function()
     end
 end)
 
+RegisterServerEvent("d3x_vehicleshop:updateStockBatch")
+AddEventHandler("d3x_vehicleshop:updateStockBatch", function(updates)
+    if type(updates) ~= "table" then return end
+
+    for _, v in ipairs(updates) do
+        if v.model and tonumber(v.stock) then
+            MySQL.Async.execute('UPDATE vehicles SET stock = @stock WHERE model = @model', {
+                ['@model'] = v.model,
+                ['@stock'] = tonumber(v.stock)
+            }, function(rowsChanged)
+                if rowsChanged > 0 then
+                    print(('[VEHICLESHOP] Stock updated: %s → %d'):format(v.model, v.stock))
+                end
+            end)
+        end
+    end
+end)
+
+RegisterNetEvent("d3x_vehicleshop:updateSellList")
+AddEventHandler("d3x_vehicleshop:updateSellList", function(model, enabled, price)
+    if type(model) == "string" and type(enabled) == "boolean" then
+        MySQL.Async.execute('UPDATE vehicles SET enabled = @enabled, price = @price WHERE model = @model', {
+            ['@enabled'] = enabled and 1 or 0,
+            ['@price'] = tonumber(price) or 0,
+            ['@model'] = model
+        }, function(rowsChanged)
+            if rowsChanged > 0 then
+                print(('[VEHICLESHOP] Bán xe cập nhật: %s → %s, giá: %s$'):format(model, enabled and "BÁN" or "KHÔNG", price))
+            end
+        end)
+    end
+end)
+
+
+
+RegisterCommand("adminsellcars", function(source)
+    if source ~= 0 then -- Nếu không phải console
+        local xPlayer = ESX.GetPlayerFromId(source)
+        if not xPlayer or xPlayer.getGroup() ~= "admin" then
+            TriggerClientEvent("chat:addMessage", source, {
+                color = {255, 0, 0},
+                multiline = true,
+                args = {"System", "Bạn không có quyền sử dụng lệnh này!"}
+            })
+            return
+        end
+    end
+
+    MySQL.Async.fetchAll("SELECT model, name, enabled, price FROM vehicles", {}, function(result)
+        TriggerClientEvent("showSellManagerUI", source, result)
+    end)
+end)
+
+
+
 RegisterCommand("forcerandomvehicles", function(source, args, rawCommand)
     -- Nếu từ trong game, kiểm tra quyền admin (nếu có)
     if source ~= 0 then
@@ -341,3 +448,4 @@ RegisterCommand("forcerandomvehicles", function(source, args, rawCommand)
 
     print("[ADMIN] Danh sách xe đã được random và gửi cho client.")
 end, false)
+

@@ -29,16 +29,16 @@ AddEventHandler('evy_arm:check_sv', function(position)
             end
 
             if sessions[i].place1 ~= 0 and sessions[i].place2 ~= 0 and not sessions[i].started then
+                sessions[i].grade = 0.5 -- ✅ Reset lại điểm grade
+                sessions[i].started = true -- ✅ Đánh dấu bắt đầu game
                 TriggerClientEvent('evy_arm:start_cl', sessions[i].place1)
                 TriggerClientEvent('evy_arm:start_cl', sessions[i].place2)
                 break
             end
-
         end
     end
-    
-
 end)
+
 
 
 RegisterNetEvent('evy_arm:updategrade_sv')

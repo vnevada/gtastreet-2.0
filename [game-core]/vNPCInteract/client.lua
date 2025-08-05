@@ -108,7 +108,8 @@ local npcList = {
         subtitle  = "Nếu bạn đã có một khoản tài chính ổn định, hãy cân nhắc sở hữu phương tiện cá nhân. Tại showroom, bạn có thể chọn các dòng xe phù hợp với nhu cầu và ngân sách. Đừng quên đăng ký biển số và mua bảo hiểm để tránh rắc rối về sau.",
         soundUrl  = "https://audio.jukehost.co.uk/DxVqhVPtPvbdoJG9ctd8e2B3eCOWQ6dx",
         offsetX   = 0.2,
-        subtitleSpeed = 15
+        subtitleSpeed = 15,
+        action    = "open_vehicle_shop"
     },
     {
         model     = "s_m_m_security_01",
@@ -346,10 +347,6 @@ CreateThread(function()
                         hold   = duration
                     })
 
-                    if npc.action and npcActions[npc.action] then
-                        npcActions[npc.action]() -- gọi hàm tương ứng đã đăng ký
-                    end
-
                     -- Thread con để reset sau khi xong
                     CreateThread(function()
                         Wait(duration)
@@ -357,14 +354,22 @@ CreateThread(function()
                         ClearFacialIdleAnimOverride(npc.ped)
                         SendNUIMessage({ action = "hideSubtitle" })
                         npc.isTalking = false  -- Cho phép tương tác lại
-                    end)
 
-                    -- exports.vTutorial:StartTutorial()
+                        
+                        if npc.action and npcActions[npc.action] then
+                            npcActions[npc.action]() -- gọi hàm tương ứng đã đăng ký
+                        end
+                    end)
                 end
             end
         end
         Wait(Sleep)
     end
+end)
+
+RegisterNpcAction("open_vehicle_shop", function()
+    -- Gửi lệnh đến server mở UI
+    TriggerServerEvent("d3x_vehicleshop:RequestVehicleData")
 end)
 
 exports("RegisterNpcAction", RegisterNpcAction)

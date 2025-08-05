@@ -15,7 +15,7 @@ server_scripts {
 	'locales/fr.lua',
 	'locales/es.lua',
 	'config.lua',
-	'server/main.lua'
+	'server/server.lua'
 }
 
 client_scripts {
@@ -26,7 +26,7 @@ client_scripts {
 	'locales/es.lua',
 	'config.lua',
 	'client/utils.lua',
-	'client/main.lua'
+	'client/client.lua'
 }
 
 ui_page "HTML/ui.html"
