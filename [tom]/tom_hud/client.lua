@@ -67,20 +67,37 @@ CreateThread(function()
 end)
 
 CreateThread(function()
+    Wait(2000) -- chờ player load vào game
+
+    -- ❗ Cài lại chỉ số stamina về thấp để có hiệu ứng mệt khi chạy
+    StatSetInt(`MP0_STAMINA`, 0, true)
+end)
+
+
+CreateThread(function()
     while true do
         Wait(500)
         local ped = PlayerPedId()
+
         if not DoesEntityExist(ped) then return end
 
         local coords = GetEntityCoords(ped)
         local heading = GetEntityHeading(ped)
         local health = IsPedDeadOrDying(ped, true) and 0 or (GetEntityHealth(ped) - 100)
         local armor = GetPedArmour(ped)
-        local oxy = math.floor((GetPlayerUnderwaterTimeRemaining(PlayerId()) / 10.0) * 100)
 
         local hunger = type(LocalPlayer.state.Hunger) == "number" and LocalPlayer.state.Hunger or 100
         local thirst = type(LocalPlayer.state.Thirst) == "number" and LocalPlayer.state.Thirst or 100
-        local stamina = math.floor(GetPlayerSprintStaminaRemaining(PlayerId()))
+
+        -- ✅ Hiển thị: oxy nếu bơi, stamina thật nếu trên bờ
+        local oxy = 0
+        if IsPedSwimmingUnderWater(ped) then
+            oxy = math.floor((GetPlayerUnderwaterTimeRemaining(PlayerId()) / 10.0) * 100)
+        else
+            oxy = 100 - math.floor(GetPlayerSprintStaminaRemaining(PlayerId()))
+        end
+
+        -- print("[DEBUG] STAMINA:", GetPlayerSprintStaminaRemaining(PlayerId()))
 
         local dir = heading < 45 or heading >= 315 and "N" or heading < 135 and "E" or heading < 225 and "S" or "W"
         local street = GetStreetNameFromHashKey(GetStreetNameAtCoord(coords.x, coords.y, coords.z))
@@ -92,7 +109,6 @@ CreateThread(function()
             thirst = thirst,
             oxy = oxy,
             direction = dir,
-            stamina = stamina,
             street = street
         }
 
@@ -102,6 +118,9 @@ CreateThread(function()
         end
     end
 end)
+
+
+
 
 CreateThread(function()
     while true do
@@ -117,26 +136,35 @@ CreateThread(function()
 end)
 
 
+local lastVeh = nil
+
 CreateThread(function()
     while true do
         Wait(250)
         local ped = PlayerPedId()
         local veh = GetVehiclePedIsIn(ped, false)
-        if veh ~= 0 then
-            local fuel = Entity(veh).state.fuel or 0.0
 
-            -- ✅ Luôn hiển thị radar nếu đang ngồi trong xe (dù là ghế phụ)
+        if veh ~= 0 then
             DisplayRadar(true)
 
-            -- ✅ Chỉ set engine nếu là tài xế
-            if GetPedInVehicleSeat(veh, -1) == ped and not IsElectricVehicle(veh) then
-                SetVehicleEngineOn(veh, fuel > 0.1, fuel <= 0.1, true)
+            -- Chỉ thực hiện khi vừa vào xe hoặc đổi xe
+            if veh ~= lastVeh then
+                lastVeh = veh
+                local fuel = Entity(veh).state.fuel or 0.0
+
+                if GetPedInVehicleSeat(veh, -1) == ped and not IsElectricVehicle(veh) then
+                    if fuel <= 0.1 then
+                        SetVehicleEngineOn(veh, false, true, true)
+                    end
+                end
             end
         else
             DisplayRadar(false)
+            lastVeh = nil
         end
     end
 end)
+
 
 
 CreateThread(function()

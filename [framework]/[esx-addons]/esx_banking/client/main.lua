@@ -4,6 +4,7 @@ local BANK = {
 
 local activeBlips, bankPoints, atmPoints, markerPoints = {}, {}, {}, {}
 local playerLoaded, uiActive, inMenu = false, false, false
+local bankAnchorId = nil
 
 --Functions
     -- General data collecting thread
@@ -74,20 +75,55 @@ local playerLoaded, uiActive, inMenu = false, false, false
     -- Handle text ui / Keypress
     function BANK:TextUi(state, atm)
         uiActive = state
+
+        -- Tắt UI/interaction -> gỡ anchor nếu có
         if not state then
-            return ESX.HideUI()
+            if bankAnchorId then
+                exports['tom_interaction']:RemoveEAnchor(bankAnchorId)
+                bankAnchorId = nil
+            end
+            return
         end
-        ESX.TextUI(TranslateCap('press_e_banking'))
-        CreateThread(function()
-            while uiActive do
-                if IsControlJustReleased(0, 38) then
+
+        -- Xác định toạ độ nơi đang đứng gần (Bank vs ATM)
+        local pos = nil
+        if atm then
+            -- đang gần ATM (atmPoints được Thread cập nhật sẵn)
+            if atmPoints and atmPoints[1] then pos = atmPoints[1] end
+        else
+            -- đang gần quầy ngân hàng
+            if bankPoints and bankPoints[1] then pos = bankPoints[1] end
+        end
+        if not pos then return end
+
+        -- Gỡ anchor cũ để tránh trùng
+        if bankAnchorId then
+            exports['tom_interaction']:RemoveEAnchor(bankAnchorId)
+            bankAnchorId = nil
+        end
+
+        -- Prompt hiển thị cạnh nút E
+        local promptText = atm and "Bấm E để truy cập ATM" or "Bấm E để truy cập ngân hàng"
+
+        -- Tạo anchor tại toạ độ (không dùng entity để tránh bị kính che LOS)
+        bankAnchorId = exports['tom_interaction']:AddEAnchorAtCoords(
+            pos,
+            "E",
+            {
+                offset         = vector3(0.0, 0.0, 0.9), -- E nổi lên ~1m
+                radius         = 2.0,                    -- khoảng cách bấm
+                maxVisibleDist = 15.0,                   -- khoảng cách nhìn thấy
+                requireLos     = false,                  -- tắt LOS để không bị kính chặn
+                prompt         = promptText,             -- ✅ prompt bạn muốn
+                callback       = function()
+                    -- Mở UI như cũ, sau đó tắt anchor
                     self:HandleUi(true, atm)
                     self:TextUi(false)
                 end
-                Wait(0)
-            end
-        end)
+            }
+        )
     end
+
 
     -- Create Blips
     function BANK:CreateBlips()

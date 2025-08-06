@@ -411,40 +411,64 @@ Citizen.CreateThread(function()
     end
 end)
 
-Citizen.CreateThread(function()
-    while true do
-        local Sleep = 10000
-        local playerCoords = GetEntityCoords(PlayerPedId())
-        for i, data in pairs(HospitalPoint) do
-            local dist =  #(playerCoords - data.coords)
-            if not LocalPlayer.state.isDead then
-                if dist < 5 then
-                    Sleep = 5
-                    Draw3DText(data.coords, '[Hospital]~n~~w~Bam phim ~y~E~w~ de cham soc dac biet')
-                    if IsControlPressed(0, 38) then
-                        local alert = lib.alertDialog({
-                            header = 'Bạn có muốn chăm sóc đặc biệt?',
-                            content = ('Nhân vật của bạn sẽ được chăm sóc đặc biệt và điều trị nếu bạn bị thương.\n\nThao tác này sẽ thay thế các bác sĩ điều trì bạn và bạn sẽ phải trả phí đắt hơn để thực hiện chức năng này.\n\nChi phí sử dụng lệnh này là: $%s\n\nMức độ phục hồi: Full Health'):format(PlayerHospital.price),
-                            centered = true,
-                            cancel = true,
-                            labels = {
-                                confirm = 'Đồng ý',
-                                cancel = 'Hủy bỏ'
-                            }
-                        })
-                        if alert == 'confirm' then
-                            SetPlayerToHospital(data.id)
-                            Sleep = 3000
-                        end
-                    end
-                end
+-- ====== Hospital interaction via tom_interaction ======
+local HospitalAnchors = {}
 
-                if dist > 5 and dist < 15 then
-                    Sleep = 5
-                    DrawMarker(2, data.coords, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.5, 0.5, 0.5, 230, 163, 163, 255, false, false, 2, true, false, false, false)
+local function createHospitalAnchors()
+    -- Xoá cũ (nếu có) trước khi tạo mới
+    for _, id in pairs(HospitalAnchors) do
+        exports['tom_interaction']:RemoveEAnchor(id)
+    end
+    HospitalAnchors = {}
+
+    if not GetResourceState('tom_interaction'):find("start") then
+        print("^1[Hospital]^7 tom_interaction chưa chạy.")
+        return
+    end
+
+    for i, data in pairs(HospitalPoint) do
+        local coords = data.coords -- vector3
+        local id = exports['tom_interaction']:AddEAnchorAtCoords(coords, "E", {
+            offset         = vector3(0.0, 0.0, 0.95),          -- nâng E lên chút cho dễ thấy
+            radius         = 2.0,                              -- bán kính bấm E
+            maxVisibleDist = 12.0,                             -- khoảng cách nhìn thấy E
+            requireLos     = true,                             -- cần line-of-sight
+            prompt         = "[Hospital] Nhấn [E] để chăm sóc đặc biệt", -- chữ dưới nút E (UI của bạn)
+            callback       = function()
+                -- Chặn khi đang chết
+                if LocalPlayer.state.isDead then return end
+
+                local price = (PlayerHospital and PlayerHospital.price) or 0
+                local alert = lib.alertDialog({
+                    header   = 'Bạn có muốn chăm sóc đặc biệt?',
+                    content  = ('Nhân vật của bạn sẽ được chăm sóc đặc biệt và điều trị.\n\n' ..
+                                'Thao tác này thay thế bác sĩ điều trị và sẽ tốn phí cao hơn.\n\n' ..
+                                'Chi phí: $%s\nMức độ phục hồi: Full Health'):format(tostring(price)),
+                    centered = true,
+                    cancel   = true,
+                    labels   = { confirm = 'Đồng ý', cancel = 'Hủy bỏ' }
+                })
+                if alert == 'confirm' then
+                    SetPlayerToHospital(data.id)
                 end
             end
-        end
-        Citizen.Wait(Sleep)
+        })
+
+        HospitalAnchors[i] = id
+    end
+end
+
+-- Tạo anchors khi resource sẵn sàng
+CreateThread(function()
+    -- tuỳ bạn có cần chờ framework init hay không
+    Wait(500)
+    createHospitalAnchors()
+end)
+
+-- (Tuỳ chọn) Nếu muốn dọn anchors khi resource stop
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    for _, id in pairs(HospitalAnchors) do
+        exports['tom_interaction']:RemoveEAnchor(id)
     end
 end)

@@ -349,65 +349,102 @@ function Draw3DText(coords, text)
     ClearDrawOrigin()
 end
 
-Citizen.CreateThread(function()
-    while true do
-        local Sleep = 10000
-        local IsLoaded = ESX.IsPlayerLoaded()
-		if IsLoaded then
-            Sleep = 5000
-            if json.encode(BusinessData) == '[]' then
-                TriggerServerEvent('Business:server:UpdateData', GetPlayerServerId(PlayerId()))
-            else
-                if not LocalPlayer.state.isRansack then
-                    for i=1, #BusinessData, 1 do
-                        local playerPed = PlayerPedId()
-                        local coords = GetEntityCoords(playerPed)
+-- ========= Business anchors via tom_interaction =========
 
-                        local data = json.decode(BusinessData[i].data)
-                        if data[1].buyPoint ~= 0 then
-                            local BuyCoords = vector3(data[1].buyPoint.x, data[1].buyPoint.y, data[1].buyPoint.z)
-                            local distance = #(coords - BuyCoords)
-                            
-                            if distance < 50 then
-                                Sleep = 2
-                                if distance < 10 then
-                                    Sleep = 2
-                                    local category = BusinessData[i].category
-                                    if category == 'clothing' then
-                                        Draw3DText(BuyCoords, ('%s~n~/buyclothes - [E]'):format(BusinessData[i].name))
-                                        if distance < 5 then
-                                            if IsControlPressed(0, 38) then exports['clothing-store']:OpenClothingStore() end
-                                        end
-                                    elseif category == 'barbershop' then
-                                        Draw3DText(BuyCoords, ('%s~n~/barbershop - [E]'):format(BusinessData[i].name))
-                                        if distance < 5 then
-                                            if IsControlPressed(0, 38) then exports['barbershop']:OpenBarbershop() end
-                                        end
-                                    elseif category == 'tattooshop' then
-                                        Draw3DText(BuyCoords, ('%s~n~/tattooshop - [E]'):format(BusinessData[i].name))
-                                        if distance < 5 then
-                                            if IsControlPressed(0, 38) then exports['tattooshop']:OpenTattooShop() end
-                                        end
-                                    elseif category == 'mart' then
-                                        Draw3DText(BuyCoords, ('%s~n~/buy - [E]'):format(BusinessData[i].name))
-                                        if distance < 5 then
-                                            if IsControlPressed(0, 38) then exports['buyPoint']:OpenMartStore(BusinessData[i].id) end
-                                        end
-                                    end
-                                else
-                                    DrawMarker(1, BuyCoords-vector3(0.0,0.0,1.0), 0, 0, 0, 0.0, 0, 0, 1.0, 1.0, 1.0, 66, 135, 245, 120, false, true, 2, false, nil, nil, false)
-                                end 
-                            end
+local businessAnchors = {}   -- [businessId] = anchorId
 
-                            
+local function removeAllBusinessAnchors()
+    for k, id in pairs(businessAnchors) do
+        if id then
+            exports['tom_interaction']:RemoveEAnchor(id)
+            businessAnchors[k] = nil
+        end
+    end
+end
+
+local function promptByCategory(name, category)
+    if category == 'clothing'   then return ('%s\nBấm E để mua quần áo'):format(name) end
+    if category == 'barbershop' then return ('%s\nBấm E để cắt tóc'):format(name) end
+    if category == 'tattooshop' then return ('%s\nBấm E để xăm hình'):format(name) end
+    if category == 'mart'       then return ('%s\nBấm E để mua hàng'):format(name) end
+    return ('%s\nBấm E để tương tác'):format(name)
+end
+
+local function openByCategory(biz)
+    local cat = biz.category
+    if cat == 'clothing'   then exports['clothing-store']:OpenClothingStore()
+    elseif cat == 'barbershop' then exports['barbershop']:OpenBarbershop()
+    elseif cat == 'tattooshop' then exports['tattooshop']:OpenTattooShop()
+    elseif cat == 'mart'       then exports['buyPoint']:OpenMartStore(biz.id)
+    end
+end
+
+local function ensureBusinessAnchors()
+    if not BusinessData or json.encode(BusinessData) == '[]' then
+        TriggerServerEvent('Business:server:UpdateData', GetPlayerServerId(PlayerId()))
+        return
+    end
+    if LocalPlayer.state.isRansack then
+        removeAllBusinessAnchors()
+        return
+    end
+
+    for i = 1, #BusinessData do
+        local biz   = BusinessData[i]
+        local data  = json.decode(biz.data)
+        local bp    = data[1] and data[1].buyPoint or 0
+        if bp ~= 0 then
+            local id   = biz.id
+            if not businessAnchors[id] then
+                local pos = vector3(bp.x, bp.y, bp.z)
+                local prompt = promptByCategory(biz.name or 'Cửa hàng', biz.category)
+
+                businessAnchors[id] = exports['tom_interaction']:AddEAnchorAtCoords(
+                    pos,
+                    "E",
+                    {
+                        offset         = vector3(0.0, 0.0, 0.2),
+                        radius         = 2.5,          -- khoảng cách bấm
+                        maxVisibleDist = 15.0,         -- xa hơn thì ẩn
+                        requireLos     = true,        -- tránh bị vật cản/kính
+                        prompt         = prompt,
+                        callback       = function()
+                            openByCategory(biz)
                         end
-                    end
-                end
+                    }
+                )
             end
         end
-        Wait(Sleep)
+    end
+end
+
+-- Luồng gọn: chỉ đảm bảo anchors tồn tại / làm mới dữ liệu
+CreateThread(function()
+    while true do
+        local sleep = 1500
+        if ESX.IsPlayerLoaded() then
+            ensureBusinessAnchors()
+            sleep = 5000
+        else
+            removeAllBusinessAnchors()
+        end
+        Wait(sleep)
     end
 end)
+
+-- Khi resource dừng → dọn dẹp
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    removeAllBusinessAnchors()
+end)
+
+-- Nếu bạn có sự kiện cập nhật BusinessData từ server, rebuild lại anchors:
+RegisterNetEvent('Business:client:SetData', function(newData)
+    BusinessData = newData
+    removeAllBusinessAnchors()
+    ensureBusinessAnchors()
+end)
+
 
 local OutfitCoords = {
     {coords = vector3(-1381.745, -626.022, 30.248)},

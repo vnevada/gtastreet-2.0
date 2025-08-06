@@ -39,13 +39,14 @@ Config.Classify = {
     GarbageRate = 1.5, -- Tất là (gram của Trashbag/GarbageRate) > sẽ được số gram của Recycling/Organic/Inorganic
                        -- Example: 750g Trashbag/1.5 > 500g (Recycling or Organic or Inorganic)
     Coords          = vec3(-588.580, -1637.107, 19.933),
-    CoordsInside    = vec3(-597.706, -1607.127, 27.010),
+    CoordsInside    = vec3(-600.71, -1599.46, 30.41),
     CoordsOutside   = vec3(-600.954, -1586.196, 26.751),
 }
 
 Config.PartyBonus = {
-    { partyCount = 3, rate = 1.7 }, -- 3 người/1 Party sẽ được hưởng 1.5%
-    { partyCount = 4, rate = 2.3 }
+    { partyCount = 2, rate = 1.05 }, -- +5% khi có 2 người
+    { partyCount = 3, rate = 1.10 }, -- +10% khi có 3 người
+    { partyCount = 4, rate = 1.15 }  -- +15% khi có 4 người
 }
 
 Config.Disposal = {
@@ -61,29 +62,23 @@ Config.Disposal = {
             RGB    = {255, 255, 255},
             Coords = vector3(1276.346, -1990.365, 43.526),
             ProgressTime = 15000,
-            Price  = 0.3*2, -- $0.1/1gram rác
-            -- (0.1 * 1000) * 10 - Công thức: (Price * 1000gram) * 10kg
-            -- > 10kg == 1000
+            Price  = 0.069, -- giảm 50% (690$ / 10kg)
             Random = { Min = 0, Max = 10 },
         },
         ['Organic'] = {
-            Text   = '~g~Organic Disposal~w~~n~Bam phim ~g~[E]~w~ de tien hanh xu ly',
+            Text   = '~o~Organic Disposal~w~~n~Bam phim ~g~[E]~w~ de tien hanh xu ly',
             RGB    = {255, 255, 255},
             Coords = vector3(995.845, -2533.563, 28.300),
             ProgressTime = 15000,
-            Price  = 0.4*3, -- $0.1/1gram rác
-            -- (0.1 * 1000) * 10 - Công thức: (Price * 1000gram) * 10kg
-            -- > 10kg == 1000
+            Price  = 0.086, -- 860$ / 10kg
             Random = { Min = 11, Max = 18 },
         },
         ['Inorganic'] = {
-            Text   = '~g~Inorganic Disposal~w~~n~Bam phim ~g~[E]~w~ de tien hanh xu ly',
+            Text   = '~b~Inorganic Disposal~w~~n~Bam phim ~g~[E]~w~ de tien hanh xu ly',
             RGB    = {255, 255, 255},
             Coords = vector3(729.827, -1291.548, 26.284),
             ProgressTime = 15000,
-            Price  = 0.1*2, -- $0.1/1gram rác
-            -- (0.1 * 1000) * 10 - Công thức: (Price * 1000gram) * 10kg
-            -- > 10kg == 1000
+            Price  = 0.103, -- 1030$ / 10kg
             Random = { Min = 19, Max = 30 },
         }
     }

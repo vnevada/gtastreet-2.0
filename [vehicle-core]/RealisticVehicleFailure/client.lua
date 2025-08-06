@@ -191,63 +191,115 @@ Citizen.CreateThread(function()
 	end
 end)
 
-Citizen.CreateThread(function()
-	while true do
-		local Sleep = 10000
-		for _, item in pairs(repairCfg.mechanics) do
-			Sleep = 3
-			local coords = vector3(item.x, item.y, item.z)
-			local distance = #(coords - GetEntityCoords(PlayerPedId()))
-			if distance <= 10 then
-				-- if serverHour then
-					-- if serverHour > 0 and serverHour < 18 then
-						Draw3DText(coords, '~w~Bấm phím ~g~[E]~w~ để sửa xe~n~~g~$50~w~/1 lần sửa chữa')
-						if IsControlPressed(1, 38) then
-							TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'citizen')
-							Wait(1000)
-						end
-					end
-				-- else
-					-- serverHour = lib.callback.await('RealisticVehicleFailure:client:GetTime')
-				-- end
-			-- end
-		end
+-- ========== REPAIR USING tom_interaction ==========
 
-		if LocalPlayer.state.factionCategory == 'police' then
-			Sleep = 3
-			local coords = {
-				vector3(447.235, -975.876, 30.661),
-				-- vector3(446.864, -985.005, 43.691)
-			}
-			for i = 1, #coords do
-				local distance = #(coords[i] - GetEntityCoords(PlayerPedId()))
-				if distance <= 5 then
-					Draw3DText(coords[i], '~w~Bấm phím ~g~[E]~w~ để sửa xe~n~~g~$50~w~/1 lần sửa chữa')
-					if IsControlPressed(1, 38) then
-						TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'faction')
-						Wait(1000)
-					end
-				end
-			end
-		elseif  LocalPlayer.state.factionCategory == 'medic' then
-			Sleep = 3
-			local coords = {
-				vector3(249.074, -1403.470, 30.587),
-			}
-			for i = 1, #coords do
-				local distance = #(coords[i] - GetEntityCoords(PlayerPedId()))
-				if distance <= 5 then
-					Draw3DText(coords[i], '~w~Bấm phím ~g~[E]~w~ để sửa xe~n~~g~$50~w~/1 lần sửa chữa')
-					if IsControlPressed(1, 38) then
-						TriggerEvent('RealisticVehicleFailure:client:StartRepair', 'faction')
-						Wait(1000)
-					end
-				end
-			end
-		end
-		Citizen.Wait(Sleep)
-	end
+local repairAnchorsCitizen = {}
+local repairAnchorsPolice  = {}
+local repairAnchorsMedic   = {}
+
+local function removeAnchorList(list)
+    for i = 1, #list do
+        if list[i] then
+            exports['tom_interaction']:RemoveEAnchor(list[i])
+            list[i] = nil
+        end
+    end
+end
+
+local function createRepairAnchorAtCoords(coords, prompt, kind)
+    -- kind: 'citizen' hoặc 'faction'
+    local id = exports['tom_interaction']:AddEAnchorAtCoords(
+        coords,
+        "E",
+        {
+            offset         = vector3(0.0, 0.0, 0.5),
+            radius         = 2.0,
+            maxVisibleDist = 15.0,
+            requireLos     = true,
+            prompt         = prompt,
+            callback       = function()
+                -- chạy đúng logic cũ
+                TriggerEvent('RealisticVehicleFailure:client:StartRepair', kind)
+            end
+        }
+    )
+    return id
+end
+
+-- Citizen repair anchors (repairCfg.mechanics)
+local function buildCitizenRepairAnchors()
+    removeAnchorList(repairAnchorsCitizen)
+    if not repairCfg or not repairCfg.mechanics then return end
+    local prompt = "Bấm E để sửa xe ($50/lần sửa chữa)"
+    for _, item in pairs(repairCfg.mechanics) do
+        local coords = vector3(item.x, item.y, item.z)
+        local id = createRepairAnchorAtCoords(coords, prompt, 'citizen')
+        repairAnchorsCitizen[#repairAnchorsCitizen + 1] = id
+    end
+end
+
+-- Police anchors
+local policeCoords = {
+    vector3(447.235, -975.876, 30.661),
+    -- vector3(446.864, -985.005, 43.691)
+}
+local function buildPoliceRepairAnchors()
+    removeAnchorList(repairAnchorsPolice)
+    local prompt = "Bấm E để sửa xe ($50/lần sửa chữa)"
+    for i = 1, #policeCoords do
+        local id = createRepairAnchorAtCoords(policeCoords[i], prompt, 'faction')
+        repairAnchorsPolice[#repairAnchorsPolice + 1] = id
+    end
+end
+
+-- Medic anchors
+local medicCoords = {
+    vector3(249.074, -1403.470, 30.587),
+}
+local function buildMedicRepairAnchors()
+    removeAnchorList(repairAnchorsMedic)
+    local prompt = "Bấm E để sửa xe ($50/lần sửa chữa)"
+    for i = 1, #medicCoords do
+        local id = createRepairAnchorAtCoords(medicCoords[i], prompt, 'faction')
+        repairAnchorsMedic[#repairAnchorsMedic + 1] = id
+    end
+end
+
+-- Khởi tạo: tạo anchor cho dân, và theo dõi faction để tạo/huỷ anchor faction
+CreateThread(function()
+    Wait(500) -- chờ exports/NUI sẵn sàng
+
+    -- Citizen luôn có
+    buildCitizenRepairAnchors()
+
+    -- Theo dõi factionCategory để build anchors phù hợp
+    local lastFaction = nil
+    while true do
+        local fac = LocalPlayer.state.factionCategory
+        if fac ~= lastFaction then
+            -- dọn dẹp cũ
+            removeAnchorList(repairAnchorsPolice)
+            removeAnchorList(repairAnchorsMedic)
+
+            if fac == 'police' then
+                buildPoliceRepairAnchors()
+            elseif fac == 'medic' then
+                buildMedicRepairAnchors()
+            end
+            lastFaction = fac
+        end
+        Wait(1000)
+    end
 end)
+
+-- Dọn dẹp khi resource stop
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    removeAnchorList(repairAnchorsCitizen)
+    removeAnchorList(repairAnchorsPolice)
+    removeAnchorList(repairAnchorsMedic)
+end)
+
 
 RegisterNetEvent('RealisticVehicleFailure:client:StartRepair', function(type)
 	local playerId = GetPlayerServerId(PlayerId())

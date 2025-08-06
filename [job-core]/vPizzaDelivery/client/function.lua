@@ -68,34 +68,48 @@ Draw3DText = function(text, coords)
 end
 
 
+-- Lưu anchor theo entity để còn remove được khi cần
+local PizzaAnchors = {}
+
 JobInteraction = function(entity)
-    if Config.Interaction == 'is_interaction' then
-        exports["is_interaction"]:removeLocalEntity(entity, Config.NPC.Interaction)
-        exports["is_interaction"]:addInteractionLocalEntity(Config.NPC.Interaction, entity, {
-            hideSquare = false,
-            checkVisibility = true,
-            showInVehicle = false,
-            distance = 5.0,
-            offset = {
-                text = {x = 0.0, y = 0.0, z = 1.0},
-                target = {x = 0.0, y = 0.0, z = 0.0}
-            },
-            bone = nil,
-            options = {
-                {
-                    name = "PizzaDelivery_Interaction",
-                    label = "Pizza Delivery Menu",
-                    icon = 'fa-regular fa-circle-up',
-                    key = "E",
-                    duration = 500,
-                    onSelect = function()
-                        ShowMainMenu()
-                    end
-                },
-            }
-        })
+    if Config.Interaction ~= 'tom_interaction' then return end
+    if not entity or not DoesEntityExist(entity) then return end
+    if not GetResourceState('tom_interaction'):find("start") then
+        print("^1[JobInteraction]^7 tom_interaction chưa chạy.")
+        return
+    end
+
+    -- Nếu đã có anchor cũ cho entity này thì xoá trước
+    if PizzaAnchors[entity] then
+        exports['tom_interaction']:RemoveEAnchor(PizzaAnchors[entity])
+        PizzaAnchors[entity] = nil
+    end
+
+    -- Tạo E-anchor bám theo entity (NPC)
+    local id = exports['tom_interaction']:AddEAnchorAtEntity(entity, "E", {
+        offset         = vector3(0.0, 0.0, 1.0),   -- đẩy E lên đầu NPC
+        radius         = 2.0,                       -- bán kính bấm E
+        maxVisibleDist = 10.0,                      -- khoảng cách nhìn thấy E
+        requireLos     = true,                      -- có line-of-sight mới hiện
+        prompt         = "Pizza Delivery Menu",     -- chữ dưới nút E (tuỳ UI của bạn)
+        callback       = function()
+            -- Mở menu khi bấm E
+            ShowMainMenu()
+        end
+    })
+
+    PizzaAnchors[entity] = id
+end
+
+-- (Tuỳ chọn) Hàm dọn anchor khi entity bị xoá/không còn dùng
+RemoveJobInteraction = function(entity)
+    local id = PizzaAnchors[entity]
+    if id then
+        exports['tom_interaction']:RemoveEAnchor(id)
+        PizzaAnchors[entity] = nil
     end
 end
+
 
 AddEventHandler('JobInteract:client:Confirm', function(data)
     if data == Config.JobName then

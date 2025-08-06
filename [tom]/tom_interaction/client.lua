@@ -24,6 +24,23 @@ local function DrawText3D(coords, text, scale)
 end
 
 -- ========================= Anchors =========================
+local function HasClearLosToPoint(fromCoords, toCoords, ignoreEnt)
+    local ray = StartShapeTestRay(
+        fromCoords.x, fromCoords.y, fromCoords.z,
+        toCoords.x, toCoords.y, toCoords.z,
+        -1, -- hit tất cả
+        ignoreEnt or 0, -- bỏ qua entity này (thường là player)
+        7
+    )
+    local _, hit, hitPos = GetShapeTestResult(ray)
+    if hit == 0 then
+        return true -- không va chạm gì
+    end
+    local distHit = #(hitPos - fromCoords)
+    local distDst = #(toCoords - fromCoords)
+    return distHit >= (distDst - 0.05)
+end
+
 -- E bám cứng theo toạ độ hoặc entity. Không phụ thuộc zone show/hide.
 -- Mỗi anchor: { id, type='coords'|'entity', coords|entity, label, offset, radius, callback }
 local anchors = {}
@@ -45,7 +62,7 @@ function AddEAnchorAtCoords(coords, label, opts)
         offset    = (opts and opts.offset) or vector3(0.0, 0.0, 1.0),
         radius    = (opts and opts.radius) or 2.0,
         -- showAlways = (opts and opts.showAlways) or false, -- ❌ bỏ
-        maxVisibleDist = (opts and opts.maxVisibleDist) or 15.0, -- ✅ mới
+        maxVisibleDist = (opts and opts.maxVisibleDist) or 10.0, -- ✅ mới
         requireLos = (opts and opts.requireLos) or false,        -- (tuỳ chọn)
         callback  = (opts and opts.callback) or nil,
         prompt         = (opts and opts.prompt) or nil,
@@ -67,7 +84,7 @@ function AddEAnchorAtEntity(entity, label, opts)
         offset    = (opts and opts.offset) or vector3(0.0, 0.0, 1.0),
         radius    = (opts and opts.radius) or 2.0,
         -- showAlways = (opts and opts.showAlways) or false, -- ❌ bỏ
-        maxVisibleDist = (opts and opts.maxVisibleDist) or 15.0, -- ✅ mới
+        maxVisibleDist = (opts and opts.maxVisibleDist) or 10.0, -- ✅ mới
         requireLos = (opts and opts.requireLos) or false,
         callback  = (opts and opts.callback) or nil,
         prompt         = (opts and opts.prompt) or nil,
@@ -93,15 +110,23 @@ exports('RemoveEAnchor', RemoveEAnchor)
 -- ========================= Back-compat: InteractionPoints =========================
 -- Giữ export cũ, nhưng chuyển thành anchor để E bám đúng vị trí
 function AddInteractionPoint(coords, radius, text, callback)
-    AddEAnchorAtCoords(pt.coords, pt.text or "E", {
-        offset = vector3(0.0, 0.0, 1.0),
-        radius = pt.radius or 2.0,
-        -- showAlways = true,             -- ❌ bỏ
-        maxVisibleDist = pt.maxVisibleDist or 15.0, -- ✅ mới
-        callback = pt.callback
-    })
+    local a = {
+        id        = _newAnchorId(),
+        type      = 'coords',
+        coords    = coords,
+        label     = text or "E",
+        offset    = vector3(0.0, 0.0, 1.0),
+        radius    = radius or 2.0,
+        maxVisibleDist = 15.0,
+        requireLos = false,
+        callback  = callback,
+        prompt    = text or ""
+    }
+    table.insert(anchors, a)
+    return a.id
 end
 exports('AddInteractionPoint', AddInteractionPoint)
+
 
 -- Chuyển các Config.InteractionPoints thành anchor để auto hoạt động
 CreateThread(function()
@@ -215,7 +240,7 @@ CreateThread(function()
 
             local visible = false
             if onScreen then
-                local maxVisible = 5.0
+                local maxVisible = 3.0
                 visible = (distToPlayer <= maxVisible)
 
                 -- (tuỳ chọn) yêu cầu có line-of-sight để hiện

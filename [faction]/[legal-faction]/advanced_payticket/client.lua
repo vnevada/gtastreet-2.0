@@ -17,20 +17,49 @@ function Draw3DText(coords, text)
 end
 
 local coords = vector3(452.351, -977.250, 30.661)
+local ticketAnchorId = nil
 
-Citizen.CreateThread(function()
-	while true do
-		Wait(0)
-		local distance = #(coords - GetEntityCoords(PlayerPedId()))
-        if distance <= 5 then
-            Draw3DText(coords, '~w~Bam phim ~g~[E]~w~ de kiem tra Ticket')
-            if IsControlPressed(1, 38) then
-                CheckTicket('citizen')
-                Wait(1000)
+-- Hàm gọi khi nhấn E
+local function OpenTicketCheck()
+    CheckTicket('citizen')  -- giữ nguyên logic cũ
+end
+
+-- Tạo anchor E với prompt
+CreateThread(function()
+    Wait(500) -- đợi hệ thống sẵn sàng
+
+    -- Gỡ anchor cũ nếu có
+    if ticketAnchorId then
+        exports['tom_interaction']:RemoveEAnchor(ticketAnchorId)
+        ticketAnchorId = nil
+    end
+
+    -- Thêm anchor
+    ticketAnchorId = exports['tom_interaction']:AddEAnchorAtCoords(
+        coords,
+        "E",  -- ký hiệu trên nút
+        {
+            offset         = vector3(0.0, 0.0, 0.5),  -- E nổi 0.5m
+            radius         = 2.0,                     -- khoảng cách bấm
+            maxVisibleDist = 15.0,                    -- khoảng cách thấy E
+            requireLos     = true,                    -- cần nhìn thấy
+            prompt         = "Bấm E để kiểm tra Ticket", -- ✅ prompt
+            callback       = function()
+                OpenTicketCheck()
             end
-        end
-	end
+        }
+    )
 end)
+
+-- Xoá anchor khi resource stop
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    if ticketAnchorId then
+        exports['tom_interaction']:RemoveEAnchor(ticketAnchorId)
+        ticketAnchorId = nil
+    end
+end)
+
 
 function formatInt(amount)
 	local formatted = amount

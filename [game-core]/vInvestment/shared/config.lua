@@ -5,7 +5,7 @@ Config.Permission = false
 Config.Framework = 'esx' -- [[ Available: esx, standalone ]
 Config.Lib = 'ox_lib'    -- [[ Available: ox_lib, esx ]]
 Config.Inventory = 'ox_inventory' -- [[ Available: ox_inventory ]]
-Config.Interaction = 'is_interaction' -- [[ Available: is_interaction, 3dtext ]]
+Config.Interaction = 'tom_interaction' -- [[ Available: is_interaction, 3dtext ]]
 Config.TriggerSecurity = 'fiveguard'  -- [[ Available: none, fiveguard ]] *(Current only fiveguard)
 
 Config.InvestData = {

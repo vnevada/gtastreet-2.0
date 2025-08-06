@@ -80,10 +80,10 @@ function StartJob()
         if Data.Party.ID ~= '' then
             TriggerNetEvent('GarbageCollector:server:StartJobFromParty', Data.Party.ID, Data.IsVehicle.Plate)
             SetVehicleGarbageZone()
-            TriggerNetEvent('GarbageCollector:server:SendPartyMessage', Data.Party.ID, '~y~[Gợi ý]~s~ Hãy sử dụng ~y~/gcpoint~s~ nếu không thấy khu vực gom rác, ~y~/gcblip~s~ để reset Blip trên Map, ~y~/gcdebug~s~ để show Debug, ~y~/gcbag~s~ để loại bỏ rác trên tay.')
+            TriggerNetEvent('GarbageCollector:server:SendPartyMessage', Data.Party.ID, '~y~[Gợi ý]~s~ Hãy sử dụng ~y~/gcpoint~s~ để thấy khu vực gom rác, ~y~/gcblip~s~ để reset Blip trên Map, ~y~/gcdebug~s~ để show Debug, ~y~/gcbag~s~ để loại bỏ rác trên tay.')
         else
             TriggerNetEvent('GarbageCollector:server:GivePlayerKeys', Data.IsVehicle.Plate)
-            vlib:SendClientMessage(playerId, 255, 255, 255, '~y~[Gợi ý]~s~ Hãy sử dụng ~y~/gcpoint~s~ nếu không thấy khu vực gom rác, ~y~/gcblip~s~ để reset Blip trên Map, ~y~/gcdebug~s~ để show Debug, ~y~/gcbag~s~ để loại bỏ rác trên tay.')
+            vlib:SendClientMessage(playerId, 255, 255, 255, '~y~[Gợi ý]~s~ Hãy sử dụng ~y~/gcpoint~s~ để thấy khu vực gom rác, ~y~/gcblip~s~ để reset Blip trên Map, ~y~/gcdebug~s~ để show Debug, ~y~/gcbag~s~ để loại bỏ rác trên tay.')
         end
         results = true
     end)

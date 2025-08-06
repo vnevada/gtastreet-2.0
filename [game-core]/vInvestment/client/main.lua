@@ -3,47 +3,38 @@ local vlib = exports.core_function
 local Blips = {}
 
 Citizen.CreateThread(function()
-    if Config.Interaction == 'is_interaction' then
-        if Until.Function.HasResource(Config.Interaction) then
+    -- Dùng hệ thống E-anchor của tom_interaction
+    if Config.Interaction == 'tom_interaction' then
+        if GetResourceState('tom_interaction'):find("start") then
             for i, v in pairs(Config.InvestData) do
-                local iCoords = vec3(v.Coords.x, v.Coords.y, v.Coords.z)
-                exports[Config.Interaction]:addInteractionCoords('Investment', iCoords, {
-                    hideSquare = false,
-                    checkVisibility = false,
-                    showInVehicle = false,
-                    distance = 5.0,
-                    distanceText = 1.0,
-                    offset = {
-                        text = {x = 0.0, y = 0.0, z = 0.3},
-                        target = {x = 0.0, y = 0.0, z = 0.0}
-                    },
-                    options = {
-                        {
-                            name = "InvestMenu",
-                            label = "Đầu tư",
-                            icon = 'fa-solid fa-dollar',
-                            key = "E",
-                            duration = 1000,
-                            onSelect = function()
-                                if Config.Permission then
-                                    if exports.core_function:GetPlayerAdmin() < 5 then return exports.core_function:noAccess(5) end
-                                end
-                                InvestmentMenu()
+                local iCoords = vector3(v.Coords.x, v.Coords.y, v.Coords.z)
+                exports['tom_interaction']:AddEAnchorAtCoords(iCoords, "E", {
+                    offset         = vector3(0.0, 0.0, 0.6), -- cao E lên chút cho đẹp
+                    radius         = 2.0,                     -- bán kính để nhấn E
+                    maxVisibleDist = 12.0,                    -- khoảng cách thấy E
+                    prompt         = v.Name and ("Nhấn [E] để đầu tư - " .. v.Name) or "Nhấn [E] để đầu tư",
+                    callback       = function()
+                        if Config.Permission then
+                            if exports.core_function:GetPlayerAdmin() < 5 then
+                                return exports.core_function:noAccess(5)
                             end
-                        },
-                    },
+                        end
+                        InvestmentMenu()
+                    end
                 })
             end
         else
-            Until.Function.Debug('[WARNING] Không thể tìm thấy Resource is_interaction...', true)
+            Until.Function.Debug('[WARNING] Không thể tìm thấy resource tom_interaction...', true)
         end
+
+    -- Giữ chế độ 3dtext như cũ (không đụng chạm)
     elseif Config.Interaction == '3dtext' then
         while true do
             local Sleep = 10000
             local pCoords = GetEntityCoords(PlayerPedId())
-    
+
             for i, v in pairs(Config.InvestData) do
-                local iCoords = vec3(v.Coords.x, v.Coords.y, v.Coords.z)
+                local iCoords = vector3(v.Coords.x, v.Coords.y, v.Coords.z)
                 local distance = #(iCoords - pCoords)
                 if distance < 30 then
                     if distance < 5 then
@@ -52,15 +43,15 @@ Citizen.CreateThread(function()
                             InvestmentMenu()
                         end
                         Sleep = 3
-                    end 
+                    end
                     Sleep = 1000
                 end
             end
             Citizen.Wait(Sleep or 1000)
         end
     end
-    
 
+    -- Blips giữ nguyên
     for i, v in pairs(Config.InvestData) do
         Blips[i] = AddBlipForCoord(vector3(v.Coords.x, v.Coords.y, v.Coords.z))
         SetBlipSprite(Blips[i], v.Blips.Icon)
@@ -69,11 +60,12 @@ Citizen.CreateThread(function()
         SetBlipColour(Blips[i], v.Blips.Color)
         SetBlipAsShortRange(Blips[i], true)
         BeginTextCommandSetBlipName("STRING")
-        AddTextComponentString("Investment Services")
+        AddTextComponentString('<font face="Roboto">' .. 'Đầu Tư' .. '</font>')
         EndTextCommandSetBlipName(Blips[i])
     end
 
 end)
+
 
 Citizen.CreateThread(function()
     while true do

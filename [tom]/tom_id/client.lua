@@ -3,73 +3,81 @@ local cityhall = vector3(453.5, -982.5, 30.661) -- vị trí đăng ký giấy t
 local CityHallCoords = vector3(453.539, -982.549, 30.661)
 
 -- Vòng lặp kiểm tra người chơi ở gần City Hall để hiển thị thông báo đăng ký
-Citizen.CreateThread(function()
-    while true do
-        local sleep = 10000 -- mặc định ngủ 1 giây
-        local ped = PlayerPedId()
-        local coords = GetEntityCoords(ped)
-        local dist = #(coords - cityhall)
+local cityhallAnchorId = nil
+-- cityhall = vector3(x, y, z)  -- giả sử bạn đã có biến này
 
-        if dist < 10.0 then
-            sleep = 5 -- gần City Hall, check thường xuyên
+-- Hàm mở UI đăng ký giấy tờ (y như logic cũ)
+local function OpenCityhallLicenseUI()
+    local playerData = ESX.GetPlayerData()
+    local job       = (playerData.job and playerData.job.name) or "unknown"
+    local faction   = LocalPlayer.state.factionCategory or "unknown"
+    local firstname = playerData.firstName or ""
+    local lastname  = playerData.lastName or ""
+    local identifier= playerData.identifier or ""
 
-            if dist < 3.0 then
-                DrawText3D(cityhall.x, cityhall.y, cityhall.z + 0.5, "<font face='Roboto'>[~g~E~s~]Đăng ký giấy tờ</font>")
+    SetNuiFocus(true, true)
+    SendNUIMessage({
+        type = "openLicenseUI",
+        job = job,
+        factionCategory = faction,
+        firstname = firstname,
+        lastname = lastname,
+        identifier = identifier
+    })
 
-                if IsControlJustReleased(0, 38) then
-                    --print("[DEBUG] 🔘 Nhấn phím E gần City Hall")
-                    local playerData = ESX.GetPlayerData()
-                    local job = playerData.job and playerData.job.name or "unknown"
-                    local faction = LocalPlayer.state.factionCategory or "unknown"
-                    local firstname = playerData.firstName or ""
-                    local lastname = playerData.lastName or ""
-                    local identifier = playerData.identifier or ""
+    ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
+        local pd = ESX.GetPlayerData()
+        local job2     = (pd.job and pd.job.name) or "unknown"
+        local faction2 = LocalPlayer.state.factionCategory or "unknown"
 
-                    --print("[DEBUG] Gửi job:", job)
-                    --print("[DEBUG] Gửi factionCategory:", faction)
+        SendNUIMessage({
+            type = "refreshSubmissionList",
+            submissions = result,
+            job = job2,
+            factionCategory = faction2
+        })
+    end)
 
-                    SetNuiFocus(true, true)
-                    SendNUIMessage({
-                        type = "openLicenseUI",
-                        job = job,
-                        factionCategory = faction, -- 👈 đúng rồi
-                        firstname = firstname,
-                        lastname = lastname,
-                        identifier = identifier
-                    })
+    -- tutorial giữ nguyên
+    if not exports.vTutorial:CheckPlayerTask('kd3') then
+        exports.vTutorial:SetPlayerTask('kd3', true)
+        TriggerEvent('vTutorial:client:StartTutorial')
+    end
+end
 
-                    ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
-                        local playerData = ESX.GetPlayerData()
-                        local job = playerData.job and playerData.job.name or "unknown"
-                        local faction = LocalPlayer.state.factionCategory or "unknown"
+-- Tạo anchor 1 lần (không cần loop DrawText3D nữa)
+CreateThread(function()
+    -- đợi UI/exports sẵn sàng một chút
+    Wait(500)
 
-                        --print("[DEBUG] 🔍 Số lượng đơn:", #result)
-                        for i, item in ipairs(result) do
-                            --print("[DEBUG] ➤", i, json.encode(item))
-                        end
+    -- Nếu đã tạo trước đó, gỡ ra
+    if cityhallAnchorId then
+        exports['tom_interaction']:RemoveEAnchor(cityhallAnchorId)
+        cityhallAnchorId = nil
+    end
 
-                        --print("[DEBUG] ➕ Gửi job:", job)
-                        --print("[DEBUG] ➕ Gửi factionCategory:", faction)
-
-                        SendNUIMessage({
-                            type = "refreshSubmissionList",
-                            submissions = result,
-                            job = job,
-                            factionCategory = faction
-                        })
-                    end)
-
-
-
-                    if not exports.vTutorial:CheckPlayerTask('kd3') then
-                        exports.vTutorial:SetPlayerTask('kd3', true)
-                        TriggerEvent('vTutorial:client:StartTutorial')
-                    end
-                end
+    cityhallAnchorId = exports['tom_interaction']:AddEAnchorAtCoords(
+        cityhall,     -- vector3 của City Hall
+        "E",          -- ký tự hiển thị trong nút (nút E)
+        {
+            offset         = vector3(0.0, 0.0, 0.5), -- đẩy E lên 0.5m
+            radius         = 2.5,                    -- bán kính bấm E
+            maxVisibleDist = 15.0,                   -- xa hơn thì ẩn E
+            requireLos     = true,                   -- cần line-of-sight
+            prompt         = "Bấm E để đăng ký giấy tờ", -- ✅ prompt bên cạnh nút E
+            callback       = function()
+                OpenCityhallLicenseUI()             -- chạy đúng logic cũ
             end
-        end
+        }
+    )
+end)
 
-        Wait(sleep)
+-- Dọn dẹp khi resource stop (tránh anchor “mồ côi”)
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    if cityhallAnchorId then
+        exports['tom_interaction']:RemoveEAnchor(cityhallAnchorId)
+        cityhallAnchorId = nil
     end
 end)
 
