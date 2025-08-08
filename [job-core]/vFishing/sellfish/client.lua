@@ -18,6 +18,12 @@ local ResellFish = 0
 RegisterCommand('sellfish', function(source, args)
     local playerId = GetPlayerServerId(PlayerId())
 
+    local serverHour = lib.callback.await('Fishing:callback:GetServerTime', source)
+
+    if serverHour >= 2 and serverHour <= 4 then
+        return exports.core_function:Notify(playerId,  5000, 'error', 'Bạn không thể bán cá vào khung giờ này', '')
+    end 
+
     local results = lib.callback.await('vFishing:callback:GetPlayerFish', source)
     if not results then
         return exports.core_function:Notify(playerId,  5000, 'error', 'Bán cá thất bại', ('Bạn có cá bị úng/thối trong người, không thể bán cho doanh nghiệp.'):format(ResellFish))
@@ -94,6 +100,36 @@ function NUI:ShowFishFromType(type, id, inBoat)
                                     countFish = countFish + 1
                                     if countFish > 1 then
                                         check = false
+                                    end
+
+                                    local serverHour = lib.callback.await('Fishing:callback:GetServerTime', source)
+                                    local SellingRate, SellingType = nil, nil
+
+                                    if not SellingRate then 
+                                        if not Config.SellingRate[serverHour].Default then
+                                            if Config.SellingRate[serverHour].Increase ~= 0 then
+                                                SellingType = 'Increase'
+                                                SellingRate = Config.SellingRate[serverHour].Increase
+                                            end
+                                            if Config.SellingRate[serverHour].Decrease ~= 0 then
+                                                SellingType = 'Decrease'
+                                                SellingRate = Config.SellingRate[serverHour].Decrease
+                                            end
+                                        else
+                                            SellingType = 'Default'
+                                            SellingRate = 0
+                                        end
+                                    end
+
+                                    if SellingType ~= 'Default' then
+                                        if SellingType == 'Increase' then   
+                                            local TotalSellingRate = format_int((1 + SellingRate / 100))
+                                            v.price = math.floor(v.price*TotalSellingRate)
+                                        end
+                                        if SellingType == 'Decrease' then   
+                                            local TotalSellingRate = format_int((1 - SellingRate / 100))
+                                            v.price = math.floor(v.price*TotalSellingRate)
+                                       end
                                     end
                                     SendNUIMessage({
                                         display = true,
@@ -278,26 +314,29 @@ RegisterNUICallback('fishing-sell-fish', function(data, cb)
 
     local TotalPrice = amount * price
     local TotalPriceText = format_int(amount * price)
-    local SellingPrice = TotalPrice
-    vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~b~[Sell Fish]~w~ Bạn đã bán ~b~%s~w~ con ~b~%s~w~ với giá ~b~$%s~w~."):format(amount, fishName, TotalPriceText))
+    -- local SellingPrice = TotalPrice
+    -- -- vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~b~[Sell Fish]~w~ Bạn đã bán ~b~%s~w~ con ~b~%s~w~ với giá ~b~$%s~w~."):format(amount, fishName, TotalPriceText))
 
-    if SellingType ~= 'Default' then
-        if SellingType == 'Increase' then   
-            local TotalSellingRate = format_int((1 + SellingRate / 100))
-            SellingPrice = math.floor(TotalPrice*TotalSellingRate)
+    -- if SellingType ~= 'Default' then
+    --     if SellingType == 'Increase' then   
+    --         local TotalSellingRate = format_int((1 + SellingRate / 100))
+    --         SellingPrice = math.floor(TotalPrice*TotalSellingRate)
 
-            vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~g~[Selling Rate]~s~ Đã cộng thêm ~g~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
-        end
-        if SellingType == 'Decrease' then   
-            local TotalSellingRate = format_int((1 - SellingRate / 100))
-            SellingPrice = math.floor(TotalPrice*TotalSellingRate)
+    --         -- vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~g~[Selling Rate]~s~ Đã cộng thêm ~g~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
+    --     end
+    --     if SellingType == 'Decrease' then   
+    --         local TotalSellingRate = format_int((1 - SellingRate / 100))
+    --         SellingPrice = math.floor(TotalPrice*TotalSellingRate)
 
-            vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~r~[Selling Rate]~s~ Đã trừ đi ~r~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
-        end
-    end
+    --         -- vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~r~[Selling Rate]~s~ Đã trừ đi ~r~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
+    --     end
+    -- end
+    -- vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~b~[Sell Fish]~w~ Bạn đã bán ~b~%s~w~ con ~b~%s~w~ với giá ~b~$%s~w~."):format(amount, fishName, format_int(SellingPrice)))
+    vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~b~[Sell Fish]~w~ Bạn đã bán ~b~%s~w~ con ~b~%s~w~ với giá ~b~$%s~w~."):format(amount, fishName, format_int(TotalPrice)))
 
-    exports['vteam_2dtext']:Show2DText('+$'..format_int(SellingPrice))
-    TriggerServerEvent('FishSell:server:GiveCash', GetPlayerServerId(PlayerId()), SellingPrice)
+
+    exports['vteam_2dtext']:Show2DText('+$'..format_int(TotalPrice))
+    TriggerServerEvent('FishSell:server:GiveCash', GetPlayerServerId(PlayerId()), TotalPrice)
 
     Wait(1000)
     local aInv = '[Inventory sau khi bán]\n'
@@ -395,15 +434,6 @@ RegisterNUICallback('fishing-sell-all-fish', function(data, cb)
             if data.type == 'mid' then fishData = json.decode(cb[1].MidFish) end
             if data.type == 'top' then fishData = json.decode(cb[1].TopFish) end
     
-            local myFish = {}
-            for i, v in ipairs(fishData) do
-                if v.price > 0 then
-                    if exports.ox_inventory:GetItemCount(v.tag) > 0 then
-                        table.insert(myFish, {tag = v.tag, name = v.fishName, price = v.price, amount = exports.ox_inventory:GetItemCount(v.tag)}) 
-                    end
-                end
-            end
-
 
             local serverHour = lib.callback.await('Fishing:callback:GetServerTime', source)
             local SellingRate, SellingType = nil, nil
@@ -424,7 +454,16 @@ RegisterNUICallback('fishing-sell-all-fish', function(data, cb)
                 end
             end
 
-                        local total = {price = 0, fish = 0}
+            local myFish = {}
+            for i, v in ipairs(fishData) do
+                if v.price > 0 then
+                    if exports.ox_inventory:GetItemCount(v.tag) > 0 then
+                        table.insert(myFish, {tag = v.tag, name = v.fishName, price = v.price, amount = exports.ox_inventory:GetItemCount(v.tag)}) 
+                    end
+                end
+            end
+
+            local total = {price = 0, fish = 0}
             local TotalFish = 0
             local TotalPrice = 0
             local TotalPriceText = format_int(0)
@@ -437,33 +476,35 @@ RegisterNUICallback('fishing-sell-all-fish', function(data, cb)
 
             for i, fish in ipairs(myFish) do
                 TriggerServerEvent('sellFish:server:RemoveItem', playerId, fish.tag, fish.amount)
-                vfunc:SendClientMessage(playerId, 255, 255, 255, ("~b~[Sell Fish]~w~ Bạn đã bán ~b~%s~w~ con ~b~%s~w~ với giá ~b~$%s~w~."):format(fish.amount, fish.name, format_int(fish.amount * fish.price)))
                 TotalFish = total.fish + fish.amount
                 TotalPrice = TotalPrice + (fish.amount * fish.price)
 
                 content = ('%sFish: **%s** - Price: **$%s** - Amount: **%s**\n'):format(content, fish.name, int(fish.price), fish.amount)
+                
+                vfunc:SendClientMessage(playerId, 255, 255, 255, ("~b~[Sell Fish]~w~ Bạn đã bán ~b~%s~w~ con ~b~%s~w~ với giá ~b~$%s~w~."):format(fish.amount, fish.name, format_int(TotalPrice)))
             end
+
+            -- if SellingType ~= 'Default' then
+            --     if SellingType == 'Increase' then   
+            --         local TotalSellingRate = format_int((1 + SellingRate / 100))
+            --         SellingPrice = math.floor(TotalPrice*TotalSellingRate)
+
+            --         -- vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~g~[Selling Rate]~s~ Đã cộng thêm ~g~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
+            --     end
+            --     if SellingType == 'Decrease' then   
+            --         local TotalSellingRate = format_int((1 - SellingRate / 100))
+            --         SellingPrice = math.floor(TotalPrice*TotalSellingRate)
+
+            --         -- vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~r~[Selling Rate]~s~ Đã trừ đi ~r~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
+            --     end
+            -- end
 
             vfunc:SendClientMessage(playerId, 255, 255, 255, ("~b~[Sell Fish]~w~ Tổng bán được: ~b~$%s~w~/~b~%s~w~ con cá."):format(format_int(TotalPrice), TotalFish))
-            if SellingType ~= 'Default' then
-                if SellingType == 'Increase' then   
-                    local TotalSellingRate = format_int((1 + SellingRate / 100))
-                    SellingPrice = math.floor(TotalPrice*TotalSellingRate)
-
-                    vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~g~[Selling Rate]~s~ Đã cộng thêm ~g~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
-                end
-                if SellingType == 'Decrease' then   
-                    local TotalSellingRate = format_int((1 - SellingRate / 100))
-                    SellingPrice = math.floor(TotalPrice*TotalSellingRate)
-
-                    vfunc:SendClientMessage(cache.serverId, 255, 255, 255, ("~r~[Selling Rate]~s~ Đã trừ đi ~r~%s%%~s~ vào thời điểm này khi bán cá, thực nhận: ~b~$%s~s~."):format(SellingRate, format_int(SellingPrice)))
-                end
-            end
 
 
-            TriggerServerEvent('FishSell:server:GiveCash', playerId, SellingPrice)
+            TriggerServerEvent('FishSell:server:GiveCash', playerId, TotalPrice)
 
-            sum = beforeMoney+SellingPrice
+            sum = beforeMoney+TotalPrice
             info = ('%sTiền mặt sau khi bán: **$%s**\nSố tiền thu được: **$%s**\n\n'):format(info, int(sum), int(sum-beforeMoney))
             TriggerServerEvent('AdminLog:server:FishingLog', 8512365, LocalPlayer.state.playerName ..' - Sell All Fish (onFoot)', ('%s%s'):format(info,content))
 

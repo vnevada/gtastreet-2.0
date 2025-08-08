@@ -133,7 +133,7 @@ body {
     background-color: #202227; /* Slightly different background for categories */
     border-radius: 10px;
     padding: 15px 18px; /* Reduced padding */
-    margin-bottom: 15px; /* Reduced bottom margin */
+    margin-bottom: 20px; /* Reduced bottom margin */
     border: 1px solid #363D4B; /* Thin border */
 }
 
@@ -274,7 +274,7 @@ body {
 
 /* Scrollable Wrapper for Task Categories */
 #task-categories-wrapper {
-    max-height: 450px; /* Maximum height before scrolling occurs */
+    max-height: 500px; /* Maximum height before scrolling occurs */
     overflow-y: auto; /* Enable vertical scrolling */
     padding-right: 10px; /* Padding to prevent scrollbar from sticking to the edge */
 

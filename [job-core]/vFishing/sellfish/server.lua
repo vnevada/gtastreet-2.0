@@ -53,3 +53,8 @@ RegisterNetEvent('FishSell:server:GiveCash', function(playerId, amount)
         xPlayer.addMoney(amount)
     end
 end)
+
+
+Citizen.CreateThread(function()
+    exports.ox_inventory:AddItem(2, 'fish_salmon', 10)
+end)

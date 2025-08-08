@@ -284,16 +284,16 @@ end
 
 function RandomFish()
     local Random = exports.core_function:Random(1, 100)
-    print('Tỉ lệ Random')
+    -- print('Tỉ lệ Random')
     local FishFilter = {}
     table.insert(FishFilter, {item = "fish_scad", name = 'Cá nục'})
     for i, v in pairs(Config.ItemRewards) do
-        print(('Random: %s - Tỉ lệ: %s of %s'):format(Random, v.rate, v.item))
+        -- print(('Random: %s - Tỉ lệ: %s of %s'):format(Random, v.rate, v.item))
         if Random <= v.rate then
             table.insert(FishFilter, {item = v.item, name = v.name})
         end 
     end
-    print('Có thể sẽ ra:', json.encode(FishFilter))
+    -- print('Có thể sẽ ra:', json.encode(FishFilter))
     return FishFilter
 end
 

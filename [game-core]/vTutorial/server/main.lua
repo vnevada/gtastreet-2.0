@@ -86,13 +86,16 @@ RegisterNetEvent('vTutorial:server:debug', function(id)
 end)
 
 -- Citizen.CreateThread(function()
---     local response = MySQL.query.await('SELECT tutorial_data FROM users')
+--     local response = MySQL.query.await('SELECT identifier, tutorial_data FROM users WHERE firstname = ? AND lastname = ?', {'Dasion', 'Tran'})
     
-
 --     for i, v in pairs(response) do
 --         local TutorialData = json.decode(v.tutorial_data)
+--                 print(json.encode(TutorialData))
 
---         local Status = false
+--         for i, v in pairs(TutorialData) do
+--             table.insert(v.tasks, #v.tasks+1, { id = "kd11", text = "Hãy đi gặp Smoke và nói chuyện", completed = false })
+--         end
+--         local Status = true
 --         for i, v in pairs(TutorialData) do
 --             for k, data in pairs(v.tasks) do
 --                 if Status then break end
@@ -127,11 +130,11 @@ end)
 --                 if data.id == 'kd10' then
 --                     data.text = 'Tiến hành thuê 1 căn chung cư bất kỳ'
 --                 end
+--                 if data.id == 'kd11' then
+--                     data.text = 'Hãy đi gặp Smoke và nói chuyện'
+--                 end
 --             end
 --         end
-        
---         if Status then
---             MySQL.query.await('UPDATE users SET tutorial_data = ? WHERE identifier = ?', {json.encode(TutorialData), v.identifier})
---         end
+--         local results = MySQL.query.await('UPDATE users SET tutorial_data = ? WHERE identifier = ?', {json.encode(TutorialData), v.identifier})
 --     end
 -- end)
