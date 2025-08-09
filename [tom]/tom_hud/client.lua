@@ -8,6 +8,27 @@ local lastInVehicle = false
 local lastStatus = {}
 local voiceLevel = 1 -- 1: 30%, 2: 60%, 3: 100%
 local seatbeltOn = false
+local screenW, screenH = 1920, 1080  -- default fallback
+local minimapOffsets = {
+  ["1920x1080"] = {
+    minimap      = { x = 0.0,   y = -0.057, w = 0.1638, h = 0.183 },
+    minimap_mask = { x = 0.0,   y = -0.01,  w = 0.128,  h = 0.20  },
+    minimap_blur = { x = -0.01, y = 0.035,  w = 0.262,  h = 0.300 },
+  },
+  ["2560x1080"] = {
+    minimap      = { x = -0.175,  y = -0.065,  w = 0.20,  h = 0.20  },  -- từ -0.035 ➝ -0.065
+    minimap_mask = { x = -0.17,  y = -0.025,  w = 0.17,  h = 0.27   },  -- từ 0.012 ➝ -0.025
+    minimap_blur = { x = -0.18,  y = 0.015,   w = 0.30,  h = 0.31  },  -- từ 0.055 ➝ 0.015
+}
+
+
+  -- nếu cần thêm resolution khác thì add ở đây
+}
+
+
+RegisterNUICallback('setResolution', function(data)
+  screenW, screenH = data.width, data.height
+end)
 
 RegisterNetEvent('hud:toggle', function()
     isHudVisible = not isHudVisible
@@ -45,26 +66,50 @@ function IsElectricVehicle(vehicle)
 end
 
 function Functions.loadMinimap(state)
-    DisplayRadar(state)
-    RequestStreamedTextureDict("squaremap", false)
-    while not HasStreamedTextureDictLoaded("squaremap") do Wait(150) end
-    SetMinimapClipType(0)
-    AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "squaremap", "radarmasksm")
-    AddReplaceTexture("platform:/textures/graphics", "radarmask1g", "squaremap", "radarmasksm")
-    SetMinimapComponentPosition("minimap", "L", "B", 0.0, -0.057, 0.1638, 0.183)
-    SetMinimapComponentPosition("minimap_mask", "L", "B", 0.0, -0.01, 0.128, 0.20)
-    SetMinimapComponentPosition("minimap_blur", "L", "B", -0.01, 0.035, 0.262, 0.300)
-    SetBlipAlpha(GetNorthRadarBlip(), 0)
-    SetRadarBigmapEnabled(true, false)
-    Wait(5000)
-    SetRadarBigmapEnabled(false, false)
+  DisplayRadar(state)
+  RequestStreamedTextureDict("squaremap", false)
+  while not HasStreamedTextureDictLoaded("squaremap") do
+    Wait(150)
+  end
+
+  SetMinimapClipType(0)
+  AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "squaremap", "radarmasksm")
+  AddReplaceTexture("platform:/textures/graphics", "radarmask1g",  "squaremap", "radarmasksm")
+
+  -- chọn offsets dựa trên resolution hiện tại
+  local key = tostring(screenW) .. "x" .. tostring(screenH)
+  local cfg = minimapOffsets[key] or minimapOffsets["1920x1080"]
+
+  -- apply từng thành phần
+  SetMinimapComponentPosition("minimap",
+    "L", "B",
+    cfg.minimap.x, cfg.minimap.y,
+    cfg.minimap.w, cfg.minimap.h
+  )
+  SetMinimapComponentPosition("minimap_mask",
+    "L", "B",
+    cfg.minimap_mask.x, cfg.minimap_mask.y,
+    cfg.minimap_mask.w, cfg.minimap_mask.h
+  )
+  SetMinimapComponentPosition("minimap_blur",
+    "L", "B",
+    cfg.minimap_blur.x, cfg.minimap_blur.y,
+    cfg.minimap_blur.w, cfg.minimap_blur.h
+  )
+
+  SetBlipAlpha(GetNorthRadarBlip(), 0)
+  SetRadarBigmapEnabled(true, false)
+  Wait(5000)
+  SetRadarBigmapEnabled(false, false)
 end
 
+-- khởi tạo thread
 CreateThread(function()
-    Wait(1000)
-    SendNUIMessage({ action = 'show' })
-    Functions.loadMinimap(true)
+  Wait(1000)
+  SendNUIMessage({ action = 'show' })
+  Functions.loadMinimap(true)
 end)
+
 
 CreateThread(function()
     Wait(2000) -- chờ player load vào game

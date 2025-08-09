@@ -161,3 +161,16 @@ function updateStreetDisplay(direction, street) {
   if (streetEl && typeof street === "string")
     streetEl.textContent = street.toUpperCase();
 }
+
+// file html/script.js
+window.addEventListener("load", () => {
+  const payload = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  };
+  fetch(`https://${GetParentResourceName()}/setResolution`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=UTF-8" },
+    body: JSON.stringify(payload),
+  }).catch(console.error);
+});

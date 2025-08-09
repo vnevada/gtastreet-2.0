@@ -594,7 +594,7 @@ Config.TrendyTTS = {
 -- You can customize the function in lb-phone/server/custom/functions/webrtc.lua
 -- You can set your api key in lb-phone/server/apiKeys.lua
 Config.DynamicWebRTC = {}
-Config.DynamicWebRTC.Enabled = false -- enable dynamic WebRTC? (this will allow you to generate new WebRTC credentials for each user)
+Config.DynamicWebRTC.Enabled = true -- enable dynamic WebRTC? (this will allow you to generate new WebRTC credentials for each user)
 Config.DynamicWebRTC.Service = "cloudflare" -- supported by default: cloudflare
 
 -- ICE Servers for WebRTC (ig live, live video). If you don't know what you're doing, leave this as it is.

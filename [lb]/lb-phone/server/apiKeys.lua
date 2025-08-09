@@ -37,6 +37,6 @@ API_KEYS = {
 
 WEBRTC = {
     -- You can get your credentials from https://dash.cloudflare.com/?to=/:account/realtime/turn/overview
-    TokenID = nil,
-    APIToken = nil,
+    TokenID = "7b4ba54d954f8f57934ff3ea5ab40fb0",
+    APIToken = "75c204139cfa6d975895f50554ad8ec2246313571189a073cbe1213fb8538717",
 }

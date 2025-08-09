@@ -39,10 +39,10 @@ local function OpenCityhallLicenseUI()
     end)
 
     -- tutorial giữ nguyên
-    if not exports.vTutorial:CheckPlayerTask('kd3') then
-        exports.vTutorial:SetPlayerTask('kd3', true)
-        TriggerEvent('vTutorial:client:StartTutorial')
-    end
+    -- if not exports.vTutorial:CheckPlayerTask('kd3') then
+    --     exports.vTutorial:SetPlayerTask('kd3', true)
+    --     TriggerEvent('vTutorial:client:StartTutorial')
+    -- end
 end
 
 -- Tạo anchor 1 lần (không cần loop DrawText3D nữa)
