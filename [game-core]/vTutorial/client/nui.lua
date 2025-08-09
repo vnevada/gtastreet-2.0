@@ -23,6 +23,12 @@ local roadmapData = {
 -- Hàm gửi dữ liệu roadmap xuống NUI
 local function sendRoadmapDataToNUI()
     local results = lib.callback.await('vTutorial:callback:GetPlayerTask', source)
+    for i, v in pairs(results) do
+            for k, data in pairs(v.tasks) do
+                print(data.id)
+            end
+        end
+
     SendNUIMessage({
         type = "setRoadmapData",
         data = results -- Gửi toàn bộ roadmapData
