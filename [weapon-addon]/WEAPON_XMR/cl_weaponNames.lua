@@ -1,1 +1,0 @@
-AddTextEntry("WEAPON_XMR", "WEAPON_XMR")

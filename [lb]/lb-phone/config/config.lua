@@ -298,6 +298,10 @@ Config.Locations = { -- Locations that'll appear in the maps app.
 
 Config.Locales = { -- If your desired language isn't here, you may contribute at https://github.com/lbphone/lb-phone-locales
     {
+        locale = "vi",
+        name = "Vietnam"
+    },
+    {
         locale = "en",
         name = "English"
     },

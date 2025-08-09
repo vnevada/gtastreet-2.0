@@ -170,14 +170,14 @@ Citizen.CreateThread(function()
                             if not vData.Classify and not vData.Disposal then
                                 local GarbageData = GetGarbageData(2, vehicleId)
 
-                                Draw3DText(plateCoords+vec3(0.0,0.0,1.0), 255, 0.4, ('~g~Trashmaster Weight ~w~[%s/%sg]'):format(Entity(vehicleId).state.TrashData.Weight, Config.Job.Vehicle.Weight))
-                                Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, (('~g~Trashbag ~w~[%s bao]'):format(GarbageData['Trashbag'].Bag or 0)))
+                                Draw3DText(plateCoords+vec3(0.0,0.0,1.0), 255, 0.4, ('<font face="Roboto">~g~Trọng lượng xe rác ~w~[%s/%sg]</font>'):format(Entity(vehicleId).state.TrashData.Weight, Config.Job.Vehicle.Weight))
+                                Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, (('<font face="Roboto">~g~Bao rác ~w~[%s bao]<font face="Roboto">'):format(GarbageData['Trashbag'].Bag or 0)))
                                 Sleep = 0
                             else
                                 if vData.Disposal then
                                     local GarbageData = GetGarbageData(1, vehicleId)
 
-                                    Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, ('~g~Recycling ~w~[%sg]~n~~g~Organic ~w~[%sg]~n~~g~Inorganic ~w~[%sg]'):format(GarbageData['Recycling'].Weight, GarbageData['Organic'].Weight, GarbageData['Inorganic'].Weight))
+                                    Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, ('<font face="Roboto">~g~Tái chế ~w~[%sg]~n~~g~Hữu cơ ~w~[%sg]~n~~g~Vô cơ ~w~[%sg]</font>'):format(GarbageData['Recycling'].Weight, GarbageData['Organic'].Weight, GarbageData['Inorganic'].Weight))
                                     Sleep = 0
                                 end
                             end
@@ -212,14 +212,14 @@ Citizen.CreateThread(function()
                                 if not vData.Classify and not vData.Disposal then
                                     local GarbageData = GetGarbageData(2, vehicleId)
 
-                                    Draw3DText(plateCoords+vec3(0.0,0.0,1.0), 255, 0.4, ('~g~Trashmaster Weight ~w~[%s/%sg]'):format(Entity(vehicleId).state.TrashData.Weight, Config.Job.Vehicle.Weight))
-                                    Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, (('~g~Trashbag ~w~[%s bao]'):format(GarbageData['Trashbag'].Bag or 0)))
+                                    Draw3DText(plateCoords+vec3(0.0,0.0,1.0), 255, 0.4, ('<font face="Roboto">~g~Trọng lượng xe rác~w~[%s/%sg]'):format(Entity(vehicleId).state.TrashData.Weight, Config.Job.Vehicle.Weight))
+                                    Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, (('<font face="Roboto">~g~Bao rác ~w~[%s bao]</font>'):format(GarbageData['Trashbag'].Bag or 0)))
                                     Sleep = 0
                                 else
                                     if vData.Disposal then
                                         local GarbageData = GetGarbageData(1, vehicleId)
 
-                                        Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, ('~g~Recycling ~w~[%sg]~n~~g~Organic ~w~[%sg]~n~~g~Inorganic ~w~[%sg]'):format(GarbageData['Recycling'].Weight, GarbageData['Organic'].Weight, GarbageData['Inorganic'].Weight))
+                                        Draw3DText(plateCoords+vec3(0.0,0.0,0.8), 255, 0.4, ('<font face="Roboto">~g~Tái chế ~w~[%sg]~n~~g~Hữu cơ ~w~[%sg]~n~~g~Vô cơ ~w~[%sg]</font>'):format(GarbageData['Recycling'].Weight, GarbageData['Organic'].Weight, GarbageData['Inorganic'].Weight))
                                         Sleep = 0
                                     end
                                 end
@@ -378,7 +378,7 @@ function SetPlayerTrashbag()
 
 
         local WeightRandom = math.random(Config.Trashbag.Min, Config.Trashbag.Max)
-        exports['vteam_2dtext']:Show2DText(('+1 Trashbag (%sg)'):format(WeightRandom))
+        exports['vteam_2dtext']:Show2DText(('<font face="Roboto">+1 Bao rác (%sg)</font>'):format(WeightRandom))
 
         PlayerData.GetTrashbag = true
 
@@ -441,7 +441,7 @@ function SetPlayerTrashbag()
                                         TriggerNetEvent('GarbageCollector:server:SetEntityStatebag', VehToNet(Data.IsVehicle.ID), 'TrashData', vData)
                                         
                                         -- SetVehicleDoorShut(vehicleId, 5, false)
-                                        exports['vteam_2dtext']:Show2DText(('~r~-1 Trashbag (%sg)'):format(WeightRandom))
+                                        exports['vteam_2dtext']:Show2DText(('<font face="Roboto">~r~-1 Bao rác (%sg)</font>'):format(WeightRandom))
                                         TriggerNetEvent('GarbageCollector:server:UpdateGarbage', vData.Zone)
                                     else
                                         vlib:Notify(GetPlayerServerId(PlayerId()), 6000, 'error', Languages('THERE_IS_NO_MORE_STORAGE_SPACE_TITLE'), Languages('THERE_IS_NO_MORE_STORAGE_SPACE_CONTENT'))
@@ -481,7 +481,7 @@ if Config.Classify.Enable then
                         if vData.Weight then                                    
                             if vData.Weight > 0 and not vData.Classify then -- and not vData.Classify
                                 if distance1 < 20 then
-                                    Draw3DText(Config.Classify.Coords, 255, 0.4, '~w~Hay ~y~lay rac tu tren xe~w~ va ~y~dem len nha may~w~ ben canh de phan loai')
+                                    Draw3DText(Config.Classify.Coords, 255, 0.4, '<font face="Roboto">~y~Lấy rác trên xe~w~ và ~y~đem lên nhà máy~w~ để phân loại</font>')
                                     DrawMarker(1, Config.Classify.Coords - vector3(0.0,0.0,1.0), 0.0, 0.0, 0.0, 0, 0.0, 0.0, 2.0, 2.0, 1.0, 253, 216, 5, 150, false, false, 2, false, false, false, false)
 
                                     local newSleep = nil
@@ -518,7 +518,7 @@ if Config.Classify.Enable then
                                     local ClassifyOutside = #(pCoords - Config.Classify.CoordsOutside)
 
                                     if ClassifyParking < 20 then
-                                        Draw3DText(Config.Classify.Coords, 255, 0.4, '~w~Hay di chuyen ra ~g~khu vuc phia sau nha may~w~ de lay rac phan loai')
+                                        Draw3DText(Config.Classify.Coords, 255, 0.4, '<font face="Roboto">~w~Di chuyển ra ~g~khu vực sau nhà máy~w~ để lấy rác phân loại</font>')
                                         Sleep = 1
                                     end
                                     if ClassifyOutside < 20 and not vData.Disposal then
@@ -527,7 +527,7 @@ if Config.Classify.Enable then
 
                                         if GetVehiclePedIsIn(PlayerPedId(), false) == vehicleId then
                                             if GetPedInVehicleSeat(GetVehiclePedIsIn(PlayerPedId()), -1) == PlayerPedId() then
-                                                Draw3DText(Config.Classify.CoordsOutside, 255, 0.4, '~w~Bam phim ~g~[E]~w~ de tien hanh lay rac phan loai')
+                                                Draw3DText(Config.Classify.CoordsOutside, 255, 0.4, '<font face="Roboto">~w~Bấm phím ~g~[E]~w~ để tiến hành lấy rác phân loại</font>')
                                                 if ClassifyOutside < 3 then
                                                     if IsControlPressed(0, Config.Keys.Garbage.Disposal) then
                                                         StartDisposal()
@@ -598,7 +598,7 @@ function TakeTrashBag()
             Data  = LocalPlayer.state.GarbageCollector
             TriggerNetEvent('GarbageCollector:server:SetEntityStatebag', VehToNet(vehicleId), 'TrashData', vData)
 
-            ExecuteCommand(('ame lay tren xe mot bao rac %sg'):format(PlayerData.TrashBagWeight))
+            ExecuteCommand(('ame lấy trên xe một bao rác %sg'):format(PlayerData.TrashBagWeight))
             PlayerData.GetTrashbag = true
             ClassifyCheckGarbage()
             if Data.IsVehicle then
@@ -609,7 +609,7 @@ function TakeTrashBag()
 
                     if distance < 15 and not PlayerData.Classify then
                         local newSleep = nil
-                        Draw3DText(Config.Classify.CoordsInside, 255, 0.4, '~w~Bam ~y~[E]~w~ de phan loai rac~w~')
+                        Draw3DText(Config.Classify.CoordsInside, 255, 0.4, '<font face="Roboto">~w~Bấm ~y~[E]~w~ để phân loại rác~w~</font>')
                         DrawMarker(1, Config.Classify.CoordsInside - vector3(0.0,0.0,1.0), 0.0, 0.0, 0.0, 0, 0.0, 0.0, 1.0, 1.0, 1.0, 253, 216, 5, 150, false, false, 2, false, false, false, false)
 
                         if distance < 3 and IsControlPressed(0, Config.Keys.Garbage.Classify) then
@@ -649,24 +649,37 @@ function ClassifyCheckGarbage()
 end
 
 function GarbageClassify(weight)
-    exports['vteam_2dtext']:Show2DText(('~r~-1 Trashbag (%sg)'):format(weight))
-    if lib.progressCircle({
+    exports['vteam_2dtext']:Show2DText(('<font face="Roboto">~r~-1 Bao rác (%sg)</font>'):format(weight))
+
+    local ok = exports.vProgressbar:progressBar({
+        label = 'Đang phân loại rác',
+        icon = 'fa-solid fa-recycle',   -- tùy chọn (Font Awesome)
         duration = 1500,
-        position = 'bottom',
+
         useWhileDead = false,
         canCancel = true,
+
         disable = {
-            car = true,
-            move = true,
+            car   = true,
+            move  = true,
+            -- combat = false, mouse = false, sprint = false -- cần thì thêm
         },
+
         anim = {
             dict = 'mini@repair',
-            clip = 'fixing_a_ped'
+            clip = 'fixing_a_ped',
+            -- các field dưới đều tùy chọn theo docs:
+            -- flag = 49, blendIn = 3.0, blendOut = 1.0, duration = -1,
+            -- playbackRate = 0.0, lockX = false, lockY = false, lockZ = false, playEnter = true
         },
-    }) then
+        -- prop = { model = `...`, pos = vec3(...), rot = vec3(...) } -- nếu muốn cầm đạo cụ
+    })
+
+    if ok then
         PlayerData.GetTrashbag = false
         PlayerData.TrashBagWeight = 0
         DeleteObject(PlayerData.PropTrashbag)
+
         local GarbageClassify = GenerateGarbage(weight)
         if GarbageClassify.Weight > 0 then
             local Data  = LocalPlayer.state.GarbageCollector
@@ -675,33 +688,45 @@ function GarbageClassify(weight)
 
             table.insert(vData.Garbage[GarbageClassify.Garbage], { weight = GarbageClassify.Weight })
             TriggerNetEvent('GarbageCollector:server:SetEntityStatebag', VehToNet(vehicleId), 'TrashData', vData)
+
             exports['vteam_2dtext']:Show2DText(('~g~+%sg %s Garbage'):format(GarbageClassify.Weight, GarbageClassify.Garbage))
-            -- vlib:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, ('~g~+%sg %s Garbage'):format(GarbageClassify.Weight, GarbageClassify.Garbage))
             ClassifyCheckGarbage()
+
             Wait(3000)
             local GarbageData = GetGarbageData(1, vehicleId)
-            -- vlib:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, ('~s~[Total] Recycling: ~w~%s~s~ | Organic: ~w~%s~s~ | Inorganic: ~w~%s~s~'):format(GarbageData['Recycling'].Weight, GarbageData['Organic'].Weight, GarbageData['Inorganic'].Weight))
-
-            local content = ('Đã đưa 1 Trashbag (%sg) vào kho phân loại.\n\
-                            - %sg/%s sau đó đã Random và nhận được %sg %s Garbage\n\
-                            [Total] Recycling: %sg | Organic: %sg | Inorganic: %sg'):format(weight, weight, Config.Classify.GarbageRate, GarbageClassify.Weight, GarbageClassify.Garbage, GarbageData['Recycling'].Weight, GarbageData['Organic'].Weight, GarbageData['Inorganic'].Weight)
+            local content = ('Đã đưa 1 Trashbag (%sg) vào kho phân loại.\n- %sg/%s sau đó đã Random và nhận được %sg %s Rác\n[Total] Tái chế: %sg | Hữu cơ: %sg | Vô cơ: %sg')
+                :format(weight, weight, Config.Classify.GarbageRate, GarbageClassify.Weight, GarbageClassify.Garbage,
+                        GarbageData['Recycling'].Weight, GarbageData['Organic'].Weight, GarbageData['Inorganic'].Weight)
             SendDiscordLog('yellow', ('(%s) %s đã phân loại rác'):format(Data.IsVehicle.Plate, LocalPlayer.state.playerName), content)
-
         end
+    else
+        -- bị hủy giữa chừng -> tùy bạn muốn xử lý gì
+        -- exports['vteam_2dtext']:Show2DText('~r~Đã hủy phân loại')
     end
 end
 
+
 function StartDisposal()
-    if lib.progressBar({
-        duration = 5000,
+    local success = exports.vProgressbar:progressBar({
         label = 'Tiến hành lấy rác phân loại',
-        useWhileDead = false,
+        icon = 'fa-solid fa-recycle',     -- (tuỳ chọn) chỉ hỗ trợ Font Awesome
+        duration = 5000,
+
         canCancel = true,
+        useWhileDead = false,
+
         disable = {
-            car = true,
-            move = true,
+            car   = true,
+            move  = true,
+            -- combat = false, mouse = false, sprint = false -- nếu cần thì thêm
         },
-    }) then
+
+        -- (tuỳ chọn) có thể thêm anim/prop nếu bạn muốn
+        -- anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+        -- prop = { model = `prop_ld_flow_bottle`, pos = vec3(0.03,0.03,0.02), rot = vec3(0.0,0.0,-1.5) },
+    })
+
+    if success then
         local Data  = LocalPlayer.state.GarbageCollector
         local vData = Entity(Data.IsVehicle.ID).state.TrashData
 
@@ -710,8 +735,12 @@ function StartDisposal()
 
         TriggerNetEvent('GarbageCollector:server:SetEntityStatebag', VehToNet(Data.IsVehicle.ID), 'TrashData', vData)
         vlib:Notify(playerId, 6000, 'success', 'Đã lấy rác phân loại', 'Hãy đi đến khu xử lý rác và xử lý số rác trên phương tiện này.')
+    else
+        -- nếu bị hủy giữa chừng, bạn có thể báo lại
+        -- vlib:Notify(playerId, 4000, 'error', 'Đã hủy thao tác', 'Bạn có thể thử lại.')
     end
 end
+
 
 if Config.Disposal.Enable then
     Citizen.CreateThread(function()
@@ -769,83 +798,94 @@ function DisposalTrash(gtype)
 
         local Price = Config.Disposal.Data[gtype].Price
         if GarbageData[gtype].Weight > 0 then
-            if lib.progressCircle({
-                duration = Config.Disposal.Data[gtype].ProgressTime,
-                position = 'bottom',
-                useWhileDead = false,
-                canCancel = true,
-                disable = {
-                    car = true,
-                    move = true,
-                },
-            }) then
-                if Data.Party.ID ~= '' then
-                    local response = lib.callback.await('GarbageCollector:callback:GetMemberFromParty', source, Data.Party.ID)
+        local ok = exports.vProgressbar:progressBar({
+            label = ('Xử lý %s Garbage'):format(gtype),
+            icon = 'fa-solid fa-recycle', -- tuỳ chọn
+            duration = Config.Disposal.Data[gtype].ProgressTime,
+            useWhileDead = false,
+            canCancel = true,
+            disable = {
+                car = true,
+                move = true,
+            },
+            -- nếu muốn anim:
+            -- anim = { dict = 'anim@amb@clubhouse@tutorial@bkr_tut_ig3@', clip = 'machinic_loop_mechandplayer' },
+        })
 
-                    local members = ('1. %s\n'):format(LocalPlayer.state.playerName)
-                    local price = math.floor((GarbageData[gtype].Weight*Price))
-                    local count = 0
-                    if #response > 0 then
-                        for i, v in pairs(response) do
-                            members = ('%s%d. %s\n'):format(members, i+1, v.pName)
-                            count = i+1
-                        end
-                    else
-                        count = 1
-                    end
-                    
-                    local bonus = ''
-                    for i, v in pairs(Config.PartyBonus) do
-                        if tonumber(v.partyCount) == tonumber(count) then
-                            bonus = ('\nNhóm bạn có %s người nên được hưởng Bonus %s%% ($%s), tổng số tiền hiện tại: $%s.'):format(count, v.rate, price*v.rate, price+(price*v.rate))
-                            price = price+(price*v.rate)
-                        end
-                    end
+        if ok then
+            if Data.Party.ID ~= '' then
+                local response = lib.callback.await('GarbageCollector:callback:GetMemberFromParty', source, Data.Party.ID)
 
-                    local alert = lib.alertDialog({
-                        header = ('Xử lý %s Garbage'):format(gtype),
-                        content = ('Tổng số tiền nhận được: $%s\n%s\n\n Số tiền được chia ra cho %s người trong nhóm:\n\n%s\n\nTổng số tiền mỗi người sẽ nhận được là: $%s.'):format(math.floor(GarbageData[gtype].Weight*Price), bonus, #response+1, members, math.floor(price/count)),
-                        centered = true,
-                        cancel = false,
-                        labels = {
-                            confirm = 'Xác nhận',
-                        }
-                    })
-                    if type(math.floor(price/count)) ~= 'number' then
-                        return print('Có lỗi xảy ra, #ERROR-2: Hãy liên hệ Developer để tiến hành kiểm tra & xử lý lỗi này.')
-                    end
-                    if alert then
-                        if type(math.floor(price/count)) ~= 'number' then
-                            return print('Có lỗi xảy ra, #ERROR-1: Hãy liên hệ Developer để tiến hành kiểm tra & xử lý lỗi này.')
-                        end
-                        TriggerNetEvent('GarbageCollector:server:SetPartyCash', Data.Party.ID, math.floor(price/count))
-                        Wait(4000)
-                        Rework(vehicleId)
-
-                        local content = ('%s đã tiến hành xử lý rác %s (%sg).\n\
-                                        Tổng số tiền nhận được: $%s\n%s\n\n Số tiền được chia ra cho %s người trong nhóm:\n%s\nTổng số tiền mỗi người sẽ nhận được là: $%s.'):format(Data.IsVehicle.Plate, gtype, GarbageData[gtype].Weight, math.floor(GarbageData[gtype].Weight*Price), bonus, #response+1, members, math.floor(price/count))
-                        SendDiscordLog('yellow', ('(%s) %s đã xử lý rác %s'):format(Data.IsVehicle.Plate, LocalPlayer.state.playerName, gtype), content)
+                local members = ('1. %s\n'):format(LocalPlayer.state.playerName)
+                local price = math.floor((GarbageData[gtype].Weight * Price))
+                local count = 0
+                if #response > 0 then
+                    for i, v in pairs(response) do
+                        members = ('%s%d. %s\n'):format(members, i + 1, v.pName)
+                        count = i + 1
                     end
                 else
-                    if type(math.floor(GarbageData[gtype].Weight*Price)) ~= 'number' then
-                        return print('Có lỗi xảy ra, #ERROR-3: Hãy liên hệ Developer để tiến hành kiểm tra & xử lý lỗi này.')
-                    end
-                    exports['core_function']:GivePlayerCash(playerId, math.floor(GarbageData[gtype].Weight*Price) or 1)
-                    vlib:Notify(playerId, 10000, 'success', 'Xử lý rác thành công', ('Hiện tại bạn đã xử lý thành công %sg %s Garbage và nhận được $%s.'):format(GarbageData[gtype].Weight, gtype, math.floor(GarbageData[gtype].Weight*Price)))
+                    count = 1
+                end
 
-                    local content = ('%s đã tiến hành xử lý rác %s (%sg).\n\
-                                    Tổng số tiền nhận được: $%s'):format(Data.IsVehicle.Plate, gtype, GarbageData[gtype].Weight, math.floor(GarbageData[gtype].Weight*Price))
-                    SendDiscordLog('yellow', ('(%s) %s đã xử lý rác %s'):format(Data.IsVehicle.Plate, LocalPlayer.state.playerName, gtype), content)
+                local bonus = ''
+                for i, v in pairs(Config.PartyBonus) do
+                    if tonumber(v.partyCount) == tonumber(count) then
+                        bonus = ('\nNhóm bạn có %s người nên được hưởng Bonus %s%% ($%s), tổng số tiền hiện tại: $%s.')
+                            :format(count, v.rate, price * v.rate, price + (price * v.rate))
+                        price = price + (price * v.rate)
+                    end
+                end
+
+                local alert = lib.alertDialog({
+                    header = ('Xử lý %s Garbage'):format(gtype),
+                    content = ('Tổng số tiền nhận được: $%s\n%s\n\nSố tiền được chia ra cho %s người trong nhóm:\n\n%s\n\nTổng số tiền mỗi người sẽ nhận được là: $%s.')
+                        :format(math.floor(GarbageData[gtype].Weight * Price), bonus, #response + 1, members, math.floor(price / count)),
+                    centered = true,
+                    cancel = false,
+                    labels = {
+                        confirm = 'Xác nhận',
+                    }
+                })
+
+                if type(math.floor(price / count)) ~= 'number' then
+                    return print('Có lỗi xảy ra, #ERROR-2: Liên hệ Developer.')
+                end
+                if alert then
+                    if type(math.floor(price / count)) ~= 'number' then
+                        return print('Có lỗi xảy ra, #ERROR-1: Liên hệ Developer.')
+                    end
+                    TriggerNetEvent('GarbageCollector:server:SetPartyCash', Data.Party.ID, math.floor(price / count))
                     Wait(4000)
                     Rework(vehicleId)
+
+                    local content = ('%s đã tiến hành xử lý rác %s (%sg).\nTổng số tiền nhận được: $%s\n%s\n\nSố tiền được chia ra cho %s người trong nhóm:\n%s\nTổng số tiền mỗi người sẽ nhận được là: $%s.')
+                        :format(Data.IsVehicle.Plate, gtype, GarbageData[gtype].Weight, math.floor(GarbageData[gtype].Weight * Price), bonus, #response + 1, members, math.floor(price / count))
+                    SendDiscordLog('yellow', ('(%s) %s đã xử lý rác %s'):format(Data.IsVehicle.Plate, LocalPlayer.state.playerName, gtype), content)
                 end
-                vData.Garbage[gtype] = {}
-                TriggerNetEvent('GarbageCollector:server:SetEntityStatebag', VehToNet(vehicleId), 'TrashData', vData)
+            else
+                if type(math.floor(GarbageData[gtype].Weight * Price)) ~= 'number' then
+                    return print('Có lỗi xảy ra, #ERROR-3: Liên hệ Developer.')
+                end
+                exports['core_function']:GivePlayerCash(playerId, math.floor(GarbageData[gtype].Weight * Price) or 1)
+                vlib:Notify(playerId, 10000, 'success', 'Xử lý rác thành công',
+                    ('Hiện tại bạn đã xử lý thành công %sg %s Garbage và nhận được $%s.'):format(GarbageData[gtype].Weight, gtype, math.floor(GarbageData[gtype].Weight * Price)))
+
+                local content = ('%s đã tiến hành xử lý rác %s (%sg).\nTổng số tiền nhận được: $%s')
+                    :format(Data.IsVehicle.Plate, gtype, GarbageData[gtype].Weight, math.floor(GarbageData[gtype].Weight * Price))
+                SendDiscordLog('yellow', ('(%s) %s đã xử lý rác %s'):format(Data.IsVehicle.Plate, LocalPlayer.state.playerName, gtype), content)
+                Wait(4000)
+                Rework(vehicleId)
             end
-        else
-            vlib:Notify(playerId, 6000, 'error', 'Thao tác không thành công', ('Hiện tại %s Garbage trên phương tiện của bạn không có để tiến hành xử lý.'):format(gtype))
-            Rework(vehicleId)
+
+            vData.Garbage[gtype] = {}
+            TriggerNetEvent('GarbageCollector:server:SetEntityStatebag', VehToNet(vehicleId), 'TrashData', vData)
         end
+    else
+        vlib:Notify(playerId, 6000, 'error', 'Thao tác không thành công',
+            ('Hiện tại %s Garbage trên phương tiện của bạn không có để tiến hành xử lý.'):format(gtype))
+        Rework(vehicleId)
+    end
     end
 end
 

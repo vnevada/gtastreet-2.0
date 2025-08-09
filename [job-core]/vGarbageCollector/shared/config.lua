@@ -18,7 +18,7 @@ Config.NPC = {
 
 Config.Blips = {
     Enable    = true,
-    Text      = 'Garbage Collector',
+    Text      = '<font face="Roboto">Người thu gom rác</font>',
     TextColor = '~y~',
     Icon      = 318,
     Color     = 5,
@@ -32,7 +32,7 @@ Config.Trashbag = {
 
 Config.Classify = {
     Enable    = true,
-    Text      = 'Khu phan loai rac',
+    Text      = '<font face="Roboto">Khu phân loại rác</font>',
     TextColor = '~y~',
     Icon      = 467,
     Color     = 5,
@@ -51,30 +51,30 @@ Config.PartyBonus = {
 
 Config.Disposal = {
     Enable    = true,
-    Text      = 'Disposal Garbage',
+    Text      = 'Tái chế rác thải',
     TextColor = '~g~',
     Icon      = 467,
     Color     = 25,
     RandomMax = 30,
     Data    = {
-        ['Recycling'] = {
-            Text   = '~g~Recycling Disposal~w~~n~Bam phim ~g~[E]~w~ de tien hanh xu ly',
+        ['<font face="Roboto">Tái chế</font>'] = {
+            Text   = '<font face="Roboto">~g~Xử lý rác tái chế~w~~n~Bấm phím ~g~[E]~w~ để tiến hành xử lý</font>',
             RGB    = {255, 255, 255},
             Coords = vector3(1276.346, -1990.365, 43.526),
             ProgressTime = 15000,
             Price  = 0.069, -- giảm 50% (690$ / 10kg)
             Random = { Min = 0, Max = 10 },
         },
-        ['Organic'] = {
-            Text   = '~o~Organic Disposal~w~~n~Bam phim ~g~[E]~w~ de tien hanh xu ly',
+        ['<font face="Roboto">Hữu cơ</font>'] = {
+            Text   = '<font face="Roboto">~g~Xử lý rác hữu cơ~w~~n~Bấm phím ~g~[E]~w~ để tiến hành xử lý</font>',
             RGB    = {255, 255, 255},
             Coords = vector3(995.845, -2533.563, 28.300),
             ProgressTime = 15000,
             Price  = 0.086, -- 860$ / 10kg
             Random = { Min = 11, Max = 18 },
         },
-        ['Inorganic'] = {
-            Text   = '~b~Inorganic Disposal~w~~n~Bam phim ~g~[E]~w~ de tien hanh xu ly',
+        ['<font face="Roboto">Vô cơ</font>'] = {
+            Text   = '<font face="Roboto">~g~Xử lý rác vô cơ~w~~n~Bấm phím ~g~[E]~w~ để tiến hành xử lý</font>',
             RGB    = {255, 255, 255},
             Coords = vector3(729.827, -1291.548, 26.284),
             ProgressTime = 15000,

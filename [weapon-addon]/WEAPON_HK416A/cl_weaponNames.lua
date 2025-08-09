@@ -1,1 +1,0 @@
-AddTextEntry("WEAPON_HK416A", "WEAPON_HK416A")

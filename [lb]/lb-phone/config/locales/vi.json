@@ -1,0 +1,1821 @@
+{
+  "LABEL": "Tiếng Việt",
+  "SEARCH": "Tìm kiếm",
+  "CANCEL": "Hủy",
+  "NOW": "bây giờ",
+  "D": "ng",
+  "H": "g",
+  "M": "p",
+  "S": "g",
+
+  "APP_NAMES": {
+    "Phone": "Điện thoại",
+    "Messages": "Tin nhắn",
+    "Notes": "Ghi chú",
+    "Settings": "Cài đặt",
+    "Photos": "Ảnh",
+    "Camera": "Máy ảnh",
+    "Weather": "Thời tiết",
+    "Calculator": "Máy tính",
+    "AppStore": "Ứng dụng",
+    "Clock": "Đồng hồ",
+    "Maps": "Bản đồ",
+    "YellowPages": "Danh bạ",
+    "MarketPlace": "Chợ",
+    "Wallet": "Ví",
+    "Home": "Nhà",
+    "Garage": "Garage",
+    "Music": "Nhạc",
+    "DarkChat": "Trò chuyện tối",
+    "Crypto": "Tiền ảo",
+    "Mail": "Thư",
+    "Services": "Dịch vụ",
+    "VoiceMemo": "Ghi âm",
+    "Twitter": "Chim xanh",
+    "Instagram": "InstaPic",
+    "Tinder": "Kết đôi",
+    "TikTok": "Trendy"
+  },
+
+  "APPS": {
+    "SETTINGS": {
+      "TITLE": "Cài đặt",
+      "BACK": "Quay lại",
+      "DONE": "Xong",
+      "EDIT": "Chỉnh sửa",
+      "AIRPLANE_MODE": "Chế độ máy bay",
+      "AIRPLANE_MODE_DESCRIPTION": "Tắt cuộc gọi, dữ liệu di động,...",
+      "STREAMER_MODE": "Chế độ Streamer",
+      "STREAMER_MODE_DESCRIPTION": "Làm mờ thông tin nhạy cảm",
+      "GENERAL": "Chung",
+      "GENERAL_DESCRIPTION": "Cài đặt chung cho điện thoại",
+      "ABOUT": "Giới thiệu",
+      "NAME": "Tên",
+      "VERSION": "Phiên bản",
+      "MODEL_NAME": "Tên mẫu",
+      "SERIAL_NUMBER": "Số sê-ri",
+      "DEVELOPED_BY": "Phát triển bởi",
+      "PURCHASE_AT": "Mua tại",
+      "SONGS": "Bài hát",
+      "VIDEOS": "Video",
+      "PHOTOS": "Ảnh",
+      "APPLICATIONS": "Ứng dụng",
+      "CAPACITY": "Dung lượng",
+      "AVAILABLE": "Khả dụng",
+      "SOFTWARE_UPDATE": "Cập nhật phần mềm",
+      "AUTOMATIC_UPDATES": "Cập nhật tự động",
+      "DATE_TIME": "Ngày & Giờ",
+      "24_HOUR_TIME": "Định dạng 24 giờ",
+      "SET_AUTOMATICALLY": "Đặt tự động",
+      "TIME_ZONE": "Múi giờ",
+      "LANGUAGE_REGION": "Ngôn ngữ & Khu vực",
+      "LANGUAGE": "Ngôn ngữ",
+      "TEMPERATURE": "Nhiệt độ",
+      "CELCIUS": "Độ C",
+      "FAHRENHEIT": "Độ F",
+      "BATTERY": "Pin",
+      "BATTERY_DESCRIPTION": "Xem thời lượng và mức sử dụng pin",
+      "SOUND_HAPTICS": "Âm thanh & Rung",
+      "SOUND_HAPTICS_DESCRIPTION": "Thay đổi âm thanh và rung",
+      "SOUND_HAPTICS_PATTERNS": "Mẫu âm thanh và rung",
+      "RINGTONE": "Nhạc chuông",
+      "TEXT_TONE": "Âm báo tin nhắn",
+      "RINGTONE_VOLUME": "Âm lượng nhạc chuông và cảnh báo",
+      "CALL_VOLUME": "Âm lượng cuộc gọi",
+      "DEFAULT": "Mặc định",
+      "PHONE_STORAGE": "Dung lượng điện thoại",
+      "STORAGE": "Dung lượng",
+      "USED": "Đã dùng",
+      "OF": "trên",
+      "DISPLAY_BRIGHTNESS": "Màn hình & Độ sáng",
+      "DISPLAY_BRIGHTNESS_DESCRIPTION": "Điều chỉnh màn hình & độ sáng",
+      "DARK": "Tối",
+      "LIGHT": "Sáng",
+      "APPEARANCE": "Giao diện",
+      "AUTOMATIC": "Tự động",
+      "BRIGHTNESS": "Độ sáng",
+      "PHONE_SCALE": "Tỉ lệ điện thoại",
+      "FRAME_COLOR": "Màu khung",
+      "WALLPAPER": "Hình nền",
+      "WALLPAPER_DESCRIPTION": "Thay đổi hình nền và các cài đặt nền khác",
+      "WALLPAPERS": "Hình nền",
+      "CHOOSE_NEW_WALLPAPER": "Chọn hình nền mới",
+      "NOTIFICATIONS": "Thông báo",
+      "NOTIFICATIONS_DESCRIPTION": "Chọn ứng dụng được gửi thông báo",
+      "ALLOW_NOTIFICATIONS": "Cho phép thông báo",
+      "SOUNDS": "Âm thanh",
+      "PHONE": "Điện thoại",
+      "PHONE_DESCRIPTION": "Bật/tắt hiển thị số, chặn số,...",
+      "BLOCKED_CONTACTS": "Danh bạ bị chặn",
+      "MY_NUMBER": "Số của tôi",
+      "SHOW_CALLER_ID": "Hiển thị ID người gọi",
+      "UNBLOCK_POPUP": {
+        "TITLE": "Bỏ chặn số",
+        "TEXT": "Bạn có chắc muốn bỏ chặn số này?",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Bỏ chặn"
+      },
+      "FACE_ID_PASSWORD": "Mở khóa khuôn mặt & Mật mã",
+      "FACE_ID_PASSWORD_DESCRIPTION": "Bảo mật điện thoại",
+      "ENTER_PASSCODE": "Nhập mật mã",
+      "PASSCODE": "Mật mã",
+      "FACE_ID": "Mở khóa khuôn mặt",
+      "RESET_FACE_ID": "Đặt lại mở khóa khuôn mặt",
+      "ENABLE_FACE_ID": "Bật mở khóa khuôn mặt",
+      "PIN_CODE": "Mã PIN",
+      "PIN_CODE_ERROR": {
+        "TITLE": "Lỗi",
+        "WRONG": "Sai mã PIN",
+        "OK": "OK"
+      },
+      "DISABLE_FACE_ID_POPUP": {
+        "TITLE": "Tắt mở khóa khuôn mặt",
+        "TEXT": "Bạn có chắc muốn tắt mở khóa khuôn mặt?",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Tắt"
+      },
+      "ENABLE_FACE_ID_POPUP": {
+        "TITLE": "Bật mở khóa khuôn mặt",
+        "TEXT": "Bạn có chắc muốn bật mở khóa khuôn mặt?",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Bật"
+      },
+      "DISABLE_PIN_POPUP": {
+        "TITLE": "Tắt mã PIN",
+        "TEXT": "Bạn có chắc muốn tắt mã PIN? (Thao tác này cũng tắt mở khóa khuôn mặt)",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Xác nhận"
+      },
+      "TURN_PASSCODE_OFF": "Tắt mật mã",
+      "TURN_PASSCODE_ON": "Bật mật mã",
+      "CHANGE_PASSCODE": "Đổi mật mã",
+      "CLOUD_BACKUP": "Sao lưu đám mây",
+      "YOUR_PROFILE": "Hồ sơ của bạn",
+      "CREATE_BACKUP": "Tạo sao lưu",
+      "BACKUPS": "Bản sao lưu",
+      "SAVE_BACKUP_POPUP": {
+        "TITLE": "Lưu sao lưu",
+        "TEXT": "Bạn có chắc muốn lưu bản sao lưu dữ liệu? (Sẽ lưu danh bạ, ảnh và cài đặt)",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Lưu"
+      },
+      "APPLY_BACKUP_POPUP": {
+        "TITLE": "Khôi phục sao lưu",
+        "TEXT": "Bạn có chắc muốn áp dụng bản sao lưu này? (Sẽ ghi đè danh bạ, ảnh và cài đặt)",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Áp dụng"
+      },
+      "BACKUP_ERROR_POPUP": {
+        "WARNING": "Cảnh báo",
+        "ERROR": "Lỗi",
+        "ALREADY_HAVE": "Bạn đã có bản sao lưu cho số này",
+        "SAME_PHONE": "Không thể áp dụng bản sao lưu từ cùng một điện thoại",
+        "OK": "OK"
+      },
+      "SUCCESS": "Thành công",
+      "SUCCESS_TEXT": "Điện thoại sẽ khởi động lại trong 5 giây...",
+      "OK": "OK",
+      "ON": "Bật",
+      "OFF": "Tắt",
+      "REMOVE_BACKUP_POPUP": {
+        "TITLE": "Xóa bản sao lưu",
+        "TEXT": "Bạn có chắc muốn xóa bản sao lưu này?",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Xóa"
+      },
+      "RESET_POPUP": {
+        "TITLE": "Đặt lại điện thoại",
+        "TEXT": "Bạn có chắc muốn đặt lại điện thoại? [SẼ XÓA TOÀN BỘ]",
+        "CANCEL": "Hủy",
+        "CONFIRM": "Đặt lại"
+      },
+      "UP_TO_DATE": "Điện thoại đã được cập nhật",
+      "BLUR_HOMESCREEN": "Làm mờ màn hình chính"
+    },
+
+    "NOTES": {
+      "TITLE": "Ghi chú",
+      "SEARCH_PLACEHOLDER": "Tìm kiếm",
+      "FOOTER": "{amount} ghi chú",
+      "NEW_NOTE": "Ghi chú mới",
+      "LAST_EDITED": "Chỉnh sửa lần cuối: {date}",
+      "DELETE_TITLE": "Xóa {title}",
+      "DELETE_TEXT": "Bạn có chắc muốn xóa '{title}'?",
+      "BUTTON_CANCEL": "Hủy",
+      "BUTTON_DELETE": "Xóa"
+    },
+
+    "CLOCK": {
+      "WORLDCLOCK": {
+        "TITLE": "Giờ thế giới",
+        "TODAY": "Hôm nay",
+        "TOMORROW": "Ngày mai",
+        "YESTERDAY": "Hôm qua",
+        "LOCAL_TIME": "Giờ địa phương",
+        "HRS": "{time} giờ"
+      },
+      "ALARM": {
+        "TITLE": "Báo thức",
+        "ADD": "Thêm báo thức",
+        "CANCEL": "Hủy",
+        "EDIT": "Chỉnh sửa",
+        "DONE": "Xong",
+        "SAVE": "Lưu",
+        "LABEL": "Nhãn",
+        "SOUND": "Âm báo",
+        "SNOOZE": "Báo lại",
+        "DELETE_TITLE": "Xóa báo thức",
+        "DELETE_TEXT": "Bạn có chắc muốn xóa báo thức này?",
+        "BUTTON_CANCEL": "Hủy",
+        "BUTTON_DELETE": "Xóa",
+        "ALARMS": "Báo thức",
+        "NEW_ALARM": "Báo thức mới",
+        "EDIT_ALARM": "Chỉnh sửa báo thức"
+      },
+      "STOPWATCH": {
+        "TITLE": "Bấm giờ",
+        "START": "Bắt đầu",
+        "STOP": "Dừng",
+        "RESET": "Đặt lại",
+        "LAP": "Vòng",
+        "TIME": "Thời gian",
+        "TOTAL": "Tổng",
+        "NO_LAPS": "Chưa có vòng"
+      },
+      "TIMER": {
+        "TITLE": "Hẹn giờ",
+        "START": "Bắt đầu",
+        "STOP": "Dừng",
+        "CANCEL": "Hủy",
+        "HOURS": "Giờ",
+        "MINUTES": "Phút",
+        "SECONDS": "Giây",
+        "NO_RECENTS": "Không có gần đây"
+      },
+      "ALERT": {
+        "STOP": "Dừng",
+        "RESTART": "Khởi động lại"
+      }
+    },
+
+    "CAMERA": {
+      "VIDEO": "Video",
+      "PHOTO": "Ảnh",
+      "LANDSCAPE": "Ngang",
+      "UPLOADING": "Đang tải lên"
+    },
+
+    "DARKCHAT": {
+      "TITLE": "Trò chuyện tối",
+      "SEARCH": "Tìm kênh",
+      "CANCEL": "Hủy",
+      "SET": "Đặt",
+      "JOIN": "Tham gia",
+      "LEAVE": "Rời",
+      "NEW_ROOM": "Phòng mới",
+      "NEW_ROOM_TEXT": "Nhập mã phòng để tham gia hoặc tạo phòng",
+      "ROOM_CODE": "Mã phòng",
+      "LEAVE_ROOM": "Rời phòng",
+      "LEAVE_ROOM_TEXT": "Bạn có chắc muốn rời phòng này?",
+      "NOW": "Bây giờ",
+      "INPUT_PLACEHOLDER": "Nhập tin nhắn...",
+      "NO_CHATS": "Chưa có trò chuyện",
+      "NO_CHATS_TEXT": "Bạn chưa tham gia kênh nào. Hãy tham gia/tạo bằng cách bấm dấu cộng ở góc trên bên phải.",
+      "MEMBER": "Thành viên",
+      "MEMBERS": "Thành viên",
+
+      "USERNAME": "Tên đăng nhập",
+      "PASSWORD": "Mật khẩu",
+      "LOGIN": "Đăng nhập",
+      "SIGN_UP": "Đăng ký",
+      "NO_ACCOUNT": "Chưa có tài khoản?",
+      "ALREADY_HAVE": "Đã có tài khoản?",
+      "USERNAME_NOT_ALLOWED": "Tên người dùng không được phép",
+
+      "CHANGE_ACCOUNT": "Đổi tài khoản",
+      "CHANGE_PASSWORD": "Đổi mật khẩu",
+      "DELETE_ACCOUNT": "Xóa tài khoản",
+
+      "ERROR": "Lỗi",
+      "INVALID_LENGTH": "Mật khẩu cần ít nhất 3 ký tự",
+      "USERNAME_TAKEN": "Tên người dùng đã tồn tại",
+      "UNKNOWN": "Lỗi không xác định",
+      "INVALID_USERNAME": "Tên người dùng không tồn tại",
+      "INCORRECT_PASSWORD": "Sai mật khẩu",
+      "OK": "OK",
+
+      "LEAVE_CHANNEL": {
+        "TITLE": "Rời kênh",
+        "DESCRIPTION": "Bạn có chắc muốn rời kênh này?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Rời"
+      },
+
+      "SET_PASSWORD_POPUP": {
+        "TITLE": "Đặt mật khẩu",
+        "DESCRIPTION": "Bạn cần đặt mật khẩu cho tài khoản của mình",
+        "PLACEHOLDER": "Mật khẩu"
+      }
+    },
+    "APPSTORE": {
+      "TITLE": "Ứng dụng",
+      "SEARCH": "Tìm kiếm",
+      "GET": "Tải",
+      "OPEN": "Mở",
+      "TODAY": "Hôm nay",
+      "POPULAR_APPS": "Ứng dụng phổ biến",
+      "GAMES": "Trò chơi",
+      "APPS": "Ứng dụng",
+      "WHAT_WE_PLAYING": "Chúng tôi đang chơi gì",
+      "INFORMATION": "Thông tin",
+      "PROVIDER": "Nhà cung cấp",
+      "SIZE": "Kích thước",
+      "COMPATIBILITY": "Tương thích",
+      "IN_APP_PURCHASES": "Mua hàng trong ứng dụng",
+      "WORKS_WITH_PHONE": "Hoạt động trên điện thoại này",
+      "NO": "Không",
+      "YES": "Có",
+      "PURCHASE_APP_POPUP": {
+        "TITLE": "Mua ứng dụng",
+        "DESCRIPTION": "Bạn có muốn mua {app} với giá {price}?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Mua"
+      }
+    },
+    "PHOTOS": {
+      "TITLE": "Ảnh",
+      "SELECT": "Chọn",
+      "CANCEL": "Hủy",
+      "EDIT": "Chỉnh sửa",
+      "DONE": "Xong",
+      "DELETE": "Xóa",
+      "SELECT_ITEMS": "Chọn mục",
+      "SELECTED_COUNT": "{count} mục đã chọn",
+
+      "PHOTOS": "Ảnh",
+      "ALBUMS": "Album",
+      "LIBRARY": "Thư viện",
+      "GALLERY": "Bộ sưu tập",
+      "MY_ALBUMS": "Album của tôi",
+      "MEDIA_TYPES": "Loại phương tiện",
+      "NEW_ALBUM_POPUP": {
+        "TITLE": "Album mới",
+        "DESCRIPTION": "Nhập tên cho album này",
+        "PLACEHOLDER": "Tiêu đề",
+        "CANCEL": "Hủy",
+        "PROCEED": "Lưu"
+      },
+      "REMOVE_ALBUM": {
+        "TITLE": "Xóa \"{name}\"",
+        "DESCRIPTION": "Bạn có chắc muốn xóa album \"{name}\"? Ảnh sẽ không bị xóa",
+        "CANCEL": "Hủy",
+        "PROCEED": "Xóa"
+      },
+      "RENAME_ALBUM_POPUP": {
+        "TITLE": "Đổi tên album",
+        "DESCRIPTION": "Nhập tên mới cho album này",
+        "PLACEHOLDER": "Tên album mới",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "DELETE_IMAGE_POPUP": {
+        "TITLE": "Xóa ảnh",
+        "DESCRIPTION": "Bạn có chắc muốn xóa ảnh này?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Xóa"
+      },
+      "IMPORT_IMAGE_POPUP": {
+        "TITLE": "Nhập vào album",
+        "DESCRIPTION": "Nhập một ảnh vào album này",
+        "CANCEL": "Hủy",
+        "PROCEED": "Nhập",
+        "PLACEHOLDER": "URL ảnh"
+      },
+
+      "NO_PHOTOS": "Không có ảnh hoặc video",
+      "NO_PHOTOS_INSTRUCTIONS": "Bạn có thể chụp ảnh và quay video bằng máy ảnh",
+      "PHOTO_COUNT": "{amount} ảnh",
+      "VIDEO_COUNT": "{amount} video",
+
+      "DELETE_CONTEXT_TITLE": "Bạn muốn xóa {type} hay chỉ xóa khỏi album",
+      "THESE_PHOTOS": "những ảnh này",
+      "THIS_PHOTO": "ảnh này",
+      "REMOVE_FROM_ALBUM": "Xóa khỏi album",
+      "ADD_TO_ALBUM": "Thêm vào album",
+      "ADD_TO_FAVOURITES": "Thêm vào mục yêu thích",
+      "REMOVE_FROM_FAVOURITES": "Xóa khỏi mục yêu thích",
+      "VIDEOS": "Video",
+      "SELFIES": "Ảnh selfie",
+      "SCREENSHOTS": "Ảnh chụp màn hình",
+      "IMPORTS": "Ảnh nhập",
+      "DUPLICATES": "Ảnh trùng",
+      "YEARS": "Năm",
+      "MONTHS": "Tháng",
+      "DAYS": "Ngày",
+      "ALL_PHOTOS": "Tất cả ảnh",
+
+      "FAVOURITES": "Yêu thích",
+      "RECENTS": "Gần đây"
+    },
+    "WEATHER": {
+      "TITLE": "Thời tiết",
+      "HOURLY_FORECAST": "Dự báo theo giờ",
+      "NOW": "Bây giờ",
+      "FEELS_LIKE": "Cảm giác như",
+      "FEELS_LIKE_SAME": "Tương tự nhiệt độ thực tế.",
+      "FEELS_LIKE_HUMIDITY": "Độ ẩm khiến cảm giác nóng hơn",
+      "FEELS_LIKE_WIND": "Gió khiến cảm giác lạnh hơn",
+      "SUNRISE": "Bình minh",
+      "SUNSET": "Hoàng hôn",
+      "WIND": "Gió",
+      "PRECIPITATION": "Lượng mưa",
+      "LAST_24H": "trong 24h qua",
+      "EXPECTED_24H": "dự kiến trong 24h tới",
+      "TYPES": {
+        "CLOUDY": "Có mây",
+        "LIGHT_RAIN": "Mưa nhỏ",
+        "HEAVY_RAIN": "Mưa lớn",
+        "RAIN": "Mưa",
+        "SNOW": "Tuyết",
+        "FOG": "Sương mù",
+        "CLEAR": "Trời quang",
+        "MOSTLY_CLEAR": "Hầu như quang",
+        "THUNDER": "Sấm",
+        "TORNADO": "Lốc xoáy",
+        "WINDY": "Có gió"
+      }
+    },
+    "MESSAGES": {
+      "TITLE": "Tin nhắn",
+      "NEW_MESSAGE": "Tin nhắn mới",
+      "PEOPLE": "Người",
+      "MEMBERS": "Thành viên",
+      "OTHER": "Khác",
+      "SENT_A_PHOTO": "Đã gửi một ảnh",
+      "SENT_AUDIO_MESSAGE": "Đã gửi tin nhắn âm thanh",
+      "SENT": "Đã gửi",
+      "REQUESTED": "Đã yêu cầu",
+      "MISSED_CALL": "{number} đã gọi nhưng bạn không trả lời, bấm số để gọi lại",
+      "NOT_DELIVERED": "Không gửi được",
+      "PLACEHOLDER": "Tin nhắn văn bản",
+      "DONE": "Xong",
+      "EDIT": "Chỉnh sửa",
+      "READ": "Đã đọc",
+      "CANCEL": "Hủy",
+      "SEND": "Gửi",
+      "UNKNOWN": "Không xác định",
+      "TO": "Tới",
+      "SEARCH": "Tìm kiếm",
+      "ADD_MEMBER": "Thêm thành viên",
+      "SHARE_LOCATION": "Chia sẻ vị trí của tôi",
+      "LEAVE_GROUP": "Rời nhóm",
+      "SENT_LOCATION": "Đã chia sẻ vị trí, bấm để mở trong Bản đồ",
+      "SENT_LOCATION_SHORT": "Đã chia sẻ vị trí",
+      "TRIED_TO_CALL": "{number} đã cố gắng gọi bạn",
+      "DELETE": "Xóa",
+      "GROUP": "Nhóm",
+      "GROUP_NAME": "Tên nhóm",
+      "REMOVE_POPUP": {
+        "TITLE": "Xóa thành viên",
+        "TEXT": "Bạn có chắc muốn xóa {name} khỏi nhóm?",
+        "REMOVE": "Xóa"
+      },
+      "LEAVE_POPUP": {
+        "TITLE": "Rời nhóm",
+        "TEXT": "Bạn có chắc muốn rời nhóm này?",
+        "LEAVE": "Rời"
+      },
+      "ADD_POPUP": {
+        "TITLE": "Thêm thành viên",
+        "TEXT": "Nhập số để thêm vào nhóm '{name}'?",
+        "ADD": "Thêm"
+      },
+      "SEND_LOCATION_POPUP": {
+        "TITLE": "Chia sẻ vị trí",
+        "TEXT": "Bạn có muốn chia sẻ vị trí của mình?",
+        "CANCEL": "Hủy",
+        "SEND": "Gửi"
+      },
+      "PAY": {
+        "REQUEST": "Yêu cầu",
+        "REQUESTED": "Đã yêu cầu",
+        "PAY": "Thanh toán",
+        "SEND": "Gửi",
+        "SEND_TITLE": "Gửi {amount}",
+        "SEND_DESCRIPTION": "Bạn có muốn gửi {amount} cho {name}?",
+        "SEND_BUTTON_CANCEL": "Hủy",
+        "SEND_BUTTON_SEND": "Gửi"
+      },
+      "PAYMENT_FAILED_POPUP": {
+        "TITLE": "Thanh toán thất bại",
+        "DESCRIPTION": "Lỗi: {error}",
+        "CLOSE": "Đóng"
+      },
+      "DELETE_CONVERSATION": {
+        "TITLE": "Xóa hội thoại",
+        "DESCRIPTION": "Bạn có chắc muốn xóa hội thoại này?",
+        "CANCEL": "Hủy",
+        "DELETE": "Xóa"
+      },
+      "REMOVE_AVATAR_POPUP": {
+        "TITLE": "Xóa ảnh đại diện nhóm",
+        "DESCRIPTION": "Bạn có chắc muốn xóa ảnh đại diện nhóm?",
+        "CANCEL": "Hủy",
+        "REMOVE": "Xóa"
+      },
+      "MARK_AS_READ": "Đánh dấu đã đọc",
+      "MESSAGE_DELETED": "Tin nhắn đã bị xóa",
+      "OPEN_IN_MAPS": "Mở trong Bản đồ",
+      "USERS_LOCATION": "Vị trí của {user}",
+      "START_RECORDING": "Nhấn nút để bắt đầu ghi âm",
+      "LOADING": "Đang tải...",
+      "EMPTY_RECORDING": {
+        "TITLE": "Bản ghi rỗng",
+        "DESCRIPTION": "Bạn không thể gửi bản ghi rỗng",
+        "OK": "OK"
+      }
+    },
+    "PHONE": {
+      "TITLE": "Điện thoại",
+      "DONE": "Xong",
+      "EDIT": "Chỉnh sửa",
+      "CANCEL": "Hủy",
+      "CALL": {
+        "CALL_TITLE": "Gọi {name}",
+        "CALL_TEXT": "Bạn có chắc muốn gọi {name}?",
+        "CALL_BUTTON_CANCEL": "Hủy",
+        "CALL_BUTTON_CALL": "Gọi",
+        "NO_CALLER_ID": "Không có ID người gọi",
+        "UNKNOWN": "Không xác định",
+        "USER_BUSY": "Người dùng đang bận",
+        "USER_UNAVAILABLE": "Người dùng không khả dụng",
+        "CALL_BACK": "Gọi lại",
+        "DECLINE": "Từ chối",
+        "ACCEPT": "Chấp nhận",
+        "END": "Kết thúc",
+        "VIDEO_CALL": "Cuộc gọi video",
+        "MUTE": "Tắt tiếng",
+        "KEYPAD": "Bàn phím",
+        "SPEAKER": "Loa",
+        "ADD_CALL": "Thêm cuộc gọi",
+        "VIDEO": "Video",
+        "CONTACTS": "Danh bạ",
+        "MOBILE": "Di động",
+        "VIDEO_CALL_REQUEST": {
+          "TITLE": "Yêu cầu gọi video",
+          "DESCRIPTION": "Bạn có muốn chấp nhận cuộc gọi video?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Chấp nhận"
+        },
+        "REQUEST_VIDEO": {
+          "TITLE": "Cuộc gọi video",
+          "DESCRIPTION": "Bạn có muốn bắt đầu cuộc gọi video?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "STOP_VIDEO": {
+          "TITLE": "Dừng video",
+          "DESCRIPTION": "Bạn có chắc muốn dừng chia sẻ video?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Dừng"
+        }
+      },
+      "CONTACTS": {
+        "TITLE": "Danh bạ",
+        "FIRST_NAME": "Tên",
+        "LAST_NAME": "Họ",
+        "PHONE_NUMBER": "Số điện thoại",
+        "MY_CARD": "Thông tin của tôi",
+        "ADD_PHOTO": "Thêm ảnh",
+        "REMOVE_CONTACT_TITLE": "Xóa liên hệ",
+        "REMOVE_CONTACT_TEXT": "Bạn có chắc muốn xóa liên hệ này?",
+        "REMOVE_CONTACT_BUTTON_CANCEL": "Hủy",
+        "REMOVE_CONTACT_BUTTON_DELETE": "Xóa",
+        "DELETE_CONTACT": "Xóa liên hệ",
+        "MESSAGE": "nhắn tin",
+        "CALL": "gọi",
+        "VIDEO": "video",
+        "SHARE": "chia sẻ",
+        "MAIN": "chính",
+        "SHARE_CONTACT": "Chia sẻ liên hệ",
+        "SHARE_LOCATION": "Chia sẻ vị trí của tôi",
+        "REMOVE_FAVORITE": "Xóa khỏi yêu thích",
+        "ADD_FAVORITE": "Thêm vào yêu thích",
+        "ADD_CONTACT": "Thêm vào danh bạ",
+        "UNBLOCK_CALLER": "Bỏ chặn người gọi này",
+        "BLOCK_CALLER": "Chặn người gọi này",
+        "UNBLOCK_NUMBER_TITLE": "Bỏ chặn số",
+        "UNBLOCK_NUMBER_TEXT": "Bạn có chắc muốn bỏ chặn {number}?",
+        "UNBLOCK_NUMBER_BUTTON_CANCEL": "Hủy",
+        "UNBLOCK_NUMBER_BUTTON_UNBLOCK": "Bỏ chặn",
+        "BLOCK_NUMBER_TITLE": "Chặn số",
+        "BLOCK_NUMBER_TEXT": "Bạn có chắc muốn chặn {number}?",
+        "BLOCK_NUMBER_BUTTON_CANCEL": "Hủy",
+        "BLOCK_NUMBER_BUTTON_BLOCK": "Chặn",
+        "EMAIL": "Email",
+        "ADDRESS": "Địa chỉ",
+        "CHANGE_AVATAR": "Đổi ảnh đại diện",
+        "REMOVE_AVATAR": "Xóa ảnh đại diện"
+      },
+      "FAVOURITES": {
+        "TITLE": "Yêu thích",
+        "REMOVE_TITLE": "Xóa khỏi yêu thích",
+        "REMOVE_TEXT": "Bạn có chắc muốn xóa liên hệ này khỏi danh sách yêu thích?",
+        "REMOVE_BUTTON_CANCEL": "Hủy",
+        "REMOVE_BUTTON_REMOVE": "Xóa"
+      },
+      "KEYPAD": {
+        "TITLE": "Bàn phím",
+        "ADD_NUMBER": "Thêm số"
+      },
+      "RECENTS": {
+        "TITLE": "Gần đây",
+        "ALL": "Tất cả",
+        "MISSED": "Cuộc gọi nhỡ"
+      },
+      "VOICEMAIL": {
+        "TITLE": "Thư thoại",
+        "AT": "lúc",
+        "DELETE_POPUP": {
+          "TITLE": "Xóa thư thoại",
+          "DESCRIPTION": "Bạn có chắc muốn xóa thư thoại này?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Xóa"
+        },
+        "CALL_POPUP": {
+          "TITLE": "Gọi",
+          "DESCRIPTION": "Bạn có chắc muốn gọi {number}?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Gọi"
+        }
+      }
+    },
+    "WALLET": {
+      "TITLE": "Ví",
+      "BALANCE": "Số dư",
+      "SEND": "Gửi",
+      "NEXT": "Tiếp",
+      "DONE": "Xong",
+      "DONE_SUBTITLE": "Bạn đã gửi {amount} cho {number}",
+      "NO_REFUNDS": "Thanh toán không hoàn lại, hãy kiểm tra kỹ số điện thoại.",
+      "NEW_BALANCE": "Số dư mới",
+      "HOME": "Trang chủ",
+      "LATEST_TRANSACTIONS": "Giao dịch gần đây",
+      "TRANSACTIONS": "Giao dịch",
+      "ALL_TRANSACTIONS": "Tất cả giao dịch",
+      "LATEST_BILLS": "Hóa đơn gần đây",
+      "NOW": "Bây giờ",
+      "AGO": "trước",
+      "SELECT_CONTACT": "Chọn liên hệ",
+      "TODAY": "Hôm nay",
+      "YESTERDAY": "Hôm qua",
+
+      "INSUFFICIENT_FUNDS": {
+        "TITLE": "Không đủ tiền",
+        "DESCRIPTION": "Bạn không đủ tiền để gửi số tiền này"
+      },
+      "NUMBER_DOES_NOT_EXIST": {
+        "TITLE": "Không thể thực hiện",
+        "DESCRIPTION": "Số bạn nhập không tồn tại hoặc người chơi không trực tuyến"
+      },
+      "AIRPLANE_MODE": {
+        "TITLE": "Lỗi",
+        "DESCRIPTION": "Bạn đang cố thực hiện một hành động yêu cầu kết nối internet, hãy tắt chế độ máy bay để tiếp tục."
+      },
+      "INVALID_AMOUNT": {
+        "TITLE": "Số tiền không hợp lệ",
+        "DESCRIPTION": "Bạn đã nhập số tiền không hợp lệ"
+      },
+      "FAILED_SEND": {
+        "TITLE": "Gửi thất bại",
+        "DESCRIPTION": "Không thể gửi tiền (không có điện thoại)"
+      },
+      "EXCEED_DAILY": {
+        "TITLE": "Vượt quá giới hạn ngày",
+        "DESCRIPTION": "Bạn đã vượt quá giới hạn giao dịch trong ngày"
+      },
+      "EXCEED_WEEKLY": {
+        "TITLE": "Vượt quá giới hạn tuần",
+        "DESCRIPTION": "Bạn đã vượt quá giới hạn giao dịch trong tuần"
+      },
+      "FAILED_ADD": {
+        "TITLE": "Thêm tiền thất bại",
+        "DESCRIPTION": "Không thể thêm tiền vào tài khoản được chỉ định"
+      },
+
+      "OK": "OK"
+    },
+    "GARAGE": {
+      "TITLTE": "Garage",
+      "ACTIONS": "Hành động",
+      "MY_CARS": "Xe của tôi",
+      "OUT": "Đang sử dụng",
+      "GARAGE": "Garage",
+      "IMPOUNDED": "Bị tạm giữ",
+      "IMPOUND_INFO": "Thông tin tạm giữ",
+      "LOCATION": "Vị trí",
+      "SUMMON": "Triệu hồi",
+      "VALET": "Giao xe",
+      "STATISTICS": "Thống kê",
+      "FUEL": "Nhiên liệu",
+      "ENGINE": "Động cơ",
+      "BODY": "Thân xe",
+      "VEHICLE": "Phương tiện",
+      "STATUS": "Trạng thái",
+      "LOCKED": "Đã khóa",
+      "LOCK": "Khóa",
+      "UNLOCKED": "Đã mở khóa",
+      "UNLOCK": "Mở khóa",
+
+      "WAYPOINT_POPUP": {
+        "TITLE": "Đặt điểm đến",
+        "TEXT": "Bạn có muốn đặt điểm đến cho {model} của mình?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "VALET_POPUP": {
+        "TITLE": "Giao xe",
+        "TEXT": "Bạn có muốn giao {model} ({plate}) của mình?",
+        "TEXT_PAID": "Bạn có muốn giao {model} ({plate}) của mình với giá {amount}?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "LOCK_POPUP": {
+        "TITLE": "{toggle} xe",
+        "TEXT": "Bạn có muốn {toggle} xe của mình?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "IMPOUND_REASON": {
+        "REASON": "Lý do",
+        "RETRIEVABLE": "Có thể lấy lại",
+        "IMPOUNDER": "Người tạm giữ",
+        "PRICE": "Chi phí"
+      }
+    },
+    "HOME": {
+      "TITLE": "Nhà",
+      "MY_HOMES": "Nhà của tôi",
+      "MY_HOME": "Nhà của tôi",
+      "KEY_ACCESS": "Quyền truy cập chìa khóa",
+      "ACTIONS": "Hành động",
+      "FRONT_DOOR": "Cửa chính",
+      "LOCATION": "Vị trí",
+      "SET_WAYPOINT": "Đặt điểm đến",
+      "UNLOCK": "Mở khóa",
+      "UNLOCKED": "Đã mở khóa",
+      "LOCK": "Khóa",
+      "LOCKED": "Đã khóa",
+      "GIVE_KEY": "Trao chìa khóa",
+      "MANAGE": "Quản lý",
+      "WAYPOINT_POPUP": {
+        "TITLE": "Đặt điểm đến",
+        "TEXT": "Bạn có muốn đặt điểm đến tới {home}?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "LOCK_POPUP": {
+        "TITLE": "{toggle} Nhà",
+        "TEXT": "Bạn có muốn {toggle} nhà của mình?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "GIVE_KEY_POPUP": {
+        "TITLE": "Trao chìa khóa",
+        "TEXT": "Nhập ID của người bạn muốn trao chìa khóa",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "REMOVE_KEY_POPUP": {
+        "TITLE": "Xóa quyền giữ chìa",
+        "TEXT": "Bạn có chắc muốn xóa quyền truy cập của {name}?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      }
+    },
+    "MARKETPLACE": {
+      "MARKETPLACE": "Chợ",
+      "TITLE": "Tiêu đề",
+      "SEARCH": "Tìm kiếm tin hoặc số",
+      "HOME": "Trang chủ",
+      "YOUR_POSTS": "Bài đăng của bạn",
+      "PRICE": "Giá",
+      "DESCRIPTION": "Mô tả",
+      "IMAGES": "Hình ảnh",
+      "POST": "Đăng",
+      "AMOUNT_OF_TOTAL": "{amount} trên {total}",
+      "MESSAGE": "Tin nhắn",
+      "CALL": "Gọi",
+      "REMOVE": "Xóa",
+
+      "ERROR_POPUP": {
+        "TITLE": "Lỗi",
+        "NO_TITLE": "Bạn cần nhập tiêu đề",
+        "NO_DESCRIPTION": "Bạn cần nhập mô tả",
+        "NO_PRICE": "Bạn cần nhập giá",
+        "NO_ATTACHMENTS": "Bạn cần đính kèm ít nhất một hình ảnh",
+        "OK": "OK"
+      },
+      "DELETE_POPUP": {
+        "TITLE": "Xóa bài đăng",
+        "TEXT": "Bạn có chắc muốn xóa bài đăng này?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Xóa"
+      }
+    },
+    "YELLOWPAGES": {
+      "PAGES": "Trang vàng",
+      "SEARCH": "Tìm kiếm bài đăng hoặc số",
+      "FROM": "Từ",
+      "CANCEL": "Hủy",
+      "NEW_POST": "Bài đăng mới",
+      "TITLE": "Tiêu đề",
+      "DESCRIPTION": "Mô tả",
+      "PRICE": "Giá",
+      "POST": "Đăng",
+      "CALL": "Gọi",
+      "ERROR_POPUP": {
+        "TITLE": "Lỗi",
+        "NO_TITLE": "Bạn cần nhập tiêu đề",
+        "NO_DESCRIPTION": "Bạn cần nhập mô tả",
+        "OK": "OK"
+      },
+      "DELETE_POPUP": {
+        "TITLE": "Xóa bài đăng",
+        "TEXT": "Bạn có chắc muốn xóa bài đăng này?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Xóa"
+      }
+    },
+    "MAIL": {
+      "TITLE": "Thư",
+      "YOU": "Bạn",
+      "UPDATED_NOW": "Vừa được cập nhật",
+      "NEW_MESSAGE": "Tin nhắn mới",
+      "INBOX": "Hộp thư",
+      "TO": "Tới",
+      "FROM": "Từ",
+      "SUBJECT": "Chủ đề",
+      "MESSAGE": "Tin nhắn",
+      "CANCEL": "Hủy",
+      "SEND": "Gửi",
+      "EMAIL": "Email",
+      "EMAIL_INVALID": "Địa chỉ email không hợp lệ",
+      "EMAIL_EXISTS": "Email đã tồn tại",
+      "PASSWORD": "Mật khẩu",
+      "WRONG_PASSWORD": "Sai mật khẩu",
+      "LOGIN": "Đăng nhập",
+      "NO_EMAIL": "Chưa có địa chỉ email?",
+      "CREATE_ONE": "Tạo mới",
+      "UNREAD": "Chưa đọc",
+      "CREATE_MAIL": "Tạo email",
+      "ALREADY_HAVE": "Đã có địa chỉ email?",
+      "ADD_EMAIL": "Thêm email",
+      "RE": "Hồi đáp: {subject}",
+      "CHANGE_ACCOUNT": "Đổi tài khoản",
+      "CHANGE_PASSWORD": "Đổi mật khẩu",
+      "DELETE_ACCOUNT": "Xóa tài khoản",
+      "SIGN_OUT_POPUP": {
+        "TITLE": "Đăng xuất",
+        "DESCRIPTION": "Bạn có chắc muốn đăng xuất?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "DELETE_MAIL_POPUP": {
+        "TITLE": "Xóa email",
+        "DESCRIPTION": "Bạn có chắc muốn xóa email này?",
+        "CANCEL": "Hủy",
+        "DELETE": "Xóa"
+      }
+    },
+    "MAPS": {
+      "TITLE": "Bản đồ",
+      "GO": "Đi",
+      "ADD": "Thêm",
+      "EDIT": "Sửa",
+      "DELETE": "Xóa",
+      "SET_WAYPOINT": "Đặt điểm đến",
+      "SHARE": "Chia sẻ",
+
+      "ADD_LOCATION_POPUP": {
+        "TITLE": "Thêm vị trí",
+        "DESCRIPTION": "Nhập tên vị trí bạn muốn thêm",
+        "PLACEHOLDER": "Tên",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "CHANGE_NAME_POPUP": {
+        "TITLE": "Đổi tên",
+        "DESCRIPTION": "Nhập tên mới cho vị trí",
+        "PLACEHOLDER": "Tên",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      }
+    },
+    "MUSIC": {
+      "TITLE": "Nhạc",
+      "LIBRARY": "Thư viện",
+      "SEARCH": "Tìm kiếm",
+      "ADD_QUEUE": "Thêm vào hàng đợi",
+      "ADD_PLAYLIST": "Thêm vào playlist",
+      "REMOVE_SONG": "Xóa bài hát",
+      "NOT_PLAYING": "Không phát",
+      "EDIT_PLAYLIST": "Chỉnh sửa playlist",
+      "DELETE_PLAYLIST": "Xóa playlist",
+      "SEARCH_PLACEHOLDER": "Nghệ sĩ, Bài hát, Album, Playlist",
+      "SONGS": "Bài hát",
+      "ALBUMS": "Album",
+      "PLAY": "Phát",
+      "SHUFFLE": "Ngẫu nhiên",
+      "ARTIST": "Nghệ sĩ",
+      "ALBUM": "Album",
+      "PLAYLIST": "Playlist",
+      "SONG": "Bài hát",
+      "SONG_EXISTS_POPUP": {
+        "TITLE": "Bài hát đã tồn tại",
+        "DESCRIPTION": "Bài hát này đã có trong playlist",
+        "CANCEL": "Hủy"
+      },
+      "NEW_PLAYLIST_POPUP": {
+        "TITLE": "Playlist mới",
+        "DESCRIPTION": "Tạo playlist mới",
+        "PLACEHOLDER": "Tên playlist",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "REMOVE_SONG_POPUP": {
+        "TITLE": "Xóa bài hát",
+        "DESCRIPTION": "Bạn có chắc muốn xóa bài hát này khỏi playlist?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      }
+    },
+    "TINDER": {
+      "TITLE": "Spark",
+      "LIKES_YOU_TOO": "cũng thích bạn!",
+      "KEEP_SWIPING": "Tiếp tục vuốt",
+      "SAY_SOMETHING_NICE": "Hãy nói điều gì đó dễ thương",
+      "NO_MORE": "Chúng tôi đã hết người để bạn vuốt, hãy quay lại sau!",
+      "SEND": "Gửi",
+      "AGREE_TERMS": "Bằng cách nhấn 'Tạo tài khoản', bạn đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi",
+      "CREATE_ACCOUNT": "Tạo tài khoản",
+      "AGE_PUBLIC": "Tuổi của bạn sẽ được hiển thị công khai",
+      "BE_OVER_18": "Bạn phải trên 18 tuổi để sử dụng dịch vụ này",
+      "NAME_MINIMUM": "Tên của bạn phải có ít nhất 3 ký tự",
+      "ADD_PHOTOS": "Thêm ảnh",
+      "PHOTOS_MINIMUM": "Bạn phải có ít nhất một ảnh",
+      "DESCRIPTION": "Hãy kể một chút về bản thân bạn",
+      "DESCRIPTION_MINIMUM": "Phần mô tả phải có ít nhất 10 ký tự",
+      "SHOW_ME": "Hiển thị tôi với",
+      "WOMEN": "Phụ nữ",
+      "MEN": "Nam giới",
+      "EVERYONE": "Mọi người",
+      "EVERYTHING": "Tất cả",
+      "I_AM": "Tôi là",
+      "MALE": "Nam",
+      "FEMALE": "Nữ",
+      "CONTINUE": "Tiếp tục",
+      "NAME": "Tên",
+      "PHOTOS": "Ảnh",
+      "ABOUT_ME": "Về tôi",
+      "INTERESTED_IN": "Quan tâm đến",
+      "GENDER": "Giới tính",
+      "SAVE": "Lưu",
+      "NEW_MATCHES": "Kết đôi mới",
+      "MESSAGES": "Tin nhắn",
+      "VISIBILITY": "Hiển thị hồ sơ",
+      "VISIBLE": "Hiển thị",
+      "HIDDEN": "Ẩn",
+      "HIDDEN_WARNING": "Tài khoản của bạn hiện đang ẩn. Bạn sẽ không được hiển thị cho người khác và không thể vuốt.",
+      "HIDDEN_PROFILE": "Hồ sơ của bạn không hoạt động. Bạn có thể kích hoạt lại trong phần cài đặt.",
+      "SEARCH_MATCHES": "Tìm kiếm kết đôi",
+      "DELETE_ACCOUNT": "Xóa tài khoản"
+    },
+    "INSTAGRAM": {
+      "TITLE": "InstaPic",
+      "SEND": "Gửi",
+      "POST": "Đăng",
+      "MESSAGE_PLACEHOLDER": "Tin nhắn...",
+      "NEW_MESSAGE": "Tin nhắn mới",
+      "NOW": "Bây giờ",
+      "GO_LIVE_POPUP": {
+        "TITLE": "Phát trực tiếp",
+        "DESCRIPTION": "Bạn có chắc muốn phát trực tiếp?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "END_LIVE_POPUP": {
+        "TITLE": "Kết thúc trực tiếp",
+        "DESCRIPTION": "Bạn có chắc muốn {action} buổi phát trực tiếp này?",
+        "CANCEL": "Hủy",
+        "END": "Kết thúc",
+        "LEAVE": "Rời"
+      },
+      "UNFOLLOW_POPUP": {
+        "TITLE": "Bỏ theo dõi",
+        "DESCRIPTION": "Bạn có chắc muốn bỏ theo dõi {name}?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "DELETE_POST_POPUP": {
+        "TITLE": "Xóa bài viết",
+        "DESCRIPTION": "Bạn có chắc muốn xóa bài viết này?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "SIGN_OUT_POPUP": {
+        "TITLE": "Đăng xuất",
+        "DESCRIPTION": "Bạn có chắc muốn đăng xuất?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "DELETE_STORY": {
+        "TITLE": "Xóa tin",
+        "DESCRIPTION": "Bạn có chắc muốn xóa tin này?",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+      "INVITE_LIVE_POPUP": {
+        "TITLE": "Mời phát trực tiếp",
+        "DESCRIPTION": "{username} đã mời bạn tham gia phát trực tiếp, bạn có muốn tham gia không?",
+        "NO": "Không",
+        "YES": "Có"
+      },
+      "REMOVE_LIVE_POPUP": {
+        "TITLE": "Xóa {username}",
+        "DESCRIPTION": "Bạn có chắc muốn xóa {username} khỏi buổi phát trực tiếp của bạn?",
+        "CANCEL": "Hủy",
+        "REMOVE": "Xóa"
+      },
+      "LEAVE_LIVE_POPUP": {
+        "TITLE": "Rời buổi trực tiếp",
+        "DESCRIPTION": "Bạn có chắc muốn rời buổi phát trực tiếp này?",
+        "LEAVE": "Rời"
+      },
+      "LIVE_ENDED": "Đã kết thúc trực tiếp",
+      "COMMENT_PLACEHOLDER": "Bình luận",
+      "LIVE": "Trực tiếp",
+      "YOUR_STORY": "Tin của bạn",
+      "CREATE_STORY": "Tạo tin",
+      "GO_LIVE": "Phát trực tiếp",
+      "EMPTY_FEED": "Hãy bắt đầu theo dõi mọi người để xem ảnh và video của họ tại đây",
+      "COMMENTS": "Bình luận",
+      "ADD_COMMENT_AS": "Bình luận với tư cách {name}",
+      "NEW_POST": "Bài viết mới",
+      "NEXT": "Tiếp theo",
+      "CAPTION_PLACEHOLDER": "Viết chú thích...",
+      "ACTIVITY": "Hoạt động",
+      "FOLLOW": "Theo dõi",
+      "FOLLOWING": "Đang theo dõi",
+      "FOLLOWERS": "Người theo dõi",
+      "FOLLOWER": "Người theo dõi",
+      "REQUESTED": "Đã yêu cầu",
+      "LIKES": "Lượt thích",
+      "LIKED_BY": "Được thích bởi",
+      "VIEW_ALL_COMMENTS": "Xem tất cả {count} bình luận",
+      "FIRST_COMMENT": "Hãy là người đầu tiên bình luận...",
+      "LOG_IN": "Đăng nhập",
+      "CREATE_ACCOUNT": "Tạo tài khoản",
+      "USERNAME_PLACEHOLDER": "Tên người dùng",
+      "NAME_PLACEHOLDER": "Tên",
+      "PASSWORD_PLACEHOLDER": "Mật khẩu",
+      "NOT_HAVE_ACCOUNT": "Chưa có tài khoản?",
+      "HAVE_ACCOUNT": "Đã có tài khoản?",
+      "LIKED_PHOTO": "đã thích ảnh của bạn.",
+      "LIKED_COMMENT": "đã thích bình luận của bạn: {comment}",
+      "COMMENTED": "đã bình luận về bài viết của bạn: {comment}",
+      "FOLLOWED": "đã bắt đầu theo dõi bạn.",
+      "DONE": "Xong",
+      "EDIT_PROFILE": "Chỉnh sửa hồ sơ",
+      "CHANGE_PICTURE": "Đổi ảnh đại diện",
+      "NAME": "Tên",
+      "BIO": "Tiểu sử",
+      "PRIVATE": "Bật/Tắt chế độ riêng tư",
+      "SIGN_OUT": "Đăng xuất",
+      "CHANGE_PASSWORD": "Đổi mật khẩu",
+      "DELETE_ACCOUNT": "Xóa tài khoản",
+      "POSTS": "Bài viết",
+      "MESSAGE": "Tin nhắn",
+      "SENT_A_PHOTO": "đã gửi một ảnh",
+      "TO": "Tới",
+      "SEND_A_MESSAGE": "Gửi tin nhắn...",
+      "STORY_VIEWERS": "Người xem",
+      "PARTICIPANTS": "Người tham gia",
+      "SEEN_BY": "Được xem bởi {count}",
+      "ADD_ACCOUNT": "Thêm tài khoản",
+      "INVITE": "Mời",
+      "INVITED": "Đã mời",
+      "REMOVE": "Xóa",
+      "IN_THIS_ROOM": "Trong phòng này",
+      "WHOS_WATCHING": "Ai đang xem",
+      "FOLLOW_REQUESTS": "Yêu cầu theo dõi",
+      "CONFIRM": "Xác nhận",
+      "DELETE": "Xóa",
+      "ANDOTHERS": "{username} + {amount} người khác",
+      "PRIVATE_ACCOUNT": "Tài khoản này là riêng tư",
+      "PRIVATE_ACCOUNT_DESCRIPTION": "Theo dõi tài khoản này để xem ảnh và video của họ.",
+      "ERROR": "Lỗi",
+      "USERNAME_TAKEN": "Tên người dùng đã tồn tại",
+      "UNKNOWN": "Lỗi không xác định",
+      "UNKNOWN_ACCOUNT": "Tài khoản không tồn tại",
+      "INVALID_USERNAME": "Tên người dùng không hợp lệ",
+      "INCORRECT_PASSWORD": "Sai mật khẩu",
+      "USERNAME_NOT_ALLOWED": "Tên người dùng không được phép",
+      "OK": "OK",
+      "LOCATION": "Vị trí",
+      "CHOOSE_LOCATION": {
+        "TITLE": "Chọn vị trí",
+        "DESCRIPTION": "Chọn vị trí cho bài viết này",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục"
+      },
+
+      "TWITTER": {
+        "TITLE": "Birdy",
+        "SEARCH_FOR": "Tìm kiếm '{search}'",
+        "START_SEARCHING": "Bắt đầu tìm kiếm để khám phá Birdy",
+        "TRENDING_HASHTAGS": "Hashtag thịnh hành",
+        "SENT_ATTACHMENT": "đã gửi một tệp đính kèm",
+        "TO": "Tới",
+        "TWEETS": "Bài viết",
+        "REPLIES": "Phản hồi",
+        "MEDIA": "Phương tiện",
+        "LIKES": "Lượt thích",
+        "CANCEL": "Hủy",
+        "TWEET": "Đăng",
+        "TWEET_REPLY": "Đăng phản hồi của bạn",
+        "TWEET_GENERAL": "Có gì đang xảy ra?",
+        "EDIT_PROFILE": "Chỉnh sửa hồ sơ",
+        "SAVE": "Lưu",
+        "NAME": "Tên",
+        "JOIN_DATE": "Ngày tham gia",
+        "PROTECTED_POSTS": "Bảo vệ bài viết của bạn",
+        "BIO": "Tiểu sử",
+        "SIGN_OUT": "Đăng xuất",
+        "CHANGE_PASSWORD": "Đổi mật khẩu",
+        "DELETE_ACCOUNT": "Xóa tài khoản",
+        "SIGN_OUT_POPUP": {
+          "TITLE": "Đăng xuất",
+          "DESCRIPTION": "Bạn có chắc muốn đăng xuất?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "UNFOLLOW_POPUP": {
+          "TITLE": "Bỏ theo dõi",
+          "DESCRIPTION": "Bạn có chắc muốn bỏ theo dõi {name}?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "RETWEET_POPUP": {
+          "RETWEET": "Chia sẻ lại",
+          "UNDO_RETWEET": "Hủy chia sẻ lại",
+          "DESCRIPTION": "Bạn có chắc muốn {action}?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "DELETE_POPUP": {
+          "TITLE": "Xóa bài viết",
+          "DESCRIPTION": "Bạn có chắc muốn xóa bài viết này?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "NOTIFICATIONS_POPUP": {
+          "TITLE": "Thông báo",
+          "DESCRIPTION": "Bạn có chắc muốn {action} thông báo của @{name}?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục",
+          "ENABLE": "Bật",
+          "DISABLE": "Tắt"
+        },
+        "PROMOTE_POPUP": {
+          "TITLE": "Quảng bá bài viết",
+          "DESCRIPTION": "Bạn có muốn quảng bá bài viết này với giá {price} cho {views} lượt xem?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "YOU": "Bạn",
+        "FOLLOW": "Theo dõi",
+        "PENDING": "Đang chờ",
+        "FOLLOWING": "Đang theo dõi",
+        "FOLLOWERS": "Người theo dõi",
+        "RETWEETED": "Đã chia sẻ lại",
+        "REPLYING_TO": "Đang phản hồi {name}",
+        "RETWEETED_BY": "Được chia sẻ lại bởi",
+        "LIKED_BY": "Được thích bởi",
+        "ALL": "Tất cả",
+        "NOTIFICATIONS": "Thông báo",
+        "FOLLOWS_YOU": "Đang theo dõi bạn",
+        "JOINED": "Đã tham gia {date}",
+        "LIKED_TWEET": "đã thích bài viết của bạn",
+        "RETWEETED_TWEET": "đã chia sẻ lại bài viết của bạn",
+        "FOLLOWED": "đã theo dõi bạn",
+        "SIGN_UP_TEXT": "Xem những gì đang diễn ra trên thế giới ngay bây giờ",
+        "TERMS_OF_SERVICE": "Bằng cách đăng ký, bạn đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi.",
+        "HAS_ACCOUNT": "Đã có tài khoản?",
+        "CREATE_YOUR_ACCOUNT": "Tạo tài khoản của bạn",
+        "NAME_PLACEHOLDER": "Tên",
+        "USERNAME_PLACEHOLDER": "Tên người dùng",
+        "PASSWORD_PLACEHOLDER": "Mật khẩu",
+        "GET_STARTED": "Để bắt đầu, hãy nhập @username của bạn",
+        "FORGOT_PASSWORD": "Quên mật khẩu?",
+        "ENTER_PASSWORD": "Nhập mật khẩu của bạn",
+        "SEARCH_DIRECT_MESSAGES": "Tìm kiếm tin nhắn trực tiếp",
+        "SEARCH_TWITTER": "Tìm kiếm Birdy",
+        "MESSAGE_PLACEHOLDER": "Tin nhắn...",
+        "NOW": "Bây giờ",
+        "LOGIN": "Đăng nhập",
+        "NEXT": "Tiếp theo",
+        "CREATE_ACCOUNT": "Tạo tài khoản",
+        "PROMOTE": "Quảng bá",
+        "PIN": "Ghim bài",
+        "UNPIN": "Bỏ ghim bài",
+        "NEW_MESSAGE": "Tin nhắn mới",
+        "PROMOTED": "Được quảng bá",
+        "ADD_ACCOUNT": "Thêm tài khoản",
+        "FOLLOWER_REQUESTS": "Yêu cầu theo dõi",
+        "NEW_POSTS": "Bài viết mới",
+        "NEW_POST": "Bài viết mới",
+        "PROTECTED_TWEETS_TITLE": "Những bài viết này được bảo vệ.",
+        "PROTECTED_TWEETS_DESCRIPTION": "Chỉ những người theo dõi đã được xác nhận mới có thể xem bài viết và hồ sơ của @{username}. Nhấn 'Theo dõi' để gửi yêu cầu.",
+        "INVALID_ACCOUNT": "Tài khoản không hợp lệ",
+        "INVALID_PASSWORD": "Mật khẩu không hợp lệ",
+        "USERNAME_TAKEN": "Tên người dùng đã tồn tại",
+        "USERNAME_NOT_ALLOWED": "Tên người dùng không được phép"
+      },
+
+      "SERVICES": {
+        "ACTIONS": "Hành động",
+        "COMPANIES": "Công ty",
+        "MESSAGES": "Tin nhắn",
+        "SETTINGS": "Cài đặt",
+
+        "CLOSED": "Đã đóng",
+        "YOUR_MESSAGES": "Tin nhắn của bạn",
+        "JOB_MESSAGES": "Tin nhắn công việc",
+
+        "DUTY": "Trực",
+        "DUTY_DESCRIPTION": "Bật/tắt trạng thái trực",
+        "GO_ON_DUTY": "Bắt đầu trực",
+        "GO_OFF_DUTY": "Kết thúc trực",
+        "JOB_CALLS": "Cuộc gọi công việc",
+        "JOB_CALLS_DESCRIPTION": "{toggle} nhận cuộc gọi từ khách hàng.",
+
+        "ENABLE": "Bật",
+        "DISABLE": "Tắt",
+
+        "DISABLE_CALLS": "Tắt cuộc gọi",
+        "ENABLE_CALLS": "Bật cuộc gọi",
+        "BALANCE": "Số dư",
+        "MANAGE_EMPLOYEES": "Quản lý nhân viên",
+        "HIRE": "Tuyển dụng",
+        "SET_GRADE": "Đặt chức vụ",
+        "UNEMPLOYED": "Bạn đang thất nghiệp",
+
+        "ALL": "Tất cả",
+        "AVAILABLE": "Có sẵn",
+        "SEARCH_EMPLOYEES": "Tìm kiếm nhân viên",
+
+        "PERSONAL": "Cá nhân",
+        "JOB": "Công việc",
+
+        "DEPOSIT_POPUP": {
+          "TITLE": "Gửi tiền",
+          "DESCRIPTION": "Gửi tiền vào tài khoản công ty",
+          "AMOUNT": "Số tiền",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "WITHDRAW_POPUP": {
+          "TITLE": "Rút tiền",
+          "DESCRIPTION": "Rút tiền từ tài khoản công ty",
+          "NOT_ENOUGH_MONEY": "Không đủ tiền trong tài khoản công ty",
+          "AMOUNT": "Số tiền",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "HIRE_POPUP": {
+          "TITLE": "Tuyển dụng",
+          "DESCRIPTION": "Tuyển một nhân viên mới",
+          "PLACEHOLDER": "ID",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "FIRE_POPUP": {
+          "TITLE": "Sa thải",
+          "DESCRIPTION": "Bạn có chắc muốn sa thải {name}?",
+          "PLACEHOLDER": "ID",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "CALL_POPUP": {
+          "TITLE": "Gọi",
+          "DESCRIPTION": "Bạn có chắc muốn gọi {name}?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        }
+      },
+      "CRYPTO": {
+        "TITLE": "Tiền mã hóa",
+        "BALANCE": "Số dư ước tính",
+        "BUY": "Mua",
+        "SELL": "Bán",
+        "TRANSFER": "Chuyển",
+        "SELL_ALL": "Bán tất cả",
+        "NO_MONEY": "Bạn không có đủ tiền",
+        "NO_COINS": "Bạn không có loại coin này",
+        "NOT_ENOUGH_COINS": "Bạn không có đủ số lượng coin",
+        "ATLEAST_ONE_COIN": "Bạn phải {action} ít nhất một {currency}",
+        "INVALID_COIN": "Coin không hợp lệ",
+        "NO_NUMBER": "Chưa nhập số điện thoại",
+        "INVALID_NUMBER": "Số điện thoại không hợp lệ (người dùng có thể không trực tuyến)",
+        "ERROR": "Lỗi",
+        "CLOSE": "Đóng",
+        "BUY_POPUP": {
+          "TITLE": "Mua {coin}",
+          "DESCRIPTION": "Nhập số lượng {coin} (tính theo $) bạn muốn mua",
+          "PLACEHOLDER": "$1000",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "SELL_POPUP": {
+          "TITLE": "Bán {coin}",
+          "DESCRIPTION": "Nhập số lượng {coin} (tính theo $) bạn muốn bán",
+          "PLACEHOLDER": "$1000"
+        },
+        "SELL_ALL_POPUP": {
+          "TITLE": "Bán tất cả {coin}",
+          "DESCRIPTION": "Bạn có chắc chắn muốn bán tất cả {coin} của mình để lấy ${amount}?"
+        },
+        "TRANSFER_POPUP": {
+          "TITLE": "Chuyển {coin}",
+          "DESCRIPTION": "Nhập số lượng {coin} (tính theo $) bạn muốn chuyển (chọn liên hệ ở bước tiếp theo)",
+          "PLACEHOLDER": "$1000",
+          "NEXT": "Tiếp theo"
+        },
+        "SUCCESSFULLY_TRANSFERED_POPUP": {
+          "TITLE": "Chuyển thành công",
+          "DESCRIPTION": "Bạn đã chuyển thành công ${amount} {coin} tới {number}",
+          "CLOSE": "Đóng"
+        }
+      },
+      "TIKTOK": {
+        "TITLE": "Trendy",
+
+        "HOME": "Trang chủ",
+        "DISCOVER": "Khám phá",
+        "INBOX": "Hộp thư",
+        "PROFILE": "Hồ sơ",
+
+        "COMMENTS_TITLE": "{count} bình luận",
+        "REPLY": "Trả lời",
+        "VIEW_REPLIES": "Xem phản hồi",
+        "ADD_COMMENT": "Thêm bình luận...",
+        "REPLY_TO": "Trả lời {name}",
+        "PIN_COMMENT": "Ghim bình luận",
+        "UNPIN_COMMENT": "Bỏ ghim bình luận",
+        "DELETE_COMMENT": "Xóa bình luận",
+        "DELETE": "Xóa",
+        "PINNED": "Đã ghim",
+        "PIN_VIDEO": "Ghim video",
+        "UNPIN_VIDEO": "Bỏ ghim video",
+        "PIN": "ghim",
+        "UNPIN": "bỏ ghim",
+        "MAX_PINNED_TITLE": "Tối đa ghim",
+        "MAX_PINNED_DESCRIPTION": "Bạn chỉ có thể ghim tối đa 3 video",
+        "OK": "OK",
+        "CREATOR": "Người tạo",
+        "LIKED_BY_CREATOR": "Được người tạo thích",
+
+        "PIN_VIDEO_POPUP": {
+          "TITLE": "Ghim video",
+          "DESCRIPTION": "Bạn có chắc chắn muốn {action} video này?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "DELETE_VIDEO_POPUP": {
+          "TITLE": "Xóa video",
+          "DESCRIPTION": "Bạn có chắc chắn muốn xóa video này?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "FAILED_UPLOAD_POPUP": {
+          "TITLE": "Tải TTS lên thất bại",
+          "DESCRIPTION": "Chủ server chưa cài đặt đúng chức năng tải âm thanh. Vui lòng liên hệ họ để khắc phục sự cố này.",
+          "CANCEL": "Hủy",
+          "PROCEED": "Bỏ qua"
+        },
+
+        "SHARE_TITLE": "Chia sẻ tới",
+        "SHARE": "Chia sẻ",
+        "REPORT": "Báo cáo",
+        "SAVE_VIDEO": "Lưu video",
+        "ADD_FAVOURITE": "Thêm vào yêu thích",
+        "CANCEL": "Hủy",
+        "GO_BACK": "Quay lại",
+
+        "FOLLOWING": "Đang theo dõi",
+        "FOLLOWERS": "Người theo dõi",
+        "UNFOLLOW": "Bỏ theo dõi",
+        "FOLLOW": "Theo dõi",
+        "FOR_YOU": "Dành cho bạn",
+        "VIDEOS": "Video",
+        "LIKES": "Lượt thích",
+
+        "UNFOLLOW_POPUP": {
+          "TITLE": "Bỏ theo dõi",
+          "DESCRIPTION": "Bạn có chắc chắn muốn bỏ theo dõi {name}?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+
+        "LOGIN_TITLE": "Đăng nhập Trendy",
+        "LOGIN_SUBTITLE": "Quản lý tài khoản, kiểm tra thông báo, bình luận video và hơn thế nữa.",
+        "SIGNUP_TITLE": "Đăng ký Trendy",
+        "SIGNUP_SUBTITLE": "Tạo hồ sơ, theo dõi người khác, tạo video của riêng bạn và nhiều hơn nữa.",
+        "NAME": "Tên",
+        "USERNAME": "Tên người dùng",
+        "PASSWORD": "Mật khẩu",
+        "BIO": "Tiểu sử",
+        "SHOW_LIKES": "Hiển thị lượt thích",
+
+        "LOGIN": "Đăng nhập",
+        "SIGNUP": "Đăng ký",
+        "NO_ACCOUNT": "Chưa có tài khoản?",
+        "ALREADY_ACCOUNT": "Đã có tài khoản?",
+        "SEARCH_PLACEHOLDER": "Tìm kiếm người dùng",
+
+        "STARTED_FOLLOWING": "đã bắt đầu theo dõi bạn.",
+        "LIKED_VIDEO": "đã thích video của bạn.",
+        "LIKED_COMMENT": "đã thích bình luận của bạn.",
+        "SAVED_VIDEO": "đã thêm video của bạn vào yêu thích.",
+        "COMMENTED": "đã bình luận: {comment}",
+        "REPLIED": "đã trả lời bình luận của bạn: {comment}",
+
+        "EDIT_PROFILE": "Chỉnh sửa hồ sơ",
+        "MESSAGE": "Tin nhắn",
+        "CHANGE_PHOTO": "Thay ảnh",
+        "LOGOUT": "Đăng xuất",
+        "CHANGE_PASSWORD": "Đổi mật khẩu",
+        "DELETE_ACCOUNT": "Xóa tài khoản",
+        "ADD_TO_YOUR_PROFILE": "Thêm vào hồ sơ của bạn",
+        "LIKED_HIDDEN_TITLE": "Video đã thích của người dùng này là riêng tư.",
+        "LIKED_HIDDEN_SUBTITLE": "Video được {name} thích hiện đang bị ẩn.",
+
+        "INVALID_ACCOUNT_POPUP": {
+          "TITLE": "{name} không hợp lệ",
+          "DESCRIPTION": "Bạn chưa đăng nhập vào tài khoản {name} mà bạn đã nhập, vui lòng chỉnh lại.",
+          "OK": "OK"
+        },
+        "REMOVE_ACCOUNT_POPUP": {
+          "TITLE": "Xóa tài khoản {name}",
+          "DESCRIPTION": "Bạn có chắc chắn muốn xóa tài khoản {name} khỏi hồ sơ của mình?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+
+        "ADD_ACCOUNT_TITLE": "Thêm tài khoản",
+        "ADD_ACCOUNT": "Thêm {name} vào hồ sơ của bạn",
+        "UPLOAD_VIDEO": "Tải video lên",
+        "UPLOAD": "Tải lên",
+        "PREVIEW": "Xem trước",
+        "CAPTION": "Chú thích",
+        "CAPTION_PLACEHOLDER": "Thêm chú thích...",
+        "TTS": "Chuyển văn bản thành giọng nói (TTS)",
+        "TTS_PLACEHOLDER": "Thêm văn bản để đọc...",
+        "MUSIC": "Nhạc",
+        "SELECT_MUSIC": "Chọn nhạc",
+        "OPTIONAL": "Không bắt buộc",
+
+        "DIRECT_MESSAGES": "Tin nhắn trực tiếp",
+        "ALL_ACTIVITY": "Tất cả hoạt động",
+        "NO_NOTIFICATIONS": "Không có thông báo",
+        "NO_NOTIFICATIONS_SUBTITLE": "Thông báo về tài khoản của bạn sẽ xuất hiện tại đây.",
+        "NO_FOLLOWING_TITLE": "Bắt đầu theo dõi mọi người để video của họ xuất hiện tại đây.",
+        "NO_MESSAGES_TITLE": "Nhắn tin cho bạn bè",
+        "NO_MESSAGES_SUBTITLE": "Chia sẻ video hoặc bắt đầu trò chuyện"
+      },
+      "VOICEMEMO": {
+        "TITLE": "Ghi âm",
+        "VOICE_RECORDINGS": "Các bản ghi âm",
+        "SEARCH_RECORDINGS": "Tìm kiếm ghi âm",
+        "DEFAULT_NAME": "Bản ghi mới",
+        "DELETE_POPUP": {
+          "TITLE": "Xóa ghi âm",
+          "DESCRIPTION": "Bạn có chắc chắn muốn xóa ghi âm này?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "NO_MICROPHONE_POPUP": {
+          "TITLE": "Không có micro",
+          "DESCRIPTION": "Chúng tôi không có quyền truy cập vào micro của bạn, hãy đảm bảo đã kết nối và chấp nhận yêu cầu ở góc trên bên phải màn hình",
+          "OK": "OK"
+        },
+        "EMPTY_RECORDING_POPUP": {
+          "TITLE": "Ghi âm trống",
+          "DESCRIPTION": "Bạn không thể lưu bản ghi khi không có âm thanh",
+          "OK": "OK"
+        }
+      }
+    },
+    "COMPONENTS": {
+      "CONTEXT_MENU": {
+        "CANCEL": "Hủy",
+        "CALL": "Gọi",
+        "VIDEO_CALL": "Gọi video",
+        "MESSAGE": "Tin nhắn"
+      },
+      "IMAGE": {
+        "SAVE_TO_GALLERY": "Lưu vào thư viện"
+      },
+      "GALLERY": {
+        "CANCEL": "Hủy",
+        "EXTERNAL_URL": "URL bên ngoài",
+        "EXTERNAL_URL_BLACKLISTED": "URL này đã bị chặn",
+        "NO_IMAGES": "Không có hình ảnh"
+      },
+      "NOTIFICATIONS": {
+        "SENT_PHOTO": "Đã gửi ảnh",
+        "SENT_GIF": "Đã gửi GIF",
+        "NOW": "vừa xong"
+      },
+      "SHARE": {
+        "COPY_PHOTO": "Sao chép ảnh",
+        "COPY_VIDEO": "Sao chép video",
+        "USE_WALLPAPER": "Dùng làm hình nền",
+        "COPY_NUMBER": "Sao chép số",
+        "COPY_LINK": "Sao chép liên kết",
+        "AIRDROP_SENT": "Đã gửi",
+        "AIRDROP_ACCEPTED": "Đã chấp nhận",
+        "AIRDROP_DECLINED": "Đã từ chối",
+        "AIRDROP_NO_USERS": "Không có điện thoại gần đây",
+        "WALLPAPER_POPUP": {
+          "TITLE": "Dùng làm hình nền",
+          "TEXT": "Bạn có chắc chắn muốn đặt hình này làm hình nền?",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        },
+        "COPY_POPUP": {
+          "TITLE": "Thành công",
+          "DESCRIPTION": "Đã sao chép vào clipboard",
+          "OK": "OK"
+        }
+      },
+      "AIRDROP": {
+        "TITLE": "AirShare",
+        "TEXT": "{sender} muốn chia sẻ một {type}",
+        "VIDEO": "video",
+        "PHOTO": "ảnh",
+        "CONTACT": "liên hệ",
+        "LOCATION": "vị trí",
+        "NOTE": "ghi chú",
+        "VOICEMEMO": "ghi âm",
+        "PLAYLIST": "danh sách phát",
+        "DECLINE": "Từ chối",
+        "ACCEPT": "Chấp nhận"
+      },
+      "DYNAMICISLAND": {
+        "SILENT": "Im lặng",
+        "RING": "Chuông",
+        "TIMER": "Hẹn giờ"
+      },
+      "MUSIC_SELECTOR": {
+        "CANCEL": "Hủy",
+        "NO-RESULTS": "Chưa có nhạc được cấu hình, hãy báo cho chủ server thêm bài hát",
+        "SEARCH": "Tìm kiếm bài hát",
+        "SELECT_POPUP": {
+          "TITLE": "Chọn bài hát",
+          "DESCRIPTION": "Bạn có chắc chắn muốn chọn {song}",
+          "CANCEL": "Hủy",
+          "PROCEED": "Tiếp tục"
+        }
+      },
+      "BATTERY": {
+        "LOW_BATTERY": "Pin yếu",
+        "BATTERY_REMAINING": "Còn {percent}% pin",
+        "LOW_POWER_MODE": "Chế độ tiết kiệm pin",
+        "CLOSE": "Đóng"
+      },
+      "COLOR_PICKER": {
+        "COLOR": "Màu sắc"
+      },
+      "GIF_SELECTOR": {
+        "SEARCH": "Tìm kiếm Tenor",
+        "BACK": "Quay lại"
+      }
+    },
+    "SETUP": {
+      "HELLO": "Xin chào",
+      "SELECT_LANGUAGE": "Chọn ngôn ngữ của bạn",
+      "NEXT": "Bấm để mở",
+      "CREATE_PASSCODE": "Đặt mã PIN",
+      "CREATE_PASSCODE_TEXT": "Mã PIN được sử dụng để bảo vệ thiết bị và yêu cầu để mở khóa.",
+      "SKIP": "Bỏ qua",
+      "FACE_ID_SETUP": "Mở khóa bằng khuôn mặt",
+      "FACE_ID_TEXT": "Cài đặt mở khóa bằng khuôn mặt để dễ dàng mở điện thoại mà không cần nhập mã PIN.",
+      "FACE_ID_TEXT_ALT": "Mở khóa bằng khuôn mặt chỉ hoạt động khi khuôn mặt của bạn không bị che khuất.",
+      "ENABLE_FACE_ID": "Bật mở khóa bằng khuôn mặt",
+      "APPEARANCE": "Giao diện",
+      "APPEARANCE_TEXT": "Chọn giao diện tối hoặc sáng cho thiết bị của bạn",
+      "CONTINUE": "Tiếp tục",
+      "WELCOME_TO": "Chào mừng đến với",
+      "CLICK": "Bấm để bắt đầu"
+    },
+    "HOMESCREEN": {
+      "DONE": "Hoàn tất",
+      "CLOSE_ALL": "Đóng tất cả",
+      "REMOVE_APP_POPUP": {
+        "TITLE": "Xóa '{app}'?",
+        "DESCRIPTION": "Xóa ứng dụng này sẽ KHÔNG xóa dữ liệu của nó. Ứng dụng có thể được cài lại từ App Store.",
+        "CANCEL": "Hủy",
+        "PROCEED": "Xóa"
+      }
+    },
+    "LOCKSCREEN": {
+      "ENTER_PASSCODE": "Nhập mã PIN",
+      "DELETE": "Xóa",
+      "FONT_AND_COLOR": "Phông chữ & Màu"
+    },
+    "MISC": {
+      "AIRPLANE_MODE_POPUP": {
+        "TITLE": "Lỗi",
+        "DESCRIPTION": "Bạn đang cố thực hiện hành động yêu cầu kết nối internet, hãy tắt chế độ máy bay để tiếp tục.",
+        "OK": "OK"
+      },
+      "TODAY_TIME": "Hôm nay, {hours}:{minutes}",
+      "YESTERDAY_TIME": "Hôm qua, {hours}:{minutes}",
+      "CHANGE_PASSWORD": {
+        "TITLE": "Đổi mật khẩu",
+        "DESCRIPTION": "Vui lòng nhập mật khẩu {type} {app} của bạn",
+        "ERROR": "Đổi mật khẩu thất bại",
+        "CURRENT": "hiện tại",
+        "NEW": "mới",
+        "PLACEHOLDER_CURRENT": "Mật khẩu hiện tại",
+        "PLACEHOLDER_NEW": "Mật khẩu mới",
+        "CANCEL": "Hủy",
+        "NEXT": "Tiếp theo",
+        "PROCEED": "Tiếp tục",
+        "SUCCESS": "Đổi mật khẩu thành công",
+        "OK": "OK"
+      },
+      "DELETE_ACCOUNT": {
+        "TITLE": "Xóa tài khoản",
+        "DESCRIPTION": "Để xóa tài khoản {app} của bạn, vui lòng nhập mật khẩu bên dưới. LƯU Ý: Hành động này không thể hoàn tác.",
+        "ERROR": "Xóa tài khoản thất bại",
+        "PLACEHOLDER": "Mật khẩu",
+        "CANCEL": "Hủy",
+        "PROCEED": "Tiếp tục",
+        "OK": "OK"
+      }
+    },
+    "BACKEND": {
+      "CALLS": {
+        "NO_CALLER_ID": "Không hiển thị số",
+        "MISSED_CALL": "Cuộc gọi nhỡ",
+        "NEW_VOICEMAIL": "Thư thoại"
+      },
+      "GARAGE": {
+        "VALET": "Dịch vụ đưa xe",
+        "COULDNT_FIND": "Không tìm thấy xe.",
+        "ALREADY_OUT": "Xe đã được đưa ra.",
+        "NO_MONEY": "Bạn không có đủ tiền.",
+        "ON_WAY": "Xe của bạn đang trên đường.",
+        "MARKED": "Xe của bạn đã được đánh dấu trên GPS."
+      },
+      "INSTAGRAM": {
+        "NOT_ALLOWED_LIVE": "Bạn không được phép phát trực tiếp",
+        "NOT_ALLOWED_STORY": "Bạn không được phép đăng story",
+        "STARTED_LIVE": "{username} đã bắt đầu phát trực tiếp",
+        "JOINED_LIVE": "{invitee} đang phát trực tiếp cùng {inviter}.",
+        "LIKED_PHOTO": "{username} đã thích ảnh của bạn",
+        "LIKED_COMMENT": "{username} đã thích bình luận của bạn",
+        "COMMENTED": "{username} đã bình luận về bài viết của bạn",
+        "NEW_FOLLOWER": "{username} đã bắt đầu theo dõi bạn",
+        "FOLLOW_REQUEST_ACCEPTED_TITLE": "Yêu cầu theo dõi đã được chấp nhận",
+        "FOLLOW_REQUEST_ACCEPTED_DESCRIPTION": "{displayName} ({username}) đã chấp nhận yêu cầu theo dõi của bạn.",
+        "NEW_FOLLOW_REQUEST_TITLE": "Yêu cầu theo dõi mới",
+        "NEW_FOLLOW_REQUEST_DESCRIPTION": "{displayName} ({username}) đã yêu cầu theo dõi bạn."
+      },
+      "TINDER": {
+        "NEW_MATCH": "Kết nối mới",
+        "MATCHED_WITH": "Bạn đã kết nối với {name}"
+      },
+      "CAMERA": {
+        "TAKE_PHOTO": "Nhấn {key} để chụp ảnh",
+        "FLIP_CAMERA": "Nhấn {key} để lật camera",
+        "TOGGLE_FLASH": "Nhấn {key} để bật/tắt đèn flash",
+        "TOGGLE_CURSOR": "Nhấn {key} để bật/tắt con trỏ",
+        "CHANGE_MODE": "Nhấn {key} {key2} để đổi chế độ",
+        "ROLL": "Nhấn {key} {key2} để xoay camera",
+        "FREEZE": "Nhấn {key} để dừng/mở camera"
+      },
+      "SERVICES": {
+        "NEW_MESSAGE": "Tin nhắn mới",
+        "ANONYMOUS": "Ẩn danh"
+      },
+      "TWITTER": {
+        "LIKE": "Được {displayName} thích:",
+        "RETWEET": "Được {displayName} đăng lại:",
+        "REPLY": "{displayName} đã trả lời:",
+        "FOLLOW": "{username} đã bắt đầu theo dõi bạn",
+        "TWEET": "{username} vừa đăng bài",
+        "FOLLOW_REQUEST_ACCEPTED_DESCRIPTION": "@{username} đã chấp nhận yêu cầu theo dõi của bạn.",
+        "NEW_FOLLOW_REQUEST": "@{username} đã yêu cầu theo dõi bạn!"
+      },
+      "TIKTOK": {
+        "LIKE": "{displayName} đã thích video của bạn.",
+        "COMMENT": "{displayName} đã bình luận về video của bạn.",
+        "FOLLOW": "{displayName} đã bắt đầu theo dõi bạn.",
+        "SAVE": "{displayName} đã thêm video của bạn vào mục yêu thích.",
+        "LIKED_COMMENT": "{displayName} đã thích bình luận của bạn.",
+        "REPLIED_COMMENT": "{displayName} đã trả lời bình luận của bạn.",
+        "DM": "{displayName}"
+      },
+      "MISC": {
+        "VERIFIED": "Tài khoản của bạn đã được xác minh",
+        "X_PHONE": "Điện thoại của {name}",
+
+        "LOGGED_OUT_PASSWORD": {
+          "TITLE": "Bạn đã bị đăng xuất",
+          "DESCRIPTION": "Bạn đã bị đăng xuất khỏi tài khoản vì mật khẩu đã được thay đổi."
+        },
+
+        "DELETED_NOTIFICATION": {
+          "TITLE": "Tài khoản đã bị xóa",
+          "DESCRIPTION": "Tài khoản của bạn đã bị xóa."
+        }
+      },
+      "CRYPTO": {
+        "RECEIVED_TRANSFER_TITLE": "Đã nhận {coin}",
+        "RECEIVED_TRANSFER_DESCRIPTION": "Bạn đã nhận {amount} {coin} trị giá ${value}"
+      },
+      "MAIL": {
+        "AUTOMATIC_PASSWORD": {
+          "SENDER": "Hệ thống",
+          "SUBJECT": "Địa chỉ Email của bạn",
+          "MESSAGE": "Xin chào,\n\nĐịa chỉ email được tạo tự động của bạn là {address} và mật khẩu là {password}"
+        }
+      },
+      "LOGS": {
+        "MAIL_TITLE": "Email",
+        "NEW_MAIL": "{sender} đã gửi email cho {recipient}",
+
+        "MESSAGE_TITLE": "Tin nhắn văn bản",
+        "NEW_MESSAGE": "{sender} đã gửi tin nhắn cho {recipient}: {message}",
+
+        "CALL_ENDED": "Cuộc gọi đã kết thúc",
+        "CALL_DESCRIPTION": "Cuộc gọi giữa `{caller}` và `{callee}` kéo dài {duration} giây đã kết thúc. Đã trả lời: `{answered}`",
+
+        "NEW_SERVICE_TITLE": "Tin nhắn mới",
+        "NEW_SERVICE_CONTENT": "{sender} đã gửi tin nhắn tới {channel}: {message}",
+
+        "RECEIVED_TITLE": "Đã nhận ${amount}",
+        "PAID_TITLE": "Đã trả ${amount}",
+        "TRANSACTION": "{number} đã thực hiện giao dịch ${amount} cho {company}",
+
+        "BOUGHT_CRYPTO": "Đã mua tiền mã hóa",
+        "SOLD_CRYPTO": "Đã bán tiền mã hóa",
+        "CRYPTO_DETAILS": "**Coin**: {coin}\n**Số lượng**: {amount}\n**Giá trị**: ${price}",
+        "TRANSFERRED_CRYPTO": "Đã chuyển tiền mã hóa",
+        "TRANSFERRED_CRYPTO_DETAILS": "**Coin**: {coin}\n**Số lượng**: {amount}\n**Tới**: {to}\n**Từ**: {from}",
+
+        "DARKCHAT_CREATED_TITLE": "Đã tạo kênh",
+        "DARKCHAT_CREATED_DESCRIPTION": "{creator} đã tạo kênh có tên {channel}",
+        "DARKCHAT_MESSAGE_TITLE": "Tin nhắn mới",
+        "DARKCHAT_MESSAGE_DESCRIPTION": "{sender} đã gửi tin nhắn trong {channel}: {message}",
+
+        "MARKETPLACE_NEW_TITLE": "Bài đăng mới",
+        "MARKETPLACE_NEW_DESCRIPTION": "**Người bán**: {seller}\n**Tiêu đề**: {title}\n**Giá**: ${price}\n**Mô tả**: {description}\n**Tệp đính kèm**: {attachments}\n**ID:** {id}",
+        "MARKETPLACE_DELETED": "Bài đăng đã bị xóa",
+
+        "YELLOWPAGES_NEW_TITLE": "Bài viết mới",
+        "YELLOWPAGES_NEW_DESCRIPTION": "**Tiêu đề**: {title}\n**Mô tả**: {description}\n**Tệp đính kèm**: {attachment}\n**ID:** {id}",
+        "YELLOWPAGES_DELETED": "Bài viết đã bị xóa",
+
+        "LIVE_TITLE": "Trực tiếp",
+        "STARTED_LIVE": "{username} đã bắt đầu phát trực tiếp",
+        "ENDED_LIVE": "{username} đã kết thúc phát trực tiếp",
+        "ADDED_STORY": "{username} đã thêm ảnh vào story",
+
+        "TRENDY_UPLOAD_TITLE": "Video mới",
+        "TRENDY_UPLOAD_DESCRIPTION": "{username} đã tải lên video mới với chú thích {caption} và id {id}",
+        "TRENDY_DELETE_TITLE": "Đã xóa video",
+        "TRENDY_DELETE_DESCRIPTION": "{username} đã xóa video có id {id}",
+
+        "UPLOADED_MEDIA": "Đã tải phương tiện lên",
+        "UPLOADED_MEDIA_DESCRIPTION": "Đã chụp {type} với id {id}\n{link}",
+        "VIDEO": "video",
+        "PHOTO": "ảnh",
+
+        "CHANGED_PASSWORD": {
+          "TITLE": "Đã đổi mật khẩu",
+          "DESCRIPTION": "{number} đã đổi mật khẩu cho tài khoản {username} trên {app}."
+        },
+
+        "DELETED_ACCOUNT": {
+          "TITLE": "Đã xóa tài khoản",
+          "DESCRIPTION": "{number} đã xóa tài khoản {username} trên {app}."
+        }
+      }
+    }
+  }
+}

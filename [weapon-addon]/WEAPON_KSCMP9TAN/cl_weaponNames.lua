@@ -1,1 +1,0 @@
-AddTextEntry("WEAPON_KSCMP9T", "KSC MP9 TAN")
