@@ -5,6 +5,7 @@ local CityHallCoords = vector3(453.539, -982.549, 30.661)
 -- Vòng lặp kiểm tra người chơi ở gần City Hall để hiển thị thông báo đăng ký
 local cityhallAnchorId = nil
 -- cityhall = vector3(x, y, z)  -- giả sử bạn đã có biến này
+
 -- Hàm mở UI đăng ký giấy tờ (y như logic cũ)
 local function OpenCityhallLicenseUI()
     local playerData = ESX.GetPlayerData()
@@ -38,10 +39,10 @@ local function OpenCityhallLicenseUI()
     end)
 
     -- tutorial giữ nguyên
-    -- if not exports.vTutorial:CheckPlayerTask('kd3') then
-    --     exports.vTutorial:SetPlayerTask('kd3', true)
-    --     TriggerEvent('vTutorial:client:StartTutorial')
-    -- end
+    if not exports.vTutorial:CheckPlayerTask('kd3') then
+        exports.vTutorial:SetPlayerTask('kd3', true)
+        TriggerEvent('vTutorial:client:StartTutorial')
+    end
 end
 
 -- Tạo anchor 1 lần (không cần loop DrawText3D nữa)
