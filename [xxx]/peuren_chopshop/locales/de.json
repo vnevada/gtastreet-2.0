@@ -1,0 +1,89 @@
+{
+    "dealer_interaction": "Mit dem Händler sprechen",
+
+    "dealer_menu_job_title": "Mission erhalten",
+    "dealer_menu_job_desciption": "Frage nach einem Fahrzeug zum zerlegen!",
+
+    "dealer_menu_rep_title": "Ruf",
+    "dealer_menu_rep_desciption": "Ruf mit dem Händler anzeigen und verwalten",
+
+    "dealer_menu_pawn_title": "Pfandhaus",
+    "dealer_menu_apwn_desciption": "Angebote des Händlers für gestohlene Waren anzeigen",
+
+    "dealer_menu_rep_level_title": "Ruf",
+    "dealer_menu_rep_level_description": "Dein Ruf mit dem Händler beträgt: %s",
+
+    "dealer_menu_rep_new_task_title": "Nach einer Aufgabe fragen",
+    "dealer_menu_rep_new_task_description": "Eine Aufgabe erledigen, um mehr Ruf beim Händler zu erhalten",
+
+    "dealer_menu_rep_active_task_title": "Aktuelle Aufgabe",
+    "dealer_menu_rep_active_task_description": "Deine aktuelle Aufgabe",
+
+    "dealer_menu_shop_buy_title": "Kaufen",
+    "dealer_menu_shop_buy_description": "Artikel kaufen, die vom Händler verkauft werden",
+
+    "dealer_menu_shop_sell_title": "Verkaufen",
+    "dealer_menu_shop_sell_description": "Artikel an den Händler verkaufen",
+
+    "dealer_menu_shop_buy_price": "Preis: $%s",
+
+    "dealer_menu_amount": "Menge",
+    "input_invalid_input": "Ungültige Eingabe, versuche es erneut",
+
+    "task_menu_bring_item_count": "Bringe %sx %s",
+
+    "task_menu_complete_task_title": "Die Aufgabe abschließen",
+    "task_menu_complete_task_description": "Die gegebene Aufgabe abschließen",
+
+    "task_menu_cancel_task_title": "Die Aufgabe abbrechen",
+    "task_menu_cancel_task_description": "Du kannst an Ruf beim Händler verlieren, wenn du deine Aufgabe abbrichst",
+
+    "notify_received_task_title": "Eine neue Aufgabe erhalten",
+    "notify_received_task_description": "Du hast eine neue Aufgabe vom Händler erhalten",
+
+    "notify_completed_task_title": "Die Aufgabe abgeschlossen",
+    "notify_completed_task_description": "Du hast die Aufgabe erfolgreich abgeschlossen",
+
+    "notify_canceled_task_title": "Die Aufgabe abgebrochen",
+    "notify_canceled_task_description": "Du hast deine aktuelle Aufgabe abgebrochen",
+
+    "notify_dont_have_item": "Du hast die erforderlichen Artikel nicht",
+    "notify_havent_completed_task": "Du hast die Aufgabe noch nicht abgeschlossen",
+
+    "notify_personal_cooldown": "Bitte komme später wieder! (cooldown)",
+    "you_have_job": "Du hast bereits einen Job bei einem anderen Händler!",
+    "no_required_job_items": "Du hast nicht die erforderlichen Artikel, um diesen Job zu beginnen",
+    "not_enough_police_to_start": "Nicht genügend Polizei online, um einen Job zu starten!",
+    "notify_cant_interact_dealer": "Du kannst noch nicht mit diesem Händler interagieren!",
+    "notify_job_not_found": "Job nicht gefunden, weil keine Fahrzeuge zum zerlegen verfügbar sind!",
+    "job_found_go_to_blip": "Du hast einen Job gefunden!",
+
+    "notify_not_enough_items": "Du hast nicht genügend Artikel",
+    "notify_not_enough_money": "Du hast nicht genügend Bargeld",
+    "notify_sale_success_title": "Erfolgreich verkauft",
+    "notify_sale_success_description": "Du hast einen Artikel erfolgreich für $%s verkauft",
+    "notify_buy_success_title": "Erfolgreich gekauft",
+    "notify_buy_success_description": "Du hast einen Artikel erfolgreich für $%s gekauft",
+    "failed_time_expired": "Dein Jobangebot ist abgelaufen, du warst zu langsam!",
+
+    "police_called": "Raus da! Die Polizei ist unterwegs!",
+
+    "task_menu_complete_minigame": "Erfolgreich %s %s Mal",
+    "minigame_disassemble": "zerlegen",
+    "minigame_hacking": "hacken",
+    "minigame_looting": "plündern",
+    "task_menu_minigame_progress": "Fortschritt: %s",
+    "radar_start": "[E] - Hacking starten",
+
+    "someones_chopping_part": "Jemand zerlegt dieses Teil bereits!",
+    "part_chopped": "Dieses Teil wurde zerlegt!",
+
+    "disassemble_part": "Teil zerlegen",
+    "disassemble_frame": "Rahmen zerlegen",
+    "chopping": "Teil zerlegen..",
+
+    "chop_zone_entered": "Du hast die Schrottzone betreten",
+    "chop_zone_left": "Du hast die Schrottzone verlassen",
+
+    "ui_time_left": "Verbleibende Zeit"
+}

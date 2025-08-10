@@ -1,0 +1,29 @@
+{
+    "basic": {
+        "wheel": {
+            "price": 1650,
+            "sales": [],
+            "item": "wheel"
+        },
+        "engine": {
+            "price": 2400,
+            "sales": [],
+            "item": "engine"
+        },
+        "bonnet": {
+            "price": 1150,
+            "sales": [],
+            "item": "bonnet"
+        },
+        "door": {
+            "price": 1900,
+            "sales": [],
+            "item": "door"
+        },
+        "boot": {
+            "price": 900,
+            "sales": [],
+            "item": "boot"
+        }
+    }
+}
