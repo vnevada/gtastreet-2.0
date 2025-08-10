@@ -1,0 +1,89 @@
+{
+    "dealer_interaction": "Porozmawiaj z dealerem",
+
+    "dealer_menu_job_title": "Zdobądź misję",
+    "dealer_menu_job_desciption": "Poproś o pojazd do skasowania!",
+
+    "dealer_menu_rep_title": "Reputacja",
+    "dealer_menu_rep_desciption": "Zobacz i zarządzaj reputacją z dealerem",
+
+    "dealer_menu_pawn_title": "Lombard",
+    "dealer_menu_apwn_desciption": "Zobacz oferty dealerów na skradzione towary",
+
+    "dealer_menu_rep_level_title": "Reputacja",
+    "dealer_menu_rep_level_description": "Twój poziom reputacji z dealerem wynosi: %s",
+
+    "dealer_menu_rep_new_task_title": "Poproś o zadanie",
+    "dealer_menu_rep_new_task_description": "Wykonaj zadanie, aby zyskać więcej reputacji z dealerem",
+
+    "dealer_menu_rep_active_task_title": "Aktualne zadanie",
+    "dealer_menu_rep_active_task_description": "Twoje aktualne zadanie",
+
+    "dealer_menu_shop_buy_title": "Kup",
+    "dealer_menu_shop_buy_description": "Kup przedmioty sprzedawane przez dealera",
+
+    "dealer_menu_shop_sell_title": "Sprzedaj",
+    "dealer_menu_shop_sell_description": "Sprzedaj przedmioty dealerowi",
+
+    "dealer_menu_shop_buy_price": "Cena: $%s",
+
+    "dealer_menu_amount": "Ilość",
+    "input_invalid_input": "Nieprawidłowe dane, spróbuj ponownie",
+
+    "task_menu_bring_item_count": "Przynieś %sx %s",
+
+    "task_menu_complete_task_title": "Zakończ zadanie",
+    "task_menu_complete_task_description": "Zakończ dane zadanie",
+
+    "task_menu_cancel_task_title": "Anuluj zadanie",
+    "task_menu_cancel_task_description": "Możesz stracić reputację z tym dealerem, jeśli anulujesz swoje zadanie",
+
+    "notify_received_task_title": "Otrzymałeś nowe zadanie",
+    "notify_received_task_description": "Otrzymałeś nowe zadanie od dealera",
+
+    "notify_completed_task_title": "Zakończono zadanie",
+    "notify_completed_task_description": "Pomyślnie zakończyłeś zadanie",
+
+    "notify_canceled_task_title": "Anulowano zadanie",
+    "notify_canceled_task_description": "Anulowałeś swoje aktualne zadanie",
+
+    "notify_dont_have_item": "Nie masz wymaganych przedmiotów",
+    "notify_havent_completed_task": "Nie zakończyłeś zadania",
+
+    "notify_personal_cooldown": "Wróć później! (cooldown)",
+    "you_have_job": "Masz już pracę z innym dealerem!",
+    "no_required_job_items": "Nie masz wymaganych przedmiotów, aby rozpocząć tę pracę",
+    "not_enough_police_to_start": "Nie ma wystarczająco dużo policji online, aby rozpocząć pracę!",
+    "notify_cant_interact_dealer": "Nie możesz jeszcze interakcjonować z tym dealerem!",
+    "notify_job_not_found": "Nie znaleziono pracy, ponieważ nie ma dostępnych pojazdów do skasowania!",
+    "job_found_go_to_blip": "Masz pracę!",
+
+    "notify_not_enough_items": "Nie masz wystarczająco dużo przedmiotów",
+    "notify_not_enough_money": "Nie masz wystarczająco dużo gotówki",
+    "notify_sale_success_title": "Pomyślnie sprzedano",
+    "notify_sale_success_description": "Pomyślnie sprzedałeś przedmiot za $%s",
+    "notify_buy_success_title": "Pomyślnie kupiono",
+    "notify_buy_success_description": "Pomyślnie kupiłeś przedmiot za $%s",
+    "failed_time_expired": "Twoja oferta pracy wygasła, byłeś za wolny!",
+
+    "police_called": "Wyjdź stąd! Policja jest w drodze!",
+
+    "task_menu_complete_minigame": "Pomyślnie %s %s razy",
+    "minigame_disassemble": "skasuj",
+    "minigame_hacking": "hack",
+    "minigame_looting": "plądruj",
+    "task_menu_minigame_progress": "Postęp: %s",
+    "radar_start": "[E] - Rozpocznij hakowanie",
+
+    "someones_chopping_part": "Ktoś już skasował tę część!",
+    "part_chopped": "Ta część została skasowana!",
+    
+    "disassemble_part": "Skasuj część",
+    "disassemble_frame": "Skasuj ramę",
+    "chopping": "Kasowanie części..",
+
+    "chop_zone_entered": "Wszedłeś na teren kasacji",
+    "chop_zone_left": "Opuściłeś teren kasacji",
+
+    "ui_time_left": "Pozostały czas"
+}

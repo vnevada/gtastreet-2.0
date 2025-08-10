@@ -1,6 +1,11 @@
 return {
 	Weapons = {
-
+		--WEAPON_DIGISCANNER
+		['WEAPON_DIGISCANNER'] = {
+			label = 'Signal booster',
+			weight = 600,
+			throwable = false,
+		},
 		-- ['WEAPON_NOVESKEN4'] = {
 		-- 	label = 'Noveske N4',
 		-- 	weight = 8000,
