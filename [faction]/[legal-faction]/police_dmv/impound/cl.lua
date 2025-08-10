@@ -183,15 +183,15 @@ RegisterCommand('impound', function()
             return lib.notify({ title = 'Impound', description = 'Bạn không ở gần khu vực giam xe.', type = 'error' })
         end
 
-        local flatbed = GetVehiclePedIsIn(ped, false)
-        if not DoesEntityExist(flatbed) or not IsVehicleModel(flatbed, `flatbed`) then
-            return lib.notify({ title = 'Impound', description = 'Bạn phải ngồi trên Flatbed.', type = 'error' })
-        end
+        -- local flatbed = GetVehiclePedIsIn(ped, false)
+        -- if not DoesEntityExist(flatbed) or not IsVehicleModel(flatbed, `flatbed`) then
+        --     return lib.notify({ title = 'Impound', description = 'Bạn phải ngồi trên Flatbed.', type = 'error' })
+        -- end
 
-        local plate = DoesEntityExist(flatbed) and Entity(flatbed).state.TowedVehicle
-        if not plate then
-            return lib.notify({ title = 'Impound', description = 'Flatbed không chở phương tiện nào.', type = 'error' })
-        end
+        -- local plate = DoesEntityExist(flatbed) and Entity(flatbed).state.TowedVehicle
+        -- if not plate then
+        --     return lib.notify({ title = 'Impound', description = 'Flatbed không chở phương tiện nào.', type = 'error' })
+        -- end
 
         local input = lib.inputDialog('Giam phương tiện', {
             { type = 'input', label = 'Lý do', required = true },
