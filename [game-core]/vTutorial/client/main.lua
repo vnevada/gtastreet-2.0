@@ -116,43 +116,43 @@ StartTutorial = function()
             CurrentTask = 'kd1'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd2') then
+        if i == 2 and not CheckPlayerTask('kd2') then
             CurrentTask = 'kd2'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd3') then
+        if i == 3 and not CheckPlayerTask('kd3') then
             CurrentTask = 'kd3'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd4') then
+        if i == 4 and not CheckPlayerTask('kd4') then
             CurrentTask = 'kd4'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd5') then
+        if i == 5 and not CheckPlayerTask('kd5') then
             CurrentTask = 'kd5'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd6') then
+        if i == 6 and not CheckPlayerTask('kd6') then
             CurrentTask = 'kd6'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd7') then
+        if i == 7 and not CheckPlayerTask('kd7') then
             CurrentTask = 'kd7'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd8') then
+        if i == 8 and not CheckPlayerTask('kd8') then
             CurrentTask = 'kd8'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd9') then
+        if i == 9 and not CheckPlayerTask('kd9') then
             CurrentTask = 'kd9'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd10') then
+        if i == 10 and not CheckPlayerTask('kd10') then
             CurrentTask = 'kd10'
             break
         end
-        if i == 1 and not CheckPlayerTask('kd11') then
+        if i == 11 and not CheckPlayerTask('kd11') then
             CurrentTask = 'kd11'
             break
         end
@@ -160,7 +160,7 @@ StartTutorial = function()
     end
     if not CurrentTask then return end
 
-    ShowPlayerTask()
+    TriggerEvent('vTutorial:client:UpdateRoadMap')
     if not CheckPlayerTask(CurrentTask) then -- KD1 // Thuê 1 phương tiện bất kỳ
         if Tasks[CurrentTask].Coords then
             local Coords = Tasks[CurrentTask].Coords -- Vị trí Blip sẽ hiển thị

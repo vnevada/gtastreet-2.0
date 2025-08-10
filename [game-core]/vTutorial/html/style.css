@@ -279,7 +279,7 @@ body {
     padding-right: 10px; /* Padding to prevent scrollbar from sticking to the edge */
 
     /* Custom Scrollbar Styles for WebKit (Chrome, Safari) */
-    scrollbar-width: thin; /* For Firefox */
+    scrollbar-width: thin; /* For 
     scrollbar-color: #1e88df #25262c; /* thumb color track color for Firefox */
 }
 
