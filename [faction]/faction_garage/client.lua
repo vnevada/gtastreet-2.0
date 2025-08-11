@@ -16,7 +16,10 @@ local NUI = {}
 --     end, LocalPlayer.state.factionTag)
 -- end)
 RegisterCommand('freset', function(_, args)
-    if v:GetPlayerAdmin() < 5 then return v:noAccess(5) end
+    local v = exports.core_function
+    if v:GetPlayerAdmin() < 5 then
+        return v:noAccess(5)
+    end
     if not args[1] then return v:ArgsNull('/freset [LSPD/LSFD]', 'Reset toàn bộ phương tiện tổ chức.') end
 
     local input = lib.inputDialog('Xác nhận reset phương tiện', {
