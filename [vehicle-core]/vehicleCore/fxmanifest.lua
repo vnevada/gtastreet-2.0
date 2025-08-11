@@ -21,6 +21,7 @@ shared_scripts {
 }
 
 exports {
+    'IsPlayerOwnedVehicle',
     'GetVehiclePersonalData',
     'SpawnVehicle',
     'RemoveVehicle',

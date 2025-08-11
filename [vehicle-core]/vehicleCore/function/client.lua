@@ -75,6 +75,11 @@
 ------------------------------------------- FUNCTIONS -------------------------------------------
 -------------------------------------------------------------------------------------------------
 
+function IsPlayerOwnedVehicle(plate)
+	local results = lib.callback.await('VehicleCore:callback:IsPlayerOwnedVehicle', source, plate)
+	return results
+end
+
 function GetClosestVehicleToPlayer(playerId)
 	local playerPed = GetPlayerPed(GetPlayerFromServerId(playerId))
 	local playerPos = GetEntityCoords(playerPed, false)
