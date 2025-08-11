@@ -4,7 +4,7 @@ games        { 'gta5' }
 
 name         'sf-texasholdem'
 author       'Mateq, Explooosion'
-version      '1.1.0'
+version      '1.1.4'
 description  "Casino Texas Hold'em Poker script for FiveM"
 
 dependencies {

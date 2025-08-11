@@ -2,89 +2,41 @@ Language = "en"
 
 Config = {}
 
-Config.DevMode = true
+Config.DevMode = false
 Config.SpawnModel = `sf_prop_poker_01`
 
-Config.MoneyItem = "black_chip"
+Config.MoneyItem = "money"
 
 -- txh textures: 0 green, 1 red, 2 blue, 3 purple
 Config.Tables = {
-    -- 07/11/24 20:58:16
-    -- {
-	-- 	coords = vec3(969.759826, 46.156212, 80.578048),
-	-- 	heading = 328.0,
-	-- 	model = 1783728142,
-	-- 	spawn = true,
-	-- 	texture = 3,
-	-- 	type = "normal",
-	-- 	smallBlind = 5,
-	-- },
-
-    -- 07/11/24 20:59:11
     {
-		coords = vec3(983.810914, 66.815834, 80.000550),
-		heading = 238.0,
+		coords = vec3(1030.86, 46.58, 80.97),
+		heading = 51.62,
 		model = 1783728142,
 		spawn = true,
-		texture = 1,
+		texture = 3,
 		type = "normal",
-		smallBlind = 30,
+		smallBlind = 100,
 	},
-
-    -- 07/11/24 20:59:58
     {
-		coords = vec3(985.625062, 69.390778, 80.000550),
-		heading = 58.499992370606,
+		coords = vec3(1012.068542, 52.708717, 69.860405),
+		heading = 102.99999237061,
 		model = 1783728142,
 		spawn = true,
-		texture = 1,
+		texture = 3,
 		type = "normal",
-		smallBlind = 30,
+		smallBlind = 100,
 	},
-
-    -- 07/11/24 21:06:51
     {
-		coords = vec3(945.954346, 67.590850, 112.550210),
-		heading = 329.5,
+		coords = vec3(1040.235352, 53.900368, 68.060196),
+		heading = 193.50001525879,
 		model = 1783728142,
 		spawn = true,
 		texture = 0,
 		type = "normal",
-		smallBlind = 1,
+		-- moneyItem = "casino_chip",
+		smallBlind = 10,
 	},
-
-    -- 07/11/24 21:07:22
-    {
-		coords = vec3(914.624816, 58.454918, 110.661248),
-		heading = 142.99998474122,
-		model = 1783728142,
-		spawn = true,
-		texture = 0,
-		type = "normal",
-		smallBlind = 1,
-	},
-	-- 07/12/24 00:56:46
-    {
-		coords = vec3(976.827026, 41.619598, 80.000602),
-		heading = 329.5,
-		model = 1783728142,
-		spawn = true,
-		texture = 0,
-		type = "normal",
-		smallBlind = 1,
-	},
-
-    -- 07/12/24 00:57:36
-    {
-		coords = vec3(970.492676, 31.664214, 80.000602),
-		heading = 237.0,
-		model = 1783728142,
-		spawn = true,
-		texture = 0,
-		type = "normal",
-		smallBlind = 1,
-	},
-
 }
 
 Config.PrepareTime = 20
@@ -94,8 +46,8 @@ TxhModels = {
 }
 
 Bets = {
-	5,
-	500
+	10,
+	5000
 }
 
 BetChips = {

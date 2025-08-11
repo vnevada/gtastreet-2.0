@@ -63,8 +63,8 @@ JobInteraction = function(entity)
     garbageAnchorIds[entity] = exports['tom_interaction']:AddEAnchorAtEntity(entity, "Job Menu", {
         offset         = vector3(0.0, 0.0, 0.9),  -- E nổi lên 1m trên đầu
         radius         = 2.0,                     -- khoảng cách bấm E
-        maxVisibleDist = 12.0,                    -- xa hơn 12m thì ẩn E
-        requireLos     = true,                    -- cần nhìn thấy (không bị che)
+        maxVisibleDist = 5.0,                    -- xa hơn 12m thì ẩn E
+        requireLos     = false,                    -- cần nhìn thấy (không bị che)
         prompt         = "Bấm E để mở menu",
         callback       = function()
             OpenJobUI(entity)                    -- mở UI của bạn với options động

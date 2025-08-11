@@ -153,7 +153,7 @@ function CreateGame(id)
         for i = 1,2 do
             local hand = self.playerHands[blindSources[i]];
             local betAmount = smallBlind * i;
-            if(Bridge.GetItemCount(blindSources[i], self.moneyItem) < betAmount) then
+            if(Bridge.GetItemCount(blindSources[i], self.moneyItem) < betAmount or not Bridge.RemoveItem(blindSources[i], self.moneyItem, betAmount)) then
                 ShowNotification(blindSources[i], _L("not_enough_money"))
                 TriggerClientEvent("sf-txh:forceExit", blindSources[i])
                 local smallSeat = self.activePlayers[smallBlindIndex]
@@ -178,10 +178,8 @@ function CreateGame(id)
                 self.reset()
                 return
             end
-            Bridge.RemoveItem(blindSources[i], self.moneyItem, betAmount)
             hand.addBet(betAmount);
             self.board.addBet(betAmount);
-            SendDiscordEmbed('green', ('[%s] %s đã đặt cược để bắt đầu'):format(self.id, Player(blindSources[i]).state.playerName), ('%s đã phải đặt vào %s chip đầu trận (Start Game).'):format(Player(blindSources[i]).state.playerName, betAmount))
         end
         Citizen.Wait(250)
         TriggerClientEvent("sf-txh:playerAnims", self.getSourceByIndex(smallBlindIndex), { "place_bet_small" }, "anim_casino_b@amb@casino@games@blackjack@player")
@@ -199,6 +197,7 @@ function CreateGame(id)
         TriggerClientEvent("sf-txh:dealerAnims", -1, self.id, { "deck_shuffle" })
         Citizen.Wait(3000)
 
+        local fakeDeck = CreateDeck(1, 0)
         for i=1, 8 do
             local source = self.perSeats[i];
             if(not source) then
@@ -208,13 +207,16 @@ function CreateGame(id)
 
             if hand then
                 local playerCards = {};
+                local fakeCards = {}
                 for j = 1, 2 do
                     local card = self.deck.pullCard();
                     table.insert(playerCards, card);
                     hand.addCard(card);
+                    local fakeCard = fakeDeck.pullCard()
+                    table.insert(fakeCards, fakeCard)
                 end
                 TriggerClientEvent("sf-txh:dealerAnims", -1, self.id, { "deck_deal_p02" }, nil, i)
-                TriggerClientEvent("sf-txh:spawnCards", -1, self.id, source, i, playerCards, "deck_deal_p02")
+                TriggerClientEvent("sf-txh:spawnCards", -1, self.id, source, i, fakeCards, "deck_deal_p02")
                 Citizen.Wait(2000)
                 self.renderPlayerCards()
                 Citizen.Wait(1000)
@@ -393,7 +395,7 @@ function CreateGame(id)
 
                 if hand.revealed then
                     Citizen.Wait(1000)
-                    TriggerClientEvent("sf-txh:playCardsAnim", -1, self.id, source, nil, "reveal_folded_p02", "anim_casino_b@amb@casino@games@threecardpoker@dealer", false, self.activePlayers[index], true)
+                    TriggerClientEvent("sf-txh:playCardsAnim", -1, self.id, source, nil, "reveal_folded_p02", "anim_casino_b@amb@casino@games@threecardpoker@dealer", false, self.activePlayers[index], hand.cards)
                     TriggerClientEvent("sf-txh:dealerAnims", -1, self.id, { "reveal_folded_p02" }, "anim_casino_b@amb@casino@games@threecardpoker@dealer", self.activePlayers[index])
                     Citizen.Wait(3000)
                 end
@@ -419,9 +421,6 @@ function CreateGame(id)
                 end
                 hand.addBet(amount);
                 self.board.addBet(amount);
-
-                SendDiscordEmbed('yellow', ('[%s] %s đã theo'):format(self.id, Player(source).state.playerName), ('%s đã theo %s chip.'):format(Player(source).state.playerName, amount))
-
                 TriggerClientEvent("sf-txh:playerAnims", source, { "place_bet_small" }, "anim_casino_b@amb@casino@games@blackjack@player")
                 Citizen.Wait(700)
                 TriggerClientEvent("sf-txh:spawnChip", -1, self.id, GetClosestBetId(hand.currentBet), self.activePlayers[index], source, "bet")
@@ -447,8 +446,6 @@ function CreateGame(id)
                 else
                     Bridge.RemoveItem(source, self.moneyItem, amount)
                 end
-
-                SendDiscordEmbed('yellow', ('[%s] %s đã %s'):format(self.id, Player(source).state.playerName, action), ('%s đã %s %s chip vào ván cược.'):format(Player(source).state.playerName, action, amount))
 
                 hand.addBet(amount);
                 self.board.addBet(amount);
@@ -592,7 +589,7 @@ function CreateGame(id)
 
                 if not hand.folded then
                     hand.revealed = true;
-                    TriggerClientEvent("sf-txh:playCardsAnim", -1, self.id, source, nil, "reveal_played_p02", "anim_casino_b@amb@casino@games@threecardpoker@dealer", false, seatIndex, true)
+                    TriggerClientEvent("sf-txh:playCardsAnim", -1, self.id, source, nil, "reveal_played_p02", "anim_casino_b@amb@casino@games@threecardpoker@dealer", false, seatIndex, hand.cards)
                     TriggerClientEvent("sf-txh:dealerAnims", -1, self.id, { "reveal_played_p02" }, "anim_casino_b@amb@casino@games@threecardpoker@dealer", seatIndex)
                     Citizen.Wait(3000)
                     self.renderPlayerCards();
@@ -637,8 +634,6 @@ function CreateGame(id)
                 local source = self.getSourceByIndex(k);
                 if(not self.removePlayers[tonumber(source)]) then
                     Bridge.AddItem(source, self.moneyItem, v);
-                    SendDiscordEmbed('green', ('[%s] %s đã thắng cược (%s chip)'):format(self.id, Player(source).state.playerName, v), ('%s đã nhận được %s chip sau khi chiến thắng.'):format(Player(source).state.playerName, v))
-
                     societyPot = societyPot - v;
                 end
             end
@@ -680,7 +675,7 @@ function CreateGame(id)
             local source = self.getSourceByIndex(playerIndex)
 
             if hand.revealed then
-                TriggerClientEvent("sf-txh:playCardsAnim", -1, self.id, source, nil, "cards_collect_p02", "anim_casino_b@amb@casino@games@threecardpoker@dealer", false, seatIndex, true)
+                TriggerClientEvent("sf-txh:playCardsAnim", -1, self.id, source, nil, "cards_collect_p02", "anim_casino_b@amb@casino@games@threecardpoker@dealer", false, seatIndex, hand.cards)
                 TriggerClientEvent("sf-txh:dealerAnims", -1, self.id, { "cards_collect_p02" }, nil, seatIndex)
                 Citizen.Wait(1700)
                 TriggerClientEvent("sf-txh:removePlayerCards", -1, self.id, source)

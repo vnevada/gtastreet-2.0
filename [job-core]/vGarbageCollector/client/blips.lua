@@ -105,11 +105,14 @@ end)
 
 Classify.RemoveBlip = function(id)
     if Blips.Classify then
-        print(Blips.Classify)
+        -- xóa blip trước rồi mới nil để chắc chắn biến mất khỏi map
+        RemoveBlip(Blips.Classify)
         Blips.Classify = nil
-        print('vGarbageCollector Debug: Removed Classify Blip'..id)
+        -- dùng print theo kiểu tham số (không nối chuỗi) để tránh nil
+        print('vGarbageCollector Debug: Removed Classify Blip', id or 'N/A')
     end
 end
+
 
 local Disposal = {}
 

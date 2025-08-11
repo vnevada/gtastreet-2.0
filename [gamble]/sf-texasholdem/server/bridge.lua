@@ -1,21 +1,11 @@
 ---@diagnostic disable: action-after-return, exp-in-action, malformed-number, unknown-symbol
 Bridge = {}
 ESXEvent = nil
+QbCore = nil
+ESX = nil
 
 function Setup()
     local bridgeDetected = false
-    if(GetResourceState("ox_inventory") ~= "missing") then
-        bridgeDetected = true
-        Bridge.AddItem = function(source, itemName, count, metadata)
-            return exports['ox_inventory']:AddItem(source, itemName, count, metadata)
-        end
-        Bridge.RemoveItem = function(source, itemName, count)
-            return exports['ox_inventory']:RemoveItem(source, itemName, count)
-        end
-        Bridge.GetItemCount = function(source, itemName)
-            return exports['ox_inventory']:GetItem(source, itemName, nil, true)
-        end
-    end
     if(GetResourceState("qb-core") ~= "missing") then
         QBCore = exports['qb-core']:GetCoreObject()
         Banking = exports['qb-banking']
@@ -236,16 +226,84 @@ function Setup()
             return Citizen.Await(prom)
         end
     end
-    if(GetResourceState("qs-inventory") ~= "missing") then
+    if(GetResourceState("ox_inventory") ~= "missing") then
         bridgeDetected = true
-        Bridge.AddItem = function(source, itemName, count)
-            return exports['qs-inventory']:AddItem(source, itemName, count)
+        Bridge.AddItem = function(source, itemName, count, metadata)
+            if ESX then
+                local xPlayer = ESX.GetPlayerFromId(source)
+                if not xPlayer then return end
+                if(itemName == "money") then
+                    xPlayer.addMoney(count)
+                    return true
+                end
+                if(itemName == "bank") then
+                    xPlayer.addAccountMoney("bank", count)
+                    return true
+                end
+            end
+            if QBCore then
+                local ply = QBCore.Functions.GetPlayer(source)
+                if not ply then return end
+                if(itemName == "money") then
+                    ply.Functions.AddMoney("cash", count)
+                    return true
+                end
+                if(itemName == "bank") then
+                    ply.Functions.AddMoney("bank", count)
+                    return true
+                end
+            end
+            return exports['ox_inventory']:AddItem(source, itemName, count, metadata)
         end
         Bridge.RemoveItem = function(source, itemName, count)
-            return exports['qs-inventory']:RemoveItem(source, itemName, count)
+            if ESX then
+                local xPlayer = ESX.GetPlayerFromId(source)
+                if not xPlayer then return end
+                if(itemName == "money") then
+                    xPlayer.removeMoney(count)
+                    return true
+                end
+                if(itemName == "bank") then
+                    xPlayer.removeAccountMoney("bank", count)
+                    return true
+                end
+            end
+            if QBCore then
+                local ply = QBCore.Functions.GetPlayer(source)
+                if not ply then return end
+                if(itemName == "money") then
+                    ply.Functions.RemoveMoney("cash", count)
+                    return true
+                end
+                if(itemName == "bank") then
+                    ply.Functions.RemoveMoney("bank", count)
+                    return true
+                end
+            end
+            return exports['ox_inventory']:RemoveItem(source, itemName, count)
         end
         Bridge.GetItemCount = function(source, itemName)
-            return exports['qs-inventory']:GetItemTotalAmount(source, itemName)
+            if ESX then
+                local xPlayer = ESX.GetPlayerFromId(source)
+                if not xPlayer then return end
+                if(itemName == "money") then
+                    return xPlayer.getMoney()
+                end
+                if(itemName == "bank") then
+                    return xPlayer.getAccount("bank").money
+                end
+            end
+            if QBCore then
+                local ply = QBCore.Functions.GetPlayer(source)
+                if not ply then return end
+                if(itemName == "money") then
+                    return ply.Functions.GetMoney("cash")
+                end
+                if(itemName == "bank") then
+                    return ply.Functions.GetMoney("bank")
+                end
+            end
+            return exports['ox_inventory']:GetItem(source, itemName, nil, true)
         end
     end
     if(not bridgeDetected) then
