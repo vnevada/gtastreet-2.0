@@ -20,6 +20,25 @@ local roadmapData = {
     }
 }
 
+-- UPDATE users SET tutorial ...
+-- [{
+--   "categoryName": "Khởi đầu",
+--   "tasks": [
+--     { "id": "kd1", "text": "Thuê 1 phương tiện bất kỳ", "completed": false },
+--     { "id": "kd2", "text": "Mua 1 vật phẩm bất kỳ tại Mart", "completed": false },
+--     { "id": "kd3", "text": "Đăng ký ID Card tại Mission Row Police Station", "completed": false },
+--     { "id": "kd4", "text": "Tiến hành thi bằng lái", "completed": false },
+--     { "id": "kd5", "text": "Hãy mua 1 phương tiện bất kỳ", "completed": false },
+--     { "id": "kd6", "text": "Tiến hành thao tác đậu phương tiện", "completed": false },
+--     { "id": "kd7", "text": "Đăng ký bảo hiệm tại bệnh viện", "completed": false },
+--     { "id": "kd8", "text": "Đến Gym và tập một bài bất kỳ", "completed": false },
+--     { "id": "kd9", "text": "Tiến hành đầu tư thử một lần", "completed": false },
+--     { "id": "kd10", "text": "Tiến hành thuê 1 căn chung cư bất kỳ", "completed": false },
+--     { "id": "kd11", "text": "Hãy đi gặp Smoke và nói chuyện", "completed": false }
+--   ],
+--   "isExpanded": true
+-- }]
+
 
 -- Hàm gửi dữ liệu roadmap xuống NUI
 function sendRoadmapDataToNUI()
@@ -34,7 +53,6 @@ RegisterNetEvent('vTutorial:client:UpdateRoadMap', function()
     sendRoadmapDataToNUI()
     return
 end)
-
 
 -- Lắng nghe sự kiện từ JavaScript (khi UI gửi tín hiệu task đã được cập nhật)
 RegisterNUICallback('taskUpdated', function(data, cb)

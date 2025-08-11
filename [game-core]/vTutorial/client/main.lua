@@ -27,10 +27,6 @@ ClearBlip = function()
     end
 end
 
-RegisterNetEvent('vTutorial:client:StartTutorial', function()
-    StartTutorial()
-end)
-
 local Tasks = {
     ['kd1'] = {
         Coords = vector3(-1008.297, -2691.126, 13.989),
@@ -195,3 +191,8 @@ StartTutorial = function()
         return
     end
 end
+
+RegisterNetEvent('vTutorial:client:StartTutorial', function()
+    ShowPlayerTask()
+    StartTutorial()
+end)
