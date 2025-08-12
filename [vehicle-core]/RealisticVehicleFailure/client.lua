@@ -215,7 +215,7 @@ local function createRepairAnchorAtCoords(coords, prompt, kind)
             offset         = vector3(0.0, 0.0, 0.5),
             radius         = 2.0,
             maxVisibleDist = 15.0,
-            requireLos     = true,
+            requireLos     = false,
             prompt         = prompt,
             callback       = function()
                 -- chạy đúng logic cũ

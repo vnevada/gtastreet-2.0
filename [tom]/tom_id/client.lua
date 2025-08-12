@@ -57,7 +57,7 @@ CreateThread(function()
             offset         = vector3(0.0, 0.0, 0.5), -- đẩy E lên 0.5m
             radius         = 2.5,                    -- bán kính bấm E
             maxVisibleDist = 15.0,                   -- xa hơn thì ẩn E
-            requireLos     = true,                   -- cần line-of-sight
+            requireLos     = false,                   -- cần line-of-sight
             prompt         = "Bấm E để đăng ký giấy tờ", -- ✅ prompt bên cạnh nút E
             callback       = function()
                 OpenCityhallLicenseUI()             -- chạy đúng logic cũ

@@ -128,6 +128,11 @@ RegisterNUICallback("PickOption", function(data, cb)
     cb("ok")
 end)
 
+RegisterNUICallback("PickOptionChild", function(data, cb)
+    TriggerEvent("tom_interaction:optionPickedChild", tonumber(data.parent), tonumber(data.child))
+    cb("ok")
+end)
+
 RegisterNUICallback("CloseMenu", function(_, cb)
     SetNuiFocus(false, false)
     cb("ok")

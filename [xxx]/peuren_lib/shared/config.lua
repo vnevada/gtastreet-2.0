@@ -41,8 +41,8 @@ Config.CarryItemsEnabled = true -- Should the Carry Items system be enabled
     origen_inventory
 ]]
 
-Config.Target = "ox_target"
-Config.TargetResource = 'ox_target' -- The inventory system folder name that you're using
+Config.Target = "tom_interaction"
+Config.TargetResource = 'tom_interaction' -- The inventory system folder name that you're using
 --SUPPORTED TARGET SCRIPT NAMES TO PUT IN: Config.Target  = ""
 --[[
     qb-target

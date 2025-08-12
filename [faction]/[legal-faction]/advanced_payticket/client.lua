@@ -42,7 +42,7 @@ CreateThread(function()
             offset         = vector3(0.0, 0.0, 0.5),  -- E nổi 0.5m
             radius         = 2.0,                     -- khoảng cách bấm
             maxVisibleDist = 15.0,                    -- khoảng cách thấy E
-            requireLos     = true,                    -- cần nhìn thấy
+            requireLos     = false,                    -- cần nhìn thấy
             prompt         = "Bấm E để kiểm tra Ticket", -- ✅ prompt
             callback       = function()
                 OpenTicketCheck()
