@@ -1,6 +1,7 @@
 {
     "basic": {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         "engine": {
             "sales": [],
             "item": "engine",
@@ -38,6 +39,20 @@
         },
         "engine": {
             "sales": [],
+=======
+        "wheel": {
+            "sales": [],
+            "price": 1650,
+            "item": "wheel"
+        },
+        "bonnet": {
+            "sales": [],
+            "price": 1150,
+            "item": "bonnet"
+        },
+        "engine": {
+            "sales": [],
+>>>>>>> Stashed changes
             "price": 2400,
             "item": "engine"
         },
