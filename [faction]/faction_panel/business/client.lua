@@ -405,8 +405,8 @@ local function ensureBusinessAnchors()
                     {
                         offset         = vector3(0.0, 0.0, 0.2),
                         radius         = 2.5,          -- khoảng cách bấm
-                        maxVisibleDist = 15.0,         -- xa hơn thì ẩn
-                        requireLos     = true,        -- tránh bị vật cản/kính
+                        maxVisibleDist = 5.0,         -- xa hơn thì ẩn
+                        requireLos     = false,        -- tránh bị vật cản/kính
                         prompt         = prompt,
                         callback       = function()
                             openByCategory(biz)

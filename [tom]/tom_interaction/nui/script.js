@@ -12,6 +12,113 @@ document.addEventListener("DOMContentLoaded", () => {
       ? GetParentResourceName()
       : "tom_interaction";
 
+  // Ẩn mọi submenu đang mở
+  function hideAllSubOptions(root) {
+    root
+      .querySelectorAll(".sub-options")
+      .forEach((el) => (el.style.display = "none"));
+  }
+
+  // Tạo 1 nhánh theo layout có sẵn
+  function createBranch(item, parentIdx, root) {
+    const branch = document.createElement("div");
+    branch.className = "menu-branch";
+
+    // Có children -> dùng "menu-item-with-sub"
+    if (Array.isArray(item.children) && item.children.length > 0) {
+      const wrap = document.createElement("div");
+      wrap.className = "menu-item-with-sub";
+
+      const main = document.createElement("div");
+      main.className = "menu-item";
+      main.innerHTML = `
+      ${item.icon ? `<i class="${item.icon} menu-icon"></i>` : ""}
+      <span class="menu-label">${item.label || ""}</span>
+      <i class="fa-solid fa-chevron-right submenu-arrow"></i>
+      ${
+        item.description
+          ? `<div class="menu-desc">${item.description}</div>`
+          : ""
+      }
+    `;
+
+      const sub = document.createElement("div");
+      sub.className = "sub-options";
+      sub.style.display = "none";
+
+      // render các sub-option
+      item.children.forEach((child, ci) => {
+        const c = document.createElement("div");
+        c.className = "sub-option";
+        c.innerHTML = `<div class="sub-label">${child.label || ""}</div>${
+          child.description
+            ? `<div class="sub-desc">${child.description}</div>`
+            : ""
+        }`;
+        c.addEventListener("click", () => {
+          fetch(`https://${getPRN()}/PickOptionChild`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=UTF-8" },
+            body: JSON.stringify({ parent: parentIdx + 1, child: ci + 1 }),
+          });
+        });
+        sub.appendChild(c);
+      });
+
+      // hover vào item cha -> show submenu bên phải
+      main.addEventListener("mouseenter", () => {
+        hideAllSubOptions(root);
+        sub.style.display = "block";
+      });
+
+      wrap.appendChild(main);
+      wrap.appendChild(sub);
+      branch.appendChild(wrap);
+    } else {
+      // Không có children -> item phẳng (giữ click PickOption như cũ)
+      const main = document.createElement("div");
+      main.className = "menu-item";
+      main.innerHTML = `
+      ${item.icon ? `<i class="${item.icon} menu-icon"></i>` : ""}
+      <span class="menu-label">${item.label || ""}</span>
+      ${
+        item.description
+          ? `<div class="menu-desc">${item.description}</div>`
+          : ""
+      }
+    `;
+      main.addEventListener("click", () => {
+        fetch(`https://${getPRN()}/PickOption`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=UTF-8" },
+          body: JSON.stringify({ index: parentIdx + 1 }),
+        });
+      });
+      branch.appendChild(main);
+    }
+
+    return branch;
+  }
+
+  // Render toàn bộ danh sách theo layout “menu-branch / sub-options” SẴN CÓ
+  function renderBranches(list) {
+    const container = document.querySelector(".interaction-menu");
+    if (!container) return;
+    container.innerHTML = ""; // xoá render cũ
+    const root = document.createElement("div");
+    root.className = "menu-branches-root";
+    container.appendChild(root);
+
+    list.forEach((item, i) => {
+      root.appendChild(createBranch(item, i, root));
+    });
+
+    // click ra ngoài cột chính -> ẩn submenu
+    container.addEventListener("mouseleave", () => hideAllSubOptions(root), {
+      once: true,
+    });
+  }
+
   const postNUI = (endpoint, bodyObj) => {
     try {
       return fetch(`https://${getPRN()}/${endpoint}`, {
@@ -81,9 +188,19 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleMenu(false);
     },
     setOptions(list) {
-      dynamicOptions = Array.isArray(list) ? list : [];
-      renderDynamicMenu(dynamicOptions); // <-- xoá menu tĩnh & vẽ mới
+      const options = Array.isArray(list) ? list : [];
+      const hasChildren = options.some(
+        (it) => Array.isArray(it && it.children) && it.children.length > 0
+      );
+      if (hasChildren) {
+        // DÙNG layout sub-option bạn đã làm sẵn
+        renderBranches(options);
+      } else {
+        // KHÔNG có children -> giữ renderer cũ (1 cột)
+        renderDynamicMenu(options);
+      }
     },
+
     showE(xNorm, yNorm, label) {
       if (isMenuVisible) {
         eKeyWrapper.style.display = "none";

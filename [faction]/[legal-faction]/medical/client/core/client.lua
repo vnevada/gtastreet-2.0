@@ -432,7 +432,7 @@ local function createHospitalAnchors()
             offset         = vector3(0.0, 0.0, 0.95),          -- nâng E lên chút cho dễ thấy
             radius         = 2.0,                              -- bán kính bấm E
             maxVisibleDist = 12.0,                             -- khoảng cách nhìn thấy E
-            requireLos     = true,                             -- cần line-of-sight
+            requireLos     = false,                             -- cần line-of-sight
             prompt         = "[Hospital] Nhấn [E] để chăm sóc đặc biệt", -- chữ dưới nút E (UI của bạn)
             callback       = function()
                 -- Chặn khi đang chết

@@ -1,89 +1,89 @@
 {
-    "dealer_interaction": "Talk to the dealer",
+  "dealer_interaction": "Nói chuyện với người buôn",
 
-    "dealer_menu_job_title": "Get a mission",
-    "dealer_menu_job_desciption": "Ask for a vehicle to chop!",
+  "dealer_menu_job_title": "Nhận nhiệm vụ",
+  "dealer_menu_job_desciption": "Yêu cầu một chiếc xe để tháo dỡ!",
 
-    "dealer_menu_rep_title": "Reputation",
-    "dealer_menu_rep_desciption": "View and manage reputation with dealer",
+  "dealer_menu_rep_title": "Uy tín",
+  "dealer_menu_rep_desciption": "Xem và quản lý uy tín với người buôn",
 
-    "dealer_menu_pawn_title": "Pawn shop",
-    "dealer_menu_apwn_desciption": "View dealers offers for stolen goods",
+  "dealer_menu_pawn_title": "Tiệm cầm đồ",
+  "dealer_menu_apwn_desciption": "Xem các đề nghị của người buôn cho hàng hóa trộm được",
 
-    "dealer_menu_rep_level_title": "Reputation",
-    "dealer_menu_rep_level_description": "Your reputation level with the dealer is: %s",
+  "dealer_menu_rep_level_title": "Uy tín",
+  "dealer_menu_rep_level_description": "Mức độ uy tín của bạn với người buôn là: %s",
 
-    "dealer_menu_rep_new_task_title": "Ask for a Task",
-    "dealer_menu_rep_new_task_description": "Do a task, to gain more reputation with the dealer",
+  "dealer_menu_rep_new_task_title": "Yêu cầu nhiệm vụ",
+  "dealer_menu_rep_new_task_description": "Thực hiện một nhiệm vụ để tăng uy tín với người buôn",
 
-    "dealer_menu_rep_active_task_title": "Current Task",
-    "dealer_menu_rep_active_task_description": "Your current task",
+  "dealer_menu_rep_active_task_title": "Nhiệm vụ hiện tại",
+  "dealer_menu_rep_active_task_description": "Nhiệm vụ hiện tại của bạn",
 
-    "dealer_menu_shop_buy_title": "Buy",
-    "dealer_menu_shop_buy_description": "Buy items sold by the dealer",
+  "dealer_menu_shop_buy_title": "Mua",
+  "dealer_menu_shop_buy_description": "Mua vật phẩm do người buôn bán",
 
-    "dealer_menu_shop_sell_title": "Sell",
-    "dealer_menu_shop_sell_description": "Sell items to the dealer",
+  "dealer_menu_shop_sell_title": "Bán",
+  "dealer_menu_shop_sell_description": "Bán vật phẩm cho người buôn",
 
-    "dealer_menu_shop_buy_price": "Price: $%s",
+  "dealer_menu_shop_buy_price": "Giá: $%s",
 
-    "dealer_menu_amount": "Amount",
-    "input_invalid_input": "Invalid input, try again",
+  "dealer_menu_amount": "Số lượng",
+  "input_invalid_input": "Dữ liệu không hợp lệ, hãy thử lại",
 
-    "task_menu_bring_item_count": "Bring %sx %s",
+  "task_menu_bring_item_count": "Mang %sx %s",
 
-    "task_menu_complete_task_title": "Complete the Task",
-    "task_menu_complete_task_description": "Complete the given task",
+  "task_menu_complete_task_title": "Hoàn thành nhiệm vụ",
+  "task_menu_complete_task_description": "Hoàn thành nhiệm vụ đã nhận",
 
-    "task_menu_cancel_task_title": "Cancel the Task",
-    "task_menu_cancel_task_description": "You might lose reputation with this dealer if you cancel your task",
+  "task_menu_cancel_task_title": "Hủy nhiệm vụ",
+  "task_menu_cancel_task_description": "Bạn có thể mất uy tín với người buôn nếu hủy nhiệm vụ",
 
-    "notify_received_task_title": "Received a new task",
-    "notify_received_task_description": "You received a new task from the dealer",
+  "notify_received_task_title": "Đã nhận nhiệm vụ mới",
+  "notify_received_task_description": "Bạn đã nhận một nhiệm vụ mới từ người buôn",
 
-    "notify_completed_task_title": "Completed the task",
-    "notify_completed_task_description": "You succesfully completed the task",
+  "notify_completed_task_title": "Đã hoàn thành nhiệm vụ",
+  "notify_completed_task_description": "Bạn đã hoàn thành nhiệm vụ thành công",
 
-    "notify_canceled_task_title": "Cancelled the task",
-    "notify_canceled_task_description": "You cancelled your current task",
+  "notify_canceled_task_title": "Đã hủy nhiệm vụ",
+  "notify_canceled_task_description": "Bạn đã hủy nhiệm vụ hiện tại",
 
-    "notify_dont_have_item": "You don't have the required items",
-    "notify_havent_completed_task": "You haven't completed the task",
+  "notify_dont_have_item": "Bạn không có đủ vật phẩm yêu cầu",
+  "notify_havent_completed_task": "Bạn chưa hoàn thành nhiệm vụ",
 
-    "notify_personal_cooldown": "You have a personal cooldown with the dealer, plase come back later!",
-    "you_have_job": "You already have a job with a diffrent dealer!",    
-    "no_required_job_items": "You don't have the required items to start this job",
-    "not_enough_police_to_start": "Not enough police online to start a job!",
-    "notify_cant_interact_dealer": "You can't interact with this dealer yet!",
-    "notify_job_not_found": "Job not found, because there is no available vehicles to chop!",
-    "job_found_go_to_blip": "You got a job!",
+  "notify_personal_cooldown": "Bạn đang trong thời gian chờ với người buôn, hãy quay lại sau!",
+  "you_have_job": "Bạn đã có nhiệm vụ từ một người buôn khác!",
+  "no_required_job_items": "Bạn không có vật phẩm cần thiết để bắt đầu nhiệm vụ này",
+  "not_enough_police_to_start": "Không đủ cảnh sát trực tuyến để bắt đầu nhiệm vụ!",
+  "notify_cant_interact_dealer": "Bạn chưa thể tương tác với người buôn này!",
+  "notify_job_not_found": "Không tìm thấy nhiệm vụ, vì không còn xe nào để tháo dỡ!",
+  "job_found_go_to_blip": "Bạn đã nhận được nhiệm vụ!",
 
-    "notify_not_enough_items": "You don't have enough items",
-    "notify_not_enough_money": "You don't have enough cash",
-    "notify_sale_success_title": "Succesfully Sold",
-    "notify_sale_success_description": "You succesfully sold an item for $%s",
-    "notify_buy_success_title": "Succesfully Bought",
-    "notify_buy_success_description": "You succesfully bought an item for $%s",
-    "failed_time_expired": "Your job offer expired, you we're to slow!",
+  "notify_not_enough_items": "Bạn không có đủ vật phẩm",
+  "notify_not_enough_money": "Bạn không có đủ tiền mặt",
+  "notify_sale_success_title": "Bán thành công",
+  "notify_sale_success_description": "Bạn đã bán vật phẩm thành công với giá $%s",
+  "notify_buy_success_title": "Mua thành công",
+  "notify_buy_success_description": "Bạn đã mua vật phẩm thành công với giá $%s",
+  "failed_time_expired": "Đề nghị nhiệm vụ của bạn đã hết hạn, bạn đã quá chậm!",
 
-    "police_called": "Get out off there! Police are on their way!",
+  "police_called": "Ra khỏi đó ngay! Cảnh sát đang đến!",
 
-    "task_menu_complete_minigame": "Succesfully %s %s times",
-    "minigame_disassemble": "chop",
-    "minigame_hacking": "hack",
-    "minigame_looting": "loot",
-    "task_menu_minigame_progress": "Progress: %s",
-    "radar_start": "[E] - Start Hacking",
+  "task_menu_complete_minigame": "Đã %s thành công %s lần",
+  "minigame_disassemble": "tháo dỡ",
+  "minigame_hacking": "hack",
+  "minigame_looting": "cướp",
+  "task_menu_minigame_progress": "Tiến độ: %s",
+  "radar_start": "[E] - Bắt đầu hack",
 
-    "someones_chopping_part": "Someone is already chopping this part!",
-    "part_chopped": "This part has been chopped!",
+  "someones_chopping_part": "Ai đó đang tháo dỡ bộ phận này!",
+  "part_chopped": "Bộ phận này đã bị tháo dỡ!",
 
-    "disassemble_part": "Chop part",
-    "disassemble_frame": "Chop frame",
-    "chopping": "Chopping part..",
+  "disassemble_part": "Tháo dỡ bộ phận",
+  "disassemble_frame": "Tháo dỡ khung xe",
+  "chopping": "Đang tháo dỡ bộ phận..",
 
-    "chop_zone_entered": "You have entered the chop zone",
-    "chop_zone_left": "You have left the chop zone",
+  "chop_zone_entered": "Bạn đã vào khu vực tháo dỡ",
+  "chop_zone_left": "Bạn đã rời khỏi khu vực tháo dỡ",
 
-    "ui_time_left": "Time left"
+  "ui_time_left": "Thời gian còn lại"
 }

@@ -65,7 +65,7 @@ JobInteraction = function(entity)
             offset         = vector3(0.0, 0.0, 0.9),  -- E nổi lên 1m
             radius         = 2.0,                     -- bán kính bấm E
             maxVisibleDist = 12.0,                    -- xa hơn thì ẩn E
-            requireLos     = true,                    -- chỉ hiện nếu nhìn thấy
+            requireLos     = false,                    -- chỉ hiện nếu nhìn thấy
             callback       = function()
                 -- Người chơi nhấn E gần entity -> mở menu của bạn
                 ShowTruckerMenu()

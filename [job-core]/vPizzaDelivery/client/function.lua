@@ -90,7 +90,7 @@ JobInteraction = function(entity)
         offset         = vector3(0.0, 0.0, 1.0),   -- đẩy E lên đầu NPC
         radius         = 2.0,                       -- bán kính bấm E
         maxVisibleDist = 10.0,                      -- khoảng cách nhìn thấy E
-        requireLos     = true,                      -- có line-of-sight mới hiện
+        requireLos     = false,                      -- có line-of-sight mới hiện
         prompt         = "Pizza Delivery Menu",     -- chữ dưới nút E (tuỳ UI của bạn)
         callback       = function()
             -- Mở menu khi bấm E

@@ -23,16 +23,78 @@ Dealers = {
 
         Dealers.Data[dealer] = ped
 
+        -- ====== Submenu dùng tom_interaction ======
+
+        local dealerMenuHandler 
+
+        local function TI_DealerMenu(dealer)
+            -- 1) Kiểm tra quyền truy cập như menu cũ
+            local result = lib.Framework.Callbacks.Trigger('peuren_chopshop:CanAccessDealer', dealer)
+            if not result then 
+                lib.Notify(lib.Locale("notify_cant_interact_dealer"), nil, "error")
+                return
+            end
+
+            -- 2) Danh sách action tương ứng từng option
+            local actions = {
+                function()
+                    TriggerEvent('peuren_chopshop:GetNewJob', { dealer = dealer })
+                end,
+                function()
+                    TriggerEvent('peuren_chopshop:DealersRepMenu', { dealer = dealer })
+                end,
+                function()
+                    TriggerEvent('peuren_chopshop:PawnShopMenu', { dealer = dealer })
+                end
+            }
+
+            -- 3) Mảng options cho NUI của tom_interaction
+            local optionsUI = {
+                { label = lib.Locale('dealer_menu_job_title'), description = lib.Locale('dealer_menu_job_desciption') },
+                { label = lib.Locale('dealer_menu_rep_title'), description = lib.Locale('dealer_menu_rep_desciption') },
+            }
+            if Config.PawnShop[dealer] then
+                table.insert(optionsUI, {
+                    label = lib.Locale('dealer_menu_pawn_title'),
+                    description = lib.Locale('dealer_menu_apwn_desciption')
+                })
+            end
+
+            -- 4) Xoá handler cũ (nếu còn)
+            if dealerMenuHandler then
+                RemoveEventHandler(dealerMenuHandler)
+                dealerMenuHandler = nil
+            end
+
+            -- 5) Đăng ký handler mới
+            dealerMenuHandler = AddEventHandler('tom_interaction:optionPicked', function(index)
+                print('[TI_DealerMenu] Option picked:', index)
+                if dealerMenuHandler then
+                    RemoveEventHandler(dealerMenuHandler)
+                    dealerMenuHandler = nil
+                end
+                local cb = actions[tonumber(index)]
+                if cb then cb() end
+            end)
+
+            -- 6) Mở menu qua export của tom_interaction
+            if exports.tom_interaction and exports.tom_interaction.OpenMenuOptions then
+                exports.tom_interaction:OpenMenuOptions(optionsUI)
+            else
+                TriggerEvent('tom_interaction:OpenMenuOptions', optionsUI)
+            end
+        end
+
+        _G.TI_DealerMenu = TI_DealerMenu
+
         lib.Target.AddEntity(ped, {
             {
-                name = lib.Locale('dealer_interaction'),
-                icon = 'fas fa-user-secret',
+                name  = lib.Locale('dealer_interaction'),
                 label = lib.Locale('dealer_interaction'),
-                onSelect = function()
-                    DealerMenu(dealer)
-                end,
+                icon  = 'fas fa-user-secret',
+                onSelect = function() TI_DealerMenu(dealer) end
             }
-        }, 2)
+        }, 2.0)
 
         if options.animation then
             if options.animation.dict then
