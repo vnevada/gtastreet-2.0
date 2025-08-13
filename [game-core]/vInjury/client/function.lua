@@ -180,7 +180,7 @@ function EffectUpdate()
     local dict, anim = 'missarmenian2', 'corpse_search_exit_ped'
     RequestAnimDict(dict)
     while not HasAnimDictLoaded(dict) do Citizen.Wait(1) end
-    if not IsEntityPlayingAnim(PlayerPedId(), dict, anim, 1) and not LocalPlayer.state.AttachEntity and not Ragdoll then
+    if not IsEntityPlayingAnim(PlayerPedId(), dict, anim, 1) and not LocalPlayer.state.AttachEntity and not Ragdoll and GetVehiclePedIsIn(PlayerPedId(), false) == 0 then
         ClearPedTasksImmediately(PlayerPedId())
         TaskPlayAnim(PlayerPedId(), dict, anim, 8.0, 8.0, -1, 0, 1, false, false, false)
     end
