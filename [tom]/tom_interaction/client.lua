@@ -36,7 +36,9 @@ function AddEAnchor(opts)
         requireLos = opts.requireLos or false,
         ignoreEnt = opts.ignoreEnt or 0,                     -- << thêm
         callback  = opts.callback,
-        prompt    = opts.prompt or ""
+        prompt    = opts.prompt or "",
+        hideKey      = opts.hideKey == true,     -- <== thêm dòng này
+        key          = opts.key or "E"          -- <== thêm dòng này (tuỳ chọn)
     }
     table.insert(anchors, a)
     return a.id
@@ -140,12 +142,21 @@ end)
 
 -- ========================= Anchor Loop =========================
 local lastState = { visible = false, x = 0, y = 0, label = "" }
-local function updateE(visible, x, y, label)
+local function updateE(visible, x, y, label, hideKey, key)
     if lastState.visible ~= visible or lastState.x ~= x or lastState.y ~= y or lastState.label ~= label then
-        SendNUIMessage({ action = "updateE", visible = visible, x = x, y = y, label = label })
+        SendNUIMessage({
+            action  = "updateE",
+            visible = visible,
+            x       = x,
+            y       = y,
+            label   = label,
+            hideKey = hideKey or false,   -- NEW
+            key     = key or "E"          -- NEW
+        })
         lastState.visible, lastState.x, lastState.y, lastState.label = visible, x, y, label
     end
 end
+
 
 CreateThread(function()
     local cooldownMs, lastPress = 250, 0
@@ -174,7 +185,7 @@ CreateThread(function()
 
             if visible then
                 anyVisible = true
-                updateE(true, sx, sy, a.prompt)
+                updateE(true, sx, sy, a.prompt, a.hideKey, a.key)
                 if not nearestDist or dist < nearestDist then
                     nearestDist, nearestAnchor = dist, a
                 end
@@ -183,17 +194,20 @@ CreateThread(function()
         end
 
         if not anyVisible then
-            updateE(false)
+            updateE(false, 0, 0, nil, false, "E")
         end
 
-        if IsControlJustReleased(0, 38) and nearestAnchor and nearestDist <= (nearestAnchor.radius or 2.0) then
-            local now = GetGameTimer()
-            if now - lastPress >= cooldownMs then
-                lastPress = now
-                if nearestAnchor.callback then
-                    nearestAnchor.callback()
-                else
-                    OpenInteractionMenu()
+        if nearestAnchor and nearestDist <= (nearestAnchor.radius or 2.0) then
+            -- nếu hideKey=true thì **không xử lý E**
+            if not nearestAnchor.hideKey and IsControlJustReleased(0, 38) then
+                local now = GetGameTimer()
+                if now - lastPress >= cooldownMs then
+                    lastPress = now
+                    if nearestAnchor.callback then
+                        nearestAnchor.callback()
+                    else
+                        OpenInteractionMenu()
+                    end
                 end
             end
         end

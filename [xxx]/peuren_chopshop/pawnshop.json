@@ -1,21 +1,9 @@
 {
     "basic": {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         "engine": {
             "sales": [],
             "item": "engine",
             "price": 2400
-        },
-        "door": {
-            "sales": [],
-            "item": "door",
-            "price": 1900
-        },
-        "boot": {
-            "sales": [],
-            "item": "boot",
-            "price": 900
         },
         "wheel": {
             "sales": [],
@@ -26,46 +14,16 @@
             "sales": [],
             "item": "bonnet",
             "price": 1150
-=======
-        "wheel": {
-            "sales": [],
-            "price": 1650,
-            "item": "wheel"
-        },
-        "bonnet": {
-            "sales": [],
-            "price": 1150,
-            "item": "bonnet"
-        },
-        "engine": {
-            "sales": [],
-=======
-        "wheel": {
-            "sales": [],
-            "price": 1650,
-            "item": "wheel"
-        },
-        "bonnet": {
-            "sales": [],
-            "price": 1150,
-            "item": "bonnet"
-        },
-        "engine": {
-            "sales": [],
->>>>>>> Stashed changes
-            "price": 2400,
-            "item": "engine"
-        },
-        "door": {
-            "sales": [],
-            "price": 1900,
-            "item": "door"
         },
         "boot": {
             "sales": [],
-            "price": 900,
-            "item": "boot"
->>>>>>> Stashed changes
+            "item": "boot",
+            "price": 900
+        },
+        "door": {
+            "sales": [],
+            "item": "door",
+            "price": 1900
         }
     }
 }

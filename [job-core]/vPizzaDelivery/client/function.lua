@@ -92,6 +92,8 @@ JobInteraction = function(entity)
         maxVisibleDist = 10.0,                      -- khoảng cách nhìn thấy E
         requireLos     = false,                      -- có line-of-sight mới hiện
         prompt         = "Pizza Delivery Menu",     -- chữ dưới nút E (tuỳ UI của bạn)
+        hideKey        = false,
+        key            = "E",
         callback       = function()
             -- Mở menu khi bấm E
             ShowMainMenu()

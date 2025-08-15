@@ -75,10 +75,14 @@
 ------------------------------------------- FUNCTIONS -------------------------------------------
 -------------------------------------------------------------------------------------------------
 
+-- vehicleCore/function/client.lua
 function IsPlayerOwnedVehicle(plate)
-	local results = lib.callback.await('VehicleCore:callback:IsPlayerOwnedVehicle', source, plate)
-	return results
+    plate = (plate or ''):gsub('%s+', '')
+    if plate == '' then return false end
+    return lib.callback.await('VehicleCore:callback:IsPlayerOwnedVehicle', false, plate) or false
 end
+
+
 
 function GetClosestVehicleToPlayer(playerId)
 	local playerPed = GetPlayerPed(GetPlayerFromServerId(playerId))

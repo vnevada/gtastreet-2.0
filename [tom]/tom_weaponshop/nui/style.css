@@ -1,0 +1,610 @@
+:root {
+    --bg: #0b0d12;
+    --panel: rgba(13, 15, 22, .85);
+    --panel-opaque: #141824;
+    --card: #0f121a;
+    --card-2: #121623;
+    --text: #f5f7fb;
+    --muted: #b5b9c6;
+    --border: #2a3040;
+    --accent: #4da3ff;
+    --accent-dim: #2b6fc2;
+    --danger: #ff5d5d;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    background: transparent;
+    color: var(--text);
+    font: 14px/1.4 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    overflow: hidden;
+}
+
+/* Layout */
+.wrap {
+    position: fixed;
+    /* nổi lên trên game */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1200px;
+    /* chỉnh theo ý (ví dụ 1100–1250) */
+    height: 650px;
+    /* chỉnh theo ý (ví dụ 580–700) */
+    max-width: calc(100vw - 80px);
+    /* an toàn trên màn nhỏ */
+    max-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(13, 15, 22, .85);
+    /* nền hộp */
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    /* không tràn ra ngoài hộp */
+}
+
+/* Che nền xung quanh để giống hình 2 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    /* background: rgba(0, 0, 0, .55); */
+    /* độ tối nền, chỉnh .45–.65 nếu muốn */
+    pointer-events: none;
+}
+
+
+.glass {
+    backdrop-filter: blur(8px);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: .6px
+}
+
+.tabs {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap
+}
+
+.tab {
+    cursor: pointer;
+    font-weight: 700;
+    opacity: .7;
+    transition: .2s ease;
+}
+
+.tab:hover {
+    opacity: 1
+}
+
+.tab.active {
+    opacity: 1;
+    color: #fff;
+    position: relative
+}
+
+.tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -14px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+}
+
+/* Catalog + grid */
+.catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.grid {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    max-height: 100%;
+    -webkit-overflow-scrolling: touch;
+    /* mượt trên trackpad/mobile */
+    overscroll-behavior: contain;
+    /* không kéo tràn ra ngoài container */
+}
+
+/* (tuỳ chọn) style scrollbar cho đẹp */
+.grid::-webkit-scrollbar {
+    width: 10px;
+}
+
+.grid::-webkit-scrollbar-thumb {
+    background: #202634;
+    border-radius: 8px;
+}
+
+.grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    min-height: 0;
+}
+
+.card {
+    position: relative;
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--card), var(--card-2));
+    border: 1px solid var(--border);
+    padding: 16px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow)
+}
+
+.gunbox {
+    height: 120px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .02));
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden
+}
+
+.price-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #0b0e16;
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 12px
+}
+
+.title {
+    font-weight: 800;
+    letter-spacing: .2px;
+    font-size: 15px;
+    margin-top: 2px
+}
+
+.meta {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.separator {
+    height: 2px;
+    background: #1d2330;
+    border-radius: 2px;
+    margin: 6px 0
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 800;
+    border: 1px solid var(--border);
+    background: #101522;
+    transition: .15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .35)
+}
+
+.btn.primary {
+    background: #121a2c;
+    border-color: #273048
+}
+
+.btn.primary::before {
+    content: "";
+    position: absolute
+}
+
+.info-chip {
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: .8
+}
+
+.info-chip .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%
+}
+
+/* Stats popover */
+.stats-pop {
+    position: absolute;
+    left: 14px;
+    top: 58px;
+    width: 210px;
+    background: #0c1322;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+    display: none;
+    z-index: 20;
+}
+
+.stats-pop .h {
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center
+}
+
+.stat {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0
+}
+
+.bar {
+    height: 8px;
+    border-radius: 999px;
+    background: #1f2635;
+    overflow: hidden;
+    border: 1px solid #1a2335
+}
+
+.bar>span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), #63b3ff);
+}
+
+.card:hover .stats-pop {
+    display: block
+}
+
+/* Cart */
+.cart {
+    height: 100%;
+    border-left: 1px solid var(--border);
+    padding-left: 2px
+}
+
+.cart-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+}
+
+.cart-head {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 900;
+    letter-spacing: .4px;
+    font-size: 14px
+}
+
+.cart-subhead {
+    display: grid;
+    grid-template-columns: 1fr 90px 85px 30px;
+    gap: 10px;
+    padding: 10px 18px;
+    font-size: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border)
+}
+
+.cart-list {
+    flex: 1;
+    overflow: auto;
+}
+
+.cart-list::-webkit-scrollbar {
+    width: 10px
+}
+
+.cart-list::-webkit-scrollbar-thumb {
+    background: #202634;
+    border-radius: 8px
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 90px 85px 30px;
+    gap: 10px;
+    padding: 12px 18px;
+    align-items: center;
+    border-bottom: 1px dashed #1e2534
+}
+
+.row:last-child {
+    border-bottom: none
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    height: 32px;
+    overflow: hidden
+}
+
+.qty button {
+    all: unset;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 100%;
+    font-weight: 900
+}
+
+.qty span {
+    min-width: 30px;
+    text-align: center
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    display: inline-block
+}
+
+.trash {
+    cursor: pointer;
+    opacity: .7
+}
+
+.trash:hover {
+    opacity: 1
+}
+
+.totals {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 6px;
+}
+
+.line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted)
+}
+
+.line strong {
+    color: #fff
+}
+
+.pay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 8px 18px 18px
+}
+
+.pay .btn {
+    font-weight: 900
+}
+
+.btn.cash {
+    background: #121c2e
+}
+
+.btn.card {
+    background: #111827
+}
+
+/* Top-right close */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.close svg {
+    width: 16px;
+    height: 16px
+}
+
+.close:hover {
+    transform: translateY(-1px)
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wrap {
+        grid-template-columns: 1fr 340px;
+    }
+}
+
+@media (max-width: 980px) {
+    .wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .cart {
+        order: -1
+    }
+
+    body {
+        overflow: auto
+    }
+}
+
+/* Cho popover nổi ra ngoài khung ảnh */
+.gunbox {
+    overflow: visible !important;
+    /* bỏ cắt viền */
+    position: relative;
+    /* giữ mốc định vị */
+}
+
+/* Đảm bảo bảng THÔNG SỐ nổi lên trên */
+.gunbox .stats-pop {
+    z-index: 100;
+    /* cao hơn svg/ảnh */
+    top: -8px;
+    /* nhích lên khỏi khung ảnh (tuỳ chỉnh) */
+    left: 12px;
+    pointer-events: none;
+    /* không chặn click vào card */
+}
+
+/* Không dùng bản THÔNG SỐ tĩnh trong card nữa */
+.card .stats-pop {
+    display: none !important;
+}
+
+/* Tooltip động chạy theo chuột */
+.stats-pop.tooltip {
+    position: fixed;
+    /* bám theo tọa độ màn hình */
+    display: none;
+    pointer-events: none;
+    /* không chặn thao tác chuột */
+    z-index: 9999;
+}
+
+/* Dùng chung 1 biến font cho toàn UI */
+:root {
+    --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+body {
+    font-family: var(--font);
+}
+
+/* Ép nút dùng font này và màu trắng, KHÔNG giả bold */
+.btn,
+.actions .btn,
+.pay .btn,
+.btn.primary,
+.btn.cash,
+.btn.card {
+    font-family: var(--font) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    /* <= dùng 800 thay cho 900 */
+    font-synthesis-weight: none;
+    /* chặn “giả bold” */
+}
+
+/* 1) Tắt scroll ngang toàn bộ UI */
+html,
+body {
+    overflow-x: hidden;
+}
+
+/* 2) Chỉ cho phép scroll dọc trong grid và cart */
+.grid,
+.cart-list {
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* << khóa scroll ngang */
+}
+
+/* 3) Tránh tràn ngang do flex/grid “nở” */
+.catalog,
+.grid,
+.cart,
+.cart-panel {
+    min-width: 0;
+}
+
+/* (đã có nhưng nhắc lại để không bị tràn cột) */
+.cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* (tuỳ chọn) ẩn thanh scrollbar ngang kiểu webkit nếu vẫn còn */
+.grid::-webkit-scrollbar:horizontal,
+.cart-list::-webkit-scrollbar:horizontal {
+    height: 0;
+}
+
+/* Ảnh súng trong weapon card */
+.gunbox img.gun-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Giữ nguyên tỷ lệ, không méo hình */
+    object-position: center;
+    /* Căn giữa ảnh */
+    display: block;
+    pointer-events: none;
+    /* Không chặn tooltip hay click */
+}

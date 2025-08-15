@@ -2,6 +2,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const interactionMenu = document.getElementById("interactionMenu");
   const eKeyWrapper = document.getElementById("eKeyWrapper");
   const eKeyAnimation = document.getElementById("eKeyAnimation");
+  const eKeyBtn = eKeyWrapper?.querySelector(".e-key-button");
+
+  // gom xử lý key/hideKey/label để không còn innerText gây lệch
+  function applyKeycap(d) {
+    if (!eKeyWrapper || !eKeyBtn) return;
+
+    const key = ((d.key ?? "E") + "").trim().slice(0, 2).toUpperCase();
+    eKeyBtn.setAttribute("data-key", key); // dùng data-attr để CSS ::after hiển thị
+    eKeyWrapper.classList.toggle("is-key-hidden", !!d.hideKey);
+
+    if (typeof d.label === "string") {
+      eKeyWrapper.setAttribute("data-label", d.label);
+      const cap = eKeyWrapper.querySelector(".e-caption");
+      if (cap) cap.textContent = d.label;
+    }
+  }
 
   let isMenuVisible = false;
   let dynamicOptions = [];
@@ -245,21 +261,24 @@ document.addEventListener("DOMContentLoaded", () => {
     // Tương thích zone-based cũ
     if (d.action === "showE") {
       if (!isMenuVisible) {
-        const btn = eKeyWrapper.querySelector(".e-key-button");
-        if (btn) btn.innerText = "E";
-        if (d.label) eKeyWrapper.setAttribute("data-label", d.label);
+        applyKeycap(d);
         eKeyWrapper.style.display = "flex";
       } else {
         eKeyWrapper.style.display = "none";
       }
       return;
     }
+
     if (d.action === "hideE") return TI.hideE();
 
     // Anchor 3D -> 2D
     if (d.action === "updateE") {
-      if (d.visible) TI.showE(d.x ?? 0, d.y ?? 0, d.label);
-      else TI.hideE();
+      if (d.visible) {
+        applyKeycap(d);
+        TI.showE(d.x ?? 0, d.y ?? 0, d.label);
+      } else {
+        TI.hideE();
+      }
       return;
     }
   });

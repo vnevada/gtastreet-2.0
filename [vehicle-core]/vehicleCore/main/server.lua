@@ -143,6 +143,11 @@ ESX.RegisterServerCallback('vehiclePersonal:server:UpdateStatusSpawn', function(
     if DoesEntityExist(entity) then
         Entity(entity).state:set('Alarm', alarm, true)
         Entity(entity).state:set('LockLevel', alarm, true)
+        Entity(entity).state:set('noSmashGrab', true, true)
+        Entity(entity).state:set('spawnedBy', 'v_list', true)
+        Entity(entity).state:set('spawnedAt', GetGameTimer(), true)
+        local netId = NetworkGetNetworkIdFromEntity(entity)
+        TriggerClientEvent('smashgrab:client:skipAndCleanup', source, netId)
     end
 
     local response = MySQL.query.await('SELECT garage FROM vehicle_core WHERE plate = ?', {vehiclePlate})
@@ -424,6 +429,18 @@ Citizen.CreateThread(function()
                                 SetVehicleDoorsLocked(Vehicle, 2)
                                 Entity(Vehicle).state:set('Locked', true, true)
                                 Entity(Vehicle).state:set('PlayerVehicle', true, true)
+
+                                Entity(Vehicle).state:set('noSmashGrab', true, true)
+                                Entity(Vehicle).state:set('spawnedBy', 'server_autospawn', true)
+                                Entity(Vehicle).state:set('spawnedAt', GetGameTimer(), true)
+
+                                local src = source
+                                local netId = NetworkGetNetworkIdFromEntity(Vehicle)
+                                if src then
+                                    TriggerClientEvent('smashgrab:client:skipAndCleanup', src, netId)
+                                end
+
+                                Entity(Vehicle).state:set('RealPlate', results.plate, true)
 
                                 SetVehicleCustomPrimaryColour(Vehicle, tonumber(dataColour.r), tonumber(dataColour.g), tonumber(dataColour.b))
                                 SetVehicleCustomSecondaryColour(Vehicle, tonumber(dataColour2.r), tonumber(dataColour2.g), tonumber(dataColour2.b))

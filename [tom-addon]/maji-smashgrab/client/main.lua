@@ -132,7 +132,7 @@ function CalculateSpawnChance(vehicle, coords)
     local vehicleModel = GetEntityModel(vehicle)
     local modelName = GetDisplayNameFromVehicleModel(vehicleModel):lower()
     
-    local vehicleMultiplier = Config.VehicleSpawnChances[modelName] or 1.0
+    local vehicleMultiplier = Config.VehicleSpawnChances[modelName] or 0.0
     local finalChance = baseChance * vehicleMultiplier
     
     return math.min(finalChance, 100)
@@ -160,89 +160,175 @@ function SelectItemModel()
     return nil
 end
 
+-- ==== Helper: phát hiện người CHƠI trong xe ====
+local function IsPlayerPed(ped)
+    if not ped or ped == 0 then return false end
+    local idx = NetworkGetPlayerIndexFromPed(ped)
+    return idx ~= -1 and NetworkIsPlayerActive(idx)
+end
+
+function HasAnyPlayerInside(vehicle)
+    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then return false end
+    local driver = GetPedInVehicleSeat(vehicle, -1)
+    if driver and driver ~= 0 and IsPlayerPed(driver) then return true end
+    local lastSeatIndex = GetVehicleMaxNumberOfPassengers(vehicle)
+    if not lastSeatIndex or lastSeatIndex < 0 then lastSeatIndex = 14 end
+    for seat = 0, lastSeatIndex do
+        local ped = GetPedInVehicleSeat(vehicle, seat)
+        if ped and ped ~= 0 and IsPlayerPed(ped) then return true end
+    end
+    return false
+end
+
+-- ==== Dọn props/anchor nếu lỡ gắn lên xe ====
+local function CleanupVehicleArtifacts(vehicle)
+    local vid = vehicle
+    if removeAnchorsForVehicle then
+        pcall(removeAnchorsForVehicle, vehicle)
+    end
+    if spawnedModels and spawnedModels[vid] then
+        for _, obj in ipairs(spawnedModels[vid]) do
+            if DoesEntityExist(obj) then DeleteObject(obj) end
+        end
+        spawnedModels[vid] = nil
+    end
+    vehiclesWithItems[vid] = nil
+    searchedVehicles[vid] = nil
+    processedVehicles[vid] = true
+end
+
+-- ==== Khi state bag noSmashGrab tới -> dọn ngay (phòng race) ====
+AddStateBagChangeHandler('noSmashGrab', nil, function(bagName, key, value)
+    if value ~= true then return end
+    local netId = tonumber(bagName:match('entity:(%d+)'))
+    if not netId then return end
+    local veh = NetworkGetEntityFromNetworkId(netId)
+    if veh ~= 0 and DoesEntityExist(veh) then
+        CleanupVehicleArtifacts(veh)
+    end
+end)
+
+-- Server báo về để cleanup ngay sau khi spawn (double-safety)
+RegisterNetEvent('smashgrab:client:skipAndCleanup', function(netId)
+    local veh = NetworkGetEntityFromNetworkId(netId or -1)
+    if veh ~= 0 and DoesEntityExist(veh) then
+        CleanupVehicleArtifacts(veh)
+    end
+end)
+
+
+
 function SpawnVehicleItems()
     CreateThread(function()
-        local debugCount = 0
         while true do
             local playerCoords = GetEntityCoords(PlayerPedId())
             local vehicles = GetGamePool('CVehicle')
-            
-            debugCount = debugCount + 1
-            
+
             for _, vehicle in pairs(vehicles) do
+                ::continue_vehicle::
                 local vehicleCoords = GetEntityCoords(vehicle)
                 local distance = #(playerCoords - vehicleCoords)
-                
-                if distance <= Config.VehicleItems.CheckDistance then
-                    local vehicleId = vehicle
-                    
-                    if not processedVehicles[vehicleId] and not searchedVehicles[vehicleId] then
-                        local isPlayerOwned = exports['vehicleCore']:IsPlayerOwnedVehicle(plate)
-                        
+                if distance > Config.VehicleItems.CheckDistance then goto next_vehicle end
 
-                        
-                        if not isPlayerOwned then
-                            local vehicleSpeed = GetEntitySpeed(vehicle)
-                            local engineRunning = GetIsVehicleEngineRunning(vehicle)
-                            
+                local vehicleId = vehicle
+                if processedVehicles[vehicleId] or searchedVehicles[vehicleId] then goto next_vehicle end
 
-                            
-                            if vehicleSpeed < 2.0 then
-                                local spawnChance = CalculateSpawnChance(vehicle, vehicleCoords)
-                                
+                -- [A2-1] Bỏ xe bạn đang ngồi -> nếu lỡ gắn props trước đó thì dọn luôn
+                if IsPedInVehicle(PlayerPedId(), vehicle, false) then
+                    CleanupVehicleArtifacts(vehicle)      -- <— thêm dọn
+                    goto next_vehicle
+                end
 
-                                
-                                if math.random(1, 100) <= spawnChance then
-                            local selectedModel = SelectItemModel()
-                            
-                            if selectedModel then
-                                local seats = GetAvailableSeats(vehicle)
-                                
-                                if #seats == 0 then
-                                    processedVehicles[vehicleId] = true
-                                    return
-                                end
-                                
-                                local randomSeat = seats[math.random(#seats)]
-                                
-                                vehiclesWithItems[vehicleId] = {
-                                    entity = vehicle,
-                                    seat = randomSeat,
-                                    coords = vehicleCoords,
-                                    modelType = selectedModel,
-                                    modelData = Config.ItemModels[selectedModel]
-                                }
-                                
-                                processedVehicles[vehicleId] = true
-                                
-                                SetEntityAsMissionEntity(vehicle, true, true)
-                                SetVehicleHasBeenOwnedByPlayer(vehicle, false)
-                                protectedVehicles[vehicleId] = true
-                                
-                                if not spawnedModels[vehicleId] then
-                                    spawnedModels[vehicleId] = {}
-                                end
-                                
-                                SpawnItemModel(vehicle, selectedModel, randomSeat)
-                                
-                                AddVehicleTarget(vehicle, vehicleId)
-                            end
-                                else
-                                    processedVehicles[vehicleId] = true
-                                end
-                            end
-                        else
-                            processedVehicles[vehicleId] = true
-                        end
+                -- [A2-2] Bỏ xe có cờ noSmashGrab / mới spawn (race-window)
+                local st = Entity(vehicle).state
+                if st and st.noSmashGrab == true then
+                    CleanupVehicleArtifacts(vehicle)      -- <— thêm dọn
+                    goto next_vehicle
+                end
+                if st and st.spawnedAt and (GetGameTimer() - st.spawnedAt < 10000) then
+                    processedVehicles[vehicleId] = true   -- cooldown 10s sau spawn
+                    goto next_vehicle
+                end
+
+                -- [A2-3] Check owned bằng plate -> bỏ + dọn
+                local plate = (GetVehicleNumberPlateText(vehicle) or ''):gsub('%s+', '')
+                if plate ~= '' then
+                    local isPlayerOwned = exports['vehicleCore']:IsPlayerOwnedVehicle(plate)
+                    if isPlayerOwned then
+                        CleanupVehicleArtifacts(vehicle)  -- <— thêm dọn
+                        goto next_vehicle
                     end
                 end
+
+                -- [A2-4] Bỏ xe có người chơi ngồi -> bỏ + dọn
+                if HasAnyPlayerInside(vehicle) then
+                    CleanupVehicleArtifacts(vehicle)      -- <— thêm dọn
+                    goto next_vehicle
+                end
+
+                -- [A2-5] Các điều kiện còn lại như trước
+                local vehicleSpeed = GetEntitySpeed(vehicle)
+                local engineRunning = GetIsVehicleEngineRunning(vehicle)
+                if vehicleSpeed >= 2.0 or engineRunning then
+                    processedVehicles[vehicleId] = true
+                    goto next_vehicle
+                end
+
+                local spawnChance = CalculateSpawnChance(vehicle, vehicleCoords)
+                if math.random(1, 100) > spawnChance then
+                    processedVehicles[vehicleId] = true
+                    goto next_vehicle
+                end
+
+                local selectedModel = SelectItemModel()
+                if not selectedModel then
+                    processedVehicles[vehicleId] = true
+                    goto next_vehicle
+                end
+
+                local seats = GetAvailableSeats(vehicle)
+                if #seats == 0 then
+                    processedVehicles[vehicleId] = true
+                    goto next_vehicle
+                end
+
+                -- [A2-6] Chốt chặn lần nữa ngay trước khi spawn (phòng race tới sát mép)
+                st = Entity(vehicle).state
+                if (st and st.noSmashGrab == true) or IsPedInVehicle(PlayerPedId(), vehicle, false) or HasAnyPlayerInside(vehicle) then
+                    CleanupVehicleArtifacts(vehicle)
+                    goto next_vehicle
+                end
+
+                local randomSeat = seats[math.random(#seats)]
+                vehiclesWithItems[vehicleId] = {
+                    entity = vehicle,
+                    seat = randomSeat,
+                    coords = vehicleCoords,
+                    modelType = selectedModel,
+                    modelData = Config.ItemModels[selectedModel]
+                }
+                processedVehicles[vehicleId] = true
+
+                spawnedModels[vehicleId] = spawnedModels[vehicleId] or {}
+
+                -- [A3] Hai hàm này sẽ tự “gate” thêm 1 lần nữa ở đầu hàm (xem bên dưới)
+                SpawnItemModel(vehicle, selectedModel, randomSeat)
+                AddVehicleTarget(vehicle, vehicleId)
+
+                ::next_vehicle::
             end
+
             Wait(5000)
         end
     end)
 end
 
+
+
+
 function SpawnItemModel(vehicle, modelType, seat)
+    local st = Entity(vehicle).state
+    if st and st.noSmashGrab == true then return end
     if not DoesEntityExist(vehicle) then 
         return 
     end
@@ -481,6 +567,8 @@ end
 -- Đặt E bám đúng mặt cửa ứng với seat có item (ưu tiên bone cánh cửa)
 -- E sẽ dính props nếu có; nếu không thì bám cửa, luôn thấy từ ngoài xe
 function AddVehicleTarget(vehicle, vehicleId)
+    local st = Entity(vehicle).state
+    if st and st.noSmashGrab == true then return end
     local vd = vehiclesWithItems[vehicleId]
     if not vd or not DoesEntityExist(vehicle) then return end
 

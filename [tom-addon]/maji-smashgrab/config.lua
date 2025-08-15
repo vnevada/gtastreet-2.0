@@ -22,7 +22,7 @@ Config.ProgressBar = {
 
 -- Vehicle item spawn settings
 Config.VehicleItems = {
-    BaseSpawnChance = 10, -- 10% base chance for ped vehicles to have items
+    BaseSpawnChance = 100, -- 10% base chance for ped vehicles to have items
     CheckDistance = 45.0, -- Distance to check vehicles
     OnlyPedVehicles = true, -- Only spawn items in ped vehicles, not player-owned
     MaxItemsPerVehicle = 1, -- Maximum number of item models per vehicle

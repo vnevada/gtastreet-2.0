@@ -1,9 +1,12 @@
 -- peuren_lib/client/target/tom_interaction.lua
--- Bridge lib.Target -> tom_interaction (Phase 1: chỉ cover AddEntity/RemoveEntityZone cho Dealer)
+-- Bridge lib.Target -> tom_interaction
+-- Giữ nguyên AddEntity/RemoveEntityZone (đang chạy OK cho dealer, dùng AddEAnchorAtEntity)
+-- Bổ sung AddBone + AddBoneForEntity để tương thích với chopshop (neo E vào xương/bone)
 
 return function()
     local AnchorStore = {}  -- [entity] = { __all = {ids...}, [name] = {ids...} }
 
+    -- ========= Helpers =========
     local function ensureEntity(ent)
         if ent and not DoesEntityExist(ent) and NetworkDoesEntityExistWithNetworkId(ent) then
             ent = NetworkGetEntityFromNetworkId(ent)
@@ -11,6 +14,31 @@ return function()
         return ent
     end
 
+    -- worldPos -> local offset (để anchor bám theo entity khi di chuyển, đặt đúng tại bone)
+    local function worldToLocalOffset(entity, worldPos)
+        return GetOffsetFromEntityGivenWorldCoords(entity, worldPos.x, worldPos.y, worldPos.z)
+    end
+
+
+    -- tương thích nhiều kiểu canInteract (fn({entity=ent}) hoặc fn(ent))
+    local function callCanInteract(fn, ent)
+        if not fn then return true end
+        local ok, res = pcall(fn, { entity = ent })
+        if ok then return (res ~= false) end
+        ok, res = pcall(fn, ent)
+        if ok then return (res ~= false) end
+        return true
+    end
+
+    -- tương thích nhiều kiểu onSelect (fn({entity=ent}) hoặc fn())
+    local function callOnSelect(fn, ent)
+        if not fn then return end
+        if not pcall(fn, { entity = ent }) then
+            pcall(fn)
+        end
+    end
+
+    -- ========= Core: AddEntity (giữ nguyên như file đang chạy ổn) =========
     local function addForEntity(ent, options, distance)
         ent = ensureEntity(ent)
         if not ent or not DoesEntityExist(ent) then
@@ -24,20 +52,19 @@ return function()
             local label = v.label or v.name or "Interact"
             local rad   = distance or v.distance or 2.0
 
-            -- TẮT LOS tạm để dễ test. Khi ok thì đổi true lại.
+            -- Giữ AddEAnchorAtEntity + requireLos=false đúng như bản “đang chạy bình thường”
             local id = exports.tom_interaction:AddEAnchorAtEntity(ent, label, {
                 radius         = rad,
                 maxVisibleDist = rad + 3.0,
                 requireLos     = false,
                 prompt         = "[E] " .. label,
                 callback       = function()
-                    local data = { entity = ent }
-                    if v.canInteract and v.canInteract(data) == false then return end
-                    if v.onSelect then v.onSelect(data) end
+                    if not callCanInteract(v.canInteract, ent) then return end
+                    callOnSelect(v.onSelect, ent)
                 end
             })
 
-            print('[tom_bridge] AddEAnchorAtEntity -> id', id, 'label', label, 'radius', rad)
+            -- print('[tom_bridge] AddEAnchorAtEntity -> id', id, 'label', label, 'radius', rad)
             if id then
                 table.insert(ids, id)
                 table.insert(AnchorStore[ent].__all, id)
@@ -53,7 +80,7 @@ return function()
     local Target = {}
 
     Target.AddEntity = function(entities, options, distance)
-        print('[tom_bridge] AddEntity called. type(entities)=', type(entities), 'opts#=', options and #options, 'dist=', distance)
+        -- print('[tom_bridge] AddEntity called. type(entities)=', type(entities), 'opts#=', options and #options, 'dist=', distance)
         if type(entities) == "table" then
             local out = {}
             for _, ent in pairs(entities) do
@@ -65,9 +92,67 @@ return function()
         end
     end
 
-    -- Tương thích ox_target: RemoveEntityZone(entity, names)
+    -- ========= NEW: AddBoneForEntity (neo E đúng tại bone của 1 entity cụ thể) =========
+    Target.AddBoneForEntity = function(ent, boneName, options, distance)
+        ent = ensureEntity(ent)
+        if not ent or not DoesEntityExist(ent) then return nil end
+        AnchorStore[ent] = AnchorStore[ent] or { __all = {} }
+
+        local opt   = (options and options[1]) or {}
+        local label = opt.label or opt.name or ("Interact "..tostring(boneName))
+        local rad   = distance or opt.distance or 1.2
+
+        local bi = GetEntityBoneIndexByName(ent, boneName)
+        if bi == -1 then return nil end
+
+        local bonePos = GetWorldPositionOfEntityBone(ent, bi)
+        local offset  = worldToLocalOffset(ent, bonePos)
+
+        local id = exports.tom_interaction:AddEAnchorAtEntity(ent, label, {
+            offset         = offset,           -- bám theo bone (không trôi khi xe rung/di chuyển)
+            radius         = rad,
+            maxVisibleDist = rad + 3.0,
+            requireLos     = false,            -- để tránh “mất E” khi có vật cản; test ổn rồi có thể bật true
+            prompt         = "[E] " .. label,
+            callback       = function()
+                if not callCanInteract(opt.canInteract, ent) then return end
+                callOnSelect(opt.onSelect, ent)
+            end
+        })
+
+        if id then
+            table.insert(AnchorStore[ent].__all, id)
+            if opt.name then
+                AnchorStore[ent][opt.name] = AnchorStore[ent][opt.name] or {}
+                table.insert(AnchorStore[ent][opt.name], id)
+            end
+            return { id }
+        end
+        return nil
+    end
+
+    -- ========= NEW: AddBone (mô phỏng ox_target:AddBone) =========
+    -- Dò các vehicle gần player, gắn anchor tại boneName; điều kiện lọc chiếc đúng sẽ do canInteract xử lý.
+    Target.AddBone = function(boneName, options, distance)
+        local ped  = PlayerPedId()
+        local ppos = GetEntityCoords(ped)
+        local results = {}
+
+        for _, veh in ipairs(GetGamePool('CVehicle')) do
+            if #(GetEntityCoords(veh) - ppos) <= 40.0 then
+                local bi = GetEntityBoneIndexByName(veh, boneName)
+                if bi ~= -1 then
+                    local ids = Target.AddBoneForEntity(veh, boneName, options, distance)
+                    if ids then table.insert(results, { entity = veh, ids = ids }) end
+                end
+            end
+        end
+        return results
+    end
+
+    -- ========= RemoveEntityZone (tương thích ox_target) =========
     Target.RemoveEntityZone = function(entities, names)
-        print('[tom_bridge] RemoveEntityZone called. type(entities)=', type(entities), 'names=', names)
+        -- print('[tom_bridge] RemoveEntityZone called. type(entities)=', type(entities), 'names=', names)
 
         local function removeFor(ent, namesArg)
             ent = ensureEntity(ent)

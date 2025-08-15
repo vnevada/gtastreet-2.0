@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quy đổi Cash ⇄ Chip</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="card" role="application" aria-label="Công cụ quy đổi tiền/chip">
+        <div class="head">
+            <span class="badge">EXCHANGE</span>
+            <div>
+                <div class="title">Quy đổi Cash ⇄ Chip</div>
+                <div class="muted">Nhập số tiền hoặc số chip để quy đổi. Cash→Chip: 1:1 · Chip→Cash: 10→9.</div>
+            </div>
+        </div>
+
+
+        <div class="grid">
+            <!-- Cột trái: Cash → Chip -->
+            <div class="panel">
+                <label for="cash">Cash → Chip</label>
+                <div class="row">
+                    <input id="cash" class="input" type="number" min="0" step="1" placeholder="Nhập số tiền (Cash)" />
+                </div>
+                <div class="row">
+                    <button id="toChip" class="btn primary full" type="button">Quy đổi sang Chip</button>
+                </div>
+                <div class="row">
+                    <input id="chipResult" class="input" type="text" placeholder="Kết quả (Chip)" readonly />
+                </div>
+                <div class="subtext">
+                    Đổi ngược lại ngay bây giờ: <strong id="cashBack">0</strong> cash
+                </div>
+            </div>
+
+            <!-- Cột phải: Chip → Cash -->
+            <div class="panel">
+                <label for="chip">Chip → Cash</label>
+                <div class="row">
+                    <input id="chip" class="input" type="number" min="0" step="1" placeholder="Nhập số chip" />
+                </div>
+                <div class="row">
+                    <button id="toCash" class="btn primary full" type="button">Quy đổi sang Cash</button>
+                </div>
+                <div class="row">
+                    <input id="cashResult" class="input" type="text" placeholder="Kết quả (Cash)" readonly />
+                </div>
+                <div class="subtext">
+                    Với số cash nhận được, bạn mua lại được: <strong id="chipBack">0</strong> chip
+                </div>
+            </div>
+        </div>
+
+        <div class="foot">
+            <div class="muted">Gợi ý: Enter để quy đổi, Ctrl/Cmd+K để xoá nhanh.</div>
+            <div class="muted">Hi-man Bar LS</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

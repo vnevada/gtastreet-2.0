@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMMU-NATION • Weapon Store UI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- LEFT: Catalog -->
+        <div class="catalog">
+            <div class="header glass">
+                <div class="brand">AMMU-NATION</div>
+                <nav class="tabs" id="tabs">
+                    <div class="tab active" data-cat="All">All</div>
+                    <div class="tab" data-cat="Ammo">Ammo</div>
+                    <div class="tab" data-cat="Pistols">Pistols</div>
+                    <div class="tab" data-cat="Shotguns">Shotguns</div>
+                    <div class="tab" data-cat="Smgs">Smgs</div>
+                    <div class="tab" data-cat="Rifles">Rifles</div>
+                    <div class="tab" data-cat="Melee">Melee</div>
+                </nav>
+            </div>
+
+            <div class="grid">
+                <div class="cards" id="cards"></div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Cart -->
+        <aside class="cart">
+            <div class="cart-panel">
+                <div class="cart-head">SHOPPING CART</div>
+                <div class="cart-subhead">
+                    <div>MẶT HÀNG</div>
+                    <div style="text-align:right">GIÁ TIỀN</div>
+                    <div style="text-align:center">SỐ LƯỢNG</div>
+                    <div></div>
+                </div>
+                <div class="cart-list" id="cartList"></div>
+                <div class="totals">
+                    <div class="line"><span>THÀNH TIỀN</span><strong id="subtotal">0$</strong></div>
+                    <div class="line"><span>VAT (10%)</span><strong id="vat">0$</strong></div>
+                    <div class="line" style="font-size:18px; font-weight:900"><span>TỔNG TIỀN</span><strong
+                            id="total">0$</strong></div>
+                </div>
+                <div class="pay">
+                    <button class="btn cash" id="payCash">TIỀN MẶT</button>
+                    <button class="btn card" id="payCard">THẺ NGÂN HÀNG</button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="close glass" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

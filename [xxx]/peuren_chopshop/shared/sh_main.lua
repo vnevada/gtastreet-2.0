@@ -117,8 +117,8 @@ Config.Blips = {
 
 Config.Dealers = {
     ['basic'] = {
-        GlobalCooldown = { min = 20, sec = 5 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
-        PersonalCooldown = { min = 25, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
+        GlobalCooldown = { min = 0, sec = 5 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
+        PersonalCooldown = { min = 5, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
 
         Dealer = {
             name = 'Basic dealer',--Dealers name
