@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Leaflet CDN (nếu server chặn CDN, tải 2 file này về local và đổi link) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+    <title>Tablet Minimap</title>
+</head>
+
+<body>
+    <div id="tablet" class="tablet hidden">
+        <div class="tablet__titlebar" id="dragHandle">
+            <div class="title">MiniMap</div>
+            <button id="btnClose" class="btn-close" aria-label="Close">×</button>
+        </div>
+        <div class="tablet__content">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <script>
+        // tên resource của bạn
+        window.RES_NAME = 'tablet_minimap';
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

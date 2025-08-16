@@ -1,0 +1,112 @@
+:root {
+    --bg: rgba(20, 20, 24, .92);
+    --border: rgba(255, 255, 255, .08);
+    --shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.tablet {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    /* căn giữa */
+    width: 520px;
+    height: 340px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+}
+
+
+.hidden {
+    display: none;
+}
+
+.tablet__titlebar {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: move;
+    /* kéo thả */
+}
+
+.title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: .4px;
+}
+
+.btn-close {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #fff;
+    font-size: 20px;
+    line-height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-close:hover {
+    filter: brightness(1.2);
+}
+
+.tablet__content {
+    flex: 1;
+    padding: 10px;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* chỉnh control zoom nhỏ gọn */
+.leaflet-control-zoom {
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+/* Marker popup nhỏ gọn */
+.leaflet-popup-content {
+    margin: 4px 8px;
+    font-size: 12px;
+    color: #fff;
+}
+
+/* Line màu vàng để dễ nhìn hơn */
+.leaflet-interactive {
+    stroke: yellow;
+}
+
+/* Màu popup background */
+.leaflet-popup-content-wrapper {
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    border-radius: 6px;
+}
