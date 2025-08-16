@@ -42,3 +42,5 @@ server_scripts {
 }
 
 files { 'locales/*.json', 'client/**/*.lua' }
+dependency '/assetpacks'
+dependency '/assetpacks'
