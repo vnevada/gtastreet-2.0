@@ -983,47 +983,7 @@ return {
 		}
 	},
 
-	-- ['toolbox'] = {
-	-- 	label = 'Toolbox',
-	-- 	description = "Usefull for working on vehicles",
-	-- 	weight = 500,
-	-- 	stack = true
-	-- },
 
-	['bonnet'] = {
-		label = 'Bonnet',
-		description = "A bonnet from a vehicle",
-		weight = 500,
-		stack = true
-	},
-
-	['boot'] = {
-		label = 'Trunk',
-		description = "A trunk from a vehicle",
-		weight = 500,
-		stack = true
-	},
-
-	['door'] = {
-		label = 'Door',
-		description = "A door from a vehicle",
-		weight = 500,
-		stack = true
-	},
-
-	['engine'] = {
-		label = 'Engine',
-		description = "A engine from a vehicle",
-		weight = 500,
-		stack = true
-	},
-
-	['wheel'] = {
-		label = 'Wheel',
-		description = "A wheel from a vehicle",
-		weight = 500,
-		stack = true
-	},
 
 
 	['breath_alcohol_tester'] = {
@@ -1667,12 +1627,12 @@ return {
 		stack = true,
 		close = true,
 	},
-	["toolbox"] = {
-		label = "Tool Box",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
+	-- ["toolbox"] = {
+	-- 	label = "Tool Box",
+	-- 	weight = 1,
+	-- 	stack = true,
+	-- 	close = true,
+	-- },
     ["enginehoist"] = {
 		label = "Engine Hoist",
 		weight = 1,

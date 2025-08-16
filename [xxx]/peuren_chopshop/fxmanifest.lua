@@ -13,7 +13,7 @@ server_scripts {  'shared/sh_apikeys.lua', 'server/**/**' }
 
 files { 'locales/*.json', "web/build/**/*" }
 
-dependency { 'peuren_lib', 'tom_interaction'}
+dependencies { 'peuren_lib', 'tom_interaction' }
 
 --ui_page "http://localhost:5173/"
 ui_page "web/build/index.html"

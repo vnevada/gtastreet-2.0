@@ -1,19 +1,38 @@
 RegisterServerEvent('VehicleFaction:server:RestartVehicles', function(tag)
     local data = MySQL.query.await('SELECT * FROM vehicle_core WHERE type = ?', {tag})
+    if not data or #data == 0 then return end
+
+    local platesToUpdate = {}
 
     for _, v in pairs(data) do
+        local deleted = false
+        local found = false
+
         for _, veh in pairs(GetAllVehicles()) do
             if string.match(GetVehicleNumberPlateText(veh), v.plate) then
+                found = true
                 local driver = GetPedInVehicleSeat(veh, -1)
+
                 if not IsPedAPlayer(driver) then
                     DeleteEntity(veh)
+                    Wait(50)
+                    if not DoesEntityExist(veh) then
+                        deleted = true
+                    end
                 end
             end
         end
+
+        if (not found) or deleted then
+            table.insert(platesToUpdate, v.plate)
+        end
     end
 
-    MySQL.update.await('UPDATE vehicle_core SET status = 0 WHERE type = ?', {tag})
+    for _, plate in ipairs(platesToUpdate) do
+        MySQL.update.await('UPDATE vehicle_core SET status = 0 WHERE plate = ? AND type = ?', {plate, tag})
+    end
 end)
+
 
 
 ESX.RegisterServerCallback('VehicleFaction:server:GetFactionData', function(source, cb, tag)

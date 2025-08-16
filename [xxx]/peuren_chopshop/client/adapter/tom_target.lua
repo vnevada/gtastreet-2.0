@@ -1,5 +1,5 @@
 -- peuren_chopshop/client/adapter/tom_target.lua
--- Bridge đơn giản: lib.Target.* -> tom_interaction (chỉ cover AddEntity/RemoveEntity cho PED)
+-- Bridge: lib.Target.* -> tom_interaction (AddEntity/RemoveEntity + AddBoneForEntity/AddBone)
 
 if not lib then lib = {} end
 lib.Target = lib.Target or {}
@@ -8,9 +8,24 @@ local entityAnchors = {}   -- [entity] = { anchorId1, anchorId2, ... }
 
 local function safeTable(t) return (type(t) == 'table') and t or {} end
 
---- AddEntity(entity, options, radius)
---- options: { { label/name, onSelect(data), canInteract?(data), distance? }, ... }
+local function ensureEntity(ent)
+    if ent and not DoesEntityExist(ent) and NetworkDoesEntityExistWithNetworkId(ent) then
+        ent = NetworkGetEntityFromNetworkId(ent)
+    end
+    return ent
+end
+
+-- onSelect: hỗ trợ fn({entity=...}) hoặc fn()
+local function callOnSelect(fn, ent)
+    if not fn then return end
+    if not pcall(fn, { entity = ent }) then
+        pcall(fn)
+    end
+end
+
+-- ========= AddEntity / RemoveEntity =========
 function lib.Target.AddEntity(entity, options, radius)
+    entity = ensureEntity(entity)
     if not entity or not DoesEntityExist(entity) then return nil end
     options = safeTable(options)
 
@@ -22,13 +37,11 @@ function lib.Target.AddEntity(entity, options, radius)
         local id = exports.tom_interaction:AddEAnchorAtEntity(entity, label, {
             radius         = rad,
             maxVisibleDist = (opt.distance or radius or 2.0) + 3.0,
-            requireLos     = true,
+            requireLos     = false,               -- tránh mất E khi có vật cản nhỏ
             prompt         = "[E] " .. label,
             callback       = function()
-                -- tôn trọng canInteract nếu có
-                local data = { entity = entity }
-                if opt.canInteract and opt.canInteract(data) == false then return end
-                if opt.onSelect then opt.onSelect(data) end
+                if not callCanInteract(opt.canInteract, entity) then return end
+                callOnSelect(opt.onSelect, entity)
             end
         })
 
@@ -39,11 +52,11 @@ function lib.Target.AddEntity(entity, options, radius)
         entityAnchors[entity] = entityAnchors[entity] or {}
         for _, id in ipairs(ids) do entityAnchors[entity][#entityAnchors[entity]+1] = id end
     end
-
     return ids
 end
 
 function lib.Target.RemoveEntity(entity)
+    entity = ensureEntity(entity)
     local arr = entityAnchors[entity]
     if not arr then return end
     for _, id in ipairs(arr) do
@@ -51,3 +64,5 @@ function lib.Target.RemoveEntity(entity)
     end
     entityAnchors[entity] = nil
 end
+
+

@@ -35,6 +35,10 @@ Jobs = {
         local plate = GetVehicleNumberPlateText(veh)
         if not plate then return end
 
+        plate = plate:gsub('%s+', '')
+
+        TriggerServerEvent('VehicleControl:server:GiveKeyAfterHack', plate)
+
         lib.VehicleKeys.Give(veh, plate) 
         lib.Fuel.SetFuel(veh, plate, 100.0)
         SetVehicleDoorsLocked(veh, 0)

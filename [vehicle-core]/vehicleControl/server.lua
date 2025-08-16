@@ -1,4 +1,3 @@
-
 local ox = exports.ox_inventory
 
 function StringTrim(value)
@@ -16,6 +15,23 @@ end)
 RegisterServerEvent('VehicleControl:server:RemovePlayerKeys', function(playerId, slot)
     exports.ox_inventory:RemoveItem(playerId, 'vehiclekey', 1, nil, slot)
 end)
+
+RegisterNetEvent('VehicleControl:server:GiveKeyAfterHack', function(plate)
+    local src = source
+    if type(plate) ~= 'string' then return end
+
+    plate = plate:gsub('%s+', '')
+    if plate == '' then return end
+
+    local count = exports.ox_inventory:Search(src, 'count', 'vehiclekey', { plate = plate }) or 0
+    if count > 0 then return end
+
+    exports.ox_inventory:AddItem(src, 'vehiclekey', 1, {
+        plate = plate,
+        description = ('Chìa khóa xe %s'):format(plate)
+    })
+end)
+
 
 -- Citizen.CreateThread(function()
 --     while true do
