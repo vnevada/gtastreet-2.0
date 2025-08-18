@@ -6,6 +6,7 @@ description 'Smash and Grab - Vehicle item stealing system'
 version '1.0.0'
 
 shared_scripts {
+    '@ox_lib/init.lua',
     'config.lua'
 }
 
