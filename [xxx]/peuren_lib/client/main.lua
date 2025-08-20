@@ -24,20 +24,7 @@ Core.ProgressBar = LoadModule("progressbar", Config.ProgessBar)
 Core.Notify = LoadModule("notifications", Config.Notifications)
 Core.Weather = LoadModule("weathersync", Config.WeatherSync)
 Core.Dispatch = LoadModule("dispatch", Config.Dispatch)
-
--- 🔧 SỬA 1: gọi module nếu nó trả về function
-do
-    local mod = LoadModule("target", Config.Target)
-    Core.Target = (type(mod) == "function") and mod() or mod
-end
-
--- 🔧 SỬA 2: đồng bộ lib.Target cho các resource khác vẫn gọi lib.Target.*
-lib = lib or {}
-lib.Target = Core.Target
-
--- 🔧 SỬA 3: log đúng biến
-print('[peuren_lib] Target module =', Config.Target, '->', type(Core.Target))
-
+Core.Target = LoadModule("target", Config.Target)
 Core.Input = LoadModule("input", Config.Input)
 Core.Menu = LoadModule("menu", Config.Menu)
 Core.Fuel = LoadModule("fuel", Config.Fuel)
@@ -50,7 +37,6 @@ Core.LoadLocales = loadLocales
 Core.GetLocales = getLocales
 Core.Locale = locale
 Core.Print = Utils.Print
-
 
 Core.LoadLocales()
 

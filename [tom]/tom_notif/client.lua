@@ -28,19 +28,19 @@ RegisterNUICallback("interaction", function(data, cb)
     cb({})
 end)
 
-local isCursorVisible = false
+-- local isCursorVisible = false
 
-Citizen.CreateThread(function()
-    while true do
-        Citizen.Wait(0)
+-- Citizen.CreateThread(function()
+--     while true do
+--         Citizen.Wait(0)
 
-        -- Alt toggle cursor
-        if IsControlJustPressed(0, 19) then -- ALT
-            isCursorVisible = not isCursorVisible
-            SetNuiFocus(isCursorVisible, isCursorVisible)
-        end
-    end
-end)
+--         -- Alt toggle cursor
+--         if IsControlJustPressed(0, 19) then -- ALT
+--             isCursorVisible = not isCursorVisible
+--             SetNuiFocus(isCursorVisible, isCursorVisible)
+--         end
+--     end
+-- end)
 
 -- Nhận từ JS khi muốn tắt focus
 RegisterNUICallback("focus", function(data, cb)

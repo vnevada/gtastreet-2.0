@@ -25,8 +25,7 @@ Radar = {
             RegisterNamedRendertarget("digiscanner", false)
         end
 
-        LinkNamedRendertarget(GetWeapontypeModel(GetHashKey("WEAPON_DIGISCANNER")))
-
+        LinkNamedRendertarget(GetWeapontypeModel("WEAPON_DIGISCANNER"))
 
         if IsNamedRendertargetRegistered("digiscanner") then
             Radar.scaleformTarget = GetNamedRendertargetRenderId("digiscanner")

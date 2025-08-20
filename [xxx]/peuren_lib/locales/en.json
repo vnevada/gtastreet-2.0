@@ -1,13 +1,13 @@
 {
-    "input_confirm": "Confirm",
-    "skill_menu_title": "Skills",
-    "peuren_fishing": "Fishing",
-    "peuren_burglary_hacking": "Alarm Hacking",
-    "peuren_burglary_lockpicking": "House Lockpicking",
-    "peuren_burglary_looting": "House Looting",
-    "skill_menu_description": "%s XP | %s LVL",
-    "paid_title": "Paid",
-    "you_got_paid": "You got paid $%s",
-    "group_job_title":"Groups",
-    "you_are_already_working": "You have an active state in another job site! Finish it before starting a new job!"
+  "input_confirm": "Xác nhận",
+  "skill_menu_title": "Kỹ năng",
+  "peuren_fishing": "Câu cá",
+  "peuren_burglary_hacking": "Hack báo động",
+  "peuren_burglary_lockpicking": "Mở khóa nhà",
+  "peuren_burglary_looting": "Cướp nhà",
+  "skill_menu_description": "%s XP | Cấp %s",
+  "paid_title": "Thanh toán",
+  "you_got_paid": "Bạn đã nhận được $%s",
+  "group_job_title": "Nhóm",
+  "you_are_already_working": "Bạn đang làm ở một nơi khác! Hãy hoàn thành trước khi bắt đầu công việc mới!"
 }

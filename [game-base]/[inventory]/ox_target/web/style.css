@@ -1,17 +1,63 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap");
+/* ====== Typeface ====== */
+@font-face {
+  font-family: "Circular";
+  src: url("fonts/Circular-Bold.woff2") format("woff2"),
+    url("fonts/Circular-Bold.woff") format("woff"),
+    url("fonts/Circular-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
 
+@font-face {
+  font-family: "Circular";
+  src: url("fonts/Circular-Book.woff2") format("woff2"),
+    url("fonts/Circular-Book.woff") format("woff"),
+    url("fonts/Circular-Book.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ====== Blue theme tokens (cập nhật theo style_tom) ====== */
 :root {
-  --color-default: #cfd2da;
-  --color-hover: white;
+  --primary-color: #1e88e5;
+  --primary-light: rgba(30, 136, 229, 0.13);
+  --background-menu: rgba(26, 31, 43, 0.9);
+  --background-item: rgba(43, 50, 66, 0.32);
+  --background-selected: #1565c0;
+  --background-hover: #3b4a5e;
+  --text-color: #f5faff;
+  --icon-color: #bbdefb;
+  --border-radius: 8px;
+  --transition-speed: 0.2s;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* ====== Base ====== */
+* {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
+  font-family: "Circular", sans-serif;
+  font-weight: normal;
   visibility: hidden;
   user-select: none;
   white-space: nowrap;
   margin: 0;
-  user-select: none;
   overflow: hidden;
+  background-color: transparent;
+  color: var(--text-color);
 }
 
 p {
@@ -22,70 +68,200 @@ p {
   font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 40;
 }
 
+/* ====== Eye (cursor-dot) ====== */
 #eye {
+  text-align: center;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #ffffff;
+  border-radius: 100%;
   position: absolute;
+  top: calc(50% - 4px);
+  left: calc(50% - 4px);
+  transition: all .2s ease-in-out;
+  z-index: 200;
+}
+
+#eye.active {
+  width: 16px;
+  height: 16px;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
+  background: #ffffff;
+  margin: auto;
+  transition: all .2s ease-in-out;
+  will-change: transform;
+}
+
+#eye i {
+  visibility: hidden;
+}
+
+#eye.active i {
+  width: 10px;
+  height: 10px;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 22pt;
-  fill: black;
 }
 
-.eye-hover {
-  fill: var(--color-default);
-}
-
+/* ====== Options layout ====== */
 #options-wrapper {
-  position: absolute;
-  top: calc(48.4%);
-  left: calc(50% + 18pt);
-}
-
-.option-container {
-  color: var(--color-default);
   display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
+  flex-wrap: wrap;
   align-items: center;
-  font-family: "Nunito";
-  background: linear-gradient(
-    90deg,
-    rgba(20, 20, 20, 0.7) 0%,
-    rgba(20, 20, 20, 0.6) 66%,
-    rgba(47, 48, 53, 0) 100%
-  );
-  font-size: 11pt;
-  line-height: 22pt;
-  vertical-align: middle;
-  margin: 2pt;
-  transition: 300ms;
-  transform-origin: left top;
-  scale: 1;
-  height: 22pt;
-  width: 150pt;
+  align-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
   top: 0;
+  z-index: 0;
 }
 
-.option-container:hover {
-  background: linear-gradient(
-    90deg,
-    rgba(30, 30, 30, 0.7) 0%,
-    rgba(30, 30, 30, 0.6) 66%,
-    rgba(57, 58, 63, 0) 100%
-  );
-  transform-origin: left top;
-  color: var(--color-hover);
-  margin-left: 4pt;
+#options-wrapper li {
+  list-style: none;
+  width: 50%;
+  line-height: 20px;
+  box-sizing: border-box;
+  margin: 8px 0;
 }
 
-.option-icon {
-  font-size: 12pt;
-  line-height: 22pt;
-  width: 14pt;
-  margin: 5pt;
-  color: var(--color-default);
+/* === MODERN BLUE PILL - cập nhật theo style_tom === */
+#options-wrapper li a {
+  position: relative;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  line-height: 26px;
+  color: var(--text-color);
+  padding: 8px 14px 8px 40px;
+  border-radius: var(--border-radius);
+
+  /* Background và border mới */
+  background: var(--background-menu);
+  border: 1px solid rgba(30, 136, 229, 0.45);
+  box-shadow: 0 4px 12px var(--shadow);
+  text-shadow: 0 0 6px rgba(30, 136, 229, 0.6);
+
+  transition: all var(--transition-speed) ease;
+  will-change: transform;
 }
 
-.option-label {
-  font-weight: 500;
+/* Slim inner border */
+#options-wrapper li a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  pointer-events: none;
+}
+
+/* Hover glow effect - cập nhật màu */
+/* #options-wrapper li a::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  opacity: 0;
+  box-shadow: 0 0 10px 4px rgba(30, 136, 229, 0.6);
+  transition: opacity var(--transition-speed) ease;
+  pointer-events: none;
+} */
+
+#options-wrapper li a:hover {
+  background-color: var(--background-hover);
+  transform: translateX(2px);
+}
+
+#options-wrapper li a:hover::after {
+  opacity: 1;
+}
+
+#options-wrapper li a:active {
+  transform: scale(.98);
+  background-color: var(--background-selected);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* Left icon styling - cập nhật màu icon */
+#options-wrapper li a .option-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: none;
+  box-shadow: none;
+  color: var(--icon-color);
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: none;
+}
+
+/* Small button version */
+#options-wrapper li a.ti--sm {
+  font-size: 12.5px;
+  line-height: 24px;
+  padding: 2px 12px 2px 38px;
+}
+
+#options-wrapper li a.ti--sm .option-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+}
+
+/* ====== Position rules (giữ nguyên) ====== */
+#options-wrapper li:only-child {
+  text-align: right;
+  left: -60px !important;
+  transform-origin: right center !important;
+}
+
+#options-wrapper li:nth-last-child(n+2):nth-last-child(-n+2):first-child,
+#options-wrapper li:nth-last-child(n+2):nth-last-child(-n+2):first-child~li:not(:last-child) {
+  left: -60px !important;
+}
+
+#options-wrapper li:nth-last-child(n+2):nth-last-child(-n+2):first-child~li:not(:first-child) {
+  left: 60px !important;
+}
+
+#options-wrapper li:nth-last-child(n+3):nth-last-child(-n+3):first-child~li:last-child {
+  left: -20px;
+}
+
+#options-wrapper li:nth-child(odd) {
+  text-align: right;
+  right: 70px;
+  transform-origin: right center;
+}
+
+#options-wrapper li:nth-child(even) {
+  left: 70px;
+  transform-origin: left center;
+}
+
+#options-wrapper li:nth-child(1),
+#options-wrapper li:nth-last-child(2) {
+  right: 20px;
+}
+
+#options-wrapper li:nth-child(2),
+#options-wrapper li:nth-last-child(1) {
+  left: 20px;
+}
+
+#options-wrapper li a .option-icon {
+  display: none;
+}
+
+#options-wrapper li a {
+  padding: 3px 14px 3px 14px;
+  /* Giảm padding trái để cân đối */
 }

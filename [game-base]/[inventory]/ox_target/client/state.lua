@@ -9,13 +9,10 @@ end
 
 ---@param value boolean
 function state.setActive(value)
-    PlayerData = LocalPlayer.state.Business
-    if PlayerData then
-        if PlayerData.tag ~= 'benny' then return end
-        isActive = value
-        if value then
-            SendNuiMessage('{"event": "visible", "state": true}')
-        end
+    isActive = value
+
+    if value then
+        SendNuiMessage('{"event": "visible", "state": true}')
     end
 end
 
