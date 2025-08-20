@@ -799,132 +799,168 @@ function FallbackNotify(message, type)
     end
 end
 
+local function getStreetLabelAt(vec3)
+    local s1, s2 = GetStreetNameAtCoord(vec3.x + 0.0, vec3.y + 0.0, vec3.z + 0.0)
+    local main   = (s1 and s1 ~= 0) and GetStreetNameFromHashKey(s1) or nil
+    local cross  = (s2 and s2 ~= 0) and GetStreetNameFromHashKey(s2) or nil
+    if main and main ~= "" then
+        if cross and cross ~= "" then
+            return (main .. " & " .. cross)
+        end
+        return main
+    end
+    local zoneHash = GetNameOfZone(vec3.x + 0.0, vec3.y + 0.0, vec3.z + 0.0)
+    local zone = GetLabelText(zoneHash)
+    if zone and zone ~= "" and zone ~= "NULL" then
+        return zone
+    end
+    return nil
+end
+
+
+-- Tạo blip vùng tròn đỏ tạm thời
+RegisterNetEvent('smashgrab:client:tempZoneBlip', function(coords, radius, duration)
+    if not coords or not coords.x then return end
+    radius   = tonumber(radius)   or 60.0
+    duration = tonumber(duration) or 10000
+
+    print(("[DBG][Client] zone blip creating at (%.2f, %.2f, %.2f) r=%.1f t=%d")
+        :format(coords.x, coords.y, coords.z, radius, duration))
+
+    local center = vector3(coords.x + 0.0, coords.y + 0.0, coords.z + 0.0)
+
+    -- Vùng tròn (circle)
+    local zoneBlip = AddBlipForRadius(center.x, center.y, center.z, radius)
+    SetBlipColour(zoneBlip, 1)      -- đỏ
+    SetBlipAlpha(zoneBlip, 160)     -- 0..255
+    SetBlipAsShortRange(zoneBlip, true)
+
+    -- Chấm giữa (icon cảnh báo) cho dễ thấy
+    local pointBlip = AddBlipForCoord(center.x, center.y, center.z)
+    SetBlipSprite(pointBlip, 161)
+    SetBlipScale(pointBlip, 1.0)
+    SetBlipColour(pointBlip, 1)
+    SetBlipAsShortRange(pointBlip, true)
+    PulseBlip(pointBlip)
+    BeginTextCommandSetBlipName("STRING")
+    AddTextComponentString("<font face='Roboto'>Khu vực nghi vấn</font>")
+    EndTextCommandSetBlipName(pointBlip)
+
+    print("[DBG][Client] zone blip created")
+
+    CreateThread(function()
+        Wait(duration)
+        if DoesBlipExist(zoneBlip)  then RemoveBlip(zoneBlip)  end
+        if DoesBlipExist(pointBlip) then RemoveBlip(pointBlip) end
+        print("[DBG][Client] zone blip removed")
+    end)
+end)
+
+
+
 function SmashAndGrab(vehicle, vehicleId)
-    local playerPed = PlayerPedId()
+    local playerPed   = PlayerPedId()
     local vehicleData = vehiclesWithItems[vehicleId]
-    
+
     if not vehicleData or vehicleData == false then
         FallbackNotify(Config.Notifications.Nothing, 'error')
         return
     end
-    
     if searchedVehicles[vehicleId] then
         FallbackNotify(Config.Notifications.AlreadySearched, 'error')
         return
     end
-    
-    local playerCoords = GetEntityCoords(playerPed)
+
+    local playerCoords  = GetEntityCoords(playerPed)
     local vehicleCoords = GetEntityCoords(vehicle)
-    
     if #(playerCoords - vehicleCoords) > Config.Target.Distance then
         FallbackNotify(Config.Notifications.TooFar, 'error')
         return
     end
-    
+
+    -- Xác định kính đập
     local seat = vehicleData.seat
-    local windowIndex = 0
-    
-    if seat == -1 then -- Driver
-        windowIndex = 0
-    elseif seat == 0 then -- Passenger
-        windowIndex = 1
-    elseif seat == 1 then -- Rear left
-        windowIndex = 2
-    elseif seat == 2 then -- Rear right
-        windowIndex = 3
-    end
-    
+    local windowIndex = (seat == -1 and 0) or (seat == 0 and 1) or (seat == 1 and 2) or 3
     SmashVehicleWindow(vehicle, windowIndex)
-    
+
+    -- Cấu hình progress
     local progressData = {
-        duration = Config.ProgressBar.Duration,
-        label = Config.ProgressBar.Label,
-        useWhileDead = Config.ProgressBar.useWhileDead,
-        canCancel = Config.ProgressBar.canCancel,
-        disable = Config.ProgressBar.disable,
-        anim = Config.ProgressBar.anim
+        duration    = Config.ProgressBar.Duration,
+        label       = Config.ProgressBar.Label,
+        useWhileDead= Config.ProgressBar.useWhileDead,
+        canCancel   = Config.ProgressBar.canCancel,
+        disable     = Config.ProgressBar.disable,
+        anim        = Config.ProgressBar.anim
     }
-    
+
+    -- Anim
     if progressData.anim and progressData.anim.dict and progressData.anim.clip then
         RequestAnimDict(progressData.anim.dict)
-        while not HasAnimDictLoaded(progressData.anim.dict) do
-            Wait(10)
-        end
-        TaskPlayAnim(playerPed, progressData.anim.dict, progressData.anim.clip, 8.0, -8.0, -1, 1, 0, false, false, false)
+        while not HasAnimDictLoaded(progressData.anim.dict) do Wait(10) end
+        TaskPlayAnim(playerPed, progressData.anim.dict, progressData.anim.clip,
+            8.0, -8.0, -1, 1, 0, false, false, false)
     end
-    
-    if GetResourceState('ox_lib') == 'started' then
-        local success = exports.vProgressbar:progressBar({
-            duration = progressData.duration,
-            label = progressData.label,
-            useWhileDead = progressData.useWhileDead or false,
-            canCancel = progressData.canCancel or true,
-            disable = progressData.disable or {},
-            anim = progressData.anim,
-        })
-        
+
+    -- Hàm kết thúc + gửi server
+    local function finalizeAndSend()
         ClearPedTasks(playerPed)
-        
-        if success then
-            local newPlayerCoords = GetEntityCoords(playerPed)
-            local newVehicleCoords = GetEntityCoords(vehicle)
-            
-            if #(newPlayerCoords - newVehicleCoords) > Config.Target.Distance then
-                FallbackNotify(Config.Notifications.TooFar, 'error')
-                return
-            end
-            
-            searchedVehicles[vehicleId] = true
-            vehiclesWithItems[vehicleId] = false
-            
-            RemoveVehicleTarget(vehicle, vehicleId)
-            
-            RemoveSpawnedModels(vehicleId)
-            
-            TriggerServerEvent('smashgrab:server:reward', vehicleId, vehicleCoords, vehicleData.modelType)
-            
+
+        local newPlayerCoords  = GetEntityCoords(playerPed)
+        local newVehicleCoords = GetEntityCoords(vehicle)
+        if #(newPlayerCoords - newVehicleCoords) > Config.Target.Distance then
+            FallbackNotify(Config.Notifications.TooFar, 'error')
+            return
+        end
+
+        searchedVehicles[vehicleId]  = true
+        vehiclesWithItems[vehicleId] = false
+        RemoveVehicleTarget(vehicle, vehicleId)
+        RemoveSpawnedModels(vehicleId)
+        if CleanupVehicleProtection then
+            CleanupVehicleProtection(vehicleId)
+        end
+
+        local vc     = GetEntityCoords(vehicle)
+        local street = getStreetLabelAt(vc)
+        print(("[DBG][Client] street=%s @ (%.2f, %.2f, %.2f)")
+            :format(street or "nil", vc.x, vc.y, vc.z))
+
+        TriggerServerEvent('smashgrab:server:reward',
+            vehicleId,
+            { x = vc.x, y = vc.y, z = vc.z },   -- gửi table
+            vehicleData.modelType,
+            street                               -- tham số 4: streetName
+        )
+    end
+
+    -- 3 nhánh xử lý progress
+    if GetResourceState('ox_lib') == 'started' then
+        local ok = exports.vProgressbar:progressBar({
+            duration     = progressData.duration,
+            label        = progressData.label,
+            useWhileDead = progressData.useWhileDead or false,
+            canCancel    = progressData.canCancel or true,
+            disable      = progressData.disable or {},
+            anim         = progressData.anim,
+        })
+        if ok then finalizeAndSend()
         else
+            ClearPedTasks(playerPed)
             FallbackNotify(Config.Notifications.Cancelled, 'error')
         end
+
     elseif Bridge and Bridge.Client and Bridge.Client.ProgressBar then
         Bridge.Client.ProgressBar(progressData, function(success)
-            ClearPedTasks(playerPed)
-            
-            if success then
-                local newPlayerCoords = GetEntityCoords(playerPed)
-                local newVehicleCoords = GetEntityCoords(vehicle)
-                
-                if #(newPlayerCoords - newVehicleCoords) > Config.Target.Distance then
-                    FallbackNotify(Config.Notifications.TooFar, 'error')
-                    return
-                end
-                
-                searchedVehicles[vehicleId] = true
-                vehiclesWithItems[vehicleId] = false
-                
-                RemoveVehicleTarget(vehicle, vehicleId)
-                RemoveSpawnedModels(vehicleId)
-            
-            CleanupVehicleProtection(vehicleId)
-                
-                TriggerServerEvent('smashgrab:server:reward', vehicleId, vehicleCoords, vehicleData.modelType)
-                
+            if success then finalizeAndSend()
             else
+                ClearPedTasks(playerPed)
                 FallbackNotify(Config.Notifications.Cancelled, 'error')
             end
         end)
+
     else
         Wait(progressData.duration)
-        ClearPedTasks(playerPed)
-        
-        searchedVehicles[vehicleId] = true
-        vehiclesWithItems[vehicleId] = false
-        
-        RemoveVehicleTarget(vehicle, vehicleId)
-        RemoveSpawnedModels(vehicleId)
-        
-        TriggerServerEvent('smashgrab:server:reward', vehicleId, vehicleCoords, vehicleData.modelType)
-        
+        finalizeAndSend()
     end
 end
 
@@ -1125,6 +1161,12 @@ function VehicleCleanupSystem()
     end)
 end
 
+RegisterCommand('testzone', function()
+    local p = GetEntityCoords(PlayerPedId())
+    TriggerEvent('smashgrab:client:tempZoneBlip', {x=p.x,y=p.y,z=p.z}, 60.0, 10000)
+end, false)
+
+
 AddEventHandler('onResourceStop', function(resourceName)
     if GetCurrentResourceName() == resourceName then
         for vehicleId, _ in pairs(spawnedModels) do
@@ -1145,3 +1187,4 @@ AddEventHandler('onResourceStop', function(resourceName)
         end
     end
 end)
+
