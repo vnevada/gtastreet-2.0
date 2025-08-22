@@ -258,20 +258,16 @@ end)
 
 local VehicleInteract = {
     Entity = nil,
-    Name   = nil
+    Name   = nil, -- không dùng với ox_target nhưng giữ cho tương thích nơi khác
 }
 
-function RemoveVehicleInteract()
-    if VehicleInteract.Entity then
-        if not VehicleInteract.Name then
-            exports["is_interaction"]:removeLocalEntity(VehicleInteract.Entity)
-            VehicleInteract.Entity = nil
-        else
-            exports["is_interaction"]:removeLocalEntity(VehicleInteract.Entity, VehicleInteract.Name)
-            VehicleInteract.Entity = nil
-            VehicleInteract.Name = nil
-        end
+local function RemoveVehicleInteract()
+    if VehicleInteract.Entity and DoesEntityExist(VehicleInteract.Entity) then
+        -- ox_target remove theo entity local
+        exports.ox_target:removeLocalEntity(VehicleInteract.Entity)
     end
+    VehicleInteract.Entity = nil
+    VehicleInteract.Name   = nil
 end
 
 RegisterCommand('truckint', function(source)
@@ -281,71 +277,106 @@ end)
 Citizen.CreateThread(function()
     while true do
         local Sleep = 10000
+
         if LocalPlayer.state.mainJob == 'Trucker' then
             Sleep = 5000
-            local entity = lib.getClosestVehicle(GetEntityCoords(PlayerPedId()), 15)
+
+            local ped = PlayerPedId()
+            local pedCoords = GetEntityCoords(ped)
+            local entity = lib.getClosestVehicle(pedCoords, 15)
 
             Sleep = 1000
-            if entity then
-                if EntityIsTruckVehicle(entity) then
-                    if not VehicleInteract.Entity then
-                        VehicleInteract.Entity = entity
-                        VehicleInteract.Name = "vehicle_"..GetVehicleNumberPlateText(entity)
-                        exports["is_interaction"]:addInteractionLocalEntity(VehicleInteract.Name, entity, {
-                            hideSquare = false,
-                            checkVisibility = true,
-                            showInVehicle = false,
-                            distance = 6.0,
-                            distanceText = 1.4,
-                            offset = {
-                                text = {x = 0.0, y = 0.0, z = 0.8},
-                                target = {x = 0.0, y = 0.0, z = 0.4}
-                            },
-                            bone = 'platelight',
-                            options = {
-                                {
-                                    name = ("PlaceCrate"):format(i),
-                                    label = "Kiểm tra thùng hàng",
-                                    icon = "fa-solid fa-box",
-                                    key = "G",
-                                    duration = 500,
-                                    onSelect = function()
-                                        local VehicleData = GetVehicleData(entity)
-                                        local Crates = 0
-                                        if VehicleData.Crates then Crates = #VehicleData.Crates end
 
-                                        local data = {
-                                            model  = GetDisplayNameFromVehicleModel(GetEntityModel(entity)),
-                                            plate  = GetVehicleNumberPlateText(entity),
-                                            crates = VehicleData.Crates,
-                                            crateCount = Crates,
-                                            place  = IsPlayerPickupCrate(),
-                                            canplace = GetVehicleMaxCrate(Crates, entity),
-                                            entity = entity,
-                                        }
+            -- chỉ giữ target khi là xe tải hợp lệ
+            local isValidTruck = entity and DoesEntityExist(entity) and EntityIsTruckVehicle(entity)
 
-                                        local results = false
-                                        local players = lib.getNearbyPlayers(GetEntityCoords(PlayerPedId()), 20, true)
-                                        for i, v in pairs(players) do
-                                            if Player(GetPlayerServerId(v.id)).state.playerName == VehicleData.Carrier then
-                                                results = true
-                                            end
-                                        end
+            if isValidTruck then
+                -- nếu đang trỏ sang 1 entity khác hoặc chưa có -> rebind
+                if VehicleInteract.Entity ~= entity then
+                    -- gỡ cái cũ trước khi gắn cái mới
+                    if VehicleInteract.Entity then
+                        RemoveVehicleInteract()
+                    end
 
-                                        if results then exports.vTruckCrates:ShowMenu(data)
-                                        else vlib:Notify(GetPlayerServerId(PlayerId()), 6000, 'error', 'Không thể thực hiện thao tác', 'Carrier (người bắt đầu công việc) của phương tiện này không ở gần phương tiện.')
+                    VehicleInteract.Entity = entity
+                    VehicleInteract.Name   = ("vehicle_%s"):format(GetVehicleNumberPlateText(entity))
+
+                    exports.ox_target:addLocalEntity(entity, {
+                        {
+                            -- Kiểm tra thùng hàng
+                            name     = "vtruck_check_crates",
+                            label    = "Kiểm tra thùng hàng",
+                            icon     = "fa-solid fa-box",
+                            bones    = { 'platelight' }, -- tương tự vị trí cũ gần biển số sau
+                            distance = 2.5,              -- khoảng cách chọn option
+                            canInteract = function(ent, distance, coords, name)
+                                -- chặn khi đang ngồi trong xe
+                                if IsPedInAnyVehicle(ped, false) then return false end
+                                -- vẫn chắc chắn là xe tải
+                                if not EntityIsTruckVehicle(ent) then return false end
+                                -- tái hiện phạm vi hiển thị 6.0m của script cũ (chọn ở 2.5m)
+                                local d = #(GetEntityCoords(ped) - GetEntityCoords(ent))
+                                return d <= 6.0
+                            end,
+                            onSelect = function(data)
+                                local ent = data.entity or entity
+                                if not ent or not DoesEntityExist(ent) then return end
+
+                                local VehicleData = GetVehicleData(ent)
+
+                                local Crates = 0
+                                if VehicleData and VehicleData.Crates then
+                                    Crates = #VehicleData.Crates
+                                end
+
+                                local payload = {
+                                    model      = GetDisplayNameFromVehicleModel(GetEntityModel(ent)),
+                                    plate      = GetVehicleNumberPlateText(ent),
+                                    crates     = (VehicleData and VehicleData.Crates) or {},
+                                    crateCount = Crates,
+                                    place      = IsPlayerPickupCrate(),
+                                    canplace   = GetVehicleMaxCrate(Crates, ent),
+                                    entity     = ent,
+                                }
+
+                                -- kiểm tra carrier ở gần (<=20m)
+                                local results = false
+                                local nearby  = lib.getNearbyPlayers(GetEntityCoords(ped), 20, true)
+                                if VehicleData and VehicleData.Carrier then
+                                    for _, v in pairs(nearby) do
+                                        local svId = GetPlayerServerId(v.id)
+                                        local pname = Player(svId).state.playerName
+                                        if pname == VehicleData.Carrier then
+                                            results = true
+                                            break
                                         end
                                     end
-                                }
-                            }
-                        })
-                    end
+                                end
+
+                                if results then
+                                    exports.vTruckCrates:ShowMenu(payload)
+                                else
+                                    vlib:Notify(GetPlayerServerId(PlayerId()), 6000, 'error',
+                                        'Không thể thực hiện thao tác',
+                                        'Carrier (người bắt đầu công việc) của phương tiện này không ở gần phương tiện.')
+                                end
+                            end
+                        }
+                    })
                 end
             else
+                -- không còn xe hợp lệ -> gỡ target nếu đang gắn
+                if VehicleInteract.Entity then
+                    RemoveVehicleInteract()
+                end
+            end
+        else
+            -- không phải job Trucker -> gỡ target nếu còn
+            if VehicleInteract.Entity then
                 RemoveVehicleInteract()
             end
-            
         end
+
         Citizen.Wait(Sleep)
     end
 end)

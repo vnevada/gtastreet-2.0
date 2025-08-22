@@ -39,41 +39,50 @@ local function OpenCityhallLicenseUI()
     end)
 end
 
--- Tạo anchor 1 lần (không cần loop DrawText3D nữa)
+local CITYHALL_DOT_ID = 'zone:cityhall'
+
 CreateThread(function()
-    -- đợi UI/exports sẵn sàng một chút
     Wait(500)
 
-    -- Nếu đã tạo trước đó, gỡ ra
-    if cityhallAnchorId then
-        exports['tom_interaction']:RemoveEAnchor(cityhallAnchorId)
-        cityhallAnchorId = nil
+    if cityhallZoneId then
+        exports.ox_target:removeZone(cityhallZoneId)
+        cityhallZoneId = nil
     end
 
-    cityhallAnchorId = exports['tom_interaction']:AddEAnchorAtCoords(
-        cityhall,     -- vector3 của City Hall
-        "E",          -- ký tự hiển thị trong nút (nút E)
-        {
-            offset         = vector3(0.0, 0.0, 0.5), -- đẩy E lên 0.5m
-            radius         = 2.5,                    -- bán kính bấm E
-            maxVisibleDist = 15.0,                   -- xa hơn thì ẩn E
-            requireLos     = false,                   -- cần line-of-sight
-            prompt         = "Bấm E để đăng ký giấy tờ", -- ✅ prompt bên cạnh nút E
-            callback       = function()
-                OpenCityhallLicenseUI()             -- chạy đúng logic cũ
-            end
-        }
-    )
+    -- Tuỳ chỉnh lệch vị trí dot:
+    local dotCoords = vec3(cityhall.x, cityhall.y, cityhall.z)  -- có thể cộng X/Y nếu muốn lệch ngang
+    local zBump     = 0.35                                     -- nâng dot lên 0.35m
+    print('has AddIndicatorDot?', exports.ox_target and exports.ox_target.AddIndicatorDot)
+    -- dùng exports thay cho Indicator_AddDot
+    exports.ox_target:AddIndicatorDot(CITYHALL_DOT_ID, dotCoords, {
+        distance = 2.2,
+        zOffset  = zBump
+    })
+
+    cityhallZoneId = exports.ox_target:addSphereZone({
+        coords = cityhall,
+        radius = 2.5,
+        debug = false,
+        drawSprite = false,
+        showRadius = false,
+        options = {{
+            name = 'cityhall_register',
+            icon = 'fa-solid fa-id-card',
+            label = 'Đăng ký giấy tờ',
+            distance = 2.5,
+            onSelect = function(_) OpenCityhallLicenseUI() end
+        }}
+    })
 end)
 
--- Dọn dẹp khi resource stop (tránh anchor “mồ côi”)
+-- Khi stop resource (tuỳ chọn):
 AddEventHandler('onResourceStop', function(res)
-    if res ~= GetCurrentResourceName() then return end
-    if cityhallAnchorId then
-        exports['tom_interaction']:RemoveEAnchor(cityhallAnchorId)
-        cityhallAnchorId = nil
+    if res == GetCurrentResourceName() then
+        exports.ox_target:RemoveIndicatorDot(CITYHALL_DOT_ID)
     end
 end)
+
+
 
 -- Khi dùng ID Card
 exports('useIDCard', function(data, slot)

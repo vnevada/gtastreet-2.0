@@ -69,6 +69,19 @@ p {
 }
 
 /* ====== Eye (cursor-dot) ====== */
+:root {
+  --eye-blue: #1e90ff;
+  /* xanh biển chủ đạo */
+}
+
+#eye i,
+#eye i::before,
+#eye i::after {
+  display: none !important;
+  content: "" !important;
+  visibility: hidden !important;
+}
+
 #eye {
   text-align: center;
   width: 8px;
@@ -82,15 +95,27 @@ p {
   z-index: 200;
 }
 
+
+/* kim cương xanh (không animation) */
 #eye.active {
   width: 16px;
   height: 16px;
-  top: calc(50% - 8px);
-  left: calc(50% - 8px);
-  background: #ffffff;
-  margin: auto;
-  transition: all .2s ease-in-out;
-  will-change: transform;
+  background: transparent;
+  border: 2px solid var(--eye-blue);
+  border-radius: 50%;
+  /* Neon sáng nhẹ */
+  box-shadow:
+    0 0 4px var(--eye-blue),
+    0 0 8px rgba(30, 144, 255, .6);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#eye.active:hover {
+  /* Khi rê chuột/giữ phím mắt thì sáng hơn tí */
+  box-shadow:
+    0 0 6px var(--eye-blue),
+    0 0 12px rgba(30, 144, 255, .8);
+  transform: scale(1.05);
 }
 
 #eye i {
