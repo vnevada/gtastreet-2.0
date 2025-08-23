@@ -74,10 +74,10 @@ Config.ItemModels = {
 
 -- Seats where items can spawn
 Config.VehicleSeats = {
-    [-1] = 'Driver Seat',
-    [0] = 'Passenger Seat',
-    [1] = 'Rear Left',
-    [2] = 'Rear Right',
+    [-1] = "ghế lái",
+    [0]  = "ghế phụ",
+    [1]  = "ghế sau bên trái",
+    [2]  = "ghế sau bên phải"
 }
 
 -- Notification settings

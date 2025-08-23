@@ -21,50 +21,73 @@ local function toSafeCoords(c)
     return nil
 end
 
--- Helper: gửi zone blip cho police
--- THAY HÀM CŨ BẰNG HÀM NÀY
+-- ===== ESX-only: gửi blip cho police đang on-duty dựa trên StateBag factionDuty =====
+
+Config.Police = Config.Police or {}
+Config.Police.JobNames = Config.Police.JobNames or { 'police' }
+Config.Police.FactionCategory = Config.Police.FactionCategory or 'police'
+
+local function isPoliceJob(xPlayer)
+    if not xPlayer or not xPlayer.job or not xPlayer.job.name then return false end
+    for _, name in ipairs(Config.Police.JobNames) do
+        if xPlayer.job.name == name then return true end
+    end
+    return false
+end
+
+local function isPoliceOnDuty(playerId)
+    -- 1) Ưu tiên StateBag bạn đang dùng
+    local p = Player(playerId)
+    if p and p.state then
+        local cat   = p.state.factionCategory
+        local duty  = p.state.factionDuty == true
+        if cat == Config.Police.FactionCategory and duty then
+            return true
+        end
+        -- Nếu có category=police nhưng chưa duty thì fail sớm
+        if cat == Config.Police.FactionCategory and not duty then
+            return false
+        end
+    end
+
+    -- 2) Fallback qua ESX job (chỉ khi StateBag không đủ thông tin)
+    local xPlayer = ESX.GetPlayerFromId(playerId)
+    if not xPlayer then return false end
+    -- Nếu bạn cũng lưu on-duty trong xPlayer.job.onduty thì sử dụng:
+    local onduty = (xPlayer.job and xPlayer.job.onduty == true) or false
+    return onduty and isPoliceJob(xPlayer)
+end
+
 function SendTempBlipToPolice(coords, radius, duration, src)
     radius   = radius   or 60.0
     duration = duration or 10000
 
-    print(("[DBG][TempBlip] called @ (%.2f, %.2f, %.2f), r=%.1f, t=%d")
+    print(("[DBG][TempBlip] ESX-only @ (%.2f, %.2f, %.2f), r=%.1f, t=%d")
         :format(coords.x or 0.0, coords.y or 0.0, coords.z or 0.0, radius, duration))
 
     local sent = 0
-    for _, playerId in ipairs(GetPlayers()) do
-        playerId = tonumber(playerId)
-        local Player = Bridge.Server.GetPlayer(playerId)
-        if Player then
-            local job, onduty = '', true
-            if Bridge.Framework == 'qb-core' or Bridge.Framework == 'qbox' then
-                job    = Player.PlayerData.job.name
-                onduty = (Player.PlayerData.job.onduty == true)
-            elseif Bridge.Framework == 'esx' then
-                job = Player.job.name
-            elseif Bridge.Framework == 'ox' then
-                job = Player.job or ''
-            end
-
-            local isPolice = false
-            for _, pj in ipairs(Config.Police.JobNames or {'police'}) do
-                if job == pj then isPolice = true break end
-            end
-
-            print(("[DBG][TempBlip] check id=%s job=%s onduty=%s isPolice=%s")
-                :format(playerId, job, tostring(onduty), tostring(isPolice)))
-
-            if isPolice and onduty then
-                TriggerClientEvent('smashgrab:client:tempZoneBlip', playerId, coords, radius, duration)
-                print(("[DBG][TempBlip] -> sent to %s"):format(playerId))
-                sent = sent + 1
-            end
+    for _, pid in ipairs(GetPlayers()) do
+        local playerId = tonumber(pid)
+        if isPoliceOnDuty(playerId) then
+            TriggerClientEvent('smashgrab:client:tempZoneBlip', playerId, coords, radius, duration)
+            print(("[DBG][TempBlip] -> sent to %s"):format(playerId))
+            sent = sent + 1
+        else
+            -- Debug chi tiết (tuỳ thích bật)
+            -- local p = Player(playerId)
+            -- print(("[DBG][TempBlip] skip %s cat=%s duty=%s job=%s")
+            --   :format(playerId,
+            --           p and p.state and tostring(p.state.factionCategory) or 'nil',
+            --           p and p.state and tostring(p.state.factionDuty) or 'nil',
+            --           (ESX.GetPlayerFromId(playerId) and ESX.GetPlayerFromId(playerId).job and ESX.GetPlayerFromId(playerId).job.name) or 'nil'))
         end
     end
 
-    -- Fallback: nếu không ai nhận (do chưa on-duty / job name lệch), gửi cho chính src
-    if sent == 0 and src and src > 0 then
+    -- Không fallback bừa nữa; nếu muốn vẫn có, chỉ gửi cho src khi src cũng on-duty
+    if sent == 0 and src and src > 0 and isPoliceOnDuty(src) then
         TriggerClientEvent('smashgrab:client:tempZoneBlip', src, coords, radius, duration)
         print(("[DBG][TempBlip] -> fallback sent to src=%s"):format(src))
+        sent = 1
     end
 
     print(("[DBG][TempBlip] total sent = %d"):format(sent))

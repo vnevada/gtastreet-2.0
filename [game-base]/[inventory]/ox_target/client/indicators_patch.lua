@@ -1,4 +1,4 @@
-print('@@ [indicator] patch file LOADED (client)')
+--print('@@ [indicator] patch file LOADED (client)')
 -- client/indicators_patch.lua
 -- Wrap các API add... của ox_target để auto tạo "mốc" (lib.points) cho dot
 

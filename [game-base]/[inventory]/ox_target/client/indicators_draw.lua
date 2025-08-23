@@ -1,4 +1,4 @@
-print('@@ [indicator] draw file LOADED (client)')
+--print('@@ [indicator] draw file LOADED (client)')
 
 local reg = require 'client.indicators_registry'
 
@@ -9,7 +9,7 @@ do
   local ok_rm   = reg and (reg.remove or reg.del or reg.delete)
 
   if not ok_each or not ok_up or not ok_rm then
-    print('[indicator] Using internal fallback registry')
+    --print('[indicator] Using internal fallback registry')
     local store = {}
 
     -- upsert/remove
@@ -42,13 +42,12 @@ exports('AddIndicatorDot', function(id, coords, opts)
     zOffset  = opts.zOffset            -- nâng/hạ dot theo từng điểm
   })
   -- log nhẹ để bạn thấy được gọi
-  print(('[indicator] AddIndicatorDot id=%s dist=%.2f zOff=%s'):format(
-    tostring(id), opts.distance or 2.0, tostring(opts.zOffset)))
+  -- print(('[indicator] AddIndicatorDot id=%s dist=%.2f zOff=%s'):formattostring(id), opts.distance or 2.0, tostring(opts.zOffset)))
 end)
 
 exports('RemoveIndicatorDot', function(id)
   reg.remove(id)
-  print(('[indicator] RemoveIndicatorDot id=%s'):format(tostring(id)))
+  --print(('[indicator] RemoveIndicatorDot id=%s'):format(tostring(id)))
 end)
 
 

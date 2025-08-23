@@ -24,7 +24,6 @@ server_scripts {
 
 dependencies {
     'ox_target',
-    'tom_interaction',
     'ox_lib'
 }
 

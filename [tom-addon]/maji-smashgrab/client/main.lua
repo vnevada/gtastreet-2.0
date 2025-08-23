@@ -16,7 +16,6 @@ CreateThread(function()
         })
     end
     
-    CleanupLeftoverZones()
     Wait(2000)
     SpawnVehicleItems()
     VehicleCleanupSystem()
@@ -27,28 +26,6 @@ local function dot(a, b) return a.x*b.x + a.y*b.y + a.z*b.z end
 local function worldToLocalOffset(e, worldVec)
     local rx, fy, uz = GetEntityMatrix(e)   -- right, forward, up
     return vector3(dot(worldVec, rx), dot(worldVec, fy), dot(worldVec, uz))
-end
-
-
-function CleanupLeftoverZones()
-    if GetResourceState('ox_target') == 'started' then
-        for i = 1, 500 do
-            for j = 1, 4 do
-                local patterns = {
-                    'smash_grab_' .. i .. '_driver_door',
-                    'smash_grab_' .. i .. '_passenger_door', 
-                    'smash_grab_' .. i .. '_rear_left_door',
-                    'smash_grab_' .. i .. '_rear_right_door'
-                }
-                
-                for _, pattern in pairs(patterns) do
-                    pcall(function()
-                        exports.ox_target:removeZone(pattern)
-                    end)
-                end
-            end
-        end
-    end
 end
 
 function GetAvailableSeats(vehicle)
@@ -535,37 +512,48 @@ end
 local function AddAnchorAtProp(vehicle, vehicleId, itemEnt, seat, label, onPress)
     if not itemEnt or not DoesEntityExist(itemEnt) then return nil end
 
-    -- props nằm bên nào của xe?
-    local pLocal = GetOffsetFromEntityGivenWorldCoords(vehicle, GetEntityCoords(itemEnt))
-    local sideSign = (pLocal.x >= 0.0) and 1.0 or -1.0
+    -- 1) Thêm option E vào chính prop (itemEnt)
+    local option = {
+        name       = ('smashgrab:%s:prop'):format(vehicleId),
+        icon       = 'fa-solid fa-hammer',          -- icon tuỳ ý
+        label      = label or "Smash & Grab",
+        distance   = 2.0,                           -- tầm tương tác
+        canInteract = function()
+            return vehiclesWithItems[vehicleId]
+                and DoesEntityExist(vehicle)
+                and DoesEntityExist(itemEnt)
+        end,
+        onSelect = function()
+            if type(onPress) == 'function' then
+                onPress()
+            else
+                SmashAndGrab(vehicle, vehicleId)
+            end
+        end
+    }
 
-    -- đẩy E ra ngoài cửa + nhích lên vùng kính (theo trục của **xe**)
-    local rightV   = GetEntityRightVector(vehicle)
-    local upV      = GetEntityUpVector(vehicle)
-    local marginOut= 0.22      -- 22cm ra ngoài
-    local lift     = 0.18      -- 18cm lên trên
-    local offsetWorld = rightV * (sideSign * marginOut) + upV * lift
+    exports.ox_target:addLocalEntity(itemEnt, { option })
 
-    -- đổi offset sang local của **props** để E bám chặt theo props
-    local offsetLocalOnProp = worldToLocalOffset(itemEnt, offsetWorld)
+    -- 2) GẮN DOT cho prop để dễ thấy (nếu export có)
+    if exports.ox_target and exports.ox_target.AddIndicatorDot then
+        local id  = ('ent:%d'):format(itemEnt)
+        local pos = GetEntityCoords(itemEnt)
+        -- distance: bán kính hiện label dot, zOffset: nâng dot ngang ngực
+        exports.ox_target:AddIndicatorDot(id, pos, { distance = 4.0, zOffset = 0.55 })
+    end
 
-    local anchorId = exports.tom_interaction:AddEAnchor({
-        entity = itemEnt,                       -- bám vào props!
-        offset = offsetLocalOnProp,
-        label  = label or "Smash & Grab",
-        prompt = "[E] " .. (label or "Smash & Grab"),
-        radius = 1.2,
-        maxVisibleDist = 4.0,
-        requireLos = false,
-        ignoreEnt = vehicle,                    -- LOS bỏ qua chính chiếc xe
-        callback = onPress
-    })
-    return anchorId
+    -- 3) Lưu để cleanup về sau (đổi 'id' -> 'entity' vì ox_target remove theo entity)
+    spawnedModels[vehicleId] = spawnedModels[vehicleId] or {}
+    table.insert(spawnedModels[vehicleId], { type = "anchor", entity = itemEnt })
+
+    -- Với ox_target không trả về id; trả về entity để bạn tiện xử lý nếu cần
+    return itemEnt
 end
 
 
--- Đặt E bám đúng mặt cửa ứng với seat có item (ưu tiên bone cánh cửa)
--- E sẽ dính props nếu có; nếu không thì bám cửa, luôn thấy từ ngoài xe
+-- =========================
+-- AddVehicleTarget (dùng ox_target + gắn dot)
+-- =========================
 function AddVehicleTarget(vehicle, vehicleId)
     local st = Entity(vehicle).state
     if st and st.noSmashGrab == true then return end
@@ -576,151 +564,68 @@ function AddVehicleTarget(vehicle, vehicleId)
     local targetOptions = GetTargetOptionsForSeat(seat, vehicle, vehicleId)
     local label = targetOptions.label or "Smash & Grab"
 
+    spawnedModels[vehicleId] = spawnedModels[vehicleId] or {}
+
     -- =========================================
     -- 1) ƯU TIÊN: bám thẳng vào props (itemEntity)
     -- =========================================
     if vd.itemEntity and DoesEntityExist(vd.itemEntity) then
-        -- props nằm bên nào của xe?
-        local pPos = GetEntityCoords(vd.itemEntity)
-        local pLocal = GetOffsetFromEntityGivenWorldCoords(vehicle, pPos.x, pPos.y, pPos.z)
-        local sideSign = (pLocal.x >= 0.0) and 1.0 or -1.0 -- +1 phải, -1 trái
-
-        -- đẩy E ra ngoài cửa + nhích lên dải kính (tính theo TRỤC CỦA XE)
-        local rightV = GetEntityRightVector(vehicle)    -- hướng ra hông
-        local upV    = GetEntityUpVector(vehicle)       -- hướng lên
-        local marginOut = 0.22                          -- ~22cm ra ngoài thân
-        local lift      = 0.18                          -- ~18cm lên trên
-
-        local offX = rightV.x * (sideSign * marginOut) + upV.x * lift
-        local offY = rightV.y * (sideSign * marginOut) + upV.y * lift
-        local offZ = rightV.z * (sideSign * marginOut) + upV.z * lift
-
-        -- vị trí thế giới mong muốn của E
-        local anchorWorld = vector3(pPos.x + offX, pPos.y + offY, pPos.z + offZ)
-        -- đổi sang offset LOCAL của props để anchor bám chặt props
-        local offsetLocalOnProp = GetOffsetFromEntityGivenWorldCoords(vd.itemEntity, anchorWorld.x, anchorWorld.y, anchorWorld.z)
-
-        local anchorId = exports.tom_interaction:AddEAnchor({
-            entity = vd.itemEntity,                 -- bám vào props!
-            offset = offsetLocalOnProp,             -- offset theo local của props
-            label  = label,
-            prompt = "[E] " .. label,
-            radius = 1.2,
-            maxVisibleDist = 2.0,
-            requireLos = false,
-            ignoreEnt = vehicle,                    -- LOS bỏ qua chính chiếc xe
+        exports.ox_target:addLocalEntity(vd.itemEntity, {{
+            name       = ('smashgrab:%s:prop'):format(vehicleId),
+            icon       = 'fa-solid fa-hammer',
+            label      = label,
+            distance   = 2.0,
             canInteract = function()
                 return vehiclesWithItems[vehicleId]
                     and DoesEntityExist(vehicle)
                     and DoesEntityExist(vd.itemEntity)
             end,
-            callback = function()
+            onSelect = function()
                 SmashAndGrab(vehicle, vehicleId)
             end
-        })
+        }})
 
-        if anchorId then
-            spawnedModels[vehicleId] = spawnedModels[vehicleId] or {}
-            table.insert(spawnedModels[vehicleId], { type = "anchor", id = anchorId })
-            return
+        -- DOT cho prop
+        if exports.ox_target and exports.ox_target.AddIndicatorDot then
+            local id  = ('ent:%d'):format(vd.itemEntity)
+            local pos = GetEntityCoords(vd.itemEntity)
+            exports.ox_target:AddIndicatorDot(id, pos, { distance = 4.0, zOffset = 0.55 })
         end
-        -- nếu tạo anchor thất bại thì rơi xuống fallback bám cửa
+
+        -- lưu để cleanup (theo entity)
+        table.insert(spawnedModels[vehicleId], { type = "anchor", entity = vd.itemEntity })
+        return
     end
 
     -- =========================================
-    -- 2) FALLBACK: bám mặt phẳng cửa của xe
+    -- 2) FALLBACK: bám vào vehicle (cửa/kính)
     -- =========================================
-
-    -- 2.1 Lấy world-pos gốc: entity -> itemWorld -> bone ghế -> tâm xe
-    local baseWorld
-    if vd.itemWorld then
-        baseWorld = vd.itemWorld
-    else
-        local seatBone = (seat == -1 and "seat_dside_f")
-                      or (seat ==  0 and "seat_pside_f")
-                      or (seat ==  1 and "seat_dside_r")
-                      or "seat_pside_r"
-        local bi = GetEntityBoneIndexByName(vehicle, seatBone)
-        if bi ~= -1 then
-            baseWorld = GetWorldPositionOfEntityBone(vehicle, bi)
-        else
-            baseWorld = GetEntityCoords(vehicle)
-        end
-    end
-
-    -- 2.2 Quy đổi về local-space để biết bên trái/phải
-    local localOffset = GetOffsetFromEntityGivenWorldCoords(vehicle, baseWorld.x, baseWorld.y, baseWorld.z)
-
-    -- 2.3 Xác định mặt phẳng hông và đẩy ra ngoài một ít (gần kính)
-    local minDim, maxDim = GetModelDimensions(GetEntityModel(vehicle))
-    local halfWidth  = (maxDim.x - minDim.x) * 0.5
-    local sideSign   = (localOffset.x >= 0.0) and 1.0 or -1.0
-    local marginOut  = 0.085                          -- ~8.5cm, sát mặt kính hơn
-    local xPlane     = sideSign * (halfWidth + marginOut)
-
-    -- 2.4 Lấy Y/Z theo bone KÍNH thay vì bone cửa
-    local function windowBoneForSeat(seat)
-        if seat == -1 then return "window_lf" end     -- lái
-        if seat ==  0 then return "window_rf" end     -- phụ
-        if seat ==  1 then return "window_lr" end     -- sau trái
-        return "window_rr"                            -- sau phải
-    end
-
-    local yDoor, zDoor
-    do
-        local wbName = windowBoneForSeat(seat)
-        local wi = GetEntityBoneIndexByName(vehicle, wbName)
-        if wi ~= -1 then
-            local wb = GetWorldPositionOfEntityBone(vehicle, wi)
-            local wl = GetOffsetFromEntityGivenWorldCoords(vehicle, wb.x, wb.y, wb.z)
-            yDoor = wl.y
-            zDoor = wl.z - 0.02                        -- hạ 2cm để đúng giữa kính
-        else
-            -- Fallback cũ khi xe không có window_* bone
-            local doorBone = (seat == -1 and "door_dside_f")
-                        or (seat ==  0 and "door_pside_f")
-                        or (seat ==  1 and "door_dside_r")
-                        or "door_pside_r"
-            local di = GetEntityBoneIndexByName(vehicle, doorBone)
-            if di ~= -1 then
-                local wb = GetWorldPositionOfEntityBone(vehicle, di)
-                local dl = GetOffsetFromEntityGivenWorldCoords(vehicle, wb.x, wb.y, wb.z)
-                yDoor = dl.y
-                zDoor = dl.z + 0.10                     -- thấp hơn kính một chút
-            else
-                local cls = GetVehicleClass(vehicle)
-                local sOff = GetSeatOffsetsForVehicleClass(cls, seat) or { y = localOffset.y, z = localOffset.z }
-                yDoor = sOff.y
-                zDoor = sOff.z + 0.10
-            end
-        end
-    end
-
-    -- 2.5 Anchor bám entity = vehicle + offset local
-    local anchorId = exports.tom_interaction:AddEAnchor({
-        entity = vehicle,
-        offset = vector3(xPlane, yDoor, zDoor),
-        label  = label,
-        prompt = "[E] " .. label,
-        radius = 1.2,
-        maxVisibleDist = 2.0,          -- dễ thấy hơn
-        requireLos = false,
-        ignoreEnt = vehicle,
+    exports.ox_target:addLocalEntity(vehicle, {{
+        name       = ('smashgrab:%s:door'):format(vehicleId),
+        icon       = 'fa-solid fa-hammer',
+        label      = label,
+        distance   = 2.0,
         canInteract = function()
             return vehiclesWithItems[vehicleId]
                 and vehiclesWithItems[vehicleId] ~= false
                 and DoesEntityExist(vehicle)
         end,
-        callback = function()
+        onSelect = function()
             SmashAndGrab(vehicle, vehicleId)
         end
-    })
+    }})
 
-    if anchorId then
-        spawnedModels[vehicleId] = spawnedModels[vehicleId] or {}
-        table.insert(spawnedModels[vehicleId], { type = "anchor", id = anchorId })
+    -- DOT cho vehicle (đặt cao hơn chút để không chìm)
+    if exports.ox_target and exports.ox_target.AddIndicatorDot then
+        local id  = ('ent:%d'):format(vehicle)
+        local pos = GetEntityCoords(vehicle)
+        exports.ox_target:AddIndicatorDot(id, pos + vector3(0.0, 0.0, 0.45), { distance = 4.0, zOffset = 0.15 })
     end
+
+    -- lưu để cleanup (theo entity)
+    table.insert(spawnedModels[vehicleId], { type = "anchor", entity = vehicle })
 end
+
 
 
 
@@ -767,14 +672,15 @@ function GetDoorTargetPositions(vehicle, seat)
 end
 
 function GetTargetOptionsForSeat(seat, vehicle, vehicleId)
-    local seatName = Config.VehicleSeats[seat] or "Unknown Seat"
-    local label = "Smash " .. seatName .. " Window"
+    local seatName = Config.VehicleSeats[seat] or "Ghế không xác định"
+    local label = "Đập kính " .. seatName
     
     return {
         label = label,
         seat = seat
     }
 end
+
 
 function FallbackNotify(message, type)
     local notified = false
@@ -964,7 +870,8 @@ function SmashAndGrab(vehicle, vehicleId)
     end
 end
 
-function RemoveSpawnedModels(vehicleId)
+-- Thay toàn bộ hàm RemoveVehicleTarget bằng bản ox_target
+function RemoveVehicleTarget(vehicle, vehicleId)
     local list = spawnedModels[vehicleId]
     if not list then return end
 
@@ -973,13 +880,24 @@ function RemoveSpawnedModels(vehicleId)
         local t = type(entry)
 
         if t == "table" then
-            if entry.type == "anchor" and entry.id then
-                if RemoveEAnchor then
-                    RemoveEAnchor(entry.id)
-                elseif exports.tom_interaction and exports.tom_interaction.RemoveEAnchor then
-                    exports.tom_interaction:RemoveEAnchor(entry.id)
+            -- 1) Anchor của ox_target (lưu theo entity)
+            if entry.type == "anchor" then
+                if entry.entity and DoesEntityExist(entry.entity) then
+                    exports.ox_target:removeLocalEntity(entry.entity)
+                    if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
+                        exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(entry.entity))
+                    end
+                elseif entry.id and type(entry.id) == "number" and DoesEntityExist(entry.id) then
+                    -- fallback dữ liệu cũ: id là handle entity
+                    exports.ox_target:removeLocalEntity(entry.id)
+                    if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
+                        exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(entry.id))
+                    end
                 end
-            elseif entry.type == "zone" then
+            end
+
+            -- 2) Zone (nếu có)
+            if entry.type == "zone" then
                 if GetResourceState('ox_target') == 'started' then
                     pcall(function()
                         if entry.id then
@@ -990,18 +908,25 @@ function RemoveSpawnedModels(vehicleId)
                     end)
                 end
             end
+
+            -- 3) Prop / entity sinh ra
             if entry.entity and DoesEntityExist(entry.entity) then
                 DeleteEntity(entry.entity)
             end
 
         elseif t == "number" then
+            -- entity handle hoặc zoneId
             if DoesEntityExist(entry) then
                 DeleteEntity(entry)
+                if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
+                    exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(entry))
+                end
             else
                 if GetResourceState('ox_target') == 'started' then
                     pcall(function() exports.ox_target:removeZone(entry) end)
                 end
             end
+
         elseif t == "string" then
             if GetResourceState('ox_target') == 'started' then
                 pcall(function() exports.ox_target:removeZone(entry) end)
@@ -1015,8 +940,7 @@ function RemoveSpawnedModels(vehicleId)
 end
 
 
--- Thay toàn bộ hàm RemoveVehicleTarget bằng bản robust này
-function RemoveVehicleTarget(vehicle, vehicleId)
+function RemoveSpawnedModels(vehicleId)
     local list = spawnedModels[vehicleId]
     if not list then return end
 
@@ -1025,46 +949,70 @@ function RemoveVehicleTarget(vehicle, vehicleId)
         local t = type(entry)
 
         if t == "table" then
-            -- 1) Anchor của tom_interaction
-            if entry.type == "anchor" and entry.id then
-                if RemoveEAnchor then
-                    RemoveEAnchor(entry.id)
-                elseif exports.tom_interaction and exports.tom_interaction.RemoveEAnchor then
-                    exports.tom_interaction:RemoveEAnchor(entry.id)
+            -- 1) Anchor dùng ox_target: mình lưu theo entity
+            if entry.type == "anchor" then
+                -- gỡ target theo entity (ưu tiên)
+                if entry.entity and DoesEntityExist(entry.entity) then
+                    exports.ox_target:removeLocalEntity(entry.entity)
+                    -- gỡ DOT nếu có
+                    if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
+                        local ent = entry.entity
+                        -- entry.entity có thể là handle number
+                        if type(ent) == "number" then
+                            exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(ent))
+                        end
+                    end
+                -- fallback: nếu trước kia còn lưu 'id' theo kiểu khác
+                elseif entry.id and type(entry.id) == "number" and DoesEntityExist(entry.id) then
+                    exports.ox_target:removeLocalEntity(entry.id)
+                    if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
+                        exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(entry.id))
+                    end
                 end
             end
 
-            -- 2) Zone (nếu còn sót từ ox_target)
+            -- 2) Zone (ox_target)
             if entry.type == "zone" then
                 if GetResourceState('ox_target') == 'started' then
-                    local ok, err = pcall(function()
+                    pcall(function()
                         if entry.id then
                             exports.ox_target:removeZone(entry.id)
                         elseif entry.name then
                             exports.ox_target:removeZone(entry.name)
                         end
                     end)
-                    -- (bỏ qua err nếu có, tránh spam warning)
                 end
             end
 
-            -- 3) Entity lưu dạng table
+            -- 3) Entity props sinh ra (vật thể gắn trong xe)
             if entry.entity and DoesEntityExist(entry.entity) then
-                DeleteEntity(entry.entity)
+                -- chỉ xoá object/prop; nếu có thể là vehicle/ped thì cân nhắc giữ lại
+                if IsEntityAnObject(entry.entity) then
+                    DeleteEntity(entry.entity)
+                else
+                    -- nếu chắc chắn entity này là prop bạn tạo thì vẫn xoá:
+                    DeleteEntity(entry.entity)
+                end
             end
 
         elseif t == "number" then
-            -- Có thể là entity handle HOẶC zoneId (ox_target)
+            -- Có thể là entity handle HOẶC zoneId
             if DoesEntityExist(entry) then
-                DeleteEntity(entry)                          -- entity handle
+                -- entity prop
+                DeleteEntity(entry)
+                -- gỡ dot nếu trước đó có attach theo ent
+                if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
+                    exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(entry))
+                end
             else
+                -- có thể là zoneId
                 if GetResourceState('ox_target') == 'started' then
-                    pcall(function() exports.ox_target:removeZone(entry) end) -- zoneId
+                    pcall(function() exports.ox_target:removeZone(entry) end)
                 end
             end
 
         elseif t == "string" then
-            -- Có thể là zone name (ox_target)
+            -- Có thể là zone name
             if GetResourceState('ox_target') == 'started' then
                 pcall(function() exports.ox_target:removeZone(entry) end)
             end
@@ -1075,6 +1023,7 @@ function RemoveVehicleTarget(vehicle, vehicleId)
 
     spawnedModels[vehicleId] = nil
 end
+
 
 
 

@@ -120,59 +120,74 @@ function Client.Functions.AddZoneTarget(key, type, zoneName, zone, options, onSe
     })
 end
 
-function Client.Functions.AddTargetModel(key, type, models, options, onSelect)
+-- 1) Thêm target theo MODEL + chấm dot
+function Client.Functions.AddTargetModel(key, targetType, models, options, onSelect)
     local targetId = models
-    local icon = options.icon
+    local icon  = options.icon
     local label = options.label
+
     if Config.TargetType == "ox_target" then
-        exports.ox_target:addModel(models, { {
-            icon = icon,
-            label = label,
+        exports.ox_target:addModel(models, {{
+            icon     = icon,
+            label    = label,
             onSelect = onSelect,
             distance = 2.0,
-        } })
-    elseif Config.TargetType == "qb_target" then
-        exports["qb-target"]:AddTargetModel(models,
-            {
-                options = {
-                    {
-                        icon = icon,
-                        label = label,
-                        action = onSelect,
-                    },
-                },
-                distance = 2.0,
+        }})
+
+        -- Nếu muốn hiện dot cho model thì bật điều kiện dưới (đang bật mặc định)
+        if targetType == "model" then
+            local hash = (type(models) == "table") and models[1] or models
+            exports.ox_target:AddIndicatorDot({
+                id      = "dot_" .. tostring(hash), -- id unique để remove sau này
+                entity  = hash,                      -- model hash (hỗ trợ entity/model)
+                color   = {0, 180, 255},
+                size    = 0.012,
+                alpha   = 200,
+                zOffset = 0.95
             })
+        end
+
+    elseif Config.TargetType == "qb_target" then
+        exports["qb-target"]:AddTargetModel(models, {
+            options = {{ icon = icon, label = label, action = onSelect }},
+            distance = 2.0,
+        })
     else
-        Utils.Functions.CustomTarget.AddTargetModel(models, {
-            icon = icon,
-            label = label,
-        }, onSelect)
+        Utils.Functions.CustomTarget.AddTargetModel(models, { icon = icon, label = label }, onSelect)
     end
-    table.insert(Client.CreatedTargets, {
-        id = targetId,
-        key = key,
-        type = type
-    })
+
+    table.insert(Client.CreatedTargets, { id = targetId, key = key, type = targetType })
 end
 
-function Client.Functions.RemoveTarget(id, type)
+
+-- 2) Gỡ target + gỡ dot tương ứng
+function Client.Functions.RemoveTarget(id, targetType)
     if Config.TargetType == "ox_target" then
-        if type == "model" then
+        if targetType == "model" then
             exports.ox_target:removeModel(id)
-        elseif type == "box" then
+
+            -- gỡ dot (nếu có)
+            local hash = (type(id) == "table") and id[1] or id
+            exports.ox_target:RemoveIndicatorDot("dot_" .. tostring(hash))
+
+        elseif targetType == "box" then
             exports.ox_target:removeZone(id)
+
+            -- nếu bạn cũng tạo dot cho zone theo id, gỡ luôn:
+            exports.ox_target:RemoveIndicatorDot("dot_" .. tostring(id))
         end
+
     elseif Config.TargetType == "qb_target" then
-        if type == "model" then
+        if targetType == "model" then
             exports["qb-target"]:RemoveTargetModel(id)
-        elseif type == "box" then
+        elseif targetType == "box" then
             exports["qb-target"]:RemoveZone(id)
         end
+
     else
-        if type == "model" then
+        if targetType == "model" then
             Utils.Functions.CustomTarget.RemoveTargetModel(id)
-        elseif type == "box" then
+        elseif targetType == "box" then
             Utils.Functions.CustomTarget.RemoveZone(id)
         end
     end
@@ -253,17 +268,30 @@ function Client.Functions.DeleteTargets()
 end
 
 function Client.Functions.DeleteRoomModifyTargets()
-    local models = { "hei_prop_hei_keypad_01", "vw_prop_vw_key_cabinet_01a" }
+    local keypad  = GetHashKey('hei_prop_hei_keypad_01')
+    local cabinet = GetHashKey('vw_prop_vw_key_cabinet_01a')
+    local models  = { keypad, cabinet }
+
+    -- dùng wrapper của bạn (map tới ox_target remove) + cleanup trực tiếp
     Client.Functions.RemoveTarget(models, "model")
-    exports["is_interaction"]:removeModel(GetHashKey('hei_prop_hei_keypad_01'), "tablet_interact", "open_tablet")
+    exports.ox_target:removeModel(keypad)
+    exports.ox_target:removeModel(cabinet)
+
+    -- gỡ DOT đã tạo
+    exports.ox_target:RemoveIndicatorDot("tablet_keypad")
+
+    -- dọn những target được track bằng key="modify_zone"
     local entities = Client.CreatedTargets
     for i = #entities, 1, -1 do
-        local value = entities[i]
-        if value.key == "modify_zone" then
+        local v = entities[i]
+        if v.key == "modify_zone" then
+            Client.Functions.RemoveTarget(v.id, v.type)
             table.remove(entities, i)
         end
     end
 end
+
+
 
 function Client.Functions.DeleteBlips()
     for _, value in pairs(Client.CreatedBlips) do
@@ -425,28 +453,40 @@ function Client.Functions.UnauthorizedEntry(apartmentId, roomId)
 end
 
 function Client.Functions.CreateRoomModifyTargets()
-    exports["is_interaction"]:removeModel(GetHashKey('hei_prop_hei_keypad_01'), "tablet_interact", "open_tablet")
-    exports["is_interaction"]:addInteractionModel("tablet_interact", GetHashKey('hei_prop_hei_keypad_01'), {
-        checkVisibility = true,
-        distance = 5.0,
-        offset = {
-            text = {x = 0.0, y = 0.0, z = 0.4},
-            target = {x = 0.0, y = 0.0, z = 0.0}
-        },
-        bone = nil,
-        options = {
-            {
-                name = "open_tablet",
-                label = "Công tắc",
-                icon = 'tablet',
-                key = "E",
-                onSelect = function()
-                    Client.Functions.OpenTabletInRoom()
-                end
-            },
+    local hash = GetHashKey('hei_prop_hei_keypad_01')
+
+    -- gỡ model cũ (nếu có)
+    exports.ox_target:removeModel(hash)
+    exports.ox_target:RemoveIndicatorDot("tablet_keypad")
+
+    -- add model target
+    exports.ox_target:addModel(hash, {
+        {
+            name     = "open_tablet",
+            icon     = "fa-solid fa-tablet",
+            label    = "Công tắc",
+            distance = 5.0,
+            onSelect = function()
+                Client.Functions.OpenTabletInRoom()
+            end
         }
     })
+
+    -- tìm entity keypad gần người chơi và gắn DOT bằng (id, coords, opts)
+    local ped   = PlayerPedId()
+    local base  = GetEntityCoords(ped)
+    local obj   = GetClosestObjectOfType(base, 5.0, hash, false)
+    if obj and obj ~= 0 then
+        local pos = GetEntityCoords(obj)
+        exports.ox_target:AddIndicatorDot("tablet_keypad", pos, {
+            distance = 2.0,  -- khoảng cách hiện label dot
+            zOffset  = 0.15  -- nâng dot ngang ngực một chút
+        })
+    end
 end
+
+
+
 
 function Client.Functions.ExitRoom()
     Client.Functions.CloseTablet()
