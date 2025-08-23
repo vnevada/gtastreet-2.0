@@ -349,94 +349,121 @@ function Draw3DText(coords, text)
     ClearDrawOrigin()
 end
 
--- ========= Business anchors via tom_interaction =========
+-- ========= Business targets via ox_target (IndicatorDot + SphereZone) =========
 
-local businessAnchors = {}   -- [businessId] = anchorId
-
-local function removeAllBusinessAnchors()
-    for k, id in pairs(businessAnchors) do
-        if id then
-            exports['tom_interaction']:RemoveEAnchor(id)
-            businessAnchors[k] = nil
-        end
-    end
-end
+-- Mỗi businessId lưu một cặp { dotId = string, zoneId = number }
+local businessTargets = {}   -- [businessId] = { dotId=..., zoneId=... }
 
 local function promptByCategory(name, category)
-    if category == 'clothing'   then return ('%s\nBấm E để mua quần áo'):format(name) end
-    if category == 'barbershop' then return ('%s\nBấm E để cắt tóc'):format(name) end
-    if category == 'tattooshop' then return ('%s\nBấm E để xăm hình'):format(name) end
-    if category == 'mart'       then return ('%s\nBấm E để mua hàng'):format(name) end
-    return ('%s\nBấm E để tương tác'):format(name)
+    if category == 'clothing'   then return ('%s\nBấm để mua quần áo'):format(name) end
+    if category == 'barbershop' then return ('%s\nBấm để cắt tóc'):format(name) end
+    if category == 'tattooshop' then return ('%s\nBấm để xăm hình'):format(name) end
+    if category == 'mart'       then return ('%s\nBấm để mua hàng'):format(name) end
+    return ('%s\nBấm để tương tác'):format(name)
 end
 
 local function openByCategory(biz)
     local cat = biz.category
-    if cat == 'clothing'   then exports['clothing-store']:OpenClothingStore()
+    if     cat == 'clothing'   then exports['clothing-store']:OpenClothingStore()
     elseif cat == 'barbershop' then exports['barbershop']:OpenBarbershop()
     elseif cat == 'tattooshop' then exports['tattooshop']:OpenTattooShop()
     elseif cat == 'mart'       then exports['buyPoint']:OpenMartStore(biz.id)
     end
 end
 
-local function ensureBusinessAnchors()
+local function makeStableId(prefix, v3)
+    return (("%s_%.2f_%.2f_%.2f"):format(prefix, v3.x, v3.y, v3.z)):gsub("%-","_")
+end
+
+local function removeAllBusinessTargets()
+    for bizId, pair in pairs(businessTargets) do
+        if pair then
+            if pair.dotId  then pcall(function() exports.ox_target:RemoveIndicatorDot(pair.dotId) end) end
+            if pair.zoneId then pcall(function() exports.ox_target:removeZone(pair.zoneId) end) end
+            businessTargets[bizId] = nil
+        end
+    end
+end
+
+local function ensureBusinessTargets()
+    -- Reload nếu chưa có data
     if not BusinessData or json.encode(BusinessData) == '[]' then
         TriggerServerEvent('Business:server:UpdateData', GetPlayerServerId(PlayerId()))
         return
     end
+
+    -- Nếu đang cướp/phá (ransack) thì ẩn toàn bộ
     if LocalPlayer.state.isRansack then
-        removeAllBusinessAnchors()
+        removeAllBusinessTargets()
         return
     end
 
     for i = 1, #BusinessData do
-        local biz   = BusinessData[i]
-        local data  = json.decode(biz.data)
-        local bp    = data[1] and data[1].buyPoint or 0
-        if bp ~= 0 then
-            local id   = biz.id
-            if not businessAnchors[id] then
-                local pos = vector3(bp.x, bp.y, bp.z)
-                local prompt = promptByCategory(biz.name or 'Cửa hàng', biz.category)
+        local biz  = BusinessData[i]
+        local data = json.decode(biz.data)
+        local bp   = data[1] and data[1].buyPoint or 0
 
-                businessAnchors[id] = exports['tom_interaction']:AddEAnchorAtCoords(
-                    pos,
-                    "E",
-                    {
-                        offset         = vector3(0.0, 0.0, 0.2),
-                        radius         = 2.5,          -- khoảng cách bấm
-                        maxVisibleDist = 5.0,         -- xa hơn thì ẩn
-                        requireLos     = false,        -- tránh bị vật cản/kính
-                        prompt         = prompt,
-                        callback       = function()
-                            openByCategory(biz)
-                        end
+        if bp ~= 0 then
+            local bizId = biz.id
+            if not businessTargets[bizId] then
+                local pos    = vector3(bp.x, bp.y, bp.z)
+                local prompt = promptByCategory(biz.name or 'Cửa hàng', biz.category)
+                local baseId = makeStableId(('biz_%s'):format(bizId), pos)
+
+                -- 1) DOT hiển thị
+                pcall(function() exports.ox_target:RemoveIndicatorDot(baseId) end)
+                exports.ox_target:AddIndicatorDot(baseId, pos, {
+                    distance = 3.0,
+                    zOffset  = 0.35, -- thấp hơn 1 chút cho hợp cửa hàng
+                })
+
+                -- 2) ZONE target (ẩn sprite vì đã có dot)
+                local zoneId = exports.ox_target:addSphereZone({
+                    coords      = pos,
+                    radius      = 2.5,    -- khoảng cách bấm
+                    debug       = false,
+                    drawSprite  = false,
+                    showRadius  = false,
+                    zOffset     = 0.35,
+                    options     = {
+                        {
+                            name     = baseId .. ':open',
+                            icon     = 'fa-solid fa-store',
+                            label    = prompt,
+                            distance = 2.8,
+                            onSelect = function()
+                                openByCategory(biz)
+                            end
+                        }
                     }
-                )
+                })
+
+                businessTargets[bizId] = { dotId = baseId, zoneId = zoneId }
             end
         end
     end
 end
 
--- Luồng gọn: chỉ đảm bảo anchors tồn tại / làm mới dữ liệu
+-- Luồng chính: đảm bảo targets tồn tại / làm mới dữ liệu
 CreateThread(function()
     while true do
         local sleep = 1500
         if ESX.IsPlayerLoaded() then
-            ensureBusinessAnchors()
+            ensureBusinessTargets()
             sleep = 5000
         else
-            removeAllBusinessAnchors()
+            removeAllBusinessTargets()
         end
         Wait(sleep)
     end
 end)
 
--- Khi resource dừng → dọn dẹp
+-- Dọn dẹp khi resource dừng
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
-    removeAllBusinessAnchors()
+    removeAllBusinessTargets()
 end)
+
 
 -- Nếu bạn có sự kiện cập nhật BusinessData từ server, rebuild lại anchors:
 RegisterNetEvent('Business:client:SetData', function(newData)

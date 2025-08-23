@@ -1,5 +1,5 @@
 -- =========================================
--- client.lua (full) - tom_exchange_machine
+-- client.lua (ox_target version) - exchange machine
 -- =========================================
 local DEBUG = true
 
@@ -7,30 +7,25 @@ local DEBUG = true
 local Config = {
     Machines = {
         {
-            -- Gợi ý model giống máy đổi tiền/chip
-            model  = 'ch_prop_casino_slot_06a',                 -- đổi nếu muốn: 'prop_atm_01', 'vw_prop_casino_slot_06a', ...
-            coords = vector4(489.94, -1530.31, 29.27, 316.2),      -- === THAY TOẠ ĐỘ CỦA BẠN ===
+            model  = 'ch_prop_casino_slot_06a',
+            coords = vector4(489.94, -1530.31, 29.27, 316.2),
             heading = 45.0,
-            anchorOffset = vector3(0.0, -0.25, 1.0),       -- điểm đứng trước máy
+            anchorOffset = vector3(0.0, -0.25, 1.0),
             label = 'Đổi Cash ⇄ Chip',
-            prompt = '[G] Mở máy đổi chip',               -- dùng G để tránh đụng E của menu khác
-            radius = 1.75,
-            maxVisibleDist = 3.0,
-            requireLos = false
+            prompt = 'Mở máy đổi chip',
+            radius = 1.75
         }
     }
 }
 
 -- ============== STATE ==============
 local spawnedMachines = {}   -- [entity] = true
-local anchors = {}           -- [anchorId] = true (để fallback nếu bản tom_interaction bắn event)
 local machineList = {}       -- { {ent=entity, cfg=cfg}, ... } dùng cho check khoảng cách khi nhấn G
 local isOpen = false
 
 local function dbg(...)
     if not DEBUG then return end
-    local msg = "[exchange] " .. table.concat({...}, " ")
-    print(msg)
+    print("[exchange]", ...)
 end
 
 -- ============== HELPERS ==============
@@ -54,14 +49,14 @@ local function OpenExchange()
     isOpen = true
     dbg("OpenExchange()")
     SetNuiFocus(true, true)
-    SendNUIMessage({ action = 'show' }) -- JS: bật .card display:block
+    SendNUIMessage({ action = 'show' })
 end
 
 local function CloseExchange()
     if not isOpen then return end
     isOpen = false
     dbg("CloseExchange()")
-    SendNUIMessage({ action = 'hide' }) -- JS: tắt .card display:none
+    SendNUIMessage({ action = 'hide' })
     SetNuiFocus(false, false)
 end
 
@@ -71,7 +66,6 @@ RegisterNUICallback('close', function(_, cb)
     if cb then cb('ok') end
 end)
 
--- Cho phép nhấn ESC để đóng
 CreateThread(function()
     while true do
         if isOpen and IsControlJustPressed(0, 200) then -- ESC
@@ -81,7 +75,7 @@ CreateThread(function()
     end
 end)
 
--- ============== SPAWN MACHINE + ANCHOR ==============
+-- ============== SPAWN MACHINE + TARGET ==============
 local function spawnMachine(cfg)
     local hash = loadModel(cfg.model)
     if not hash then return nil end
@@ -95,7 +89,6 @@ local function spawnMachine(cfg)
         return nil
     end
 
-    SetEntityHeading(obj, 136.2)
     SetEntityInvincible(obj, true)
     SetEntityCanBeDamaged(obj, false)
     FreezeEntityPosition(obj, true)
@@ -103,88 +96,56 @@ local function spawnMachine(cfg)
     SetModelAsNoLongerNeeded(hash)
 
     spawnedMachines[obj] = true
-    machineList[#machineList+1] = { ent = obj, cfg = cfg }  -- lưu để check phím G
+    machineList[#machineList+1] = { ent = obj, cfg = cfg }
+
     dbg("Spawned machine entity:", obj)
 
-    -- Tạo E Anchor (prompt hiển thị, onPress có thể bị resource phím E khác chặn)
-    local anchorId
-    local ok, result = pcall(function()
-        return exports.tom_interaction:AddEAnchor({
-            entity = obj,
-            offset = cfg.anchorOffset or vector3(0.0, 0.5, 1.0),
-            label  = cfg.label or 'Đổi Cash ⇄ Chip',
-            radius = cfg.radius or 1.75,
-            maxVisibleDist = cfg.maxVisibleDist or 12.0,
-            requireLos = (cfg.requireLos ~= false),
-            prompt = cfg.prompt or '[G] Mở máy đổi chip',
-            hideKey = true,
-            key = "G",
-            callback = function()
-                -- Có thể KHÔNG chạy nếu phím E bị resource khác bắt trước.
-                dbg("onPress fired -> OpenExchange()")
-                OpenExchange()
-            end
-        })
-    end)
+    -- === OX_TARGET DOT + ZONE ===
+    local idBase = ("exchange_%d"):format(obj)
 
-    if ok then
-        anchorId = result
-        dbg("AddEAnchor ok, id:", tostring(anchorId))
-    else
-        dbg("AddEAnchor error (có thể bản tom_interaction không có onPress). Sẽ fallback event.")
-    end
+    -- Dot hiển thị
+    exports.ox_target:AddIndicatorDot(idBase, GetEntityCoords(obj) + (cfg.anchorOffset or vector3(0.0, 0.0, 1.0)), {
+        distance = 3.0,
+        zOffset  = 0.55,
+    })
 
-    if anchorId ~= nil then
-        anchors[anchorId] = true
-    end
+    -- Zone để eye bám
+    exports.ox_target:addSphereZone({
+        coords      = GetEntityCoords(obj),
+        radius      = cfg.radius or 1.75,
+        debug       = false,
+        drawSprite  = false,
+        showRadius  = false,
+        zOffset     = 0.55,
+        options     = {
+            {
+                name     = idBase .. ":open",
+                icon     = "fa-solid fa-coins",
+                label    = cfg.label or 'Đổi Cash ⇄ Chip',
+                distance = 2.5,
+                onSelect = function()
+                    dbg("onSelect -> OpenExchange()")
+                    OpenExchange()
+                end
+            }
+        }
+    })
 
     return obj
 end
 
--- Fallback: một số bản tom_interaction bắn event khi nhấn E
-AddEventHandler('tom_interaction:ePressed', function(anchorId)
-    if anchors[anchorId] then
-        dbg("ePressed for anchorId", tostring(anchorId), "-> OpenExchange()")
-        OpenExchange()
-    end
-end)
-
--- ============== NHẤN PHÍM G ĐỂ MỞ UI (tránh đụng E của resource khác) ==============
-CreateThread(function()
-    local KEY_G = 47 -- INPUT_DETONATE
-    while true do
-        if IsControlJustPressed(0, KEY_G) then
-            local p = PlayerPedId()
-            local pcoords = GetEntityCoords(p)
-            for _, m in ipairs(machineList) do
-                if DoesEntityExist(m.ent) then
-                    local d = #(pcoords - GetEntityCoords(m.ent))
-                    local r = (m.cfg.radius or 1.75) + 0.25
-                    if d <= r then
-                        dbg("G pressed near machine -> OpenExchange()")
-                        OpenExchange()
-                        break
-                    end
-                end
-            end
-        end
-        Wait(0)
-    end
-end)
-
 -- ============== BLIP: Hi-Man Bar LS ==============
 CreateThread(function()
-    local blip = AddBlipForCoord(489.94, -1530.31, 29.27) -- toạ độ quán bar, thay bằng toạ độ bạn muốn
-    SetBlipSprite(blip, 93)          -- Icon quán bar
+    local blip = AddBlipForCoord(489.94, -1530.31, 29.27)
+    SetBlipSprite(blip, 93)
     SetBlipDisplay(blip, 4)
-    SetBlipScale(blip, 0.7)          -- Kích thước
-    SetBlipColour(blip, 48)          -- Màu tím hồng
-    SetBlipAsShortRange(blip, true)  -- Chỉ hiện khi ở gần
+    SetBlipScale(blip, 0.7)
+    SetBlipColour(blip, 48)
+    SetBlipAsShortRange(blip, true)
     BeginTextCommandSetBlipName("STRING")
     AddTextComponentString("Hi-Man Bar LS")
     EndTextCommandSetBlipName(blip)
 end)
-
 
 -- ============== LIFE CYCLE ==============
 CreateThread(function()
@@ -203,16 +164,12 @@ AddEventHandler('onResourceStop', function(res)
     end
 end)
 
--- THAY TOÀN BỘ callback này
+-- Callback exchange
 RegisterNUICallback('exchange', function(data, cb)
-    -- Không dùng lib.callback.await để tránh lỗi lib nil
     TriggerServerEvent('tom_exchange:serverExchangeEvent', data)
     cb({ ok = true, message = 'Đã gửi yêu cầu quy đổi...' })
 end)
 
--- Giữ nguyên (hoặc thêm) event nhận kết quả từ server để hiện notify vào NUI
 RegisterNetEvent('tom_exchange:result', function(res)
     SendNUIMessage({ action = 'notify', payload = res })
 end)
-
-

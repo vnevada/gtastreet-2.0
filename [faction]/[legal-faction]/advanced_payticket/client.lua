@@ -24,41 +24,73 @@ local function OpenTicketCheck()
     CheckTicket('citizen')  -- giữ nguyên logic cũ
 end
 
--- Tạo anchor E với prompt
+-- ========== TICKET CHECK using ox_target (IndicatorDot + SphereZone) ==========
+
+-- yêu cầu: biến `coords` đã là vector3(x,y,z)
+local coords = vector3(450.18, -975.92, 30.66)
+
+local ticketPair = { dotId = nil, zoneId = nil }
+
+local function cleanupTicketPair()
+    if ticketPair.dotId then
+        pcall(function() exports.ox_target:RemoveIndicatorDot(ticketPair.dotId) end)
+        ticketPair.dotId = nil
+    end
+    if ticketPair.zoneId then
+        pcall(function() exports.ox_target:removeZone(ticketPair.zoneId) end)
+        ticketPair.zoneId = nil
+    end
+end
+
+local function makeStableId(prefix, v3)
+    return (("%s_%.2f_%.2f_%.2f"):format(prefix, v3.x, v3.y, v3.z)):gsub("%-","_")
+end
+
 CreateThread(function()
-    Wait(500) -- đợi hệ thống sẵn sàng
+    Wait(500) -- đợi ox_target/exports sẵn sàng
 
-    -- Gỡ anchor cũ nếu có
-    if ticketAnchorId then
-        exports['tom_interaction']:RemoveEAnchor(ticketAnchorId)
-        ticketAnchorId = nil
-    end
+    -- Gỡ cũ (nếu có)
+    cleanupTicketPair()
 
-    -- Thêm anchor
-    ticketAnchorId = exports['tom_interaction']:AddEAnchorAtCoords(
-        coords,
-        "E",  -- ký hiệu trên nút
-        {
-            offset         = vector3(0.0, 0.0, 0.5),  -- E nổi 0.5m
-            radius         = 2.0,                     -- khoảng cách bấm
-            maxVisibleDist = 15.0,                    -- khoảng cách thấy E
-            requireLos     = false,                    -- cần nhìn thấy
-            prompt         = "Bấm E để kiểm tra Ticket", -- ✅ prompt
-            callback       = function()
-                OpenTicketCheck()
-            end
+    -- ID ổn định theo toạ độ
+    local idBase = makeStableId("ticket_check", coords)
+
+    -- 1) DOT hiển thị
+    pcall(function() exports.ox_target:RemoveIndicatorDot(idBase) end)
+    exports.ox_target:AddIndicatorDot(idBase, coords, {
+        distance = 3.0,   -- tầm eye nhìn thấy dot
+        zOffset  = 0.55,  -- nâng chấm lên 0.55m
+    })
+    ticketPair.dotId = idBase
+
+    -- 2) ZONE target để eye “đá” và hiện option
+    ticketPair.zoneId = exports.ox_target:addSphereZone({
+        coords      = coords,
+        radius      = 2.2,     -- vùng bắt target
+        debug       = false,
+        drawSprite  = false,    -- dot đã có ở trên
+        showRadius  = false,
+        zOffset     = 0.55,
+        options     = {
+            {
+                name     = idBase .. ":open",
+                icon     = "fa-solid fa-ticket",
+                label    = "Bấm để kiểm tra Ticket",
+                distance = 2.8,  -- tầm để option hiện khi eye bám
+                onSelect = function()
+                    OpenTicketCheck()
+                end
+            }
         }
-    )
+    })
 end)
 
--- Xoá anchor khi resource stop
-AddEventHandler('onResourceStop', function(res)
+-- Xoá khi resource stop
+AddEventHandler("onResourceStop", function(res)
     if res ~= GetCurrentResourceName() then return end
-    if ticketAnchorId then
-        exports['tom_interaction']:RemoveEAnchor(ticketAnchorId)
-        ticketAnchorId = nil
-    end
+    cleanupTicketPair()
 end)
+
 
 
 function formatInt(amount)

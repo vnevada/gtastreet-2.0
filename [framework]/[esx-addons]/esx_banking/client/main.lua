@@ -6,6 +6,84 @@ local activeBlips, bankPoints, atmPoints, markerPoints = {}, {}, {}, {}
 local playerLoaded, uiActive, inMenu = false, false, false
 local bankAnchorId = nil
 
+-- ===== ATM via props (ox_target localEntity + IndicatorDot) =====
+local ATM_MODELS = {
+    `prop_atm_01`, `prop_atm_02`, `prop_atm_03`, `prop_fleeca_atm`,
+}
+
+local function _isAtmModel(hash)
+    for i = 1, #ATM_MODELS do
+        if hash == ATM_MODELS[i] then return true end
+    end
+    return false
+end
+
+local _atmTargets = {}  -- [ent] = { dotId="...", added=true }
+
+local function _addAtmTarget(ent)
+    if _atmTargets[ent] or not DoesEntityExist(ent) then return end
+
+    -- 1) Target gắn trực tiếp vào entity
+    exports.ox_target:addLocalEntity(ent, {
+        {
+            name     = ("atm:%d:open"):format(ent),
+            icon     = "fa-solid fa-building-columns",
+            label    = "Truy cập ATM",
+            distance = 2.2,
+            onSelect = function()
+                if BANK and BANK.HandleUi then
+                    BANK:HandleUi(true, true) -- atm = true
+                end
+            end
+        }
+    })
+
+    -- 2) IndicatorDot đặt phía trước máy cho dễ thấy
+    local pos = GetEntityCoords(ent)
+    local fwd = GetEntityForwardVector(ent)
+    local dotPos = vec3(pos.x + fwd.x * 0.45, pos.y + fwd.y * 0.45, pos.z + 0.90)
+    local dotId  = ("atm_dot_%d"):format(ent)
+    exports.ox_target:RemoveIndicatorDot(dotId)
+    exports.ox_target:AddIndicatorDot(dotId, dotPos, { distance = 3.0, zOffset = 0.0 })
+
+    _atmTargets[ent] = { dotId = dotId, added = true }
+end
+
+local function _removeAtmTarget(ent)
+    local rec = _atmTargets[ent]
+    if not rec then return end
+    if rec.dotId then pcall(function() exports.ox_target:RemoveIndicatorDot(rec.dotId) end) end
+    pcall(function() exports.ox_target:removeLocalEntity(ent) end)
+    _atmTargets[ent] = nil
+end
+
+-- quét pool và sync target ATM
+local function _syncAtmTargets()
+    local pool = GetGamePool('CObject')
+    local seen = {}
+
+    for i = 1, #pool do
+        local ent = pool[i]
+        if DoesEntityExist(ent) and _isAtmModel(GetEntityModel(ent)) then
+            seen[ent] = true
+            if not _atmTargets[ent] then _addAtmTarget(ent) end
+        end
+    end
+
+    for ent, _ in pairs(_atmTargets) do
+        if (not DoesEntityExist(ent)) or (not seen[ent]) or (not _isAtmModel(GetEntityModel(ent))) then
+            _removeAtmTarget(ent)
+        end
+    end
+end
+
+-- dọn ATM khi resource dừng
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    for ent, _ in pairs(_atmTargets) do _removeAtmTarget(ent) end
+end)
+
+
 --Functions
     -- General data collecting thread
     function BANK:Thread()
@@ -17,18 +95,19 @@ local bankAnchorId = nil
 
         CreateThread(function ()
             while playerLoaded do
+                -- Nên lấy ped trước rồi mới lấy coord
+                data.ped   = PlayerPedId()
                 data.coord = GetEntityCoords(data.ped)
-                data.ped = PlayerPedId()
-                bankPoints, atmPoints, markerPoints = {}, {}, {}
+
+                -- ATM dùng props: bỏ atmPoints
+                bankPoints, markerPoints = {}, {}
 
                 if (IsPedOnFoot(data.ped) and not ESX.PlayerData.dead) and not inMenu then
-                    for i = 1, #Config.AtmModels do
-                        local atm = GetClosestObjectOfType(data.coord.x, data.coord.y, data.coord.z, 0.7, Config.AtmModels[i], false, false, false)
-                        if atm ~= 0 then
-                            atmPoints[#atmPoints+1] = GetEntityCoords(atm)
-                        end
-                    end
+                    -- ===== ATM: theo props (entity) =====
+                    -- Gắn ox_target cho tất cả cây ATM gần bạn (đã định nghĩa _syncAtmTargets() ở phần helpers)
+                    _syncAtmTargets()
 
+                    -- ===== BANK COUNTER: theo toạ độ như cũ =====
                     for i = 1, #Config.Banks do
                         local bankDistance = #(data.coord - Config.Banks[i].Position.xyz)
                         if bankDistance <= 0.7 then
@@ -40,15 +119,18 @@ local bankAnchorId = nil
                     end
                 end
 
+                -- Bank counter: dùng TextUi (ox_target dot+zone) như bạn đã chuyển
                 if next(bankPoints) and not uiActive then
-                    self:TextUi(true)
+                    self:TextUi(true)                    -- mở UI nhắc tương tác cho quầy
                 end
 
-                if next(atmPoints) and not uiActive then
-                    self:TextUi(true, true)
-                end
+                -- KHÔNG gọi TextUi cho ATM nữa (ATM mở trực tiếp từ addLocalEntity)
+                -- if next(atmPoints) and not uiActive then
+                --     self:TextUi(true, true)
+                -- end
 
-                if not next(bankPoints) and not next(atmPoints) and uiActive then
+                -- Khi rời quầy thì tắt TextUi
+                if not next(bankPoints) and uiActive then
                     self:TextUi(false)
                 end
 
@@ -73,55 +155,55 @@ local bankAnchorId = nil
     end
 
     -- Handle text ui / Keypress
-    function BANK:TextUi(state, atm)
+    function BANK:TextUi(state)
         uiActive = state
 
-        -- Tắt UI/interaction -> gỡ anchor nếu có
+        -- Tắt UI/interaction -> gỡ dot/zone nếu có
         if not state then
             if bankAnchorId then
-                exports['tom_interaction']:RemoveEAnchor(bankAnchorId)
+                exports.ox_target:removeZone(bankAnchorId)
                 bankAnchorId = nil
             end
             return
         end
 
-        -- Xác định toạ độ nơi đang đứng gần (Bank vs ATM)
+        -- Xác định toạ độ quầy ngân hàng gần nhất
         local pos = nil
-        if atm then
-            -- đang gần ATM (atmPoints được Thread cập nhật sẵn)
-            if atmPoints and atmPoints[1] then pos = atmPoints[1] end
-        else
-            -- đang gần quầy ngân hàng
-            if bankPoints and bankPoints[1] then pos = bankPoints[1] end
+        if bankPoints and bankPoints[1] then
+            pos = bankPoints[1]
         end
         if not pos then return end
 
-        -- Gỡ anchor cũ để tránh trùng
+        -- Gỡ zone cũ để tránh trùng
         if bankAnchorId then
-            exports['tom_interaction']:RemoveEAnchor(bankAnchorId)
+            exports.ox_target:removeZone(bankAnchorId)
             bankAnchorId = nil
         end
 
-        -- Prompt hiển thị cạnh nút E
-        local promptText = atm and "Bấm E để truy cập ATM" or "Bấm E để truy cập ngân hàng"
+        -- Prompt hiển thị
+        local promptText = "Truy cập ngân hàng"
 
-        -- Tạo anchor tại toạ độ (không dùng entity để tránh bị kính che LOS)
-        bankAnchorId = exports['tom_interaction']:AddEAnchorAtCoords(
-            pos,
-            "E",
-            {
-                offset         = vector3(0.0, 0.0, 0.9), -- E nổi lên ~1m
-                radius         = 2.0,                    -- khoảng cách bấm
-                maxVisibleDist = 15.0,                   -- khoảng cách nhìn thấy
-                requireLos     = false,                  -- tắt LOS để không bị kính chặn
-                prompt         = promptText,             -- ✅ prompt bạn muốn
-                callback       = function()
-                    -- Mở UI như cũ, sau đó tắt anchor
-                    self:HandleUi(true, atm)
-                    self:TextUi(false)
-                end
+        -- Tạo zone ở quầy
+        bankAnchorId = exports.ox_target:addSphereZone({
+            coords      = pos,
+            radius      = 2.0,
+            debug       = false,
+            drawSprite  = false,
+            showRadius  = false,
+            zOffset     = 0.9,
+            options     = {
+                {
+                    name     = "bank:open",
+                    icon     = "fa-solid fa-building-columns",
+                    label    = promptText,
+                    distance = 2.5,
+                    onSelect = function()
+                        self:HandleUi(true, false) -- false = không phải ATM
+                        self:TextUi(false)
+                    end
+                }
             }
-        )
+        })
     end
 
 

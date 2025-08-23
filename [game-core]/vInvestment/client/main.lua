@@ -3,17 +3,41 @@ local vlib = exports.core_function
 local Blips = {}
 
 Citizen.CreateThread(function()
-    -- Dùng hệ thống E-anchor của tom_interaction
-    if Config.Interaction == 'tom_interaction' then
-        if GetResourceState('tom_interaction'):find("start") then
-            for i, v in pairs(Config.InvestData) do
-                local iCoords = vector3(v.Coords.x, v.Coords.y, v.Coords.z)
-                exports['tom_interaction']:AddEAnchorAtCoords(iCoords, "E", {
-                    offset         = vector3(0.0, 0.0, 0.6), -- cao E lên chút cho đẹp
-                    radius         = 2.0,                     -- bán kính để nhấn E
-                    maxVisibleDist = 12.0,                    -- khoảng cách thấy E
-                    prompt         = v.Name and ("Nhấn [E] để đầu tư - " .. v.Name) or "Nhấn [E] để đầu tư",
-                    callback       = function()
+    -- helper tạo ID ổn định theo toạ độ
+    local function makeId(prefix, v)
+        local x, y, z = v.Coords.x, v.Coords.y, v.Coords.z
+        return (("%s_%.2f_%.2f_%.2f"):format(prefix, x, y, z)):gsub("%-","_")
+    end
+
+    -- ====== OX_TARGET: tạo dot + zone cho từng điểm đầu tư ======
+    for _, v in pairs(Config.InvestData) do
+        local iCoords = vector3(v.Coords.x, v.Coords.y, v.Coords.z)
+        local baseId  = makeId("invest", v)          -- ví dụ: invest_123.45_-456.78_12.34 -> invest_123.45__456.78_12.34
+        local dotId   = baseId .. ":dot"
+        local optName = baseId .. ":open"
+
+        -- Dot hiển thị
+        exports.ox_target:RemoveIndicatorDot(dotId)
+        exports.ox_target:AddIndicatorDot(dotId, iCoords, {
+            distance = 3.0,
+            zOffset  = 0.6,
+        })
+
+        -- Zone để eye bám và mở menu
+        exports.ox_target:addSphereZone({
+            coords      = iCoords,
+            radius      = 2.0,
+            debug       = false,
+            drawSprite  = false,
+            showRadius  = false,
+            zOffset     = 0.6,
+            options     = {
+                {
+                    name     = optName,
+                    icon     = "fa-solid fa-chart-line",
+                    label    = v.Name and ("Đầu tư - " .. v.Name) or "Đầu tư",
+                    distance = 2.5,
+                    onSelect = function()
                         if Config.Permission then
                             if exports.core_function:GetPlayerAdmin() < 5 then
                                 return exports.core_function:noAccess(5)
@@ -21,50 +45,27 @@ Citizen.CreateThread(function()
                         end
                         InvestmentMenu()
                     end
-                })
-            end
-        else
-            Until.Function.Debug('[WARNING] Không thể tìm thấy resource tom_interaction...', true)
-        end
-
-    -- Giữ chế độ 3dtext như cũ (không đụng chạm)
-    elseif Config.Interaction == '3dtext' then
-        while true do
-            local Sleep = 10000
-            local pCoords = GetEntityCoords(PlayerPedId())
-
-            for i, v in pairs(Config.InvestData) do
-                local iCoords = vector3(v.Coords.x, v.Coords.y, v.Coords.z)
-                local distance = #(iCoords - pCoords)
-                if distance < 30 then
-                    if distance < 5 then
-                        Client.Function.Draw3DText(v.Name, iCoords)
-                        if IsControlPressed(0, 38) then
-                            InvestmentMenu()
-                        end
-                        Sleep = 3
-                    end
-                    Sleep = 1000
-                end
-            end
-            Citizen.Wait(Sleep or 1000)
-        end
+                }
+            }
+        })
     end
 
-    -- Blips giữ nguyên
-    for i, v in pairs(Config.InvestData) do
-        Blips[i] = AddBlipForCoord(vector3(v.Coords.x, v.Coords.y, v.Coords.z))
-        SetBlipSprite(Blips[i], v.Blips.Icon)
-        SetBlipDisplay(Blips[i], 4)
-        SetBlipScale(Blips[i], 0.8)
-        SetBlipColour(Blips[i], v.Blips.Color)
-        SetBlipAsShortRange(Blips[i], true)
+    -- ====== Blips giữ nguyên ======
+    for _, v in pairs(Config.InvestData) do
+        local b = AddBlipForCoord(vector3(v.Coords.x, v.Coords.y, v.Coords.z))
+        SetBlipSprite(b, v.Blips.Icon)
+        SetBlipDisplay(b, 4)
+        SetBlipScale(b, 0.8)
+        SetBlipColour(b, v.Blips.Color)
+        SetBlipAsShortRange(b, true)
         BeginTextCommandSetBlipName("STRING")
-        AddTextComponentString('<font face="Roboto">' .. 'Đầu Tư' .. '</font>')
-        EndTextCommandSetBlipName(Blips[i])
+        AddTextComponentString('<font face="Roboto">Đầu Tư</font>')
+        EndTextCommandSetBlipName(b)
+        Blips[#Blips+1] = b
     end
-
 end)
+
+
 
 
 Citizen.CreateThread(function()

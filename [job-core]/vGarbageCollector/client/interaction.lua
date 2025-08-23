@@ -10,67 +10,73 @@ local garbageAnchorIds = {}
 local CurrentJobOptions = nil
 local CurrentEntity     = nil
 
+-- ===== OX_TARGET phiên bản gọn: dot + options trực tiếp =====
+
+-- Lưu dot theo entity để gỡ khi refresh
+local garbageTargets = {}   -- [entity] = { dotId = "..." }
+
 local function RemoveGarbageInteraction(entity)
-    local id = garbageAnchorIds[entity]
-    if id then
-        exports['tom_interaction']:RemoveEAnchor(id)
-        garbageAnchorIds[entity] = nil
+    local rec = garbageTargets[entity]
+    if rec then
+        if rec.dotId then
+            pcall(function() exports.ox_target:RemoveIndicatorDot(rec.dotId) end)
+        end
+        pcall(function() exports.ox_target:removeLocalEntity(entity) end)
+        garbageTargets[entity] = nil
+    else
+        -- vẫn gỡ localEntity nếu trước đó add mà chưa lưu (phòng hờ)
+        pcall(function() exports.ox_target:removeLocalEntity(entity) end)
     end
 end
 
--- ===== Mở UI tom_interaction với danh sách options động =====
-local function OpenJobUI(entity)
-    local opts = GetOptionInteract(entity) or {}
-    CurrentJobOptions = opts
-    CurrentEntity     = entity
+-- (ĐÃ BỎ) OpenJobUI + optionPicked vì ox_target đã hiển thị options trực tiếp
 
+-- ===== Gắn tương tác vào entity bằng ox_target =====
+JobInteraction = function(entity)
+    if not DoesEntityExist(entity) then return end
+
+    -- refresh trước khi gắn lại
+    RemoveGarbageInteraction(entity)
+
+    -- Lấy danh sách option động từ logic của bạn
+    local opts = GetOptionInteract(entity) or {}
     if #opts == 0 then
         vlib:Notify(playerId, 4000, 'info', 'Không có tuỳ chọn', 'Hiện không có hành động nào khả dụng.')
         return
     end
 
-    -- Map sang dữ liệu đơn giản cho NUI của tom_interaction
-    local ui = {}
-    for _, v in ipairs(opts) do
-        ui[#ui+1] = {
-            label = v.label,        -- bắt buộc
-            icon  = v.icon,         -- ví dụ 'fa-solid fa-truck'
-            hint  = v.key,          -- ví dụ 'E' / 'Q'
+    -- Map sang options của ox_target
+    local options = {}
+    for idx, v in ipairs(opts) do
+        options[#options+1] = {
+            name     = ('garbage:%s:%s'):format(tostring(v.name or ('opt'..idx)), tostring(entity)),
+            icon     = v.icon or 'fa-solid fa-truck',
+            label    = v.label or 'Tuỳ chọn',
+            distance = v.distance or 2.2,
+            -- canInteract = v.canInteract, -- nếu bạn có
+            onSelect = function()
+                if type(v.onSelect) == 'function' then
+                    v.onSelect()
+                end
+            end
         }
     end
 
-    -- Gọi export bên tom_interaction để mở menu UI của bạn
-    exports['tom_interaction']:OpenMenuOptions(ui)
-end
+    -- 1) addLocalEntity -> hiện list options khi eye bám vào entity
+    exports.ox_target:addLocalEntity(entity, options)
 
--- Người chơi click 1 item trong UI của tom_interaction -> chạy đúng onSelect()
-AddEventHandler("tom_interaction:optionPicked", function(index)
-    if not CurrentJobOptions or not CurrentJobOptions[index] then return end
-    local fn = CurrentJobOptions[index].onSelect
-    if type(fn) == "function" then
-        fn()
-    end
-end)
-
--- ===== Dùng E–anchor bám entity (không còn is_interaction) =====
-JobInteraction = function(entity)
-    if not DoesEntityExist(entity) then return end
-
-    -- Gỡ anchor cũ nếu có (tránh nhân đôi)
-    RemoveGarbageInteraction(entity)
-
-    -- Tạo anchor bám entity: E sẽ hiện cố định trên đầu NPC/prop
-    garbageAnchorIds[entity] = exports['tom_interaction']:AddEAnchorAtEntity(entity, "Job Menu", {
-        offset         = vector3(0.0, 0.0, 0.9),  -- E nổi lên 1m trên đầu
-        radius         = 2.0,                     -- khoảng cách bấm E
-        maxVisibleDist = 5.0,                    -- xa hơn 12m thì ẩn E
-        requireLos     = false,                    -- cần nhìn thấy (không bị che)
-        prompt         = "Bấm E để mở menu",
-        callback       = function()
-            OpenJobUI(entity)                    -- mở UI của bạn với options động
-        end
+    -- 2) IndicatorDot: chấm nổi phía trên entity cho dễ thấy
+    local pos   = GetEntityCoords(entity)
+    local dotId = ('garbage_dot_%s'):format(tostring(entity))
+    exports.ox_target:RemoveIndicatorDot(dotId)
+    exports.ox_target:AddIndicatorDot(dotId, vec3(pos.x, pos.y, pos.z + 0.9), {
+        distance = 3.0,
+        zOffset  = 0.0, -- đã cộng z lên 0.9 ở trên
     })
+
+    garbageTargets[entity] = { dotId = dotId }
 end
+
 
 -- =====================================================================
 -- Giữ nguyên toàn bộ logic build options như bản gốc, chỉ đổi 'source' -> playerId

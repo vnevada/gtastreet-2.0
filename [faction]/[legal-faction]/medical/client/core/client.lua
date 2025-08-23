@@ -411,64 +411,91 @@ Citizen.CreateThread(function()
     end
 end)
 
--- ====== Hospital interaction via tom_interaction ======
-local HospitalAnchors = {}
+-- ====== Hospital interaction via ox_target (IndicatorDot + SphereZone) ======
+local HospitalTargets = {}  -- [i] = { dotId=..., zoneId=... }
 
-local function createHospitalAnchors()
-    -- Xoá cũ (nếu có) trước khi tạo mới
-    for _, id in pairs(HospitalAnchors) do
-        exports['tom_interaction']:RemoveEAnchor(id)
+local function cleanupHospitalTargets()
+    for i, pair in pairs(HospitalTargets) do
+        if pair then
+            if pair.dotId  then pcall(function() exports.ox_target:RemoveIndicatorDot(pair.dotId) end) end
+            if pair.zoneId then pcall(function() exports.ox_target:removeZone(pair.zoneId) end) end
+            HospitalTargets[i] = nil
+        end
     end
-    HospitalAnchors = {}
+end
 
-    if not GetResourceState('tom_interaction'):find("start") then
-        print("^1[Hospital]^7 tom_interaction chưa chạy.")
+local function makeStableId(prefix, v3)
+    return (("%s_%.2f_%.2f_%.2f"):format(prefix, v3.x, v3.y, v3.z)):gsub("%-","_")
+end
+
+local function createHospitalTargets()
+    cleanupHospitalTargets()
+
+    if not HospitalPoint then
+        print("^1[Hospital]^7 HospitalPoint chưa được định nghĩa.")
         return
     end
 
     for i, data in pairs(HospitalPoint) do
         local coords = data.coords -- vector3
-        local id = exports['tom_interaction']:AddEAnchorAtCoords(coords, "E", {
-            offset         = vector3(0.0, 0.0, 0.95),          -- nâng E lên chút cho dễ thấy
-            radius         = 2.0,                              -- bán kính bấm E
-            maxVisibleDist = 12.0,                             -- khoảng cách nhìn thấy E
-            requireLos     = false,                             -- cần line-of-sight
-            prompt         = "[Hospital] Nhấn [E] để chăm sóc đặc biệt", -- chữ dưới nút E (UI của bạn)
-            callback       = function()
-                -- Chặn khi đang chết
-                if LocalPlayer.state.isDead then return end
+        local idBase = makeStableId("hospital", coords)
 
-                local price = (PlayerHospital and PlayerHospital.price) or 0
-                local alert = lib.alertDialog({
-                    header   = 'Bạn có muốn chăm sóc đặc biệt?',
-                    content  = ('Nhân vật của bạn sẽ được chăm sóc đặc biệt và điều trị.\n\n' ..
-                                'Thao tác này thay thế bác sĩ điều trị và sẽ tốn phí cao hơn.\n\n' ..
-                                'Chi phí: $%s\nMức độ phục hồi: Full Health'):format(tostring(price)),
-                    centered = true,
-                    cancel   = true,
-                    labels   = { confirm = 'Đồng ý', cancel = 'Hủy bỏ' }
-                })
-                if alert == 'confirm' then
-                    SetPlayerToHospital(data.id)
-                end
-            end
+        -- DOT hiển thị
+        pcall(function() exports.ox_target:RemoveIndicatorDot(idBase) end)
+        exports.ox_target:AddIndicatorDot(idBase, coords, {
+            distance = 3.0,
+            zOffset  = 0.95, -- nâng dot cao hơn một chút
         })
 
-        HospitalAnchors[i] = id
+        -- ZONE target
+        local zoneId = exports.ox_target:addSphereZone({
+            coords      = coords,
+            radius      = 2.0,
+            debug       = false,
+            drawSprite  = false,
+            showRadius  = false,
+            zOffset     = 0.95,
+            options     = {
+                {
+                    name     = idBase .. ":care",
+                    icon     = "fa-solid fa-hospital",
+                    label    = "[Hospital] Chăm sóc đặc biệt",
+                    distance = 2.5,
+                    onSelect = function()
+                        -- Chặn khi đang chết
+                        if LocalPlayer.state.isDead then return end
+
+                        local price = (PlayerHospital and PlayerHospital.price) or 0
+                        local alert = lib.alertDialog({
+                            header   = 'Bạn có muốn chăm sóc đặc biệt?',
+                            content  = ('Nhân vật của bạn sẽ được chăm sóc đặc biệt và điều trị.\n\n' ..
+                                        'Thao tác này thay thế bác sĩ điều trị và sẽ tốn phí cao hơn.\n\n' ..
+                                        'Chi phí: $%s\nMức độ phục hồi: Full Health'):format(tostring(price)),
+                            centered = true,
+                            cancel   = true,
+                            labels   = { confirm = 'Đồng ý', cancel = 'Hủy bỏ' }
+                        })
+                        if alert == 'confirm' then
+                            SetPlayerToHospital(data.id)
+                        end
+                    end
+                }
+            }
+        })
+
+        HospitalTargets[i] = { dotId = idBase, zoneId = zoneId }
     end
 end
 
--- Tạo anchors khi resource sẵn sàng
+-- Tạo targets khi resource sẵn sàng
 CreateThread(function()
-    -- tuỳ bạn có cần chờ framework init hay không
     Wait(500)
-    createHospitalAnchors()
+    createHospitalTargets()
 end)
 
--- (Tuỳ chọn) Nếu muốn dọn anchors khi resource stop
+-- Dọn khi resource stop
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
-    for _, id in pairs(HospitalAnchors) do
-        exports['tom_interaction']:RemoveEAnchor(id)
-    end
+    cleanupHospitalTargets()
 end)
+

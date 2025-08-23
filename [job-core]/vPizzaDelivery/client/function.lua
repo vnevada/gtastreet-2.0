@@ -68,49 +68,66 @@ Draw3DText = function(text, coords)
 end
 
 
--- Lưu anchor theo entity để còn remove được khi cần
-local PizzaAnchors = {}
+-- Lưu target theo entity để remove khi cần
+local PizzaTargets = {}   -- [entity] = { dotId = "string" }
 
 JobInteraction = function(entity)
-    if Config.Interaction ~= 'tom_interaction' then return end
     if not entity or not DoesEntityExist(entity) then return end
-    if not GetResourceState('tom_interaction'):find("start") then
-        print("^1[JobInteraction]^7 tom_interaction chưa chạy.")
-        return
-    end
 
-    -- Nếu đã có anchor cũ cho entity này thì xoá trước
-    if PizzaAnchors[entity] then
-        exports['tom_interaction']:RemoveEAnchor(PizzaAnchors[entity])
-        PizzaAnchors[entity] = nil
-    end
+    -- Gỡ cũ nếu có (tránh nhân đôi)
+    RemoveJobInteraction(entity)
 
-    -- Tạo E-anchor bám theo entity (NPC)
-    local id = exports['tom_interaction']:AddEAnchorAtEntity(entity, "E", {
-        offset         = vector3(0.0, 0.0, 1.0),   -- đẩy E lên đầu NPC
-        radius         = 2.0,                       -- bán kính bấm E
-        maxVisibleDist = 10.0,                      -- khoảng cách nhìn thấy E
-        requireLos     = false,                      -- có line-of-sight mới hiện
-        prompt         = "Pizza Delivery Menu",     -- chữ dưới nút E (tuỳ UI của bạn)
-        hideKey        = false,
-        key            = "E",
-        callback       = function()
-            -- Mở menu khi bấm E
-            ShowMainMenu()
-        end
+    -- 1) Gắn option trực tiếp lên entity
+    exports.ox_target:addLocalEntity(entity, {
+        {
+            name     = ('pizza:%s:menu'):format(tostring(entity)),
+            icon     = 'fa-solid fa-pizza-slice',
+            label    = 'Pizza Delivery Menu',
+            distance = 2.2,
+            onSelect = function()
+                ShowMainMenu()
+            end
+        }
     })
 
-    PizzaAnchors[entity] = id
+    -- 2) Hiển thị dot phía trên đầu NPC để eye dễ bám
+    local pos   = GetEntityCoords(entity)
+    local dotId = ('pizza_dot_%s'):format(tostring(entity))
+    -- xoá trước nếu trùng id
+    exports.ox_target:RemoveIndicatorDot(dotId)
+    exports.ox_target:AddIndicatorDot(dotId, vec3(pos.x, pos.y, pos.z + 1.0), {
+        distance = 3.0,
+        zOffset  = 0.0, -- đã cộng Z ở trên
+    })
+
+    PizzaTargets[entity] = { dotId = dotId }
 end
 
--- (Tuỳ chọn) Hàm dọn anchor khi entity bị xoá/không còn dùng
+-- Dọn target cho entity
 RemoveJobInteraction = function(entity)
-    local id = PizzaAnchors[entity]
-    if id then
-        exports['tom_interaction']:RemoveEAnchor(id)
-        PizzaAnchors[entity] = nil
+    local rec = PizzaTargets[entity]
+    if rec then
+        if rec.dotId then
+            pcall(function() exports.ox_target:RemoveIndicatorDot(rec.dotId) end)
+        end
+        PizzaTargets[entity] = nil
     end
+    -- luôn thử removeLocalEntity để chắc chắn dọn option cũ
+    pcall(function() exports.ox_target:removeLocalEntity(entity) end)
 end
+
+-- (khuyến nghị) dọn khi resource stop
+AddEventHandler('onResourceStop', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    for ent, rec in pairs(PizzaTargets) do
+        if rec and rec.dotId then
+            pcall(function() exports.ox_target:RemoveIndicatorDot(rec.dotId) end)
+        end
+        pcall(function() exports.ox_target:removeLocalEntity(ent) end)
+        PizzaTargets[ent] = nil
+    end
+end)
+
 
 
 AddEventHandler('JobInteract:client:Confirm', function(data)
