@@ -12,6 +12,14 @@ AddEventHandler("tom_clothes:openLuxuryShop", function(gender)
     openSellClothesUI(gender, true) -- ✅ phải truyền `true` ở đây
 end)
 
+-- MỞ SHOP THƯỜNG (nam/nữ)
+RegisterNetEvent("tom_clothes:openShop")
+AddEventHandler("tom_clothes:openShop", function(gender)
+    -- gender: "male" hoặc "female"
+    openSellClothesUI(gender or "male", false)  -- false = shop thường
+end)
+
+
 
 
 RegisterNetEvent('tom_clothes:useClothes', function(slot, item)

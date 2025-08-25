@@ -1,5 +1,20 @@
 Config = {}
 
+Config.DefaultBuyPrices = {
+  jacket = 300,
+  pants  = 200,
+  shoes  = 180,
+  hat    = 120,
+  gloves = 120,
+  earring = 150,
+  bag = 250,
+  chain = 400,
+  watch = 500,
+  glasses = 220,
+  bracelet = 180,
+  mask = 160
+}
+
 Config.ClothesSellPrices = {
     jacket = {
         [1] = 150,

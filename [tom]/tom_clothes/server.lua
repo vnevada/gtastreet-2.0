@@ -199,12 +199,17 @@ ESX.RegisterServerCallback('tom_clothes:getRandomClothes', function(source, cb, 
                 for id, entry in pairs(config) do
                     if entry[gender] and entry[gender][1] then
                         local item = entry[gender][1]
+                        local price = 250
+                        local price = (Config.DefaultBuyPrices and Config.DefaultBuyPrices[clothType]) or 250
+                        if Config and Config.ClothesSellPrices and Config.ClothesSellPrices[clothType] then
+                            price = Config.ClothesSellPrices[clothType][id] or price
+                        end
                         table.insert(items, {
                             id = id,
                             name = clothType,
                             label = info.label .. " ID " .. id,
                             description = Config.Descriptions[clothType] and Config.Descriptions[clothType][id] or ("Mẫu #" .. id),
-                            price = math.random(250, 500),
+                            price = price,
                             image = string.format("https://gtastreet.com/images/%s_%s_%d_%d.png?v=4", gender, clothType, id, item.texture or 0),
                             drawable = item.drawable,
                             texture = item.texture or 0,

@@ -278,8 +278,8 @@ Config.PawnShop = {
         Currency = {--Currency that is used to pay/purchase things at the dealers pawnshop
             account = 'cash',-- Supported types: black_money, bank, cash
             accountItem = {
-                enabled = false,--Is currency to pay/purchase an item?
-                itemName = 'markedbills'--The currency item that is used to pay/purchase things in the pawnshop
+                enabled = true,--Is currency to pay/purchase an item?
+                itemName = 'cash'--The currency item that is used to pay/purchase things in the pawnshop
             }
         },
 

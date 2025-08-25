@@ -1,0 +1,147 @@
+.profile_container{
+    display: flex;
+    justify-content: flex-end;
+    height: 100%;
+    width: 1095px;
+    position: absolute;
+    right: 0;
+    
+    .profile{
+        position: relative;
+        width: 100%;
+        height: 90%;
+        padding: 0 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+
+        .top{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 20px;
+            background-color: var(--mainColor);
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+
+            .avatar{
+                width: 200px;
+
+                img{
+                    width: 100%;
+                }
+            }
+
+            .names{
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: 100%;
+                gap: 10px;
+
+                .tag{
+                    display: flex;
+                    flex-direction: column;
+                    min-width: 390px;
+                    .texter{
+                        color: var(--thirdColor);
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        .line{
+                            flex-grow: 1;
+                            height: 3px;
+                            background-color: var(--thirdColor);
+                        }
+                    }
+                    .name{
+                        color: white;
+                        font-size: .8rem;
+                        width: 100%;
+                        background-color: var(--secondColor);
+                        padding: 5px;
+                    }
+                }
+            }
+
+
+            .undername{
+                color: white;
+                opacity: .5;
+            }
+        }
+
+        .btns{
+            display: flex;
+            justify-content: flex-end;
+            gap: 5px;            
+            width: 100%;
+            margin-bottom: -20px;
+
+            .btn{
+                background-color: var(--fourthColor);
+                margin: 0;
+            }
+        }
+
+        .profile_data{
+            width: 100%;
+            flex-grow: 1;
+            background-color: var(--mainColor);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+            height: 100%;
+            overflow-y: auto;
+
+            .data{
+                background-color: var(--thirdColor);
+                padding: 10px;
+                display: flex;
+                gap: 20px;
+                align-items: center;
+                border-radius: 5px;
+                min-width: 310px;
+                transition: opacity 0.3s;
+                cursor: pointer;
+                height: fit-content;
+                &:hover{
+                    opacity: .5;
+                }
+                .left{
+                    position: relative;
+                    background-color: var(--mainColor);
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    .picture{
+                        width: 100%;
+                        height: 100%;
+                        img{
+                            width: 100%;
+                        }
+                    }
+                }
+
+                .right{
+                    display: flex;
+                    flex-direction: column;
+                    color: white;
+                    .spawn_name{
+                        font-size: .8rem;
+                        opacity: .8;
+                    }
+                }
+            }
+
+        }
+    }
+}

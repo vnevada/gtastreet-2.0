@@ -47,8 +47,8 @@ Framework = {
     end,
     Money = {
         Give = function(player, amount, account)
-            if account ~= "cash" and account ~= "bank" and account ~= "black_money" then
-                return error("Wrong money account: cash, bank, or black_money required.", 3)
+            if account ~= "cash" and account ~= "bank" and account ~= "dirty_money" then
+                return error("Wrong money account: cash, bank, or dirty_money required.", 3)
             end
 
             local xPlayer = Ox.GetPlayer(player)  
@@ -66,8 +66,8 @@ Framework = {
             return true 
         end,
         Get = function(player, account)
-            if account ~= "cash" and account ~= "bank" and account ~= "black_money" then
-                return error("Wrong money account: cash, bank, or black_money required.", 3)
+            if account ~= "cash" and account ~= "bank" and account ~= "dirty_money" then
+                return error("Wrong money account: cash, bank, or dirty_money required.", 3)
             end
 
             local xPlayer = Ox.GetPlayer(player)  
@@ -78,8 +78,8 @@ Framework = {
             return accounts[account] 
         end,
         Remove = function(player, amount, account)
-            if account ~= "cash" and account ~= "bank" and account ~= "black_money" then
-                return error("Wrong money account: cash, bank, or black_money required.", 3)
+            if account ~= "cash" and account ~= "bank" and account ~= "dirty_money" then
+                return error("Wrong money account: cash, bank, or dirty_money required.", 3)
             end
 
             local xPlayer = Ox.GetPlayer(player)  

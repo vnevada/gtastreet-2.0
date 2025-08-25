@@ -146,6 +146,24 @@ RegisterNUICallback('closeLarge', function()
     ShowLarg = false
 end)
 
+-- Chuẩn hoá mọi kiểu coords (table/vec3/vec4) -> vector3
+local function toVec3(c)
+    local t = type(c)
+    if t == 'vector3' then
+        return c
+    elseif t == 'vector4' then
+        return vector3(c.x, c.y, c.z)
+    elseif t == 'table' then
+        local x = c.x or c[1] or 0.0
+        local y = c.y or c[2] or 0.0
+        local z = c.z or c[3] or 0.0
+        return vector3(x, y, z)
+    end
+    -- fallback: trả về vị trí người chơi để tránh crash
+    return GetEntityCoords(PlayerPedId())
+end
+
+
 -----------------------------------
 ------------ Threads --------------
 -----------------------------------
@@ -154,7 +172,8 @@ CreateThread(function()
     while true do
         if Show and Numcall ~= 0 then
             local ply = GetEntityCoords(PlayerPedId())
-            local dist = #(ply - Calls[Numcall]['coords'])
+            local target = toVec3(Calls[Numcall]['coords'])
+            local dist = #(ply - target)
 
             if Config.Measurement then
                 SendNUIMessage({
