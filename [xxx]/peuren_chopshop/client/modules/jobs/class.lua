@@ -1,3 +1,14 @@
+
+local function streetNameAt(pos)
+    local s1, s2 = GetStreetNameAtCoord(pos.x, pos.y, pos.z)
+    local n1 = GetStreetNameFromHashKey(s1)
+    local n2 = (s2 and s2 ~= 0) and GetStreetNameFromHashKey(s2) or nil
+    if n2 and n2 ~= "" then
+        return (("%s & %s"):format(n1, n2))
+    end
+    return n1
+end
+
 Jobs = {
     Data = {},
 
@@ -27,33 +38,79 @@ Jobs = {
         Radar.Start(data.client.keyPos)
     end,
 
-    ---Handles functions that happen after a player has succesfully boosted the key signal
+
     HackedKeys = function()
         local veh = NetworkGetEntityFromNetworkId(Jobs.Data.client.vehicle.netId)
-        if not DoesEntityExist(veh) then return end 
+        if not DoesEntityExist(veh) then return end
 
         local plate = GetVehicleNumberPlateText(veh)
         if not plate then return end
+        plate = plate:gsub('%s+', '')  -- bỏ khoảng trắng
 
-        plate = plate:gsub('%s+', '')
-
+        -- Trao chìa khoá sau khi hack
         TriggerServerEvent('VehicleControl:server:GiveKeyAfterHack', plate)
-
-        lib.VehicleKeys.Give(veh, plate) 
+        lib.VehicleKeys.Give(veh, plate)
         lib.Fuel.SetFuel(veh, plate, 100.0)
         SetVehicleDoorsLocked(veh, 0)
         FreezeEntityPosition(veh, false)
+
+        -- Chuyển blip từ điểm lấy key sang điểm dropoff
         Utils.RemoveBlip('chop_vehicle')
         Utils.CreateBlip('chop_location', Jobs.Data.client.dropOff.pos)
+
+        -- Spawn guard & tạo nhiệm vụ dropoff
         Utils.SpawnGuardAnimal(Jobs.Data.location.guard, Jobs.Data.location.vehicle.pos)
         TriggerServerEvent('peuren_chopshop:CreateDropOff', Jobs.Data)
 
+        -- ===== Dispatch =====
         if not Config.Dispatch.enabled then return end
-        Config.Dispatch.pos = Jobs.Data.location.vehicle.pos
-        Config.Dispatch.police_jobs = Config.Jobs.policeJobs
-        lib.Dispatch(Config.Dispatch)
-        lib.Notify(lib.Locale("police_called"), nil, "info")
+
+        -- Lấy vị trí chiếc xe vừa hack (dùng table {x,y,z} để op-dispatch accept/Enter set waypoint)
+        local p = Jobs.Data.location.vehicle.pos
+        local posTbl = { x = p.x or p[1], y = p.y or p[2], z = p.z or p[3] }
+
+        -- Phát hiện op-dispatch
+        local hasOp =
+            GetResourceState('op-dispatch') == 'started' or
+            GetResourceState('op_dispatch') == 'started' or
+            GetResourceState('Opto_dispatch') == 'started'
+
+        -- Lấy tên xe hiển thị đẹp
+        local modelHash = GetEntityModel(veh)
+        local modelName = GetDisplayNameFromVehicleModel(modelHash)
+        local niceName  = GetLabelText(modelName)
+        if not niceName or niceName == "NULL" or niceName == "" then
+            niceName = modelName
+        end
+
+        local id        = GetPlayerServerId(PlayerId())
+        local colorTag  = Config.Dispatch.color or 1
+        local policeJobs = (Config.Jobs and (Config.Jobs.policeJobs or Config.Jobs)) or { 'police' }
+
+        if hasOp then
+            -- (tuỳ hệ thống của bạn có dùng cooldown client của op-dispatch hay không)
+            TriggerEvent('Opto_dispatch:Client:Cooldown')
+
+            -- Gửi đúng event Vehicle Robbery của op-dispatch
+            for _, job in pairs(policeJobs) do
+                TriggerServerEvent('Opto_dispatch:Server:SendVehRob', job, posTbl, niceName, plate, colorTag, id)
+            end
+
+            if lib and lib.Notify then
+                lib.Notify(lib.Locale and lib.Locale("police_called") or "Đã thông báo cho cảnh sát.", nil, "info")
+            end
+        else
+            -- Fallback: dùng lib.Dispatch như cũ
+            Config.Dispatch.pos         = vector3(posTbl.x, posTbl.y, posTbl.z)
+            Config.Dispatch.police_jobs = policeJobs
+            lib.Dispatch(Config.Dispatch)
+
+            if lib and lib.Notify then
+                lib.Notify(lib.Locale("police_called"), nil, "info")
+            end
+        end
     end,
+
 
     Remove = function(data)
         if not data then return end

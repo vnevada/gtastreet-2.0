@@ -20,7 +20,7 @@ shared_scripts {
 
 client_scripts {
 	'client/main.lua',
-	'client/indicators_patch.lua',
+	-- 'client/indicators_patch.lua',
 	'client/indicators_registry.lua',
 	'client/indicators_draw.lua',
 	'client/test_dot.lua',

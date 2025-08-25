@@ -152,10 +152,10 @@ RegisterNUICallback("close", function(_, cb)
 end)
 
 RegisterNUICallback("submitForm", function(data, cb)
-    if not exports.vTutorial:CheckPlayerTask('kd3') then
-        exports.vTutorial:SetPlayerTask('kd3', true)
-        TriggerEvent('vTutorial:client:StartTutorial')
-    end
+    -- if not exports.vTutorial:CheckPlayerTask('kd3') then
+    --     exports.vTutorial:SetPlayerTask('kd3', true)
+    --     TriggerEvent('vTutorial:client:StartTutorial')
+    -- end
     TriggerServerEvent("tom_id:saveIdCard", data)
     cb("ok")
 end)

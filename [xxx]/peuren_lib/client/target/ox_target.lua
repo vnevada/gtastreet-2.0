@@ -41,7 +41,7 @@ Target = {
             if DoesEntityExist(ent) then
             local id  = ('ent:%d'):format(ent)
             local pos = GetEntityCoords(ent)
-            exports.ox_target:AddIndicatorDot(id, pos, { distance = distance or 4.0, zOffset = 0.55 })
+            -- exports.ox_target:AddIndicatorDot(id, pos, { distance = distance or 4.0, zOffset = 0.55 })
             end
         end
 

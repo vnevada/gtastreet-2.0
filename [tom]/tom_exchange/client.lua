@@ -9,7 +9,7 @@ local Config = {
         {
             model  = 'ch_prop_casino_slot_06a',
             coords = vector4(489.94, -1530.31, 29.27, 316.2),
-            heading = 45.0,
+            heading = 90.0,
             anchorOffset = vector3(0.0, -0.25, 1.0),
             label = 'Đổi Cash ⇄ Chip',
             prompt = 'Mở máy đổi chip',

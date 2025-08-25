@@ -1,21 +1,23 @@
 fx_version 'cerulean'
 game 'gta5'
-lua54 'yes'
 
-author 'Nevera Development'
-description '[FREE] Loading Screen'
-version '1.2'
 
-loadscreen_manual_shutdown "yes"
+author 'v.k1ta'
+description 'GTA:S Loading Screen'
+
 loadscreen 'html/index.html'
-loadscreen_cursor "yes"
-
-client_script "client.lua"
+loadscreen_cursor 'yes'
+loadscreen_manual_shutdown 'yes'
 
 files {
-    'html/index.html',
-    'html/config.js',
-    'html/assets/js/**',
-    'html/assets/css/**',
-    'html/assets/img/**'
+  'html/index.html',
+  'html/style.css',
+  'html/script.js',
+  -- Thêm đúng các file media hiện có:
+  'media/*.mp3',
+  'media/*.MP3',
+  -- Ảnh:
+  'images/*.png',
+  'images/*.jpg',
+  'images/*.jpeg',
 }

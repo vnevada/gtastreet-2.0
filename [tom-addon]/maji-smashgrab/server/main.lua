@@ -1,3 +1,5 @@
+local ESX = exports["es_extended"]:getSharedObject()
+
 local function GetFactionCount(factionCategory)
     local count = 0
     for _, id in pairs(GetPlayers()) do

@@ -405,7 +405,7 @@ function SpawnItemModel(vehicle, modelType, seat)
             vehiclesWithItems[vehicleId].itemWorld = vector3(pw.x, pw.y, pw.z)
 
             -- Lưu để cleanup về sau
-            table.insert(spawnedModels[vehicleId], prop)
+            table.insert(spawnedModels[vehicleId], { type = "prop", entity = prop })
         else
             table.insert(spawnedModels[vehicleId], "placeholder_" .. modelType)
         end
@@ -485,7 +485,7 @@ function CreateStaticProp(modelName, x, y, z, heading, vehicleId, modelType)
             SetEntityCanBeDamaged(prop, false)
             SetEntityHeading(prop, heading + math.random(-15, 15))
             
-            table.insert(spawnedModels[vehicleId], prop)
+            table.insert(spawnedModels[vehicleId], { type = "prop", entity = prop })
         else
             print("^1[SmashGrab Error]^0 Failed to create prop object")
             table.insert(spawnedModels[vehicleId], "placeholder_" .. modelType)
@@ -910,21 +910,36 @@ function RemoveVehicleTarget(vehicle, vehicleId)
             end
 
             -- 3) Prop / entity sinh ra
-            if entry.entity and DoesEntityExist(entry.entity) then
-                DeleteEntity(entry.entity)
+            if entry.type == "prop" and entry.entity and DoesEntityExist(entry.entity) then
+                if IsEntityAnObject(entry.entity) then
+                    DeleteEntity(entry.entity)
+                else
+                    -- Dự phòng: dùng DeleteObject cho object; tuyệt đối không xoá vehicle/ped
+                    DeleteObject(entry.entity)
+                end
             end
+
 
         elseif t == "number" then
             -- entity handle hoặc zoneId
             if DoesEntityExist(entry) then
-                DeleteEntity(entry)
+                -- Chỉ xoá nếu là object (prop). BỎ QUA nếu là vehicle/ped
+                if IsEntityAnObject(entry) then
+                    DeleteEntity(entry)
+                else
+                    -- không xoá vehicle/ped
+                end
+                -- thử gỡ dot gắn với entity handle (nếu bạn có tạo theo dạng 'ent:<handle>')
                 if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
-                    exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(entry))
+                    pcall(function() exports.ox_target:RemoveIndicatorDot(('ent:%d'):format(entry)) end)
                 end
             else
-                if GetResourceState('ox_target') == 'started' then
-                    pcall(function() exports.ox_target:removeZone(entry) end)
-                end
+                -- Có thể đây là zoneId (số) -> removeZone
+                pcall(function()
+                    if GetResourceState('ox_target') == 'started' then
+                        exports.ox_target:removeZone(entry)
+                    end
+                end)
             end
 
         elseif t == "string" then
