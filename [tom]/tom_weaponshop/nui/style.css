@@ -25,7 +25,7 @@ body {
 
 body {
     margin: 0;
-    background: transparent;
+    background: transparent !important;
     color: var(--text);
     font: 14px/1.4 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     overflow: hidden;
@@ -34,30 +34,49 @@ body {
 /* Layout */
 .wrap {
     position: fixed;
-    /* nổi lên trên game */
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 1200px;
-    /* chỉnh theo ý (ví dụ 1100–1250) */
-    height: 650px;
-    /* chỉnh theo ý (ví dụ 580–700) */
+    height: 730px;
     max-width: calc(100vw - 80px);
-    /* an toàn trên màn nhỏ */
     max-height: calc(100vh - 80px);
+
     display: grid;
     grid-template-columns: 1fr 360px;
     gap: 24px;
     padding: 24px;
-    border-radius: 20px;
-    background: rgba(13, 15, 22, .85);
-    /* nền hộp */
+    border-radius: 15px;
+
+    /* Kính mờ (fake): tăng độ đục chút thay cho blur */
+    background: rgba(13, 15, 22, 0.92);
     border: 1px solid var(--border);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
-    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 60px rgba(2, 2, 2, 0.6);
+
+    /* BỎ các dòng blur không được hỗ trợ */
+    /* backdrop-filter: blur(8px); */
+    /* -webkit-backdrop-filter: blur(8px); */
+
+    /* Tạo viền trong để có cảm giác chiều sâu */
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+        0 20px 60px rgba(2, 2, 2, 0.6);
+
     overflow: hidden;
-    /* không tràn ra ngoài hộp */
 }
+
+.wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* hạt rất nhẹ */
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 2px 2px;
+    opacity: .15;
+}
+
 
 /* Che nền xung quanh để giống hình 2 */
 body::before {
@@ -71,8 +90,9 @@ body::before {
 
 
 .glass {
-    backdrop-filter: blur(8px);
-    background: var(--panel);
+    /* backdrop-filter: blur(8px);  <-- bỏ */
+    /* -webkit-backdrop-filter: blur(8px); <-- bỏ */
+    background: rgba(13, 15, 22, 0.88);
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
 }
@@ -98,7 +118,8 @@ body::before {
 .tabs {
     display: flex;
     gap: 18px;
-    flex-wrap: wrap
+    flex-wrap: wrap;
+    margin-left: 40px;
 }
 
 .tab {
@@ -123,7 +144,7 @@ body::before {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -14px;
+    bottom: -10px;
     height: 3px;
     border-radius: 3px;
     background: var(--accent);
@@ -146,11 +167,15 @@ body::before {
     /* mượt trên trackpad/mobile */
     overscroll-behavior: contain;
     /* không kéo tràn ra ngoài container */
+    padding-right: 0;
+    /* thêm dòng này */
+    margin-right: -10px;
+    border-radius: 20px;
 }
 
 /* (tuỳ chọn) style scrollbar cho đẹp */
 .grid::-webkit-scrollbar {
-    width: 10px;
+    width: 4px;
 }
 
 .grid::-webkit-scrollbar-thumb {
@@ -164,8 +189,9 @@ body::before {
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 cột */
+    gap: 20px;
     min-height: 0;
 }
 
@@ -174,15 +200,15 @@ body::before {
     border-radius: 16px;
     background: linear-gradient(180deg, var(--card), var(--card-2));
     border: 1px solid var(--border);
-    padding: 16px 16px 12px;
+    padding: 14px 14px 10px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    box-shadow: var(--shadow)
+    box-shadow: var(--shadow);
 }
 
 .gunbox {
-    height: 120px;
+    height: 100px;
     background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .02));
     border-radius: 12px;
     display: grid;
@@ -220,7 +246,7 @@ body::before {
     height: 2px;
     background: #1d2330;
     border-radius: 2px;
-    margin: 6px 0
+    margin: 0px 0px;
 }
 
 .actions {
@@ -334,13 +360,23 @@ body::before {
     border-radius: var(--radius);
 }
 
+/* FIX: header của giỏ hàng kẻ line full width */
 .cart-head {
     padding: 18px 18px 14px;
+    /* giữ nguyên */
     border-bottom: 1px solid var(--border);
     font-weight: 900;
     letter-spacing: .4px;
-    font-size: 14px
+    font-size: 14px;
+
+    /* bỏ margin-left gây hở line */
+    margin-left: 0;
+    /* <-- thêm dòng này hoặc xóa hẳn dòng cũ */
+
+    /* nếu muốn chữ lùi vào như subhead thì dùng padding, không dùng margin */
+    /* padding-left: 18px; */
 }
+
 
 .cart-subhead {
     display: grid;
@@ -354,11 +390,13 @@ body::before {
 
 .cart-list {
     flex: 1;
-    overflow: auto;
+    max-height: calc(6 * 60px);
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .cart-list::-webkit-scrollbar {
-    width: 10px
+    width: 4px
 }
 
 .cart-list::-webkit-scrollbar-thumb {
@@ -420,6 +458,7 @@ body::before {
 }
 
 .totals {
+    margin-top: 20px;
     padding: 16px 18px;
     border-top: 1px solid var(--border);
     display: grid;
@@ -607,4 +646,27 @@ body {
     display: block;
     pointer-events: none;
     /* Không chặn tooltip hay click */
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-row .title {
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.title-row .stock {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.price-inline {
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 2px;
 }

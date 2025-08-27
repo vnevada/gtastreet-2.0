@@ -514,9 +514,12 @@
       row.innerHTML = `
       <td>${type}</td><td>${name}</td><td>${formatDate(date)}</td>
       <td><span class="status-tag ${cls}">${status}</span></td>
-      <td><button class="btn btn-primary btn-sm" onclick="showSubmissionDetail(${
-        start + i
-      })"><i class="fa-solid fa-eye"></i> Xem</button></td>
+      <td>
+        <button class="btn btn-primary btn-sm"
+                onclick="showSubmissionDetailById(${item.id})">
+          <i class="fa-solid fa-eye"></i> Xem
+        </button>
+      </td>
       <td>
   <button class="btn btn-success btn-sm" onclick="approveSubmission(${
     item.id
@@ -716,6 +719,52 @@
       $("#driverAvatarPreview").src = item.details.avatar;
       $('#driverLicenseForm button[type="submit"]').style.display = "none";
     }
+    disableEditing();
+  };
+
+  window.showSubmissionDetailById = (id) => {
+    const item = realSubmissions.find((sub) => sub.id === id);
+    if (!item) {
+      showPopupMessage("Không tìm thấy đơn này.");
+      return;
+    }
+
+    hide($("#policePanelView"));
+
+    if (item.type === "ID Card") {
+      fromPolicePanel = true;
+      show($("#idCardView"));
+      show(idCardForm);
+      hide(documentSelectionView);
+      hide(carouselSection);
+      updateTitle("Xem chi tiết đơn đăng ký");
+
+      $("#lastName").value = item.name.split(" ")[0] || "";
+      $("#firstName").value = item.name.split(" ")[1] || "";
+      $("#phoneNumber").value = item.details.phoneNumber || "";
+      $("#gender").value = item.details.gender;
+      $("#dob").value = toDateOnlyString(item.details.dob);
+      $("#address").value = item.details.address;
+      $("#features").value = item.details.features;
+      $("#avatarPreview").src = item.details.avatar || "avatar_placeholder.png";
+      hide(submitBtn);
+    } else {
+      fromPolicePanelDL = true;
+      hide($("#idCardView"));
+      show(driverLicenseForm);
+      updateTitle("Xem chi tiết đơn đăng ký");
+
+      $("#driverLastName").value = item.name.split(" ")[0] || "";
+      $("#driverFirstName").value = item.name.split(" ")[1] || "";
+      $("#driverphoneNumber").value = item.details.phoneNumber || "";
+      $("#driverGender").value = item.details.gender;
+      $("#driverDob").value = toDateOnlyString(item.details.dob);
+      $("#driverAddress").value = item.details.address;
+      $("#driverAvatarPreview").src =
+        item.details.avatar || "avatar_placeholder.png";
+      $('#driverLicenseForm button[type="submit"]').style.display = "none";
+    }
+
     disableEditing();
   };
 

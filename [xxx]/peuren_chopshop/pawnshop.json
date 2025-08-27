@@ -1,34 +1,34 @@
 {
     "basic": {
         "boot": {
-            "price": 900,
+            "item": "boot",
             "sales": [],
-            "item": "boot"
-        },
-        "wheel": {
-            "price": 1650,
-            "sales": [],
-            "item": "wheel"
-        },
-        "bonnet": {
-            "price": 1150,
-            "sales": [],
-            "item": "bonnet"
-        },
-        "engine": {
-            "price": 2400,
-            "sales": [],
-            "item": "engine"
+            "price": 900
         },
         "door": {
-            "price": 1900,
+            "item": "door",
             "sales": [
                 {
                     "amount": 1,
                     "timeStamp": 1756140244
                 }
             ],
-            "item": "door"
+            "price": 1900
+        },
+        "wheel": {
+            "item": "wheel",
+            "sales": [],
+            "price": 1650
+        },
+        "bonnet": {
+            "item": "bonnet",
+            "sales": [],
+            "price": 1150
+        },
+        "engine": {
+            "item": "engine",
+            "sales": [],
+            "price": 2400
         }
     }
 }

@@ -1,91 +1,73 @@
-/* ====== Sample Data ====== */
-const PRODUCTS = [
-  {
-    id: 1,
-    name: "Glock 17",
-    price: 10000,
-    caliber: "9mm",
-    category: "Pistols",
-    image: "images/glock17.png",
-    stats: { accuracy: 62, firerate: 72, range: 38 },
-  },
-  {
-    id: 2,
-    name: "Glock 18C",
-    price: 12000,
-    caliber: "9mm",
-    category: "Pistols",
-    image: "images/glock18c.png",
-    stats: { accuracy: 55, firerate: 86, range: 35 },
-  },
-  {
-    id: 3,
-    name: "Colt 1911",
-    price: 11000,
-    caliber: ".45 ACP",
-    category: "Pistols",
-    stats: { accuracy: 68, firerate: 60, range: 45 },
-  },
-  {
-    id: 4,
-    name: "Desert Eagle",
-    price: 16000,
-    caliber: ".50 AE",
-    category: "Pistols",
-    stats: { accuracy: 70, firerate: 48, range: 55 },
-  },
-  {
-    id: 5,
-    name: "MP5",
-    price: 24000,
-    caliber: "9mm",
-    category: "Smgs",
-    stats: { accuracy: 60, firerate: 88, range: 55 },
-  },
-  {
-    id: 6,
-    name: "Uzi",
-    price: 15000,
-    caliber: "9mm",
-    category: "Smgs",
-    stats: { accuracy: 50, firerate: 90, range: 40 },
-  },
-];
+// app.js — tom_weaponshop (clean & optimized)
 
+/* ====== Env flags ====== */
+const isNui = typeof GetParentResourceName === "function";
+
+/* ====== Anti-double-submit for checkout ====== */
+let isPaying = false;
+
+/* ====== State ====== */
+let PRODUCTS = [];
 const state = { filter: "All", cart: new Map() };
 
+/* ====== Utilities ====== */
 const el = (sel) => document.querySelector(sel);
 const cardsEl = el("#cards");
 const cartList = el("#cartList");
-
 const fmt = (n) => n.toLocaleString("de-DE") + "$"; // 10.000$
 
-function createGunSVG() {
-  // Simple inline SVG silhouette (keeps UI self-contained)
-  return `<svg viewBox="0 0 300 120" width="220" height="90" fill="currentColor" style="opacity:.9">
-    <path d="M10 60 h190 l15 -20 h60 v30 h-35 l-8 10 h-30 l-6 -7 h-30 v7 h-70 v-12 h-20 v12 h-34 z"/>
-  </svg>`;
+/* ====== NUI fetch helper (safe when dev in browser) ====== */
+async function nuiFetch(name, data = {}) {
+  if (!isNui) {
+    console.warn("[weaponshop] Not in FiveM (dev mode), skip NUI:", name);
+    return null; // tránh "Failed to fetch" khi mở index.html local
+  }
+  const res = await fetch(`https://${GetParentResourceName()}/${name}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
 }
 
-function statBar(w) {
-  return `<div class="bar"><span style="width:${Math.max(
-    0,
-    Math.min(100, w)
-  )}%"></span></div>`;
+/* ====== Data load ====== */
+async function loadProducts() {
+  try {
+    console.log("[weaponshop] loadProducts start, isNui =", isNui);
+    const rows = (await nuiFetch("getProducts", {})) || [];
+    PRODUCTS = rows.map((r) => ({
+      id: r.id,
+      name: r.name,
+      price: r.price,
+      caliber: r.caliber,
+      category: r.category,
+      image: r.image || "",
+      stock: Number(r.stock ?? 0),
+      stats:
+        typeof r.stats === "string"
+          ? JSON.parse(r.stats)
+          : r.stats || { accuracy: 0, firerate: 0, range: 0 },
+    }));
+  } catch (e) {
+    console.error("loadProducts error:", e);
+    PRODUCTS = [];
+  }
 }
 
+/* ====== UI renderers ====== */
 function cardTemplate(p) {
   return `<div class="card" data-id="${p.id}">
     <div class="gunbox">
-      <div class="info-chip">
-      </div>
+      <div class="info-chip"></div>
       <img src="${p.image}" alt="${p.name}" class="gun-img" />
     </div>
 
     <div class="title-row">
       <div class="title">${p.name}</div>
-      <div class="price-inline">${fmt(p.price)}</div>
+      <div class="stock">Stock: ${p.stock ?? 0}</div>
     </div>
+    <div class="price-inline">${fmt(p.price)}</div>
 
     <div class="separator"></div>
     <div class="meta">Loại đạn: ${p.caliber}</div>
@@ -115,23 +97,29 @@ function renderCart() {
         <span>${item.qty}</span>
         <button title="Tăng" data-inc="${item.id}">⟩</button>
       </div>
-      <div class="trash" title="Xóa" data-del="${item.id}">🗑️</div>
+      <div class="trash" title="Xóa" data-del="${item.id}">
+        <i class="fas fa-trash"></i>
+      </div>
     </div>`);
   }
-  cartList.innerHTML =
-    rows.join("") ||
-    `<div style="padding:18px; color:var(--muted)">Giỏ hàng trống.</div>`;
+  cartList.innerHTML = rows.join("");
   const vat = Math.round(subtotal * 0.1);
   el("#subtotal").textContent = fmt(subtotal);
   el("#vat").textContent = fmt(vat);
   el("#total").textContent = fmt(subtotal + vat);
 }
 
-// ===== Tooltip: THÔNG SỐ chạy theo chuột =====
+/* ====== Tooltip for stats ====== */
 const tooltip = document.createElement("div");
 tooltip.className = "stats-pop tooltip";
 document.body.appendChild(tooltip);
 
+function statBar(w) {
+  return `<div class="bar"><span style="width:${Math.max(
+    0,
+    Math.min(100, w)
+  )}%"></span></div>`;
+}
 function statsHTML(p) {
   return `
     <div class="h">THÔNG SỐ</div>
@@ -142,14 +130,10 @@ function statsHTML(p) {
     <div class="stat"><div>Range</div>${statBar(p.stats.range)}</div>
   `;
 }
-
 function positionTooltip(clientX, clientY) {
-  // đặt ngay dưới chân con trỏ, và clamp trong phạm vi .wrap
   const wrap = document.querySelector(".wrap").getBoundingClientRect();
   tooltip.style.left = clientX + 12 + "px";
   tooltip.style.top = clientY + 14 + "px";
-
-  // Clamp để không tràn ra ngoài container
   const r = tooltip.getBoundingClientRect();
   let x = r.left,
     y = r.top;
@@ -160,31 +144,25 @@ function positionTooltip(clientX, clientY) {
   tooltip.style.left = x + "px";
   tooltip.style.top = y + "px";
 }
-
-// Lắng nghe di chuột trong lưới cards
 cardsEl.addEventListener("mousemove", (e) => {
-  const box = e.target.closest(".gunbox"); // chỉ hiện khi di trên vùng hình
+  const box = e.target.closest(".gunbox");
   const card = e.target.closest(".card");
   if (!box || !card) {
     tooltip.style.display = "none";
     return;
   }
-
   const id = Number(card.dataset.id);
   const p = PRODUCTS.find((x) => x.id === id);
   if (!p) return;
-
-  // render nội dung và đặt vị trí theo chuột
   tooltip.innerHTML = statsHTML(p);
   tooltip.style.display = "block";
   positionTooltip(e.clientX, e.clientY);
 });
-
-// Ẩn khi rời khỏi khu vực card/grid
 cardsEl.addEventListener("mouseleave", () => {
   tooltip.style.display = "none";
 });
 
+/* ====== Cart ops ====== */
 function addToCart(id) {
   const p = PRODUCTS.find((x) => x.id == id);
   if (!p) return;
@@ -199,34 +177,35 @@ function addToCart(id) {
   renderCart();
 }
 
-// ====== Events ======
+/* ====== DOM events ====== */
 document.addEventListener("click", (e) => {
   const add = e.target.closest("[data-add]");
   if (add) {
     addToCart(add.getAttribute("data-add"));
     return;
   }
+
   const inc = e.target.closest("[data-inc]");
   if (inc) {
-    const id = +inc.getAttribute("data-inc");
-    const it = state.cart.get(id);
+    const it = state.cart.get(+inc.getAttribute("data-inc"));
     if (it) {
       it.qty++;
       renderCart();
     }
     return;
   }
+
   const dec = e.target.closest("[data-dec]");
   if (dec) {
-    const id = +dec.getAttribute("data-dec");
-    const it = state.cart.get(id);
+    const it = state.cart.get(+dec.getAttribute("data-dec"));
     if (it) {
       it.qty--;
-      if (it.qty <= 0) state.cart.delete(id);
+      if (it.qty <= 0) state.cart.delete(it.id);
       renderCart();
     }
     return;
   }
+
   const del = e.target.closest("[data-del]");
   if (del) {
     state.cart.delete(+del.getAttribute("data-del"));
@@ -246,15 +225,105 @@ document.querySelector("#tabs").addEventListener("click", (e) => {
   renderCards();
 });
 
-document.querySelector("#payCash").addEventListener("click", () => {
-  const total = document.querySelector("#total").textContent;
-  alert("Thanh toán tiền mặt: " + total);
-});
-document.querySelector("#payCard").addEventListener("click", () => {
-  const total = document.querySelector("#total").textContent;
-  alert("Thanh toán thẻ: " + total);
+/* ====== Checkout payload ====== */
+function buildCartPayload() {
+  const items = [];
+  let subtotal = 0;
+  for (const it of state.cart.values()) {
+    items.push({ id: it.id, qty: it.qty });
+    subtotal += it.price * it.qty;
+  }
+  const vat = Math.round(subtotal * 0.1);
+  const total = subtotal + vat;
+  return { items, subtotal, vat, total };
+}
+
+/* ====== Checkout (single source of truth, anti-spam) ====== */
+async function checkout(method) {
+  if (!isNui) return;
+  if (isPaying) return; // chặn double submit
+  isPaying = true;
+
+  try {
+    const payload = buildCartPayload();
+    const res = await fetch(`https://${GetParentResourceName()}/checkout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ method, ...payload }),
+    });
+    await res.json().catch(() => ({})); // NUI cb trả ok ngay để tránh timeout
+  } finally {
+    // mở lại trong handler 'checkoutResult' để chắc chắn flow đã xong
+  }
+}
+
+/* ====== Hook buttons to checkout ====== */
+el("#payCash").onclick = () => checkout("cash");
+el("#payCard").onclick = () => checkout("bank");
+
+/* ====== Init ====== */
+(async () => {
+  await loadProducts();
+  renderCards();
+  renderCart();
+})();
+
+/* ====== NUI Bridge ====== */
+// Dev: nếu chạy ngoài FiveM thì hiện sẵn UI; trong NUI thì ẩn tới khi client.lua gửi 'show'
+document.body.style.display = isNui ? "none" : "block";
+
+window.addEventListener("message", (event) => {
+  const a = event.data?.action;
+  console.log("[NUI] message:", a, event.data);
+
+  if (a === "show") {
+    document.body.style.display = "block";
+  } else if (a === "hide") {
+    document.body.style.display = "none";
+  } else if (a === "checkoutResult") {
+    // mở khóa anti-spam
+    isPaying = false;
+
+    if (event.data.ok) {
+      // clear giỏ + refresh stock
+      state.cart.clear();
+      renderCart();
+
+      if (Array.isArray(event.data.products)) {
+        PRODUCTS = event.data.products.map((r) => ({
+          id: r.id,
+          name: r.name,
+          price: r.price,
+          caliber: r.caliber,
+          category: r.category,
+          image: r.image || "",
+          stock: Number(r.stock ?? 0),
+          stats:
+            typeof r.stats === "string"
+              ? JSON.parse(r.stats)
+              : r.stats || { accuracy: 0, firerate: 0, range: 0 },
+        }));
+        renderCards();
+      }
+    } else {
+      // KHÔNG alert – tNotif hiển thị từ client.lua rồi
+      // (giữ nguyên giỏ hàng để người chơi chỉnh sửa & thử lại)
+    }
+  }
 });
 
-// Init
-renderCards();
-renderCart();
+/* ====== Close button (NUI -> client.lua) ====== */
+const closeBtn = document.querySelector(".close");
+if (closeBtn) {
+  closeBtn.addEventListener("click", () => {
+    if (isNui) {
+      fetch(`https://${GetParentResourceName()}/close`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+    } else {
+      document.body.style.display = "none";
+    }
+  });
+}
