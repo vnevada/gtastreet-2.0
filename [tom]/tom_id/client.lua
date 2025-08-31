@@ -98,6 +98,13 @@ exports('useDriverLicense', function(data, slot)
     return false
 end)
 
+-- Khi dùng Firearms License
+exports('useFirearmsLicense', function(data, slot)
+    TriggerServerEvent("tom_id:openNearbyList", "firearmslicense")
+    return false
+end)
+
+
 
 RegisterNetEvent("tom_id:openNearbyList", function(docType)
     --print("[CLIENT] 📬 Nhận yêu cầu mở danh sách với loại:", docType)
@@ -165,6 +172,12 @@ RegisterNUICallback("submitDriverLicense", function(data, cb)
     cb("ok")
 end)
 
+RegisterNUICallback("submitFirearmsLicense", function(data, cb)
+    TriggerServerEvent("tom_id:saveFirearmsLicense", data)
+    cb("ok")
+end)
+
+
 RegisterNUICallback("getSubmissions", function(_, cb)
     ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
         cb(result)
@@ -228,21 +241,38 @@ RegisterNetEvent("tom_id:showDriverLicense", function(data)
   })
 end)
 
+-- Firearms License (self/target)
+RegisterNetEvent("tom_id:showFirearmsLicense", function(data)
+  SendNUIMessage({
+    type      = "showFirearmsLicense",
+    avatar    = data.avatar_url or data.avatar,
+    firstname = data.firstname,
+    lastname  = data.lastname,
+    dob       = data.dob,
+    gender    = data.gender,
+    issued    = data.issued,
+    expired   = data.expired,
+    id        = data.id,
+    address   = data.address,
+    viewer    = data.viewer or "self"
+  })
+end)
+
 
 RegisterNUICallback("sendMyIDToTarget", function(data, cb)
     local targetId = tonumber(data.id)
     local docType  = data.docType or "idcard"
 
     if docType == "driverlicense" then
-         -- nếu đang share Driver License
         TriggerServerEvent("tom_id:sendMyLicenseToTarget", targetId)
+    elseif docType == "firearmslicense" then
+        TriggerServerEvent("tom_id:sendMyFirearmsToTarget", targetId)
     else
-        -- default là ID Card
         TriggerServerEvent("tom_id:sendMyIDToTarget", targetId)
     end
-
     cb({})
 end)
+
 
 RegisterNUICallback("closeNearbyList", function(_, cb)
     SetNuiFocus(false, false)
@@ -254,7 +284,7 @@ end)
 -- =======================
 
 RegisterNetEvent("tom_id:onSaved", function(msg)
-    TriggerEvent('chat:addMessage', { args = { '^2SYSTEM', msg } })
+    TriggerEvent('chat:addMessage', { args = { '^2Hệ Thống ', msg } })
 
     -- Lấy lại submissions để cập nhật giao diện
     ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
@@ -321,7 +351,7 @@ end
 
 RegisterNetEvent("tom_id:onCollected", function(msg)
     TriggerEvent('chat:addMessage', {
-        args = { "^2SYSTEM", tostring(msg) }
+        args = { "^^2Hệ Thống ", tostring(msg) }
     })
 end)
 
@@ -370,18 +400,44 @@ AddEventHandler("tom_id:showDriverLicense", function(data)
     })
 end)
 
+-- Khi server gửi Firearms License về, đẩy xuống NUI
+RegisterNetEvent("tom_id:showFirearmsLicense")
+AddEventHandler("tom_id:showFirearmsLicense", function(data)
+    -- print("[CLIENT] ✅ Nhận Firearms License từ server:", json.encode(data))
+
+    SendNUIMessage({
+        type       = "showFirearmsLicense",           -- khớp với id_register.js
+        avatar     = data.avatar_url or data.avatar,  -- fallback tương tự 2 loại kia
+        firstname  = data.firstname,
+        lastname   = data.lastname,
+        dob        = data.dob,
+        gender     = data.gender,
+        issued     = data.issued or data.issued_date,   -- nếu server gửi issued_date
+        expired    = data.expired or data.expired_date, -- nếu server gửi expired_date
+        id         = data.id or data.id_number,         -- nếu server gửi id_number
+        address    = data.address,
+        weaponType = data.weaponType or data.typeText,  -- nếu có TYPE (GLOCK/PISTOL…)
+        viewer     = data.viewer or "target"            -- "self" khi tự xem; "target" khi share
+    })
+end)
+
 
 RegisterNUICallback("closeIdCard", function(_, cb)
     SetNuiFocus(false, false)
     cb({})
 end)
 
-
 -- NUI callback để tắt NUI khi hết thời gian
 RegisterNUICallback("closeDriverLicense", function(_, cb)
     SetNuiFocus(false, false)
     cb({})
 end)
+
+RegisterNUICallback("closeFirearmsLicense", function(_, cb)
+    SetNuiFocus(false, false)
+    cb({})
+end)
+
 
 
 

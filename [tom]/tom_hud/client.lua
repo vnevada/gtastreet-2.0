@@ -25,6 +25,23 @@ local minimapOffsets = {
   -- nếu cần thêm resolution khác thì add ở đây
 }
 
+-- Ngăn NPC spawn với súng
+SetWeaponDamageModifier(`WEAPON_PISTOL`, 0.0)
+
+Citizen.CreateThread(function()
+    while true do
+        Wait(0)
+        local peds = GetGamePool("CPed")
+        for _, ped in ipairs(peds) do
+            if not IsPedAPlayer(ped) then
+                RemoveAllPedWeapons(ped, true)
+            end
+        end
+    end
+end)
+
+
+
 
 RegisterNUICallback('setResolution', function(data)
   screenW, screenH = data.width, data.height
@@ -122,29 +139,48 @@ end)
 CreateThread(function()
     while true do
         Wait(500)
+
         local ped = PlayerPedId()
+        if not DoesEntityExist(ped) then goto continue end
 
-        if not DoesEntityExist(ped) then return end
-
-        local coords = GetEntityCoords(ped)
+        local coords  = GetEntityCoords(ped)
         local heading = GetEntityHeading(ped)
-        local health = IsPedDeadOrDying(ped, true) and 0 or (GetEntityHealth(ped) - 100)
-        local armor = GetPedArmour(ped)
+        local health  = IsPedDeadOrDying(ped, true) and 0 or (GetEntityHealth(ped) - 100)
+        local armor   = GetPedArmour(ped)
 
-        local hunger = type(LocalPlayer.state.Hunger) == "number" and LocalPlayer.state.Hunger or 100
-        local thirst = type(LocalPlayer.state.Thirst) == "number" and LocalPlayer.state.Thirst or 100
+        -- Lấy raw từ state
+        local rawHunger = type(LocalPlayer.state.Hunger) == "number" and LocalPlayer.state.Hunger or 100
+        local rawThirst = type(LocalPlayer.state.Thirst) == "number" and LocalPlayer.state.Thirst or 100
 
-        -- ✅ Hiển thị: oxy nếu bơi, stamina thật nếu trên bờ
+        -- ✅ KẸP 0..100
+        local hunger = math.max(0, math.min(100, rawHunger))
+        local thirst = math.max(0, math.min(100, rawThirst))
+
+        -- Nếu phát hiện lệch (âm/>100) thì ghi ngược về state + (tùy hệ) esx_status
+        if hunger ~= rawHunger then
+            LocalPlayer.state:set("Hunger", hunger, true)
+            -- Nếu bạn dùng esx_status, giữ lại dòng dưới; không dùng thì có thể xóa:
+            TriggerEvent('esx_status:set', 'hunger', hunger * 10000)
+        end
+        if thirst ~= rawThirst then
+            LocalPlayer.state:set("Thirst", thirst, true)
+            TriggerEvent('esx_status:set', 'thirst', thirst * 10000)
+        end
+
+        -- Oxy/Stamina
         local oxy = 0
         if IsPedSwimmingUnderWater(ped) then
             oxy = math.floor((GetPlayerUnderwaterTimeRemaining(PlayerId()) / 10.0) * 100)
         else
             oxy = 100 - math.floor(GetPlayerSprintStaminaRemaining(PlayerId()))
         end
+        oxy = math.max(0, math.min(100, oxy))
 
-        -- print("[DEBUG] STAMINA:", GetPlayerSprintStaminaRemaining(PlayerId()))
-
-        local dir = heading < 45 or heading >= 315 and "N" or heading < 135 and "E" or heading < 225 and "S" or "W"
+        -- Hướng + đường
+        local dir = (heading < 45 or heading >= 315) and "N"
+                 or (heading < 135) and "E"
+                 or (heading < 225) and "S"
+                 or "W"
         local street = GetStreetNameFromHashKey(GetStreetNameAtCoord(coords.x, coords.y, coords.z))
 
         local status = {
@@ -161,8 +197,11 @@ CreateThread(function()
             lastStatus = status
             SendNUIMessage({ action = "updateAll", data = status })
         end
+
+        ::continue::
     end
 end)
+
 
 
 

@@ -472,10 +472,10 @@ Citizen.CreateThread(function()
         if IsLoaded then
             if Lock.Status == 'lock' then
                 Lock.Alpha = Lock.Alpha - 3
-                if Lock.Alpha > 0 then Draw2DText('~w~Phuong tien da ~r~duoc khoa', Lock.Alpha) end
+                if Lock.Alpha > 0 then Draw2DText('<font face="Roboto">~w~Phương tiện đã ~r~được khóa</font>', Lock.Alpha) end
             elseif Lock.Status == 'unlock' then
                 Lock.Alpha = Lock.Alpha - 3
-                if Lock.Alpha > 0 then Draw2DText('~w~Phuong tien da ~g~duoc mo khoa', Lock.Alpha) end
+                if Lock.Alpha > 0 then Draw2DText('<font face="Roboto">~w~Phương tiện đã ~g~được mở khóa</font>', Lock.Alpha) end
             end
             Sleep = 5
         end

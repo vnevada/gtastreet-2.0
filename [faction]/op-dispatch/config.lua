@@ -4,7 +4,7 @@ Config.Framework = 'ESX' -- 'ESX' or 'QBCore'
 Config.Locale = 'en' -- Language 'en' or 'es'
 Config.ShootingAlerts = true -- Enable/Disable Shooting alerts
 Config.Measurement = true -- True = Metric False = Imperial
-Config.ShootingCooldown = 2 -- Seconds
+Config.ShootingCooldown = 30 -- Seconds
 Config.BlipDeletion = 30 -- Seconds
 
 Config.CommandShow = {

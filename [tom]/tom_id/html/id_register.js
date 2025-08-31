@@ -2,6 +2,7 @@
   // State
   let fromPolicePanel = false;
   let fromPolicePanelDL = false;
+  let fromPolicePanelFL = false;
   let realSubmissions = [];
   let currentTargetAvatar = null;
   let currentTargetInputName = null;
@@ -17,6 +18,7 @@
   const container = $(".container");
   const idCardForm = $("#idCardForm");
   const driverLicenseForm = $("#driverLicenseForm");
+  const firearmsLicenseForm = $("#firearmsLicenseForm");
   const documentSelectionView = $("#documentSelectionView");
   const carouselSection = $("#carouselSection");
   const submitBtn = $("#submitBtn");
@@ -99,14 +101,11 @@
         case "idCard":
           hide(idCardForm);
           hide(driverLicenseForm);
+          hide(firearmsLicenseForm);
           show(documentSelectionView, "flex");
           show(carouselSection, "flex");
           updateTitle("Documents");
           show(submitBtn, "inline-flex");
-          break;
-        case "firearmsCard":
-          updateTitle("Hướng Dẫn Tạo ID");
-          showPopupMessage("🔒 Liên hệ Police.");
           break;
       }
     })
@@ -165,29 +164,70 @@
             "inline-flex";
           updateTitle("Đăng ký Bằng Lái Xe");
           break;
+        case "Firearms License": {
+          // reset flag nguồn từ Police nếu có
+          fromPolicePanelDL = false; // (nếu bạn muốn tách flag riêng có thể tạo fromPolicePanelFL)
+          // reset form + avatar
+          firearmsLicenseForm.reset();
+          $("#firearmsAvatarPreview").src = "avatar_placeholder.png";
+
+          // hiển thị form Firearms
+          hide(documentSelectionView);
+          hide(carouselSection);
+          hide($("#idCardView"));
+          show(firearmsLicenseForm);
+          $('#firearmsLicenseForm button[type="submit"]').style.display =
+            "inline-flex";
+          updateTitle("Đăng ký Firearms License");
+          break;
+        }
       }
     })
   );
 
   // Back buttons
-  $("#backToSelectionBtn").addEventListener("click", () => handleBack());
-  $("#backToSelectionDLBtn").addEventListener("click", () => handleBack(true));
-  function handleBack(isDL = false) {
-    if (isDL ? fromPolicePanelDL : fromPolicePanel) {
-      hide(isDL ? driverLicenseForm : idCardForm);
+  $("#backToSelectionBtn").addEventListener("click", () => handleBack("id"));
+  $("#backToSelectionDLBtn").addEventListener("click", () => handleBack("dl"));
+  $("#backToSelectionFLBtn").addEventListener("click", () => handleBack("fl"));
+
+  function handleBack(type = "id") {
+    const formEl =
+      type === "dl"
+        ? driverLicenseForm
+        : type === "fl"
+        ? firearmsLicenseForm
+        : idCardForm;
+
+    const isFromPolice =
+      type === "dl"
+        ? fromPolicePanelDL
+        : type === "fl"
+        ? fromPolicePanelFL
+        : fromPolicePanel;
+
+    if (isFromPolice) {
+      hide(formEl);
       show($("#policePanelView"));
       updateTitle("Police Panel");
-      if (isDL) fromPolicePanelDL = false;
+      if (type === "dl") fromPolicePanelDL = false;
+      else if (type === "fl") fromPolicePanelFL = false;
       else fromPolicePanel = false;
     } else {
-      hide(isDL ? driverLicenseForm : idCardForm);
+      // 👇 BỔ SUNG DÒNG NÀY
+      show($("#idCardView"), "block"); // bật lại container cha
+      hide(formEl);
       show(documentSelectionView, "flex");
       show(carouselSection, "flex");
       updateTitle("Documents");
-      if (isDL)
+      if (type === "dl") {
         $('#driverLicenseForm button[type="submit"]').style.display =
           "inline-flex";
+      } else if (type === "fl") {
+        $('#firearmsLicenseForm button[type="submit"]').style.display =
+          "inline-flex";
+      }
     }
+
     show(submitBtn, "inline-flex");
     enableEditing();
   }
@@ -195,13 +235,18 @@
   // Popup message
   function showPopupMessage(msg) {
     const p = $("#popupMessage");
+    if (!p) {
+      console.warn("[DEBUG] popupMessage missing:", msg);
+      return;
+    }
     p.textContent = msg;
     p.classList.replace("hidden", "show");
     setTimeout(() => p.classList.replace("show", "hidden"), 2500);
   }
-  $("#firearmsCardOption").addEventListener("click", () =>
-    showPopupMessage("🔒 Firearms License hiện chưa khả dụng.")
-  );
+
+  // $("#firearmsCardOption").addEventListener("click", () =>
+  //   showPopupMessage("🔒 Firearms License hiện chưa khả dụng.")
+  // );
 
   // Window messages
   window.addEventListener("message", ({ data }) => {
@@ -228,6 +273,7 @@
       // Ẩn các form nếu còn mở
       hide(idCardForm);
       hide(driverLicenseForm);
+      hide(firearmsLicenseForm);
 
       // Hiển thị lại phần Documents mặc định
       const docSelection = document.getElementById("documentSelectionView");
@@ -651,6 +697,22 @@
     }).then(closeUI);
   });
 
+  firearmsLicenseForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(firearmsLicenseForm));
+
+    // kèm avatar nếu có
+    const faAvatar = $("#firearmsAvatarPreview").src;
+    data.avatar =
+      faAvatar && !faAvatar.includes("avatar_placeholder.png") ? faAvatar : "";
+
+    fetch(`https://${GetParentResourceName()}/submitFirearmsLicense`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }).then(closeUI);
+  });
+
   // Fetch & render my submissions
   function renderMySubmissions() {
     fetch(`https://${GetParentResourceName()}/getSubmissions`, {
@@ -689,6 +751,7 @@
   window.showSubmissionDetail = (i) => {
     const item = realSubmissions[i];
     hide($("#policePanelView"));
+
     if (item.type === "ID Card") {
       fromPolicePanel = true;
       show($("#idCardView"));
@@ -696,6 +759,7 @@
       hide(documentSelectionView);
       hide(carouselSection);
       updateTitle("Xem chi tiết đơn đăng ký");
+
       $("#lastName").value = item.name.split(" ")[0] || "";
       $("#firstName").value = item.name.split(" ")[1] || "";
       $("#phoneNumber").value = item.details.phoneNumber || "";
@@ -703,22 +767,46 @@
       $("#dob").value = toDateOnlyString(item.details.dob);
       $("#address").value = item.details.address;
       $("#features").value = item.details.features;
-      $("#avatarPreview").src = item.details.avatar;
+      $("#avatarPreview").src = item.details.avatar || "avatar_placeholder.png";
+
       hide(submitBtn);
-    } else {
+    } else if (item.type === "Driver License") {
       fromPolicePanelDL = true;
       hide($("#idCardView"));
+      hide(firearmsLicenseForm);
       show(driverLicenseForm);
       updateTitle("Xem chi tiết đơn đăng ký");
+
       $("#driverLastName").value = item.name.split(" ")[0] || "";
       $("#driverFirstName").value = item.name.split(" ")[1] || "";
       $("#driverphoneNumber").value = item.details.phoneNumber || "";
       $("#driverGender").value = item.details.gender;
       $("#driverDob").value = toDateOnlyString(item.details.dob);
       $("#driverAddress").value = item.details.address;
-      $("#driverAvatarPreview").src = item.details.avatar;
+      $("#driverAvatarPreview").src =
+        item.details.avatar || "avatar_placeholder.png";
+
       $('#driverLicenseForm button[type="submit"]').style.display = "none";
+    } else if (item.type === "Firearms License") {
+      // ✅ nhánh mới
+      fromPolicePanelFL = true;
+      hide($("#idCardView"));
+      hide(driverLicenseForm);
+      show(firearmsLicenseForm);
+      updateTitle("Xem chi tiết đơn đăng ký");
+
+      $("#firearmsLastName").value = item.name.split(" ")[0] || "";
+      $("#firearmsFirstName").value = item.name.split(" ")[1] || "";
+      $("#firearmsPhoneNumber").value = item.details.phoneNumber || "";
+      $("#firearmsGender").value = item.details.gender;
+      $("#firearmsDob").value = toDateOnlyString(item.details.dob);
+      $("#firearmsAddress").value = item.details.address;
+      $("#firearmsAvatarPreview").src =
+        item.details.avatar || "avatar_placeholder.png";
+
+      $('#firearmsLicenseForm button[type="submit"]').style.display = "none";
     }
+
     disableEditing();
   };
 
@@ -747,10 +835,12 @@
       $("#address").value = item.details.address;
       $("#features").value = item.details.features;
       $("#avatarPreview").src = item.details.avatar || "avatar_placeholder.png";
+
       hide(submitBtn);
-    } else {
+    } else if (item.type === "Driver License") {
       fromPolicePanelDL = true;
       hide($("#idCardView"));
+      hide(firearmsLicenseForm);
       show(driverLicenseForm);
       updateTitle("Xem chi tiết đơn đăng ký");
 
@@ -762,7 +852,26 @@
       $("#driverAddress").value = item.details.address;
       $("#driverAvatarPreview").src =
         item.details.avatar || "avatar_placeholder.png";
+
       $('#driverLicenseForm button[type="submit"]').style.display = "none";
+    } else if (item.type === "Firearms License") {
+      // ✅ nhánh mới
+      fromPolicePanelFL = true;
+      hide($("#idCardView"));
+      hide(driverLicenseForm);
+      show(firearmsLicenseForm);
+      updateTitle("Xem chi tiết đơn đăng ký");
+
+      $("#firearmsLastName").value = item.name.split(" ")[0] || "";
+      $("#firearmsFirstName").value = item.name.split(" ")[1] || "";
+      $("#firearmsPhoneNumber").value = item.details.phoneNumber || "";
+      $("#firearmsGender").value = item.details.gender;
+      $("#firearmsDob").value = toDateOnlyString(item.details.dob);
+      $("#firearmsAddress").value = item.details.address;
+      $("#firearmsAvatarPreview").src =
+        item.details.avatar || "avatar_placeholder.png";
+
+      $('#firearmsLicenseForm button[type="submit"]').style.display = "none";
     }
 
     disableEditing();
@@ -833,6 +942,7 @@
   };
   setupAvatarClick("#avatarPreview", "avatar");
   setupAvatarClick("#driverAvatarPreview", "avatar");
+  setupAvatarClick("#firearmsAvatarPreview", "avatar");
 
   saveAvatarURL.onclick = () => {
     const url = avatarURLInput.value.trim();
@@ -896,7 +1006,7 @@
       }
 
       document.getElementById("avatarField").src =
-        data.avatar || "default-avatar.png";
+        data.avatar || data.avatar_url || "avatar_placeholder.png";
       document.getElementById("firstnameField").innerText =
         data.firstname || "";
       document.getElementById("firstnameField2").innerText =
@@ -939,8 +1049,10 @@
       // );
       dlUI.classList.remove("hidden");
 
-      document.querySelector("#driverLicenseUI .flag-underlay").src =
-        data.avatar || "default-avatar.png";
+      (
+        document.getElementById("driverAvatarField") ||
+        document.querySelector("#driverLicenseUI img.flag-underlay")
+      ).src = data.avatar || data.avatar_url || "avatar_placeholder.png";
       document.getElementById("driverFirstnameField").innerText =
         data.firstname || "";
       document.getElementById("driverLastnameField").innerText =
@@ -964,6 +1076,44 @@
       setTimeout(() => {
         dlUI.classList.add("hidden");
         fetch(`https://${GetParentResourceName()}/closeDriverLicense`, {
+          method: "POST",
+        });
+      }, 10000);
+    }
+
+    // ✅ Hiển thị Firearms License
+    if (data.type === "showFirearmsLicense") {
+      const faUI = document.getElementById("firearmsLicenseUI");
+      if (!faUI) {
+        console.warn("[DEBUG] ❌ Không tìm thấy phần tử Firearms License UI.");
+        return;
+      }
+
+      faUI.classList.remove("hidden");
+
+      // avatar + các trường
+      document.getElementById("firearmsAvatarField").src =
+        data.avatar || data.avatar_url || "avatar_placeholder.png";
+      document.getElementById("firearmsFirstnameField").innerText =
+        data.firstname || "";
+      document.getElementById("firearmsLastnameField").innerText =
+        data.lastname || "";
+
+      document.getElementById("firearmsDobField").innerText = data.dob || "";
+      document.getElementById("firearmsGenderField").innerText =
+        data.gender || "";
+      document.getElementById("firearmsIssuedField").innerText =
+        data.issued || "";
+      document.getElementById("firearmsExpiredField").innerText =
+        data.expired || "";
+      document.getElementById("firearmsIdField").innerText = data.id || "N/A";
+      document.getElementById("firearmsAddressField").innerText =
+        data.address || "";
+
+      // ⏳ Tự ẩn sau 10 giây
+      setTimeout(() => {
+        faUI.classList.add("hidden");
+        fetch(`https://${GetParentResourceName()}/closeFirearmsLicense`, {
           method: "POST",
         });
       }, 10000);

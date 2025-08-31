@@ -776,92 +776,92 @@ return {
 		stack = false
 	},
 
-	-- ["weed"] = {
-	-- 	label = "Búp cần sa (OG)",
-	-- 	description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
-	-- 	weight = 1,
-	-- 	degrade = 7200,
-	-- 	stack = true,
-	-- 	client = {
-	-- 		export = 'if-drugs.weed',
-	-- 	},
-	-- },
+	["weed"] = {
+		label = "Búp cần sa (OG)",
+		description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
+		weight = 1,
+		degrade = 7200,
+		stack = true,
+		client = {
+			export = 'if-drugs.weed',
+		},
+	},
 
-	-- ["indoor_weed"] = {
-	-- 	label = "Búp cần sa (Indoor)",
-	-- 	description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
-	-- 	weight = 1,
-	-- 	degrade = 7200,
-	-- 	stack = true,
-	-- 	client = {
-	-- 		export = 'if-drugs.indoor_weed',
-	-- 	},
-	-- },
+	["indoor_weed"] = {
+		label = "Búp cần sa (Indoor)",
+		description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
+		weight = 1,
+		degrade = 7200,
+		stack = true,
+		client = {
+			export = 'if-drugs.indoor_weed',
+		},
+	},
 
-	-- -- ["vaccine"] = {
-	-- -- 	label = "Vaccine",
-	-- -- 	description = 'Bạn có thể dùng để điều trị nhiễm bệnh từ đại dịch.',
-	-- -- 	weight = 10,
-	-- -- 	client = {
-	-- -- 		export = 'vHalloween.usingVaccine',
-	-- -- 	},
-	-- -- 	consume = 0.5,
-	-- -- },
-
-
-	-- ["vrow"] = {
-	-- 	label = "Giấy cuốn cần sa",
-	-- 	description = 'Dùng để cuốn Búp cần sa thành 1 điếu cần',
-	-- 	weight = 13,
-	-- 	stack = true
-	-- },
-
-	-- ["joint"] = {
-	-- 	label = "Điếu cần sa",
-	-- 	description = 'Tác dụng: Hồi lại 1 lương máu tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
-	-- 	weight = 14,
-	-- 	stack = true,
-	-- 	client = {
-	-- 		export = 'if-drugs.joint',
-	-- 	},
-	-- },
-
-	-- ["cocaine"] = {
-	-- 	label = "Á phiện trắng",
-	-- 	description = 'Tác dụng: Giảm các sát thương từ các loại vũ khí trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
+	-- ["vaccine"] = {
+	-- 	label = "Vaccine",
+	-- 	description = 'Bạn có thể dùng để điều trị nhiễm bệnh từ đại dịch.',
 	-- 	weight = 10,
-	-- 	stack = true,
 	-- 	client = {
-	-- 		export = 'if-drugs.cocaine',
+	-- 		export = 'vHalloween.usingVaccine',
 	-- 	},
+	-- 	consume = 0.5,
 	-- },
 
-	-- ["heroine"] = {
-	-- 	label = "Bạch phiến",
-	-- 	description = 'Tác dụng: Không còn thấy đói/khát trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
-	-- 	weight = 10,
-	-- 	stack = true,
-	-- 	client = {
-	-- 		export = 'if-drugs.heroine',
-	-- 	},
-	-- },
 
-	-- ["meth"] = {
-	-- 	label = "Methamphetamine",
-	-- 	description = 'Tác dụng: Tăng 1 lượng giáp tối đa (dưới 50 giáp) tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
-	-- 	weight = 10,
-	-- 	stack = true,
-	-- 	client = {
-	-- 		export = 'if-drugs.meth',
-	-- 	},
-	-- },
+	["vrow"] = {
+		label = "Giấy cuốn cần sa",
+		description = 'Dùng để cuốn Búp cần sa thành 1 điếu cần',
+		weight = 13,
+		stack = true
+	},
 
-	-- ["methadone"] = {
-	-- 	label = "Methadone",
-	-- 	description = 'Tác dụng: Giảm độ nghiện của nhân vật',
-	-- 	weight = 10,
-	-- 	stack = true
-	-- },
+	["joint"] = {
+		label = "Điếu cần sa",
+		description = 'Tác dụng: Hồi lại 1 lương máu tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
+		weight = 14,
+		stack = true,
+		client = {
+			export = 'if-drugs.joint',
+		},
+	},
+
+	["cocaine"] = {
+		label = "Á phiện trắng",
+		description = 'Tác dụng: Giảm các sát thương từ các loại vũ khí trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
+		weight = 10,
+		stack = true,
+		client = {
+			export = 'if-drugs.cocaine',
+		},
+	},
+
+	["heroine"] = {
+		label = "Bạch phiến",
+		description = 'Tác dụng: Không còn thấy đói/khát trong 1 khoảng thời gian, thời gian tương ứng vói độ nghiện của nhân vật',
+		weight = 10,
+		stack = true,
+		client = {
+			export = 'if-drugs.heroine',
+		},
+	},
+
+	["meth"] = {
+		label = "Methamphetamine",
+		description = 'Tác dụng: Tăng 1 lượng giáp tối đa (dưới 50 giáp) tương ứng với độ nghiện của nhân vật trong 1 khoảng thời gian',
+		weight = 10,
+		stack = true,
+		client = {
+			export = 'if-drugs.meth',
+		},
+	},
+
+	["methadone"] = {
+		label = "Methadone",
+		description = 'Tác dụng: Giảm độ nghiện của nhân vật',
+		weight = 10,
+		stack = true
+	},
 
 	["spraycan"] = {
 		label = "Spray Can",
@@ -2031,16 +2031,11 @@ return {
         weight = 20,
 		stack = true,
     },
-    ["boombox"] = {
-		label = 'Boombox',
-		weight = 1000,
+    ["tomboombox"] = {
+        label = "tomboombox",
+        weight = 20,
 		stack = false,
-		close = true,
-		consume = false,
-		client = {
-			export = 'tom_boombox.useBoombox' -- ? d�ng d�ng t�n resource c?a b?n
-		}
-	},
+    },
 
 	["id_card"] = {
 		label = 'Identity Card',

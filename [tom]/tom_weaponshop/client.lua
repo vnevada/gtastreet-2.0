@@ -79,11 +79,11 @@ end)
 
 RegisterNUICallback('getProducts', function(_, cb)
     local token = tostring(math.random(1, 2^31 - 1))
-    print(('[weaponshop] CLIENT NUI getProducts -> token=%s'):format(token))
+    --print(('[weaponshop] CLIENT NUI getProducts -> token=%s'):format(token))
 
     -- Timeout để tránh fetch lỗi nếu vì lý do gì đó không callback được
     local t = SetTimeout(5000, function()
-        print('[weaponshop] CLIENT TIMEOUT waiting products, token=', token)
+        --print('[weaponshop] CLIENT TIMEOUT waiting products, token=', token)
         if pending[token] then
             pending[token] = nil
             cb({}) -- trả rỗng để UI không "Failed to fetch"
@@ -109,10 +109,10 @@ end)
 -- Server → Client Events
 -- =========================
 RegisterNetEvent('weaponshop:cl:products', function(token, rows)
-    print(('[weaponshop] CLIENT received products token=%s, rows=%s'):format(token or 'nil', rows and #rows or 0))
+    --print(('[weaponshop] CLIENT received products token=%s, rows=%s'):format(token or 'nil', rows and #rows or 0))
     local p = pending[token]
     if not p then
-        print('[weaponshop] CLIENT WARNING: missing pending cb for token', token)
+        --print('[weaponshop] CLIENT WARNING: missing pending cb for token', token)
         return
     end
     if p.timer then ClearTimeout(p.timer) end
@@ -178,7 +178,7 @@ local function setupOneShop(shop)
     if ok then
         _dots[shop.dotId] = true
     else
-        print("^1[weaponshop] AddIndicatorDot lỗi:^7", err or "unknown")
+        --print("^1[weaponshop] AddIndicatorDot lỗi:^7", err or "unknown")
     end
 
     -- 3) ZONE tương tác

@@ -4,8 +4,144 @@
 ESX = exports['es_extended']:getSharedObject()
 
 local VAT_RATE  = 0.10
-local DEBUG     = true
+local DEBUG     = false
 local processing = {} -- chống spam theo người chơi
+-- ========= Firearms License (DB weapon_licenses) =========
+-- Bật nếu bạn muốn yêu cầu có cả item 'firearms_license' trong túi:
+local REQUIRE_ITEM_TOO  = true
+local LICENSE_ITEM_NAME = 'firearms_license'
+
+-- Bật nếu yêu cầu người chơi đã đến "nhận thẻ" (collected = 1) mới được mua:
+local REQUIRE_COLLECTED = true
+
+-- Cấu hình bảng theo DB của bạn
+local LICENSE_SQL = {
+    table         = 'weapon_licenses',  -- bảng
+    id_col        = 'identifier',       -- cột định danh nhân vật
+    status_col    = 'status',           -- trạng thái duyệt
+    collected_col = 'collected',        -- tinyint(1) 0/1
+    approved      = 'approved',         -- giá trị pass
+    order_by      = 'created_at DESC, id DESC', -- lấy bản ghi mới nhất
+}
+
+-- Lấy identifier; với ESX multichar, thường trả về 'charX:license...'
+local function getIdentifier(src)
+    if ESX and ESX.GetPlayerFromId then
+        local xPlayer = ESX.GetPlayerFromId(src)
+        if xPlayer and xPlayer.getIdentifier then
+            return xPlayer.getIdentifier()
+        end
+    end
+    -- Fallback: dùng license: (FiveM) nếu server bạn không dùng multichar
+    for _, id in ipairs(GetPlayerIdentifiers(src)) do
+        if id:find('license:') == 1 then return id end
+    end
+    local ids = GetPlayerIdentifiers(src)
+    return ids and ids[1] or nil
+end
+
+-- (tuỳ chọn) có item 'firearms_license' trong ox_inventory
+local function hasLicenseItem(src)
+    if not REQUIRE_ITEM_TOO then return true end
+    local ok, it = pcall(function()
+        return exports.ox_inventory:GetItem(src, LICENSE_ITEM_NAME, nil, true)
+    end)
+    if not ok then return false end
+    if type(it) == 'table' then return (it.count or it.amount or 0) > 0 end
+    if type(it) == 'number' then return it > 0 end
+    return false
+end
+
+-- Check DB weapon_licenses: status='approved' (+ collected=1 nếu bật)
+local function hasFirearmsLicense_DB(src)
+    local xPlayer = ESX and ESX.GetPlayerFromId(src) or nil
+
+    -- Thu thập các “ứng viên” identifier có thể khớp
+    local charId
+    if xPlayer then
+        if type(xPlayer.get) == 'function' then charId = xPlayer:get('identifier') end
+        if (not charId) and xPlayer.identifier then charId = xPlayer.identifier end
+        if (not charId) and type(xPlayer.getIdentifier) == 'function' then
+            charId = xPlayer.getIdentifier()
+        end
+    end
+
+    local licenseId
+    for _, id in ipairs(GetPlayerIdentifiers(src)) do
+        if id:find('license:') == 1 then licenseId = id break end
+    end
+    local licSuffix = licenseId and licenseId:match('license:(.+)') or nil
+
+    if DEBUG then
+        --print(('[LICENSE] charId=%s | licenseId=%s | suffix=%s'):format(tostring(charId), tostring(licenseId), tostring(licSuffix)))
+    end
+
+    -- Xây WHERE động: (identifier = charId) OR (identifier = licenseId) OR (identifier LIKE 'char%:license:<suffix>')
+    local whereClauses, params = {}, {}
+
+    if charId then
+        table.insert(whereClauses, LICENSE_SQL.id_col .. ' = ?')
+        table.insert(params, charId)
+    end
+
+    if licenseId then
+        table.insert(whereClauses, LICENSE_SQL.id_col .. ' = ?')
+        table.insert(params, licenseId)
+    end
+
+    if licSuffix then
+        table.insert(whereClauses, LICENSE_SQL.id_col .. ' LIKE ?')
+        table.insert(params, 'char%%:license:' .. licSuffix)
+    end
+
+    if #whereClauses == 0 then return false end
+
+    -- Bắt buộc status='approved' và (nếu bật) collected=1 ngay trong SQL
+    local extra = ' AND ' .. LICENSE_SQL.status_col .. ' = ?'
+    table.insert(params, LICENSE_SQL.approved)
+
+    if REQUIRE_COLLECTED then
+        extra = extra .. ' AND ' .. LICENSE_SQL.collected_col .. ' = 1'
+    end
+
+    local sql = ('SELECT %s, %s FROM %s WHERE (%s)%s ORDER BY %s LIMIT 1')
+        :format(
+            LICENSE_SQL.status_col,
+            LICENSE_SQL.collected_col,
+            LICENSE_SQL.table,
+            table.concat(whereClauses, ' OR '),
+            extra,
+            LICENSE_SQL.order_by or 'created_at DESC, id DESC'
+        )
+
+    if DEBUG then print('[LICENSE] SQL =>', sql) end
+
+    local row = MySQL.single.await(sql, params)
+    if not row then
+        if DEBUG then print('[LICENSE] NO ROW MATCH') end
+        return false
+    end
+
+    -- Tới đây chắc chắn đã thoả status (và collected nếu bật)
+    return true
+end
+
+
+
+
+-- API chung để dùng ở mọi nơi
+local function hasFirearmsLicense(src)
+    if not hasFirearmsLicense_DB(src) then return false end
+    if not hasLicenseItem(src) then return false end
+    return true
+end
+
+RegisterCommand('testlicense', function(src)
+    local okDB = hasFirearmsLicense_DB(src)
+    local okIt = (not REQUIRE_ITEM_TOO) or (exports.ox_inventory:GetItem(src, LICENSE_ITEM_NAME, nil, true) and true or false)
+    --print(('[TEST] DB=%s, ItemRequired=%s, HasItem=%s => RESULT=%s'):format(tostring(okDB), tostring(REQUIRE_ITEM_TOO), tostring(okIt), tostring(okDB and (not REQUIRE_ITEM_TOO or okIt))))
+end, false)
+
 
 -- ===== Discord logging =====
 local DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1410277239328870451/cda-J7AqzyKNS5Q6ZPoFnl-Sgm3vfgLis04qvwZ4cRUGlWmY-7gnlUwW0UQQBYi1HZHK" -- <== ĐIỀN WEBHOOK CỦA BẠN
@@ -14,7 +150,7 @@ local DISCORD_AVATAR   = ""  -- URL ảnh avatar (tuỳ chọn)
 
 local function discordSendEmbed(title, description, color)
     if not DISCORD_WEBHOOK or DISCORD_WEBHOOK == "" then
-        print("[weaponshop][LOG] (no webhook) " .. title .. " | " .. (description or ""))
+        --print("[weaponshop][LOG] (no webhook) " .. title .. " | " .. (description or ""))
         return
     end
     local payload = {
@@ -45,7 +181,7 @@ end
 
 local function dbg(fmt, ...)
     if DEBUG then
-        print(('[weaponshop][DBG] ' .. fmt):format(...))
+        --print(('[weaponshop][DBG] ' .. fmt):format(...))
     end
 end
 
@@ -169,6 +305,12 @@ RegisterNetEvent('weaponshop:sv:checkout', function(data)
     processing[src] = now
 
     if type(data) ~= 'table' then return respond(src, false, 'Payload không hợp lệ') end
+
+    -- BẮT BUỘC CÓ GIẤY PHÉP MUA SÚNG
+    if not hasFirearmsLicense(src) then
+        return respond(src, false, 'Bạn không có giấy phép mua súng (firearms_license)')
+    end
+
 
     local method = data.method == 'bank' and 'bank' or 'cash'
     local items  = data.items or {}

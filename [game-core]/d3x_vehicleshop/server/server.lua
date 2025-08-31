@@ -376,35 +376,71 @@ AddEventHandler("d3x_vehicleshop:updateStockBatch", function(updates)
     if type(updates) ~= "table" then return end
 
     for _, v in ipairs(updates) do
-        if v.model and tonumber(v.stock) then
-            MySQL.Async.execute('UPDATE vehicles SET stock = @stock WHERE model = @model', {
-                ['@model'] = v.model,
-                ['@stock'] = tonumber(v.stock)
-            }, function(rowsChanged)
-                if rowsChanged > 0 then
-                    print(('[VEHICLESHOP] Stock updated: %s → %d'):format(v.model, v.stock))
+        local model = type(v.model) == "string" and v.model:lower():gsub("^%s+",""):gsub("%s+$","")
+        local stock = tonumber(v.stock)
+        if model and stock then
+            MySQL.Async.execute([[
+                UPDATE vehicles
+                SET stock = @stock
+                WHERE model = @model
+            ]],
+            { ['@model'] = model, ['@stock'] = stock },
+            function(rows)
+                if rows > 0 then
+                    print(('[VEHICLESHOP] Stock updated: %s → %d (rows=%d)'):format(model, stock, rows))
+                else
+                    print(('[VEHICLESHOP][WARN] No row matched for model="%s"'):format(model))
                 end
             end)
         end
     end
 end)
 
+
 RegisterNetEvent("d3x_vehicleshop:updateSellList")
 AddEventHandler("d3x_vehicleshop:updateSellList", function(model, enabled, price)
     if type(model) == "string" and type(enabled) == "boolean" then
-        MySQL.Async.execute('UPDATE vehicles SET enabled = @enabled, price = @price WHERE model = @model', {
-            ['@enabled'] = enabled and 1 or 0,
-            ['@price'] = tonumber(price) or 0,
-            ['@model'] = model
-        }, function(rowsChanged)
-            if rowsChanged > 0 then
-                print(('[VEHICLESHOP] Bán xe cập nhật: %s → %s, giá: %s$'):format(model, enabled and "BÁN" or "KHÔNG", price))
-            end
+        model  = model:lower():gsub("^%s+", ""):gsub("%s+$", "")  -- trim + lowercase
+        price  = tonumber(price) or 0
+        local en = enabled and 1 or 0
+
+        MySQL.Async.execute([[
+            UPDATE vehicles
+            SET enabled = @enabled, price = @price
+            WHERE model = @model
+        ]],
+        { ['@enabled'] = en, ['@price'] = price, ['@model'] = model },
+        function(rows)
+            print(('[VEHICLESHOP] Bán xe cập nhật: %s → %s, giá: %s$ (rows=%d)')
+              :format(model, enabled and "BÁN" or "KHÔNG", price, rows))
         end)
     end
 end)
 
+RegisterCommand("checkDirtyModels", function(source)
+    if source ~= 0 then
+        local xPlayer = ESX.GetPlayerFromId(source)
+        if not xPlayer or xPlayer.getGroup() ~= "admin" then
+            TriggerClientEvent("chat:addMessage", source, {
+                color = {255, 0, 0},
+                args = {"System", "Bạn không có quyền dùng lệnh này"}
+            })
+            return
+        end
+    end
 
+    MySQL.Async.fetchAll([[
+      SELECT model
+      FROM vehicles
+      WHERE model IS NULL OR model='' OR model<>TRIM(model)
+         OR BINARY model REGEXP '[A-Z ]$'
+      LIMIT 50
+    ]], {}, function(rows)
+        for _, r in ipairs(rows) do
+            print(('[VEHICLESHOP][DIRTY] model="%s"'):format(r.model or 'NULL'))
+        end
+    end)
+end)
 
 RegisterCommand("adminsellcars", function(source)
     if source ~= 0 then -- Nếu không phải console
@@ -419,9 +455,18 @@ RegisterCommand("adminsellcars", function(source)
         end
     end
 
-    MySQL.Async.fetchAll("SELECT model, name, enabled, price FROM vehicles", {}, function(result)
-        TriggerClientEvent("showSellManagerUI", source, result)
-    end)
+    MySQL.Async.fetchAll([[
+	SELECT
+		TRIM(LOWER(model)) AS model,
+		name,
+		COALESCE(enabled, 0) AS enabled,
+		COALESCE(price, 0) AS price
+	FROM vehicles
+	ORDER BY name
+	]], {}, function(result)
+		print(('[VEHICLESHOP] sending %d vehicles to %s'):format(#result, source))
+		TriggerClientEvent("showSellManagerUI", source, result)
+	end)
 end)
 
 
