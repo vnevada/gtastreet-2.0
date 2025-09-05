@@ -3971,7 +3971,7 @@ return {
                 },
                 ExitEmote = 'offchair',
             },
-            Placement = true
+            Placement = false
         },
         {
             Label = 'Sit Chair 2',
@@ -3984,7 +3984,7 @@ return {
                 },
                 ExitEmote = 'offchair',
             },
-            Placement = true
+            Placement = false
         },
         {
             Label = 'Sit Chair 3',
@@ -3997,7 +3997,7 @@ return {
                 },
                 ExitEmote = 'offchair',
             },
-            Placement = true
+            Placement = false
         },
         {
             Label = 'Sit Chair 4',
@@ -4010,7 +4010,7 @@ return {
                 },
                 ExitEmote = 'offchair',
             },
-            Placement = true
+            Placement = false
         },
         {
             Label = 'Sit Chair 5',
@@ -4023,7 +4023,7 @@ return {
                 },
                 ExitEmote = 'offchair',
             },
-            Placement = true
+            Placement = false
         },
         {
             Label = 'Sit Chair 6',
@@ -4036,7 +4036,7 @@ return {
                 },
                 ExitEmote = 'offchair',
             },
-            Placement = true
+            Placement = false
         },
         {
             Label = 'Sit Chair 7',
@@ -4049,7 +4049,7 @@ return {
                 },
                 ExitEmote = 'offchair',
             },
-            Placement = true
+            Placement = false
         },
         {
             Label = 'Sit Drunk',

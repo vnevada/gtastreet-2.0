@@ -26,4 +26,4 @@ server_scripts {
 }
 
 -- Nếu bạn dùng resource tom_interaction riêng, nên khai báo dependency (không bắt buộc)
-dependency 'tom_interaction'
+dependency 'ox_target'

@@ -7,7 +7,7 @@ game 'gta5'
 -- Resource Information
 name 'ox_target'
 author 'Overextended'
-version '1.17.1'
+version '1.17.2'
 repository 'https://github.com/overextended/ox_target'
 description ''
 
@@ -20,6 +20,10 @@ shared_scripts {
 
 client_scripts {
 	'client/main.lua',
+	-- 'client/indicators_patch.lua',
+	'client/indicators_registry.lua',
+	'client/indicators_draw.lua',
+	'client/test_dot.lua',
 }
 
 server_scripts {
@@ -39,6 +43,11 @@ files {
 	'client/framework/esx.lua',
 	'client/framework/qbx.lua',
 	'client/compat/qtarget.lua',
+}
+
+exports {
+  'AddIndicatorDot',
+  'RemoveIndicatorDot'
 }
 
 provide 'qtarget'

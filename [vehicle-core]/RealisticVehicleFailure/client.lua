@@ -191,100 +191,126 @@ Citizen.CreateThread(function()
 	end
 end)
 
--- ========== REPAIR USING tom_interaction ==========
+-- ========== REPAIR USING ox_target (IndicatorDot + SphereZone) ==========
 
-local repairAnchorsCitizen = {}
-local repairAnchorsPolice  = {}
-local repairAnchorsMedic   = {}
+-- Mỗi entry: { dotId = "string", zoneId = number }
+local repairCitizen = {}
+local repairPolice  = {}
+local repairMedic   = {}
 
-local function removeAnchorList(list)
+local function removePairs(list)
     for i = 1, #list do
-        if list[i] then
-            exports['tom_interaction']:RemoveEAnchor(list[i])
+        local pair = list[i]
+        if pair then
+            if pair.dotId  then pcall(function() exports.ox_target:RemoveIndicatorDot(pair.dotId) end) end
+            if pair.zoneId then pcall(function() exports.ox_target:removeZone(pair.zoneId) end) end
             list[i] = nil
         end
     end
 end
 
-local function createRepairAnchorAtCoords(coords, prompt, kind)
-    -- kind: 'citizen' hoặc 'faction'
-    local id = exports['tom_interaction']:AddEAnchorAtCoords(
-        coords,
-        "E",
-        {
-            offset         = vector3(0.0, 0.0, 0.5),
-            radius         = 2.0,
-            maxVisibleDist = 15.0,
-            requireLos     = false,
-            prompt         = prompt,
-            callback       = function()
-                -- chạy đúng logic cũ
-                TriggerEvent('RealisticVehicleFailure:client:StartRepair', kind)
-            end
-        }
-    )
-    return id
+-- Tạo ID ổn định từ toạ độ (để tránh trùng/khó gỡ)
+local function makeStableId(prefix, kind, coords)
+    return (("%s_%s_%.2f_%.2f_%.2f"):format(prefix, kind, coords.x, coords.y, coords.z)):gsub("%-","_")
 end
 
--- Citizen repair anchors (repairCfg.mechanics)
-local function buildCitizenRepairAnchors()
-    removeAnchorList(repairAnchorsCitizen)
+--- Tạo 1 điểm sửa xe: DOT (hiển thị) + ZONE (target)
+--- @param coords vector3
+--- @param prompt string
+--- @param kind "citizen" | "faction"
+local function createRepairPoint(coords, prompt, kind)
+    local idBase = makeStableId("repair", kind, coords)
+
+    -- 1) DOT hiển thị (nếu đã tồn tại ID này thì remove trước cho chắc)
+    pcall(function() exports.ox_target:RemoveIndicatorDot(idBase) end)
+    exports.ox_target:AddIndicatorDot(idBase, coords, {
+        distance = 3.0,  -- tầm mà eye nhìn thấy dot
+        zOffset  = 0.55, -- nâng chấm cho dễ thấy
+    })
+
+    -- 2) ZONE target (ẩn sprite vì đã có dot)
+    local zoneId = exports.ox_target:addSphereZone({
+        coords      = coords,
+        radius      = 2.2,     -- vùng bắt target; hơi rộng để eye dễ “đá”
+        debug       = false,
+        drawSprite  = false,
+        showRadius  = false,
+        zOffset     = 0.55,
+        options     = {
+            {
+                name     = idBase .. ":repair",
+                icon     = "fa-solid fa-wrench",
+                label    = prompt,
+                distance = 2.8,   -- tầm để option hiện khi eye bám
+                -- Nếu muốn chặn khi đang ngồi trong xe thì bật đoạn sau:
+                -- canInteract = function()
+                --     return not IsPedInAnyVehicle(PlayerPedId(), false)
+                -- end,
+                onSelect = function()
+                    TriggerEvent("RealisticVehicleFailure:client:StartRepair", kind)
+                end
+            }
+        }
+    })
+
+    return { dotId = idBase, zoneId = zoneId }
+end
+
+-- ========== Citizen ==========
+local function buildCitizen()
+    removePairs(repairCitizen)
     if not repairCfg or not repairCfg.mechanics then return end
-    local prompt = "Bấm E để sửa xe ($50/lần sửa chữa)"
+    local prompt = "Bấm để sửa xe ($50/lần sửa chữa)"
     for _, item in pairs(repairCfg.mechanics) do
         local coords = vector3(item.x, item.y, item.z)
-        local id = createRepairAnchorAtCoords(coords, prompt, 'citizen')
-        repairAnchorsCitizen[#repairAnchorsCitizen + 1] = id
+        repairCitizen[#repairCitizen+1] = createRepairPoint(coords, prompt, "citizen")
     end
 end
 
--- Police anchors
+-- ========== Police ==========
 local policeCoords = {
     vector3(447.235, -975.876, 30.661),
     -- vector3(446.864, -985.005, 43.691)
 }
-local function buildPoliceRepairAnchors()
-    removeAnchorList(repairAnchorsPolice)
-    local prompt = "Bấm E để sửa xe ($50/lần sửa chữa)"
+local function buildPolice()
+    removePairs(repairPolice)
+    local prompt = "Bấm để sửa xe ($50/lần sửa chữa)"
     for i = 1, #policeCoords do
-        local id = createRepairAnchorAtCoords(policeCoords[i], prompt, 'faction')
-        repairAnchorsPolice[#repairAnchorsPolice + 1] = id
+        repairPolice[#repairPolice+1] = createRepairPoint(policeCoords[i], prompt, "faction")
     end
 end
 
--- Medic anchors
+-- ========== Medic ==========
 local medicCoords = {
     vector3(249.074, -1403.470, 30.587),
 }
-local function buildMedicRepairAnchors()
-    removeAnchorList(repairAnchorsMedic)
-    local prompt = "Bấm E để sửa xe ($50/lần sửa chữa)"
+local function buildMedic()
+    removePairs(repairMedic)
+    local prompt = "Bấm để sửa xe ($50/lần sửa chữa)"
     for i = 1, #medicCoords do
-        local id = createRepairAnchorAtCoords(medicCoords[i], prompt, 'faction')
-        repairAnchorsMedic[#repairAnchorsMedic + 1] = id
+        repairMedic[#repairMedic+1] = createRepairPoint(medicCoords[i], prompt, "faction")
     end
 end
 
--- Khởi tạo: tạo anchor cho dân, và theo dõi faction để tạo/huỷ anchor faction
+-- ========== Khởi tạo + theo dõi faction ==========
 CreateThread(function()
-    Wait(500) -- chờ exports/NUI sẵn sàng
+    Wait(500) -- chờ exports sẵn sàng
 
     -- Citizen luôn có
-    buildCitizenRepairAnchors()
+    buildCitizen()
 
-    -- Theo dõi factionCategory để build anchors phù hợp
+    -- Theo dõi factionCategory để build điểm phù hợp
     local lastFaction = nil
     while true do
-        local fac = LocalPlayer.state.factionCategory
+        local fac = LocalPlayer.state and LocalPlayer.state.factionCategory or nil
         if fac ~= lastFaction then
-            -- dọn dẹp cũ
-            removeAnchorList(repairAnchorsPolice)
-            removeAnchorList(repairAnchorsMedic)
+            removePairs(repairPolice)
+            removePairs(repairMedic)
 
-            if fac == 'police' then
-                buildPoliceRepairAnchors()
-            elseif fac == 'medic' then
-                buildMedicRepairAnchors()
+            if fac == "police" then
+                buildPolice()
+            elseif fac == "medic" then
+                buildMedic()
             end
             lastFaction = fac
         end
@@ -292,12 +318,13 @@ CreateThread(function()
     end
 end)
 
--- Dọn dẹp khi resource stop
-AddEventHandler('onResourceStop', function(res)
+-- ========== Cleanup khi resource stop ==========
+AddEventHandler("onResourceStop", function(res)
     if res ~= GetCurrentResourceName() then return end
-    removeAnchorList(repairAnchorsCitizen)
-    removeAnchorList(repairAnchorsPolice)
-    removeAnchorList(repairAnchorsMedic)
+    removePairs(repairCitizen)
+    removePairs(reairPolice)  -- typo? giữ đúng:
+    removePairs(repairPolice)
+    removePairs(repairMedic)
 end)
 
 

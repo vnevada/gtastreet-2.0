@@ -1,4 +1,7 @@
 local Cooldown = false
+local lastGunshotAlertAt = 0
+local lastGunshotCoords = nil
+local GUNSHOT_DISTANCE_BUCKET = 75.0 
 LC = Locales[Config.Locale]
 
 Calls = {}
@@ -146,6 +149,24 @@ RegisterNUICallback('closeLarge', function()
     ShowLarg = false
 end)
 
+-- Chuẩn hoá mọi kiểu coords (table/vec3/vec4) -> vector3
+local function toVec3(c)
+    local t = type(c)
+    if t == 'vector3' then
+        return c
+    elseif t == 'vector4' then
+        return vector3(c.x, c.y, c.z)
+    elseif t == 'table' then
+        local x = c.x or c[1] or 0.0
+        local y = c.y or c[2] or 0.0
+        local z = c.z or c[3] or 0.0
+        return vector3(x, y, z)
+    end
+    -- fallback: trả về vị trí người chơi để tránh crash
+    return GetEntityCoords(PlayerPedId())
+end
+
+
 -----------------------------------
 ------------ Threads --------------
 -----------------------------------
@@ -154,7 +175,8 @@ CreateThread(function()
     while true do
         if Show and Numcall ~= 0 then
             local ply = GetEntityCoords(PlayerPedId())
-            local dist = #(ply - Calls[Numcall]['coords'])
+            local target = toVec3(Calls[Numcall]['coords'])
+            local dist = #(ply - target)
 
             if Config.Measurement then
                 SendNUIMessage({
@@ -202,25 +224,58 @@ end)
 -- end)
 
 AddEventHandler("CEventShockingGunshotFired", function(entities, eventEntity, args)
+    if not Config.ShootingAlerts then return end
+
+    -- Toạ độ phát hiện tiếng súng (từ event)
     local Coords = vector3(args[1][1], args[1][2], args[1][3])
 
-    if Config.ShootingAlerts then
-        local player = lib.getNearbyPlayers(Coords, 50, true)
-        for k, v in pairs(Config.Jobs) do
-            local job = v
-            local coords = GetEntityCoords(PlayerPedId())
-            local substreet = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
-            local streetname = GetStreetNameFromHashKey(substreet)
-            local id = GetPlayerServerId(PlayerId())
-            local text = ('Phát hiện có tiếng súng tại %s, nghi vấn trong khu vực có hơn %s đối tượng.'):format(streetname, #player)
-            local title = LC['Shotting_Title']
-            local panic = true
+    -- Debounce theo thời gian
+    local now = GetGameTimer()
+    local minGap = (Config.ShootingCooldown or 10) * 1000
+    if Cooldown or (now - lastGunshotAlertAt) < minGap then
+        return
+    end
 
-            TriggerEvent('Opto_dispatch:Client:Cooldown')
-            TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, coords, panic, id)
+    -- Debounce theo khoảng cách (chặn spam nhiều event cùng chỗ)
+    if lastGunshotCoords then
+        if #(Coords - lastGunshotCoords) < (GUNSHOT_DISTANCE_BUCKET or 75.0) then
+            return
         end
     end
+
+    -- Đánh dấu trạng thái trước khi gửi để chống race
+    Cooldown = true
+    lastGunshotAlertAt = now
+    lastGunshotCoords = Coords
+
+    -- Gom info và gửi 1 lần
+    local nearbyPlayers = lib.getNearbyPlayers(Coords, 50, true)
+    local mycoords = GetEntityCoords(PlayerPedId())
+    local streetHash = GetStreetNameAtCoord(mycoords.x, mycoords.y, mycoords.z)
+    local streetname = GetStreetNameFromHashKey(streetHash)
+    local id = GetPlayerServerId(PlayerId())
+    local text = ('Phát hiện có tiếng súng tại %s, nghi khu vực có khoảng %s đối tượng.'):format(streetname, #nearbyPlayers)
+    local title = LC['Shotting_Title']
+    local panic = true
+
+    -- (Tuỳ chọn) Giới hạn job nhận alert chỉ police (tránh double gửi cho medic)
+    -- for _, job in ipairs(Config.Jobs) do  -- cũ: {'police','medic'}
+    --     if job == 'police' then
+    --         TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, mycoords, panic, id)
+    --     end
+    -- end
+
+    -- Nếu bạn vẫn muốn gửi cho cả police + medic, dùng vòng lặp cũ:
+    for _, job in ipairs(Config.Jobs) do
+        TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, mycoords, panic, id)
+    end
+
+    -- Hết cooldown sau X giây
+    SetTimeout((Config.ShootingCooldown or 10) * 1000, function()
+        Cooldown = false
+    end)
 end)
+
 
 local ShootingBlips = {}
 

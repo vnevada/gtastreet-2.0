@@ -9,7 +9,6 @@ use_experimental_fxv2_oal 'yes'
 
 client_scripts { 
   -- '@ox_core/imports/client.lua', --Remove the two -- if you're using ox_core in your server
-  'client/target/*.lua',
   'utils/**/*.lua', 
   'client/groups/**', 
   "client/inventory/carryItems.lua", 
@@ -42,3 +41,5 @@ server_scripts {
 }
 
 files { 'locales/*.json', 'client/**/*.lua' }
+dependency '/assetpacks'
+dependency '/assetpacks'

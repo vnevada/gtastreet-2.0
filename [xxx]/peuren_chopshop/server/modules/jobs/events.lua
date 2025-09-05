@@ -13,8 +13,40 @@ lib.Framework.RegisterCallback('peuren_chopshop:GetNewJob', function(source, cb,
     if not hasItems then return cb('no_required_job_items') end
     if Jobs.Get(source, dealer) then return cb('you_have_house') end
 
-    local policeOn = lib.Framework.GetJobPlayerCount(Config.Jobs.policeJobs)
-    if policeOn < Config.Jobs.policeRequired then return cb('not_enough_police_to_start') end
+    -- server/modules/jobs/events.lua (đoạn check police)
+
+    local function GetFactionCount(faction)
+        local count = 0
+        for _, src in ipairs(GetPlayers()) do                  -- dùng native server
+            src = tonumber(src)
+            local ply = Player(src)
+            local fc = ply and ply.state and ply.state.factionCategory or nil
+
+            print(("[DBG] src=%s | factionCategory=%s"):format(src, tostring(fc)))
+
+            if fc == faction then
+                count = count + 1
+                print(("[DBG] +1 %s | Tổng hiện tại: %d"):format(faction, count))
+            end
+        end
+        print(("[DBG] Tổng %s online: %d"):format(faction, count))
+        return count
+    end
+
+    -- dùng hàm trên để check police
+    local policeOn = GetFactionCount('police')
+    print(("[DBG] Yêu cầu tối thiểu: %s"):format(tostring(Config.Jobs.policeRequired)))
+
+    if policeOn < Config.Jobs.policeRequired then
+        print("[DBG] Không đủ police để bắt đầu job")
+        return cb('not_enough_police_to_start')   -- trả về string như cũ
+    end
+
+    print("[DBG] Đủ police, cho phép bắt đầu job")
+    -- tiếp tục logic của bạn...
+
+
+
 
     local result = Jobs.Set(source, dealer)
     if not result then return cb('failed_to_find_job') end

@@ -29,83 +29,77 @@ CreateNPC = function(model, coords, isNetwork)
     return ped
 end
 
-RemoveNPC = function(entity)
-    if DoesEntityExist(entity) then
-        if Config.Interaction == 'is_interaction' then
-            exports["is_interaction"]:removeLocalEntity(entity, Config.NPC.Interaction)
-        end
-        DeleteEntity(entity)
+-- =========================
+-- OX_TARGET cho NPC LOCAL
+-- =========================
+local truckerTargets = {}
+
+local function indicatorIdForEntity(entity)
+    -- dùng id ổn định cho dot theo entity
+    return ('ent:%d'):format(entity)
+end
+
+function RemoveTruckerInteraction(entity)
+    if not entity then return end
+
+    -- gỡ dot trước
+    local id = indicatorIdForEntity(entity)
+    if exports.ox_target and exports.ox_target.RemoveIndicatorDot then
+        exports.ox_target:RemoveIndicatorDot(id)
+    end
+
+    -- gỡ target
+    if truckerTargets[entity] then
+        exports.ox_target:removeLocalEntity(entity)
+        truckerTargets[entity] = nil
     end
 end
 
--- Lưu id anchor theo entity để còn xoá/refresh
-local truckerAnchors = {}
-
--- Gọi khi cần gỡ anchor (khi despawn NPC/prop, stop job, v.v.)
-function RemoveTruckerInteraction(entity)
-    local id = truckerAnchors[entity]
-    if id then
-        exports['tom_interaction']:RemoveEAnchor(id)
-        truckerAnchors[entity] = nil
-    end
+RemoveNPC = function(entity)
+    if not DoesEntityExist(entity) then return end
+    RemoveTruckerInteraction(entity)
+    DeleteEntity(entity)
 end
 
 JobInteraction = function(entity)
     if not DoesEntityExist(entity) then return end
 
-    if Config.Interaction == 'tom_interaction' then
-        -- 🔁 Nếu entity đã có anchor, xoá trước để tránh trùng
-        if truckerAnchors[entity] then
-            exports['tom_interaction']:RemoveEAnchor(truckerAnchors[entity])
-            truckerAnchors[entity] = nil
+    -- refresh target
+    exports.ox_target:removeLocalEntity(entity)
+    print(('[Trucker] addLocalEntity -> %s, exists=%s'):format(entity, DoesEntityExist(entity)))
+
+    exports.ox_target:addLocalEntity(entity, {{
+        name = ('trucker:menu:%s'):format(entity),
+        icon = 'fa-solid fa-truck',
+        label = 'Trucker Menu',
+        distance = 3.0,
+        onSelect = function(_) ShowTruckerMenu() end
+    }})
+
+    truckerTargets[entity] = true
+
+    -- === ĐĂNG KÝ DOT CHO NPC ===
+    -- Lưu ý: cần exports AddIndicatorDot ở resource ox_target như mình đã hướng dẫn trước
+    local id = indicatorIdForEntity(entity)
+    local pedPos = GetEntityCoords(entity)
+    -- chỉnh zOffset để dot ngang ngực, tăng/giảm tuỳ model
+    exports.ox_target:AddIndicatorDot(id, pedPos, { distance = 6.0, zOffset = 0.55 })
+
+    -- Nếu NPC có di chuyển, cập nhật toạ độ dot định kỳ cho mượt
+    -- (bạn có thể bỏ thread này nếu dot của bạn đã tự bám entity theo id 'ent:*')
+    CreateThread(function()
+        -- cập nhật tối đa 20s hoặc đến khi entity bị remove
+        local t = GetGameTimer() + 20000
+        while DoesEntityExist(entity) and truckerTargets[entity] and GetGameTimer() < t do
+            Wait(500)
+            local pos = GetEntityCoords(entity)
+            exports.ox_target:AddIndicatorDot(id, pos, { distance = 6.0, zOffset = 0.55 })
         end
-
-        -- ➕ Tạo anchor bám theo entity (E sẽ bám đúng đầu NPC/prop)
-        local id = exports['tom_interaction']:AddEAnchorAtEntity(entity, "Trucker Menu", {
-            offset         = vector3(0.0, 0.0, 0.9),  -- E nổi lên 1m
-            radius         = 2.0,                     -- bán kính bấm E
-            maxVisibleDist = 12.0,                    -- xa hơn thì ẩn E
-            requireLos     = false,                    -- chỉ hiện nếu nhìn thấy
-            callback       = function()
-                -- Người chơi nhấn E gần entity -> mở menu của bạn
-                ShowTruckerMenu()
-                -- Hoặc nếu muốn mở NUI interaction chung:
-                -- exports['tom_interaction']:OpenInteractionMenu()
-            end
-        })
-
-        truckerAnchors[entity] = id
-        return
-    end
-
-    -- Fallback: vẫn hỗ trợ lib cũ nếu còn dùng
-    if Config.Interaction == 'is_interaction' then
-        exports["is_interaction"]:removeLocalEntity(entity, Config.NPC.Interaction)
-        exports["is_interaction"]:addInteractionLocalEntity(Config.NPC.Interaction, entity, {
-            hideSquare = false,
-            checkVisibility = true,
-            showInVehicle = false,
-            distance = 5.0,
-            offset = {
-                text = {x = 0.0, y = 0.0, z = 1.0},
-                target = {x = 0.0, y = 0.0, z = 0.0}
-            },
-            bone = nil,
-            options = {
-                {
-                    name = "Trucker_Interact",
-                    label = "Trucker Menu",
-                    icon = 'fa-regular fa-circle-up',
-                    key = "E",
-                    duration = 500,
-                    onSelect = function()
-                        ShowTruckerMenu()
-                    end
-                },
-            }
-        })
-    end
+    end)
 end
+
+
+
 
 
 function ShowTruckerMenu()

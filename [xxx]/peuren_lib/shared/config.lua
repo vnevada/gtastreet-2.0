@@ -41,8 +41,8 @@ Config.CarryItemsEnabled = true -- Should the Carry Items system be enabled
     origen_inventory
 ]]
 
-Config.Target = "tom_interaction"
-Config.TargetResource = 'tom_interaction' -- The inventory system folder name that you're using
+Config.Target = "ox_target"
+Config.TargetResource = 'ox_target' -- The inventory system folder name that you're using
 --SUPPORTED TARGET SCRIPT NAMES TO PUT IN: Config.Target  = ""
 --[[
     qb-target
@@ -121,7 +121,7 @@ Config.NotificationsResource = "ox_lib" -- The notification system folder name t
     vms_notifyv2
 ]]
 
-Config.WeatherSync = 'renewed-weathersync'
+Config.WeatherSync = 'qb-weathersync'
 --SUPPORTED WEATHER SYNC SCRIPT NAMES TO PUT IN: Config.WeatherSync = ""
 --[[
     tmc
@@ -198,8 +198,8 @@ Config.VehicleKeysResource = 'qb-vehiclekeys' -- The vehicle key system resource
     ak47_vehiclekeys
 ]]
 
-Config.Clothing = 'esx_skin'
-Config.ClothingResource = 'esx_skin' -- The clothing system resource folder name
+Config.Clothing = 'qb-clothing'
+Config.ClothingResource = 'qb-clothing' -- The clothing system resource folder name
 --SUPPORTED CLOTHING SCRIPT NAMES TO PUT IN: Config.Clothing = ""
 --[[
     tmc

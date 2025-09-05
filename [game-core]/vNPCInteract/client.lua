@@ -123,10 +123,10 @@ local npcList = {
         subtitleSpeed = 17
     },
 
-    -- NPC Shop Nam
+    -- NPC Shop Nam 
     {
         model     = "a_m_y_vinewood_02",
-        coords    = vector3(80.169, -1387.777, 29.376),
+        coords    = vector3(-780.46, -589.52, 30.13),
         heading   = 182.296,
         scenario  = "WORLD_HUMAN_STAND_IMPATIENT",
         name      = "Tony",
@@ -139,7 +139,7 @@ local npcList = {
     -- NPC Shop Nữ
     {
         model     = "a_f_y_bevhills_01",
-        coords    = vector3(76.020, -1387.650, 29.376),
+        coords    = vector3(-772.02, -590.84, 30.13),
         heading   = 171.526,
         scenario  = "WORLD_HUMAN_STAND_MOBILE",
         name      = "Linda",
@@ -148,10 +148,10 @@ local npcList = {
         action    = "shop_clothing_female",
         subtitleSpeed = 24
     },
-    -- NPC Shop Nam
+    -- NPC Shop Nam Luxury
     {
         model     = "a_m_y_vinewood_02",
-        coords    = vector3(-812.735, -600.977, 30.275),
+        coords    = vector3(-782.15, -573.03, 30.11),
         heading   = 319.724,
         scenario  = "WORLD_HUMAN_STAND_IMPATIENT",
         name      = "Tony",
@@ -161,10 +161,10 @@ local npcList = {
         subtitleSpeed = 24
     },
 
-    -- NPC Shop Nữ
+    -- NPC Shop Nữ Luxury
     {
         model     = "a_f_y_bevhills_01",
-        coords    = vector3(-797.051, -603.692, 30.275),
+        coords    = vector3(-786.18, -574.24, 30.1),
         heading   = 60.771,
         scenario  = "WORLD_HUMAN_STAND_MOBILE",
         name      = "Linda",
@@ -371,5 +371,26 @@ RegisterNpcAction("open_vehicle_shop", function()
     -- Gửi lệnh đến server mở UI
     TriggerServerEvent("d3x_vehicleshop:RequestVehicleData")
 end)
+
+-- Shop quần áo NAM (thường)
+RegisterNpcAction("shop_clothing_male", function()
+    TriggerEvent("tom_clothes:openShop", "male")
+end)
+
+-- Shop quần áo NỮ (thường)
+RegisterNpcAction("shop_clothing_female", function()
+    TriggerEvent("tom_clothes:openShop", "female")
+end)
+
+-- Shop quần áo NAM Luxury
+RegisterNpcAction("shop_clothing_male_luxury", function()
+    TriggerEvent("tom_clothes:openLuxuryShop", "male")
+end)
+
+-- Shop quần áo NỮ Luxury
+RegisterNpcAction("shop_clothing_female_luxury", function()
+    TriggerEvent("tom_clothes:openLuxuryShop", "female")
+end)
+
 
 exports("RegisterNpcAction", RegisterNpcAction)

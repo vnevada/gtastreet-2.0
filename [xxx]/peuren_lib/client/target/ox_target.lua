@@ -33,7 +33,27 @@ Target = {
                 groups = v.jobs,
             }
         end
-        return exports[Config.TargetResource]:addLocalEntity(entities, tOptions)
+        local ret = exports[Config.TargetResource]:addLocalEntity(entities, tOptions)
+
+        -- Thêm DOT (nếu export tồn tại)
+        if exports.ox_target and exports.ox_target.AddIndicatorDot then
+        local function addDotForEntity(ent)
+            if DoesEntityExist(ent) then
+            local id  = ('ent:%d'):format(ent)
+            local pos = GetEntityCoords(ent)
+            -- exports.ox_target:AddIndicatorDot(id, pos, { distance = distance or 4.0, zOffset = 0.55 })
+            end
+        end
+
+        if type(entities) == 'table' then
+            for _, ent in pairs(entities) do addDotForEntity(ent) end
+        else
+            addDotForEntity(entities)
+        end
+        end
+
+        return ret
+
     end,
     AddNetworkedEntity = function(netId, options, distance)
         local tOptions = {}

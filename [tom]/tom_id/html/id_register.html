@@ -91,7 +91,7 @@
                         <p><i class="fa-solid fa-gun"></i> <strong>Loại:</strong> Giấy phép Sở hữu Súng</p>
                         <p><i class="fa-solid fa-dollar-sign"></i> <strong>Phí:</strong> $50.00/giấy phép</p>
                         <p><i class="fa-solid fa-circle-info"></i> <strong>Trạng thái:</strong> <span
-                                class="status-inactive">Không hoạt động</span></p>
+                                class="status-active">Hoạt động</span></p>
                         <div class="actions admin-only">
                             <i class="fa-solid fa-pen-to-square" title="Sửa"></i>
                             <i class="fa-solid fa-eye" title="Xem"></i>
@@ -236,27 +236,75 @@
                 </div>
             </form>
 
-            <!-- <div id="firearmsCardView" class="view">
-                <div class="search-bar">
-                    <input type="text" id="firearmsSearch" placeholder="Search firearms cards...">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+            <form id="firearmsLicenseForm" class="view" style="display: none;">
+                <div class="profile-form">
+                    <div class="avatar-section">
+                        <div class="avatar-label">
+                            <img id="firearmsAvatarPreview" src="avatar_placeholder.png" alt="Ảnh đại diện" />
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="form-group two-col">
+                            <div>
+                                <label for="firearmsLastName">Tên</label>
+                                <input type="text" id="firearmsLastName" name="lastName" required />
+                            </div>
+                            <div>
+                                <label for="firearmsFirstName">Họ</label>
+                                <input type="text" id="firearmsFirstName" name="firstName" required />
+                            </div>
+                            <div>
+                                <label for="firearmsPhoneNumber">Số điện thoại</label>
+                                <input type="text" id="firearmsPhoneNumber" name="phoneNumber" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsGender">Giới Tính</label>
+                            <select id="firearmsGender" name="gender" required>
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsDob">Ngày sinh (DOB)</label>
+                            <input type="date" id="firearmsDob" name="dob" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsAddress">Địa chỉ</label>
+                            <input type="text" id="firearmsAddress" name="address" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsClass">Loại Giấy Phép Sử Dụng Vũ Khí</label>
+                            <select id="firearmsClass" name="licenseClass" required>
+                                <option value="F1">F1 – Súng ngắn (Handgun)</option>
+                                <option value="F2">F2 – Súng săn (Shotgun)</option>
+                                <option value="F3">F3 – Súng trường (Rifle)</option>
+                                <option value="CCW">CCW – Mang giấu (Concealed Carry)</option>
+                                <option value="S">S – Nhân viên bảo vệ (Duty Carry)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsPurpose">Mục đích xin cấp phép (tuỳ chọn)</label>
+                            <textarea id="firearmsPurpose" name="purpose" rows="3"
+                                placeholder="VD: thể thao bắn súng, săn bắn, tự vệ, công việc bảo vệ..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="backToSelectionFLBtn">
+                                <i class="fa-solid fa-arrow-left"></i> Quay lại
+                            </button>
+                            <button type="submit" class="btn btn-primary">Gửi Đăng Ký</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="card data-table-card">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Weapon Class</th>
-                                <th>Expiry Date</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="firearmsTableBody">
-                        </tbody>
-                    </table>
-                </div>
-            </div> -->
+            </form>
 
             <div id="policePanelView" class="view" style="display: none;">
                 <div class="search-bar">
@@ -326,9 +374,9 @@
         </main>
     </div>
 
-    <div id="popupMessage" class="custom-popup hidden">
+    <!-- <div id="popupMessage" class="custom-popup hidden">
         🔒 Firearms License hiện chưa khả dụng.
-    </div>
+    </div> -->
 
     <div id="confirmPopup" class="modal hidden">
         <div class="modal-content">
@@ -516,6 +564,97 @@
             </div>
         </div>
     </div>
+
+    <!-- FIREARMS LICENSE UI -->
+    <div id="firearmsLicenseUI" class="hidden">
+        <div class="ui-container">
+            <div class="id-card">
+                <img src="watermarkfa.png" class="id-watermark" alt="Watermark">
+                <div class="hologram-overlay"></div>
+
+                <div class="flag-underlay-wrapper">
+                    <div class="avatar-id-block">
+                        <!-- ẢNH: thêm id để JS set avatar -->
+                        <img id="firearmsAvatarField" src="avatar3.jpg" class="flag-underlay" alt="Avatar">
+                        <div class="pair-signature-under">
+                            <!-- Chữ ký (tuỳ chọn) -->
+                            <div class="pair-value-signature" id="firearmsSignatureField">Huynh</div>
+                        </div>
+                    </div>
+
+                    <img src="flag_valid.png" class="logo-corner" alt="LS Flag">
+
+                    <div class="flag-underlay-text">
+                        <!-- HỌ (SURNAME) -->
+                        <div class="info-value"><strong>SURNAME</strong></div>
+                        <div id="firearmsLastnameField">TOM</div>
+
+                        <!-- TÊN + NGÀY SINH -->
+                        <div class="info-row name-dob-row">
+                            <div class="info-block">
+                                <div class="info-label">NAME</div>
+                                <div class="info-data" id="firearmsFirstnameField">HUYNH</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF BIRTH</div>
+                                <div class="info-data" id="firearmsDobField">01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <!-- GIỚI TÍNH + LOẠI + NGÀY CẤP -->
+                        <div class="info-row">
+                            <div class="info-block">
+                                <div class="info-label">SEX</div>
+                                <div class="info-data" id="firearmsGenderField">M</div>
+                            </div>
+                            <div class="info-block">
+                                <div class="info-label">TYPE</div>
+                                <div class="info-data" id="firearmsTypeField">GLOCK</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF ISSUE</div>
+                                <div class="info-data" id="firearmsIssuedField" style="color: rgb(30, 121, 27);">
+                                    01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <!-- SỐ GIẤY PHÉP + NGÀY HẾT HẠN -->
+                        <div class="id-signature-row">
+                            <div class="pair-block">
+                                <div class="pair-label">LICENSE NO</div>
+                                <div class="pair-value" id="firearmsIdField">0123456789</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF EXPIRY</div>
+                                <div class="info-data" id="firearmsExpiredField" style="color: rgb(163, 7, 7);">
+                                    01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <!-- ĐỊA CHỈ -->
+                        <div class="pair-block-add">
+                            <div class="pair-label-add">ADDRESS</div>
+                            <div class="pair-value-add" id="firearmsAddressField">
+                                132 Vespucci Blvd, Little Seoul, Los Santos 90210
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flags-info">
+                    <div class="flags">
+                        <img src="flag_usa.png" alt="Seal">
+                        <img src="flag_firearms1.png" alt="Flag US">
+                    </div>
+                    <div class="flag-text">
+                        <div class="line1">SAN ANDREAS FIREARMS LICENSE</div>
+                        <div class="line2">CITY OF LOS SANTOS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
 
     <div id="nearbyPanelWrapper" class="nearby-wrapper hidden">

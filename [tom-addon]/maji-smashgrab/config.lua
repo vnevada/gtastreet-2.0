@@ -5,7 +5,7 @@ Config.Framework = 'esx' -- 'qb-core', 'qbox', 'esx', 'ox', 'auto'
 
 -- Progress bar settings
 Config.ProgressBar = {
-    Duration = 20000, -- 5 seconds
+    Duration = 5000, -- 5 seconds
     Label = 'Đang lục lọi...',
     useWhileDead = false,
     canCancel = true,
@@ -74,10 +74,10 @@ Config.ItemModels = {
 
 -- Seats where items can spawn
 Config.VehicleSeats = {
-    [-1] = 'Driver Seat',
-    [0] = 'Passenger Seat',
-    [1] = 'Rear Left',
-    [2] = 'Rear Right',
+    [-1] = "ghế lái",
+    [0]  = "ghế phụ",
+    [1]  = "ghế sau bên trái",
+    [2]  = "ghế sau bên phải"
 }
 
 -- Notification settings
@@ -91,8 +91,8 @@ Config.Notifications = {
 
 -- Police settings
 Config.Police = {
-    AlertChance = 50, -- 50% chance to alert police
-    RequiredCops = 0, -- Minimum cops online
+    AlertChance = 100, -- 50% chance to alert police
+    RequiredCops = 1, -- Minimum cops online
     JobNames = {'police', 'sheriff'} -- Police job names
 }
 
@@ -134,17 +134,19 @@ Config.VehicleSpawnChances = {
 
 -- Dispatch system settings
 Config.Dispatch = {
-    Enable = true, -- Enable dispatch alerts
-    System = 'auto', -- 'auto', 'ps-dispatch', 'cd_dispatch', 'core_dispatch', 'linden_outlawalert', 'rcore_dispatch', 'qs-dispatch', 'custom'
-    AlertCode = '10-31', -- Police code for vehicle break-in
-    AlertMessage = 'Đang có một vụ đột nhập xe cộ đang diễn ra. Hãy kiểm tra khu vực này.',
+    Enable = true,
+    System = 'op-dispatch',
+    AlertCode = '10-31',
+    -- Dùng template có %s để format bằng tên đường:
+    AlertMessage = 'Đang có một vụ đột nhập xe cộ đang diễn ra tại %s. Hãy kiểm tra khu vực này.',
     BlipSettings = {
-        sprite = 161, -- Blip sprite
-        color = 1, -- Blip color (red)
-        scale = 1.0, -- Blip scale
-        time = 120000 -- Blip duration (5 minutes)
+        sprite = 161,
+        color  = 1,
+        scale  = 1.0,
+        time   = 120000
     }
 }
+
 
 -- Target system settings
 Config.Target = {

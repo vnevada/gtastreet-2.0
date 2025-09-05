@@ -38,6 +38,14 @@ lib.Framework.RegisterCallback("peuren_chopshop:BuyItem", function(source, cb, d
 
     lib.Inventory.AddItem(source, Config.PawnShop[dealer].Buy[item].name, amount)
     TriggerClientEvent("peuren_lib:notify", source, lib.Locale("notify_buy_success_title"), lib.Locale("notify_buy_success_description"):format(money), "success")
+    DealerBuyLogger(
+        source,                             -- Player ID
+        dealer,                             -- Dealer
+        Config.PawnShop[dealer].Buy[item].label or item, -- Label (nếu có)
+        Config.PawnShop[dealer].Buy[item].name,          -- Item name
+        amount,                             -- Số lượng
+        money                               -- Tổng tiền
+    )
     cb(true)
 end)
 
@@ -60,6 +68,13 @@ lib.Framework.RegisterCallback("peuren_chopshop:SellItem", function(source, cb, 
     table.insert(PawnShop.data[dealer][item].sales, {amount = amount, timeStamp = os.time()})
 
     TriggerClientEvent("peuren_lib:notify", source, lib.Locale("notify_sale_success_title"), lib.Locale("notify_sale_success_description"):format(money), "success")
-    
+    DealerSellLogger(
+        source,                    -- Player ID
+        dealer,                    -- Dealer
+        PawnShop.data[dealer][item].label or item, -- Label (nếu có)
+        item,                      -- Item code
+        amount,                    -- Số lượng
+        money                      -- Tổng tiền
+    )
     cb(true)
 end)

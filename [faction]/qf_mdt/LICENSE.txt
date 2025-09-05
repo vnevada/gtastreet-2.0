@@ -1,0 +1,18 @@
+Copyright (c) 2025 QF Developers (https://qfdevelopers.com)
+
+All rights reserved.
+
+This script is protected by copyright law. Purchasing a license grants the buyer the right to use this script on **one FiveM server only**.
+
+The following actions are strictly prohibited:
+- Sharing, copying, redistributing or publishing this script (including any part of it) without the author's written permission.
+- Deobfuscating, modifying, or reverse-engineering the code.
+- Reselling or rebranding this script.
+
+Violations will be reported to appropriate platforms (GitHub, Discord, Google, Sellix, etc.) and enforced under the DMCA and relevant copyright laws.
+
+This license is non-expiring, but valid only when obtained through an **authorized purchase** from https://qfdevelopers.com or official partner stores.
+
+By using this script, you agree to the terms above.
+
+For inquiries or support, contact us at: qfdevelopers@gmail.com

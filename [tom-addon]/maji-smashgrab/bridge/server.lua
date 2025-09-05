@@ -78,109 +78,135 @@ function Bridge.Server.AddMoney(source, amount, type)
     return false
 end
 
-function Bridge.Server.GetPoliceCount()
-    local count = 0
-    local players = GetPlayers()
-    
-    for _, playerId in pairs(players) do
-        local Player = Bridge.Server.GetPlayer(tonumber(playerId))
+local json = json or { encode = function(x) return tostring(x) end } -- phòng khi thiếu
+
+local DISPATCH_ALIASES = {
+  'op-dispatch',        -- nhiều repo dùng tên này
+  'Opto_dispatch',      -- bản bạn đưa ví dụ event
+  'ps-dispatch',
+  'cd_dispatch',
+  'core_dispatch',
+  'linden_outlawalert',
+  'rcore_dispatch',
+  'qs-dispatch',
+}
+
+local function DetectDispatchSystem()
+    for _, name in ipairs(DISPATCH_ALIASES) do
+        local state = GetResourceState(name)
+        print(("[DBG][Detect] %s -> %s"):format(name, state))
+        if state == 'started' then
+            return name
+        end
+    end
+    return 'none'
+end
+
+local function GetStreetLabel(coords)
+    if not coords or not coords.x then return "khu vực không rõ" end
+    local ok, s1, s2 = pcall(GetStreetNameAtCoord, coords.x + 0.0, coords.y + 0.0, coords.z + 0.0)
+    if ok and s1 then
+        local main = GetStreetNameFromHashKey(s1)
+        local cross = (s2 and s2 ~= 0) and GetStreetNameFromHashKey(s2) or nil
+        if cross and cross ~= "" then return (main or "?") .. " & " .. cross end
+        return main or "khu vực không rõ"
+    end
+    return string.format("(%.2f, %.2f, %.2f)", coords.x, coords.y, coords.z)
+end
+
+local function safeFormat(fmt, street)
+    -- cố gắng format bằng string.format; nếu lỗi (không có %s) thì gsub; nếu vẫn không có, nối thêm
+    if not fmt or fmt == "" then fmt = "Đang có một vụ đột nhập xe cộ đang diễn ra tại %s. Hãy kiểm tra khu vực này." end
+    local ok, out = pcall(string.format, fmt, street)
+    if ok and out and out ~= fmt then return out end
+    local replaced = fmt:gsub("%%s", street)
+    if replaced ~= fmt then return replaced end
+    return (fmt .. " " .. street)
+end
+
+
+function Bridge.Server.PoliceAlert(src, coords, message)
+    print(("[DBG][PoliceAlert] src=%s coords=(%.2f,%.2f,%.2f) msg=%s")
+        :format(src or "nil", coords.x, coords.y, coords.z, message or "nil"))
+
+    if Config.Dispatch.Enable then
+        print("[DBG][PoliceAlert] Dispatch.Enable = true -> SendDispatchAlert")
+        SendDispatchAlert(src, coords, message)
+        return
+    end
+
+    print("[DBG][PoliceAlert] Dispatch.Enable = false -> fallback notify to police players")
+    for _, playerId in ipairs(GetPlayers()) do
+        playerId = tonumber(playerId)
+        local Player = Bridge.Server.GetPlayer(playerId)
         if Player then
             local job = ''
-            
+            local onduty = true
             if Bridge.Framework == 'qb-core' or Bridge.Framework == 'qbox' then
                 job = Player.PlayerData.job.name
+                onduty = (Player.PlayerData.job.onduty == true)
             elseif Bridge.Framework == 'esx' then
                 job = Player.job.name
             elseif Bridge.Framework == 'ox' then
                 job = Player.job or ''
             end
-            
-            for _, policeJob in pairs(Config.Police.JobNames) do
-                if job == policeJob then
-                    count = count + 1
+            print(("[DBG][PoliceAlert] id=%s job=%s onduty=%s"):format(playerId, job, tostring(onduty)))
+
+            for _, policeJob in ipairs(Config.Police.JobNames) do
+                if job == policeJob and onduty then
+                    TriggerClientEvent('smashgrab:client:policeAlert', playerId, coords, message)
                     break
                 end
             end
         end
     end
-    
-    return count
 end
 
-function Bridge.Server.PoliceAlert(coords, message)
-    if Config.Dispatch.Enable then
-        SendDispatchAlert(coords, message)
-    else
-        local players = GetPlayers()
-        
-        for _, playerId in pairs(players) do
-            local Player = Bridge.Server.GetPlayer(tonumber(playerId))
-            if Player then
-                local job = ''
-                
-                if Bridge.Framework == 'qb-core' or Bridge.Framework == 'qbox' then
-                    job = Player.PlayerData.job.name
-                elseif Bridge.Framework == 'esx' then
-                    job = Player.job.name
-                elseif Bridge.Framework == 'ox' then
-                    job = Player.job or ''
-                end
-                
-                for _, policeJob in pairs(Config.Police.JobNames) do
-                    if job == policeJob then
-                        TriggerClientEvent('smashgrab:client:policeAlert', tonumber(playerId), coords, message)
-                        break
-                    end
-                end
-            end
-        end
+function SendDispatchAlert(src, coords, message)
+    local configured = Config.Dispatch.System or 'auto'
+    local system = configured
+    if configured == 'auto' then
+        system = DetectDispatchSystem()
     end
-end
+    print(("[DBG][SendDispatch] by src=%s system=%s configured=%s coords=(%.2f,%.2f,%.2f)")
+        :format(src or "nil", system, configured, coords.x, coords.y, coords.z))
 
-function DetectDispatchSystem()
-    local systems = {
-        'ps-dispatch',
-        'cd_dispatch', 
-        'core_dispatch',
-        'linden_outlawalert',
-        'rcore_dispatch',
-        'qs-dispatch'
-    }
-    
-    for _, system in pairs(systems) do
-        if GetResourceState(system) == 'started' then
-            return system
-        end
-    end
-    
-    return 'none'
-end
+    -- Gói dữ liệu chung
+    local code   = Config.Dispatch.AlertCode or "10-90"
+    local title  = "Trộm Xe"
+    local text   = Config.Dispatch.AlertMessage or (message or "Vehicle break-in reported")
 
-function SendDispatchAlert(coords, message)
-    local dispatchSystem = Config.Dispatch.System
-    
-    if dispatchSystem == 'auto' then
-        dispatchSystem = DetectDispatchSystem()
-    end
-    
-    local alertData = {
-        coords = coords,
-        message = Config.Dispatch.AlertMessage,
-        code = Config.Dispatch.AlertCode,
-        sprite = Config.Dispatch.BlipSettings.sprite,
-        color = Config.Dispatch.BlipSettings.color,
-        scale = Config.Dispatch.BlipSettings.scale,
-        time = Config.Dispatch.BlipSettings.time
-    }
-    
-    if dispatchSystem == 'ps-dispatch' then
-        exports['ps-dispatch']:VehicleTheft(alertData)
-    elseif dispatchSystem == 'cd_dispatch' then
+    if system == 'ps-dispatch' then
+        exports['ps-dispatch']:VehicleTheft({
+            coords = vector3(coords.x, coords.y, coords.z),
+            message = text,
+            code = code,
+        })
+        print("[DBG][SendDispatch] -> ps-dispatch:VehicleTheft sent")
+
+    elseif system == 'op-dispatch' or system == 'Opto_dispatch' then
+        local job   = (Config.Police.JobNames and Config.Police.JobNames[1]) or "police"
+        local panic = false
+        local id    = tonumber(src or 0) or 0
+
+        local title = "Trộm Xe"
+        local text  = message or "Đang có một vụ đột nhập xe cộ đang diễn ra."
+
+        TriggerEvent('Opto_dispatch:Server:SendAlert',
+            job, title, text,
+            vector3(coords.x, coords.y, coords.z),
+            panic, id
+        )
+        SendTempBlipToPolice(coords, 60.0, 10000, src)
+        print(("[DBG][SendDispatch] -> Opto_dispatch:Server:SendAlert text=%s"):format(text))
+
+
+    elseif system == 'cd_dispatch' then
         TriggerEvent('cd_dispatch:AddNotification', {
             job_table = Config.Police.JobNames,
-            coords = coords,
-            title = Config.Dispatch.AlertCode .. ' - Vehicle Break-in',
-            message = Config.Dispatch.AlertMessage,
+            coords = vector3(coords.x, coords.y, coords.z),
+            title = code .. ' - ' .. title,
+            message = text,
             flash = 0,
             unique_id = math.random(1000000, 9999999),
             blip = {
@@ -188,74 +214,81 @@ function SendDispatchAlert(coords, message)
                 scale = Config.Dispatch.BlipSettings.scale,
                 colour = Config.Dispatch.BlipSettings.color,
                 flashes = false,
-                text = "Vehicle Break-in",
-                time = (Config.Dispatch.BlipSettings.time / 1000),
+                text = title,
+                time = (Config.Dispatch.BlipSettings.time or 10000) / 1000,
             }
         })
-    elseif dispatchSystem == 'core_dispatch' then
-        exports['core_dispatch']:addCall(Config.Dispatch.AlertCode, Config.Dispatch.AlertMessage, {
-            {icon = "fas fa-car", info = "Vehicle Break-in"}
-        }, {coords[1], coords[2], coords[3]}, Config.Police.JobNames[1], 5000, Config.Dispatch.BlipSettings.sprite, Config.Dispatch.BlipSettings.color)
-    elseif dispatchSystem == 'linden_outlawalert' then
+        print("[DBG][SendDispatch] -> cd_dispatch:AddNotification sent")
+
+    elseif system == 'core_dispatch' then
+        exports['core_dispatch']:addCall(code, text, {
+            {icon = "fas fa-car", info = title}
+        }, {coords.x, coords.y, coords.z}, (Config.Police.JobNames and Config.Police.JobNames[1]) or "police",
+        5000, Config.Dispatch.BlipSettings.sprite, Config.Dispatch.BlipSettings.color)
+        print("[DBG][SendDispatch] -> core_dispatch:addCall sent")
+
+    elseif system == 'linden_outlawalert' then
         local data = exports['linden_outlawalert']:outlawNotify({
-            displayCode = Config.Dispatch.AlertCode,
-            description = Config.Dispatch.AlertMessage,
+            displayCode = code,
+            description = text,
             isImportant = 0,
             recipientList = Config.Police.JobNames,
             length = 10000,
             infoM = 'fa-car',
-            info = 'Vehicle Break-in'
+            info = title
         })
-        local callId = data.callId
         exports['linden_outlawalert']:outlawBlip({
-            callId = callId,
+            callId = data.callId,
             recipientList = Config.Police.JobNames,
-            location = coords,
+            location = vector3(coords.x, coords.y, coords.z),
             blipSettings = {
                 sprite = Config.Dispatch.BlipSettings.sprite,
-                color = Config.Dispatch.BlipSettings.color,
-                scale = Config.Dispatch.BlipSettings.scale,
-                text = 'Vehicle Break-in'
+                color  = Config.Dispatch.BlipSettings.color,
+                scale  = Config.Dispatch.BlipSettings.scale,
+                text   = title
             }
         })
-    elseif dispatchSystem == 'rcore_dispatch' then
+        print("[DBG][SendDispatch] -> linden_outlawalert sent")
+
+    elseif system == 'rcore_dispatch' then
         TriggerEvent('rcore_dispatch:server:sendAlert', {
-            code = Config.Dispatch.AlertCode,
+            code = code,
             default_priority = 'medium',
-            coords = coords,
+            coords = vector3(coords.x, coords.y, coords.z),
             job = Config.Police.JobNames,
-            text = Config.Dispatch.AlertMessage,
+            text = text,
             type = 'alerts',
-            blip_time = Config.Dispatch.BlipSettings.time,
+            blip_time = Config.Dispatch.BlipSettings.time or 10000,
             blip = {
                 sprite = Config.Dispatch.BlipSettings.sprite,
                 colour = Config.Dispatch.BlipSettings.color,
                 scale = Config.Dispatch.BlipSettings.scale
             }
         })
-    elseif dispatchSystem == 'qs-dispatch' then
-        exports['qs-dispatch']:VehicleTheft(coords, Config.Dispatch.AlertMessage)
+        print("[DBG][SendDispatch] -> rcore_dispatch:server:sendAlert sent")
+
+    elseif system == 'qs-dispatch' then
+        exports['qs-dispatch']:VehicleTheft(vector3(coords.x, coords.y, coords.z), text)
+        print("[DBG][SendDispatch] -> qs-dispatch:VehicleTheft sent")
+
     else
-        -- Fallback to basic system
         print('^3[SmashGrab]^0 No dispatch system detected, using fallback alerts')
-        local players = GetPlayers()
-        
-        for _, playerId in pairs(players) do
-            local Player = Bridge.Server.GetPlayer(tonumber(playerId))
+        for _, playerId in ipairs(GetPlayers()) do
+            playerId = tonumber(playerId)
+            local Player = Bridge.Server.GetPlayer(playerId)
             if Player then
-                local job = ''
-                
+                local job, onduty = '', true
                 if Bridge.Framework == 'qb-core' or Bridge.Framework == 'qbox' then
                     job = Player.PlayerData.job.name
+                    onduty = (Player.PlayerData.job.onduty == true)
                 elseif Bridge.Framework == 'esx' then
                     job = Player.job.name
                 elseif Bridge.Framework == 'ox' then
                     job = Player.job or ''
                 end
-                
-                for _, policeJob in pairs(Config.Police.JobNames) do
-                    if job == policeJob then
-                        TriggerClientEvent('smashgrab:client:policeAlert', tonumber(playerId), coords, message)
+                for _, pj in ipairs(Config.Police.JobNames) do
+                    if job == pj and onduty then
+                        TriggerClientEvent('smashgrab:client:policeAlert', playerId, coords, message)
                         break
                     end
                 end
@@ -263,3 +296,4 @@ function SendDispatchAlert(coords, message)
         end
     end
 end
+

@@ -3,7 +3,7 @@ local allEvents = {
     ["core_function:server:FinePlayerCash"] = false,
 }
 
-local fiveguard_resource = ""
+local fiveguard_resource = "fiveguard"
 AddEventHandler("fg:ExportsLoaded", function(fiveguard_res, res)
     if res == "*" or res == GetCurrentResourceName() then
         fiveguard_resource = fiveguard_res

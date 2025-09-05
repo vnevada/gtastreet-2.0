@@ -5,7 +5,7 @@ Config = {}
 Config.JobName = 'Pizza Delivery'
 
 Config.Lib = 'ox_lib'
-Config.Interaction = 'tom_interaction'
+Config.Interaction = 'ox_target'
 Config.TriggerSecurity = 'fiveguard'
 
 Config.Logs = {

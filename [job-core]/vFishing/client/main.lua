@@ -191,53 +191,92 @@ RegisterNetEvent('vFishing:client:StartFishing', function()
 
         -- PlayerData.FishingData.Seconds = math.random(1000, 3000) -- 25 -30
 
-    PlayerData.FishingData.Seconds = math.random(25000, 30000) -- 25 -30
-    -- if PlayerData.InBoat then PlayerData.FishingData.Seconds = math.random(17000, 25000) end
-
-    local count = 1
+    PlayerData.FishingData.Seconds = math.random(25, 30) -- giây
+    local last = GetGameTimer()
     while PlayerData.FishingData.Progress and PlayerData.Fishing do
+        local now = GetGameTimer()
+        if now - last >= 1000 then
+            PlayerData.FishingData.Seconds = PlayerData.FishingData.Seconds - 1
+            -- print(('[DBG] còn %ds'):format(PlayerData.FishingData.Seconds))
+            last = now
+            if PlayerData.FishingData.Seconds <= 0 then
+                PlayerData.FishingData.Progress = false
+            end
+        end
         if IsControlJustReleased(0, 22) then
             exports['vteam_2dtext']:Show2DText('~r~Thất bại')
             StopFishing()
             return
         end
-
         local results = CheckAFK()
         if results then return end
-
-        print(PlayerData.FishingData.Seconds)
-
-        if PlayerData.FishingData.Seconds > 0 then
-            PlayerData.FishingData.Seconds -= 10
-        else
-            PlayerData.FishingData.Progress = false
-        end
-        Citizen.Wait(1)
+        Wait(0)
     end
+
 
     if PlayerData.Fishing then
-        exports['vteam_2dtext']:Show2DText('~w~Chuẩn bị giật cần câu...')
-        if LocalPlayer.state.PlayHours.Hours < 20 then
-            PlaySoundFrontend(-1, "Hack_Success", "DLC_HEIST_BIOLAB_PREP_HACKING_SOUNDS", true)
-        end
-        PlayerData.FishingData.Pressed = true
-        PlayerData.FishingData.Seconds = 5000
-        print(PlayerData.FishingData.Seconds)
-        Wait(PlayerData.FishingData.Seconds)
-        local success = exports['rm_minigames']:buttonMashing(6, 15)
-        if success then
-            status, entity = IsPlayerInVehicle()
-            if status and GetEntityType(entity) == 2 then
-                SetPlayerFish(true)
-                PlayerData.Passed += 1
-            else
-                SetPlayerFish(false)
-            end
-        else
-            exports['vteam_2dtext']:Show2DText('~r~Missed')
-            StopFishing()
-        end
+    exports['vteam_2dtext']:Show2DText('~w~Chuẩn bị giật cần câu...')
+    if LocalPlayer.state.PlayHours.Hours < 20 then
+        PlaySoundFrontend(-1, "Hack_Success", "DLC_HEIST_BIOLAB_PREP_HACKING_SOUNDS", true)
     end
+    PlayerData.FishingData.Pressed = true
+    PlayerData.FishingData.Seconds = 5000
+    print(PlayerData.FishingData.Seconds)
+
+    -- chờ đúng 5s
+    Wait(PlayerData.FishingData.Seconds)
+
+    -- ✅ In TRƯỚC khi gọi để biết có nhảy vào call không
+    -- print('[DBG] about to call rm_minigames:buttonMashing(6, 15)')
+    -- print('[DBG] rm_minigames state:', GetResourceState('rm_minigames'))
+
+    -- Dọn focus cũ đề phòng
+    SetNuiFocus(false, false)
+
+    -- ✅ Bọc pcall để bắt lỗi runtime trong export
+    local success, result
+    local done = false
+
+    CreateThread(function()
+        success, result = pcall(function()
+            return exports['rm_minigames']:buttonMashing(6, 15)
+            -- Nếu lib yêu cầu thêm "duration" -> ví dụ: buttonMashing(6, 15, 5000)
+        end)
+        done = true
+    end)
+
+    -- ✅ Watchdog timeout 15s: nếu minigame không trả về -> log lý do
+    local untilTime = GetGameTimer() + 15000
+    while not done and GetGameTimer() < untilTime do
+        Wait(0)
+    end
+
+    if not done then
+        -- print('^1[DBG] Minigame HANG (timeout 15s). Kiểm tra NUI errors của rm_minigames trong F8 (Console/Network). ^7')
+        SetNuiFocus(false, false)
+        exports['vteam_2dtext']:Show2DText('~r~Lỗi minigame')
+        StopFishing()
+        return
+    end
+
+    -- ✅ ĐÃ trả về (dù thành công hay exception)
+    -- print('[DBG] rm_minigames pcall success=', success, ' result=', tostring(result))
+    SetNuiFocus(false, false)
+
+    if success and result == true then
+        local status, entity = IsPlayerInVehicle()
+        if status and GetEntityType(entity) == 2 then
+            SetPlayerFish(true)
+            PlayerData.Passed = (PlayerData.Passed or 0) + 1
+        else
+            SetPlayerFish(false)
+        end
+    else
+        exports['vteam_2dtext']:Show2DText('~r~Missed')
+        StopFishing()
+    end
+end
+
     
 end)
 

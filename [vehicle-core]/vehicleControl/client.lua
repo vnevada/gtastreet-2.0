@@ -182,28 +182,32 @@ function SetVehicleEngine(vehicleId, boolen)
 
     print("[DEBUG] SetVehicleEngine", vehicleId, "TargetState:", boolen)
 
-    -- Bật/tắt engine thực tế
-    SetVehicleEngineOn(vehicleId, boolen, true, false)
-    SetVehicleUndriveable(vehicleId, not boolen)
-    SetVehicleBrakeLights(vehicleId, not boolen)
-    FreezeEntityPosition(vehicleId, not boolen)
+    -- Bật/tắt động cơ (tham số 3 = instantly, tham số 4 = disableAutoStart)
+    -- disableAutoStart = true: ngăn GTA tự khởi động lại engine khi vào xe
+    SetVehicleEngineOn(vehicleId, boolen, true, true)
 
-    -- ✅ Đồng bộ state để các client khác thấy
+    -- KHÔNG khóa vật lý/đóng băng để xe có quán tính khi tắt máy
+    -- SetVehicleUndriveable(vehicleId, not boolen)
+    -- SetVehicleBrakeLights(vehicleId, not boolen)
+    -- FreezeEntityPosition(vehicleId, not boolen)
+
+    -- Giữ máy nổ khi rời xe (rất quan trọng)
+    SetVehicleKeepEngineOnWhenAbandoned(vehicleId, boolen)
+
+    -- Đồng bộ state cho client khác
     Entity(vehicleId).state:set('Engine', boolen, true)
 
-    -- ✅ Cập nhật bộ nhớ engine chính (thread sử dụng)
+    -- Cache
     LastEngineState = LastEngineState or {}
+    LastLocalEngineState = LastLocalEngineState or {}
     LastEngineState[plate] = boolen
     LastLocalEngineState[plate] = boolen
 
-    -- ✅ Cập nhật trạng thái engine tại local (button sử dụng)
-    LastLocalEngineState = LastLocalEngineState or {}
-    LastLocalEngineState[plate] = boolen
-
-    print("[DEBUG] Final States -> EngineRunning:", GetIsVehicleEngineRunning(vehicleId), 
-          "Undriveable:", not boolen, 
+    print("[DEBUG] Final States -> EngineRunning:", GetIsVehicleEngineRunning(vehicleId),
           "Frozen:", IsEntityPositionFrozen(vehicleId))
 end
+
+
 
 
 Citizen.CreateThread(function()
@@ -222,16 +226,17 @@ Citizen.CreateThread(function()
                         if LastEngineState[plate] ~= engineState then
                             LastEngineState[plate] = engineState
 
+                            -- BÊN TRONG THREAD ĐỒNG BỘ ENGINE STATE
                             if engineState then
                                 print("[DEBUG] Force ON engine:", plate)
-                                SetVehicleEngineOn(vehicle, true, true, false)
-                                SetVehicleUndriveable(vehicle, false)
-                                FreezeEntityPosition(vehicle, false)
+                                SetVehicleEngineOn(vehicle, true, true, true)
+                                SetVehicleKeepEngineOnWhenAbandoned(vehicle, true)
+                                -- KHÔNG đụng vào Freeze/Undriveable ở đây
                             else
                                 print("[DEBUG] Force OFF engine:", plate)
-                                SetVehicleEngineOn(vehicle, false, true, false)
-                                SetVehicleUndriveable(vehicle, true)
-                                FreezeEntityPosition(vehicle, true)
+                                SetVehicleEngineOn(vehicle, false, true, true)
+                                SetVehicleKeepEngineOnWhenAbandoned(vehicle, false)
+                                -- KHÔNG đụng vào Freeze/Undriveable ở đây
                             end
                         end
                     end
@@ -467,10 +472,10 @@ Citizen.CreateThread(function()
         if IsLoaded then
             if Lock.Status == 'lock' then
                 Lock.Alpha = Lock.Alpha - 3
-                if Lock.Alpha > 0 then Draw2DText('~w~Phuong tien da ~r~duoc khoa', Lock.Alpha) end
+                if Lock.Alpha > 0 then Draw2DText('<font face="Roboto">~w~Phương tiện đã ~r~được khóa</font>', Lock.Alpha) end
             elseif Lock.Status == 'unlock' then
                 Lock.Alpha = Lock.Alpha - 3
-                if Lock.Alpha > 0 then Draw2DText('~w~Phuong tien da ~g~duoc mo khoa', Lock.Alpha) end
+                if Lock.Alpha > 0 then Draw2DText('<font face="Roboto">~w~Phương tiện đã ~g~được mở khóa</font>', Lock.Alpha) end
             end
             Sleep = 5
         end

@@ -10,7 +10,7 @@ Config.MoneyItem = "money"
 -- txh textures: 0 green, 1 red, 2 blue, 3 purple
 Config.Tables = {
     {
-		coords = vec3(1030.86, 46.58, 80.97),
+		coords = vec3(1096.46, 154.74, 81.91),
 		heading = 51.62,
 		model = 1783728142,
 		spawn = true,

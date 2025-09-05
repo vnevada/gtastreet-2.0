@@ -39,41 +39,50 @@ local function OpenCityhallLicenseUI()
     end)
 end
 
--- Tạo anchor 1 lần (không cần loop DrawText3D nữa)
+local CITYHALL_DOT_ID = 'zone:cityhall'
+
 CreateThread(function()
-    -- đợi UI/exports sẵn sàng một chút
     Wait(500)
 
-    -- Nếu đã tạo trước đó, gỡ ra
-    if cityhallAnchorId then
-        exports['tom_interaction']:RemoveEAnchor(cityhallAnchorId)
-        cityhallAnchorId = nil
+    if cityhallZoneId then
+        exports.ox_target:removeZone(cityhallZoneId)
+        cityhallZoneId = nil
     end
 
-    cityhallAnchorId = exports['tom_interaction']:AddEAnchorAtCoords(
-        cityhall,     -- vector3 của City Hall
-        "E",          -- ký tự hiển thị trong nút (nút E)
-        {
-            offset         = vector3(0.0, 0.0, 0.5), -- đẩy E lên 0.5m
-            radius         = 2.5,                    -- bán kính bấm E
-            maxVisibleDist = 15.0,                   -- xa hơn thì ẩn E
-            requireLos     = false,                   -- cần line-of-sight
-            prompt         = "Bấm E để đăng ký giấy tờ", -- ✅ prompt bên cạnh nút E
-            callback       = function()
-                OpenCityhallLicenseUI()             -- chạy đúng logic cũ
-            end
-        }
-    )
+    -- Tuỳ chỉnh lệch vị trí dot:
+    local dotCoords = vec3(cityhall.x, cityhall.y, cityhall.z)  -- có thể cộng X/Y nếu muốn lệch ngang
+    local zBump     = 0.35                                     -- nâng dot lên 0.35m
+    print('has AddIndicatorDot?', exports.ox_target and exports.ox_target.AddIndicatorDot)
+    -- dùng exports thay cho Indicator_AddDot
+    exports.ox_target:AddIndicatorDot(CITYHALL_DOT_ID, dotCoords, {
+        distance = 2.2,
+        zOffset  = zBump
+    })
+
+    cityhallZoneId = exports.ox_target:addSphereZone({
+        coords = cityhall,
+        radius = 2.5,
+        debug = false,
+        drawSprite = false,
+        showRadius = false,
+        options = {{
+            name = 'cityhall_register',
+            icon = 'fa-solid fa-id-card',
+            label = 'Đăng ký giấy tờ',
+            distance = 2.5,
+            onSelect = function(_) OpenCityhallLicenseUI() end
+        }}
+    })
 end)
 
--- Dọn dẹp khi resource stop (tránh anchor “mồ côi”)
+-- Khi stop resource (tuỳ chọn):
 AddEventHandler('onResourceStop', function(res)
-    if res ~= GetCurrentResourceName() then return end
-    if cityhallAnchorId then
-        exports['tom_interaction']:RemoveEAnchor(cityhallAnchorId)
-        cityhallAnchorId = nil
+    if res == GetCurrentResourceName() then
+        exports.ox_target:RemoveIndicatorDot(CITYHALL_DOT_ID)
     end
 end)
+
+
 
 -- Khi dùng ID Card
 exports('useIDCard', function(data, slot)
@@ -88,6 +97,13 @@ exports('useDriverLicense', function(data, slot)
     TriggerServerEvent("tom_id:openNearbyList", "driverlicense")
     return false
 end)
+
+-- Khi dùng Firearms License
+exports('useFirearmsLicense', function(data, slot)
+    TriggerServerEvent("tom_id:openNearbyList", "firearmslicense")
+    return false
+end)
+
 
 
 RegisterNetEvent("tom_id:openNearbyList", function(docType)
@@ -143,10 +159,10 @@ RegisterNUICallback("close", function(_, cb)
 end)
 
 RegisterNUICallback("submitForm", function(data, cb)
-    if not exports.vTutorial:CheckPlayerTask('kd3') then
-        exports.vTutorial:SetPlayerTask('kd3', true)
-        TriggerEvent('vTutorial:client:StartTutorial')
-    end
+    -- if not exports.vTutorial:CheckPlayerTask('kd3') then
+    --     exports.vTutorial:SetPlayerTask('kd3', true)
+    --     TriggerEvent('vTutorial:client:StartTutorial')
+    -- end
     TriggerServerEvent("tom_id:saveIdCard", data)
     cb("ok")
 end)
@@ -155,6 +171,12 @@ RegisterNUICallback("submitDriverLicense", function(data, cb)
     TriggerServerEvent("tom_id:saveDriverLicense", data)
     cb("ok")
 end)
+
+RegisterNUICallback("submitFirearmsLicense", function(data, cb)
+    TriggerServerEvent("tom_id:saveFirearmsLicense", data)
+    cb("ok")
+end)
+
 
 RegisterNUICallback("getSubmissions", function(_, cb)
     ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
@@ -219,21 +241,38 @@ RegisterNetEvent("tom_id:showDriverLicense", function(data)
   })
 end)
 
+-- Firearms License (self/target)
+RegisterNetEvent("tom_id:showFirearmsLicense", function(data)
+  SendNUIMessage({
+    type      = "showFirearmsLicense",
+    avatar    = data.avatar_url or data.avatar,
+    firstname = data.firstname,
+    lastname  = data.lastname,
+    dob       = data.dob,
+    gender    = data.gender,
+    issued    = data.issued,
+    expired   = data.expired,
+    id        = data.id,
+    address   = data.address,
+    viewer    = data.viewer or "self"
+  })
+end)
+
 
 RegisterNUICallback("sendMyIDToTarget", function(data, cb)
     local targetId = tonumber(data.id)
     local docType  = data.docType or "idcard"
 
     if docType == "driverlicense" then
-         -- nếu đang share Driver License
         TriggerServerEvent("tom_id:sendMyLicenseToTarget", targetId)
+    elseif docType == "firearmslicense" then
+        TriggerServerEvent("tom_id:sendMyFirearmsToTarget", targetId)
     else
-        -- default là ID Card
         TriggerServerEvent("tom_id:sendMyIDToTarget", targetId)
     end
-
     cb({})
 end)
+
 
 RegisterNUICallback("closeNearbyList", function(_, cb)
     SetNuiFocus(false, false)
@@ -245,7 +284,7 @@ end)
 -- =======================
 
 RegisterNetEvent("tom_id:onSaved", function(msg)
-    TriggerEvent('chat:addMessage', { args = { '^2SYSTEM', msg } })
+    TriggerEvent('chat:addMessage', { args = { '^2Hệ Thống ', msg } })
 
     -- Lấy lại submissions để cập nhật giao diện
     ESX.TriggerServerCallback('tom_id:getAllSubmissions', function(result)
@@ -312,7 +351,7 @@ end
 
 RegisterNetEvent("tom_id:onCollected", function(msg)
     TriggerEvent('chat:addMessage', {
-        args = { "^2SYSTEM", tostring(msg) }
+        args = { "^^2Hệ Thống ", tostring(msg) }
     })
 end)
 
@@ -361,18 +400,44 @@ AddEventHandler("tom_id:showDriverLicense", function(data)
     })
 end)
 
+-- Khi server gửi Firearms License về, đẩy xuống NUI
+RegisterNetEvent("tom_id:showFirearmsLicense")
+AddEventHandler("tom_id:showFirearmsLicense", function(data)
+    -- print("[CLIENT] ✅ Nhận Firearms License từ server:", json.encode(data))
+
+    SendNUIMessage({
+        type       = "showFirearmsLicense",           -- khớp với id_register.js
+        avatar     = data.avatar_url or data.avatar,  -- fallback tương tự 2 loại kia
+        firstname  = data.firstname,
+        lastname   = data.lastname,
+        dob        = data.dob,
+        gender     = data.gender,
+        issued     = data.issued or data.issued_date,   -- nếu server gửi issued_date
+        expired    = data.expired or data.expired_date, -- nếu server gửi expired_date
+        id         = data.id or data.id_number,         -- nếu server gửi id_number
+        address    = data.address,
+        weaponType = data.weaponType or data.typeText,  -- nếu có TYPE (GLOCK/PISTOL…)
+        viewer     = data.viewer or "target"            -- "self" khi tự xem; "target" khi share
+    })
+end)
+
 
 RegisterNUICallback("closeIdCard", function(_, cb)
     SetNuiFocus(false, false)
     cb({})
 end)
 
-
 -- NUI callback để tắt NUI khi hết thời gian
 RegisterNUICallback("closeDriverLicense", function(_, cb)
     SetNuiFocus(false, false)
     cb({})
 end)
+
+RegisterNUICallback("closeFirearmsLicense", function(_, cb)
+    SetNuiFocus(false, false)
+    cb({})
+end)
+
 
 
 

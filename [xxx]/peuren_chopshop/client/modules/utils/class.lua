@@ -222,11 +222,23 @@ Utils = {
         if not skill then return end
         local completeTime = Config.Skills['disassemble'].Levels[skill.Level].completeTime 
 
-        lib.ProgressBar(lib.Locale("chopping"), completeTime, {
-            disableCarMovement = true,
-            disableMouse = true,
-            disableCombat = true
+        local ok = exports['vProgressbar']:progressBar({
+            label     = lib.Locale("chopping"),
+            duration  = completeTime,
+            canCancel = true,
+            disable   = {
+                car    = true,
+                mouse  = true,
+                combat = true,
+            }
         })
+
+        if not ok then
+            -- cancel thì reset lại
+            Utils.ToggleAnimation(bone, false)
+            TriggerServerEvent('peuren_chopshop:SetEntityBoneData', netId, bone, { busy = false })
+            return
+        end
 
         Utils.ToggleAnimation(bone, false)
         lib.Framework.Callbacks.Trigger('peuren_chopshop:SetPlayerSkill', 'disassemble', true)

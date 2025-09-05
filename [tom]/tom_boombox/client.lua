@@ -498,11 +498,35 @@ function carryBoombox()
     -- Đang cầm → thả xuống đất
     if isCarryingBoombox then
         ClearPedTasks(ped)
+
         if DoesEntityExist(carriedBoomboxObj) then
-            DetachEntity(carriedBoomboxObj)
+            -- 1) mở khoá trước khi tách/đặt
+            FreezeEntityPosition(carriedBoomboxObj, false)
+
+            -- 2) tách ra khỏi ped (giữ vận tốc và collision an toàn)
+            DetachEntity(carriedBoomboxObj, true, true)
+
+            -- 3) đặt hơi lệch phía trước để tránh kẹt vào chân/ngưỡng cửa
+            local pCoords = GetEntityCoords(ped)
+            local forward = GetEntityForwardVector(ped)
+            local dropDist = 0.7 -- có thể tăng 0.8–1.0 nếu vẫn kẹt
+            local dropAt  = pCoords + (forward * dropDist)
+
+            SetEntityCoords(carriedBoomboxObj, dropAt.x, dropAt.y, dropAt.z, false, false, false, false)
+
+            -- 4) cố đặt sát mặt đất; nếu thất bại thì tự tính groundZ
             PlaceObjectOnGroundProperly(carriedBoomboxObj)
+            Wait(0)
+            local objCoords = GetEntityCoords(carriedBoomboxObj)
+            local ok, groundZ = GetGroundZFor_3dCoord(objCoords.x, objCoords.y, objCoords.z + 1.0, false)
+            if ok then
+                SetEntityCoords(carriedBoomboxObj, objCoords.x, objCoords.y, groundZ, false, false, false, false)
+            end
+
+            -- 5) freeze lại sau khi đã ở đúng chỗ
             FreezeEntityPosition(carriedBoomboxObj, true)
 
+            -- 6) cập nhật bảng theo dõi + âm thanh
             local coords = GetEntityCoords(carriedBoomboxObj)
             local nid    = NetworkGetNetworkIdFromEntity(carriedBoomboxObj)
 
@@ -513,7 +537,8 @@ function carryBoombox()
             if xSound():soundExists(sid) then
                 xSound():Position(sid, coords)
                 xSound():Distance(sid, SOUND_RANGE_DEF)
-                sendServer("boombox:updateCoords", sid, coords)
+                -- gửi dạng vector/obj tuỳ server của bạn đang đọc; ở đây gửi table XYZ
+                sendServer("boombox:updateCoords", sid, { x = coords.x, y = coords.y, z = coords.z })
             end
         end
 
@@ -530,10 +555,14 @@ function carryBoombox()
         -- KHÔNG xoá âm thanh ở đây (vẫn phát khi bế)
         completeCarry(obj)
     else
-        TriggerEvent("chat:addMessage", { color = {255, 0, 0}, args = {"[Boombox]", "❌ Chỉ có thể cầm boombox đã đặt sẵn trên đất."} })
+        TriggerEvent("chat:addMessage", {
+            color = {255, 0, 0},
+            args  = {"[Boombox]", "❌ Chỉ có thể cầm boombox đã đặt sẵn trên đất."}
+        })
         return
     end
 end
+
 
 -- =========================
 -- Đồng bộ định kỳ khi đang bế (nhẹ)

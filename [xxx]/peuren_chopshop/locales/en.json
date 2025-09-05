@@ -2,44 +2,44 @@
   "dealer_interaction": "Nói chuyện với người buôn",
 
   "dealer_menu_job_title": "Nhận nhiệm vụ",
-  "dealer_menu_job_desciption": "Yêu cầu một chiếc xe để tháo dỡ!",
+  "dealer_menu_job_desciption": "Hỏi xin một chiếc xe để tháo rã!",
 
   "dealer_menu_rep_title": "Uy tín",
   "dealer_menu_rep_desciption": "Xem và quản lý uy tín với người buôn",
 
   "dealer_menu_pawn_title": "Tiệm cầm đồ",
-  "dealer_menu_apwn_desciption": "Xem các đề nghị của người buôn cho hàng hóa trộm được",
+  "dealer_menu_apwn_desciption": "Xem các món hàng ăn trộm mà người buôn muốn mua",
 
   "dealer_menu_rep_level_title": "Uy tín",
-  "dealer_menu_rep_level_description": "Mức độ uy tín của bạn với người buôn là: %s",
+  "dealer_menu_rep_level_description": "Mức uy tín của bạn với người buôn là: %s",
 
-  "dealer_menu_rep_new_task_title": "Yêu cầu nhiệm vụ",
-  "dealer_menu_rep_new_task_description": "Thực hiện một nhiệm vụ để tăng uy tín với người buôn",
+  "dealer_menu_rep_new_task_title": "Xin nhiệm vụ",
+  "dealer_menu_rep_new_task_description": "Làm nhiệm vụ để tăng uy tín với người buôn",
 
   "dealer_menu_rep_active_task_title": "Nhiệm vụ hiện tại",
-  "dealer_menu_rep_active_task_description": "Nhiệm vụ hiện tại của bạn",
+  "dealer_menu_rep_active_task_description": "Nhiệm vụ bạn đang có",
 
   "dealer_menu_shop_buy_title": "Mua",
-  "dealer_menu_shop_buy_description": "Mua vật phẩm do người buôn bán",
+  "dealer_menu_shop_buy_description": "Mua đồ từ người buôn",
 
   "dealer_menu_shop_sell_title": "Bán",
-  "dealer_menu_shop_sell_description": "Bán vật phẩm cho người buôn",
+  "dealer_menu_shop_sell_description": "Bán đồ cho người buôn",
 
   "dealer_menu_shop_buy_price": "Giá: $%s",
 
   "dealer_menu_amount": "Số lượng",
-  "input_invalid_input": "Dữ liệu không hợp lệ, hãy thử lại",
+  "input_invalid_input": "Nhập không hợp lệ, hãy thử lại",
 
   "task_menu_bring_item_count": "Mang %sx %s",
 
   "task_menu_complete_task_title": "Hoàn thành nhiệm vụ",
-  "task_menu_complete_task_description": "Hoàn thành nhiệm vụ đã nhận",
+  "task_menu_complete_task_description": "Hoàn thành nhiệm vụ đã giao",
 
   "task_menu_cancel_task_title": "Hủy nhiệm vụ",
-  "task_menu_cancel_task_description": "Bạn có thể mất uy tín với người buôn nếu hủy nhiệm vụ",
+  "task_menu_cancel_task_description": "Bạn có thể bị mất uy tín với người buôn nếu hủy nhiệm vụ",
 
   "notify_received_task_title": "Đã nhận nhiệm vụ mới",
-  "notify_received_task_description": "Bạn đã nhận một nhiệm vụ mới từ người buôn",
+  "notify_received_task_description": "Bạn đã nhận được một nhiệm vụ mới từ người buôn",
 
   "notify_completed_task_title": "Đã hoàn thành nhiệm vụ",
   "notify_completed_task_description": "Bạn đã hoàn thành nhiệm vụ thành công",
@@ -47,43 +47,43 @@
   "notify_canceled_task_title": "Đã hủy nhiệm vụ",
   "notify_canceled_task_description": "Bạn đã hủy nhiệm vụ hiện tại",
 
-  "notify_dont_have_item": "Bạn không có đủ vật phẩm yêu cầu",
+  "notify_dont_have_item": "Bạn không có vật phẩm yêu cầu",
   "notify_havent_completed_task": "Bạn chưa hoàn thành nhiệm vụ",
 
-  "notify_personal_cooldown": "Bạn đang trong thời gian chờ với người buôn, hãy quay lại sau!",
+  "notify_personal_cooldown": "Bạn đang bị thời gian chờ với người buôn, hãy quay lại sau!",
   "you_have_job": "Bạn đã có nhiệm vụ từ một người buôn khác!",
-  "no_required_job_items": "Bạn không có vật phẩm cần thiết để bắt đầu nhiệm vụ này",
+  "no_required_job_items": "Bạn không có đủ vật phẩm để bắt đầu nhiệm vụ này",
   "not_enough_police_to_start": "Không đủ cảnh sát trực tuyến để bắt đầu nhiệm vụ!",
   "notify_cant_interact_dealer": "Bạn chưa thể tương tác với người buôn này!",
-  "notify_job_not_found": "Không tìm thấy nhiệm vụ, vì không còn xe nào để tháo dỡ!",
+  "notify_job_not_found": "Không tìm thấy nhiệm vụ, vì hiện không có xe nào để tháo rã!",
   "job_found_go_to_blip": "Bạn đã nhận được nhiệm vụ!",
 
   "notify_not_enough_items": "Bạn không có đủ vật phẩm",
   "notify_not_enough_money": "Bạn không có đủ tiền mặt",
   "notify_sale_success_title": "Bán thành công",
-  "notify_sale_success_description": "Bạn đã bán vật phẩm thành công với giá $%s",
+  "notify_sale_success_description": "Bạn đã bán thành công một món đồ với giá $%s",
   "notify_buy_success_title": "Mua thành công",
-  "notify_buy_success_description": "Bạn đã mua vật phẩm thành công với giá $%s",
-  "failed_time_expired": "Đề nghị nhiệm vụ của bạn đã hết hạn, bạn đã quá chậm!",
+  "notify_buy_success_description": "Bạn đã mua thành công một món đồ với giá $%s",
+  "failed_time_expired": "Nhiệm vụ của bạn đã hết hạn, bạn quá chậm!",
 
-  "police_called": "Ra khỏi đó ngay! Cảnh sát đang đến!",
+  "police_called": "Biến đi ngay! Cảnh sát đang đến!",
 
-  "task_menu_complete_minigame": "Đã %s thành công %s lần",
-  "minigame_disassemble": "tháo dỡ",
+  "task_menu_complete_minigame": "Hoàn thành %s %s lần",
+  "minigame_disassemble": "tháo rã",
   "minigame_hacking": "hack",
-  "minigame_looting": "cướp",
+  "minigame_looting": "cướp bóc",
   "task_menu_minigame_progress": "Tiến độ: %s",
   "radar_start": "[E] - Bắt đầu hack",
 
-  "someones_chopping_part": "Ai đó đang tháo dỡ bộ phận này!",
-  "part_chopped": "Bộ phận này đã bị tháo dỡ!",
+  "someones_chopping_part": "Có người khác đang tháo bộ phận này!",
+  "part_chopped": "Bộ phận này đã bị tháo rã!",
 
-  "disassemble_part": "Tháo dỡ bộ phận",
-  "disassemble_frame": "Tháo dỡ khung xe",
-  "chopping": "Đang tháo dỡ bộ phận..",
+  "disassemble_part": "Tháo bộ phận",
+  "disassemble_frame": "Tháo khung xe",
+  "chopping": "Đang tháo rã bộ phận..",
 
-  "chop_zone_entered": "Bạn đã vào khu vực tháo dỡ",
-  "chop_zone_left": "Bạn đã rời khỏi khu vực tháo dỡ",
+  "chop_zone_entered": "Bạn đã vào khu tháo xe",
+  "chop_zone_left": "Bạn đã rời khỏi khu tháo xe",
 
   "ui_time_left": "Thời gian còn lại"
 }

@@ -5,7 +5,7 @@ Config.Locale                     = "vi"
 ---@type "esx_notify" | "qb_notify" | "custom_notify" -- System to be used
 Config.NotifyType                 = "custom_notify"
 ---@type "ox_target" | "qb_target" | "custom" -- System to be used
-Config.TargetType                 = "custom"
+Config.TargetType                 = "ox_target"
 ---@type "ox_textui" | "qb_textui" | "drawtext" -- System to be used
 Config.TextUIType                 = "ox_textui"
 ---@type "ox_inventory" | "qb_inventory" | "qs_inventory" | "custom" -- System to be used

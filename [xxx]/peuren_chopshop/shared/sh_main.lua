@@ -21,7 +21,7 @@ Config.AddRepCommand = { --Add reputation to player manually (admin feature). Se
 }
 
 Config.Jobs = { 
-    policeRequired = 0,--How many police officer have to be on, to get a job 
+    policeRequired = 2,--How many police officer have to be on, to get a job 
     policeJobs = { 'leo', 'police' }, --Police job names
     searchingTime = false,--Chop vehicle searching time, if you don't need this set it to: searchingTime = false
     timeToFind = { min = 20, sec = 10 },--How much time you have to find a given location and hack the keys, if you don't need this set it to: timeToFind = false
@@ -117,8 +117,8 @@ Config.Blips = {
 
 Config.Dealers = {
     ['basic'] = {
-        GlobalCooldown = { min = 0, sec = 5 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
-        PersonalCooldown = { min = 5, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
+        GlobalCooldown = { min = 20, sec = 5 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
+        PersonalCooldown = { min = 25, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
 
         Dealer = {
             name = 'Basic dealer',--Dealers name
@@ -278,8 +278,8 @@ Config.PawnShop = {
         Currency = {--Currency that is used to pay/purchase things at the dealers pawnshop
             account = 'cash',-- Supported types: black_money, bank, cash
             accountItem = {
-                enabled = false,--Is currency to pay/purchase an item?
-                itemName = 'markedbills'--The currency item that is used to pay/purchase things in the pawnshop
+                enabled = true,--Is currency to pay/purchase an item?
+                itemName = 'cash'--The currency item that is used to pay/purchase things in the pawnshop
             }
         },
 

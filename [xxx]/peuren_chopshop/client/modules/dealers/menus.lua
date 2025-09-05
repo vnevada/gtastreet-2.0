@@ -291,4 +291,3 @@ RegisterNetEvent("peuren_chopshop:SellItem", function(data)
 
     TriggerEvent("peuren_chopshop:SellMenu", {dealer = data.dealer})
 end)
-
