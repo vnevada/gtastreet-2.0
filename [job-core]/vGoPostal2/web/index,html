@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Nhóm</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="panel-container" class="panel-container large-panel hidden">
+        
+        <div id="create-panel">
+            <h2 class="panel-title">Tạo nhóm làm việc</h2>
+            <div class="panel-section">
+                <p class="create-group-text">Bạn chưa có nhóm, hãy Tạo nhóm để tiến hành công việc theo nhóm</p>
+                <button id="create-group-btn" class="btn primary-btn full-width-btn">Tạo nhóm</button>
+            </div>
+            <button class="btn close-btn">Đóng</button>
+        </div>
+
+        <div id="manage-panel" class="hidden">
+            <header class="panel-header">
+                <h1 class="panel-title">QUẢN LÝ PARTY</h1>
+            </header>
+
+            <main class="panel-body">
+                <div class="panel-section status-section">
+                    <div class="status-item">
+                        <span class="status-label">Trạng thái:</span>
+                        <span class="status-value">
+                            <span class="status-text">Hoạt động</span>
+                        </span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Tiến trình:</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section input-section">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="player-identifier">Mời người chơi vào Party:</label>
+                            <input type="text" id="player-identifier" placeholder="Nhập ID hoặc tên của người chơi để mời vào Party">
+                        </div>
+                        <button id="invite-btn" class="btn primary-btn invite-btn">Mời</button>
+                    </div>
+                </div>
+
+                <div class="panel-section member-section">
+                    <h3>Các thành viên</h3>
+                    <ul id="group-members-list" class="member-list">
+                        </ul>
+                </div>
+            </main>
+
+            <div class="panel-footer">
+                <button class="btn close-btn">Đóng</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    color: #e0e0e0;
+}
+
+.panel-container {
+    background-color: #1a1c22;
+    border-radius: 12px;
+    padding: 24px;
+    width: 600px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    color: #e0e0e0;
+    
+    /* Căn giữa màn hình */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Các styles cũ đã được giữ lại */
+.panel-title {
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2c2e37;
+}
+
+.header-buttons .btn {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+.panel-section {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2c2e37;
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.panel-section h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    /* Để nút Mời và input cùng hàng */
+    flex-grow: 1;
+}
+
+.input-group label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #a0a0a0;
+}
+
+.input-group input {
+    width: calc(100% - 12px);
+    padding: 8px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background-color: #2c2e37;
+    color: #e0e0e0;
+    font-size: 16px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.btn:last-child {
+    margin-right: 0;
+}
+
+.primary-btn {
+    background-color: #5b5ff7;
+    color: #fff;
+}
+
+.primary-btn:hover {
+    background-color: #4a4edf;
+}
+
+.secondary-btn {
+    background-color: #333640;
+    color: #a0a0a0;
+}
+
+.secondary-btn:hover {
+    background-color: #444751;
+}
+
+.danger-btn {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.danger-btn:hover {
+    background-color: #c82333;
+}
+
+.warning-btn {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.warning-btn:hover {
+    background-color: #e0a800;
+}
+
+.close-btn {
+    background-color: #495057;
+    color: #fff;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.close-btn:hover {
+    background-color: #343a40;
+}
+
+.status-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-label {
+    font-weight: 500;
+}
+
+.progress-bar-container {
+    width: 250px;
+    height: 10px;
+    background-color: #2c2e37;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #5b5ff7;
+    transition: width 0.3s ease;
+}
+
+.input-section .input-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end; /* Căn nút Mời và ô input */
+}
+
+.input-group.half-width {
+    flex: 1;
+}
+
+/* Chỉnh lại nút Mời cho đẹp hơn */
+.invite-btn {
+    padding: 8px 16px;
+    height: 40px;
+    margin-bottom: 15px;
+    line-height: 24px;
+}
+
+.member-list {
+    list-style: none;
+    padding: 0;
+}
+
+.member-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #2c2e37;
+}
+
+.member-list-item:last-child {
+    border-bottom: none;
+}
+
+.member-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.panel-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.full-width-btn {
+    width: 100%;
+}
+
+.create-group-text {
+    text-align: center;
+    font-size: 16px;
+    margin: 20px 0;
+    color: #a0a0a0;
+}
