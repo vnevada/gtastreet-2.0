@@ -80,8 +80,6 @@ local function spawnMachine(cfg)
     local hash = loadModel(cfg.model)
     if not hash then return nil end
 
-    SetEntityCoords(PlayerPedId(), cfg.coords.x, cfg.coords.y, cfg.coords.z)
-    FreezeEntityPosition(PlayerPedId(), true)
     local x, y, z, h = cfg.coords.x, cfg.coords.y, cfg.coords.z, cfg.coords.w
     local obj = CreateObject(hash, x, y, z - 1.0, false, false, false)
     if h then SetEntityHeading(obj, h) end
@@ -154,7 +152,6 @@ CreateThread(function()
     while not NetworkIsSessionStarted() do Wait(500) end
     for _, m in ipairs(Config.Machines) do
         spawnMachine(m)
-        
         Wait(50)
     end
 end)

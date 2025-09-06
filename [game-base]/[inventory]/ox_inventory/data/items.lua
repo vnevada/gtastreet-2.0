@@ -1414,13 +1414,11 @@ return {
 		}
 	},
 
-	['boombox_1'] = {
-		label = 'Simple Boombox',
-		weight = 1288,
-		stack = false,
-		client = {
-			export = 'simple_boombox.use'
-		}
+	["boomboxt"] = {
+		label = "Máy phát nhạc",
+		weight = 1,
+		stack = true,
+		close = true,
 	},
 
 	-- Health Parts | T1GER Mechanic System

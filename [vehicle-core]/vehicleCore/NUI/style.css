@@ -131,11 +131,11 @@ body {
 }
 
 .message-text {
-    color:#fff;
+    color: #fff;
     font-family: Arial;
     text-align: center;
     font-weight: normal;
-    margin:13px;
+    margin: 13px;
 }
 
 .label {
@@ -186,6 +186,7 @@ body {
     padding-right: 10px;
     padding-bottom: 5px;
 }
+
 .label-owner:before {
     content: "\f007";
     display: inline-block;
@@ -347,29 +348,40 @@ body {
     border-radius: 5px;
 }
 
-#memberList td, #memberList th {
+#memberList td,
+#memberList th {
     padding: 8px;
     font-size: 15px;
     color: #c9c9c9dc;
     width: 1vh;
 }
 
-#memberList td:nth-child(1), #memberList th:nth-child(1) {
+#memberList td:nth-child(1),
+#memberList th:nth-child(1) {
     width: 10vh;
 }
-#memberList td:nth-child(2), #memberList th:nth-child(2) {
+
+#memberList td:nth-child(2),
+#memberList th:nth-child(2) {
     width: 2vh;
 }
+
 /* #memberList td:nth-child(3), #memberList th:nth-child(3) {
     width: 4vh;
 } */
 
 
-#memberList tr:nth-child(odd)   { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#memberList tr:nth-child(odd) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#memberList tr:nth-child(even)  { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#memberList tr:nth-child(even) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#memberList tr:nth-child(1) { 
+#memberList tr:nth-child(1) {
     top: 0;
     position: sticky;
     margin: 1vh;
@@ -391,19 +403,27 @@ body {
     border-radius: 5px;
 }
 
-#general td, #general th {
+#general td,
+#general th {
     padding: 8px;
     font-size: 15px;
     color: #c9c9c9dc;
 }
 
-#general td:nth-child(1), #general th:nth-child(1) {
+#general td:nth-child(1),
+#general th:nth-child(1) {
     width: 25vh;
 }
 
-#general tr:nth-child(odd){ border-top: 1px solid #575a5f88; background-color: #32363c88; }
+#general tr:nth-child(odd) {
+    border-top: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#general tr:nth-child(even) {border-top: 1px solid #575a5f88; background-color: #32363c88; }
+#general tr:nth-child(even) {
+    border-top: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
 #general th {
     text-align: left;
@@ -420,24 +440,34 @@ body {
     border-radius: 5px;
 }
 
-#rankList td, #rankList th {
+#rankList td,
+#rankList th {
     padding: 8px;
     font-size: 15px;
     color: #c9c9c9dc;
 }
 
-#rankList td:nth-child(1), #rankList th:nth-child(1) {
+#rankList td:nth-child(1),
+#rankList th:nth-child(1) {
     width: 5vh;
 }
-#rankList td:nth-child(2), #rankList th:nth-child(2) {
+
+#rankList td:nth-child(2),
+#rankList th:nth-child(2) {
     width: 27rem;
 }
 
-#rankList tr:nth-child(odd)   { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#rankList tr:nth-child(odd) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#rankList tr:nth-child(even)  { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#rankList tr:nth-child(even) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#rankList tr:nth-child(1) { 
+#rankList tr:nth-child(1) {
     top: 0;
     position: sticky;
     margin: 1vh;
@@ -458,23 +488,32 @@ body {
     border-radius: 5px;
 }
 
-#business td, #business th {
+#business td,
+#business th {
     padding: 8px;
     font-size: 15px;
     color: #c9c9c9dc;
 }
 
-#business td:nth-child(1), #business th:nth-child(1) {
+#business td:nth-child(1),
+#business th:nth-child(1) {
     width: 15vh;
 }
 
-#business td:nth-child(2), #business th:nth-child(2) {
+#business td:nth-child(2),
+#business th:nth-child(2) {
     width: 25vh;
 }
 
-#business tr:nth-child(odd){ border-top: 1px solid #575a5f88; background-color: #32363c88; }
+#business tr:nth-child(odd) {
+    border-top: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#business tr:nth-child(even) {border-top: 1px solid #575a5f88; background-color: #32363c88; }
+#business tr:nth-child(even) {
+    border-top: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
 #business th {
     text-align: left;
@@ -491,24 +530,34 @@ body {
     border-radius: 5px;
 }
 
-#permList td, #permList th {
+#permList td,
+#permList th {
     padding: 8px;
     font-size: 15px;
     color: #c9c9c9dc;
 }
 
-#permList td:nth-child(1), #permList th:nth-child(1) {
+#permList td:nth-child(1),
+#permList th:nth-child(1) {
     width: 15vh;
 }
-#permList td:nth-child(2), #permList th:nth-child(2) {
+
+#permList td:nth-child(2),
+#permList th:nth-child(2) {
     width: 20rem;
 }
 
-#permList tr:nth-child(odd)   { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#permList tr:nth-child(odd) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#permList tr:nth-child(even)  { border-bottom: 1px solid #575a5f88; background-color: #32363c88; }
+#permList tr:nth-child(even) {
+    border-bottom: 1px solid #575a5f88;
+    background-color: #32363c88;
+}
 
-#permList tr:nth-child(1) { 
+#permList tr:nth-child(1) {
     top: 0;
     position: sticky;
     margin: 1vh;
@@ -693,11 +742,20 @@ input::-webkit-outer-spin-button {
     text-align: center;
 }
 
-.buttonName, .buttonTag, .buttonType, .buttonLogo, .buttonCategory, .buttonColour,
-.buttonRank, .buttonDivision, .buttonKick, .buttonEditRank, .buttonEditDivision,
+.buttonName,
+.buttonTag,
+.buttonType,
+.buttonLogo,
+.buttonCategory,
+.buttonColour,
+.buttonRank,
+.buttonDivision,
+.buttonKick,
+.buttonEditRank,
+.buttonEditDivision,
 .buttonEditBizOwner {
-    display:inline-flex
-} 
+    display: inline-flex
+}
 
 .buttonEntered {
     background-color: #3ba2e7e7;
@@ -755,7 +813,8 @@ input::-webkit-outer-spin-button {
     background-color: #0a0a0a;
 }
 
-.buttonConfirm, .buttonCancelSel {
+.buttonConfirm,
+.buttonCancelSel {
     background-color: #0a0a0a00;
 }
 
@@ -794,12 +853,78 @@ input::-webkit-outer-spin-button {
 }
 
 @keyframes Fade {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 @keyframes fadein {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Thanh menu + search ngang hàng */
+.menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    height: 35px;
+    /* giữ chiều cao mảnh gọn */
+    border-bottom: 1px solid #575a5f88;
+}
+
+.menu-left a {
+    display: inline-block;
+    text-align: center;
+    padding: 6px 16px 4px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Nhóm search bên phải */
+.menu-right .search-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#vehicleSearch {
+    width: 220px;
+    /* nhỏ gọn đúng nhu cầu */
+    border-radius: 4px;
+    outline: none;
+}
+
+.btn-clear {
+    background-color: #202020;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.btn-clear:hover {
+    background-color: #0f0f0f;
+}
+
+/* Khi không có kết quả tìm kiếm */
+.no-results {
+    padding: 10px 12px;
+    color: #c9c9c9dc;
+    font-family: Arial, Helvetica, sans-serif;
+    opacity: .9;
 }
