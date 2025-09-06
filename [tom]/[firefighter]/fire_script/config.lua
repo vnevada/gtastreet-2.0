@@ -1,0 +1,37 @@
+Config = {}
+
+-- Vị Trí Đám Cháy --
+Config.FireClusters = {
+	[1] = {
+		name = "franklin",
+		fires = {
+			[1] = {
+				vector3(-10.94, -1433.45, 31.12),
+				vector3(-11.32, -1429.30, 31.10),
+				vector3(-10.96, -1438.13, 31.10),
+			},
+			[2] = {
+				vector3(-13.98, -1428.35, 31.10),
+			},
+			[3] = {
+				vector3(-12.41, -1437.08, 31.10),
+			},
+		},
+	},
+}
+
+-- Thời gian để trừ máu ( khi có đồ bảo hộ )
+Config.Timedamage = 2000
+
+-- Số máu trừ ( khi có đồ bảo hộ )
+Config.Healthprotect = 1
+
+-- Thời gian cháy lan ra
+Config.Timeforspread = 5 * 60 * 100 -- 5 phút
+
+-- Thời gian random ra vụ cháy
+Config.Randomtime = 500 * 60 * 1000
+
+-- Log Discord
+Config.Discordlog =
+	"https://discord.com/api/webhooks/1379529372498923671/U7dZUamh_ZuDcAK94kX4W7EH3C2ulTAoQb4eGbXCfNPISF99g0cPW1kcM10vDoOcS_Bw"

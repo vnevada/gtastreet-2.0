@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <!-- CSP: cho phép gọi NUI (nui://game) và fetch tới resource tom_checkticket -->
+    <meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  img-src 'self' data:;
+  style-src 'self' 'unsafe-inline';
+  script-src 'self' 'unsafe-inline';
+  connect-src 'self' https://* http://* nui://*">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LSPD Ticket Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>LSPD Ticket Dashboard</h1>
+
+            <!-- Thanh tab -->
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="tickets" aria-controls="tab-tickets"
+                    aria-selected="true">Vé</button>
+                <button class="tab-btn" data-tab="wanted" aria-controls="tab-wanted" aria-selected="false">Truy
+                    nã</button>
+            </nav>
+
+            <!-- Bộ lọc chỉ dành cho tab Vé -->
+            <div class="filters" data-for="tickets">
+                <input id="search" placeholder="Tìm: tên, plate, lỗi, officer…" />
+                <select id="type">
+                    <option value="">Tất cả loại</option>
+                    <option value="ped">Người (ped)</option>
+                    <option value="vehicle">Xe (vehicle)</option>
+                </select>
+                <select id="overdue">
+                    <option value="">Tất cả hạn</option>
+                    <option value="no">Chưa quá hạn</option>
+                    <option value="yes">Đã quá hạn</option>
+                </select>
+                <button id="btnClose">Đóng</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- TAB 1: Vé (giữ nguyên) -->
+            <section id="tab-tickets" class="tab">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Loại</th>
+                            <th>Người/Plate</th>
+                            <th>Lỗi</th>
+                            <th>Số tiền</th>
+                            <th>Officer</th>
+                            <th>Thời gian</th>
+                            <th>Hạn trả</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+                <div id="empty" class="hidden">Không có vé nào.</div>
+            </section>
+
+            <!-- TAB 2: Truy nã (mới) -->
+            <section id="tab-wanted" class="tab hidden">
+                <div class="toolbar">
+                    <input id="wanted-search" type="text" placeholder="Tìm theo tên / identifier..." />
+                    <button id="wanted-refresh" class="btn btn-outline">Làm mới</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table wanted-table">
+                        <thead>
+                            <tr>
+                                <th class="col-name">Tên</th>
+                                <!-- <th class="col-idf">Identifier</th> -->
+                                <th class="col-status">Trạng thái</th>
+                                <th class="col-actions">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wanted-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Thanh phân trang -->
+                <div class="pagination" id="wanted-pager">
+                    <button id="wanted-prev" class="btn btn-outline">‹ Trước</button>
+                    <span id="wanted-pageinfo">Trang 1 / 1</span>
+                    <button id="wanted-next" class="btn">Sau ›</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal cũ: đánh dấu truy nã theo ticket (giữ nguyên nếu bạn đang dùng) -->
+    <div id="wantedModal" class="modal hidden" aria-hidden="true">
+        <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="wantedTitle">
+            <div class="modal__icon">🚨</div>
+            <h3 id="wantedTitle">Đánh dấu truy nã</h3>
+            <p id="wantedText">Xác nhận đánh dấu truy nã cho vé #<span id="wantedTicketId">—</span>?</p>
+            <div class="modal__actions">
+                <button id="btnWantedCancel" class="btn btn-light">Huỷ</button>
+                <button id="btnWantedConfirm" class="btn btn-danger">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast in-UI -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

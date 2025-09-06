@@ -1,0 +1,513 @@
+/* ========== Clean UI Basic, Centered Card ========== */
+
+:root {
+    --text: #e7ecf3;
+    --muted: #9fb0c3;
+    --line: rgba(255, 255, 255, 0.08);
+    --red: #ff5577;
+    --green: #48d597;
+}
+
+/* Reset & layout */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font: 14px/1.45 system-ui, Segoe UI, Roboto;
+    color: var(--text);
+    background: transparent;
+    /* nền tổng thể trong suốt để lộ game */
+    display: flex;
+    justify-content: center;
+    /* căn giữa ngang */
+    align-items: center;
+    /* căn giữa dọc */
+    overflow: hidden;
+}
+
+/* Container chính */
+#app {
+    width: min(1160px, 112vw);
+    max-height: 84vh;
+    background: #0f141c;
+    /* nền card tối, KHÔNG trong suốt */
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 10px;
+}
+
+/* Header */
+header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.filters input,
+.filters select,
+.filters button {
+    background: #151b24;
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.filters input {
+    min-width: 220px;
+}
+
+.filters button {
+    cursor: pointer;
+}
+
+/* Table */
+main {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background: #1a202c;
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+tbody {
+    display: block;
+    max-height: calc(84vh - 100px);
+    /* trừ header */
+    overflow-y: auto;
+}
+
+thead,
+tbody tr {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+}
+
+tbody td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Scrollbar gọn */
+tbody::-webkit-scrollbar {
+    width: 6px;
+}
+
+tbody::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+}
+
+tbody::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Badge & Status */
+.badge {
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.badge.vehicle {
+    color: #aad1ff;
+    border-color: #1a3247;
+}
+
+.badge.ped {
+    color: #9fe0bd;
+    border-color: #1a3a2c;
+}
+
+/* ===== Status chips (fix layout gọn & không ảnh hưởng <td>) ===== */
+.status-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* Còn hạn */
+.status-chip.ontime {
+    color: #1ccfa0;
+    background: rgba(28, 207, 160, .15);
+}
+
+/* Quá hạn */
+.status-chip.overdue {
+    color: #ff5a6a;
+    background: rgba(255, 90, 106, .15);
+}
+
+/* Truy nã */
+.status-chip.wanted {
+    color: #ff4d4f;
+    background: rgba(255, 77, 79, .15);
+    text-transform: uppercase;
+}
+
+.status-chip.wanted::before {
+    content: "🚨";
+    margin-right: 4px;
+    font-size: 12px;
+}
+
+/* đảm bảo text trong các ô giữa hàng */
+tbody td {
+    vertical-align: middle;
+}
+
+
+
+/* ===== Buttons — clean & minimal ===== */
+.btn {
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 10px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    background: transparent;
+    color: #e7e9ee;
+    transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+    user-select: none;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+.btn:active {
+    opacity: .85;
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+/* Nút phụ (Cancel) */
+.btn-light {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .16);
+    color: #e7e9ee;
+}
+
+.btn-light:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+/* Nút nguy hiểm (Truy nã) — phẳng, không gradient/glow */
+.btn-danger {
+    background: #d14646;
+    border-color: #c73e3e;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #bf3f3f;
+}
+
+.btn-danger:active {
+    background: #b13a3a;
+}
+
+/* Nút Truy nã trong bảng: nhỏ & gọn */
+.btn.btn-wanted {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* Trạng thái sau khi đã truy nã (disabled) */
+.btn.btn-wanted[disabled],
+.btn.btn-wanted.is-done {
+    background: #2a2f39;
+    border-color: #262a33;
+    color: #b8c0cc;
+}
+
+/* ===== Modal ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: grid;
+    place-items: center;
+    z-index: 999;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal__card {
+    width: min(420px, 92vw);
+    background: rgba(24, 28, 36, .95);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    padding: 16px;
+    text-align: center;
+}
+
+.modal__icon {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.modal__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+/* ===== Toast ===== */
+.toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(22, 26, 34, .96);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(-6px);
+}
+
+/* ===== Table (tuỳ chọn) — gọn cột Hành động ===== */
+tbody td:last-child {
+    width: 96px;
+    text-align: right;
+}
+
+
+.hidden {
+    display: none;
+}
+
+/* Responsive cho 21:9 */
+@media (min-aspect-ratio: 21/9) and (min-width: 1600px) {
+    #app {
+        width: min(880px, 60vw);
+    }
+}
+
+/* --- Tab Truy nã --- */
+.tab.hidden {
+    display: none;
+}
+
+#tab-wanted .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+#tab-wanted input[type="text"] {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    outline: none;
+}
+
+#tab-wanted input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, .6);
+}
+
+#tab-wanted .btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: linear-gradient(135deg, #4e8cff, #346aff);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .08s, opacity .18s, background .18s;
+}
+
+#tab-wanted .btn:hover {
+    opacity: .95;
+}
+
+#tab-wanted .btn:active {
+    transform: translateY(1px);
+}
+
+#tab-wanted .btn-outline {
+    background: transparent;
+}
+
+#tab-wanted .btn-outline:hover {
+    background: rgba(255, 255, 255, .06);
+}
+
+/* VẪN cuộn bên trong bảng để layout không vỡ */
+#tab-wanted .table-wrap {
+    max-height: 56vh;
+    overflow: auto;
+
+    /* Ẩn scrollbar (vẫn cuộn được bằng chuột) */
+    -ms-overflow-style: none;
+    /* IE/Edge cũ */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+#tab-wanted .table-wrap::-webkit-scrollbar {
+    /* Chrome/CEF (NUI) */
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+
+/* --- Wanted table (3 cột: Tên | Trạng thái | Hành động) --- */
+.wanted-table thead th {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, .06);
+    backdrop-filter: blur(4px);
+}
+
+/* Cột Tên */
+.wanted-table th.col-name,
+.wanted-table td:nth-child(1) {
+    width: 60%;
+    text-align: left;
+}
+
+/* Cột Trạng thái */
+.wanted-table th.col-status,
+.wanted-table td:nth-child(2) {
+    width: 140px;
+    text-align: center;
+}
+
+/* Cột Hành động */
+.wanted-table th.col-actions,
+.wanted-table td:nth-child(3) {
+    width: 140px;
+    text-align: right;
+}
+
+/* Ghi đè rule toàn cục gây lệch */
+.wanted-table td:last-child {
+    width: auto !important;
+}
+
+
+/* Hover */
+.wanted-table tbody tr:hover {
+    background: rgba(255, 255, 255, .03);
+}
+
+/* Badge */
+.badge-wanted {
+    font-weight: 700;
+    color: #ff4d4f;
+}
+
+.badge-clear {
+    opacity: .75;
+}
+
+
+/* Pagination */
+#tab-wanted .pagination {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+#wanted-pageinfo {
+    opacity: .85;
+}
+
+#tab-wanted .btn.btn-small {
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+/* Nav tabs */
+nav.tabs {
+    display: flex;
+    gap: 8px;
+}
+
+nav.tabs .tab-btn {
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 10px;
+    background: #151b24;
+    color: var(--text);
+    cursor: pointer;
+}
+
+nav.tabs .tab-btn.active {
+    background: linear-gradient(135deg, #4e8cff, #346aff);
+    color: #fff;
+    border-color: transparent;
+}

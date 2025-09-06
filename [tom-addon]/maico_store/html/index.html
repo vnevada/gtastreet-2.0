@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+               img-src 'self' data: blob:;
+               style-src 'self' 'unsafe-inline';
+               script-src 'self';
+               connect-src 'self' https://*;">
+
+    <title>Food Stall</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="wrap">
+        <div class="panel">
+            <div class="panel__header">
+                <h1>Food & Drinks</h1>
+                <button id="btnClose" class="btn btn--ghost">✕</button>
+            </div>
+
+            <div class="panel__sections">
+                <section>
+                    <h2>Đồ ăn</h2>
+                    <div class="grid" id="foodGrid"></div>
+                </section>
+
+                <section>
+                    <h2>Nước</h2>
+                    <div class="grid" id="drinkGrid"></div>
+                </section>
+            </div>
+
+            <div class="panel__footer">
+                <span>Nhấn ✕ để đóng</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
