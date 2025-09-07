@@ -73,8 +73,13 @@ ESX.RegisterServerCallback("PoliceArrest:server:SetPlayerToPrison", function(src
 	local xTarget = ESX.GetPlayerFromId(targetId)
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     if xTarget then
         xTarget.setCoords(vector3(1758.68, 2499.85, 45.85))
+=======
+	if xTarget then
+		xTarget.setCoords(vector3(-490.64, -669.49, 32.73))
+>>>>>>> Stashed changes
 =======
 	if xTarget then
 		xTarget.setCoords(vector3(-490.64, -669.49, 32.73))

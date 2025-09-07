@@ -1,6 +1,10 @@
 local v = exports.core_function
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 local prisonCoords = vector3(1758.68, 2499.85, 45.85)
+=======
+local prisonCoords = vector3(-490.64, -669.49, 32.73)
+>>>>>>> Stashed changes
 =======
 local prisonCoords = vector3(-490.64, -669.49, 32.73)
 >>>>>>> Stashed changes
