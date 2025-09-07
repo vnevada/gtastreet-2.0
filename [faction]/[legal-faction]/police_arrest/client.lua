@@ -1,5 +1,5 @@
 local v = exports.core_function
-local prisonCoords = vector3(1779.708252, 2573.919434, 48.579460)
+local prisonCoords = vector3(1758.68, 2499.85, 45.85)
 local dict = "mp_arresting"
 local anim = "idle"
 local flags = 49

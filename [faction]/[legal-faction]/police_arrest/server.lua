@@ -67,7 +67,7 @@ ESX.RegisterServerCallback('PoliceArrest:server:SetPlayerToPrison', function(src
     local xTarget = ESX.GetPlayerFromId(targetId)
 
     if xTarget then
-        xTarget.setCoords(vector3(1779.708252, 2573.919434, 48.579460))
+        xTarget.setCoords(vector3(1758.68, 2499.85, 45.85))
 
         local arrest = {
             prisonBy = xPlayer.getName(),
