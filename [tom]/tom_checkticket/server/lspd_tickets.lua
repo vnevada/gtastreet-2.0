@@ -1,7 +1,7 @@
 -- server/lspd_tickets.lua
 local Perm = require("server.perm") -- <-- import module ở trên
 local Q = exports.oxmysql
-local DUE_HOURS = 72
+local DUE_HOURS = 168
 
 -- (nếu bạn cần ESX chỉ để get xPlayer/identifier thì vẫn giữ;
 -- còn quyền đã dựa vào StateBag nên ESX không còn bắt buộc)
