@@ -1,29 +1,55 @@
 -- No Weapon on PED
-local pedindex = {}
+local function stripWeapons(ped)
+    if not DoesEntityExist(ped) or IsPedAPlayer(ped) then return end
 
-function SetWeaponDrops() -- This function will set the closest entity to you as the variable entity.
-	local handle, ped = FindFirstPed()
-	local finished = false -- FindNextPed will turn the first variable to false when it fails to find another ped in the index
-	repeat
-		if not IsEntityDead(ped) then
-			pedindex[ped] = {}
-		end
-		finished, ped = FindNextPed(handle) -- first param returns true while entities are found
-	until not finished
-	EndFindPed(handle)
+    -- cố gắng lấy quyền điều khiển để chắc chắn lệnh áp dụng
+    if not NetworkHasControlOfEntity(ped) then
+        NetworkRequestControlOfEntity(ped)
+        local tries = 0
+        while not NetworkHasControlOfEntity(ped) and tries < 50 do
+            tries = tries + 1
+            Wait(0)
+        end
+    end
 
-	for peds, _ in pairs(pedindex) do
-		if peds ~= nil then -- set all peds to not drop weapons on death.
-			SetPedDropsWeaponsWhenDead(peds, false)
-		end
-	end
+    -- tước vũ khí & ngăn rơi vũ khí khi chết
+    RemoveAllPedWeapons(ped, true)
+    SetPedDropsWeaponsWhenDead(ped, false)
+    SetPedCanSwitchWeapon(ped, false)
 end
 
-Citizen.CreateThread(function()
-	while true do
-		Citizen.Wait(500)
-		SetWeaponDrops()
-	end
+-- Xử lý mọi entity mới tạo (NPC/ped mới spawn)
+AddEventHandler('entityCreated', function(entity)
+    if not DoesEntityExist(entity) then return end
+    if GetEntityType(entity) ~= 1 then return end -- 1 = PED
+
+    local ped = entity
+
+    -- đợi 1 tick để native init đồ của ped (tránh case vũ khí gán trễ)
+    CreateThread(function()
+        Wait(0)
+        stripWeapons(ped)
+
+        -- re-check sau nửa giây vì 1 số scenario/task có thể vừa gán súng
+        Wait(500)
+        stripWeapons(ped)
+    end)
+end)
+
+-- Khi resource khởi động: quét tất cả ped hiện có và tước vũ khí
+CreateThread(function()
+    -- đợi map ổn định chút
+    Wait(1000)
+
+    local handle, ped = FindFirstPed()
+    local success
+    if handle ~= -1 then
+        repeat
+            stripWeapons(ped)
+            success, ped = FindNextPed(handle)
+        until not success
+        EndFindPed(handle)
+    end
 end)
 
 -- ╔═ CẤU HÌNH NPC NHIỀU CHỖ ════════════════════════════════════════
