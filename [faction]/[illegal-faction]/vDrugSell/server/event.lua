@@ -86,7 +86,7 @@ RegisterNetEvent('DrugSell:server:CompleteDeal', function(data)
 
         -------------------------- MAIN CODE --------------------------
         exports.ox_inventory:RemoveItem(source, data.item, data.amount)
-        exports.ox_inventory:AddItem(source, 'money', data.amount*data.cash)
+        exports.ox_inventory:AddItem(source, 'dirty_money', data.amount*data.cash)
 
         -------------------------- LOGS CODE --------------------------
         playerInventory = exports.ox_inventory:GetInventory(source, true)
