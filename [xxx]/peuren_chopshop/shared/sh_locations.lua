@@ -13,10 +13,6 @@ Config.DropoffLocations = {
         radius = 8.0,
     },
     {
-        pos = vector3(182.1009, -1660.1534, 29.8031),
-        radius = 8.0,
-    },
-    {
         pos = vector3(-556.9697, -1797.9022, 22.5923),
         radius = 8.0,
     },
@@ -102,9 +98,16 @@ Config.ClassList = {
             }, 
         },
         {
-            model = 'panto',
+            model = 'stratum',
             bones = {
-                'seat_dside_f', 'seat_pside_f', 'boot',
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            }, 
+        },
+        {
+            model = 'warrener2',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
                 "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
             }, 
         },
@@ -272,19 +275,68 @@ Config.Locations = {
         class = 'B',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_retriever', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = {  -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+            vehicle = { -- Vehicle spawn position
+            pos = vector3(258.83, -1985.58, 20.77),
+            heading = 295.3983
+        },
+        key = { -- The zone radius of where to search for the vehicle key
+            vector3(269.28, -1985.16, 20.80),
+        }
+    }, 
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = {  -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+        vehicle = {
+            pos = vector3(280.36, -1986.61, 20.01),
+            heading = 0.0
+        },
+        key = {
+            vector3(269.20, -1985.07, 20.80),
+        }
+    }, 
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
         bones = { -- Choppable bones
             'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
             "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
         },
-        vehicle = {--Vehicle spawn position
-            pos = vector3(949.4288, -654.8993, 57.5079),
-            heading = 127.2193
+        vehicle = {
+            pos = vector3(269.94, -1927.12, 24.79),
+            heading = 0.0
         },
-        key = {--The zone radius of were to search for the vehicle key
-            vector3(940.8761, -662.7060, 58.0138),
-            vector3(931.6285, -654.8029, 58.0261),
-            vector3(934.7001, -651.3184, 58.4418),
+        key = {
+            vector3(279.18, -1919.34, 26.17),
+        }
+    },
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'infernus',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = { -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+        vehicle = {
+            pos = vector3(414.29, -1820.62, 27.88),
+            heading = 0.0
+        },
+        key = {
+            vector3(418.87, -1839.31, 28.06),
         }
     }, 
     {
@@ -296,16 +348,14 @@ Config.Locations = {
             'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
             "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
         },
-        vehicle = {--Vehicle spawn position
-            pos = vector3(1005.8190, -732.5751, 57.0301),
-            heading = 316.2482
+        vehicle = {
+            pos = vector3(450.13, -1764.80, 28.57),
+            heading = 0.0
         },
-        key = {--The zone radius of were to search for the vehicle key
-            vector3(997.5359, -736.3442, 57.4448),
-            vector3(989.0459, -737.0947, 57.5247),
-            vector3(986.3152, -728.9589, 57.4655),
+        key = {
+            vector3(472.14, -1775.38, 29.07),
         }
-    }, 
+    },
     {
         class = 'B',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
@@ -315,14 +365,97 @@ Config.Locations = {
             'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
             "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
         },
-        vehicle = {--Vehicle spawn position
-            pos = vector4(1220.06, -733.93, 59.23, 117.05),
-            heading = 117.05
+        vehicle = {
+            pos = vector3(97.97, -1982.75, 20.13),
+            heading = 0.0
         },
-        key = {--The zone radius of were to search for the vehicle key
-            vector3(1232.9902, -732.3626, 60.6529),
-            vector3(1239.0924, -725.7231, 60.6526),
-            vector3(1231.8577, -713.7639, 60.6526),
+        key = {
+            vector3(111.60, -1978.55, 20.98),
+        }
+    },
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = { -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+        vehicle = {
+            pos = vector3(118.20, -1899.12, 23.05),
+            heading = 0.0
+        },
+        key = {
+            vector3(128.24, -1906.35, 23.67),
+        }
+    },
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = { -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+        vehicle = {
+            pos = vector3(183.60, -1706.03, 28.88),
+            heading = 0.0
+        },
+        key = {
+            vector3(200.08, -1717.30, 29.47),
+        }
+    },
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = { -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+        vehicle = {
+            pos = vector3(326.69, -1872.54, 26.71),
+            heading = 0.0
+        },
+        key = {
+            vector3(320.28, -1854.06, 27.51),
+        }
+    },
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = { -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+        vehicle = {
+            pos = vector3(459.00, -1706.63, 29.04),
+            heading = 0.0
+        },
+        key = {
+            vector3(449.10, -1720.00, 29.71),
+        }
+    },
+    {
+        class = 'B',--Vehicle class type aka rarity
+        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
+        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+        bones = { -- Choppable bones
+            'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+        },
+        vehicle = {
+            pos = vector3(425.38, -1760.71, 28.90),
+            heading = 0.0
+        },
+        key = {
+            vector3(416.24, -1759.93, 29.71),
         }
     }, 
 }

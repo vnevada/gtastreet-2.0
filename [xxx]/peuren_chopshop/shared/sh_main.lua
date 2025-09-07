@@ -21,7 +21,7 @@ Config.AddRepCommand = { --Add reputation to player manually (admin feature). Se
 }
 
 Config.Jobs = { 
-    policeRequired = 2,--How many police officer have to be on, to get a job 
+    policeRequired = 0,--How many police officer have to be on, to get a job 
     policeJobs = { 'leo', 'police' }, --Police job names
     searchingTime = false,--Chop vehicle searching time, if you don't need this set it to: searchingTime = false
     timeToFind = { min = 20, sec = 10 },--How much time you have to find a given location and hack the keys, if you don't need this set it to: timeToFind = false
@@ -31,7 +31,7 @@ Config.Jobs = {
 Config.Hacking = {
     requiredItem = 'weapon_digiscanner',--Item used to boost the signal of the key and the hack it
     hackingTime = 5000,--Progress bar time in ms
-    chance = 50--Chance of breaking the signal booster device item when failed to hack the security system
+    chance = 30--Chance of breaking the signal booster device item when failed to hack the security system
 }
 
 Config.Disassemble = {
@@ -59,7 +59,6 @@ Config.JobMail = function(source, model, plate)--Job information mail that is se
     ]]
 
     ---lb-phone mail export
-    --[[
         local number = exports["lb-phone"]:GetEquippedPhoneNumber(source)
         local mail = exports["lb-phone"]:GetEmailAddress(number)
         exports["lb-phone"]:SendMail({
@@ -69,7 +68,7 @@ Config.JobMail = function(source, model, plate)--Job information mail that is se
             attachments = {},
             actions = {}
         })
-    ]]
+
 
     ---yseries phone mail export
     --[[
@@ -90,13 +89,13 @@ Config.Blips = {
         color = 18,--Blip color id
         scale = 0.9,--Blip scale
         label = "Chop vehicle location",--Blip label
-        enabled = true,--Enable or disable the blip icon
+        enabled = false,--Enable or disable the blip icon
         radius = {
             enabled = true,--If radius is enabled, players will have to find the car in that radius, otherwise it will add a blip directly on the car
             sprite = 9,--Radius id
             color = 18,--Radius color id
             offsets = math.random(-170.0, 170.0),--Radius offset,
-            radius = 250--Radius size,
+            radius = 300--Radius size,
         }
     },
     chop_location = {
@@ -117,13 +116,13 @@ Config.Blips = {
 
 Config.Dealers = {
     ['basic'] = {
-        GlobalCooldown = { min = 20, sec = 5 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
-        PersonalCooldown = { min = 25, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
+        GlobalCooldown = { min = 10, sec = 0 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
+        PersonalCooldown = { min = 110, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
 
         Dealer = {
             name = 'Basic dealer',--Dealers name
             model = 'cs_chengsr',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
-            pos = vector3(215.9, -1862.06, 29.90),--Dealers positions
+            pos = vector3(-428.82, -1728.06, 18.78),--Dealers positions
             heading = 43.06,--Dealers heading
             animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
                 --Supported anim data format:
@@ -139,8 +138,8 @@ Config.Dealers = {
 
         AvailableVehicleClasses = {
             ['B'] = 0,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
-            ['A'] = 40,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
-            ['S'] = 70,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['A'] = 500,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['S'] = 1000,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
         },
 
         RequiredItems = {--Items that are required to get a new job, if you don't need this feature just set it to: RequiredItems = false
@@ -159,9 +158,9 @@ Config.Reputation = {
         minRep = 15, --The amount of rep required for the dealer for the personal cooldown to be lowered
         cooldownMultiplier = 1 --How much to lower to personal cooldown in percentage (Calculated by (Dealer Rep - Min Rep) * multiplier)
     },
-    GainPerAction = { min = 2, max = 5 }, --Amount of reputation you get after completing the job
+    GainPerAction = { min = 2, max = 4 }, --Amount of reputation you get after completing the job
     DecreaseOnFail = { min = 1, max = 3 }, --Amount of reputation you lose after failing the job
-    LoseOverTime = { minHours = 48, amount = 1 } --How much hours required to pass before you start losing reputation. Amount = the amount of reputation lost each hour. --  -Use false to disable
+    LoseOverTime = { minHours = 168, amount = 1 } --How much hours required to pass before you start losing reputation. Amount = the amount of reputation lost each hour. --  -Use false to disable
 }
 
 --Chop Shop skills
@@ -267,8 +266,8 @@ Config.Skills = {
                 completeTime = 2500--The time in ms that you have to wait until you chop off a part
             },
         },
-        GainPerAction = {min = 150, max = 200}, --XP you get after succesfully chop (completing the minigame) -Use false to disable
-        DecreaseOnFail = {min = 100, max = 180}, --Remove XP after failing the chop (failing the minigame) -Use false to disable.
+        GainPerAction = {min = 130, max = 180}, --XP you get after succesfully chop (completing the minigame) -Use false to disable
+        DecreaseOnFail = {min = 60, max = 120}, --Remove XP after failing the chop (failing the minigame) -Use false to disable.
         LoseOverTime = {minHours = 10, amount = 50} --How much hours required to pass before you start losing XP. Amount = the amount of XP lost each hour. --  -Use false to disable
     },
 }
@@ -276,10 +275,10 @@ Config.Skills = {
 Config.PawnShop = {
     ["basic"] = {--Basic dealer pawnshop
         Currency = {--Currency that is used to pay/purchase things at the dealers pawnshop
-            account = 'cash',-- Supported types: black_money, bank, cash
+            account = 'dirty_money',-- Supported types: black_money, bank, cash
             accountItem = {
                 enabled = true,--Is currency to pay/purchase an item?
-                itemName = 'cash'--The currency item that is used to pay/purchase things in the pawnshop
+                itemName = 'dirty_money'--The currency item that is used to pay/purchase things in the pawnshop
             }
         },
 
@@ -291,7 +290,7 @@ Config.PawnShop = {
         Market = {
             SaleAge = 86400, --In seconds. How long sales affect the item prices.
             MarketCycle = 600,--In seconds. How frequently item prices are updated.
-            PriceChangeFactor = 0.5, --Intesnity of the price fluctuations.
+            PriceChangeFactor = 0.25, --Intesnity of the price fluctuations.
         },
 
         Buy = {
@@ -303,11 +302,11 @@ Config.PawnShop = {
         Sell = {
             -- {name = "item spawn name", min = item min price, max = item max price },
 
-            { name = "boot", min = 800, max = 1000 },
-            { name = "bonnet", min = 800, max = 1500 },
-            { name = "door", min = 800, max = 3000 },
-            { name = "wheel", min = 800, max = 2500 },
-            { name = "engine", min = 800, max = 4000 },
+            { name = "boot", min = 80, max = 240 },
+            { name = "bonnet", min = 80, max = 250 },
+            { name = "door", min = 50, max = 70 },
+            { name = "wheel", min = 60, max = 90 },
+            { name = "engine", min = 500, max = 1200 },
         }
     },
 }
