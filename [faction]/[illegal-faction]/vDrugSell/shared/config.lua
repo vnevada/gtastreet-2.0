@@ -23,22 +23,22 @@ Config.PolyZone = {
 Config.Rate = {
     [0] = {
         Interact = {
-            ['Trade']       = { Status = true,  Chance = 85 },
+            ['Trade']       = { Status = true,  Chance = 60 },
             ['Police']      = { Status = true,  Chance = 80 },
-            ['Criticize']   = { Status = true,  Chance = 40 },
+            ['Criticize']   = { Status = true,  Chance = 50 },
         },
-        BlackMarket = { Status = true, Chance = 60 },
-        Cash        = { Min = 10, Max = 30, Offer = 55 },
-        Amount      = { Min =  2, Max = 15 },
+        -- BlackMarket = { Status = true, Chance = 60 },
+        Cash        = { Min = 10, Max = 30, Offer = 32 },
+        Amount      = { Min =  2, Max = 8 },
     },
     [1] = {
         Interact = {
             ['Trade']       = { Status = true,  Chance = 60 },
             ['Police']      = { Status = true,  Chance = 40 },
-            ['Criticize']   = { Status = true,  Chance = 45 },
+            ['Criticize']   = { Status = true,  Chance = 50 },
         },
-        BlackMarket = { Status = true, Chance = 60 },
-        Cash        = { Min = 10, Max = 30, Offer = 55 },
+        -- BlackMarket = { Status = true, Chance = 60 },
+        Cash        = { Min = 10, Max = 30, Offer = 32 },
         Amount      = { Min =  3, Max = 8 },
     },
 }
@@ -96,7 +96,7 @@ Config.Speech = {
         "Tao sẽ báo cảnh sát.",
         "Mọi người ơi thằng này nó làm việc phi pháp này!",
         "Fuck Off Kid.",
-        "Nigga tryna gangster but you look weak bro, biến mẹ mày đi, ở đây đéo phải nơi để mày giỡn.",
+        "Nigga tryna be gangster but you look weak bro, biến mẹ mày đi, ở đây đéo phải nơi để mày giỡn.",
     },
     ['criticize'] = {
         "Giá đéo gì cắt cổ vậy! Mày giỡn mặt với tao à?",
