@@ -51,17 +51,17 @@ Config.SellingRate = {
 }
 
 Config.ItemRewards = {
-    {rate = 8,  name = "Cá chẽm",               item = 'fish_seabass'},
-    {rate = 6,  name = "Cá vược vằn",           item = 'fish_stripedbass'},
+    {rate = 9,  name = "Cá chẽm",               item = 'fish_seabass'},
+    {rate = 8,  name = "Cá vược vằn",           item = 'fish_stripedbass'},
     {rate = 4,  name = "Cá hồi",                item = 'fish_salmon'},
-    {rate = 14, name = "Cá nục",                item = 'fish_scad'},
-    {rate = 12, name = "Cá đục",                item = 'fish_smelt'},
+    {rate = 18, name = "Cá nục",                item = 'fish_scad'},
+    {rate = 15, name = "Cá đục",                item = 'fish_smelt'},
     {rate = 1,  name = "Cá mập con",            item = 'fish_urbanmyth'},
-    {rate = 12, name = "Cá thu",                item = 'fish_mackerel'},
-    {rate = 12, name = "Cá mòi",                item = 'fish_sardine'},
-    {rate = 9,  name = "Cá lưỡi trâu",          item = 'fish_halibut'},
+    {rate = 14, name = "Cá thu",                item = 'fish_mackerel'},
+    {rate = 14, name = "Cá mòi",                item = 'fish_sardine'},
+    {rate = 6,  name = "Cá lưỡi trâu",          item = 'fish_halibut'},
     {rate = 7,  name = "Cá mú",                 item = 'fish_rockfish'}, 
-    {rate = 5,  name = "Cá cơm",                item = 'fish_anchovy'},
-    {rate = 5,  name = "Cá đù trắng",           item = 'fish_whitecroaker'},
-    {rate = 5,  name = "Bao rác/vật ô nhiễm",   item = 'garbage_bag'},
+    {rate = 12,  name = "Cá cơm",                item = 'fish_anchovy'},
+    {rate = 10,  name = "Cá đù trắng",           item = 'fish_whitecroaker'},
+    {rate = 12,  name = "Bao rác/vật ô nhiễm",   item = 'garbage_bag'},
 }
