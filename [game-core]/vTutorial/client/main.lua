@@ -123,7 +123,7 @@ StartTutorial = function()
 		TutorialBlip = nil
 	end
 	local CurrentTask = nil
-	for i = 1, 10 do
+	for i = 1, 11 do
 		if i == 1 and not CheckPlayerTask("kd1") then
 			CurrentTask = "kd1"
 			break
@@ -171,6 +171,7 @@ StartTutorial = function()
 	end
 	if not CurrentTask then
 		print("[vTutorial] Không còn task nào (tất cả đã completed?)")
+		ShowPlayerTask(false)
 		return
 	end
 
