@@ -1,55 +1,61 @@
 -- No Weapon on PED
 local function stripWeapons(ped)
-    if not DoesEntityExist(ped) or IsPedAPlayer(ped) then return end
+	if not DoesEntityExist(ped) or IsPedAPlayer(ped) then
+		return
+	end
 
-    -- cố gắng lấy quyền điều khiển để chắc chắn lệnh áp dụng
-    if not NetworkHasControlOfEntity(ped) then
-        NetworkRequestControlOfEntity(ped)
-        local tries = 0
-        while not NetworkHasControlOfEntity(ped) and tries < 50 do
-            tries = tries + 1
-            Wait(0)
-        end
-    end
+	-- cố gắng lấy quyền điều khiển để chắc chắn lệnh áp dụng
+	if not NetworkHasControlOfEntity(ped) then
+		NetworkRequestControlOfEntity(ped)
+		local tries = 0
+		while not NetworkHasControlOfEntity(ped) and tries < 50 do
+			tries = tries + 1
+			Wait(0)
+		end
+	end
 
-    -- tước vũ khí & ngăn rơi vũ khí khi chết
-    RemoveAllPedWeapons(ped, true)
-    SetPedDropsWeaponsWhenDead(ped, false)
-    SetPedCanSwitchWeapon(ped, false)
+	-- tước vũ khí & ngăn rơi vũ khí khi chết
+	RemoveAllPedWeapons(ped, true)
+	SetPedDropsWeaponsWhenDead(ped, false)
+	SetPedCanSwitchWeapon(ped, false)
 end
 
 -- Xử lý mọi entity mới tạo (NPC/ped mới spawn)
-AddEventHandler('entityCreated', function(entity)
-    if not DoesEntityExist(entity) then return end
-    if GetEntityType(entity) ~= 1 then return end -- 1 = PED
+AddEventHandler("entityCreated", function(entity)
+	if not DoesEntityExist(entity) then
+		return
+	end
+	if GetEntityType(entity) ~= 1 then
+		return
+	end -- 1 = PED
 
-    local ped = entity
+	local ped = entity
 
-    -- đợi 1 tick để native init đồ của ped (tránh case vũ khí gán trễ)
-    CreateThread(function()
-        Wait(0)
-        stripWeapons(ped)
+	-- đợi 1 tick để native init đồ của ped (tránh case vũ khí gán trễ)
+	CreateThread(function()
+		Wait(0)
+		stripWeapons(ped)
 
-        -- re-check sau nửa giây vì 1 số scenario/task có thể vừa gán súng
-        Wait(500)
-        stripWeapons(ped)
-    end)
+		-- re-check sau nửa giây vì 1 số scenario/task có thể vừa gán súng
+		Wait(500)
+		stripWeapons(ped)
+	end)
 end)
 
 -- Khi resource khởi động: quét tất cả ped hiện có và tước vũ khí
 CreateThread(function()
-    -- đợi map ổn định chút
-    Wait(1000)
+	-- đợi map ổn định chút
+	Wait(1000)
 
-    local handle, ped = FindFirstPed()
-    local success
-    if handle ~= -1 then
-        repeat
-            stripWeapons(ped)
-            success, ped = FindNextPed(handle)
-        until not success
-        EndFindPed(handle)
-    end
+	local handle, ped = FindFirstPed()
+	local success
+	if handle ~= -1 then
+		repeat
+			stripWeapons(ped)
+			success, ped = FindNextPed(handle)
+		until not success
+		EndFindPed(handle)
+	end
 end)
 
 -- ╔═ CẤU HÌNH NPC NHIỀU CHỖ ════════════════════════════════════════
@@ -372,6 +378,16 @@ CreateThread(function()
 							and not exports.vTutorial:CheckPlayerTask("kd7")
 						then
 							exports.vTutorial:SetPlayerTask("kd7", true)
+							TriggerEvent("vTutorial:client:StartTutorial")
+						end
+					end
+
+					if npc.name == "Smoke" then
+						if
+							GetResourceState("vTutorial"):find("start") ~= nil
+							and not exports.vTutorial:CheckPlayerTask("kd11")
+						then
+							exports.vTutorial:SetPlayerTask("kd11", true)
 							TriggerEvent("vTutorial:client:StartTutorial")
 						end
 					end
