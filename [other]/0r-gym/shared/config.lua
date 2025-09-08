@@ -11,7 +11,7 @@ Config.FrameWorkExport = function()
    end
 end
 
-Config.Webhook = "https://discord.com/api/webhooks/1218603850660053033/x8c3GgoMbBlhSIwu5R2BAPWb_b3vr8ZsZIe52anveynSEylENQ9JR-mmvVoV1PZe3WzG"
+Config.Webhook = "https://discord.com/api/webhooks/1414209149839085660/TUeJVp3xt73JVZijBY0so_2EnZBu1JDwCmC6PEllzlKiH2YClFklM2w1baxlgXE6j_qc"
 
 Config.Notification = function(message, typex, duration)
     QBCore.Functions.Notify(message, typex, duration)
@@ -25,12 +25,12 @@ end
 Config.SkillsOpenKey = "F7"
 Config.PointsCommand = "points"
 Config.ProteinItem = "coffee"
-Config.ProteinMultiplier = 2 -- 2x 
-Config.ProteinEffectTime = 60000 -- 1 minute
+Config.ProteinMultiplier = 1.5 -- 2x 
+Config.ProteinEffectTime = 300000 -- 1 minute
 
-Config.RemoveSkills = false -- Removes skills when not in use according to ıpdate frequency Time : UpdateFrequency . 1000 
-Config.UpdateFrequency = 300 -- Seconds interval between removing values 
-Config.GainedSkillAmount = {"0.01", "0.02", "0.03", "0.05", "0.08" }
+Config.RemoveSkills = true -- Removes skills when not in use according to ıpdate frequency Time : UpdateFrequency . 1000 
+Config.UpdateFrequency = 10800 -- Seconds interval between removing values 
+Config.GainedSkillAmount = {"0.005", "0.008", "0.01", "0.012", "0.015" }
 Config.MiniGame = {
     ["difficulty"] = "custom", -- it is not recommended to change this feature
     ["keycharacter"] = "H",
@@ -39,7 +39,7 @@ Config.MiniGame = {
 
 }
 
-Config.Warm = false
+Config.Warm = true
 Config.Exercises = {
     ["prop_muscle_bench_01"] = {
         ["exerciseAnimDict"] = "amb@prop_human_seat_muscle_bench_press@idle_a", -- Exercise Animation Dictionary
@@ -473,50 +473,50 @@ Config.CustomExercises = {
 Config.Skills = {
     ["Stamina"] = {
         ["Current"] = 20, -- Default value 
-        ["RemoveAmount"] = -0.3, -- % to remove when updating,
+        ["RemoveAmount"] = -0.05, -- % to remove when updating,
         ["Stat"] = "MP0_STAMINA", -- GTA stat hashname
         ["skillName"] = "Stamina",
-        ["skillDescription"] = "You run out of breath more slowly and can cover more distance",
+        ["skillDescription"] = "Chạy lâu hơn trước khi kiệt sức, hồi thể lực nhanh hơn.",
         ["requiredPoints"] = 500,
         ["sellAmount"] = 5,
     },
 
     ["Strength"] = {
         ["Current"] = 10,
-        ["RemoveAmount"] = -0.3,
+        ["RemoveAmount"] = -0.03,
         ["Stat"] = "MP0_STRENGTH",
         ["skillName"] = "Strength",
-        ["skillDescription"] = "You run out of breath more slowly and can cover more distance",
+        ["skillDescription"] = "Đòn tay không mạnh hơn, đỡ mệt khi khiêng vác.",
         ["requiredPoints"] = 500,
         ["sellAmount"] = 5,
     },
 
     ["Lung Capacity"] = {
         ["Current"] = 0,
-        ["RemoveAmount"] = -0.1,
+        ["RemoveAmount"] = -0.02,
         ["Stat"] = "MP0_LUNG_CAPACITY",
         ["skillName"] = "Lung Capacity",
-        ["skillDescription"] = "You run out of breath more slowly and can cover more distance",
+        ["skillDescription"] = "Nín thở lâu hơn, bơi/lặn an toàn hơn.",
         ["requiredPoints"] = 500,
         ["sellAmount"] = 5,
     },
 
     ["Shooting"] = {
         ["Current"] = 0,
-        ["RemoveAmount"] = -0.1,
+        ["RemoveAmount"] = -0.02,
         ["Stat"] = "MP0_SHOOTING_ABILITY",
         ["skillName"] = "Shooting",
-        ["skillDescription"] = "You run out of breath more slowly and can cover more distance",
+        ["skillDescription"] = "Ổn định hơn khi ngắm, giảm giật, reload hơi nhanh hơn.",
         ["requiredPoints"] = 500,
         ["sellAmount"] = 5,
     },
 
     ["Driving"] = {
         ["Current"] = 0,
-        ["RemoveAmount"] = -0.5,
+        ["RemoveAmount"] = -0.02,
         ["Stat"] = "MP0_DRIVING_ABILITY",
         ["skillName"] = "Driving",
-        ["skillDescription"] = "You run out of breath more slowly and can cover more distance",
+        ["skillDescription"] = "Điều khiển xe mượt hơn ở tốc độ cao, ít mất lái.",
         ["requiredPoints"] = 500,
         ["sellAmount"] = 5,
     }, 
@@ -527,46 +527,46 @@ Config.FreeExercises = {
     ["pushups"] = {
         ["animName"] = "base",
         ["animDict"] = "amb@world_human_push_ups@male@base",
-        ["animDuration"] =  15000,
+        ["animDuration"] =  30000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.01, 
+        ["rewardPoint"] = 0.005, 
         ["progressDescription"] = "Doing Push Ups...",
     },
     ["situps"] = {
         ["animName"] = "base",
         ["animDict"] = "amb@world_human_sit_ups@male@base",
-        ["animDuration"] =  15000,
+        ["animDuration"] =  30000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.01, 
+        ["rewardPoint"] = 0.005, 
         ["progressDescription"] = "Doing Sit Ups...",
     },
     ["yoga"] = {
         ["animName"] = "c2_pose",
         ["animDict"] = "missfam5_yoga",
-        ["animDuration"] =  15000,
+        ["animDuration"] =  45000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.01, 
+        ["rewardPoint"] = 0.005, 
         ["progressDescription"] = "Doing Yoga...",
     },
     ["jump"] = {
         ["animName"] = "jimmy_getknocked",
         ["animDict"] = "timetable@reunited@ig_2",
-        ["animDuration"] =  15000,
+        ["animDuration"] =  30000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.01, 
+        ["rewardPoint"] = 0.005, 
         ["progressDescription"] = "Doing Jumping...",
     },
 }
 
-Config.TebexIntegration = true
+Config.TebexIntegration = false
 Config.TebexPackages = {
     [1] = {
         ["packageName"] = "200",
-        ["point"] = 500
+        ["point"] = 0
     },
     [2] = {
         ["packageName"] = "test",
-        ["point"] = 300
+        ["point"] = 0
     }
 }
 
@@ -574,7 +574,7 @@ Config.Task = true
 Config.Tasks = {
     [0] = {
         ["taskDescription"] = "Run to Designated Coordinate",
-        ["taskReward"] = 500,
+        ["taskReward"] = 150,
         Task = function()
         local waypointCoord = vector3(-1167.1110, -1512.8164, 4.4188) 
         local isWaypointSet = false
@@ -611,7 +611,7 @@ Config.Tasks = {
     },
     [1] = {
         ["taskDescription"] = "Stay in the Water for a Specified Time",
-        ["taskReward"] = 700,
+        ["taskReward"] = 120,
         Task = function()
             local targetDuration = 30 -- Water residence time in seconds
             local maxWaitTime = 60 -- Maximum waiting time in seconds to initiate a water survival mission
@@ -655,7 +655,7 @@ Config.Tasks = {
     },
     [2] = {
         ["taskDescription"] = "Drive to the Designated Coordinate",
-        ["taskReward"] = 500,
+        ["taskReward"] = 100,
         Task = function()
             local waypointCoord = vector3(-1167.1110, -1512.8164, 4.4188)
             local isWaypointSet = false
@@ -693,37 +693,37 @@ Config.Tasks = {
             end
         end
     },
-    [3] = {
-        ["taskDescription"] = "Shoot 3 Shots with a Gun",
-        ["taskReward"] = 300,
-        Task = function()
-            local shotsFired = 0
-            local maxShots = 3
-            local taskStartTime = GetGameTimer()
+    -- [3] = {
+    --     ["taskDescription"] = "Shoot 3 Shots with a Gun",
+    --     ["taskReward"] = 300,
+    --     Task = function()
+    --         local shotsFired = 0
+    --         local maxShots = 3
+    --         local taskStartTime = GetGameTimer()
 
-            while shotsFired < maxShots do
-                Citizen.Wait(0)
+    --         while shotsFired < maxShots do
+    --             Citizen.Wait(0)
 
-                if IsControlPressed(0, 25) then
-                    shotsFired = shotsFired + 1
-                    Citizen.Wait(1000) 
-                end
+    --             if IsControlPressed(0, 25) then
+    --                 shotsFired = shotsFired + 1
+    --                 Citizen.Wait(1000) 
+    --             end
 
-                local currentTime = GetGameTimer()
-                local totalElapsedTime = (currentTime - taskStartTime) / 1000
+    --             local currentTime = GetGameTimer()
+    --             local totalElapsedTime = (currentTime - taskStartTime) / 1000
 
-                if totalElapsedTime >= 60 then
-                    Config.Notification(Locales.Default["timeexpried"], "error", 5000) 
-                    break
-                end
-            end
+    --             if totalElapsedTime >= 60 then
+    --                 Config.Notification(Locales.Default["timeexpried"], "error", 5000) 
+    --                 break
+    --             end
+    --         end
 
-            if shotsFired >= maxShots then
-                Config.Notification(Locales.Default["success3shot"], "success", 5000) 
-                addPoint(300)
-            end
-        end
-    }
+    --         if shotsFired >= maxShots then
+    --             Config.Notification(Locales.Default["success3shot"], "success", 5000) 
+    --             addPoint(300)
+    --         end
+    --     end
+    -- }
 }
 
 Config.ClothingMenu = function()
