@@ -74,6 +74,36 @@ Config.BlacklistModel = {
 
     `a_m_m_og_boss_01`,
     `s_m_m_postal_01`,
+    `a_c_rottweiler`,
+    `cs_chengsr`,
+    `s_m_y_cop_01`,
+    `s_f_y_cop_01`,
+    `s_m_y_sheriff_01`,
+    `s_m_y_hwaycop_01`,
+    `s_m_y_swat_01`,
+    `s_m_m_paramedic_01`,
+    `s_m_y_fireman_01`,
+    `s_m_m_security_01`,
+    `s_m_m_ciasec_01`,
+    `s_m_m_postal_02`,
+    `s_m_m_dockwork_01`,
+    `s_m_m_trucker_01`,
+    `s_m_m_linecook`,
+    `s_f_m_fembarber`,
+    `s_f_m_shop_high`,
+    `u_m_m_bankman`,
+    `u_m_m_jewelthief`,
+    `u_m_y_prisoner_01`,
+    `u_m_y_zombie_01`,
+    `u_m_y_imporage`,
+    -- Animals
+    `a_c_cat_01`,
+    `a_c_chop`,
+    `a_c_husky`,
+    `a_c_poodle`,
+    `a_c_pug`,
+    `a_c_retriever`,
+    `a_c_shepherd`
 }
 
 Config.Speech = {
