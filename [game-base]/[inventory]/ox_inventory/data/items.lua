@@ -2296,4 +2296,10 @@ return {
 		weight = 500,
 		stack = true
 	},
+
+	["poster"] = { 
+		label = "Poster", 
+		weight = 360, 
+		description = 'Blank poster for you to put your artwork on' 
+	},
 }
