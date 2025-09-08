@@ -23,9 +23,9 @@ Config.PolyZone = {
 Config.Rate = {
     [0] = {
         Interact = {
-            ['Trade']       = { Status = true,  Chance = 60 },
-            ['Police']      = { Status = true,  Chance = 80 },
-            ['Criticize']   = { Status = true,  Chance = 50 },
+            ['Trade']       = { Status = true,  Chance = 50 },
+            ['Police']      = { Status = true,  Chance = 50 },
+            ['Criticize']   = { Status = true,  Chance = 70 },
         },
         -- BlackMarket = { Status = true, Chance = 60 },
         Cash        = { Min = 10, Max = 30, Offer = 32 },
@@ -33,9 +33,9 @@ Config.Rate = {
     },
     [1] = {
         Interact = {
-            ['Trade']       = { Status = true,  Chance = 60 },
-            ['Police']      = { Status = true,  Chance = 40 },
-            ['Criticize']   = { Status = true,  Chance = 50 },
+            ['Trade']       = { Status = true,  Chance = 50 },
+            ['Police']      = { Status = true,  Chance = 50 },
+            ['Criticize']   = { Status = true,  Chance = 70 },
         },
         -- BlackMarket = { Status = true, Chance = 60 },
         Cash        = { Min = 10, Max = 30, Offer = 32 },
