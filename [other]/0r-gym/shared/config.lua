@@ -30,7 +30,7 @@ Config.ProteinEffectTime = 300000 -- 1 minute
 
 Config.RemoveSkills = true -- Removes skills when not in use according to ıpdate frequency Time : UpdateFrequency . 1000 
 Config.UpdateFrequency = 10800 -- Seconds interval between removing values 
-Config.GainedSkillAmount = {"0.005", "0.008", "0.01", "0.012", "0.015" }
+Config.GainedSkillAmount = {"0.001", "0.002", "0.003", "0.004", "0.005" }
 Config.MiniGame = {
     ["difficulty"] = "custom", -- it is not recommended to change this feature
     ["keycharacter"] = "H",
@@ -473,7 +473,7 @@ Config.CustomExercises = {
 Config.Skills = {
     ["Stamina"] = {
         ["Current"] = 20, -- Default value 
-        ["RemoveAmount"] = -0.05, -- % to remove when updating,
+        ["RemoveAmount"] = -0.01, -- % to remove when updating,
         ["Stat"] = "MP0_STAMINA", -- GTA stat hashname
         ["skillName"] = "Stamina",
         ["skillDescription"] = "Chạy lâu hơn trước khi kiệt sức, hồi thể lực nhanh hơn.",
@@ -493,7 +493,7 @@ Config.Skills = {
 
     ["Lung Capacity"] = {
         ["Current"] = 0,
-        ["RemoveAmount"] = -0.02,
+        ["RemoveAmount"] = -0.01,
         ["Stat"] = "MP0_LUNG_CAPACITY",
         ["skillName"] = "Lung Capacity",
         ["skillDescription"] = "Nín thở lâu hơn, bơi/lặn an toàn hơn.",
@@ -529,7 +529,7 @@ Config.FreeExercises = {
         ["animDict"] = "amb@world_human_push_ups@male@base",
         ["animDuration"] =  30000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.005, 
+        ["rewardPoint"] = 0.002, 
         ["progressDescription"] = "Doing Push Ups...",
     },
     ["situps"] = {
@@ -537,7 +537,7 @@ Config.FreeExercises = {
         ["animDict"] = "amb@world_human_sit_ups@male@base",
         ["animDuration"] =  30000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.005, 
+        ["rewardPoint"] = 0.002, 
         ["progressDescription"] = "Doing Sit Ups...",
     },
     ["yoga"] = {
@@ -545,7 +545,7 @@ Config.FreeExercises = {
         ["animDict"] = "missfam5_yoga",
         ["animDuration"] =  45000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.005, 
+        ["rewardPoint"] = 0.002, 
         ["progressDescription"] = "Doing Yoga...",
     },
     ["jump"] = {
@@ -553,7 +553,7 @@ Config.FreeExercises = {
         ["animDict"] = "timetable@reunited@ig_2",
         ["animDuration"] =  30000,
         ["rewardSkill"] = "Stamina", -- make it nil if you don't want it to give skill points
-        ["rewardPoint"] = 0.005, 
+        ["rewardPoint"] = 0.002, 
         ["progressDescription"] = "Doing Jumping...",
     },
 }
