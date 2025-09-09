@@ -429,6 +429,32 @@ function RemoveFlame(fireId, flameIndex)
 
 	-- Gọi fade-out (tự StopFireInRange từng nhịp, rồi RemoveScriptFire ở cuối)
 	FadeOutFlameAndRemove(fireId, flameIndex)
+
+	-- 👇 THÊM đoạn này để check hết flame thì báo server & xoá coords
+	Citizen.SetTimeout(2500, function() -- đợi fade-out xong
+		local hasFlame = false
+		for _, fh in pairs(data.flames or {}) do
+			if fh then
+				hasFlame = true
+				break
+			end
+		end
+
+		if not hasFlame then
+			-- Xoá toàn bộ coords fire này khỏi danh sách toàn cục
+			for i = #fireCoordsList, 1, -1 do
+				local c = fireCoordsList[i]
+				for _, cc in pairs(data.coords or {}) do
+					if vecEqual(c, cc, 0.05) then
+						table.remove(fireCoordsList, i)
+					end
+				end
+			end
+
+			-- Báo server là đã dập xong toàn bộ
+			TriggerServerEvent("firefighter:extinguishFire", fireId)
+		end
+	end)
 end
 
 -- ==========
