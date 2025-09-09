@@ -65,12 +65,11 @@ local function addUniqueFireCoord(v3)
 	table.insert(fireCoordsList, v3)
 end
 
--- ✅ Lấy ground Z an toàn
-local function GetSafeGroundZ(x, y, startZ)
+function GetSafeGroundZ(x, y, startZ)
 	for z = startZ + 10.0, startZ - 10.0, -0.5 do
-		local found, groundZ = GetGroundZFor_3dCoord(x, y, z)
+		local found, groundZ = GetGroundZFor_3dCoord(x, y, z, true) -- <== thêm true
 		if found then
-			return groundZ
+			return groundZ - 0.02 -- ép xuống nhẹ để không lơ lửng
 		end
 	end
 	return startZ
@@ -82,16 +81,48 @@ local function IsInteriorAtCoords(coords)
 	return (interiorId ~= 0), interiorId
 end
 
--- Nếu interior → giữ nguyên Z; nếu ngoài trời → lấy ground Z
-local function ComputeFireZ(coords)
-	local isInterior, interiorId = IsInteriorAtCoords(coords)
-	if isInterior then
-		PinInteriorInMemory(interiorId) -- tránh tụt streaming
-		return coords.z, interiorId
-	else
-		local groundZ = GetSafeGroundZ(coords.x, coords.y, coords.z)
-		return groundZ, 0
+-- Tìm mặt sàn/đồ vật dưới chân (ưu tiên “thấp nhất” trong cột dọc)
+local function RaycastDown(x, y, zTop, zBottom)
+	local ray = StartExpensiveSynchronousShapeTestLosProbe(x, y, zTop, x, y, zBottom, -1, 0, 4)
+	local _, hit, endCoords = GetShapeTestResult(ray)
+	if hit then
+		return endCoords.z
 	end
+	return nil
+end
+
+local function ComputeFireZ(coords)
+	local x, y, z = coords.x, coords.y, coords.z
+
+	-- 1) Nếu là INTERIOR: GIỮ Z BẠN SET (chỉ trừ nhẹ để không “bay”)
+	local interiorId = GetInteriorAtCoords(x, y, z)
+	if interiorId ~= 0 then
+		return z - 0.02
+	end
+
+	-- 2) Ngoài trời/không interior: raycast xuống trước
+	local ray = StartExpensiveSynchronousShapeTestLosProbe(x, y, z + 10.0, x, y, z - 50.0, -1, 0, 4)
+	local _, hit, endCoords = GetShapeTestResult(ray)
+	if hit then
+		return endCoords.z - 0.02
+	end
+
+	-- 3) Fallback ground
+	local ok, gz = GetGroundZFor_3dCoord(x, y, z, true)
+	if ok then
+		return gz - 0.02
+	end
+
+	return z
+end
+
+local function ExtinguisherHasDurability()
+	local items = exports.ox_inventory:Search("slots", "WEAPON_FIREEXTINGUISHER")
+	if items and items[1] then
+		local durability = items[1].metadata and items[1].metadata.durability or 0
+		return durability > 0
+	end
+	return false
 end
 
 -- ==========
@@ -113,9 +144,9 @@ AddEventHandler("firefighter:clientCreateCluster", function(fireId, coordsList)
 	end
 
 	-- Tuỳ chọn: spawn nạn nhân 1 lần tại vị trí đầu tiên
-	if coordsList[1] then
-		TriggerEvent("firefighter:spawnVictimsForFire", fireId, coordsList[1])
-	end
+	-- if coordsList[1] then
+	-- 	TriggerEvent("firefighter:spawnVictimsForFire", fireId, coordsList[1])
+	-- end
 end)
 
 RegisterNetEvent("firefighter:returnFireId")
@@ -124,7 +155,7 @@ AddEventHandler("firefighter:returnFireId", function(fireId, coords)
 		return
 	end
 	CreateFireAtCoords(coords, fireId)
-	TriggerEvent("firefighter:spawnVictimsForFire", fireId, coords)
+	-- TriggerEvent("firefighter:spawnVictimsForFire", fireId, coords)
 end)
 
 -- Đã dập xong toàn đám (server báo)
@@ -206,13 +237,13 @@ end, false)
 -- Tạo/dập lửa
 -- ==========
 
--- ✅ Tạo flame (1 điểm cháy) cho fireId
+-- firescript_client.lua
 function CreateFireAtCoords(coords, fireId)
 	if not coords or not fireId then
 		return
 	end
 
-	local flame = { dict = "core", particle = "fire_object", stack = 3, height = 0.4, scale = 3.0 }
+	local flame = { dict = "core", particle = "fire_object", stack = 3, height = 0.40, scale = 3.0 }
 	local smoke =
 		{ dict = "des_gas_station", particle = "ent_ray_paleto_gas_plume_L", stack = 2, height = 6.0, scale = 1.0 }
 
@@ -224,28 +255,58 @@ function CreateFireAtCoords(coords, fireId)
 
 	-- init container
 	Fire.active[fireId] = Fire.active[fireId]
-		or {
-			flames = {},
-			particles = {},
-			coords = {},
-			sound = {},
-			weakening = {},
-		}
+		or { flames = {}, particles = {}, coords = {}, sound = {}, weakening = {} }
 
 	Citizen.CreateThread(function()
-		local fireZ = ComputeFireZ(coords)
+		local x, y, z = coords.x, coords.y, coords.z
+		local fireZ
+
+		-- ✓ Nếu là interior: raycast NGẮN xuống để bắt đúng bề mặt sàn (không dùng ground ngoài trời)
+		if GetInteriorAtCoords(x, y, z) ~= 0 then
+			-- quét theo “bậc thang” từ ngay trên xuống dưới ~2m để hốt sàn nội thất (tránh dính trần/mái)
+			local hitZ
+			for topOff = 0.50, -0.50, -0.25 do
+				local ray = StartExpensiveSynchronousShapeTestLosProbe(
+					x,
+					y,
+					z + topOff, -- điểm cao hơn Z set 0.5
+					x,
+					y,
+					z - 2.00, -- quét xuống sâu 2m
+					-1,
+					0,
+					4
+				)
+				local _, hit, endCoords = GetShapeTestResult(ray)
+				if hit then
+					hitZ = endCoords.z
+					break
+				end
+			end
+			fireZ = (hitZ or z) - 0.06 -- ép nhẹ xuống để không “bay”; offset nhỏ hơn cho interior
+		else
+			-- ✓ Ngoài trời: raycast sâu để bám nền
+			local ray = StartExpensiveSynchronousShapeTestLosProbe(x, y, z + 10.0, x, y, z - 50.0, -1, 0, 4)
+			local _, hit, endCoords = GetShapeTestResult(ray)
+			if hit then
+				fireZ = endCoords.z - 0.02
+			else
+				local ok, gz = GetGroundZFor_3dCoord(x, y, z, true)
+				fireZ = ok and (gz - 0.02) or (z - 0.02)
+			end
+		end
 
 		-- Tạo 1 flame mới
 		local flameIndex = #Fire.active[fireId].flames + 1
-		Fire.active[fireId].particles[flameIndex] = {} -- mảng fx cho riêng flame này
+		Fire.active[fireId].particles[flameIndex] = {}
 
 		-- 1) Particle FLAME
 		for i = 0, flame.stack - 1 do
 			UseParticleFxAssetNextCall(flame.dict)
 			local fx = StartParticleFxLoopedAtCoord(
 				flame.particle,
-				coords.x,
-				coords.y,
+				x,
+				y,
 				fireZ + i * flame.height,
 				0.0,
 				0.0,
@@ -265,8 +326,8 @@ function CreateFireAtCoords(coords, fireId)
 			UseParticleFxAssetNextCall(smoke.dict)
 			local fx = StartParticleFxLoopedAtCoord(
 				smoke.particle,
-				coords.x,
-				coords.y,
+				x,
+				y,
 				fireZ + i * smoke.height,
 				0.0,
 				0.0,
@@ -281,22 +342,78 @@ function CreateFireAtCoords(coords, fireId)
 			table.insert(fireParticlesFlat, fx)
 		end
 
-		-- 3) Script fire + coords (coords chỉ thêm 1 lần cho flame, KHÔNG thêm theo layer particle)
-		local fireHandle = StartScriptFire(coords.x, coords.y, fireZ, 25, true)
+		-- 3) Script fire + coords (dùng isGasFire=false để không “đội” hiệu ứng)
+		local fireHandle = StartScriptFire(x, y, fireZ, 25, false)
 		Fire.active[fireId].flames[flameIndex] = fireHandle
 
-		local v3 = ToVec3(spot)
-		if v3 then
-			SpawnVictimNPC(fireId, v3)
-			Wait(50)
-		end
+		local v3 = vector3(x, y, fireZ)
 		Fire.active[fireId].coords[flameIndex] = v3
 		addUniqueFireCoord(v3)
 
-		-- 4) Âm thanh
+		-- 4) Sound
 		local sid = GetSoundId()
-		PlaySoundFromCoord(sid, "LAMAR1_WAREHOUSE_FIRE", coords.x, coords.y, fireZ, 0, 0, 0, 0)
+		PlaySoundFromCoord(sid, "LAMAR1_WAREHOUSE_FIRE", x, y, fireZ, 0, 0, 0, 0)
 		Fire.active[fireId].sound[flameIndex] = sid
+
+		-- DEBUG (giữ lại nếu cần)
+		print(
+			("[🔥 DEBUG FIRE] set:(%.2f, %.2f, %.2f) | interior:%s | usedZ:%.2f"):format(
+				x,
+				y,
+				z,
+				GetInteriorAtCoords(x, y, z),
+				fireZ
+			)
+		)
+	end)
+end
+
+local function FadeOutFlameAndRemove(fireId, flameIndex)
+	local data = Fire.active[fireId]
+	if not data then
+		return
+	end
+
+	local particles = data.particles and data.particles[flameIndex]
+	local c = data.coords and data.coords[flameIndex]
+	local fh = data.flames and data.flames[flameIndex]
+
+	Citizen.CreateThread(function()
+		-- 1) Vừa fade particle vừa dập vùng để “yếu dần”
+		local alpha = 255
+		while alpha > 0 do
+			if particles then
+				for _, fx in ipairs(particles) do
+					SetParticleFxLoopedAlpha(fx, alpha / 255.0)
+				end
+			end
+			if c then
+				StopFireInRange(c.x, c.y, c.z, 3.0)
+			end
+			alpha = alpha - 25
+			Wait(200) -- tổng ~2s fade
+		end
+
+		-- 2) Lúc này mới xóa handle script fire để không "bùng lại"
+		if fh then
+			RemoveScriptFire(fh)
+		end
+		if data.flames then
+			data.flames[flameIndex] = nil
+		end
+
+		-- 3) Tắt âm + xóa particles hẳn
+		if particles then
+			for _, fx in ipairs(particles) do
+				StopParticleFxLooped(fx, false)
+			end
+			data.particles[flameIndex] = nil
+		end
+		if data.sound and data.sound[flameIndex] then
+			StopSound(data.sound[flameIndex])
+			ReleaseSoundId(data.sound[flameIndex])
+			data.sound[flameIndex] = nil
+		end
 	end)
 end
 
@@ -307,69 +424,37 @@ function RemoveFlame(fireId, flameIndex)
 		return
 	end
 
-	-- 1) Tắt script fire
-	local fh = data.flames[flameIndex]
-	if fh then
-		RemoveScriptFire(fh)
-		data.flames[flameIndex] = nil
-	end
+	-- đánh dấu weakening để các nơi khác biết ngọn này đang tắt dần
+	data.weakening[flameIndex] = true
 
-	-- 2) Fade-out đúng các fx của flameIndex
-	local list = data.particles[flameIndex]
-	if list then
-		for _, fxHandle in ipairs(list) do
-			for alpha = 255, 0, -25 do
-				SetParticleFxLoopedAlpha(fxHandle, alpha, false)
-				Wait(10)
-			end
-			StopParticleFxLooped(fxHandle, false)
-		end
-		data.particles[flameIndex] = nil
-	end
+	-- Gọi fade-out (tự StopFireInRange từng nhịp, rồi RemoveScriptFire ở cuối)
+	FadeOutFlameAndRemove(fireId, flameIndex)
 
-	-- 3) Gỡ sound đúng flameIndex
-	if data.sound[flameIndex] then
-		local sid = data.sound[flameIndex]
-		StopSound(sid)
-		ReleaseSoundId(sid)
-		data.sound[flameIndex] = nil
-	end
-
-	-- 4) Xoá marker/coords của flameIndex khỏi danh sách toàn cục (nếu không còn ngọn nào dùng cùng coords)
-	local removed = data.coords[flameIndex]
-	data.coords[flameIndex] = nil
-	if removed then
-		-- chỉ xoá khỏi fireCoordsList nếu không flame nào khác còn dùng toạ độ này
-		local stillUsed = false
-		for _, other in pairs(data.coords) do
-			if vecEqual(other, removed, 0.05) then
-				stillUsed = true
+	-- 👇 THÊM đoạn này để check hết flame thì báo server & xoá coords
+	Citizen.SetTimeout(2500, function() -- đợi fade-out xong
+		local hasFlame = false
+		for _, fh in pairs(data.flames or {}) do
+			if fh then
+				hasFlame = true
 				break
 			end
 		end
-		if not stillUsed then
+
+		if not hasFlame then
+			-- Xoá toàn bộ coords fire này khỏi danh sách toàn cục
 			for i = #fireCoordsList, 1, -1 do
-				if vecEqual(fireCoordsList[i], removed, 0.05) then
-					table.remove(fireCoordsList, i)
-					break
+				local c = fireCoordsList[i]
+				for _, cc in pairs(data.coords or {}) do
+					if vecEqual(c, cc, 0.05) then
+						table.remove(fireCoordsList, i)
+					end
 				end
 			end
-		end
-	end
 
-	-- 5) Nếu đám đã hết flame → báo server kết thúc
-	local anyLeft = false
-	for _, handle in pairs(data.flames) do
-		if handle ~= nil then
-			anyLeft = true
-			break
+			-- Báo server là đã dập xong toàn bộ
+			TriggerServerEvent("firefighter:extinguishFire", fireId)
 		end
-	end
-
-	if not anyLeft then
-		TriggerServerEvent("firefighter:extinguishFire", fireId)
-		Fire.active[fireId] = nil
-	end
+	end)
 end
 
 -- ==========
@@ -384,7 +469,9 @@ Citizen.CreateThread(function()
 		local ped = PlayerPedId()
 		local pos = GetEntityCoords(ped)
 		local weapon = GetSelectedPedWeapon(ped)
-
+		local WEAPON_FIREEXT = GetHashKey("WEAPON_FIREEXTINGUISHER")
+		local isExtinguisher = (weapon == WEAPON_FIREEXT)
+		local isFiring = (IsControlPressed(0, 24) or IsPedShooting(ped))
 		local isExtinguisherShoot = (weapon == GetHashKey("WEAPON_FIREEXTINGUISHER") and IsPedShooting(ped))
 		local sprayingWithTruck = false
 		local origin = pos
@@ -402,9 +489,26 @@ Citizen.CreateThread(function()
 			end
 		end
 
-		if not isExtinguisherShoot and not sprayingWithTruck then
-			sprayCounters = {}
+		-- CHẶN khi bình hết durability (ox_inventory)
+		local hasDurability = isExtinguisher and ExtinguisherHasDurability() or false
+		local canSpray = (isExtinguisher and hasDurability and (IsPedShooting(ped) or IsControlPressed(0, 24)))
+			or sprayingWithTruck
+
+		if not canSpray then
+			-- không cho “tiến độ” chạy tiếp khi đã hết bình / không bắn
+			for k, v in pairs(sprayCounters) do
+				sprayCounters[k] = math.max(0, v - 1) -- hoặc đặt =0 nếu muốn
+			end
+			-- bỏ weakening nếu ngừng xịt / hết bình
+			for _, data in pairs(Fire.active) do
+				if data.weakening then
+					for idx, _ in pairs(data.weakening) do
+						data.weakening[idx] = nil
+					end
+				end
+			end
 		else
+			-- PHẦN CŨ GIỮ NGUYÊN: cộng tiến độ, mốc 17 (weaken) & 34 (RemoveFlame)
 			for fireId, data in pairs(Fire.active) do
 				for flameIndex, flameCoords in pairs(data.coords or {}) do
 					local dist = #(origin - flameCoords)
@@ -413,14 +517,12 @@ Citizen.CreateThread(function()
 						local c = (sprayCounters[key] or 0) + 1
 						sprayCounters[key] = c
 
-						-- bắt đầu weaken ở mốc ~17 tick (~4s)
 						if c == 17 and not (data.weakening and data.weakening[flameIndex]) then
 							data.weakening = data.weakening or {}
 							data.weakening[flameIndex] = true
 							StartWeakeningEffect(fireId, flameIndex)
 						end
 
-						-- dập hẳn ở mốc ~34 tick (~8.5s)
 						if c >= 34 then
 							RemoveFlame(fireId, flameIndex)
 							TriggerServerEvent("firefighter:extinguishFlame", fireId, flameIndex)
