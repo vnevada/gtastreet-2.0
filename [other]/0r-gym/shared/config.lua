@@ -22,8 +22,8 @@ Config.ServerNotification = function(src, message, typex)
     TriggerClientEvent('QBCore:Notify', src, message, typex)
     -- TriggerClientEvent('esx:showNotification', src, message, 'info', 5000)
 end
-Config.SkillsOpenKey = "F7"
-Config.PointsCommand = "points"
+Config.SkillsOpenKey = "F13"
+Config.PointsCommand = ""
 Config.ProteinItem = "coffee"
 Config.ProteinMultiplier = 1.5 -- 2x 
 Config.ProteinEffectTime = 300000 -- 1 minute
@@ -477,8 +477,8 @@ Config.Skills = {
         ["Stat"] = "MP0_STAMINA", -- GTA stat hashname
         ["skillName"] = "Stamina",
         ["skillDescription"] = "Chạy lâu hơn trước khi kiệt sức, hồi thể lực nhanh hơn.",
-        ["requiredPoints"] = 500,
-        ["sellAmount"] = 5,
+        ["requiredPoints"] = 999999999999,
+        ["sellAmount"] = 0,
     },
 
     ["Strength"] = {
@@ -487,7 +487,7 @@ Config.Skills = {
         ["Stat"] = "MP0_STRENGTH",
         ["skillName"] = "Strength",
         ["skillDescription"] = "Đòn tay không mạnh hơn, đỡ mệt khi khiêng vác.",
-        ["requiredPoints"] = 500,
+        ["requiredPoints"] = 999999999999,
         ["sellAmount"] = 5,
     },
 
@@ -497,7 +497,7 @@ Config.Skills = {
         ["Stat"] = "MP0_LUNG_CAPACITY",
         ["skillName"] = "Lung Capacity",
         ["skillDescription"] = "Nín thở lâu hơn, bơi/lặn an toàn hơn.",
-        ["requiredPoints"] = 500,
+        ["requiredPoints"] = 999999999999,
         ["sellAmount"] = 5,
     },
 
@@ -507,7 +507,7 @@ Config.Skills = {
         ["Stat"] = "MP0_SHOOTING_ABILITY",
         ["skillName"] = "Shooting",
         ["skillDescription"] = "Ổn định hơn khi ngắm, giảm giật, reload hơi nhanh hơn.",
-        ["requiredPoints"] = 500,
+        ["requiredPoints"] = 999999999999,
         ["sellAmount"] = 5,
     },
 
@@ -517,7 +517,7 @@ Config.Skills = {
         ["Stat"] = "MP0_DRIVING_ABILITY",
         ["skillName"] = "Driving",
         ["skillDescription"] = "Điều khiển xe mượt hơn ở tốc độ cao, ít mất lái.",
-        ["requiredPoints"] = 500,
+        ["requiredPoints"] = 999999999999,
         ["sellAmount"] = 5,
     }, 
 }
@@ -570,7 +570,7 @@ Config.TebexPackages = {
     }
 }
 
-Config.Task = true
+Config.Task = false
 Config.Tasks = {
     [0] = {
         ["taskDescription"] = "Run to Designated Coordinate",
