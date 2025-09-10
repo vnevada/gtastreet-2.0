@@ -322,18 +322,21 @@ function SetPlayerFish(Boat)
 end
 
 function RandomFish()
-    local Random = exports.core_function:Random(1, 100)
-    -- print('Tỉ lệ Random')
-    local FishFilter = {}
-    table.insert(FishFilter, {item = "fish_scad", name = 'Cá nục'})
+    -- Tính tổng rate
+    local total = 0
     for i, v in pairs(Config.ItemRewards) do
-        -- print(('Random: %s - Tỉ lệ: %s of %s'):format(Random, v.rate, v.item))
-        if Random <= v.rate then
-            table.insert(FishFilter, {item = v.item, name = v.name})
-        end 
+        total = total + v.rate
     end
-    -- print('Có thể sẽ ra:', json.encode(FishFilter))
-    return FishFilter
+
+    -- Random trong tổng
+    local rnd = math.random(1, total)
+    local sum = 0
+    for i, v in pairs(Config.ItemRewards) do
+        sum = sum + v.rate
+        if rnd <= sum then
+            return { {item = v.item, name = v.name} }
+        end
+    end
 end
 
 function GivePlayerFish(playerId, FishItem)
