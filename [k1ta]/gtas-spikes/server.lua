@@ -4,8 +4,8 @@ ESX.RegisterUsableItem('spikespack', function(source)
     local xPlayer = ESX.GetPlayerFromId(source)
     if xPlayer then
         -- -- trừ 1 spikespack khi dùng
-        -- xPlayer.removeInventoryItem('spikespack', 1)
-        -- gửi event chỉ cho chính người dùng đó
+        xPlayer.removeInventoryItem('spikespack', 0)
+        gửi event chỉ cho chính người dùng đó
         TriggerClientEvent('c_setSpike', source)
         -- thông báo
         TriggerClientEvent('esx:showNotification', source, 'Bạn đã đặt Spike.')
