@@ -40,28 +40,30 @@ Citizen.CreateThread(function()
     end
 end)
 
-exports('weed', function(data, slot)
+exports('ogkush_weed', function(data, slot)
     if exports.ox_inventory:GetItemCount('vrow') < 1 then return exports.core_function:Notify(cache.serverId, 6000, 'error', 'Bạn không có giấy cuốn để cuốn cần sa.') end 
-    exports.ox_inventory:useItem(data, function(data)
+    -- exports.ox_inventory:useItem(data, function(data) 
+    local metadata
+        local item = exports.ox_inventory:GetSlotWithItem('ogkush_weed')
 		if data then
-            if data.metadata.durability < 1 then return exports.core_function:SendErrorMessage(cache.serverId, 'Búp này ~r~đã hư~w~, không thể sử dụng để cuốn điếu.') end
+            if item.metadata.durability < 1 then return exports.core_function:SendErrorMessage(cache.serverId, 'Búp này ~r~đã hư~w~, không thể sử dụng để cuốn điếu.') end
 
-            TriggerEvent('DrugCore:client:RollingWeed', 'weed')
+            TriggerEvent('DrugCore:client:RollingWeed', 'ogkush_weed')
 		end
-	end)
+	-- end)
 end)
 
-exports('indoor_weed', function(data, slot)
-    if exports.ox_inventory:GetItemCount('vrow') < 1 then return exports.core_function:Notify(cache.serverId, 6000, 'error', 'Bạn không có giấy cuốn để cuốn cần sa.') end
-    exports.ox_inventory:useItem(data, function(data)
+exports('haze_weed', function(data, slot)
+    if exports.ox_inventory:GetItemCount('vrow') < 1 then return exports.core_function:Notify(cache.serverId, 6000, 'error', 'Bạn không có giấy cuốn để cuốn cần sa.') end 
+    -- exports.ox_inventory:useItem(data, function(data) 
+    local metadata
+        local item = exports.ox_inventory:GetSlotWithItem('haze_weed')
 		if data then
-            if data.metadata.durability < 1 then
-                return exports.core_function:SendErrorMessage(cache.serverId, 'Búp này ~r~đã hư~w~, không thể sử dụng để cuốn điếu.')
-            end
+            if item.metadata.durability < 1 then return exports.core_function:SendErrorMessage(cache.serverId, 'Búp này ~r~đã hư~w~, không thể sử dụng để cuốn điếu.') end
 
-            TriggerEvent('DrugCore:client:RollingWeed', 'indoor_weed')
+            TriggerEvent('DrugCore:client:RollingWeed', 'haze_weed')
 		end
-	end)
+	-- end)
 end)
 
 ------------------------------ USE ------------------------------
