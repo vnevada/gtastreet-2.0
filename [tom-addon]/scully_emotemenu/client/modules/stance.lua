@@ -98,7 +98,7 @@ AddStateBagChangeHandler('stance', nil, function(_, _, value)
     elseif value == 1 then
         SetPedStealthMovement(cache.ped, true, 0)
     elseif value == 2 then
-        crouchLoop()
+        -- crouchLoop()
     end
 end)
 
