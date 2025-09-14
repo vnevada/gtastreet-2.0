@@ -107,20 +107,30 @@ AddEventHandler("CarryPeople:cl_stop", function()
 end)
 
 Citizen.CreateThread(function()
-	while true do
-		local Sleep = 10000
-		if carry.InProgress then
-			if carry.type == "beingcarried" then
-				if not IsEntityPlayingAnim(PlayerPedId(), carry.personCarried.animDict, carry.personCarried.anim, 3) then
-					TaskPlayAnim(PlayerPedId(), carry.personCarried.animDict, carry.personCarried.anim, 8.0, -8.0, 100000, carry.personCarried.flag, 0, false, false, false)
-				end
-			elseif carry.type == "carrying" then
-				if not IsEntityPlayingAnim(PlayerPedId(), carry.personCarrying.animDict, carry.personCarrying.anim, 3) then
-					TaskPlayAnim(PlayerPedId(), carry.personCarrying.animDict, carry.personCarrying.anim, 8.0, -8.0, 100000, carry.personCarrying.flag, 0, false, false, false)
-				end
-			end
-			Sleep = 5
-		end
-		Wait(Sleep)
-	end
+    while true do
+        local Sleep = 10000
+        if carry.InProgress then
+            if carry.type == "beingcarried" then
+                if not IsEntityPlayingAnim(PlayerPedId(), carry.personCarried.animDict, carry.personCarried.anim, 3) then
+                    TaskPlayAnim(PlayerPedId(), carry.personCarried.animDict, carry.personCarried.anim, 8.0, -8.0, 100000, carry.personCarried.flag, 0, false, false, false)
+                end
+                -- Nếu muốn: khóa luôn 1 số phím cho người bị vác
+                -- DisableControlAction(0, 22, true) -- JUMP
+            elseif carry.type == "carrying" then
+                if not IsEntityPlayingAnim(PlayerPedId(), carry.personCarrying.animDict, carry.personCarrying.anim, 3) then
+                    TaskPlayAnim(PlayerPedId(), carry.personCarrying.animDict, carry.personCarrying.anim, 8.0, -8.0, 100000, carry.personCarrying.flag, 0, false, false, false)
+                end
+                -- Khóa chạy + vài phím liên quan
+                DisableControlAction(0, 21,  true) -- SPRINT (Shift)
+                DisableControlAction(0, 22,  true) -- JUMP (Space)
+                DisableControlAction(0, 23,  true) -- ENTER VEHICLE (F)
+                DisableControlAction(0, 24,  true) -- ATTACK (LMB)
+                DisableControlAction(0, 25,  true) -- AIM (RMB)
+                -- Tuỳ chọn: hạn tốc độ di chuyển tránh strafe nhanh
+                -- SetPedMoveRateOverride(PlayerPedId(), 0.8)
+            end
+            Sleep = 5
+        end
+        Wait(Sleep)
+    end
 end)
