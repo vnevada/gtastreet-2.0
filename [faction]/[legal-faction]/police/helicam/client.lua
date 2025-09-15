@@ -7,9 +7,9 @@
 ---=========================
 local fov_max = 80.0
 local fov_min = 5.0 -- max zoom level (smaller fov is more zoom)
-local zoomspeed = 3.0 -- camera zoom speed
-local speed_lr = 4.0 -- speed by which the camera pans left-right 
-local speed_ud = 4.0 -- speed by which the camera pans up-down
+local zoomspeed = 6.0 -- camera zoom speed
+local speed_lr = 8.0 -- speed by which the camera pans left-right 
+local speed_ud = 8.0 -- speed by which the camera pans up-down
 local toggle_helicam = 26 -- control id of the button by which to toggle the helicam mode. Default: INPUT_CONTEXT (E)
 local toggle_vision = 25 -- control id to toggle vision mode. Default: INPUT_AIM (Right mouse btn)
 local toggle_rappel = 154 -- control id to rappel out of the heli. Default: INPUT_DUCK (X)
@@ -41,7 +41,7 @@ local vision_state = 0 -- 0 is normal, 1 is nightmode, 2 is thermal vision
 
 Citizen.CreateThread(function() -- Register ped decorators used to pass some variables from heli pilot to other players (variable settings: 1=false, 2=true)
 	while true do
-	Citizen.Wait(0)
+	Citizen.Wait(10)
 		if NetworkIsSessionStarted() then
 			DecorRegister("SpotvectorX", 3) -- For direction of manual spotlight
 			DecorRegister("SpotvectorY", 3)
@@ -54,7 +54,7 @@ end)
 
 Citizen.CreateThread(function()
 	while true do
-        local Sleep = 10000
+		local Sleep = 10000
 		if LocalPlayer.state.factionCategory == 'police' then
 			Sleep = 5
 			if IsPlayerInPolmav() then
@@ -145,7 +145,7 @@ Citizen.CreateThread(function()
 				SetTimecycleModifierStrength(0.3)
 				local scaleform = RequestScaleformMovie("HELI_CAM")
 				while not HasScaleformMovieLoaded(scaleform) do
-					Citizen.Wait(0)
+					Citizen.Wait(10)
 				end
 				local lPed = GetPlayerPed(-1)
 				local heli = GetVehiclePedIsIn(lPed)
@@ -322,7 +322,7 @@ Citizen.CreateThread(function()
 					PushScaleformMovieFunctionParameterFloat(GetCamRot(cam, 2).z)
 					PopScaleformMovieFunctionVoid()
 					DrawScaleformMovieFullscreen(scaleform, 255, 255, 255, 255)
-					Citizen.Wait(0)
+					Citizen.Wait(1)
 
 					if manual_spotlight then -- Continuously update manual spotlight direction, sync client-client with decorators
 						local rotation = GetCamRot(cam, 2)
@@ -396,7 +396,7 @@ AddEventHandler('heli:Tspotlight', function(serverID, target_netID, target_plate
 	Tspotlight_pause = false
 	tracking_spotlight = true
 	while not IsEntityDead(heliPed) and (GetVehiclePedIsIn(heliPed) == heli) and Tspotlight_target and Tspotlight_toggle do
-		Citizen.Wait(1)
+		Citizen.Wait(20)
 		local helicoords = GetEntityCoords(heli)
 		local targetcoords = GetEntityCoords(Tspotlight_target)
 		local spotVector = targetcoords - helicoords
@@ -442,7 +442,7 @@ AddEventHandler('heli:Mspotlight', function(serverID)
 		local heliPed = GetPlayerPed(GetPlayerFromServerId(serverID))
 		Mspotlight_toggle = true
 		while not IsEntityDead(heliPed) and (GetVehiclePedIsIn(heliPed) == heli) and Mspotlight_toggle do
-			Citizen.Wait(0) 
+			Citizen.Wait(10) 
 			local helicoords = GetEntityCoords(heli)
 			spotoffset = helicoords + vector3(0.0, 0.0, -1.5)
 			SpotvectorX = DecorGetInt(heliPed, "SpotvectorX")
@@ -591,6 +591,8 @@ end
 
 function RenderVehicleInfo(vehicle)
 	if DoesEntityExist(vehicle) then
+		local direction = GetVehicleDirection(vehicle)
+		local road = GetVehicleRoadName(vehicle)
 		local model = GetEntityModel(vehicle)
 		local vehname = GetLabelText(GetDisplayNameFromVehicleModel(model))
 		local licenseplate = GetVehicleNumberPlateText(vehicle)
@@ -611,12 +613,12 @@ function RenderVehicleInfo(vehicle)
 		SetTextEdge(1, 0, 0, 0, 255)
 		SetTextDropShadow()
 		SetTextOutline()
-        SetTextJustification(0)
+		SetTextJustification(0)
 		SetTextEntry("STRING")
 		if vehicle_display == 0 then
-			AddTextComponentString("Speed: " .. math.ceil(vehspeed) .. " " .. speed_measure .. "\nModel: " .. vehname .. " - Plate: " .. licenseplate)
+			AddTextComponentString("Direction: "..direction.." - "..road.."\nSpeed: " .. math.ceil(vehspeed) .. " " .. speed_measure .. "\nModel: " .. vehname .. " - Plate: " .. licenseplate)
 		elseif vehicle_display == 1 then
-			AddTextComponentString("Model: " .. vehname .. " - Plate: " .. licenseplate)
+			AddTextComponentString("Road: "..road.."\nModel: " .. vehname .. " - Plate: " .. licenseplate)
 		end
 		DrawText(0.50, 0.90)
 	end
@@ -632,33 +634,33 @@ end
 -- Following two functions from IllidanS4's entity enuerator script:  https://gist.github.com/IllidanS4/9865ed17f60576425369fc1da70259b2
 local entityEnumerator = {
   __gc = function(enum)
-    if enum.destructor and enum.handle then
-      enum.destructor(enum.handle)
-    end
-    enum.destructor = nil
-    enum.handle = nil
+	if enum.destructor and enum.handle then
+	  enum.destructor(enum.handle)
+	end
+	enum.destructor = nil
+	enum.handle = nil
   end
 }
 
 local function EnumerateEntities(initFunc, moveFunc, disposeFunc)
   return coroutine.wrap(function()
-    local iter, id = initFunc()
-    if not id or id == 0 then
-      disposeFunc(iter)
-      return
-    end
-    
-    local enum = {handle = iter, destructor = disposeFunc}
-    setmetatable(enum, entityEnumerator)
-    
-    local next = true
-    repeat
-      coroutine.yield(id)
-      next, id = moveFunc(iter)
-    until not next
-    
-    enum.destructor, enum.handle = nil, nil
-    disposeFunc(iter)
+	local iter, id = initFunc()
+	if not id or id == 0 then
+	  disposeFunc(iter)
+	  return
+	end
+	
+	local enum = {handle = iter, destructor = disposeFunc}
+	setmetatable(enum, entityEnumerator)
+	
+	local next = true
+	repeat
+	  coroutine.yield(id)
+	  next, id = moveFunc(iter)
+	until not next
+	
+	enum.destructor, enum.handle = nil, nil
+	disposeFunc(iter)
   end)
 end
 
@@ -673,3 +675,50 @@ function FindVehicleByPlate(plate) -- Search existing vehicles enumerated above 
 		end
 	end
 end
+
+
+
+function GetVehicleDirection(vehicle)
+	if not vehicle or vehicle == 0 then
+		vehicle = GetVehiclePedIsIn(PlayerPedId(), false)
+		if vehicle == 0 then return nil end
+	end
+
+	local heading = GetEntityHeading(vehicle) -- 0.0 - 360.0
+	heading = (heading + 360.0) % 360.0 -- normalize
+
+	if (heading >= 337.5 or heading < 22.5) then
+		return "N"
+	elseif (heading >= 22.5 and heading < 67.5) then
+		return "NE"
+	elseif (heading >= 67.5 and heading < 112.5) then
+		return "E"
+	elseif (heading >= 112.5 and heading < 157.5) then
+		return "SE"
+	elseif (heading >= 157.5 and heading < 202.5) then
+		return "S"
+	elseif (heading >= 202.5 and heading < 247.5) then
+		return "SW"
+	elseif (heading >= 247.5 and heading < 292.5) then
+		return "W"
+	elseif (heading >= 292.5 and heading < 337.5) then
+		return "NW"
+	end
+end
+
+function GetVehicleRoadName(vehicle)
+	if not DoesEntityExist(vehicle) then return nil end
+
+	local coords = GetEntityCoords(vehicle)
+	local streetHash, crossingHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
+
+	local streetName = GetStreetNameFromHashKey(streetHash)
+	local crossingName = GetStreetNameFromHashKey(crossingHash)
+
+	if crossingName and crossingName ~= "" then
+		return streetName .. " / " .. crossingName
+	else
+		return streetName
+	end
+end
+
