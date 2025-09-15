@@ -6,26 +6,27 @@ Config.Logs.Enabled = true
 Config.Logs.Service = "discord" -- fivemanage, discord or ox_lib. if discord, set your webhook in server/apiKeys.lua
 Config.Logs.Avatar = true -- attempt to get the player's avatar for discord logging?
 Config.Logs.Actions = {
-    Calls = true,
-    Messages = true,
-    InstaPic = true,
-    Birdy = true,
-    YellowPages = true,
-    Marketplace = true,
-    Mail = true,
-    Wallet = true,
-    DarkChat = true,
-    Services = true,
-    Crypto = true,
-    Trendy = true,
-    Uploads = true
+	Calls = true,
+	Messages = true,
+	InstaPic = true,
+	Birdy = true,
+	YellowPages = true,
+	Marketplace = true,
+	Mail = true,
+	Wallet = true,
+	DarkChat = true,
+	Services = true,
+	Crypto = true,
+	Trendy = true,
+	Uploads = true,
 }
 
 Config.DatabaseChecker = {}
 Config.DatabaseChecker.Enabled = true -- if true, the phone will check the database for any issues and fix them if possible
 Config.DatabaseChecker.AutoFix = true
 
---[[ FRAMEWORK OPTIONS ]] --
+--[[ FRAMEWORK OPTIONS ]]
+--
 Config.Framework = "esx"
 --[[
     Supported frameworks:
@@ -99,9 +100,10 @@ Config.SetupScreen = true -- if enabled, the phone will have a setup screen when
 Config.AutoDisableSparkAccounts = true -- automatically disable inactive spark accounts? This can be set to the amount of days the account needs to be inactive to disable it, or true to disable after 7 days.
 Config.AutoDeleteNotifications = true -- notifications that are more than X hours old, will be deleted. set to false to disable. if set to true, it will delete 1 week old notifications.
 Config.MaxNotifications = 50 -- the maximum amount of notifications a player can have. if they have more than this, the oldest notifications will be deleted. set to false to disable
-Config.DisabledNotifications = { -- an array of apps that should not send notifications, note that you should use the app identifier, found in config.json
-    -- "DarkChat",
-}
+Config.DisabledNotifications =
+	{ -- an array of apps that should not send notifications, note that you should use the app identifier, found in config.json
+		-- "DarkChat",
+	}
 
 --[[
     Here you can whitelist/blacklist apps for certain jobs. There are two formats:
@@ -116,28 +118,28 @@ Config.DisabledNotifications = { -- an array of apps that should not send notifi
 --]]
 
 Config.WhitelistApps = {
-    -- ["Weather"] = { "police", "ambulance" }
+	-- ["Weather"] = { "police", "ambulance" }
 }
 
 Config.BlacklistApps = {
-    -- ["Maps"] = { "police" }
+	-- ["Maps"] = { "police" }
 }
 
 Config.ChangePassword = {
-    ["Trendy"] = true,
-    ["InstaPic"] = true,
-    ["Birdy"] = true,
-    ["DarkChat"] = true,
-    ["Mail"] = true,
+	["Trendy"] = true,
+	["InstaPic"] = true,
+	["Birdy"] = true,
+	["DarkChat"] = true,
+	["Mail"] = true,
 }
 
 Config.DeleteAccount = {
-    ["Trendy"] = false,
-    ["InstaPic"] = false,
-    ["Birdy"] = false,
-    ["DarkChat"] = false,
-    ["Mail"] = false,
-    ["Spark"] = false,
+	["Trendy"] = false,
+	["InstaPic"] = false,
+	["Birdy"] = false,
+	["DarkChat"] = false,
+	["Mail"] = false,
+	["Spark"] = false,
 }
 
 Config.Companies = {}
@@ -148,92 +150,109 @@ Config.Companies.AllowAnonymous = false -- allow players to call companies with 
 Config.Companies.SeeEmployees = "everyone" -- who should be able to see employees? they will see name, online status & phone number. options are: "everyone", "employees" or "none"
 Config.Companies.DeleteConversations = true -- allow employees to delete conversations?
 Config.Companies.Services = {
-    {
-        job = "police",
-        name = "Police",
-        icon = "https://cdn-icons-png.flaticon.com/512/7211/7211100.png",
-        canCall = true, -- if true, players can call the company
-        canMessage = true, -- if true, players can message the company
-        bossRanks = { "boss" }, -- ranks that can manage the company
-        location = {
-            name = "Mission Row",
-            coords = {
-                x = 428.9,
-                y = -984.5,
-            }
-        }
-        -- customIcon = "IoShield", -- if you want to use a custom icon for the company, set it here: https://react-icons.github.io/react-icons/icons?name=io5
-        -- onCustomIconClick = function()
-        --    print("Clicked")
-        -- end
-    },
-    {
-        job = "ambulance",
-        name = "Ambulance",
-        icon = "https://cdn-icons-png.flaticon.com/128/1032/1032989.png",
-        canCall = true, -- if true, players can call the company
-        canMessage = true, -- if true, players can message the company
-        bossRanks = {"boss", "doctor"}, -- ranks that can manage the company
-        location = {
-            name = "Pillbox",
-            coords = {
-                x = 304.2,
-                y = -587.0
-            }
-        }
-    },
-    {
-        job = "mechanic",
-        name = "Mechanic",
-        icon = "https://cdn-icons-png.flaticon.com/128/10281/10281554.png",
-        canCall = true, -- if true, players can call the company
-        canMessage = true, -- if true, players can message the company
-        bossRanks = {"boss", "worker"}, -- ranks that can manage the company
-        location = {
-            name = "LS Customs",
-            coords = {
-                x = -336.6,
-                y = -134.3
-            }
-        }
-    },
-    {
-        job = "taxi",
-        name = "Taxi",
-        icon = "https://cdn-icons-png.flaticon.com/128/433/433449.png",
-        canCall = true, -- if true, players can call the company
-        canMessage = true, -- if true, players can message the company
-        bossRanks = {"boss", "driver"}, -- ranks that can manage the company
-        location = {
-            name = "Taxi HQ",
-            coords = {
-                x =984.2,
-                y = -219.0
-            }
-        }
-    },
+	{
+		job = "police",
+		name = "Police",
+		icon = "https://cdn-icons-png.flaticon.com/512/7211/7211100.png",
+		canCall = true, -- if true, players can call the company
+		canMessage = true, -- if true, players can message the company
+		bossRanks = { "boss" }, -- ranks that can manage the company
+		location = {
+			name = "Mission Row",
+			coords = {
+				x = 428.9,
+				y = -984.5,
+			},
+		},
+		-- customIcon = "IoShield", -- if you want to use a custom icon for the company, set it here: https://react-icons.github.io/react-icons/icons?name=io5
+		-- onCustomIconClick = function()
+		--    print("Clicked")
+		-- end
+	},
+	{
+		job = "ambulance",
+		name = "Ambulance",
+		icon = "https://cdn-icons-png.flaticon.com/128/1032/1032989.png",
+		canCall = true, -- if true, players can call the company
+		canMessage = true, -- if true, players can message the company
+		bossRanks = { "boss", "doctor" }, -- ranks that can manage the company
+		location = {
+			name = "Pillbox",
+			coords = {
+				x = 304.2,
+				y = -587.0,
+			},
+		},
+	},
+	{
+		job = "mechanic",
+		name = "Mechanic",
+		icon = "https://cdn-icons-png.flaticon.com/128/10281/10281554.png",
+		canCall = true, -- if true, players can call the company
+		canMessage = true, -- if true, players can message the company
+		bossRanks = { "boss", "worker" }, -- ranks that can manage the company
+		location = {
+			name = "LS Customs",
+			coords = {
+				x = -336.6,
+				y = -134.3,
+			},
+		},
+	},
+	{
+		job = "taxi",
+		name = "Taxi",
+		icon = "https://cdn-icons-png.flaticon.com/128/433/433449.png",
+		canCall = true, -- if true, players can call the company
+		canMessage = true, -- if true, players can message the company
+		bossRanks = { "boss", "driver" }, -- ranks that can manage the company
+		location = {
+			name = "Taxi HQ",
+			coords = {
+				x = 984.2,
+				y = -219.0,
+			},
+		},
+	},
 }
 
 Config.Companies.Contacts = { -- not needed if you use the services app, this will add the contact to the contacts app
-    -- ["police"] = {
-    --     name = "Police",
-    --     photo = "https://cdn-icons-png.flaticon.com/512/7211/7211100.png"
-    -- },
+	-- ["police"] = {
+	--     name = "Police",
+	--     photo = "https://cdn-icons-png.flaticon.com/512/7211/7211100.png"
+	-- },
 }
 
 Config.Companies.Management = {
-    Enabled = true, -- if true, employees & the boss can manage the company
+	Enabled = true, -- if true, employees & the boss can manage the company
 
-    Duty = true, -- if true, employees can go on/off duty
-    -- Boss actions
-    Deposit = true, -- if true, the boss can deposit money into the company
-    Withdraw = true, -- if true, the boss can withdraw money from the company
-    Hire = true, -- if true, the boss can hire employees
-    Fire = true, -- if true, the boss can fire employees
-    Promote = true, -- if true, the boss can promote employees
+	Duty = true, -- if true, employees can go on/off duty
+	-- Boss actions
+	Deposit = true, -- if true, the boss can deposit money into the company
+	Withdraw = true, -- if true, the boss can withdraw money from the company
+	Hire = true, -- if true, the boss can hire employees
+	Fire = true, -- if true, the boss can fire employees
+	Promote = true, -- if true, the boss can promote employees
 }
 
-Config.CustomApps = {} -- https://docs.lbscripts.com/phone/custom-apps/
+Config.CustomApps = {
+	["taxi_app"] = { -- identifier duy nhất (không hiện cho người dùng)
+		name = "Taxi", -- tên app hiện trên màn hình
+		description = "Gọi taxi nhanh", -- mô tả ngắn (App Store)
+		developer = "Your Server", -- (tuỳ chọn)
+		defaultApp = true, -- có sẵn cho mọi người chơi
+		size = 5, -- (tuỳ chọn) kích thước KB
+		keepOpen = false, -- đóng app ngay sau khi bấm
+		icon = "https://gtastreet.com/uploads/phone_035.jpg", -- (tuỳ chọn)
+
+		-- Khi mở app, chạy lệnh client
+		onUse = function()
+			-- LƯU Ý: KHÔNG thêm dấu '/' phía trước
+			-- Lệnh phải được RegisterCommand ở CLIENT thì mới chạy bằng ExecuteCommand
+			ExecuteCommand("autotaxi")
+		end,
+	},
+} -- https://docs.lbscripts.com/phone/custom-apps/
 
 Config.Valet = {}
 Config.Valet.Enabled = true -- allow players to get their vehicles from the phone
@@ -252,7 +271,8 @@ Config.HouseScript = "auto" --[[
         * qs-housing - https://buy.quasar-store.com/package/5677308
 ]]
 
---[[ VOICE OPTIONS ]] --
+--[[ VOICE OPTIONS ]]
+--
 Config.Voice = {}
 Config.Voice.CallEffects = true -- enable call effects while on speaker mode? (NOTE: This may create sound-issues if you have too many submixes registered in your server)
 Config.Voice.System = "pma"
@@ -280,116 +300,118 @@ Config.Voice.RecordNearby = true --[[
     Should video recordings include nearby players?
 ]]
 
---[[ PHONE OPTIONS ]] --
+--[[ PHONE OPTIONS ]]
+--
 Config.Locations = { -- Locations that'll appear in the maps app.
-    {
-        position = vector2(428.9, -984.5),
-        name = "LSPD",
-        description = "Los Santos Police Department",
-        icon = "https://cdn-icons-png.flaticon.com/512/7211/7211100.png",
-    },
-    {
-        position = vector2(304.2, -587.0),
-        name = "Pillbox",
-        description = "Pillbox Medical Hospital",
-        icon = "https://cdn-icons-png.flaticon.com/128/1032/1032989.png",
-    },
+	{
+		position = vector2(428.9, -984.5),
+		name = "LSPD",
+		description = "Los Santos Police Department",
+		icon = "https://cdn-icons-png.flaticon.com/512/7211/7211100.png",
+	},
+	{
+		position = vector2(304.2, -587.0),
+		name = "Pillbox",
+		description = "Pillbox Medical Hospital",
+		icon = "https://cdn-icons-png.flaticon.com/128/1032/1032989.png",
+	},
 }
 
-Config.Locales = { -- If your desired language isn't here, you may contribute at https://github.com/lbphone/lb-phone-locales
-    {
-        locale = "vi",
-        name = "Vietnam"
-    },
-    {
-        locale = "en",
-        name = "English"
-    },
-    {
-        locale = "de",
-        name = "Deutsch"
-    },
-    {
-        locale = "fr",
-        name = "Français"
-    },
-    {
-        locale = "es",
-        name = "Español"
-    },
-    {
-        locale = "nl",
-        name = "Nederlands"
-    },
-    {
-        locale = "dk",
-        name = "Dansk"
-    },
-    {
-        locale = "no",
-        name = "Norsk"
-    },
-    {
-        locale = "th",
-        name = "ไทย"
-    },
-    {
-        locale = "ar",
-        name = "عربي"
-    },
-    {
-        locale = "ru",
-        name = "Русский"
-    },
-    {
-        locale = "cs",
-        name = "Czech"
-    },
-    {
-        locale = "sv",
-        name = "Svenska"
-    },
-    {
-        locale = "pl",
-        name = "Polski"
-    },
-    {
-        locale = "hu",
-        name = "Magyar"
-    },
-    {
-        locale = "tr",
-        name = "Türkçe"
-    },
-    {
-        locale = "pt-br",
-        name = "Português (Brasil)"
-    },
-    {
-        locale = "pt-pt",
-        name = "Português"
-    },
-    {
-        locale = "it",
-        name = "Italiano"
-    },
-    {
-        locale = "ua",
-        name = "Українська"
-    },
-    {
-        locale = "ba",
-        name = "Bosanski"
-    },
-    {
-        locale = "zh-cn",
-        name = "简体中文 (Chinese Simplified)"
-    },
-    {
-        locale = "ro",
-        name = "Romana"
-    },
-}
+Config.Locales =
+	{ -- If your desired language isn't here, you may contribute at https://github.com/lbphone/lb-phone-locales
+		{
+			locale = "vi",
+			name = "Vietnam",
+		},
+		{
+			locale = "en",
+			name = "English",
+		},
+		{
+			locale = "de",
+			name = "Deutsch",
+		},
+		{
+			locale = "fr",
+			name = "Français",
+		},
+		{
+			locale = "es",
+			name = "Español",
+		},
+		{
+			locale = "nl",
+			name = "Nederlands",
+		},
+		{
+			locale = "dk",
+			name = "Dansk",
+		},
+		{
+			locale = "no",
+			name = "Norsk",
+		},
+		{
+			locale = "th",
+			name = "ไทย",
+		},
+		{
+			locale = "ar",
+			name = "عربي",
+		},
+		{
+			locale = "ru",
+			name = "Русский",
+		},
+		{
+			locale = "cs",
+			name = "Czech",
+		},
+		{
+			locale = "sv",
+			name = "Svenska",
+		},
+		{
+			locale = "pl",
+			name = "Polski",
+		},
+		{
+			locale = "hu",
+			name = "Magyar",
+		},
+		{
+			locale = "tr",
+			name = "Türkçe",
+		},
+		{
+			locale = "pt-br",
+			name = "Português (Brasil)",
+		},
+		{
+			locale = "pt-pt",
+			name = "Português",
+		},
+		{
+			locale = "it",
+			name = "Italiano",
+		},
+		{
+			locale = "ua",
+			name = "Українська",
+		},
+		{
+			locale = "ba",
+			name = "Bosanski",
+		},
+		{
+			locale = "zh-cn",
+			name = "简体中文 (Chinese Simplified)",
+		},
+		{
+			locale = "ro",
+			name = "Romana",
+		},
+	}
 
 Config.DefaultLocale = "en"
 Config.DateLocale = "en-US" -- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat
@@ -401,13 +423,14 @@ Config.AllowFrameColorChange = true -- Allow players to change the color of thei
 Config.PhoneNumber = {}
 Config.PhoneNumber.Format = "({3}) {3}-{4}" -- Don't touch unless you know what you're doing. IMPORTANT: The sum of the numbers needs to be equal to the phone number length + prefix length
 Config.PhoneNumber.Length = 7 -- This is the length of the phone number WITHOUT the prefix.
-Config.PhoneNumber.Prefixes = { -- These are the first numbers of the phone number, usually the area code. They all need to be the same length
-    "205",
-    "907",
-    "480",
-    "520",
-    "602"
-}
+Config.PhoneNumber.Prefixes =
+	{ -- These are the first numbers of the phone number, usually the area code. They all need to be the same length
+		"205",
+		"907",
+		"480",
+		"520",
+		"602",
+	}
 
 Config.Battery = {} -- WITH THESE SETTINGS, A FULL CHARGE WILL LAST AROUND 2 HOURS.
 Config.Battery.Enabled = false -- Enable battery on the phone, you'll need to use the exports to charge it.
@@ -443,53 +466,54 @@ Config.SyncFlash = true -- should flashlights be synced across all players? May 
 Config.EndLiveClose = false -- should InstaPic live end when you close the phone?
 
 Config.AllowExternal = { -- allow people to upload external images? (note: this means they can upload nsfw / gore etc)
-    Gallery = false, -- allow importing external links to the gallery?
-    Birdy = false, -- set to true to enable external images on that specific app, set to false to disable it.
-    InstaPic = false,
-    Spark = false,
-    Trendy = false,
-    Pages = false,
-    MarketPlace = false,
-    Mail = false,
-    Messages = false,
-    Other = false, -- other apps that don't have a specific setting (ex: setting a profile picture for a contact, backgrounds for the phone etc)
+	Gallery = false, -- allow importing external links to the gallery?
+	Birdy = false, -- set to true to enable external images on that specific app, set to false to disable it.
+	InstaPic = false,
+	Spark = false,
+	Trendy = false,
+	Pages = false,
+	MarketPlace = false,
+	Mail = false,
+	Messages = false,
+	Other = false, -- other apps that don't have a specific setting (ex: setting a profile picture for a contact, backgrounds for the phone etc)
 }
 
 -- Blacklisted domains for external images. You will not be able to upload from these domains.
 Config.ExternalBlacklistedDomains = {
-    "imgur.com",
-    "discord.com",
-    "discordapp.com",
+	"imgur.com",
+	"discord.com",
+	"discordapp.com",
 }
 
 -- Whitelisted domains for external images. If this is not empty/nil/false, you will only be able to upload images from these domains.
 Config.ExternalWhitelistedDomains = {
-    -- "fivemanage.com"
+	-- "fivemanage.com"
 }
 
 -- Set to false/empty to disable
-Config.UploadWhitelistedDomains = { -- domains that are allowed to upload images to the phone (prevent using devtools to upload images)
-    "fivemanage.com",
-    "fmfile.com",
-    "cfx.re" -- lb-upload
-}
+Config.UploadWhitelistedDomains =
+	{ -- domains that are allowed to upload images to the phone (prevent using devtools to upload images)
+		"fivemanage.com",
+		"fmfile.com",
+		"cfx.re", -- lb-upload
+	}
 
 Config.WordBlacklist = {}
 Config.WordBlacklist.Enabled = false
 Config.WordBlacklist.Apps = { -- apps that should use the word blacklist (if Config.WordBlacklist.Enabled is true)
-    Birdy = true,
-    InstaPic = true,
-    Trendy = true,
-    Spark = true,
-    Messages = true,
-    Pages = true,
-    MarketPlace = true,
-    DarkChat = true,
-    Mail = true,
-    Other = true,
+	Birdy = true,
+	InstaPic = true,
+	Trendy = true,
+	Spark = true,
+	Messages = true,
+	Pages = true,
+	MarketPlace = true,
+	DarkChat = true,
+	Mail = true,
+	Other = true,
 }
 Config.WordBlacklist.Words = {
-    -- array of blacklisted words, e.g. "badword", "anotherbadword"
+	-- array of blacklisted words, e.g. "badword", "anotherbadword"
 }
 
 Config.AutoFollow = {}
@@ -513,14 +537,14 @@ Config.Post = {} -- What apps should send posts to discord? You can set your web
 Config.Post.Birdy = false -- Announce new posts on Birdy?
 Config.Post.InstaPic = true -- Anmnounce new posts on InstaPic?
 Config.Post.Accounts = {
-    Birdy = {
-        Username = "Birdy",
-        Avatar = "https://loaf-scripts.com/fivem/lb-phone/icons/Birdy.png"
-    },
-    InstaPic = {
-        Username = "InstaPic",
-        Avatar = "https://loaf-scripts.com/fivem/lb-phone/icons/InstaPic.png"
-    }
+	Birdy = {
+		Username = "Birdy",
+		Avatar = "https://loaf-scripts.com/fivem/lb-phone/icons/Birdy.png",
+	},
+	InstaPic = {
+		Username = "InstaPic",
+		Avatar = "https://loaf-scripts.com/fivem/lb-phone/icons/InstaPic.png",
+	},
 }
 
 Config.BirdyTrending = {}
@@ -536,63 +560,63 @@ Config.PromoteBirdy.Cost = 2500 -- how much does it cost to promote a post?
 Config.PromoteBirdy.Views = 100 -- how many views does a promoted post get?
 
 Config.UsernameFilter = {
-    Regex = "[a-zA-Z0-9]+", -- This regex is used to clean up usernames in mentions & account creation
-    LuaPattern = "^[%w]+$", -- This pattern is used to ensure the username doesn't contain any special characters when creating an account
+	Regex = "[a-zA-Z0-9]+", -- This regex is used to clean up usernames in mentions & account creation
+	LuaPattern = "^[%w]+$", -- This pattern is used to ensure the username doesn't contain any special characters when creating an account
 }
 
 Config.TrendyTTS = {
-    {"English (US) - Female", "en_us_001"},
-    {"English (US) - Male 1", "en_us_006"},
-    {"English (US) - Male 2", "en_us_007"},
-    {"English (US) - Male 3", "en_us_009"},
-    {"English (US) - Male 4", "en_us_010"},
+	{ "English (US) - Female", "en_us_001" },
+	{ "English (US) - Male 1", "en_us_006" },
+	{ "English (US) - Male 2", "en_us_007" },
+	{ "English (US) - Male 3", "en_us_009" },
+	{ "English (US) - Male 4", "en_us_010" },
 
-    {"English (UK) - Male 1", "en_uk_001"},
-    {"English (UK) - Male 2", "en_uk_003"},
+	{ "English (UK) - Male 1", "en_uk_001" },
+	{ "English (UK) - Male 2", "en_uk_003" },
 
-    {"English (AU) - Female", "en_au_001"},
-    {"English (AU) - Male", "en_au_002"},
+	{ "English (AU) - Female", "en_au_001" },
+	{ "English (AU) - Male", "en_au_002" },
 
-    {"French - Male 1", "fr_001"},
-    {"French - Male 2", "fr_002"},
+	{ "French - Male 1", "fr_001" },
+	{ "French - Male 2", "fr_002" },
 
-    {"German - Female", "de_001"},
-    {"German - Male", "de_002"},
+	{ "German - Female", "de_001" },
+	{ "German - Male", "de_002" },
 
-    {"Spanish - Male", "es_002"},
+	{ "Spanish - Male", "es_002" },
 
-    {"Spanish (MX) - Male", "es_mx_002"},
+	{ "Spanish (MX) - Male", "es_mx_002" },
 
-    {"Portuguese (BR) - Female 2", "br_003"},
-    {"Portuguese (BR) - Female 3", "br_004"},
-    {"Portuguese (BR) - Male", "br_005"},
+	{ "Portuguese (BR) - Female 2", "br_003" },
+	{ "Portuguese (BR) - Female 3", "br_004" },
+	{ "Portuguese (BR) - Male", "br_005" },
 
-    {"Indonesian - Female", "id_001"},
+	{ "Indonesian - Female", "id_001" },
 
-    {"Japanese - Female 1", "jp_001"},
-    {"Japanese - Female 2", "jp_003"},
-    {"Japanese - Female 3", "jp_005"},
-    {"Japanese - Male", "jp_006"},
+	{ "Japanese - Female 1", "jp_001" },
+	{ "Japanese - Female 2", "jp_003" },
+	{ "Japanese - Female 3", "jp_005" },
+	{ "Japanese - Male", "jp_006" },
 
-    {"Korean - Male 1", "kr_002"},
-    {"Korean - Male 2", "kr_004"},
-    {"Korean - Female", "kr_003"},
+	{ "Korean - Male 1", "kr_002" },
+	{ "Korean - Male 2", "kr_004" },
+	{ "Korean - Female", "kr_003" },
 
-    {"Ghostface (Scream)", "en_us_ghostface"},
-    {"Chewbacca (Star Wars)", "en_us_chewbacca"},
-    {"C3PO (Star Wars)", "en_us_c3po"},
-    {"Stitch (Lilo & Stitch)", "en_us_stitch"},
-    {"Stormtrooper (Star Wars)", "en_us_stormtrooper"},
-    {"Rocket (Guardians of the Galaxy)", "en_us_rocket"},
+	{ "Ghostface (Scream)", "en_us_ghostface" },
+	{ "Chewbacca (Star Wars)", "en_us_chewbacca" },
+	{ "C3PO (Star Wars)", "en_us_c3po" },
+	{ "Stitch (Lilo & Stitch)", "en_us_stitch" },
+	{ "Stormtrooper (Star Wars)", "en_us_stormtrooper" },
+	{ "Rocket (Guardians of the Galaxy)", "en_us_rocket" },
 
-    {"Singing - Alto", "en_female_f08_salut_damour"},
-    {"Singing - Tenor", "en_male_m03_lobby"},
-    {"Singing - Sunshine Soon", "en_male_m03_sunshine_soon"},
-    {"Singing - Warmy Breeze", "en_female_f08_warmy_breeze"},
-    {"Singing - Glorious", "en_female_ht_f08_glorious"},
-    {"Singing - It Goes Up", "en_male_sing_funny_it_goes_up"},
-    {"Singing - Chipmunk", "en_male_m2_xhxs_m03_silly"},
-    {"Singing - Dramatic", "en_female_ht_f08_wonderful_world"}
+	{ "Singing - Alto", "en_female_f08_salut_damour" },
+	{ "Singing - Tenor", "en_male_m03_lobby" },
+	{ "Singing - Sunshine Soon", "en_male_m03_sunshine_soon" },
+	{ "Singing - Warmy Breeze", "en_female_f08_warmy_breeze" },
+	{ "Singing - Glorious", "en_female_ht_f08_glorious" },
+	{ "Singing - It Goes Up", "en_male_sing_funny_it_goes_up" },
+	{ "Singing - Chipmunk", "en_male_m2_xhxs_m03_silly" },
+	{ "Singing - Dramatic", "en_female_ht_f08_wonderful_world" },
 }
 
 -- You can customize the function in lb-phone/server/custom/functions/webrtc.lua
@@ -611,7 +635,22 @@ Config.DynamicWebRTC.Service = "cloudflare" -- supported by default: cloudflare
 
 Config.Crypto = {}
 Config.Crypto.Enabled = false
-Config.Crypto.Coins = {"bitcoin","ethereum","tether","binancecoin","usd-coin","ripple","binance-usd","cardano","dogecoin","solana","shiba-inu","polkadot","litecoin","bitcoin-cash"}
+Config.Crypto.Coins = {
+	"bitcoin",
+	"ethereum",
+	"tether",
+	"binancecoin",
+	"usd-coin",
+	"ripple",
+	"binance-usd",
+	"cardano",
+	"dogecoin",
+	"solana",
+	"shiba-inu",
+	"polkadot",
+	"litecoin",
+	"bitcoin-cash",
+}
 Config.Crypto.Currency = "usd" -- currency to use for crypto prices. https://api.coingecko.com/api/v3/simple/supported_vs_currencies
 Config.Crypto.Refresh = 5 * 60 * 1000 -- how often should the crypto prices be refreshed (client cache)? (Default 5 minutes)
 Config.Crypto.QBit = true -- support QBit? (requires qb-crypto & qb-core)
@@ -620,83 +659,84 @@ Config.Crypto.Limits.Buy = 1000000 -- how much ($) you can buy for at once
 Config.Crypto.Limits.Sell = 1000000 -- how much ($) you can sell at once
 
 Config.KeyBinds = {
-    -- Find keybinds here: https://docs.fivem.net/docs/game-references/input-mapper-parameter-ids/keyboard/
-    Open = { -- toggle the phone
-        Command = "phone",
-        Bind = "F1",
-        Description = "Open your phone"
-    },
-    Focus = { -- keybind to toggle the mouse cursor.
-        Command = "togglePhoneFocus",
-        Bind = "LMENU",
-        Description = "Toggle cursor on your phone"
-    },
-    StopSounds = { -- in case the sound would bug out, you can use this command to stop all sounds.
-        Command = "stopSounds",
-        Bind = false,
-        Description = "Stop all phone sounds"
-    },
+	-- Find keybinds here: https://docs.fivem.net/docs/game-references/input-mapper-parameter-ids/keyboard/
+	Open = { -- toggle the phone
+		Command = "phone",
+		Bind = "F1",
+		Description = "Open your phone",
+	},
+	Focus = { -- keybind to toggle the mouse cursor.
+		Command = "togglePhoneFocus",
+		Bind = "LMENU",
+		Description = "Toggle cursor on your phone",
+	},
+	StopSounds = { -- in case the sound would bug out, you can use this command to stop all sounds.
+		Command = "stopSounds",
+		Bind = false,
+		Description = "Stop all phone sounds",
+	},
 
-    FlipCamera = {
-        Command = "flipCam",
-        Bind = "UP",
-        Description = "Flip phone camera"
-    },
-    TakePhoto = {
-        Command = "takePhoto",
-        Bind = "RETURN",
-        Description = "Take a photo / video"
-    },
-    ToggleFlash = {
-        Command = "toggleCameraFlash",
-        Bind = "E",
-        Description = "Toggle flash"
-    },
-    LeftMode = {
-        Command = "leftMode",
-        Bind = "LEFT",
-        Description = "Change mode"
-    },
-    RightMode = {
-        Command = "rightMode",
-        Bind = "RIGHT",
-        Description = "Change mode"
-    },
-    RollLeft = {
-        Command = "cameraRollLeft",
-        Bind = "Z",
-        Description = "Roll camera to the left"
-    },
-    RollRight = {
-        Command = "cameraRollRight",
-        Bind = "C",
-        Description = "Roll camera to the right"
-    },
-    FreezeCamera = {
-        Command = "cameraFreeze",
-        Bind = "X",
-        Description = "Freeze camera"
-    },
+	FlipCamera = {
+		Command = "flipCam",
+		Bind = "UP",
+		Description = "Flip phone camera",
+	},
+	TakePhoto = {
+		Command = "takePhoto",
+		Bind = "RETURN",
+		Description = "Take a photo / video",
+	},
+	ToggleFlash = {
+		Command = "toggleCameraFlash",
+		Bind = "E",
+		Description = "Toggle flash",
+	},
+	LeftMode = {
+		Command = "leftMode",
+		Bind = "LEFT",
+		Description = "Change mode",
+	},
+	RightMode = {
+		Command = "rightMode",
+		Bind = "RIGHT",
+		Description = "Change mode",
+	},
+	RollLeft = {
+		Command = "cameraRollLeft",
+		Bind = "Z",
+		Description = "Roll camera to the left",
+	},
+	RollRight = {
+		Command = "cameraRollRight",
+		Bind = "C",
+		Description = "Roll camera to the right",
+	},
+	FreezeCamera = {
+		Command = "cameraFreeze",
+		Bind = "X",
+		Description = "Freeze camera",
+	},
 
-    AnswerCall = {
-        Command = "answerCall",
-        Bind = "RETURN",
-        Description = "Answer incoming call"
-    },
-    DeclineCall = {
-        Command = "declineCall",
-        Bind = "BACK",
-        Description = "Decline incoming call"
-    },
-    UnlockPhone = {
-        Bind = "SPACE",
-        Description = "Open your phone",
-    },
+	AnswerCall = {
+		Command = "answerCall",
+		Bind = "RETURN",
+		Description = "Answer incoming call",
+	},
+	DeclineCall = {
+		Command = "declineCall",
+		Bind = "BACK",
+		Description = "Decline incoming call",
+	},
+	UnlockPhone = {
+		Bind = "SPACE",
+		Description = "Open your phone",
+	},
 }
 
 Config.KeepInput = true -- keep input when nui is focused (meaning you can walk around etc)
 
---[[ PHOTO / VIDEO OPTIONS ]] --
+--[[ PHOTO / VIDEO OPTIONS ]]
+--
 Config.Camera = {}
 Config.Camera.ShowTip = true -- show a tip in the top-left of key binds for the camera?
 Config.Camera.Enabled = true -- use a custom camera that allows you to walk around while taking photos?
