@@ -170,6 +170,42 @@ AddEventHandler("firefighter:fireExtinguished", function(fireId)
 			duration = 6,
 		})
 	end
+	RemoveEntireFire(fireId)
+end)
+
+-- Server yêu cầu client xoá 1 flame cụ thể (đồng bộ đa người chơi)
+RegisterNetEvent("firefighter:remoteRemoveFlame")
+AddEventHandler("firefighter:remoteRemoveFlame", function(fireId, flameIndex)
+	local data = Fire.active[fireId]
+	if not data or not data.flames or not data.flames[flameIndex] then
+		return
+	end
+	-- dùng RemoveFlame để giữ hiệu ứng fade-out & dọn sạch đúng chuẩn
+	RemoveFlame(fireId, flameIndex)
+end)
+
+-- Xoá toàn bộ flame/particle/sound của 1 fireId
+local function RemoveEntireFire(fireId)
+	local data = Fire.active[fireId]
+	if not data then
+		return
+	end
+
+	-- Quét qua tất cả flameIndex hiện có để gọi RemoveFlame (có fade/cleanup)
+	for idx, fh in pairs(data.flames or {}) do
+		if fh then
+			RemoveFlame(fireId, idx)
+		end
+	end
+
+	-- Dọn entry để tránh leak
+	Fire.active[fireId] = nil
+end
+
+-- Server báo: dọn sạch toàn bộ khi đám cháy kết thúc (đồng bộ mọi client)
+RegisterNetEvent("firefighter:remoteRemoveFire")
+AddEventHandler("firefighter:remoteRemoveFire", function(fireId)
+	RemoveEntireFire(fireId)
 end)
 
 -- Thông báo tên đường (đẹp UI thôi)

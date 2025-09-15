@@ -101,6 +101,7 @@ local function finishFire(fireId, reason)
 	end
 	st.status = "extinguished"
 	TriggerClientEvent("firefighter:fireExtinguished", -1, fireId)
+	TriggerClientEvent("firefighter:remoteRemoveFire", -1, fireId)
 	sendDiscordLog("✅ Fire extinguished", ("Fire #%d finished (%s)"):format(fireId, reason or "completed"), 458751)
 	-- giữ lại entry để /listfires vẫn thấy trạng thái, hoặc có thể xoá:
 	-- Fire.active[fireId] = nil
@@ -239,6 +240,7 @@ RegisterServerEvent("firefighter:extinguishFlame")
 AddEventHandler("firefighter:extinguishFlame", function(fireId, flameIndex)
 	-- hook nếu bạn muốn tính điểm/XP
 	-- print(("Flame %d of Fire #%d is out (src:%d)"):format(tonumber(flameIndex or -1), tonumber(fireId or -1), source))
+	TriggerClientEvent("firefighter:remoteRemoveFlame", -1, fireId, flameIndex)
 end)
 
 -- Client báo: toàn bộ fireId đã dập xong

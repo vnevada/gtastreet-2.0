@@ -79,6 +79,8 @@ function getIcon(type) {
     return `<img src="icons/lsfd.png" class="custom-icon" />`;
   if (type === "gtas")
     return `<img src="icons/gtas.png" class="custom-icon" />`;
+  if (type === "taxi")
+    return `<img src="icons/taxi.png" class="custom-icon" />`;
 }
 
 function testNotif(type) {

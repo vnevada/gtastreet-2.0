@@ -1,0 +1,37 @@
+{
+  "notifications": {
+    "taxi_called": "Đã gọi taxi! Xe đang trên đường.",
+    "taxi_arrived": "Taxi của bạn đã đến!",
+    "trip_complete": "Chuyến đi hoàn tất! Tổng chi phí: $%s",
+    "stuck_message": "Taxi có vẻ bị kẹt, đang tìm đường lại...",
+    "unreachable_location": "Cảnh báo: Điểm đến có thể không thể tiếp cận trực tiếp bằng đường.",
+    "left_taxi_early": "Bạn đã rời taxi sớm! Đã trừ phí một phần.",
+    "enter_back_seat": "Vui lòng ngồi vào ghế sau của taxi!",
+    "mark_destination": "Hãy đánh dấu điểm đến trên bản đồ để bắt đầu chuyến đi.",
+    "estimated_fare": "Giá cước ước tính: $%s",
+    "insufficient_funds": "Bạn không đủ tiền cho chuyến đi này!",
+    "on_cooldown": "Vui lòng chờ %s giây trước khi gọi taxi tiếp theo.",
+    "max_taxis_reached": "Số lượng taxi hoạt động đã đạt tối đa. Vui lòng thử lại sau.",
+    "taxi_cancelled": "Đã huỷ taxi.",
+    "already_have_taxi": "Bạn đã có một taxi đang hoạt động!",
+    "cannot_call_here": "Không thể gọi taxi từ vị trí này!",
+    "no_spawn_location": "Không tìm thấy vị trí thích hợp để xuất hiện taxi!",
+    "failed_to_spawn": "Xuất hiện taxi thất bại!",
+    "cannot_cancel_during_trip": "Không thể huỷ trong khi đang đi!",
+    "mark_different_destination": "Hãy đánh dấu một điểm đến khác trên bản đồ.",
+    "payment_successful": "Thanh toán thành công!",
+    "partial_fare_paid": "Đã thanh toán một phần phí do rời xe sớm: $%s",
+    "payment_failed": "Thanh toán thất bại! Bạn đã được đưa trở lại điểm đón.",
+    "teleported_back": "Không đủ tiền! Bạn đã được đưa trở lại điểm đón."
+  },
+  "dialogs": {
+    "confirm_destination_header": "Xác nhận điểm đến",
+    "confirm_destination_content": "Bạn có muốn đi đến điểm đã đánh dấu không?",
+    "confirm_destination_with_fare": "Bạn có muốn đi đến điểm đã đánh dấu không?\n\n%s",
+    "confirm_yes": "Có",
+    "confirm_no": "Không"
+  },
+  "ui": {
+    "trip_cost_distance": "Chi phí: $%s | Quãng đường: %.2f km"
+  }
+}

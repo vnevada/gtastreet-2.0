@@ -284,6 +284,10 @@ body[data-theme="dark"] .close-btn:hover {
     background: linear-gradient(to right, #eb5757, #f2994a);
 }
 
+.notification.taxi .progress-bar {
+    background: linear-gradient(to right, #eafa05, #caf338);
+}
+
 .progress-bar {
     position: absolute;
     bottom: 0;
@@ -310,7 +314,8 @@ body[data-theme="dark"] .close-btn:hover {
 /* Custom icon PNG (LSPD, LSFD) */
 .notification.lspd .icon img,
 .notification.lsfd .icon img,
-.notification.gtas .icon img {
+.notification.gtas .icon img,
+.notification.taxi .icon img {
     width: 52px;
     /* 👈 tăng từ 32px → 42px */
     height: 52px;
@@ -319,7 +324,8 @@ body[data-theme="dark"] .close-btn:hover {
 }
 
 .notification.lspd .icon,
-.notification.lsfd .icon {
+.notification.lsfd .icon,
+.notification.taxi .icon {
     background-color: #ffffff22;
     /* nhẹ, cho nền bo tròn */
     border-radius: 50%;
@@ -336,5 +342,10 @@ body[data-theme="dark"] .close-btn:hover {
 
 .notification.lsfd .icon {
     background-color: #aa000033;
+    border-radius: 50%;
+}
+
+.notification.notification.taxi .icon {
+    background-color: #e6ff0233;
     border-radius: 50%;
 }
