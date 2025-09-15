@@ -1,126 +1,187 @@
-Crouched = false
-CrouchedForce = false
-Aimed = false
-CoolDown = false
-PlayerInfo = {
-	playerPed = PlayerPedId(),
-	playerID = GetPlayerIndex(),
-	nextCheck = GetGameTimer() + 1500
+--------------------------------
+-- STATE / CONFIG
+--------------------------------
+local Crouched, CrouchedForce, Aimed, CoolDown = false, false, false, false
+local CoolDownTime = 500 -- ms (0/false = tắt cooldown)
+
+local PlayerInfo = {
+    playerPed = PlayerPedId(),
+    playerID  = PlayerId(),      -- dùng PlayerId() nhanh & chuẩn hơn
+    nextCheck = GetGameTimer() + 1500
 }
-CoolDownTime = 500 -- in ms // if put 0 or false you will disable the cooldown
 
-RefreshPlayerInfo = function(force)
-	local now = GetGameTimer()
-	if force or now >= PlayerInfo.nextCheck then
-		PlayerInfo.playerPed = PlayerPedId()
-		PlayerInfo.playerID = GetPlayerIndex()
-		PlayerInfo.nextCheck = now + 1500
-	end
+--------------------------------
+-- CACHE GLOBALS
+--------------------------------
+local Wait                      = Wait
+local GetGameTimer              = GetGameTimer
+local PlayerPedId               = PlayerPedId
+local PlayerId                  = PlayerId
+local IsPedOnFoot               = IsPedOnFoot
+local IsPedJumping              = IsPedJumping
+local IsPedFalling              = IsPedFalling
+local IsPedDeadOrDying          = IsPedDeadOrDying
+local IsPedInAnyVehicle         = IsPedInAnyVehicle
+local IsPlayerFreeAiming        = IsPlayerFreeAiming
+local IsAimCamActive            = IsAimCamActive
+local IsFirstPersonAimCamActive = IsFirstPersonAimCamActive
+local DisableFirstPersonCamThisFrame = DisableFirstPersonCamThisFrame
+
+local SetPedMaxMoveBlendRatio       = SetPedMaxMoveBlendRatio
+local ResetPedMovementClipset       = ResetPedMovementClipset
+local ResetPedStrafeClipset         = ResetPedStrafeClipset
+local SetPedCanPlayAmbientAnims     = SetPedCanPlayAmbientAnims
+local SetPedCanPlayAmbientBaseAnims = SetPedCanPlayAmbientBaseAnims
+local ResetPedWeaponMovementClipset = ResetPedWeaponMovementClipset
+local SetPedUsingActionMode         = SetPedUsingActionMode
+local SetPedMovementClipset         = SetPedMovementClipset
+local SetPedStrafeClipset           = SetPedStrafeClipset
+local SetWeaponAnimationOverride    = SetWeaponAnimationOverride
+
+local RequestAnimSet   = RequestAnimSet
+local HasAnimSetLoaded = HasAnimSetLoaded
+local RemoveAnimSet    = RemoveAnimSet
+
+--------------------------------
+-- HELPERS
+--------------------------------
+local function RefreshPlayerInfo(force)
+    local now = GetGameTimer()
+    if force or now >= PlayerInfo.nextCheck then
+        PlayerInfo.playerPed = PlayerPedId()
+        PlayerInfo.playerID  = PlayerId()
+        PlayerInfo.nextCheck = now + 1500
+    end
 end
 
-NormalWalk = function()
-	SetPedMaxMoveBlendRatio(PlayerInfo.playerPed, 1.0)
-	ResetPedMovementClipset(PlayerInfo.playerPed, 0.55)
-	ResetPedStrafeClipset(PlayerInfo.playerPed)
-	SetPedCanPlayAmbientAnims(PlayerInfo.playerPed, true)
-	SetPedCanPlayAmbientBaseAnims(PlayerInfo.playerPed, true)
-	ResetPedWeaponMovementClipset(PlayerInfo.playerPed)
-	Crouched = false
+local function NormalWalk()
+    local ped = PlayerInfo.playerPed
+    SetPedMaxMoveBlendRatio(ped, 1.0)
+    ResetPedMovementClipset(ped, 0.55)
+    ResetPedStrafeClipset(ped)
+    SetPedCanPlayAmbientAnims(ped, true)
+    SetPedCanPlayAmbientBaseAnims(ped, true)
+    ResetPedWeaponMovementClipset(ped)
+    Crouched = false
+    Aimed = false
 end
 
-SetupCrouch = function()
-	while not HasAnimSetLoaded('move_ped_crouched') do
-		Wait(5)
-		RequestAnimSet('move_ped_crouched')
-	end
+local function SetupCrouch()
+    if not HasAnimSetLoaded('move_ped_crouched') then
+        RequestAnimSet('move_ped_crouched')
+        -- chờ theo frame, không spam Wait(5)
+        while not HasAnimSetLoaded('move_ped_crouched') do
+            Wait(0)
+        end
+    end
 end
 
-RemoveCrouchAnim = function()
-	RemoveAnimDict('move_ped_crouched')
+local function RemoveCrouchAnim()
+    if HasAnimSetLoaded('move_ped_crouched') then
+        RemoveAnimSet('move_ped_crouched')
+    end
 end
 
-CanCrouch = function()
-	if IsPedOnFoot(PlayerInfo.playerPed) and not IsPedInAnyVehicle(PlayerInfo.playerPed, false) and not IsPedJumping(PlayerInfo.playerPed)
-	and not IsPedFalling(PlayerInfo.playerPed) and not IsPedDeadOrDying(PlayerInfo.playerPed) then
-		return true
-	else
-		return false
-	end
+local function CanCrouch()
+    local ped = PlayerInfo.playerPed
+    -- IsPedOnFoot đã bao hàm not in vehicle, nhưng một số mod có thể làm sai
+    if IsPedOnFoot(ped) and not IsPedInAnyVehicle(ped, false)
+    and not IsPedJumping(ped) and not IsPedFalling(ped)
+    and not IsPedDeadOrDying(ped) then
+        return true
+    end
+    return false
 end
 
-CrouchPlayer = function()
-	SetPedUsingActionMode(PlayerInfo.playerPed, false, -1, "DEFAULT_ACTION")
-	SetPedMovementClipset(PlayerInfo.playerPed, 'move_ped_crouched', 0.55)
-	SetPedStrafeClipset(PlayerInfo.playerPed, 'move_ped_crouched_strafing') -- it force be on third person if not player will freeze but this func make player can shoot with good anim on crouch if someone know how to fix this make request :D
-	SetWeaponAnimationOverride(PlayerInfo.playerPed, "Ballistic")
-	Crouched = true
-	Aimed = false
+local function CrouchPlayer()
+    local ped = PlayerInfo.playerPed
+    SetPedUsingActionMode(ped, false, -1, "DEFAULT_ACTION")
+    SetPedMovementClipset(ped, 'move_ped_crouched', 0.55)
+    SetPedStrafeClipset(ped, 'move_ped_crouched_strafing')
+    SetWeaponAnimationOverride(ped, "Ballistic")
+    Crouched = true
+    Aimed = false
 end
 
-SetPlayerAimSpeed = function()
-	SetPedMaxMoveBlendRatio(PlayerInfo.playerPed, 0.2)
-	Aimed = true
+local function IsPlayerFreeAimed()
+    -- gom 3 điều kiện, hạn chế gọi lặp hàm lấy ID
+    local id = PlayerInfo.playerID
+    return IsPlayerFreeAiming(id) or IsAimCamActive() or IsFirstPersonAimCamActive()
 end
 
-IsPlayerFreeAimed = function()
-	if IsPlayerFreeAiming(PlayerInfo.playerID) or IsAimCamActive() or IsAimCamThirdPersonActive() then
-		return true
-	else
-		return false
-	end
-end
-
-CrouchLoop = function()
+--------------------------------
+-- MAIN LOOP (spawn-on-demand + sleep động)
+--------------------------------
+local function CrouchLoop()
     SetupCrouch()
+
+    -- chạy khi CrouchedForce bật, tự thoát khi tắt hoặc điều kiện không cho phép
     while CrouchedForce do
-        DisableFirstPersonCamThisFrame()
+        -- nhẹ CPU: refresh info ~1.5s/lần
         RefreshPlayerInfo()
 
+        local sleep = 150  -- mặc định ngủ lâu để tiết kiệm CPU
         local canDo = CanCrouch()
-        if canDo and Crouched and IsPlayerFreeAimed() then
-            -- 🔥 Nếu đang crouch mà aim thì tự động đứng lên
+
+        if canDo then
+            -- nếu đang crouch mà bắt đầu aim -> đứng lên & thoát
+            if Crouched and IsPlayerFreeAimed() then
+                CrouchedForce = false
+                NormalWalk()
+                break
+            end
+
+            -- nếu chưa crouch (hoặc vừa aim xong) thì áp dụng crouch một lần
+            if (not Crouched) or Aimed then
+                CrouchPlayer()
+                sleep = 0 -- frame này apply animset, ưu tiên bám sát frame
+            else
+                -- đang crouch bình thường: vẫn vô hiệu hoá FPP để tránh freeze
+                DisableFirstPersonCamThisFrame()
+                -- chỉ cần bám nhẹ frame, không cần 0ms
+                sleep = 60
+            end
+        else
+            -- không còn điều kiện crouch -> thoát nhanh
+            if Crouched then NormalWalk() end
             CrouchedForce = false
-            NormalWalk()
-        elseif canDo and (not Crouched or Aimed) then
-            CrouchPlayer()
-        elseif not canDo and Crouched then
-            CrouchedForce = false
-            NormalWalk()
+            break
         end
 
-        Wait(5)
+        Wait(sleep)
     end
+
+    -- đảm bảo reset khi vòng lặp dừng
     NormalWalk()
     RemoveCrouchAnim()
 end
 
+--------------------------------
+-- COMMAND / KEYBIND
+--------------------------------
 RegisterCommand('crouch', function()
-	DisableControlAction(0, 36, true)
-	if not CoolDown then
-		RefreshPlayerInfo(true)
+    if CoolDown then return end
 
-		local CanDo = CanCrouch()
-		CrouchedForce = CanDo and not CrouchedForce or false
+    RefreshPlayerInfo(true)
+    local canDo = CanCrouch()
 
-		if CrouchedForce then
-			CreateThread(CrouchLoop)
-		end
+    -- toggle: chỉ bật khi có thể crouch; tắt nếu đang bật
+    CrouchedForce = canDo and not CrouchedForce or false
 
-		if CoolDownTime and CoolDownTime ~= 0 then
-			CoolDown = true
-			SetTimeout(CoolDownTime, function()
-				CoolDown = false
-			end)
-		end
-	end
+    if CrouchedForce then
+        CreateThread(CrouchLoop)
+    end
+
+    if CoolDownTime and CoolDownTime ~= 0 then
+        CoolDown = true
+        SetTimeout(CoolDownTime, function() CoolDown = false end)
+    end
 end, false)
 
 RegisterKeyMapping('crouch', 'Crouch', 'keyboard', 'LCONTROL')
 
-
--- Exports --
-IsCrouched = function()
-	return Crouched
+-- Exports
+local function IsCrouched()
+    return Crouched
 end
-
 exports("IsCrouched", IsCrouched)
