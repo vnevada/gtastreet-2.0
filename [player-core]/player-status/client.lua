@@ -158,6 +158,22 @@ exports('usingCoffee', function(data, slot)
         end
     end)
 end)
+exports('zestaorange', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            ExecuteCommand('e coffee')
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang uống Nước Cam Zesta',
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), 20)
+                ExecuteCommand('e coffee')
+            else end
+        end
+    end)
+end)
 
 exports('usingDonus', function(data, slot)
     exports.ox_inventory:useItem(data, function(data)
@@ -338,7 +354,23 @@ exports('milkbox', function(data, slot)
         end
     end)
 end)
-
+exports('milktea', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang uống sữa',
+                anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+                prop = { model = 'prop_cs_milk_01', pos = vec3(0.03, 0.03, 0.02), rot = vec3(0.0, 0.0, -1.5) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), 10)
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 20)
+            else end
+        end
+    end)
+end)
 exports('hacao', function(data, slot)
     exports.ox_inventory:useItem(data, function(data)
         if data then
@@ -357,6 +389,125 @@ exports('hacao', function(data, slot)
     end)
 end)
 
+exports('tacobeef', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
+                prop = { model = 'prop_food_burg1', pos = vec3(0.13, 0.05, 0.02), rot = vec3(-50.0, 16.0, 60.0) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 45)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -20)
+            else end
+        end
+    end)
+end)
+exports('burgerchicken', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
+                prop = { model = 'prop_food_burg1', pos = vec3(0.13, 0.05, 0.02), rot = vec3(-50.0, 16.0, 60.0) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 40)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -20)
+            else end
+        end
+    end)
+end)
+exports('hotdogtaco', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
+                prop = { model = 'prop_food_burg1', pos = vec3(0.13, 0.05, 0.02), rot = vec3(-50.0, 16.0, 60.0) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 20)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -10)
+            else end
+        end
+    end)
+end)
+exports('pizzacapricciosa', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
+                prop = { model = 'prop_food_burg1', pos = vec3(0.13, 0.05, 0.02), rot = vec3(-50.0, 16.0, 60.0) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -20)
+            else end
+        end
+    end)
+end)
+exports('donut2', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
+                prop = { model = 'prop_food_burg1', pos = vec3(0.13, 0.05, 0.02), rot = vec3(-50.0, 16.0, 60.0) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 20)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -10)
+            else end
+        end
+    end)
+end)
+exports('burrito', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
+                prop = { model = 'prop_food_burg1', pos = vec3(0.13, 0.05, 0.02), rot = vec3(-50.0, 16.0, 60.0) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 50)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -30)
+            else end
+        end
+    end)
+end)
+exports('burrito', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
+                prop = { model = 'prop_food_burg1', pos = vec3(0.13, 0.05, 0.02), rot = vec3(-50.0, 16.0, 60.0) },
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 50)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -30)
+            else end
+        end
+    end)
+end)
 exports('tieulongbao', function(data, slot)
     exports.ox_inventory:useItem(data, function(data)
         if data then
@@ -410,7 +561,247 @@ exports('mily', function(data, slot)
     end)
 end)
 
+---------------------------------- test đồ ăn mới ------------
+exports('doritos_coolranch', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_doritos_coolranch', bone = 57005,  pos = vec3(0.165000, 0.075000, -0.060000), rot = vec3(-66.722038, 0.000000, -10.967999)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('trollired', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_trolli_fruitpunch', bone = 57005,  pos = vec3(0.165000, 0.075000, -0.060000), rot = vec3(-66.722038, 0.000000, -10.967999)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('trolliblue', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_trolli', bone = 57005,  pos = vec3(0.165000, 0.075000, -0.060000), rot = vec3(-66.722038, 0.000000, -10.967999)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
 
+exports('jif', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_jif', bone = 57005,  pos = vec3(0.130000, 0.030000, -0.030000), rot = vec3(-65.710037, 74.235046, 20.380001)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+
+exports('prignles_og', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_prignles_og', bone = 57005,  pos = vec3(0.110000, -0.030000, -0.060000), rot = vec3(-73.048035, 0.000000, -20.558001)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('sweettarts', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_sweettarts', bone = 57005,  pos = vec3(0.130000, 0.030000, -0.040000), rot = vec3(-107.672058, 0.000000, -109.282059)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('sweedishfish', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_sweedishfish', bone = 57005,  pos = vec3(0.165000, 0.075000, -0.060000), rot = vec3(-66.722038, 0.000000, -10.967999)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('whoppers', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_whoppers', bone = 57005,  pos = vec3(0.130000, 0.030000, -0.040000), rot = vec3(-107.672058, 0.000000, -109.282059)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('ferrero', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_ferrero', bone = 57005,  pos = vec3(0.140000, 0.060000, 0.010000), rot = vec3(-133.640076, -3.246000, -425.226257)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('gummy', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_nerdsgummyclustersrainbow', bone = 57005,  pos = vec3(0.130000, 0.030000, -0.030000), rot = vec3(-103.344055, -4.328000, -462.014282)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('milkduds', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_milkduds', bone = 57005,  pos = vec3(0.120000, 0.070000, 0.020000), rot = vec3(18.393999, -85.478043, -80.068039)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('hottamales', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_hottamales', bone = 57005,  pos = vec3(0.110000, 0.050000, 0.020000), rot = vec3(-15.364004, 55.365005, 39.618996)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('gobstopper', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_gobstopper', bone = 57005,  pos = vec3(0.130000, 0.000000, 0.000000), rot = vec3(-182.714066, 44.204998, 47.152000)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
+exports('dots', function(data, slot)
+    exports.ox_inventory:useItem(data, function(data)
+        if data then
+            if exports.vProgressbar:progressBar({
+                duration = 2500,
+                label = 'Đang ăn bánh',
+                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                prop = { model = 'brum_dots', bone = 57005,  pos = vec3(0.130000, 0.000000, 0.000000), rot = vec3(-182.714066, 44.204998, 47.152000)},
+                useWhileDead = false,
+                canCancel = true,
+            }) then
+                TriggerEvent('PlayerStats:client:UpdatePlayerHunger', GetPlayerServerId(PlayerId()), 30)
+                TriggerEvent('PlayerStats:client:UpdatePlayerThirsty', GetPlayerServerId(PlayerId()), -4)
+            else end
+        end
+    end)
+end)
 
 
 local usingBandage = 0
