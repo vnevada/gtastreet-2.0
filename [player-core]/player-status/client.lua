@@ -706,7 +706,7 @@ exports('ferrero', function(data, slot)
             if exports.vProgressbar:progressBar({
                 duration = 2500,
                 label = 'Đang ăn bánh',
-                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
                 prop = { model = 'brum_ferrero', bone = 57005,  pos = vec3(0.140000, 0.060000, 0.010000), rot = vec3(-133.640076, -3.246000, -425.226257)},
                 useWhileDead = false,
                 canCancel = true,
@@ -740,7 +740,7 @@ exports('milkduds', function(data, slot)
             if exports.vProgressbar:progressBar({
                 duration = 2500,
                 label = 'Đang ăn bánh',
-                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
                 prop = { model = 'brum_milkduds', bone = 57005,  pos = vec3(0.120000, 0.070000, 0.020000), rot = vec3(18.393999, -85.478043, -80.068039)},
                 useWhileDead = false,
                 canCancel = true,
@@ -757,7 +757,7 @@ exports('hottamales', function(data, slot)
             if exports.vProgressbar:progressBar({
                 duration = 2500,
                 label = 'Đang ăn bánh',
-                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
                 prop = { model = 'brum_hottamales', bone = 57005,  pos = vec3(0.110000, 0.050000, 0.020000), rot = vec3(-15.364004, 55.365005, 39.618996)},
                 useWhileDead = false,
                 canCancel = true,
@@ -774,7 +774,7 @@ exports('gobstopper', function(data, slot)
             if exports.vProgressbar:progressBar({
                 duration = 2500,
                 label = 'Đang ăn bánh',
-                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
                 prop = { model = 'brum_gobstopper', bone = 57005,  pos = vec3(0.130000, 0.000000, 0.000000), rot = vec3(-182.714066, 44.204998, 47.152000)},
                 useWhileDead = false,
                 canCancel = true,
@@ -791,7 +791,7 @@ exports('dots', function(data, slot)
             if exports.vProgressbar:progressBar({
                 duration = 2500,
                 label = 'Đang ăn bánh',
-                anim = { dict = 'fractalcanfood@animation', clip = 'canfood_clip' },
+                anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger' },
                 prop = { model = 'brum_dots', bone = 57005,  pos = vec3(0.130000, 0.000000, 0.000000), rot = vec3(-182.714066, 44.204998, 47.152000)},
                 useWhileDead = false,
                 canCancel = true,
