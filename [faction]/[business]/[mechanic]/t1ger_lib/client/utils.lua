@@ -1,34 +1,5 @@
 Lib = {
-
-	RandomNameId = 0,
-
-	TargetLabels = {},
 	
-	TyresIndex = { -- Wheel index list according to the number of vehicle wheels.
-		['2'] = {0, 4}, -- Bike and cycle.
-		['3'] = {0, 1, 4, 5}, -- Vehicle with 3 wheels (get for wheels because some 3 wheels vehicles have 2 wheels on front and one rear or the reverse).
-		['4'] = {0, 1, 4, 5}, -- Vehicle with 4 wheels.
-		['6'] = {0, 1, 2, 3, 4, 5} -- Vehicle with 6 wheels.
-	},
-
-	WheelBoneName = {
-		['0'] = 'wheel_lf',
-		['1'] = 'wheel_rf',
-		['2'] = 'wheel_lm1',
-		['3'] = 'wheel_rm1',
-		['4'] = 'wheel_lr',
-		['5'] = 'wheel_rr'
-	},
-	
-	PaintTypes = {
-		{value = 0, label = 'Normal'},
-		{value = 1, label = 'Metallic'},
-		{value = 2, label = 'Pearl'},
-		{value = 3, label = 'Matte'},
-		{value = 4, label = 'Metal'},
-		{value = 5, label = 'Chrome'}
-	},
-
 	VehicleWheels = {
 		['2'] = { -- Bike and cycle.
 			['0'] = {label = 'Wheel Front', bone = 'wheel_lf', index = 0, wheelId = 0},
@@ -112,6 +83,14 @@ Lib = {
 		end
 	end,
 
+	-- load the textures so we can see the rope
+	LoadRopeTexture = function()
+		RopeLoadTextures()
+		while not RopeAreTexturesLoaded() do
+			Wait(0)
+		end
+	end,
+
 	-- Function to Display Help Text:
 	DisplayHelpText = function(str)
 		SetTextComponentFormat("STRING")
@@ -176,15 +155,6 @@ Lib = {
 		else
 			return nil
 		end
-	end,
-
-	-- Table length:
-	TableLength = function(t)
-		local count = 0
-		for entry in pairs(t) do 
-			count = count + 1
-		end
-		return count
 	end,
 
 	-- Boolean to Number
@@ -479,11 +449,6 @@ Lib = {
 		return nearbyEntities
 	end,
 
-	RemoveCharacterFromString = function(s, char)
-		local string = s:gsub('%'..char, '')
-		return string
-	end,
-
 	KeybindToString = function(input)
 		local keybindString = GetControlInstructionalButton(0, input, true):gsub('t_', '')
 		return keybindString
@@ -514,174 +479,6 @@ Lib = {
 			end
 		elseif Config.VehicleKeys == 'custom' then
 			-- add your own, make sure to return true/false
-		end
-	end,
-
-	AddGlobalVehicle = function(args)
-		if Config.TargetSystem == 'ox-target' then
-			exports['ox_target']:addGlobalVehicle(args.options)
-		elseif Config.TargetSystem == 'qb-target' then
-			local newOptions = {}
-			for k,v in pairs(args.options) do
-				local NewFunction = nil
-				if v.onSelect ~= nil then
-					NewFunction = function(entity)
-						local data = {entity = entity, coords = GetEntityCoords(entity)}
-						v.onSelect(data)
-					end
-				end
-				table.insert(newOptions, {num = v.num or nil, type = v.type, event = v.event or nil, icon = v.icon, label = v.label, action = NewFunction or nil, canInteract = v.canInteract})
-			end
-			exports['qb-target']:AddGlobalVehicle({
-				options = newOptions,
-				distance = args.distance,
-				canInteract = args.canInteract,
-			})
-		elseif Config.TargetSystem == 'meta-target' then
-			local newOptions = {}
-			for k,v in ipairs(args.options) do
-				local NewFunction = function(entity)
-					local data = {entity = entity, coords = GetEntityCoords(entity)}
-					if v.onSelect ~= nil then
-						v.onSelect(data)
-					else
-						TriggerEvent(v.event, data)
-					end
-				end
-				table.insert(newOptions, {label = v.label, index = k, onSelect = NewFunction})
-			end
-			Lib.RandomNameId = Lib.RandomNameId + 1
-			local targetName = 'obj'..Lib.RandomNameId
-			local canInteract = function(target, pos, ent)
-				return args.canInteract(ent)
-			end
-			exports['meta_target']:addObject(targetName, 'Obj', 'fa-solid fa-globe', args.distance, false, newOptions, {}, GetInvokingResource(), canInteract)
-		end	
-	end,
-
-	AddGlobalObject = function(args)
-		if Config.TargetSystem == 'ox-target' then
-			exports['ox_target']:addGlobalObject(args.options)
-		elseif Config.TargetSystem == 'qb-target' then
-			local newOptions = {}
-			for k,v in pairs(args.options) do
-				local NewFunction = nil
-				if v.onSelect ~= nil then
-					NewFunction = function(entity)
-						local data = {entity = entity, coords = GetEntityCoords(entity)}
-						v.onSelect(data)
-					end
-				end
-				table.insert(newOptions, {num = v.num or nil, type = v.type, event = v.event or nil, icon = v.icon, label = v.label, action = NewFunction or nil, canInteract = v.canInteract})
-			end
-			exports['qb-target']:AddGlobalObject({
-				options = newOptions,
-				distance = args.distance,
-				canInteract = args.canInteract,
-			})
-		elseif Config.TargetSystem == 'meta-target' then
-			local newOptions = {}
-			for k,v in ipairs(args.options) do
-				local NewFunction = function(entity)
-					local data = {entity = entity, coords = GetEntityCoords(entity)}
-					if v.onSelect ~= nil then
-						v.onSelect(data)
-					else
-						TriggerEvent(v.event, data)
-					end
-				end
-				table.insert(newOptions, {label = v.label, index = k, onSelect = NewFunction})
-			end
-			Lib.RandomNameId = Lib.RandomNameId + 1
-			local targetName = 'obj'..Lib.RandomNameId
-			local canInteract = function(target, pos, ent)
-				return args.canInteract(ent)
-			end
-			exports['meta_target']:addObject(targetName, 'Obj', 'fa-solid fa-globe', args.distance, false, newOptions, {}, GetInvokingResource(), canInteract)
-		end	
-	end,
-
-	AddGlobalPed = function(args)
-		if Config.TargetSystem == 'ox-target' then
-			exports['ox_target']:addGlobalPed(args.options)
-		elseif Config.TargetSystem == 'qb-target' then
-			local newOptions = {}
-			for k,v in pairs(args.options) do
-				table.insert(newOptions, {num = v.num or nil, type = v.type, event = v.event or nil, icon = v.icon, label = v.label, action = v.onSelect or nil, canInteract = v.canInteract})
-			end
-			exports['qb-target']:AddGlobalPed({
-				options = newOptions,
-				distance = args.distance,
-				canInteract = args.canInteract,
-			})
-		elseif Config.TargetSystem == 'meta-target' then
-			local newOptions = {}
-			for k,v in ipairs(args.options) do
-				local NewFunction = function(target,option,entity)
-					local args = {entity = entity}
-					TriggerEvent(v.event, args)
-				end
-				table.insert(newOptions, {label = v.label, index = k, onSelect = NewFunction})
-			end
-			Lib.RandomNameId = Lib.RandomNameId + 1
-			local targetName = 'ped'..Lib.RandomNameId
-			local canInteract = function(target, pos, ent)
-				return args.canInteract(ent)
-			end
-			exports['meta_target']:addPed(targetName, 'Ped', args.options[1].icon, args.distance, false, newOptions, {}, GetInvokingResource(), canInteract)
-		end
-	end,
-	
-	AddLocalEntity = function(entity, args)
-		if Config.TargetSystem == 'ox-target' then
-			exports['ox_target']:addLocalEntity(entity, args.options)
-		elseif Config.TargetSystem == 'qb-target' then
-			local newOptions = {}
-			for k,v in pairs(args.options) do
-				local NewFunction = nil
-				if v.onSelect ~= nil then
-					NewFunction = function(entity)
-						local data = {entity = entity, coords = GetEntityCoords(entity)}
-						v.onSelect(data)
-					end
-				end
-				table.insert(newOptions, {num = v.num or nil, type = v.type, event = v.event or nil, icon = v.icon, label = v.label, action = NewFunction or nil, canInteract = v.canInteract})
-			end
-			exports['qb-target']:AddTargetEntity(entity, {
-				options = newOptions,
-				distance = args.distance,
-				canInteract = args.canInteract,
-			})
-		elseif Config.TargetSystem == 'meta-target' then
-			local newOptions = {}
-			for k,v in ipairs(args.options) do
-				local NewFunction = function(entity)
-					local data = {entity = entity, coords = GetEntityCoords(entity)}
-					if v.onSelect ~= nil then
-						v.onSelect(data)
-					else
-						TriggerEvent(v.event, data)
-					end
-				end
-				table.insert(newOptions, {label = v.label, index = k, onSelect = NewFunction})
-			end
-			local canInteract = args.canInteract
-			if canInteract then
-				canInteract = function(target, pos, ent)
-					return args.canInteract(ent)
-				end
-			end
-			exports['meta_target']:addLocalEnt(args.options[1].name, 'NPC', args.options[1].icon, entity, args.distance, false, newOptions, {}, GetInvokingResource(), canInteract or nil)
-		end
-	end,
-
-	RemoveLocalEntity = function(entity, args, label)
-		if Config.TargetSystem == 'ox-target' then
-			exports.ox_target:removeLocalEntity(entity, args)
-		elseif Config.TargetSystem == 'qb-target' then
-			exports['qb-target']:RemoveTargetEntity(entity, label)
-		elseif Config.TargetSystem == 'meta-target' then
-			exports['meta_target']:removeTarget(args)
 		end
 	end,
 }

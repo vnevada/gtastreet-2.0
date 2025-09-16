@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<CMapTypes>
+  <extensions/>
+  <archetypes>
+  <Item type="CBaseArchetypeDef">
+  <lodDist value="300.00000000"/>
+  <flags value="0"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-13.07768825" y="-13.03843416" z="-13.10890120"/>
+  <bbMax x="13.07806713" y="13.03833046" z="13.10858550"/>
+  <bsCentre x="13.00018944" y="-13.00005185" z="-13.00015788"/>
+  <bsRadius value="13.13915190"/>
+  <hdTextureDist value="300.00000000"/>
+  <name>t1ger_airfilter</name>
+  <textureDictionary>t1ger_airfilter</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_airfilter</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_airfilter</assetName>
+  <extensions/>
+    </Item>
+  <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_alternator</name>
+  <textureDictionary>t1ger_alternator</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_alternator</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_alternator</assetName>
+  <extensions/>
+  </Item>
+  <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_batterycoolant</name>
+  <textureDictionary>t1ger_batterycoolant</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_batterycoolant</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_batterycoolant</assetName>
+  <extensions/>
+  </Item>
+  <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_brakefluid</name>
+  <textureDictionary>t1ger_brakefluid</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_brakefluid</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_brakefluid</assetName>
+  <extensions/>
+  </Item>
+   <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_brakes</name>
+  <textureDictionary>t1ger_brakes</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_brakes</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_brakes</assetName>
+  <extensions/>
+  </Item>
+     <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_coolant</name>
+  <textureDictionary>t1ger_coolant</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_coolant</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_coolant</assetName>
+  <extensions/>
+  </Item>
+   <Item type="CBaseArchetypeDef">
+      <lodDist value="300.00000000"/>
+      <flags value="32"/>
+      <specialAttribute value="0"/>
+      <bbMin x="-100.07768825" y="-100.03843416" z="-100.10890120"/>
+      <bbMax x="100.07806713" y="100.03833046" z="100.10858550"/>
+      <bsCentre x="0.000" y="0.0000" z="0.000"/>
+      <bsRadius value="200.13915190"/>
+      <hdTextureDist value="300.00000000"/>
+  <name>t1ger_drivebelt</name>
+  <textureDictionary>t1ger_drivebelt</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_drivebelt</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_drivebelt</assetName>
+  <extensions/>
+  </Item>
+         <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_electricmotor</name>
+  <textureDictionary>t1ger_electricmotor</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_electricmotor</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_electricmotor</assetName>
+  <extensions/>
+  </Item>
+           <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_engine</name>
+  <textureDictionary>t1ger_engine</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_engine</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_engine</assetName>
+  <extensions/>
+  </Item>
+             <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_evbattery</name>
+  <textureDictionary>t1ger_evbattery</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_evbattery</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_evbattery</assetName>
+  <extensions/>
+  </Item>
+
+   <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_fuelfilter</name>
+  <textureDictionary>t1ger_fuelfilter</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_fuelfilter</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_fuelfilter</assetName>
+  <extensions/>
+  </Item>
+
+     <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_fuelinjector</name>
+  <textureDictionary>t1ger_fuelinjector</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_fuelinjector</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_fuelinjector</assetName>
+  <extensions/>
+  </Item>
+       <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_hvwiring</name>
+  <textureDictionary>t1ger_hvwiring</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_hvwiring</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_hvwiring</assetName>
+  <extensions/>
+  </Item>
+
+         <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_oil</name>
+  <textureDictionary>t1ger_oil</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_oil</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_oil</assetName>
+  <extensions/>
+  </Item>
+
+           <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_oilfilter</name>
+  <textureDictionary>t1ger_oilfilter</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_oilfilter</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_oilfilter</assetName>
+  <extensions/>
+  </Item>
+
+             <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_powersteeringpump</name>
+  <textureDictionary>t1ger_powersteeringpump</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_powersteeringpump</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_powersteeringpump</assetName>
+  <extensions/>
+  </Item>
+
+               <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_radiator</name>
+  <textureDictionary>t1ger_radiator</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_radiator</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_radiator</assetName>
+  <extensions/>
+  </Item>
+
+                 <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_sparkplugs</name>
+  <textureDictionary>t1ger_sparkplugs</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_sparkplugs</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_sparkplugs</assetName>
+  <extensions/>
+  </Item>
+
+                   <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_steeringfluid</name>
+  <textureDictionary>t1ger_steeringfluid</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_steeringfluid</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_steeringfluid</assetName>
+  <extensions/>
+  </Item>
+
+   <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_tires</name>
+  <textureDictionary>t1ger_tires</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_tires</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_tires</assetName>
+  <extensions/>
+  </Item>
+
+     <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_transmission</name>
+  <textureDictionary>t1ger_transmission</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_transmission</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_transmission</assetName>
+  <extensions/>
+  </Item>
+
+       <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_transmissionfluid</name>
+  <textureDictionary>t1ger_transmissionfluid</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_transmissionfluid</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_transmissionfluid</assetName>
+  <extensions/>
+  </Item>
+
+         <Item type="CBaseArchetypeDef">
+  <lodDist value="140.00000000"/>
+  <flags value="549584896"/>
+  <specialAttribute value="0"/>
+  <bbMin x="-10.23982000" y="-0.69671170" z="-0.05486500"/>
+  <bbMax x="0.44809160" y="0.29700000" z="9.46538200"/>
+  <bsCentre x="-4.89586400" y="-0.19985590" z="4.70525900"/>
+  <bsRadius value="7.17380700"/>
+  <hdTextureDist value="10.00000000"/>
+  <name>t1ger_brakepad</name>
+  <textureDictionary>t1ger_brakepad</textureDictionary>
+  <clipDictionary/>
+  <drawableDictionary/>
+  <physicsDictionary>t1ger_transmissionfluid</physicsDictionary>
+  <assetType>ASSET_TYPE_DRAWABLE</assetType>
+  <assetName>t1ger_brakepad</assetName>
+  <extensions/>
+  </Item>
+  </archetypes>
+  <name>0x0AD225D7</name>
+  <dependencies/>
+  <compositeEntityTypes/>
+</CMapTypes>

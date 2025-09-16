@@ -5,27 +5,28 @@ lua54 "yes"
 author 'T1GER#9080'
 discord 'https://discord.gg/FdHkq5q'
 description 'T1GER Library'
-version '2.3.8'
+version '2.6.2'
 documentation 'https://docs.t1ger.net/resources/t1ger-library/'
 
 dependency 'ox_lib'
 
+shared_scripts {
+    '@ox_lib/init.lua',
+	'config.lua'
+}
+
 client_scripts {
-	'config.lua',
 	'client/framework.lua',
 	'client/utils.lua',
-	'client/vehicleprops.lua'
+	'client/modules/*.lua',
+	'client/minigames/*.lua'
 }
 
 server_scripts {
 	'@mysql-async/lib/MySQL.lua',
-	'config.lua',
 	'server/framework.lua',
-	'server/utils.lua'
-}
-
-shared_scripts {
-    '@ox_lib/init.lua'
+	'server/utils.lua',
+	'server/modules/*.lua'
 }
 
 exports {
@@ -41,7 +42,12 @@ server_exports {
 
 escrow_ignore {
     'config.lua',
-    'client/*.lua',
-    'server/*.lua'
+    'client/modules/*.lua',
+    'client/minigames/*.lua',
+    'client/framework.lua',
+    'client/utils.lua',
+    'server/modules/*.lua',
+    'server/framework.lua',
+    'server/utils.lua'
 }
 dependency '/assetpacks'

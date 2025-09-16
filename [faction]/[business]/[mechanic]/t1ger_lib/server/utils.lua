@@ -37,10 +37,6 @@ Lib = {
 		end
 	end,
 
-	Type = function(value)
-		return type(value)
-	end,
-
 	CreateObject = function(model, coords, heading, cb)
 		if type(model) == 'string' then model = joaat(model) end
 		local coords = type(coords) == "vector3" and coords or vector3(coords.x, coords.y, coords.z)

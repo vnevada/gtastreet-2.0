@@ -2,7 +2,7 @@
 ------------------------------------------
 Config = {}
 
-Config.Debug = false -- boolean | true enables debug prints, setting to false disables debug prints
+Config.Debug = true -- boolean | true enables debug prints, setting to false disables debug prints
 
 -- Framework Triggers:
 Config.Triggers = { -- Triggers to update if you've changed them or if your anticheat requires it:
@@ -30,6 +30,7 @@ Config.Inventory = 'ox-inventory' --[[
 	'mf-inventory' - modfreakz inventory (paid)
 	'qs-inventory' - quasar inventory (paid)
 	'core-inventory' - core inventory (paid)
+	'codem-inventory' - codeM inventory (paid)
 	'custom' - custom inventory, your own implementation!!
 ]]
 
@@ -41,7 +42,7 @@ Config.TargetSystem = 'ox-target' --[[
 	'custom' - custom inventory, your own implementation!!
 ]]
 
-Config.Garage = 'custom' --[[ only support the below garage systems, please leave this at 'default' else.
+Config.Garage = 'default' --[[ only support the below garage systems, please leave this at 'default' else.
 	'default' - default esx_garage or default qb_garages
 	't1ger-garage' - T1GER Garage: https://youtu.be/7qgiFW0Qi2Q
 	'cd-garage' - Codesign Garage: https://docs.codesign.pro/paid-scripts/garage
@@ -54,14 +55,17 @@ Config.Garage = 'custom' --[[ only support the below garage systems, please leav
 	'custom' - custom inventory, your own implementation!!
 ]]
 
-Config.SocietyAccount = 'custom' --[[ -- only support the below society systems.
+Config.SocietyAccount = 'esx_addonaccount' --[[ -- only support the below society systems.
 	'esx_addonaccount' - https://github.com/esx-framework/esx_addonaccount
 	'qb-banking' - https://docs.qbcore.org/qbcore-documentation/qbcore-resources/qb-banking
 	'qb-management' - https://docs.qbcore.org/qbcore-documentation/qbcore-resources/qb-management
+	'renewed-banking' - https://github.com/Renewed-Scripts/Renewed-Banking
 	'custom' - you need to modify functions yourself!!!
 ]]
 
-Config.PoliceJobs = {['police'], ['lspd']} -- whitelisted police jobs to fetch online police count
+Config.TrimPlates = true -- trimplates is default in ESX/QBCore inside vehicle props. 
+
+Config.PoliceJobs = {'police', 'lspd'} -- whitelisted police jobs to fetch online police count
 
 Config.PoliceNotification = 'default' -- 'default' is builtIn police alerts, 'cd_' for codesign, 'custom' to use another (implement function inside TriggerPoliceNotification in t1ger_lib/utils.lua)
 
@@ -71,10 +75,11 @@ Config.UseFrameworkNotification = false -- Use default ESX/QB notification or us
 
 Config.VehicleKeys = 'default' -- use 'default' or 't1ger-keys' or 'custom'.  default natives to check locked/unlocked or t1ger_keys exports or custom (your own).
 
-Config.VehiclePrice = 'database' --[[ -- select one of the options below, then go to server/framework.lua and find the function CreateCoreVehicles
-and update either database table and column if u are using a custom table/columns or if using lua file, then add your custom export to import vehicles table from that lua file.
-If using default esx vehicles table or default qb/shared/vehicles.lua then no need to edit anything in the server files.
+Config.VehiclePrice = 'auto' --[[ -- select one of the options below
+If using default esx vehicles table or default qb/shared/vehicles.lua then leave it at auto.
+If using custom database table/columns or if using custom lua file for vehicles, then go to server/framework.lua and find the function CreateCoreVehicles and update the values
 
+	'auto' - set this to automatically set database if esx or lua if qbcore
 	'database' - set this if your vehicle prices are stored in a database table
 	'lua' - set this if your vehicle prices are stored in a lua file, for example qb/shared/vehicles.lua
 	'handling' - set this if you are GOAT and if your vehicle prices are stored in the vehicle's handling.meta file
@@ -95,10 +100,16 @@ else
 	print("Detected Framework: "..Framework)
 	if Framework == 'ESX' then
 		ESX = exports[Config.Triggers[Framework].resource]:getSharedObject()
-		Player_Vehicles_DB = {table = 'vehicle_core', owner = 'owner', stored = 'stored', props = 'vehicle', garage = 'parking'}
+		Player_Vehicles_DB = {table = 'owned_vehicles', owner = 'owner', stored = 'stored', props = 'vehicle', garage = 'parking'}
+		if Config.VehiclePrice == 'auto' then
+			Config.VehiclePrice = 'database'
+		end
 	elseif Framework == 'QB' then 
 		QBCore = exports[Config.Triggers[Framework].resource]:GetCoreObject()
 		Player_Vehicles_DB = {table = 'player_vehicles', owner = 'citizenid', stored = 'state', props = 'mods', garage = 'garage'}
+		if Config.VehiclePrice == 'auto' then
+			Config.VehiclePrice = 'lua'
+		end
 	end
 
 	if next(Player_Vehicles_DB) then
@@ -121,7 +132,6 @@ else
             Player_Vehicles_DB.stored = 'stored'
             Player_Vehicles_DB.garage = 'parking'
 		elseif Config.Garage == 'qs-advancedgarages' then
-            Player_Vehicles_DB.stored = 'stored'
             Player_Vehicles_DB.garage = 'garage'
         end
 	end

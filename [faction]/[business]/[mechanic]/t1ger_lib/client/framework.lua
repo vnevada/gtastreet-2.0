@@ -132,6 +132,8 @@ Core = {
             TriggerEvent('inventory:client:SetCurrentStash', 'Stash_'..id)
         elseif Config.Inventory == 'core-inventory' then
             TriggerServerEvent('core_inventory:server:openInventory', 'stash-'..id:gsub('/',''):gsub(':',''):gsub('#',''), 'stash', nil, nil)
+        elseif Config.Inventory == 'codem-inventory' then 
+            TriggerServerEvent('codem-inventory:server:openstash', id, slots, weight, label)
         elseif Config.Inventory == 'custom' then
             -- export/event to open stash/storage inventory
         end

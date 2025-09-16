@@ -2,8 +2,6 @@ Core = {
 
     Police = {Count = 0, Players = {}},
 
-    Parts = {},
-
     Vehicles = {},
 
     RegisterCallback = function(name, cb)
@@ -32,44 +30,6 @@ Core = {
         elseif QBCore ~= nil then
             return QBCore.Shared.Items[itemName]
         end
-    end,
-    
-    CreateStash = function(id, label, slots, weight, owner)
-        if Config.Inventory == 'ox-inventory' then
-            Core.RegisterStash(id, label, slots, weight, owner)
-        elseif Config.Inventory == 'mf-inventory' then
-            exports["mf-inventory"]:createInventory(id, 'inventory', "housing", "house_storage", (weight/1.0), slots, {})
-        elseif Config.Inventory == 'custom' then 
-            -- add export/function to create a stash first time
-        end
-    end,
-
-    RegisterStash = function(id, label, slots, weight, owner)
-        if Config.Inventory == 'ox-inventory' then
-            exports['ox_inventory']:RegisterStash(id, label, slots, weight, owner)
-        elseif Config.Inventory == 'core-inventory' then
-            exports["core_inventory"]:openInventory(0, 'stash-'..id:gsub('/',''):gsub(':',''):gsub('#',''), 'stash', nil, nil, false)
-        elseif Config.Inventory == 'custom' then 
-            -- add export/function to register stash (if needed) on server startup/restarts 
-        end
-    end,
-
-    StashAddItem = function(storageId, item, amount)
-        local success, response = true, nil
-        if Config.Inventory == 'ox-inventory' then
-            success, response = exports.ox_inventory:AddItem(storageId, item, amount)
-        elseif Config.Inventory == 'qb-inventory' then
-            exports['qb-inventory']:AddItem(storageId, item, amount)
-        elseif Config.Inventory == 'mf-inventory' then
-            exports["mf-inventory"]:addInventoryItem(storageId, item, amount)
-        elseif Config.Inventory == 'qs-inventory' then
-            exports['qs-inventory']:AddItemIntoStash('Stash_'..storageId, item, amount)
-        elseif Config.Inventory == 'core-inventory' then
-            success = exports["core_inventory"]:addItem('stash-'..storageId:gsub('/',''):gsub(':',''):gsub('#',''), item, tonumber(amount), {}, 'stash')
-        elseif Config.Inventory == 'custom' then 
-            -- add export/function to add item to stash
-        end
-        return success, response
     end,
     
     Notification = function(src, data)
@@ -154,22 +114,6 @@ Core = {
         end
     end,
 
-    DeleteJob = function(name)
-        if Config.Debug then
-            print("DeleteJob() skipped - don\'t worry about this print.")
-        end
-        --[[
-        if ESX ~= nil then
-            if ESX.DoesJobExist(name, 0) then
-                ESX.DeleteJob(name)
-            end
-        elseif QBCore ~= nil then
-            if QBCore.Shared.Jobs[name] then
-                QBCore.Shared.Jobs[name] = nil
-            end
-        end          ]]
-    end,
-
     GetJobs = function()
         local jobs = {}
         if ESX ~= nil then
@@ -177,105 +121,6 @@ Core = {
         end
         local jobs = ESX ~= nil and ESX.Jobs or QBCore ~= nil and QBCore.Shared.Jobs
         return jobs
-    end,
-
-    GetSharedAccount = function(society)
-        if Config.SocietyAccount == 'esx_addonaccount' then
-            return exports['esx_addonaccount']:GetSharedAccount(society)
-        elseif Config.SocietyAccount == 'qb-banking' then
-            return exports['qb-banking']:GetAccount(society)
-        elseif Config.SocietyAccount == 'qb-management' then
-            return exports['qb-management']:GetAccount(society)
-        elseif Config.SocietyAccount == 'custom' then
-            -- insert export to get account data, just like I did above.
-        end
-    end,
-
-    CreateSharedAccount = function(society, startBalance)
-        local account = Core.GetSharedAccount(society.name)
-        if not account or account == nil then -- create shared account:
-            if Config.SocietyAccount == 'esx_addonaccount' then
-                return exports['esx_addonaccount']:AddSharedAccount(society, startBalance)
-            elseif Config.SocietyAccount == 'qb-banking' then
-                exports['qb-banking']:CreateJobAccount(society.name, startBalance)
-            elseif Config.SocietyAccount == 'qb-management' then
-                exports['qb-management']:CreateManagementAccount(society.name, startBalance)
-            elseif Config.SocietyAccount == 'custom' then
-                -- insert export to get account data, just like I did above.
-            end
-            account = Core.GetSharedAccount(society.name)
-        end
-        return account
-    end,
-
-    GetSharedAccountBalance = function(society)
-        local account = Core.GetSharedAccount(society)
-        if account ~= nil then 
-            if Config.SocietyAccount == 'esx_addonaccount' then
-                return account.money or 0
-            elseif Config.SocietyAccount == 'qb-banking' then
-                return account.account_balance or 0
-            elseif Config.SocietyAccount == 'qb-management' then
-                return account or 0
-            elseif Config.SocietyAccount == 'custom' then
-                -- insert export to return account balance
-            end
-        end
-        return 0
-    end,
-
-    AddSharedAccountMoney = function(society, m)
-        if Config.SocietyAccount == 'esx_addonaccount' then
-            TriggerEvent('esx_addonaccount:getSharedAccount', society, function(account)
-                if account ~= nil then 
-                    account.addMoney(m)
-                end
-            end)
-        elseif Config.SocietyAccount == 'qb-banking' or Config.SocietyAccount == 'qb-management' then
-            exports[tostring(Config.SocietyAccount)]:AddMoney(society, m)
-        elseif Config.SocietyAccount == 'custom' then
-            -- insert export to return account balance
-        end
-    end,
-
-    RemoveSharedAccountMoney = function(society, m)
-        if Config.SocietyAccount == 'esx_addonaccount' then
-            TriggerEvent('esx_addonaccount:getSharedAccount', society, function(account)
-                if account ~= nil then 
-                    account.removeMoney(m)
-                end
-            end)
-        elseif Config.SocietyAccount == 'qb-banking' or Config.SocietyAccount == 'qb-management' then
-            exports[tostring(Config.SocietyAccount)]:RemoveMoney(society, m)
-        elseif Config.SocietyAccount == 'custom' then
-            -- insert export to return account balance
-        end
-    end,
-
-    SetSharedAccountMoney = function(society, m)
-        if Config.SocietyAccount == 'esx_addonaccount' then
-            TriggerEvent('esx_addonaccount:getSharedAccount', society, function(account)
-                if account ~= nil then
-                    account.setMoney(m)
-                end
-            end)
-        elseif Config.SocietyAccount == 'qb-banking' or Config.SocietyAccount == 'qb-management' then
-            local balance = Core.GetSharedAccountBalance(society)
-            Core.RemoveSharedAccountMoney(society, balance)
-            Wait(100)
-            Core.AddSharedAccountMoney(society, m)
-        elseif Config.SocietyAccount == 'custom' then
-            -- insert export to return account balance
-        end
-    end,
-
-    CreateSharedInventory = function(society)
-        if ESX ~= nil then
-            if GetResourceState('ox_inventory') == 'missing' then
-                exports['esx_addoninventory']:AddSharedInventory(society)
-            end
-        elseif QBCore ~= nil then
-        end
     end,
 
     GetPlayerVehicles = function()
@@ -456,6 +301,9 @@ Core.Player = {
         elseif QBCore ~= nil then
             if Config.Inventory == 'ox-inventory' then
                 exports.ox_inventory:AddItem(src, item, amount, metadata or {})
+            elseif Config.Inventory == 'qb-inventory' then 
+                exports['qb-inventory']:AddItem(src, item, amount, false, metadata or false)
+                TriggerClientEvent('qb-inventory:client:ItemBox', src, QBCore.Shared.Items[tostring(item)], 'add')
             else
                 xPlayer.Functions.AddItem(item, amount)
                 TriggerClientEvent('inventory:client:ItemBox', src, QBCore.Shared.Items[tostring(item)], "add")
@@ -471,6 +319,9 @@ Core.Player = {
         elseif QBCore ~= nil then
             if Config.Inventory == 'ox-inventory' then
                 exports.ox_inventory:RemoveItem(src, item, amount, metadata or {})
+            elseif Config.Inventory == 'qb-inventory' then
+                exports['qb-inventory']:RemoveItem(src, item, amount, false)
+                TriggerClientEvent('qb-inventory:client:ItemBox', src, QBCore.Shared.Items[tostring(item)], 'remove')
             else
                 xPlayer.Functions.RemoveItem(item, amount)
                 TriggerClientEvent('inventory:client:ItemBox', src, QBCore.Shared.Items[tostring(item)], "remove")
@@ -613,16 +464,17 @@ Core.Player = {
     end,
 
     SetPlayerJob = function(src, job, grade)
-        local xPlayer = ESX.GetPlayerFromId(src) -- Core.Player.GetFromId(tonumber(src))
+        local xPlayer = Core.Player.GetFromId(tonumber(src))
         if ESX ~= nil then
             if ESX.DoesJobExist(job, grade) then
                 xPlayer.setJob(job, grade)
             else
-                error('[SetPlayerJob] invalid job and/or grade')
+                print('[PARSED PARAMETERS] Job: ', job, ' | Grade: ', grade)
+                error('Failed to set player job.')
             end
         elseif QBCore ~= nil then
             if not QBCore.Shared.Jobs[job] or QBCore.Shared.Jobs[job] == nil then
-                error('SetPlayerJob invalid job and/or grade')
+                error('SetPlayerJob Failed | Job: ', job, ' | Grade: ', grade)
             else
                 xPlayer.Functions.SetJob(job, grade)
             end
@@ -705,7 +557,6 @@ Core.Player = {
                     end
     
                     if Config.Garage == 'qs-advancedgarages' then
-                        vehicles[i].stored = results[i].stored
                         vehicles[i].garage = results[i].garage 
                     end
 
@@ -729,16 +580,17 @@ Core.Player = {
         local xPlayer = Core.Player.GetFromId(src)
 
         local db_ = Player_Vehicles_DB
+        local state = stored == false and 0 or stored == true and 1
         local SQL = 'UPDATE '..db_.table..' SET `'..db_.stored..'` = @stored, `'..db_.props..'` = @props, `'..db_.garage..'` = @garage WHERE `plate` = @plate AND `'..db_.owner..'` = @identifier'
 
-        if stored == false then
+        if stored == false or stored == 0 then
             garage = nil
         end
 
         MySQL.Async.execute(SQL, {
             ['@identifier'] = Core.Player.GetIdentifier(src),
             ['@plate'] = props.plate,
-            ['@stored'] = stored,
+            ['@stored'] = state,
             ['@garage'] = garage,
             ['@props'] = json.encode(props)
         })
@@ -951,7 +803,6 @@ AddEventHandler('onResourceStart', function(resourceName)
         end
     end
     Core.Vehicles = CreateCoreVehicles()
-    --EnsureVehicleMetadata()
 end)
 
 Core.VehicleMeta = {
@@ -982,7 +833,7 @@ Core.VehicleMeta = {
         end
         for k,v in pairs(Core.VehicleMeta.Props) do
             if metadata[k] == nil then
-                if Lib.Type(v) == 'table' then
+                if type(v) == 'table' then
                     metadata[k] = {}
                     for partName, partData in pairs(v) do
                         local value = partData.health or partData.mileage
@@ -996,20 +847,20 @@ Core.VehicleMeta = {
         return metadata
     end,
 
-    ValidateProps = function(type, data, plate)
-        if Core.VehicleMeta.Props[type] == nil then
+    ValidateProps = function(id, data, plate)
+        if Core.VehicleMeta.Props[id] == nil then
             return nil
-            --error("prop ["..type.."] not defined in t1ger_lib/config.lua (from plate: "..plate..")")
+            --error("prop ["..id.."] not defined in t1ger_lib/config.lua (from plate: "..plate..")")
         else
-            if Lib.Type(data) == 'table' then
-                for k,v in pairs(Core.VehicleMeta.Props[type]) do
+            if type(data) == 'table' then
+                for k,v in pairs(Core.VehicleMeta.Props[id]) do
                     if data[k] == nil then
                         data[k] = v.health or v.mileage
                     end
                 end
             else
                 if data == nil then
-                    data = Core.VehicleMeta.Props[type]
+                    data = Core.VehicleMeta.Props[id]
                 end
             end
             return data
@@ -1223,10 +1074,3 @@ function CreateVehicleMeta(plate, src)
         TriggerClientEvent('t1ger_lib:vehiclemeta:create', src, plate, metadata)
     end 
 end
-
-RegisterServerEvent('t1ger_lib:server:openInventory')
-AddEventHandler('t1ger_lib:server:openInventory', function(id, label, slots, weight, owner)
-    local inventoryName = id
-    local data = { label = label, maxweight = weight, slots = slots }
-    exports['qb-inventory']:OpenInventory(source, inventoryName, data)
-end)
