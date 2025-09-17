@@ -49,7 +49,7 @@ return {
         items = {
             ["t1ger_repairkit"] = {price = 1500, icon = "https://i.postimg.cc/Tw7BV7tG/t1ger-repairkit.png"},
             ["t1ger_repairkit_adv"] = {price = 3000, icon = "https://i.postimg.cc/9Xkvzk4Y/t1ger-repairkit-adv.png"},
-            ["t1ger_carjack"] = {price = 2500, icon = "https://i.postimg.cc/W4jRTJDR/t1ger-carjack.png"},
+            ["t1ger_carjack"] = {price = 2000, icon = "https://i.postimg.cc/W4jRTJDR/t1ger-carjack.png"},
             ["t1ger_patchkit"] = {price = 2000, icon = "https://i.postimg.cc/NFKSp6nX/t1ger-patchkit.png"},
             ["t1ger_fuelcan"] = {price = 300, icon = "https://i.postimg.cc/528chm2q/t1ger-fuelcan.png"},
             ["t1ger_jumpstarter"] = {price = 400, icon = "https://i.postimg.cc/QtxRWGk0/t1ger-jumpstarter.png"},

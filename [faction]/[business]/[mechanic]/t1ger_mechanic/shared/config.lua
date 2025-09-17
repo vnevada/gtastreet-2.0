@@ -56,25 +56,25 @@ Config.RandomVehicleDefaults = {
 
 --- Mileage settings
 Config.Mileage = {-- 1:1 Real-World Mileage Tracking! There could be a maximum of 5% difference.
-	Metric = true, -- true is kilometers and false is miles
-	Unit = 'KM', -- or 'KM' or 'Mi' or whatever
+	Metric = false, -- true is kilometers and false is miles
+	Unit = 'Mi', -- or 'KM' or 'Mi' or whatever
 	Command = {enable = true, name = "mileage"}, -- enable command to view vehicle mileage?
 }
 
---- Associated wear on core parts for service parts that are overdue 
+--- Associated wear on core parts for service parts that are overdue - Độ hao mòn lang sang core parts khi các bộ phận dịch vụ quá hạn
 Config.AssociatedWear = { -- This simulates real-world mechanical wear caused by neglected maintenance on service parts.
     Enabled = true,       -- Enable or disable associated core part degradation
-    Rate = 0.5            -- % of health lost per second (1000 ms) for each affected core part
+    Rate = 0.05            -- % of health lost per second (1000 ms) for each affected core part
 }
 
---- Malfunction Effects Settings
+--- Malfunction Effects Settings - 
 Config.MalfunctionEffects = {
 	Enabled = true, -- Enable or disable malfunction effects caused by degraded core parts.
-	Interval = 10, -- Delay between each malfunction effect in thread ticks (1 tick = 1 second). For example, 30 means one malfunction effect every 30 seconds (if any degraded core parts exist).
+	Interval = 30, -- Delay between each malfunction effect in thread ticks (1 tick = 1 second). For example, 30 means one malfunction effect every 30 seconds (if any degraded core parts exist).
 	Notify = true, -- notify with part label and condition when malfunction effects plays?
 }
 
---- Multiplier for service intervals by vehicle class. Lower = more frequent maintenance, higher = less frequent.
+--- Multiplier for service intervals by vehicle class. Lower = more frequent maintenance, higher = less frequent. - Bảo dưỡng xe theo classs
 --- Applied to Config.ServiceParts[<partName>].interval based on the vehicle's class.
 Config.ServiceIntervalMultipliers = {
     [0]  = 1.4,  -- Compacts: lightweight, low-stress vehicles
@@ -83,15 +83,15 @@ Config.ServiceIntervalMultipliers = {
     [3]  = 1.1,  -- Coupes: generally better maintained, moderate wear
     [4]  = 0.8,  -- Muscle: powerful engines, driven hard = faster wear
     [5]  = 0.7,  -- Sports Classics: older tech, higher maintenance needs
-    [6]  = 0.85, -- Sports: performance use, more wear than average
-    [7]  = 0.75, -- Super: high-performance, demanding servicing
+    [6]  = 0.8, -- Sports: performance use, more wear than average
+    [7]  = 0.7, -- Super: high-performance, demanding servicing
     [8]  = 1.3,  -- Motorcycles: light use but exposed components
     [9]  = 0.6,  -- Off-road: harsh terrain = rapid degradation
     [10] = 0.5,  -- Industrial: heavy loads, constant strain
     [11] = 0.6,  -- Utility: work vehicles, rugged use
     [12] = 0.9,  -- Vans: often used commercially, moderate wear
     [17] = 0.6,  -- Service: fleet use, high uptime
-    [18] = 0.5,  -- Emergency: aggressive use, high stress
+    [18] = 0.6,  -- Emergency: aggressive use, high stress
     [19] = 0.4,  -- Military: off-road, rugged, heavy-duty
     [20] = 0.5,  -- Commercial: delivery/freight, long hours
     [22] = 0.3   -- Open Wheel: race use, extreme servicing needs
@@ -127,11 +127,11 @@ Config.PartConditions = {
 --- Vehicle Collision Settings
 Config.VehicleCollision = {
     Enable = true,       	-- Enable or disable collision-based part degradation
-    MinImpactSpeed = 40, 	-- Minimum vehicle speed (in KMH or MPH based on Config.Mileage) required for collision to cause degradation
+    MinImpactSpeed = 60, 	-- Minimum vehicle speed (in KMH or MPH based on Config.Mileage) required for collision to cause degradation
     CooldownTime = 5000,	-- Cooldown (in milliseconds) between consecutive degradable collisions to avoid rapid triggering
-    PartCount = 2,          -- How many core parts to degrade per collision
-    MinPercent = 5,         -- Minimum % degradation per part
-    MaxPercent = 15         -- Maximum % degradation per part
+    PartCount = 1,          -- How many core parts to degrade per collision
+    MinPercent = 4,         -- Minimum % degradation per part
+    MaxPercent = 12         -- Maximum % degradation per part
 }
 
 --- Define Electric Vehicles
@@ -161,7 +161,7 @@ Config.AdminRepair = {
 	Enable = true, -- set to false to disable this command
 	Command = "fix", -- command name to quick fix a vehicle
 	Parts = true, -- repair core_parts and service_parts?
-	Refuel = true -- set to fuel to 100.0?
+	Refuel = false -- set to fuel to 100.0?
 }
 
 --- Repair Kits
@@ -263,7 +263,7 @@ Config.BodyRepair = {
 	AllowEveryoneForWheelRepair = false, -- allow everyone to use wheel to fix damaged wheels?
 	AllowEveryoneToRepair = false, -- allows everyone to use body part items to fix body. Overrides AllowEveryoneForWheelRepair
 
-	FixEngineHealth = true, -- sets engine health to 1000.0 once body repair is completed?
+	FixEngineHealth = false, -- sets engine health to 1000.0 once body repair is completed?
 
 	Inspect = { -- Inspect vehicle to get damage report and trigger workflow UI
 		diagnosticTool = true, -- allow inspection by using diagnostic tool when not inside or at engine?
