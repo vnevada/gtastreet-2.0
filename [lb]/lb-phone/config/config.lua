@@ -455,8 +455,8 @@ Config.CityName = "Los Santos" -- The name that's being used in the weather app 
 Config.RealTime = false -- if true, the time will use real life time depending on where the user lives, if false, the time will be the ingame time.
 Config.CustomTime = false -- NOTE: disable Config.RealTime if using this. you can set this to a function that returns custom time, as a table: { hour = 0-24, minute = 0-60 }
 
-Config.EmailDomain = "gtastreet.com"
-Config.AutoCreateEmail = false -- should the phone automatically create an email for the player when they set up the phone?
+Config.EmailDomain = "ls.com"
+Config.AutoCreateEmail = true -- should the phone automatically create an email for the player when they set up the phone?
 Config.DeleteMail = true -- allow players to delete mails in the mail app?
 Config.ConvertMailToMarkdown = false -- convert mails from html to markdown?
 
@@ -467,10 +467,10 @@ Config.EndLiveClose = false -- should InstaPic live end when you close the phone
 
 Config.AllowExternal = { -- allow people to upload external images? (note: this means they can upload nsfw / gore etc)
 	Gallery = false, -- allow importing external links to the gallery?
-	Birdy = false, -- set to true to enable external images on that specific app, set to false to disable it.
-	InstaPic = false,
+	Birdy = true, -- set to true to enable external images on that specific app, set to false to disable it.
+	InstaPic = true,
 	Spark = false,
-	Trendy = false,
+	Trendy = true,
 	Pages = false,
 	MarketPlace = false,
 	Mail = false,
@@ -480,9 +480,9 @@ Config.AllowExternal = { -- allow people to upload external images? (note: this 
 
 -- Blacklisted domains for external images. You will not be able to upload from these domains.
 Config.ExternalBlacklistedDomains = {
-	"imgur.com",
-	"discord.com",
-	"discordapp.com",
+	-- "imgur.com",
+	-- "discord.com",
+	-- "discordapp.com",
 }
 
 -- Whitelisted domains for external images. If this is not empty/nil/false, you will only be able to upload images from these domains.
@@ -493,9 +493,11 @@ Config.ExternalWhitelistedDomains = {
 -- Set to false/empty to disable
 Config.UploadWhitelistedDomains =
 	{ -- domains that are allowed to upload images to the phone (prevent using devtools to upload images)
-		"fivemanage.com",
-		"fmfile.com",
-		"cfx.re", -- lb-upload
+		-- "fivemanage.com",
+		-- "fmfile.com",
+		-- "cfx.re", -- lb-upload
+	"discord.com",
+	"discordapp.com",
 	}
 
 Config.WordBlacklist = {}
