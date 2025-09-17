@@ -1,5 +1,3 @@
--- Configure this According to your needs --
-
 WEATHER_TYPES = {
     { hash = -1750463879, name = "CLEAR"},
     { hash = 916995460, name = "CLOUDS"},
@@ -27,8 +25,8 @@ end)
 
 -- Actions From AI --
 function vehicleDoor(action)
-    local playerPed = PlayerPedId()
-    local vehicle = GetVehiclePedIsIn(playerPed)
+    local playerPed = cache.ped
+    local vehicle = cache.vehicle
     if action == 'all' then
         for door = 0, 7 do
             if not IsVehicleDoorDamaged(vehicle, door) then
@@ -56,64 +54,65 @@ function vehicleDoor(action)
     end
 end
 
-
-
-if CodeStudio.Main.UseWithCommand.Enable then
-    RegisterCommand(CodeStudio.Main.UseWithCommand.Options.Command, function()
-        TriggerEvent('cs:carPlay:openUI')
-    end)
-    if CodeStudio.Main.UseWithCommand.Options.OpenWithKeybind then
-        RegisterKeyMapping(CodeStudio.Main.UseWithCommand.Options.Command, 'Open Car Play' , 'keyboard', CodeStudio.Main.UseWithCommand.Options.Keybind)
-    end
+if CodeStudio.Main.UseWithKey.Enable then
+    local keybind = lib.addKeybind({
+        name = 'carplay',
+        description = 'press '..CodeStudio.Main.UseWithKey.Keybind..' to open car play',
+        defaultKey = CodeStudio.Main.UseWithKey.Keybind,
+        onPressed = function()
+            TriggerEvent('cs:carplay:openUI')
+        end,
+    })
 end
-
 
 function InstallRadio(plate, install)
-    -- Add a progress bar or mini-game if you want --
-    TriggerServerEvent('cs:carplay:addInstall', plate, install)
+    progText = 'Installing'
+    if not install then
+        progText = 'Uninstalling'
+    end
+    ExecuteCommand('e mechanic')
 
-    -- Optional ox_lib progressbar method --
+    LocalPlayer.state:set("inv_busy", true, true)
+    LocalPlayer.state.invBusy = true
+    local qsInventoryEnabled = (GetResourceState('qs-inventory') == 'started')
+    if qsInventoryEnabled then
+        exports['qs-inventory']:setInventoryDisabled(true)
+    end
 
-    -- progText = 'Installing'
-    -- if not install then
-    --     progText = 'Uninstalling'
-    -- end
-    -- ExecuteCommand('e mechanic4')
-    -- if lib.progressBar({
-    --     duration = 5000,
-    --     label = progText..' Car Play System',
-    --     useWhileDead = false,
-    --     canCancel = true,
-    --     disable = {
-    --         move = true,
-    --         combat = true
-    --     },
-    -- }) then
-    --     LocalPlayer.state.invBusy = false
-    --     ExecuteCommand('e c')
-    --     TriggerServerEvent('cs:carplay:addInstall', plate, install)
-    -- else
-    --     LocalPlayer.state.invBusy = false
-    --     ExecuteCommand('e c')
-    -- end
+    local success = lib.progressBar({
+        duration = 5000,
+        label = progText..' Car Play System',
+        useWhileDead = false,
+        canCancel = true,
+        disable = { move = true, combat = true, car = true }
+    })
+
+    isDoing = false
+    ClearPedTasks(cache.ped)
+    LocalPlayer.state:set("inv_busy", false, true)
+    LocalPlayer.state.invBusy = false
+    if qsInventoryEnabled then
+        exports['qs-inventory']:setInventoryDisabled(false)
+    end
+
+    if success then
+        TriggerServerEvent('cs:carplay:addInstall', plate, install)
+        if install then
+            Notification('Radio Added to Vehicle')
+        else
+            Notification('Radio Removed from Vehicle')
+        end
+    else
+        Notification('Cancelled')
+    end
 end
-
 
 function Notification(msg)
     lib.notify({
         title = 'Car Play',
         description = msg
     })
-
-    -- Examples --
-
-    -- [CodeStudio HUD Notification] --
-    -- exports['cs_hud']:Alert('Car Play', msg)
-
-    --TriggerEvent('QBCore:Notify', msg)
-    --TriggerEvent('esx:showNotification', msg)
 end
-
 
 function DisableControls()  -- Disable Certain Key when player is using car play
     DisableControlAction(0, 24, true) -- Attack
@@ -153,3 +152,8 @@ function DisableControls()  -- Disable Certain Key when player is using car play
 
     SetVehicleRadioEnabled(cache.vehicle, false)
 end
+
+RegisterCommand('resetcarplay_ui', function()
+    SendNUIMessage({action = "resetUI"})
+    Notification('CarPlay UI Reset')
+end, false)

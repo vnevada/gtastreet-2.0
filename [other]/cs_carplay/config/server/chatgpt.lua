@@ -1,14 +1,7 @@
----NOT COMPULSORY ONLY IF YOU WANT TO ADD CHAT GPT (Open AI) COMPATIBILITY---
+-- NOT COMPULSORY, ONLY EDIT IF YOU WANT TO ENABLE AI Chat (Google Gemini) --
 
-CodeStudio.GPT_Settings = {  --ONLY EDIT THIS IF REQUIRED
-    EnableChatGPT = false,
-    apiKey = "PUT_API_KEY",
-    model = "gpt-3.5-turbo",
-    temperature = 0.5,
-    top_p = 1,
-    n = 1,
-    stream = false,
-    max_tokens = 200,
-    presence_penalty = 0,
-    frequency_penalty = 0,
+CodeStudio.GPT_Settings = { 
+    EnableAIChat = false, -- Enable AI chat (Google Gemini)
+    apiKey = "YOUR_GOOGLE_GEMINI_API_KEY", -- Replace with your Google Gemini API Key (Free)
+    model = "gemini-2.0-flash", -- AI model (Use "gemini-1.5-pro" for more advanced responses)
 }
