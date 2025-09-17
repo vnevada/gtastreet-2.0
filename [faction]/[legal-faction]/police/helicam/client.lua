@@ -2,28 +2,25 @@
 -- Modified by rjross2013 (2017-06-23)
 -- Further modified by Loque (2017-08-15) with credits to the following for tips gleaned from their scripts: Guadmaz's Simple Police Searchlight, devilkkw's Speed Camera, nynjardin's Simple Outlaw Alert and IllidanS4's FiveM Entity Iterators.
 
----=========================
---- Config				====
----=========================
-local fov_max = 80.0
-local fov_min = 5.0 -- max zoom level (smaller fov is more zoom)
-local zoomspeed = 6.0 -- camera zoom speed
-local speed_lr = 8.0 -- speed by which the camera pans left-right 
-local speed_ud = 8.0 -- speed by which the camera pans up-down
-local toggle_helicam = 26 -- control id of the button by which to toggle the helicam mode. Default: INPUT_CONTEXT (E)
-local toggle_vision = 25 -- control id to toggle vision mode. Default: INPUT_AIM (Right mouse btn)
-local toggle_rappel = 154 -- control id to rappel out of the heli. Default: INPUT_DUCK (X)
-local toggle_spotlight = 183 -- control id to toggle the various spotlight states Default: INPUT_PhoneCameraGrid (G)
-local toggle_lock_on = 22 -- control id to lock onto a vehicle with the camera or unlock from vehicle (with or without camera). Default is INPUT_SPRINT (spacebar)
-local toggle_display = 44 -- control id to toggle vehicle info display. Default: INPUT_COVER (Q)
-local lightup_key = 246 -- control id to increase spotlight brightness. Default: INPUT_MP_TEXT_CHAT_TEAM (Y)
-local lightdown_key = 173 -- control id to decrease spotlight brightness. Default: INPUT_CELLPHONE_DOWN  (ARROW-DOWN)
-local radiusup_key = 137 -- control id to increase manual spotlight radius. Default: INPUT_VEH_PUSHBIKE_SPRINT (CAPSLOCK)
-local radiusdown_key = 21 -- control id to decrease spotlight radius. Default: INPUT_SPRINT (LEFT-SHIFT)
-local maxtargetdistance = 700 -- max distance at which target lock is maintained
-local brightness = 1.0 -- default spotlight brightness
-local spotradius = 10.0 -- default manual spotlight radius
-local speed_measure = "MPH" -- default unit to measure vehicle speed but can be changed to "MPH". Use either exact string, "Km/h" or "MPH", or else functions break.
+local fov_max        = PoliceCfg.HeliCam.FOVMax
+local fov_min        = PoliceCfg.HeliCam.FOVMin
+local zoomspeed      = PoliceCfg.HeliCam.ZoomSpeed
+local speed_lr       = PoliceCfg.HeliCam.SpeedLR
+local speed_ud       = PoliceCfg.HeliCam.SpeedUD
+local toggle_helicam = PoliceCfg.HeliCam.ToggleHeliCam
+local toggle_vision  = PoliceCfg.HeliCam.ToggleVision
+local toggle_rappel  = PoliceCfg.HeliCam.ToggleRappel
+local toggle_spotlight = PoliceCfg.HeliCam.ToggleSpotlight
+local toggle_lock_on   = PoliceCfg.HeliCam.ToggleLockOn
+local toggle_display   = PoliceCfg.HeliCam.ToggleDisplay
+local lightup_key      = PoliceCfg.HeliCam.LightUpKey
+local lightdown_key    = PoliceCfg.HeliCam.LightDownKey
+local radiusup_key     = PoliceCfg.HeliCam.RadiusUpKey
+local radiusdown_key   = PoliceCfg.HeliCam.RadiusDownKey
+local maxtargetdistance = PoliceCfg.HeliCam.MaxTargetDist
+local brightness        = PoliceCfg.HeliCam.Brightness
+local spotradius        = PoliceCfg.HeliCam.SpotRadius
+local speed_measure     = PoliceCfg.HeliCam.SpeedMeasure
 
 heli = {
 "polmav",
@@ -31,17 +28,18 @@ heli = {
 }
 
 -- Script starts here
+local pause_Tspotlight = false
 local target_vehicle = nil
 local manual_spotlight = false
-local tracking spotlight = false
+local tracking_spotlight = false
 local vehicle_display = 0 -- 0 is default full vehicle info display with speed/model/plate, 1 is model/plate, 2 turns off display
-local helicam = false
+local IsInHeliCam = false
 local fov = (fov_max+fov_min)*0.5
 local vision_state = 0 -- 0 is normal, 1 is nightmode, 2 is thermal vision
 
 Citizen.CreateThread(function() -- Register ped decorators used to pass some variables from heli pilot to other players (variable settings: 1=false, 2=true)
 	while true do
-	Citizen.Wait(10)
+	Citizen.Wait(50)
 		if NetworkIsSessionStarted() then
 			DecorRegister("SpotvectorX", 3) -- For direction of manual spotlight
 			DecorRegister("SpotvectorY", 3)
@@ -64,7 +62,7 @@ Citizen.CreateThread(function()
 				if IsHeliHighEnough(heli) then
 					if IsControlJustPressed(0, toggle_helicam) then -- Toggle Helicam
 						PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
-						helicam = true
+						IsInHeliCam = true
 					end
 					
 					if IsControlJustPressed(0, toggle_rappel) then -- Initiate rappel
@@ -80,7 +78,7 @@ Citizen.CreateThread(function()
 					end
 				end
 				
-				if IsControlJustPressed(0, toggle_spotlight) and GetPedInVehicleSeat(heli, -1) == lPed and not helicam then -- Toggle forward and tracking spotlight states
+				if IsControlJustPressed(0, toggle_spotlight) and GetPedInVehicleSeat(heli, -1) == lPed and not IsInHeliCam then -- Toggle forward and tracking spotlight states
 					if target_vehicle then
 						if tracking_spotlight then
 							if not pause_Tspotlight then
@@ -140,7 +138,7 @@ Citizen.CreateThread(function()
 
 			end
 			
-			if helicam then
+			if IsInHeliCam then
 				SetTimecycleModifier("heliGunCam")
 				SetTimecycleModifierStrength(0.3)
 				local scaleform = RequestScaleformMovie("HELI_CAM")
@@ -157,11 +155,14 @@ Citizen.CreateThread(function()
 				PushScaleformMovieFunction(scaleform, "SET_CAM_LOGO")
 				PushScaleformMovieFunctionParameterInt(0) -- 0 for nothing, 1 for LSPD logo
 				PopScaleformMovieFunctionVoid()
+				
+				
+
 				local locked_on_vehicle = nil
-				while helicam and not IsEntityDead(lPed) and (GetVehiclePedIsIn(lPed) == heli) and IsHeliHighEnough(heli) do
+				while IsInHeliCam and not IsEntityDead(lPed) and (GetVehiclePedIsIn(lPed) == heli) and IsHeliHighEnough(heli) do
 					if IsControlJustPressed(0, toggle_helicam) then -- Toggle Helicam
 						PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
-						if manual_spotlight and target_vehicle then -- If exiting helicam while manual spotlight is locked on a target, transition to non-helicam auto tracking spotlight
+						if manual_spotlight and target_vehicle then -- If exiting IsInHeliCam while manual spotlight is locked on a target, transition to non-IsInHeliCam auto tracking spotlight
 							TriggerServerEvent("heli:manual.spotlight.toggle")
 							local target_netID = VehToNet(target_vehicle)
 							local target_plate = GetVehicleNumberPlateText(target_vehicle)
@@ -172,7 +173,7 @@ Citizen.CreateThread(function()
 							PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
 						end
 						manual_spotlight = false
-						helicam = false
+						IsInHeliCam = false
 					end
 
 					if IsControlJustPressed(0, toggle_vision) then
@@ -180,7 +181,7 @@ Citizen.CreateThread(function()
 						ChangeVision()
 					end
 
-					if IsControlJustPressed(0, toggle_spotlight) then -- Spotlight_toggles within helicam
+					if IsControlJustPressed(0, toggle_spotlight) then -- Spotlight_toggles within IsInHeliCam
 						if tracking_spotlight then -- If tracking spotlight active, pause it & toggle manual spotlight
 							pause_Tspotlight = true
 							TriggerServerEvent("heli:pause.tracking.spotlight", pause_Tspotlight)
@@ -218,23 +219,10 @@ Citizen.CreateThread(function()
 						end
 					end
 
-					if IsControlJustPressed(0, lightup_key) then
-						TriggerServerEvent("heli:light.up")
-					end
+					HandleSpotLight()
 
-					if IsControlJustPressed(0, lightdown_key) then
-						TriggerServerEvent("heli:light.down")
-					end
 
-					if IsControlJustPressed(0, radiusup_key) then
-						TriggerServerEvent("heli:radius.up")
-					end
-
-					if IsControlJustPressed(0, radiusdown_key) then
-						TriggerServerEvent("heli:radius.down")
-					end
-
-					if IsControlJustPressed(0, toggle_display) then 
+					if IsControlJustPressed(0, toggle_display) then
 						ChangeDisplay()
 					end
 
@@ -257,7 +245,7 @@ Citizen.CreateThread(function()
 								locked_on_vehicle = nil
 								local rot = GetCamRot(cam, 2) -- All this because I can't seem to get the camera unlocked from the entity
 								local fov = GetCamFov(cam)
-								local old cam = cam
+								local old_cam = cam
 								DestroyCam(old_cam, false)
 								cam = CreateCam("DEFAULT_SCRIPTED_FLY_CAMERA", true)
 								AttachCamToEntity(cam, heli, 0.0,0.0,-1.5, true)
@@ -315,6 +303,7 @@ Citizen.CreateThread(function()
 					end
 
 					HandleZoom(cam)
+					RenderCamStreet(cam)
 					HideHUDThisFrame()
 					PushScaleformMovieFunction(scaleform, "SET_ALT_FOV_HEADING")
 					PushScaleformMovieFunctionParameterFloat(GetEntityCoords(heli).z)
@@ -322,7 +311,7 @@ Citizen.CreateThread(function()
 					PushScaleformMovieFunctionParameterFloat(GetCamRot(cam, 2).z)
 					PopScaleformMovieFunctionVoid()
 					DrawScaleformMovieFullscreen(scaleform, 255, 255, 255, 255)
-					Citizen.Wait(1)
+					Citizen.Wait(5)
 
 					if manual_spotlight then -- Continuously update manual spotlight direction, sync client-client with decorators
 						local rotation = GetCamRot(cam, 2)
@@ -339,21 +328,31 @@ Citizen.CreateThread(function()
 					end
 
 				end
+                
 				if manual_spotlight then
-					manual_spotlight = false
-					TriggerServerEvent("heli:manual.spotlight.toggle")
+                    manual_spotlight = false
+                    TriggerServerEvent("heli:manual.spotlight.toggle")
+                end
+				if tracking_spotlight then
+					tracking_spotlight = false
+					pause_Tspotlight = false
+					TriggerServerEvent("heli:tracking.spotlight.toggle")
 				end
-				helicam = false
+				if Fspotlight_state then
+					Fspotlight_state = false
+					TriggerServerEvent("heli:forward.spotlight", false)
+				end
+				IsInHeliCam = false
 				ClearTimecycleModifier()
 				fov = (fov_max+fov_min)*0.5 -- reset to starting zoom level
-				RenderScriptCams(false, false, 0, 1, 0) -- Return to gameplay camera
+				RenderScriptCams(false, false, 0, true, false) -- Return to gameplay camera
 				SetScaleformMovieAsNoLongerNeeded(scaleform) -- Cleanly release the scaleform
 				DestroyCam(cam, false)
 				SetNightvision(false)
 				SetSeethrough(false)
 			end
 
-			if IsPlayerInPolmav() and target_vehicle and not helicam and vehicle_display ~=2 then
+			if IsPlayerInPolmav() and target_vehicle and not IsInHeliCam and vehicle_display ~=2 then
 				RenderVehicleInfo(target_vehicle)
 			end
 		end
@@ -379,8 +378,8 @@ AddEventHandler('heli:Tspotlight', function(serverID, target_netID, target_plate
 	elseif GetVehicleNumberPlateText(GetClosestVehicle(targetposx, targetposy, targetposz, 25.0, 0, 70)) == target_plate then
 		Tspotlight_target = GetClosestVehicle(targetposx, targetposy, targetposz, 25.0, 0, 70)
 		--Citizen.Trace("Heli: client target ID methods based on netID and decorator both failed! Tertiary method using target coordinates worked.")
-	else 
-		vehicle_match = FindVehicleByPlate(target_plate)
+	else
+		local vehicle_match = FindVehicleByPlate(target_plate)
 		if vehicle_match then
 			Tspotlight_target = vehicle_match
 			--Citizen.Trace("Heli: client target ID methods based on netID, decorator and coords all failed! Final method of searching vehicles by plate worked.")
@@ -442,9 +441,9 @@ AddEventHandler('heli:Mspotlight', function(serverID)
 		local heliPed = GetPlayerPed(GetPlayerFromServerId(serverID))
 		Mspotlight_toggle = true
 		while not IsEntityDead(heliPed) and (GetVehiclePedIsIn(heliPed) == heli) and Mspotlight_toggle do
-			Citizen.Wait(10) 
+			Citizen.Wait(10)
 			local helicoords = GetEntityCoords(heli)
-			spotoffset = helicoords + vector3(0.0, 0.0, -1.5)
+			local spotoffset = helicoords + vector3(0.0, 0.0, -1.5)
 			SpotvectorX = DecorGetInt(heliPed, "SpotvectorX")
 			SpotvectorY = DecorGetInt(heliPed, "SpotvectorY")
 			SpotvectorZ = DecorGetInt(heliPed, "SpotvectorZ")
@@ -496,16 +495,39 @@ AddEventHandler('heli:radius.down', function(serverID)
 	end
 end)
 
+
+function ResetVariable()
+
+end
+
+function HandleSpotLight()
+	if IsControlJustPressed(0, lightup_key) then
+		TriggerServerEvent("heli:light.up")
+	end
+
+	if IsControlJustPressed(0, lightdown_key) then
+		TriggerServerEvent("heli:light.down")
+	end
+
+	if IsControlJustPressed(0, radiusup_key) then
+		TriggerServerEvent("heli:radius.up")
+	end
+
+	if IsControlJustPressed(0, radiusdown_key) then
+		TriggerServerEvent("heli:radius.down")
+	end
+end
+
 function IsPlayerInPolmav()
 	local lPed = GetPlayerPed(-1)
 	local vehicle = GetVehiclePedIsIn(lPed)
 	--return IsVehicleModel(vehicle, polmav_hash)
-for i = 1,#heli do
-rightveh = IsVehicleModel(vehicle, heli[i])
-if rightveh then
-return IsVehicleModel(vehicle, heli[i])
- end
-end
+	for i = 1,#heli do
+		rightveh = IsVehicleModel(vehicle, heli[i])
+		if rightveh then
+			return IsVehicleModel(vehicle, heli[i])
+	end
+	end
 end
 
 function IsHeliHighEnough(heli)
@@ -593,9 +615,16 @@ function RenderVehicleInfo(vehicle)
 	if DoesEntityExist(vehicle) then
 		local direction = GetVehicleDirection(vehicle)
 		local road = GetVehicleRoadName(vehicle)
+		
 		local model = GetEntityModel(vehicle)
-		local vehname = GetLabelText(GetDisplayNameFromVehicleModel(model))
+		local displayName = GetDisplayNameFromVehicleModel(model)
+		local vehname = GetLabelText(displayName)
 		local licenseplate = GetVehicleNumberPlateText(vehicle)
+		
+		if vehname == "NULL" then
+			vehname = displayName
+		end
+
 		if speed_measure == "MPH" then
 			vehspeed = GetEntitySpeed(vehicle)*2.236936
 		else
@@ -721,4 +750,90 @@ function GetVehicleRoadName(vehicle)
 		return streetName
 	end
 end
+
+
+function RenderCamStreet(cam)
+	local coords, streetName, dist = GetCamTargetStreetName(cam)
+	if coords and streetName then
+		SetTextFont(0)
+		SetTextScale(0.35, 0.35)
+		SetTextOutline()
+		SetTextCentre(true)
+		SetTextEntry("STRING")
+
+		local text = string.format("Camera: %s\nDist: %.2f m", streetName, dist)
+		AddTextComponentString(text)
+
+		DrawText(0.50, 0.50)
+	end
+end
+
+
+
+
+function GetCamTargetStreetName(cam)
+	if not DoesCamExist(cam) then return nil, "Unknown Road", nil end
+
+	local heli = GetVehiclePedIsIn(PlayerPedId(), false)
+	local camCoords = GetCamCoord(cam)
+	camCoords = vector3(camCoords.x, camCoords.y, camCoords.z - 2.0)
+
+	local forward = RotToDir(GetCamRot(cam, 2))
+	local target = camCoords + forward * 1000.0
+
+	local start = camCoords + forward * 2.5
+	local handle = StartExpensiveSynchronousShapeTestLosProbe(
+		start.x, start.y, start.z,
+		target.x, target.y, target.z,
+		-1, heli, 4
+	)
+
+	-- DrawLine(camCoords.x, camCoords.y, camCoords.z, target.x, target.y, target.z, 255, 255, 0, 255)
+
+	local _, hit, endCoords, _, entityHit = GetShapeTestResult(handle)
+
+	if hit == 1 then
+		local groundCoords = vector3(endCoords.x, endCoords.y, endCoords.z - 1.0)
+
+		local streetHash, crossingHash = GetStreetNameAtCoord(groundCoords.x, groundCoords.y, groundCoords.z)
+		local street = GetStreetNameFromHashKey(streetHash)
+		local crossing = GetStreetNameFromHashKey(crossingHash)
+
+		if (street == nil or street == "") then
+			local success, nodeCoords, heading = GetClosestVehicleNodeWithHeading(
+				groundCoords.x, groundCoords.y, groundCoords.z, 1, 3.0, 0
+			)
+			if success then
+				local nodeStreetHash = GetStreetNameAtCoord(nodeCoords.x, nodeCoords.y, nodeCoords.z)
+				street = GetStreetNameFromHashKey(nodeStreetHash)
+				endCoords = nodeCoords
+			else
+				street = "Unknown Road"
+			end
+		end
+
+		
+		if (street == nil or street == "") then
+			street = "Unknown Road"
+		end
+
+		local pedCoords = GetEntityCoords(PlayerPedId())
+		local dist = #(pedCoords - endCoords)
+
+		return endCoords, (crossing ~= "" and (street .. " / " .. crossing) or street), dist
+	end
+
+	return nil, "Unknown Road", nil
+end
+
+
+
+function RotToDir(rot)
+	local z = math.rad(rot.z)
+	local x = math.rad(rot.x)
+	local num = math.abs(math.cos(x))
+
+	return vector3(-math.sin(z) * num, math.cos(z) * num, math.sin(x))
+end
+
 

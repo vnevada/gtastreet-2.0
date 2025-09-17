@@ -4,6 +4,12 @@ lua54       'yes'
 
 author      'v.cartier'
 
+shared_scripts {
+    '@ox_lib/init.lua',
+    '@es_extended/imports.lua',
+    'config.lua',
+}
+
 client_scripts {
     -- 'doors/config.lua',
     -- 'doors/client.lua',
@@ -32,10 +38,7 @@ server_scripts {
     '@oxmysql/lib/MySQL.lua',
 }
 
-shared_scripts {    
-    '@ox_lib/init.lua',
-    '@es_extended/imports.lua'
-}
+
 
 exports {
     'GetPlayerMegaphone'
