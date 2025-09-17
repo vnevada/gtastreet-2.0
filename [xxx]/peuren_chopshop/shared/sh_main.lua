@@ -30,7 +30,7 @@ Config.Jobs = {
 
 Config.Hacking = {
     requiredItem = 'weapon_digiscanner',--Item used to boost the signal of the key and the hack it
-    hackingTime = 5000,--Progress bar time in ms
+    hackingTime = 3000,--Progress bar time in ms
     chance = 30--Chance of breaking the signal booster device item when failed to hack the security system
 }
 
@@ -122,7 +122,7 @@ Config.Dealers = {
         Dealer = {
             name = 'Basic dealer',--Dealers name
             model = 'cs_chengsr',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
-            pos = vector3(-428.82, -1728.06, 18.78),--Dealers positions
+            pos = vector3(215.9, -1862.06, 29.90),--Dealers positions
             heading = 43.06,--Dealers heading
             animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
                 --Supported anim data format:
@@ -137,9 +137,9 @@ Config.Dealers = {
         },
 
         AvailableVehicleClasses = {
-            ['B'] = 0,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
-            ['A'] = 500,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
-            ['S'] = 1000,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['F'] = 0,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['B'] = 500,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['A'] = 1000,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
         },
 
         RequiredItems = {--Items that are required to get a new job, if you don't need this feature just set it to: RequiredItems = false
@@ -148,6 +148,76 @@ Config.Dealers = {
 
         RequiredRep = {
             ["basic"] = 0,--How much reputation level you need have with this dealer so basic dealer becomes available           
+        }
+    },
+    ['new_dealer'] = {
+        GlobalCooldown = { min = 10, sec = 0 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
+        PersonalCooldown = { min = 110, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
+
+        Dealer = {
+            name = 'Gaffer',--Dealers name
+            model = 's_m_m_gaffer_01',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
+            pos = vector3(1383.91, -2079.43, 51.00),--Dealers positions
+            heading = 42.37,--Dealers heading
+            animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
+                --Supported anim data format:
+                    -- anim = ''
+                    -- dict = ''
+                    -- scenario = ''
+                --Examples:
+                    -- anim = 'missexile3'
+                    -- dict = 'ex03_dingy_search_case_base_michael'
+                scenario = 'WORLD_HUMAN_SMOKING'
+            }
+        },
+
+        AvailableVehicleClasses = {
+            ['F'] = 0,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['B'] = 500,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['A'] = 1000,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+        },
+
+        RequiredItems = {--Items that are required to get a new job, if you don't need this feature just set it to: RequiredItems = false
+            ['weapon_digiscanner'] = 1,--[item name] = amount
+        },
+
+        RequiredRep = {
+            ["new_dealer"] = 0,--How much reputation level you need have with this dealer so basic dealer becomes available           
+        }
+    },
+     ['new_dealer2'] = {
+        GlobalCooldown = { min = 10, sec = 0 },--Dealers cooldown, if don't need this, make it to false, GlobalCooldown = false
+        PersonalCooldown = { min = 110, sec = 10 },--Your personal cooldown with the dealer, if don't need this, make it to false, GlobalCooldown = false
+
+        Dealer = {
+            name = 'Lathandy',--Dealers name
+            model = 's_m_m_lathandy_01',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
+            pos = vector3(-690.86, -1155.47, 9.81),--Dealers positions
+            heading = 306.37,--Dealers heading
+            animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
+                --Supported anim data format:
+                    -- anim = ''
+                    -- dict = ''
+                    -- scenario = ''
+                --Examples:
+                    -- anim = 'missexile3'
+                    -- dict = 'ex03_dingy_search_case_base_michael'
+                scenario = 'WORLD_HUMAN_SMOKING'
+            }
+        },
+
+        AvailableVehicleClasses = {
+            ['F'] = 0,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['B'] = 500,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+            ['A'] = 1000,--Minimum reputation level required to get this type of vehicle class, ['vehicle class name'] = min rep required
+        },
+
+        RequiredItems = {--Items that are required to get a new job, if you don't need this feature just set it to: RequiredItems = false
+            ['weapon_digiscanner'] = 1,--[item name] = amount
+        },
+
+        RequiredRep = {
+            ["new_dealer2"] = 0,--How much reputation level you need have with this dealer so basic dealer becomes available           
         }
     },
 }
@@ -293,11 +363,11 @@ Config.PawnShop = {
             PriceChangeFactor = 0.25, --Intesnity of the price fluctuations.
         },
 
-        Buy = {
-            -- {name = "item spawn name", price = item price },
-            { name = "weapon_digiscanner", price = 1000 },
-            { name = "toolbox", price = 200 },
-        },
+        -- Buy = {
+        --     -- {name = "item spawn name", price = item price },
+        --     { name = "weapon_digiscanner", price = 1000 },
+        --     { name = "toolbox", price = 200 },
+        -- },
 
         Sell = {
             -- {name = "item spawn name", min = item min price, max = item max price },
@@ -309,4 +379,76 @@ Config.PawnShop = {
             { name = "engine", min = 500, max = 1200 },
         }
     },
+        ["new_dealer"] = {--Basic dealer pawnshop
+        Currency = {--Currency that is used to pay/purchase things at the dealers pawnshop
+            account = 'dirty_money',-- Supported types: black_money, bank, cash
+            accountItem = {
+                enabled = true,--Is currency to pay/purchase an item?
+                itemName = 'dirty_money'--The currency item that is used to pay/purchase things in the pawnshop
+            }
+        },
+
+        Reputation = { --How much to lower the price for the items that they're buying or increase the price for the items that they're selling. Use false to disable
+            minRep = 3, --Minimum reputation required.
+            multiplier = 1 --How much to change the price in percentage. Final Price = actual price +- actual price * ((reputation - minimumReputation) * multiplier / 100) 
+        },
+
+        Market = {
+            SaleAge = 86400, --In seconds. How long sales affect the item prices.
+            MarketCycle = 600,--In seconds. How frequently item prices are updated.
+            PriceChangeFactor = 0.20, --Intesnity of the price fluctuations.
+        },
+
+        -- Buy = {
+        --     -- {name = "item spawn name", price = item price },
+        --     { name = "weapon_digiscanner", price = 1000 },
+        --     { name = "toolbox", price = 200 },
+        -- },
+        Sell = {
+            -- {name = "item spawn name", min = item min price, max = item max price },
+
+            { name = "boot", min = 80, max = 240 },
+            { name = "bonnet", min = 80, max = 250 },
+            { name = "door", min = 50, max = 70 },
+            { name = "wheel", min = 60, max = 90 },
+            { name = "engine", min = 500, max = 1200 },
+        }
+    },
+        ["new_dealer2"] = {--Basic dealer pawnshop
+        Currency = {--Currency that is used to pay/purchase things at the dealers pawnshop
+            account = 'dirty_money',-- Supported types: black_money, bank, cash
+            accountItem = {
+                enabled = true,--Is currency to pay/purchase an item?
+                itemName = 'dirty_money'--The currency item that is used to pay/purchase things in the pawnshop
+            }
+        },
+
+        Reputation = { --How much to lower the price for the items that they're buying or increase the price for the items that they're selling. Use false to disable
+            minRep = 3, --Minimum reputation required.
+            multiplier = 1 --How much to change the price in percentage. Final Price = actual price +- actual price * ((reputation - minimumReputation) * multiplier / 100) 
+        },
+
+        Market = {
+            SaleAge = 86400, --In seconds. How long sales affect the item prices.
+            MarketCycle = 600,--In seconds. How frequently item prices are updated.
+            PriceChangeFactor = 0.15, --Intesnity of the price fluctuations.
+        },
+
+        -- Buy = {
+        --     -- {name = "item spawn name", price = item price },
+        --     { name = "weapon_digiscanner", price = 1000 },
+        --     { name = "toolbox", price = 200 },
+        -- },
+
+        Sell = {
+            -- {name = "item spawn name", min = item min price, max = item max price },
+
+            { name = "boot", min = 80, max = 240 },
+            { name = "bonnet", min = 80, max = 250 },
+            { name = "door", min = 50, max = 70 },
+            { name = "wheel", min = 60, max = 90 },
+            { name = "engine", min = 500, max = 1200 },
+        }
+    },
+    
 }

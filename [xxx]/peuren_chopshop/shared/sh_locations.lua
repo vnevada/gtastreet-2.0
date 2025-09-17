@@ -16,6 +16,11 @@ Config.DropoffLocations = {
         pos = vector3(-556.9697, -1797.9022, 22.5923),
         radius = 8.0,
     },
+       {
+        pos = vector3(1564.26, -2166.71, 77.51),
+        radius = 8.0,
+    },
+
 }
 
 Config.RandomizeClassVehicles = true -- this will randomize all of the cars in the locations list based on their class and what is in the class list below.
@@ -115,6 +120,58 @@ Config.ClassList = {
     --['C'] = {},
     --['D'] = {},
     --['F'] = {}
+
+      ['F'] = {
+        {
+            model = 'asea',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            }, 
+        },
+        {
+            model = 'asterope',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            }, 
+        },
+        {
+            model = 'hardy',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            }, 
+        },
+        {
+            model = 'emperor',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            }, 
+        },
+        {
+            model = 'emperor2',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            }, 
+        },
+        {
+            model = 'glendale2',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            }, 
+        },
+        {
+            model = 'ingot',
+            bones = {
+                'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+                "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
+            },
+        },    
+    }
 }
 
 ---Locations of where mission vehicles will spawn
@@ -272,7 +329,7 @@ Config.Locations = {
         }
     }, 
     {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_retriever', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
@@ -287,26 +344,9 @@ Config.Locations = {
         key = { -- The zone radius of where to search for the vehicle key
             vector3(269.28, -1985.16, 20.80),
         }
-    }, 
+    },  
     {
-        class = 'B',--Vehicle class type aka rarity
-        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
-        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
-        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
-        bones = {  -- Choppable bones
-            'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
-            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
-        },
-        vehicle = {
-            pos = vector3(280.36, -1986.61, 20.01),
-            heading = 0.0
-        },
-        key = {
-            vector3(269.20, -1985.07, 20.80),
-        }
-    }, 
-    {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
@@ -323,41 +363,7 @@ Config.Locations = {
         }
     },
     {
-        class = 'B',--Vehicle class type aka rarity
-        model = 'infernus',--Vehicle spawn name or set model = 'random', to generate a random model
-        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
-        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
-        bones = { -- Choppable bones
-            'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
-            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
-        },
-        vehicle = {
-            pos = vector3(414.29, -1820.62, 27.88),
-            heading = 0.0
-        },
-        key = {
-            vector3(418.87, -1839.31, 28.06),
-        }
-    }, 
-    {
-        class = 'B',--Vehicle class type aka rarity
-        model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
-        type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
-        guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
-        bones = { -- Choppable bones
-            'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
-            "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
-        },
-        vehicle = {
-            pos = vector3(450.13, -1764.80, 28.57),
-            heading = 0.0
-        },
-        key = {
-            vector3(472.14, -1775.38, 29.07),
-        }
-    },
-    {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
@@ -374,7 +380,7 @@ Config.Locations = {
         }
     },
     {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
@@ -391,7 +397,7 @@ Config.Locations = {
         }
     },
     {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
@@ -408,7 +414,7 @@ Config.Locations = {
         }
     },
     {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
@@ -425,12 +431,12 @@ Config.Locations = {
         }
     },
     {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
         bones = { -- Choppable bones
-            'seat_dside_f', 'seat_pside_f', 'bonnet', 'boot', 'engine',
+            'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
             "wheel_lf", "wheel_rf", "wheel_lr", "wheel_rr"
         },
         vehicle = {
@@ -442,7 +448,7 @@ Config.Locations = {
         }
     },
     {
-        class = 'B',--Vehicle class type aka rarity
+        class = 'F',--Vehicle class type aka rarity
         model = 'random',--Vehicle spawn name or set model = 'random', to generate a random model
         type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
         guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
@@ -458,4 +464,201 @@ Config.Locations = {
             vector3(416.24, -1759.93, 29.71),
         }
     }, 
+        {
+    class = 'F', -- Vehicle class type aka rarity
+    model = 'random', -- Vehicle spawn name or set model = 'random', to generate a random model
+    type = 'automobile', -- Type of the vehicle automobile/heli/motorcycle/boat
+    guard = 'a_c_rottweiler', -- Guard Dogs Ped Model That Spawns After Sucessfully Hacking
+    bones = { -- Choppable bones
+        'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'bonnet', 'boot', 'engine',
+        'wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr'
+    },
+    vehicle = {
+        pos = vector3(-38.55, -1446.95, 31.49),
+        heading = 180.03
+    },
+    key = {
+        vector3(-32.05, -1432.94, 31.88)
+    }
+},
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(163.59, -1866.06, 24.06), heading = 151.55 },
+        key = { vector3(176.41, -1857.21, 24.39) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(128.66, -1880.26, 23.56), heading = 240.63 },
+        key = { vector3(113.04, -1900.54, 23.93) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(323.07, -2024.27, 20.87), heading = 315.83 },
+        key = { vector3(335.85, -2010.75, 22.31) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(6.22, -1864.03, 23.77), heading = 227.60 },
+        key = { vector3(-17.53, -1878.42, 24.21) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(243.38, -1672.91, 29.29), heading = 226.53 },
+        key = { vector3(233.46, -1661.15, 29.29) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(316.26, -1784.48, 28.16), heading = 134.14 },
+        key = { vector3(295.75, -1766.59, 28.90) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(414.17, -1928.43, 24.53), heading = 40.16 },
+        key = { vector3(443.97, -1900.44, 31.73) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(357.13, -1896.73, 24.80), heading = 226.71 },
+        key = { vector3(350.77, -1887.63, 24.98) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(167.19, -1926.64, 21.01), heading = 229.96 },
+        key = { vector3(166.82, -1914.15, 21.03) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(474.98, -1571.74, 29.12), heading = 43.85 },
+        key = { vector3(430.31, -1559.28, 32.79) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(-91.14, -1486.65, 32.69), heading = 139.10 },
+        key = { vector3(-117.67, -1484.28, 33.82) }
+    },   
+     {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(-1025.14, -1249.80, 5.92), heading = 120.57 },
+        key = { vector3(-1025.42, -1220.65, 5.78) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(-1075.77, -1047.93, 2.15), heading = 29.54 },
+        key = { vector3(-1063.70, -1059.06, 6.41) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(-1345.32, -1209.25, 4.46), heading = 85.20 },
+        key = { vector3(-1322.82, -1225.67, 7.15) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(-1159.43, -1245.70, 6.75), heading = 282.69 },
+        key = { vector3(-1172.11, -1244.60, 14.31) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(-981.80, -1478.15, 5.01), heading = 119.07 },
+        key = { vector3(-1018.63, -1496.96, 4.95) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(357.13, -1896.73, 24.80), heading = 226.71 },
+        key = { vector3(350.77, -1887.63, 24.98) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(167.19, -1926.64, 21.01), heading = 229.96 },
+        key = { vector3(166.82, -1914.15, 21.03) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(474.98, -1571.74, 29.12), heading = 43.85 },
+        key = { vector3(430.31, -1559.28, 32.79) }
+    },
+    {
+        class = 'F',
+        model = 'random',
+        type = 'automobile',
+        guard = 'a_c_rottweiler',
+        bones = { 'seat_dside_f','seat_pside_f','seat_dside_r','seat_pside_r','bonnet','boot','engine','wheel_lf','wheel_rf','wheel_lr','wheel_rr' },
+        vehicle = { pos = vector3(-91.14, -1486.65, 32.69), heading = 139.10 },
+        key = { vector3(-117.67, -1484.28, 33.82) }
+    },   
 }
