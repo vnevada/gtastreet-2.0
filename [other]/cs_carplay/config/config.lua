@@ -18,7 +18,7 @@ CodeStudio.Main = {
 		Keybind = "J", -- Default Key
 	},
 	UseWithItem = { -- This option is only for framework-specific servers
-		Enable = false, -- Enable to use the car radio with item
+		Enable = true, -- Enable to use the car radio with item
 		Item = "carplay", -- Item Name
 	},
 	Restrict_Radio = { -- Restrict Car Play. Leave empty if you want everyone to access it (Jobs/Gangs/Identifiers/Ace Perms/Discord Roles)
@@ -26,7 +26,7 @@ CodeStudio.Main = {
 		-- 'discord:968848387132772434',
 	},
 	RadioInstall = {
-		Enable = false, -- Enable this if you want mechanics to manually install radios on owned vehicles
+		Enable = true, -- Enable this if you want mechanics to manually install radios on owned vehicles
 		Options = {
 			RadioItem = "carplay", -- Alternatively, put false and you can also use the event directly from other scripts
 			RadioInstallerItem = "radioinstaller", -- This is the radio installer item required to install a radio in vehicles [*RadioItem Required]
@@ -48,11 +48,11 @@ CodeStudio.Apps = { --Enable/Disable Car Play Apps and Features
 }
 
 CodeStudio.Default_Music_Volume = 20 --Default Music Volume [0-100]
-CodeStudio.MarkedLocation_Unit = "Km" --Option = [Km/Mi]
+CodeStudio.MarkedLocation_Unit = "Mi" --Option = [Km/Mi]
 CodeStudio.OnlyDriver = false --Only Driver Can Access Car Play System
 CodeStudio.Music_Outside_Veh = true --Enable/Disable Music To Play Outside Vehicle
 CodeStudio.Outside_Music_Distance = 80.0 --The distance of music
-CodeStudio.EnableControl = true --Enable Mouse and Vehicle Control While Using Radio
+CodeStudio.EnableControl = false --Enable Mouse and Vehicle Control While Using Radio
 
 CodeStudio.AutoPilot = {
 	MaxSpeed = 200.0,
