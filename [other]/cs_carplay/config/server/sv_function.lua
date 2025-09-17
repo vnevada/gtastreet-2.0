@@ -8,75 +8,63 @@ end
 if CodeStudio.Main.UseWithItem.Enable then 
     if CodeStudio.ServerType == 'ESX' then
         ESX.RegisterUsableItem(CodeStudio.Main.UseWithItem.Item, function(source)
-            TriggerClientEvent('cs:carPlay:openUI', source)
+            TriggerClientEvent('cs:carplay:openUI', source)
         end)
     elseif CodeStudio.ServerType == 'QB' then
         QBCore.Functions.CreateUseableItem(CodeStudio.Main.UseWithItem.Item, function(source)
-            TriggerClientEvent('cs:carPlay:openUI', source)
+            TriggerClientEvent('cs:carplay:openUI', source)
         end)
     end
 end
 
-
--- This function will check for owned vehicles --
-
-function checkOwnedVehicle(plate)
-    local tableName = CodeStudio.Main.RadioInstall.Options.Vehicles_Table
-    local result = MySQL.query.await('SELECT * FROM ' .. tableName .. ' WHERE plate = ? LIMIT 1', {plate})
-    if result and #result > 0 then
-        return true
-    else
-        return false
-    end
+if CodeStudio.Main.UseWithCommand.Enable then
+    lib.addCommand(CodeStudio.Main.UseWithCommand.Command,  {
+        help = 'Open Car Play',
+    }, function(source, _)
+        TriggerClientEvent('cs:carplay:openUI', source)
+    end)
 end
 
--- Get Player Name + Identifier [For Playlist Feature]---
-
-
-function GetIdentifier(source, idtype)
-    local identifiers = GetPlayerIdentifiers(source)
-    for _, identifier in pairs(identifiers) do
-        if string.find(identifier, idtype) then
-            return identifier
-        end
-    end
-    return nil
-end
-
-function GetPlayerData(src)
+function GetPlayerData(source)
     if CodeStudio.ServerType == 'QB' then
-        local Player = QBCore.Functions.GetPlayer(src)
+        local Player = QBCore.Functions.GetPlayer(source)
+        local discord = GetIdentifier(source, 'discord')
         local pData = {
             ident = Player.PlayerData.citizenid,
-            name = Player.PlayerData.charinfo.firstname .. " " .. Player.PlayerData.charinfo.lastname
+            name = Player.PlayerData.charinfo.firstname .. " " .. Player.PlayerData.charinfo.lastname,
+            discord = discord
         }
         return pData
     elseif CodeStudio.ServerType == 'ESX' then
-        local Player = ESX.GetPlayerFromId(src)
+        local Player = ESX.GetPlayerFromId(source)
+        local discord = GetIdentifier(source, 'discord')
         local pData = {
             ident = Player.identifier,
-            name = Player.getName()
+            name = Player.getName(),
+            discord = discord
         }
         return pData
     else
         --Standlone [You can Edit this accoirdingly] --
 
-        local identifier = GetIdentifier(src, 'license')
+        local identifier = GetIdentifier(source, 'license')
+        local discord = GetIdentifier(source, 'discord')
         local pData = {
             ident = identifier,
-            name = GetPlayerName(src)
+            name = GetPlayerName(source),
+            discord = discord
         }
         return pData
     end
 end
 
-function GetPlayer_Job(src)
+function GetPlayer_Job(source)
     if CodeStudio.ServerType == 'QB' then
-        local Player = QBCore.Functions.GetPlayer(src)
+        local Player = QBCore.Functions.GetPlayer(source)
         local job = Player.PlayerData.job.name
         return job
     elseif CodeStudio.ServerType == 'ESX' then
-        local Player = ESX.GetPlayerFromId(src)
+        local Player = ESX.GetPlayerFromId(source)
         local job = Player.job.name
         return job
     else
@@ -86,114 +74,98 @@ function GetPlayer_Job(src)
 end
 
 
-function isPlayerAllowed(src, check)
-    local pJob = GetPlayer_Job(src)
-    local playerIdentifiers = GetPlayerIdentifiers(src)
-    local callbackValue = false
+-- Radio Installer --
 
-    if CodeStudio.ServerType == 'QB' then
-        local Player = QBCore.Functions.GetPlayer(src)
-        local gangName = Player.PlayerData.gang.name
-        if tableContains(check, gangName) then
-            callbackValue =  true
-        end
-    end
-
-    if tableContains(check, pJob) then
-        callbackValue =  true
-    end
-
-    for _, acePerm in ipairs(check) do
-        if IsPlayerAceAllowed(src, acePerm) then
-            callbackValue =  true
-        end
-    end
-
-    for _, identifier in ipairs(playerIdentifiers) do
-        if tableContains(check, identifier) then
-            callbackValue = true
-        end
-    end
-    return callbackValue
-end
-
-
-
--- Radio Installer Item --
-
-
--- If you are using a standalone, use events to achieve the same functionality --
-
-if CodeStudio.Main.RadioInstall.Options.RadioItem then
+if CodeStudio.Main.RadioInstall.Enable and CodeStudio.Main.RadioInstall.Options.RadioItem then
+    local installerItem = CodeStudio.Main.RadioInstall.Options.RadioInstallerItem
     if CodeStudio.ServerType == 'ESX' then
-        ESX.RegisterUsableItem(CodeStudio.Main.RadioInstall.Options.RadioInstallerItem, function(source)
-            TriggerClientEvent('cs:carPlay:installRadio', source)
+        ESX.RegisterUsableItem(installerItem, function(source)
+            TriggerClientEvent('cs:carplay:installRadio', source)
         end)
     elseif CodeStudio.ServerType == 'QB' then
-        QBCore.Functions.CreateUseableItem(CodeStudio.Main.RadioInstall.Options.RadioInstallerItem, function(source)
-            TriggerClientEvent('cs:carPlay:installRadio', source)
+        QBCore.Functions.CreateUseableItem(installerItem, function(source)
+            TriggerClientEvent('cs:carplay:installRadio', source)
         end)
     end
 end
 
--- Function to Check if Player have RadioItem [*Required Item for Radio Installation]--
+function checkOwnedVehicle(plate)
+    local vehicleTable = CodeStudio.ServerType == "QB" and "player_vehicles" or "owned_vehicles"
+    local query = ('SELECT * FROM %s WHERE plate = ? LIMIT 1'):format(vehicleTable)
+    local result = MySQL.query.await(query, {plate})
+    return result and #result > 0
+end
 
-function checkRadioItem(src)
-    local radioItem = CodeStudio.Main.RadioInstall.Options.RadioItem
-    if CodeStudio.ServerType == 'ESX' then
-        local Player = ESX.GetPlayerFromId(src)
-        local itemCount = Player.getInventoryItem(radioItem).count
-        if itemCount > 0 then
-            return true
-        else
-            return false
+function checkRadioItem(source)
+    local itemName = CodeStudio.Main.RadioInstall.Options.RadioItem
+    local requiredAmount = 1
+
+    if GetResourceState('ox_inventory') == 'started' then
+        local oxAmount = exports.ox_inventory:Search(source, 'count', itemName)
+        return oxAmount and tonumber(oxAmount) >= requiredAmount
+    elseif GetResourceState('qs-inventory') == 'started' then
+        local qsAmount = exports['qs-inventory']:GetItemTotalAmount(source, itemName)
+        return qsAmount and tonumber(qsAmount) >= requiredAmount
+    elseif CodeStudio.ServerType == "QB" then
+        return exports['qb-inventory']:HasItem(source, itemName, requiredAmount)
+    elseif CodeStudio.ServerType == "ESX" then
+        local Player = ESX.GetPlayerFromId(source)
+        return Player and Player.getInventoryItem(itemName).count >= requiredAmount
+    end
+    
+    return false
+end
+
+function addItem(source)
+    local itemName = CodeStudio.Main.RadioInstall.Options.RadioItem
+    local amount = 1
+
+    if GetResourceState('ox_inventory') == 'started' then
+        if exports.ox_inventory:CanCarryItem(source, itemName, amount) then
+            exports.ox_inventory:AddItem(source, itemName, amount)
         end
-    elseif CodeStudio.ServerType == 'QB' then
-        local Player = QBCore.Functions.GetPlayer(src)
-        if Player.Functions.GetItemByName(radioItem) ~= nil then
-            return true
-        else
-            return false
-        end
+    elseif GetResourceState('qs-inventory') == 'started' then
+        exports['qs-inventory']:AddItem(source, itemName, amount)
+    elseif CodeStudio.ServerType == "QB" then
+        local Player = QBCore.Functions.GetPlayer(source)
+        if Player then Player.Functions.AddItem(itemName, amount) end
+    elseif CodeStudio.ServerType == "ESX" then
+        local Player = ESX.GetPlayerFromId(source)
+        if Player then Player.addInventoryItem(itemName, amount) end
     end
 end
 
+function removeItem(source)
+    local itemName = CodeStudio.Main.RadioInstall.Options.RadioItem
+    local amount = 1
 
---- Function to Add/Remove RadioItem during Radio Installation--
+    if GetResourceState('ox_inventory') == 'started' then
+        exports.ox_inventory:RemoveItem(source, itemName, amount)
+    elseif GetResourceState('qs-inventory') == 'started' then
+        exports['qs-inventory']:RemoveItem(source, itemName, amount)
+    elseif CodeStudio.ServerType == "QB" then
+        local Player = QBCore.Functions.GetPlayer(source)
+        if Player then Player.Functions.RemoveItem(itemName, amount) end
+    elseif CodeStudio.ServerType == "ESX" then
+        local Player = ESX.GetPlayerFromId(source)
+        if Player then Player.removeInventoryItem(itemName, amount) end
+    end
+end
 
 function RadioInstallRemove(playerID, remove)
-    local src = playerID
-    local radioItem = CodeStudio.Main.RadioInstall.Options.RadioItem
     if remove then
-        if CodeStudio.ServerType == 'ESX' then
-            local Player = ESX.GetPlayerFromId(src)
-            Player.removeInventoryItem(radioItem, 1)
-        elseif CodeStudio.ServerType == 'QB' then
-            local Player = QBCore.Functions.GetPlayer(src)
-            Player.Functions.RemoveItem(radioItem, 1)
-        end
-
-        -- exports['qs-inventory']:RemoveItem(src, radioItem, 1)
+        removeItem(playerID)
     else
-        if CodeStudio.ServerType == 'ESX' then
-            local Player = ESX.GetPlayerFromId(src)
-            Player.addInventoryItem(radioItem, 1)
-        elseif CodeStudio.ServerType == 'QB' then
-            local Player = QBCore.Functions.GetPlayer(src)
-            Player.Functions.AddItem(radioItem, 1)
-        end
-        
-        -- exports['qs-inventory']:AddItem(src, radioItem, 1)
+        addItem(playerID)
     end
 end
-
 
 
 -- Discord Log --
 
-function SendDiscordLog(src, musicURL)
+function SendDiscordLog(source, musicURL)
     local webHook = CodeStudio.DiscordLog.Play_Webhook
-    local Player = GetPlayerData(src)
+    local Player = GetPlayerData(source)
     local embedData = {
         {
             ['title'] = 'Started Playing',
@@ -202,8 +174,9 @@ function SendDiscordLog(src, musicURL)
                 ['text'] = os.date('%c'),
             },
             ['description'] = 'Player: '..Player.name..
-            '\nPlayer ID: '..src..
+            '\nPlayer ID: '..source..
             '\nPlayer Identifier: '..Player.ident..
+            '\nPlayer Discord: '..replaceDiscordID(Player.discord)..
             '\nMusic Played: '..musicURL,
         }
     }
