@@ -1,0 +1,78 @@
+# .github/workflows/discord-commits.yml
+name: Discord Commit Notifier
+on:
+  push:
+    branches: ['**']
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Discord payload (Node)
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+
+          const ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const repo   = ev.repository?.full_name || process.env.GITHUB_REPOSITORY;
+          const branch = (ev.ref || '').split('/').pop();
+          const compareUrl = ev.compare || `https://github.com/${repo}/compare/${ev.before}...${ev.after}`;
+          const pusher = ev.pusher?.name || ev.sender?.login || 'someone';
+
+          const head = ev.head_commit || (ev.commits || [])[0] || {};
+          const headUrl = head.url || compareUrl;
+          const authorName = (head.author && (head.author.username || head.author.name)) || pusher;
+
+          const rawMsg = (head.message || '').trim();
+          const lines = rawMsg.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          const title = lines.shift() || '(no message)';
+
+          const bullets = lines.map(l => `- ${l.replace(/^[-•\u2022]\s*/, '')}`);
+          const commitCount = (ev.commits || []).length;
+          if (commitCount > 1) bullets.push(`- …and ${commitCount - 1} more commits`);
+
+          // Embed 1: commit info
+          const embedCommit = {
+            type: "rich",
+            author: { name: authorName },
+            description: `[**${title}**](${headUrl})` + (bullets.length ? `\n\n${bullets.join('\n')}` : ''),
+            url: headUrl,           // <-- đổi từ compareUrl thành headUrl
+            // color: 5814783,
+          };
+
+          // Embed 2: View All Changes (card riêng)
+          const embedView = {
+            type: "rich",
+            title: "View All Changes",
+            url: compareUrl,        // <-- chỉ embed 2 dùng compareUrl
+            // color: 3092790,
+          };
+
+          const payload = {
+            username: "Captain Hook",
+            content: `Successful commit to **${repo} (${branch})**`,
+            embeds: [embedCommit, embedView]
+          };
+
+
+          fs.writeFileSync('discord_payload.json', JSON.stringify(payload));
+          console.log("Embeds count:", payload.embeds.length);
+          NODE
+
+      - name: Show payload
+        run: |
+          echo "===== discord_payload.json ====="
+          cat discord_payload.json || echo "File not found"
+          echo "================================"
+
+      - name: Post to Discord (fail on error)
+        run: |
+          set -e
+          HTTP_CODE=$(curl -sS -o resp.txt -w "%{http_code}" \
+               --fail-with-body \
+               -H "Content-Type: application/json" \
+               -d @discord_payload.json \
+               "${{ secrets.DISCORDHOOK }}")
+          echo "Discord HTTP: $HTTP_CODE"
+          echo "Discord response:"
+          cat resp.txt || true
