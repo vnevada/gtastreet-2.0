@@ -29,7 +29,7 @@ local function showBillsMenu()
     end)
 end
 
-RegisterCommand('showtaxbills', function()
+RegisterCommand('payments', function()
     if not isDead then
         showBillsMenu()
     end
@@ -82,7 +82,7 @@ CreateThread(function()
         if playerLoaded and not isDead then
             ESX.TriggerServerCallback('esx_billing:get_TaxBills', function(bills)
                 if bills and #bills > 0 then
-                    ESX.ShowNotification(("You currently have ~y~%s~s~ tax bills. Use /showtaxbills to view them."):format(#bills))
+                    ESX.ShowNotification(("You currently have ~y~%s~s~ tax bills. Use /payments to view them."):format(#bills))
                     v:SendClientMessage(playerId,255,255,255, "You currently have ~y~%s~s~ tax bills.")
                 else
                     ESX.ShowNotification("You currently have no tax bills.")
