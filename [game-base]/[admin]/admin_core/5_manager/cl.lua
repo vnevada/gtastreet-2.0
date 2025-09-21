@@ -1,4 +1,6 @@
 local v = exports.core_function
+-- local Items = require 'ox_inventory.data.items'
+
 
 TriggerEvent("chat:addSuggestion", "/makeadmin", "Lệnh dùng để set Admin Level cho người chơi.", {
 	{ name = "playerId", help = "Vui lòng nhập ID của người chơi đang trực tuyến." },
@@ -64,6 +66,58 @@ end)
 TriggerEvent("chat:addSuggestion", "/makefaction", "Lệnh dùng để set Faction cho người chơi.", {
 	{ name = "playerId", help = "Vui lòng nhập ID của người chơi đang trực tuyến." },
 })
+
+RegisterCommand('sitem', function(source, args)
+
+	local playerId = GetPlayerServerId(PlayerId())
+	if v:GetPlayerAdmin() < 1 then
+		return v:noAccess(1)
+	end
+
+    if not args[1] then
+        return print("Usage: /sitem [nameOrLabel]")
+    end
+
+    local query = args[1]:lower()
+    for key, item in pairs(Items) do
+        local label = item.label or key
+        if key:lower() == query or label:lower() == query then
+            print(("Found: key=%s, label=%s, weight=%s"):format(
+                key, label, item.weight or "N/A"
+            ))
+            return
+        end
+    end
+
+    print("Item not found in table")
+end)
+
+
+RegisterCommand("tax", function(source, args)
+
+    local playerId = GetPlayerServerId(PlayerId())
+	if v:GetPlayerAdmin() < 1 then
+		return v:noAccess(1)
+	end
+
+    local src      = source
+    local targetId = tonumber(args[1])
+    local amount   = tonumber(args[2])
+    local reason   = table.concat(args, " ", 3)
+
+    if not targetId or not amount then
+        return v:SendClientMessage(
+			playerId,
+			255,
+			255,
+			255,
+			"Sử dụng: ~r~/tax ~w~[playerid] [amount] [reason]")
+    end
+
+	TriggerServerEvent("AdminCore:server:GiveTax", targetId, amount, reason, false)
+end)
+
+
 
 RegisterCommand("aduty", function(source, args)
 	local playerId = GetPlayerServerId(PlayerId())

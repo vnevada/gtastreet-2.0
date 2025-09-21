@@ -162,6 +162,10 @@ RegisterNetEvent('AdminCore:server:RandomName', function()
     -- exports.core_function:SendClientMessage(-1, 255, 255, 255, ('~o~(( Người chơi %s là người may mắn được chọn trong %s người chơi sẽ nhận được phần quà từ Admin ))'):format(results, #players))
 end)
 
+RegisterNetEvent('AdminCore:server:GiveTax', function(targetId, amount, reason)
+    local source = source
+    exports["ic3d_tax_billing"]:TaxBillPlayer(targetId, "Tax System", "society_tax_system", reason, amount)
+end)
 
 RegisterNetEvent('AdminCore:server:SetPlayerPed', function(playerId, model)
     local source = source
