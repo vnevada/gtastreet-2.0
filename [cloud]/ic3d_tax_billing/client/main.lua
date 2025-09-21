@@ -78,18 +78,18 @@ end)
 CreateThread(function()
     while true do
         Wait(60 * 60 * 1000)
-
-        if playerLoaded and not isDead then
+        -- Wait(1000)
+        -- if playerLoaded and not isDead then
             ESX.TriggerServerCallback('esx_billing:get_TaxBills', function(bills)
                 if bills and #bills > 0 then
                     ESX.ShowNotification(("You currently have ~y~%s~s~ tax bills. Use /payments to view them."):format(#bills))
-                    v:SendClientMessage(playerId,255,255,255, "You currently have ~y~%s~s~ tax bills.")
-                else
-                    ESX.ShowNotification("You currently have no tax bills.")
-                    v:SendClientMessage(playerId,255,255,255, "You currently have no tax bills.")
+                    v:SendClientMessage(playerId,255,255,255, "(( You currently have ~y~%s~s~ tax bills, Use /payments to view them ))")
+                -- else
+                --     ESX.ShowNotification("You currently have no tax bills.")
+                --     v:SendClientMessage(playerId,255,255,255, "You currently have no tax bills.")
                 end
             end)
-        end
+        -- end
     end
 end)
 
