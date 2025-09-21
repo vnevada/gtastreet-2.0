@@ -195,6 +195,9 @@ Config.WeaponAddon = {
     ['WEAPON_HK416A'] = 0.01,
     ['WEAPON_M16A2'] = 0.01,
     ['WEAPON_GLOCK20'] = 0.01,
+    ['WEAPON_G2CTX'] = 0.01,
+    ['WEAPON_SNUBNOSED'] = 0.01,
+
     ['WEAPON_GLOCK19G1'] = 0.01,
     ['WEAPON_FN509'] = 0.01,
     ['WEAPON_CLEAVER'] = 0.01,
@@ -216,6 +219,7 @@ Config.WeaponAddon = {
     ['WEAPON_MB500'] = 0.01,
     ['WEAPON_MB590'] = 0.01,
     ['WEAPON_LESSLETHAL'] = 0.01,
+    ['WEAPON_LESSLAUNCHER'] = 0.01,
     ['WEAPON_PBGUN'] = 0.01,
 }
 
@@ -231,22 +235,22 @@ Config.WeaponDamages = {
     [`WEAPON_ANIMAL`]               = { ['name'] = 'cắn'},
 
     ---------------------------------------------------- Meele ----------------------------------------------------
-    [`WEAPON_UNARMED`]      = { ['name'] = 'nấm đấm', ['head'] = 7, ['torso'] = 5, ['hand'] = 5, ['leg'] = 5 },
-    [`WEAPON_FLASHLIGHT`]   = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_KNIFE`]        = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_KNUCKLE`]      = { ['name'] = 'nấm đấm',   ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_NIGHTSTICK`]   = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_HAMMER`]       = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_BAT`]          = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_GOLFCLUB`]     = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_CROWBAR`]      = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_BOTTLE`]       = { ['name'] = 'cận chiến', ['head'] = 23, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_DAGGER`]       = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_HATCHET`]      = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_MACHETTE`]     = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
+    [`WEAPON_UNARMED`]      = { ['name'] = 'nấm đấm', ['head'] = 6, ['torso'] = 4, ['hand'] = 3, ['leg'] = 5 },
+    [`WEAPON_FLASHLIGHT`]   = { ['name'] = 'cận chiến', ['head'] = 15, ['torso'] = 10, ['hand'] = 7, ['leg'] = 7 },
+    [`WEAPON_KNIFE`]        = { ['name'] = 'cận chiến', ['head'] = 45, ['torso'] = 35, ['hand'] = 20, ['leg'] = 20 },
+    [`WEAPON_KNUCKLE`]      = { ['name'] = 'nấm đấm',   ['head'] = 12, ['torso'] = 8, ['hand'] = 5, ['leg'] = 5 },
+    [`WEAPON_NIGHTSTICK`]   = { ['name'] = 'cận chiến', ['head'] = 18, ['torso'] = 12, ['hand'] = 8, ['leg'] = 8 },
+    [`WEAPON_HAMMER`]       = { ['name'] = 'cận chiến', ['head'] = 22, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
+    [`WEAPON_BAT`]          = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 18, ['hand'] = 10, ['leg'] = 10 },
+    [`WEAPON_GOLFCLUB`]     = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 14, ['hand'] = 8, ['leg'] = 8 },
+    [`WEAPON_CROWBAR`]      = { ['name'] = 'cận chiến', ['head'] = 28, ['torso'] = 20, ['hand'] = 12, ['leg'] = 12 },
+    [`WEAPON_BOTTLE`]       = { ['name'] = 'cận chiến', ['head'] = 35, ['torso'] = 25, ['hand'] = 15, ['leg'] = 15 },
+    [`WEAPON_DAGGER`]       = { ['name'] = 'cận chiến', ['head'] = 45, ['torso'] = 35, ['hand'] = 20, ['leg'] = 20 },
+    [`WEAPON_SWITCHBLADE`]  = { ['name'] = 'cận chiến', ['head'] = 45, ['torso'] = 40, ['hand'] = 40, ['leg'] = 10 },
+    [`WEAPON_MACHETE`]     = { ['name'] = 'cận chiến', ['head'] = 55, ['torso'] = 40, ['hand'] = 20, ['leg'] = 20 },
     [`WEAPON_MACHETTE2`]    = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
     [`WEAPON_KITCHENKNIFE`] = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
-    [`WEAPON_BATON`]        = { ['name'] = 'cận chiến', ['head'] = 20, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
+    [`WEAPON_BATON`]        = { ['name'] = 'cận chiến', ['head'] = 18, ['torso'] = 12, ['hand'] = 8, ['leg'] = 8 },
     [`WEAPON_KATANA2`]      = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
     [`WEAPON_CLEAVER`]      = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
 
@@ -264,6 +268,10 @@ Config.WeaponDamages = {
     [`WEAPON_GLOCK19G1`]     = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_GLOCK20`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_FN509`]         = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_G2CTX`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_SNUBNOSED`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 34, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK20S`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+
 
     [`WEAPON_GLOCK17G4T`]    = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_GLOCKSEMI`]     = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
@@ -297,6 +305,9 @@ Config.WeaponDamages = {
     [`WEAPON_SMG_MK2`]       = { ['name'] = 'Ammo SMG', ['head'] = 40, ['torso'] = 23, ['hand'] = 16, ['leg'] = 16 },
     [`WEAPON_ASSAULTSMG`]    = { ['name'] = 'Ammo SMG', ['head'] = 36, ['torso'] = 20, ['hand'] = 15, ['leg'] = 15 },
     [`WEAPON_COMBATPDW`]     = { ['name'] = 'Ammo SMG', ['head'] = 40, ['torso'] = 20, ['hand'] = 15, ['leg'] = 15 },
+
+    
+
 
     ---------------------------------------------------- Rifles ----------------------------------------------------
     [`WEAPON_ASSAULTRIFLE`]       = { ['name'] = 'Ammo Rifle', ['head'] = 60, ['torso'] = 35, ['hand'] = 25, ['leg'] = 25 },
@@ -333,6 +344,7 @@ Config.WeaponDamages = {
     [`WEAPON_AUTOSHOTGUN`]      = { ['name'] = 'Ammo Shotgun', ['head'] = 78, ['torso'] = 39, ['hand'] = 39, ['leg'] = 39 },
     [`WEAPON_DBSHOTGUN`]        = { ['name'] = 'Ammo Shotgun', ['head'] = 78, ['torso'] = 39, ['hand'] = 39, ['leg'] = 39 },
     [`WEAPON_MUSKET`]           = { ['name'] = 'Ammo Shotgun', ['head'] = 50, ['torso'] = 25, ['hand'] = 25, ['leg'] = 25 },
+    [`WEAPON_LESSLAUNCHER`]          = { ['name'] = 'Ammo Stun Gun', ['head'] = 5, ['torso'] = 5, ['hand'] = 5, ['leg'] = 5 },
 
     ---------------------------------------------------- Machine Guns ----------------------------------------------------
     [`WEAPON_MG`]               = { ['name'] = 'Ammo Machine Guns', ['head'] = 60, ['torso'] = 35, ['hand'] = 25, ['leg'] = 25 },

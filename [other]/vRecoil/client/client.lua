@@ -17,6 +17,10 @@ local weapons = {
 	[`WEAPON_FN509`] 			=   { recoil = 2.4, recoilveh = 5.0, shake = 0.04 },
 	[`WEAPON_GLOCK20`] 			=   { recoil = 2.5, recoilveh = 5.0, shake = 0.01 },
 	[`WEAPON_GLOCK17`] 			=   { recoil = 2.8, recoilveh = 5.0, shake = 0.05 },
+	[`WEAPON_G2CTX`] 			=   { recoil = 2.8, recoilveh = 5.0, shake = 0.05 },
+	[`WEAPON_SNUBNOSED`] 		=   { recoil = 3.5, recoilveh = 5.0, shake = 0.05 },
+	[`WEAPON_GLOCK20S`] 		=   { recoil = 2.8, recoilveh = 5.0, shake = 0.05 },
+
 
 	[`WEAPON_PBGUN`]			= 	{ recoil = 3.5, recoilveh = 5.0, shake = 0.08 },
 	[`WEAPON_PUMPSHOTGUN`]  	=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
@@ -29,6 +33,7 @@ local weapons = {
 	[`WEAPON_NOVESKEN4`]  		=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.05 },
 
 	[`WEAPON_HKMP5K`]  			=   { recoil = 0.35,  recoilveh = 3.0, shake = 0.08 },
+
 }
 
 --separated coroutines
@@ -49,34 +54,32 @@ local weapons = {
 -- end)
 
 AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
-	CurrentWeapon = currentWeapon
-	while true do
-		local Sleep = 5
+    CurrentWeapon = currentWeapon
+    while true do
+        local Sleep = 5
 
-		local ped = PlayerPedId()
-		local weapon = GetSelectedPedWeapon(ped)
-		for hash, data in pairs(weapons) do
-			if weapon == hash then
-				if IsPedShooting(ped) then
-					Component = false
-					for i, v in pairs(CurrentWeapon.metadata.components) do
-						if string.match(v, 'sup') then
-							Component = true
-						end
-					end
+        local ped = PlayerPedId()
+        local weapon = GetSelectedPedWeapon(ped)
+        local data = weapons[weapon]
 
-					if Component then
-						ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', data.shake-0.02)
-					else
-						ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', data.shake)
-					end
-				end
-				
-			end
-		end
-		
-		Wait(Sleep)
-	end
+        if data and IsPedShooting(ped) then
+            local Component = false
+            for i, v in pairs(CurrentWeapon.metadata.components or {}) do
+                if string.match(v, 'sup') then
+                    Component = true
+                    break
+                end
+            end
+
+            if Component then
+                ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', data.shake - 0.02)
+            else
+                ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', data.shake)
+            end
+        end
+
+        Wait(Sleep)
+    end
 end)
 
 CreateThread(function()

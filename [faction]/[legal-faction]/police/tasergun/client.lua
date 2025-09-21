@@ -56,7 +56,7 @@ AddEventHandler('gameEventTriggered', function (name, args)
         local victim = GetPlayerServerId(NetworkGetPlayerIndexFromPed(args[1]))
         local attacker = GetPlayerServerId(NetworkGetPlayerIndexFromPed(args[2]))
 
-        if args[7] == `WEAPON_LESSLAUNCHER` then
+        if args[7] == `WEAPON_LESSLAUNCHER` or args[7] == `WEAPON_LESSLETHAL` then
             if IsEntityAPed(args[1]) then
                 TriggerServerEvent('tasergun:server:SetPlayerBeanbagEffect', victim)
             end
@@ -64,7 +64,7 @@ AddEventHandler('gameEventTriggered', function (name, args)
     end
 end)
 
-local timeBeanbag = 25000
+local timeBeanbag = 20000
 local isBeanbag = false
 RegisterNetEvent('tasergun:client:SetPlayerBeanbagEffect', function()
     while true do

@@ -1,43 +1,1270 @@
 {
     "basic": {
+        "boot": {
+            "sales": [
+                {
+                    "timeStamp": 1757258999,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757343634,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757345155,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757345269,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757346173,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757346978,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757347678,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757352487,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359541,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757360505,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361519,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757406479,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757409644,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757432436,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757433397,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687643,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757695269,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757777246,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757778265,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757780896,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757855249,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757942212,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757945247,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758088199,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1758200417,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758202835,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758293052,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758293956,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758301166,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758350541,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758351547,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758357262,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758358589,
+                    "amount": 1
+                }
+            ],
+            "item": "boot",
+            "price": 200
+        },
         "wheel": {
             "sales": [
                 {
-                    "amount": 4,
-                    "timeStamp": 1757159229
+                    "timeStamp": 1757159229,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757259008,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757343642,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757345137,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757345251,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757346155,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757346157,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757346950,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757347677,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757352487,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757352494,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757359520,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359556,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359581,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359589,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757360489,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757360524,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361332,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361448,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361454,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361517,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757406452,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1757406503,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757409593,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757409623,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1757432421,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757433374,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757687820,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757695174,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757695238,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757777155,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757777198,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757778228,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757778289,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757780858,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757780897,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757855153,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757855167,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757855200,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757942157,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757942203,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757942206,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757945278,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758088195,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758200439,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1758200445,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758200450,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758202221,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1758202832,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758293068,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758293950,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758301159,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758350537,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758351542,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758357235,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758358605,
+                    "amount": 4
                 }
             ],
-            "price": 120,
-            "item": "wheel"
+            "item": "wheel",
+            "price": 120
         },
         "door": {
             "sales": [
                 {
-                    "amount": 1,
-                    "timeStamp": 1757159244
+                    "timeStamp": 1757159244,
+                    "amount": 1
                 },
                 {
-                    "amount": 1,
-                    "timeStamp": 1757159309
+                    "timeStamp": 1757159309,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757258976,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757258979,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757343624,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757345151,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757345261,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757346138,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1757346964,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757347696,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757352489,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757359546,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359580,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359608,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359612,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757360426,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757360495,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361481,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757361513,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757406530,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757409599,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757432405,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757433394,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757687849,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687871,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1757695227,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757777204,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757777240,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757778251,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757780872,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757855238,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757942237,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757942251,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757945211,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1758088273,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758200508,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1758200518,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1758202825,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758293024,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758293959,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758301200,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758350536,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758351494,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758357295,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758358540,
+                    "amount": 4
                 }
             ],
-            "price": 130,
-            "item": "door"
+            "item": "door",
+            "price": 130
         },
         "bonnet": {
-            "sales": [],
-            "price": 220,
-            "item": "bonnet"
+            "sales": [
+                {
+                    "timeStamp": 1757259012,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757343638,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757345159,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757345271,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757346169,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757346959,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757347672,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757352498,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757359518,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361484,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757406507,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757409644,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757432426,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757433401,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687831,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757695285,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757777253,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757778267,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757780904,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757855213,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757942200,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758088238,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758200495,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758202879,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758293030,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758293953,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758301211,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758350566,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758351504,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758357231,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758358625,
+                    "amount": 1
+                }
+            ],
+            "item": "bonnet",
+            "price": 220
         },
         "engine": {
-            "sales": [],
-            "price": 1200,
-            "item": "engine"
-        },
+            "sales": [
+                {
+                    "timeStamp": 1757258980,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757343655,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757345125,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757346152,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757346976,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757347688,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757352479,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757360458,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757361476,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757406421,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757409619,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757432412,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757433381,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687639,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757695174,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757777156,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757778215,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757780861,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757855160,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757942158,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758088239,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758202873,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758293020,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758293931,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758301154,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758351522,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758357267,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758358559,
+                    "amount": 1
+                }
+            ],
+            "item": "engine",
+            "price": 1200
+        }
+    },
+    "new_dealer2": {
         "boot": {
-            "sales": [],
-            "price": 200,
-            "item": "boot"
+            "sales": [
+                {
+                    "timeStamp": 1757524709,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757525522,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757605624,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687941,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757689042,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757690908,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757774733,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757776886,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757777217,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758201460,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758286296,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758288119,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758289190,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758291979,
+                    "amount": 1
+                }
+            ],
+            "item": "boot",
+            "price": 160
+        },
+        "wheel": {
+            "sales": [
+                {
+                    "timeStamp": 1757524697,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757525512,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757605644,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757605656,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757605668,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757605680,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687935,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757689052,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757690911,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757774689,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757774707,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757776910,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757776912,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757777212,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1757777220,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758201479,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758286317,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758288131,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758289222,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758289225,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1758289227,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758291959,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1758291983,
+                    "amount": 1
+                }
+            ],
+            "item": "wheel",
+            "price": 75
+        },
+        "door": {
+            "sales": [
+                {
+                    "timeStamp": 1757524686,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757525502,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757605606,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757605621,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1757687919,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757689046,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757690909,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1757774661,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757774753,
+                    "amount": 2
+                },
+                {
+                    "timeStamp": 1757776877,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1757776887,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757777184,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758201443,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758286338,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758288150,
+                    "amount": 4
+                },
+                {
+                    "timeStamp": 1758289197,
+                    "amount": 3
+                },
+                {
+                    "timeStamp": 1758291964,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758291981,
+                    "amount": 3
+                }
+            ],
+            "item": "door",
+            "price": 60
+        },
+        "bonnet": {
+            "sales": [
+                {
+                    "timeStamp": 1757524713,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757525525,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757605661,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687941,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757689051,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757690901,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757774739,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757776869,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757777190,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758201482,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758286321,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758288121,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758289201,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758291979,
+                    "amount": 1
+                }
+            ],
+            "item": "bonnet",
+            "price": 165
+        },
+        "engine": {
+            "sales": [
+                {
+                    "timeStamp": 1757524683,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757525498,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757605638,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757687912,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757689027,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757690900,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757776862,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1757777182,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758286299,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758289189,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758291972,
+                    "amount": 1
+                }
+            ],
+            "item": "engine",
+            "price": 850
+        }
+    },
+    "new_dealer": {
+        "boot": {
+            "sales": [
+                {
+                    "timeStamp": 1758143848,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145272,
+                    "amount": 1
+                }
+            ],
+            "item": "boot",
+            "price": 160
+        },
+        "wheel": {
+            "sales": [
+                {
+                    "timeStamp": 1758143771,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758143809,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758143822,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758143846,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145199,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145232,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145240,
+                    "amount": 1
+                }
+            ],
+            "item": "wheel",
+            "price": 75
+        },
+        "door": {
+            "sales": [
+                {
+                    "timeStamp": 1758143793,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758143861,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758143862,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758143874,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145220,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145222,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145240,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145261,
+                    "amount": 1
+                }
+            ],
+            "item": "door",
+            "price": 60
+        },
+        "bonnet": {
+            "sales": [
+                {
+                    "timeStamp": 1758143801,
+                    "amount": 1
+                },
+                {
+                    "timeStamp": 1758145258,
+                    "amount": 1
+                }
+            ],
+            "item": "bonnet",
+            "price": 165
+        },
+        "engine": {
+            "sales": [
+                {
+                    "timeStamp": 1758145202,
+                    "amount": 1
+                }
+            ],
+            "item": "engine",
+            "price": 850
         }
     }
 }
