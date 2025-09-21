@@ -1,3 +1,7 @@
+
+local v = exports.core_function
+
+
 CreateThread(function()
     local resName = GetCurrentResourceName()
     if resName ~= 'ic3d_tax_billing' then
@@ -58,3 +62,34 @@ RegisterNUICallback('getBills', function(data, cb)
         cb({ bills = bills })
     end)
 end)
+
+local playerLoaded = false
+
+RegisterNetEvent('esx:playerLoaded')
+AddEventHandler('esx:playerLoaded', function(xPlayer)
+    playerLoaded = true
+end)
+
+RegisterNetEvent('esx:onPlayerLogout')
+AddEventHandler('esx:onPlayerLogout', function()
+    playerLoaded = false
+end)
+
+CreateThread(function()
+    while true do
+        Wait(60 * 60 * 1000)
+
+        if playerLoaded and not isDead then
+            ESX.TriggerServerCallback('esx_billing:get_TaxBills', function(bills)
+                if bills and #bills > 0 then
+                    ESX.ShowNotification(("You currently have ~y~%s~s~ tax bills. Use /showtaxbills to view them."):format(#bills))
+                    v:SendClientMessage(playerId,255,255,255, "You currently have ~y~%s~s~ tax bills.")
+                else
+                    ESX.ShowNotification("You currently have no tax bills.")
+                    v:SendClientMessage(playerId,255,255,255, "You currently have no tax bills.")
+                end
+            end)
+        end
+    end
+end)
+

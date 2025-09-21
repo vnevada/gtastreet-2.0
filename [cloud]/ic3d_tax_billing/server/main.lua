@@ -217,21 +217,3 @@ end)
 
 
 
-RegisterCommand("tax", function(source, args)
-    local src      = source
-    local xPlayer = ESX.GetPlayerFromId(src)
-    local targetId = tonumber(args[1])
-    local amount   = tonumber(args[2])
-    local reason   = table.concat(args, " ", 3)
-
-    if not targetId or not amount then
-        return print("Usage: /tax [id] [amount]")
-    end
-
-    if not Player(src).state.factionCategory == 'police' then
-        return print("You are not police!")
-    end
-
-
-    exports["ic3d_tax_billing"]:TaxBillPlayer( targetId, "Tax System", "society_tax_system", reason, amount)
-end)
