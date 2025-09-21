@@ -219,6 +219,7 @@ Config.WeaponAddon = {
     ['WEAPON_MB500'] = 0.01,
     ['WEAPON_MB590'] = 0.01,
     ['WEAPON_LESSLETHAL'] = 0.01,
+    ['WEAPON_LESSLAUNCHER'] = 0.01,
     ['WEAPON_PBGUN'] = 0.01,
 }
 
@@ -304,6 +305,7 @@ Config.WeaponDamages = {
     [`WEAPON_SMG_MK2`]       = { ['name'] = 'Ammo SMG', ['head'] = 40, ['torso'] = 23, ['hand'] = 16, ['leg'] = 16 },
     [`WEAPON_ASSAULTSMG`]    = { ['name'] = 'Ammo SMG', ['head'] = 36, ['torso'] = 20, ['hand'] = 15, ['leg'] = 15 },
     [`WEAPON_COMBATPDW`]     = { ['name'] = 'Ammo SMG', ['head'] = 40, ['torso'] = 20, ['hand'] = 15, ['leg'] = 15 },
+
     
 
 
@@ -342,6 +344,7 @@ Config.WeaponDamages = {
     [`WEAPON_AUTOSHOTGUN`]      = { ['name'] = 'Ammo Shotgun', ['head'] = 78, ['torso'] = 39, ['hand'] = 39, ['leg'] = 39 },
     [`WEAPON_DBSHOTGUN`]        = { ['name'] = 'Ammo Shotgun', ['head'] = 78, ['torso'] = 39, ['hand'] = 39, ['leg'] = 39 },
     [`WEAPON_MUSKET`]           = { ['name'] = 'Ammo Shotgun', ['head'] = 50, ['torso'] = 25, ['hand'] = 25, ['leg'] = 25 },
+    [`WEAPON_LESSLAUNCHER`]          = { ['name'] = 'Ammo Stun Gun', ['head'] = 5, ['torso'] = 5, ['hand'] = 5, ['leg'] = 5 },
 
     ---------------------------------------------------- Machine Guns ----------------------------------------------------
     [`WEAPON_MG`]               = { ['name'] = 'Ammo Machine Guns', ['head'] = 60, ['torso'] = 35, ['hand'] = 25, ['leg'] = 25 },

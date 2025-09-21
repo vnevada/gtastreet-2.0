@@ -372,11 +372,11 @@ Config.PawnShop = {
         Sell = {
             -- {name = "item spawn name", min = item min price, max = item max price },
 
-            { name = "boot", min = 80, max = 240 },
-            { name = "bonnet", min = 80, max = 250 },
-            { name = "door", min = 50, max = 70 },
-            { name = "wheel", min = 60, max = 90 },
-            { name = "engine", min = 500, max = 1200 },
+            { name = "boot", min = 80, max = 230 },
+            { name = "bonnet", min = 80, max = 240 },
+            { name = "door", min = 50, max = 60 },
+            { name = "wheel", min = 60, max = 80 },
+            { name = "engine", min = 500, max = 1000 },
         }
     },
         ["new_dealer"] = {--Basic dealer pawnshop
@@ -407,11 +407,11 @@ Config.PawnShop = {
         Sell = {
             -- {name = "item spawn name", min = item min price, max = item max price },
 
-            { name = "boot", min = 80, max = 240 },
-            { name = "bonnet", min = 80, max = 250 },
-            { name = "door", min = 50, max = 70 },
-            { name = "wheel", min = 60, max = 90 },
-            { name = "engine", min = 500, max = 1200 },
+            { name = "boot", min = 80, max = 230 },
+            { name = "bonnet", min = 80, max = 240 },
+            { name = "door", min = 50, max = 60 },
+            { name = "wheel", min = 60, max = 80 },
+            { name = "engine", min = 500, max = 1000 },
         }
     },
         ["new_dealer2"] = {--Basic dealer pawnshop
@@ -443,11 +443,11 @@ Config.PawnShop = {
         Sell = {
             -- {name = "item spawn name", min = item min price, max = item max price },
 
-            { name = "boot", min = 80, max = 240 },
-            { name = "bonnet", min = 80, max = 250 },
-            { name = "door", min = 50, max = 70 },
-            { name = "wheel", min = 60, max = 90 },
-            { name = "engine", min = 500, max = 1200 },
+            { name = "boot", min = 80, max = 230 },
+            { name = "bonnet", min = 80, max = 240 },
+            { name = "door", min = 50, max = 60 },
+            { name = "wheel", min = 60, max = 80 },
+            { name = "engine", min = 500, max = 1000 },
         }
     },
     
