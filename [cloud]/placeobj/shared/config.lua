@@ -9,6 +9,23 @@ Config.Perm = false -- permissão para adicionar algum objeto ao servidor coloqu
 Config.RemoveItem = false -- remover item para colocar o prop coloque false para não remover
 Config.ForceKeyRemoval = true
 
+Config.EditKey = {
+	IncreaseX = 172,
+    DecreaseX = 173,
+	
+	IncreaseY = 174,
+    DecreaseY = 175,
+	
+	IncreaseZ = 26,
+	DecreaseZ = 20,
+
+	IncreaseRotX = 38,
+	DecreaseRotX = 44,
+
+	IncreaseRotZ = 15,
+	DecreaseRotZ = 14,
+}
+
 Config.Sensitive = {
 	x = 0.03,
 	y = 0.03,
@@ -18,9 +35,9 @@ Config.Sensitive = {
 }
 
 Config.PropList = {
-	 ["police_tape"] = {
+	["police_tape"] = {
 		label = "Police Tape",
-		icon = "road-barrier",
+		icon = "fa-solid fa-tape",
 		default = "prop_police_tape_01",
 		propPattern = "prop_police_tape_%02d", -- 01..14
 		maxVariants = 14,
@@ -55,7 +72,71 @@ Config.PropList = {
 		prop = "crime_scene_body_silhouete",
 		SnapToGround = false,
 		Invincible = false,
-	},
+    },
+	["prop_byard_net02"] = {
+		label = "High Traffic Cone",
+		icon = "fa-regular fa-lightbulb",
+		default = "default",
+		prop = "prop_byard_net02",
+		SnapToGround = true,
+		Invincible = false,
+    },
+	["prop_barier_conc_05c"] = {
+		label = "Short Concrete Barrier",
+		icon = "fa-solid fa-xmarks-lines",
+		default = "default",
+		prop = "prop_barier_conc_05c",
+		SnapToGround = true,
+		Invincible = false,
+    },
+	["prop_barier_conc_05b"] = {
+		label = "Long Concrete Barrier",
+		icon = "fa-solid fa-xmarks-lines",
+		default = "default",
+		prop = "prop_barier_conc_05b",
+		SnapToGround = true,
+		Invincible = false,
+    },
+	["prop_air_conelight"] = {
+		label = "Air Cone Light",
+		icon = "fa-regular fa-lightbulb",
+		default = "default",
+		prop = "prop_air_conelight",
+		SnapToGround = true,
+		Invincible = false,
+    },
+	['prop_sign_road_01b'] = {
+		label = "Sign Road",
+		icon = "fa-regular fa-lightbulb",
+		default = "default",
+		prop = "prop_sign_road_01b",
+		SnapToGround = true,
+		Invincible = false,
+    },
+	['prop_sign_road_06a'] = {
+		label = "Sign Road",
+		icon = "fa-regular fa-lightbulb",
+		default = "default",
+		prop = "prop_sign_road_06a",
+		SnapToGround = true,
+		Invincible = false,
+    },
+	['prop_trafficdiv_01'] = {
+		label = "Traffic Sign",
+		icon = "fa-regular fa-lightbulb",
+		default = "default",
+		prop = "prop_trafficdiv_01",
+		SnapToGround = true,
+		Invincible = false,
+    },
+	['prop_trafficdiv_02'] = {
+		label = "Traffic Sign 2",
+		icon = "fa-regular fa-lightbulb",
+		default = "default",
+		prop = "prop_trafficdiv_02",
+		SnapToGround = true,
+		Invincible = false,
+    },
 	["prop_barrier_work05"] = {
 		label = "Barrier Work",
 		icon = "road-barrier",

@@ -84,23 +84,30 @@ local function AddObject(Name, Prop, Number)
 			DisableControlAction(0, 38, true)
 			DisableControlAction(0, 14, true)
 			DisableControlAction(0, 15, true)
-			DisableControlAction(0, 37, true)
+            DisableControlAction(0, 37, true)
+            DisableControlAction(0, 20, true)
+			DisableControlAction(0, 26, true)
 
 			local step = Config.Sensitive
 			Forward = GetEntityForwardVector(Ped)
-			local Right   = vector3(-Forward.y, Forward.x, 0.0)
+            local Right = vector3(-Forward.y, Forward.x, 0.0)
+			local key = Config.EditKey
 
-			if IsControlPressed(0, 172) then PlacePos = PlacePos + Forward * step.x end
-			if IsControlPressed(0, 173) then PlacePos = PlacePos - Forward * step.x end
-			if IsControlPressed(0, 174) then PlacePos = PlacePos + Right   * step.y end
-			if IsControlPressed(0, 175) then PlacePos = PlacePos - Right   * step.y end
-			if IsControlPressed(0, 10)  then PlacePos = PlacePos + vector3(0,0, step.z) end
-			if IsControlPressed(0, 11)  then PlacePos = PlacePos - vector3(0,0, step.z) end
+			if IsControlPressed(0, key.IncreaseX) then PlacePos = PlacePos + Forward * step.x end
+			if IsControlPressed(0, key.DecreaseX) then PlacePos = PlacePos - Forward * step.x end
+			if IsControlPressed(0, key.IncreaseY) then PlacePos = PlacePos + Right   * step.y end
+            if IsControlPressed(0, key.DecreaseY) then PlacePos = PlacePos - Right * step.y end
+			
+			if IsDisabledControlPressed(0, key.IncreaseZ) then PlacePos = PlacePos + vector3(0,0, step.z) end
+			if IsDisabledControlPressed(0, key.DecreaseZ) then PlacePos = PlacePos - vector3(0,0, step.z) end
 
-			if IsDisabledControlPressed(0, 15) then rotZ = rotZ + step.rz end
-			if IsDisabledControlPressed(0, 14) then rotZ = rotZ - step.rz end
-			if IsDisabledControlPressed(0, 44) then rotX = rotX - step.rx end
-			if IsDisabledControlPressed(0, 38) then rotX = rotX + step.rx end
+			-- if IsControlPressed(0, key.IncreaseZ)  then PlacePos = PlacePos + vector3(0,0, step.z) end
+			-- if IsControlPressed(0, key.DecreaseZ)  then PlacePos = PlacePos - vector3(0,0, step.z) end
+
+			if IsDisabledControlPressed(0, key.IncreaseRotZ) then rotZ = rotZ + step.rz end
+			if IsDisabledControlPressed(0, key.DecreaseRotZ) then rotZ = rotZ - step.rz end
+			if IsDisabledControlPressed(0, key.IncreaseRotX) then rotX = rotX + step.rx end
+			if IsDisabledControlPressed(0, key.DecreaseRotX) then rotX = rotX - step.rx end
 
 			SetEntityCoords(Object, PlacePos.x, PlacePos.y, PlacePos.z, false, false, false, true)
 			SetEntityRotation(Object, rotX, rotY, rotZ, 2, true)
@@ -109,10 +116,13 @@ local function AddObject(Name, Prop, Number)
 				Placing = false
 				local x, y, z   = table.unpack(GetEntityCoords(Object))
 				local rx, ry, rz = table.unpack(GetEntityRotation(Object, 2))
+				local playerData = ESX.GetPlayerData()
+				local charName = ("%s %s"):format(playerData.firstName, playerData.lastName)
 
 				local ObjectData = {
 					id = Number,
-					name = Name,
+                    name = Name,
+					PlaceBy = charName,
 					label = Config.PropList[Name].label,
 					model = Prop,
 					x = tonumber(string.format("%.3f", x)),
@@ -287,12 +297,11 @@ local function RegisterContextMenu(Object)
 		end
 	end
 
-	local playerData = ESX.GetPlayerData()
-	local charName = ("%s %s"):format(playerData.firstName, playerData.lastName)
+	
 
 	lib.registerContext({
 		id = Object.name.."_"..Object.id.."_menu",
-		title = "Placed Object by ".. charName,
+		title = "Interact Object Placed by "..Object.PlaceBy,
 		options = Options
 	})
 end
