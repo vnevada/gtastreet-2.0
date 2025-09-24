@@ -1,0 +1,27 @@
+.content {
+  background-color: rgb(26, 26, 29);
+}
+
+.header {
+  background-color: rgb(26, 26, 29);
+}
+
+.input {
+  background-color: rgba(13, 14, 15, 0.1);
+  border: solid 1px rgba(255, 255, 255, 0.1);
+}
+
+.input:focus {
+  border: solid 1px rgba(255, 255, 255, 0.1);
+}
+
+.dropdown {
+  background-color: rgba(32, 33, 36, 0.99);
+  border: solid 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.option:hover {
+  background-color: rgba(155, 155, 155, 0.3);
+}

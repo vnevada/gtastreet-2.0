@@ -160,7 +160,7 @@ local t = 0.0
 function MoveCrosshair()
     local ped = PlayerPedId()
     local veh = GetVehiclePedIsIn(ped, false)
-    if veh == 0 then return end
+    if veh == 0 or GetEntityModel(veh) == GetHashKey('scorcher') then return end
 
     local _, hash = GetCurrentPedWeapon(ped)
     if hash ~= GetHashKey('WEAPON_UNARMED') and IsPedDoingDriveby(ped) then

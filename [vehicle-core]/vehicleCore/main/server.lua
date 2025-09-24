@@ -34,7 +34,14 @@ local vehiclePersonal = {}
 
 RegisterNetEvent('VehiclePersonal:server:UpdateDataToPlayer', function(playerId)
     print(playerId, GetPlayerName(playerId), 'đang yêu cầu Event từ phía Server (VehiclePersonal:server:UpdateDataToPlayer)')
-    vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core')
+    
+    local xPlayer = ESX.GetPlayerFromId(tonumber(playerId))
+    local pData = MySQL.query.await('SELECT * FROM users WHERE identifier = ?', {xPlayer.identifier})
+    local sqlid = pData[1].id
+    
+    
+    vehiclePersonal = MySQL.query.await('SELECT * FROM vehicle_core WHERE identifier = ?', { sqlid })
+
     TriggerLatentClientEvent('vehiclePersonal:client:UpdateDataToAll', playerId, 50000, vehiclePersonal)
 
     -- TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", playerId, vehiclePersonal)

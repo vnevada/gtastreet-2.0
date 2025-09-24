@@ -1,0 +1,7 @@
+.options {
+  display: block;
+  max-height: 50vh;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: auto;
+}

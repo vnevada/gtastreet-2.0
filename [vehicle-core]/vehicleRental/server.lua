@@ -175,7 +175,7 @@ end
 --     print(time.hour, time.min, time.sec, time.day, time.month, time.year)
 -- end)
 
-RegisterServerEvent('vehicle_rental:server:CreatePlayerVehicle', function(vehicleInfo, playerId, price)
+RegisterServerEvent('vehicle_rental:server:CreatePlayerVehicle', function(vehicleInfo, playerId, price, time)
     local xPlayer = ESX.GetPlayerFromId(playerId)
 
     local vehicleColour = {
@@ -195,16 +195,27 @@ RegisterServerEvent('vehicle_rental:server:CreatePlayerVehicle', function(vehicl
         ['tank'] = 1000.0,
     }
 
-    local timestamp = os.time()+3600
+    local rentTime
+    local rentTimestamp
 
-    local time = os.date("*t", os.time()+3600)
-    time = ('%s:%s:%s %s/%s/%s'):format(time.hour, time.min, time.sec, time.day, time.month, time.year)
+    if not time then
+        local rentTimestamp = os.time()+3600
+        local rentTime = os.date("*t", os.time()+3600)
+        rentTime = ('%s:%s:%s %s/%s/%s'):format(rentTime.hour, rentTime.min, rentTime.sec, rentTime.day, rentTime.month, rentTime.year)
+
+    else
+        local rentTimestamp = os.time() + time
+        local rentTime = os.date("*t", os.time() + time)
+        rentTime = ('%s:%s:%s %s/%s/%s'):format(rentTime.hour, rentTime.min, rentTime.sec, rentTime.day, rentTime.month, rentTime.year)
+    end
+
+    
 
     local rentalData = {
         status = 1,
         renew = price,
-        time = time,
-        timestamp = timestamp
+        time = rentTime,
+        timestamp = rentTimestamp
     }
 
 

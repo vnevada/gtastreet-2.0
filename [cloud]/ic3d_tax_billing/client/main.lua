@@ -83,7 +83,7 @@ CreateThread(function()
             ESX.TriggerServerCallback('esx_billing:get_TaxBills', function(bills)
                 if bills and #bills > 0 then
                     ESX.ShowNotification(("You currently have ~y~%s~s~ tax bills. Use /payments to view them."):format(#bills))
-                    v:SendClientMessage(playerId,255,255,255, "(( You currently have ~y~%s~s~ tax bills, Use /payments to view them ))")
+                    v:SendClientMessage(GetPlayerServerId(playerId()), 255,255,255, "(( You currently have ~y~%s~s~ tax bills, Use /payments to view them ))")
                 -- else
                 --     ESX.ShowNotification("You currently have no tax bills.")
                 --     v:SendClientMessage(playerId,255,255,255, "You currently have no tax bills.")

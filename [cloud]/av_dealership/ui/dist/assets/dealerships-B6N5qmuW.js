@@ -1,0 +1,1 @@
+const e=[{name:"luxury_ls",label:"Luxury Autos LS",funds:125e3,job:"luxury_ls",preowned:!0,accounts:[]},{name:"sandy_motors",label:"Sandy Motors",funds:54e3,job:"sandy_motors",preowned:!0,accounts:[]},{name:"paleto_autos",label:"Paleto Bay Autos",funds:32e3,job:"paleto_autos",preowned:!0,accounts:[]}],s=[{value:"pdm",label:"Premium Deluxe"}];export{e as A,s as a};
