@@ -51,7 +51,6 @@ return {
 		},
 		consume = 0.3,
 	},
-
 	["bandage"]                  = {
 		label = "Bandage",
 		weight = 115,
@@ -2598,7 +2597,7 @@ return {
 		},
 		close = true,
 	},
-			['gobstopper'] = {
+	['gobstopper'] = {
 		label = 'gobstopper',
 		weight = 45,
 		degrade = 4320, -- Food
@@ -2607,13 +2606,20 @@ return {
 		},
 		close = true,
 	},
-			['dots'] = {
+	['dots'] = {
 		label = 'dots',
 		weight = 45,
 		degrade = 4320, -- Food
 		client = {
 			export = 'player-status.dots',
 		},
+        close = true,
+    },
+	['contract'] = {
+		label = 'Contract',
+		weight = 1,
+		stack = false,
 		close = true,
+		description = 'Used to buy vehicles for dealership'
 	},
 }

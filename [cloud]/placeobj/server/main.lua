@@ -124,6 +124,7 @@ RegisterNetEvent("placeobj:server:AddObject", function(Object)
         name = Object.name,
         model = Object.model,
         label = Object.label,
+        PlaceBy = Object.PlaceBy,
         coords = { x = Object.x, y = Object.y, z = Object.z, rx = Object.rx, ry = Object.ry, rz = Object.rz}, 
         heading = Object.h,
         owner = Identifier

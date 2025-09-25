@@ -1,0 +1,1 @@
+const g=(a,t)=>{const e=new Date(a*1e3),s=("0"+(e.getMonth()+1)).slice(-2),c=("0"+e.getDate()).slice(-2),o=e.getFullYear(),n=("0"+e.getHours()).slice(-2),r=("0"+e.getMinutes()).slice(-2),l=`${s}/${c} ${n}:${r}`;return t?t.replace(/MM/g,s).replace(/DD/g,c).replace(/YYYY/g,o.toString()).replace(/HH/g,n).replace(/mm/g,r):l};export{g as f};
