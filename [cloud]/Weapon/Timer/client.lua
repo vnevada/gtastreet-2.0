@@ -95,13 +95,13 @@ RegisterCommand("checkskill", function(src, args)
 	local license = exports.identifier:GetIdentifier(src, "license")
 	
 	SQL_GetWeaponSkill(license, weapon, function(value)
-		print(("Player %s skill for %s = %d"):format(src, weapon, value))
+		-- print(("Player %s skill for %s = %d"):format(src, weapon, value))
 	end)
 end)
 
 
 RegisterNetEvent("weapon:returnSkill")
 AddEventHandler("weapon:returnSkill", function(weapon, skill)
-	print(("Got skill for %s: %d"):format(weapon, skill))
+		-- print(("Got skill for %s: %d"):format(weapon, skill))
 	CurrentPedGunSkill = skill
 end)

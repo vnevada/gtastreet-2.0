@@ -5,7 +5,7 @@ local hashLast = nil
 AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
 	if not currentWeapon or not currentWeapon.hash then
 		TriggerServerEvent("weapon:changed", hashLast, 0, CurrentPedGunSkill)
-		print('[ox_inventory:currentWeapon] not found hash')
+		-- print('[ox_inventory:currentWeapon] not found hash')
 		hashLast = 0
 		return
 	end
@@ -30,7 +30,7 @@ Citizen.CreateThread(function()
 
 		if not IsPlayerFreeAiming(ped) then
 			Citizen.Wait(500)
-			print('not aiming')
+			-- print('not aiming')
 		end
 
 		if IsPedDoingDriveby(ped) then

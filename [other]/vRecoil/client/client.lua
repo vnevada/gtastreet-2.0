@@ -210,6 +210,13 @@ end
 CreateThread(function()
 	while true do
 		Wait(10)
+		local ped = PlayerPedId()
+    	local veh = GetVehiclePedIsIn(ped, false)
+		
+		if veh == 0 then
+			Wait(1000)
+		end
+
 		-- BlurScreen()
 		MoveCrosshair()
 	end
