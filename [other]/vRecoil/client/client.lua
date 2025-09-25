@@ -6,6 +6,9 @@ local weapons = {
 	[`WEAPON_GLOCKSEMI`]		= 	{ recoil = 3.2, recoilveh = 4.7, shake = 0.06 },
 	[`WEAPON_J941PSL`]			= 	{ recoil = 3.5, recoilveh = 5.0, shake = 0.08 },
 	[`WEAPON_RENETTI`]			= 	{ recoil = 2.8, recoilveh = 4.8, shake = 0.06 },
+	[`WEAPON_G2CTX`] 			=   { recoil = 3.5, recoilveh = 5.0, shake = 0.05 },
+	[`WEAPON_SNUBNOSED`] 		=   { recoil = 4.0, recoilveh = 5.0, shake = 0.05 },
+	[`WEAPON_GLOCK20S`] 		=   { recoil = 2.8, recoilveh = 5.0, shake = 0.05 },
 
 	[`WEAPON_B1911`]			= 	{ recoil = 3.5, recoilveh = 5.0, shake = 0.08 },
 	[`WEAPON_HKC45`]			= 	{ recoil = 4.0, recoilveh = 8.0, shake = 0.10 },
@@ -16,17 +19,13 @@ local weapons = {
 	[`WEAPON_HK416A`]  			=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.05 },
 	[`WEAPON_FN509`] 			=   { recoil = 2.4, recoilveh = 5.0, shake = 0.04 },
 	[`WEAPON_GLOCK20`] 			=   { recoil = 2.5, recoilveh = 5.0, shake = 0.01 },
-	[`WEAPON_GLOCK17`] 			=   { recoil = 2.8, recoilveh = 5.0, shake = 0.05 },
-	[`WEAPON_G2CTX`] 			=   { recoil = 2.8, recoilveh = 5.0, shake = 0.05 },
-	[`WEAPON_SNUBNOSED`] 		=   { recoil = 3.5, recoilveh = 5.0, shake = 0.05 },
-	[`WEAPON_GLOCK20S`] 		=   { recoil = 2.8, recoilveh = 5.0, shake = 0.05 },
-
+	[`WEAPON_GLOCK17`] 			=   { recoil = 3.5, recoilveh = 5.0, shake = 0.08 },
 
 	[`WEAPON_PBGUN`]			= 	{ recoil = 3.5, recoilveh = 5.0, shake = 0.08 },
 	[`WEAPON_PUMPSHOTGUN`]  	=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 	[`WEAPON_MB500`]  			=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 	[`WEAPON_LESSLETHAL`]  		=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
-	[`WEAPON_LESSLAUNCHER`]  		=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
+	[`WEAPON_LESSLAUNCHER`]  	=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 	[`WEAPON_MB590`]  			=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 
 	[`WEAPON_REMINGTON870`]  	=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
