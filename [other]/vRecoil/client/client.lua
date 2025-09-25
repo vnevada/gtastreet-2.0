@@ -26,6 +26,7 @@ local weapons = {
 	[`WEAPON_PUMPSHOTGUN`]  	=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 	[`WEAPON_MB500`]  			=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 	[`WEAPON_LESSLETHAL`]  		=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
+	[`WEAPON_LESSLAUNCHER`]  		=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 	[`WEAPON_MB590`]  			=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
 
 	[`WEAPON_REMINGTON870`]  	=   { recoil = 0.5,  recoilveh = 5.0, shake = 0.1 },
