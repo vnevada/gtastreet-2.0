@@ -15,7 +15,7 @@ const randomIndex = Math.floor(Math.random() * musicList.length);
 music.src = musicList[randomIndex];
 
 // Đặt âm lượng và play
-music.volume = 0.2;
+music.volume = 0.05;
 music.play().catch(() => {});
 
 muteBtn.addEventListener("click", () => {

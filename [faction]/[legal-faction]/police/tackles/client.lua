@@ -1,6 +1,6 @@
 local v = exports.core_function
 Config                            	= {}
-Config.TackleDistance				= 1.0
+Config.TackleDistance				= 0.9
 -- 2018 Henric 'Kekke' Johansson
 
 local Keys = {

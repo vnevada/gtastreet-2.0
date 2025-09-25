@@ -2,7 +2,7 @@ return {
 	Weapons = {
 		--WEAPON_DIGISCANNER
 		['WEAPON_DIGISCANNER'] = {
-			label = 'Signal booster',
+			label = 'Máy dò từ trường',
 			weight = 600,
 			throwable = false,
 		},
@@ -109,23 +109,23 @@ return {
 			throwable = true,
 		},
 
-		-- ['WEAPON_BAT'] = {
-		-- 	label = 'Bat',
-		-- 	weight = 1134,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_BAT'] = {
+			label = 'Bat',
+			weight = 1134,
+			durability = 0.1,
+		},
 
-		-- ['WEAPON_BATTLEAXE'] = {
-		-- 	label = 'Battle Axe',
-		-- 	weight = 6500,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_BATTLEAXE'] = {
+			label = 'Battle Axe',
+			weight = 6500,
+			durability = 0.1,
+		},
 
-		-- ['WEAPON_BOTTLE'] = {
-		-- 	label = 'Bottle',
-		-- 	weight = 350,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_BOTTLE'] = {
+			label = 'Bottle',
+			weight = 350,
+			durability = 0.1,
+		},
 
 		['WEAPON_BULLPUPRIFLE'] = {
 			label = 'Bullpup Rifle',
@@ -216,7 +216,12 @@ return {
 			durability = 0.2,
 			ammoname = 'ammo-shotgun'
 		},
-
+		['WEAPON_MB590'] = {
+			label = 'Mossberg 590A1',
+			weight = 3400,
+			durability = 0.4,
+			ammoname = 'ammo-shotgun',
+		},
 		['WEAPON_COMPACTLAUNCHER'] = {
 			label = 'Compact Grenade Launcher',
 			weight = 2500,
@@ -231,17 +236,17 @@ return {
 			ammoname = 'ammo-rifle2'
 		},
 
-		-- ['WEAPON_CROWBAR'] = {
-		-- 	label = 'Crowbar',
-		-- 	weight = 2500,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_CROWBAR'] = {
+			label = 'Crowbar',
+			weight = 2500,
+			durability = 0.1,
+		},
 
-		-- ['WEAPON_DAGGER'] = {
-		-- 	label = 'Dagger',
-		-- 	weight = 800,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_DAGGER'] = {
+			label = 'Dagger',
+			weight = 800,
+			durability = 0.1,
+		},
 
 		['WEAPON_DBSHOTGUN'] = {
 			label = 'Double Barrel Shotgun',
@@ -267,6 +272,7 @@ return {
 		['WEAPON_FIREEXTINGUISHER'] = {
 			label = 'Fire Extinguisher',
 			weight = 8616,
+			durability = 0.0002,
 		},
 
 		['WEAPON_FIREWORK'] = {
@@ -321,17 +327,17 @@ return {
 			ammoname = 'ammo-45'
 		},
 
-		-- ['WEAPON_HAMMER'] = {
-		-- 	label = 'Hammer',
-		-- 	weight = 1200,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_HAMMER'] = {
+			label = 'Hammer',
+			weight = 1200,
+			durability = 0.1,
+		},
 
-		-- ['WEAPON_HATCHET'] = {
-		-- 	label = 'Hatchet',
-		-- 	weight = 1000,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_HATCHET'] = {
+			label = 'Hatchet',
+			weight = 1000,
+			durability = 0.1,
+		},
 
 		['WEAPON_HEAVYRIFLE'] = {
 			label = 'Heavy Rifle',
@@ -390,23 +396,33 @@ return {
 			ammoname = 'ammo-heavysniper'
 		},
 
-		-- ['WEAPON_KNIFE'] = {
-		-- 	label = 'Knife',
-		-- 	weight = 300,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_KNIFE'] = {
+			label = 'Knife',
+			weight = 300,
+			durability = 0.1,
+		},
+		['WEAPON_KITCHENKNIFE'] = {
+			label = 'Kitchen Knife',
+			weight = 300,
+			durability = 0.1,
+		},
+		['WEAPON_KKNIFE'] = {
+			label = 'Kitchen Knife',
+			weight = 300,
+			durability = 0.1,
+		},
 
-		-- ['WEAPON_KNUCKLE'] = {
-		-- 	label = 'Knuckle Dusters',
-		-- 	weight = 300,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_KNUCKLE'] = {
+			label = 'Knuckle Dusters',
+			weight = 300,
+			durability = 0.1,
+		},
 
-		-- ['WEAPON_MACHETE'] = {
-		-- 	label = 'Machete',
-		-- 	weight = 1000,
-		-- 	durability = 0.1,
-		-- },
+		['WEAPON_MACHETE'] = {
+			label = 'Machete',
+			weight = 1000,
+			durability = 0.1,
+		},
 
 		['WEAPON_MACHINEPISTOL'] = {
 			label = 'Machine Pistol',
@@ -499,7 +515,7 @@ return {
 
 		['WEAPON_PETROLCAN'] = {
 			label = 'Gas Can',
-			weight = 12000,
+			weight = 2000,
 		},
 
 		['WEAPON_GADGETPISTOL'] = {
@@ -723,12 +739,12 @@ return {
 			ammoname = 'ammo-shotgun'
 		},
 
-		-- ['WEAPON_SWITCHBLADE'] = {
-		-- 	label = 'Switchblade',
-		-- 	weight = 300,
-		-- 	durability = 0.1,
-		-- 	anim = { 'anim@melee@switchblade@holster', 'unholster', 200, 'anim@melee@switchblade@holster', 'holster', 600 },
-		-- },
+		['WEAPON_SWITCHBLADE'] = {
+			label = 'Switchblade',
+			weight = 300,
+			durability = 0.1,
+			anim = { 'anim@melee@switchblade@holster', 'unholster', 200, 'anim@melee@switchblade@holster', 'holster', 600 },
+		},
 
 		['WEAPON_VINTAGEPISTOL'] = {
 			label = 'Vintage Pistol',
@@ -769,10 +785,127 @@ return {
 			weight = 600,
 			throwable = true,
 		},
+		['WEAPON_ACIDPACKAGE'] = {
+    		label = 'Newspaper',
+    		weight = 100,
+    		throwable = true,
+		},
+---------------------------------------------------- súng mới -------------------------------
+		['WEAPON_G2CTX'] = {
+			label = 'WEAPON G2CTX',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_SNUBNOSED'] = { 
+			label = 'Snubnosed Revolver', 		    
+			weight = 3000,	
+			durability = 0.4,	
+			ammoname = 'ammo-44',
+    	},   
+		['WEAPON_GLOCK20S'] = { 
+			label = 'WEAPON GLOCK20S', 		    
+			weight = 3000,	
+			durability = 0.4,	
+			ammoname = 'ammo-9',
+    	},  
+
 	},
 
 	Components = {
+------------------------------------------------------- súng mới 3 --------------------------------------
+		['at_clip_extended_pistol2'] = {
+    label = 'Pistol Extendo Mag',
+    type = 'skin',
+    weight = 280,
+    client = {
+        image = 'at_clip_extended1.png',
+        component = {
+            `COMPONENT_CERAMICPISTOL_CLIP_02`,
+            `COMPONENT_GLOCK29AUTO_CLIP_02`,
+            `COMPONENT_DAGGERP80_CLIP_02`,
+            `COMPONENT_GLOCK19PATRIOT_CLIP_02`,
+            `COMPONENT_GLOCK19X_CLIP_02`,
+            `COMPONENT_MAC10_CLIP_02`,
+            `COMPONENT_GLOCK17CUSTOM_CLIP_02`,
+            `COMPONENT_G2CTX_CLIP_02`,
+            `COMPONENT_SIGM17_CLIP_02`,
+            `COMPONENT_GLOCK26S_CLIP_02`,
+            `COMPONENT_GLOCK40S_CLIP_02`,
+            `COMPONENT_GLOCK19SWITCH_CLIP_02`,
+            `COMPONENT_GLOCK18C_CLIP_02`,
+            `COMPONENT_PFS9P80_CLIP_02`,
+            `COMPONENT_GLOCK45_CLIP_02`,
+            `COMPONENT_FN509_CLIP_02`,
+            `COMPONENT_GLOCK19TAN_CLIP_02`,
+            `COMPONENT_G26_CLIP_02`,
+            `COMPONENT_GLOCK17_CLIP_02`,
+        },
+        usetime = 2500
+    }
+},
+['at_clip_drum_pistol'] = {
+    label = 'Pistol Drum Mag',
+    type = 'skin',
+    weight = 280,
+    client = {
+        image = 'at_clip_drummag.png',
+        component = {
+            `COMPONENT_GLOCK19SWITCH_CLIP_03`,
+            `COMPONENT_GLOCK18C_CLIP_03`,
+            `COMPONENT_GLOCK40S_CLIP_03`,
+            `COMPONENT_TEC9_CLIP_02`,
+            `COMPONENT_PFS9P80_CLIP_03`,
+            `COMPONENT_GLOCK26S_CLIP_03`,
+        },
+        usetime = 2500
+    }
+},
 
+['at_clip_extended_riflemag'] = {
+    label = 'Extended Rifle Clip',
+    type = 'skin',
+    weight = 280,
+    client = {
+        image = 'at_clip_extendedmag.png',
+        component = {
+            `COMPONENT_AR15_CLIP_02`,
+            `COMPONENT_AR15PDW_CLIP_02`,
+            `COMPONENT_LONGARP_CLIP_02`,
+            `COMPONENT_AR15FULL_CLIP_02`,
+            `COMPONENT_AR15PRINTED_CLIP_02`,
+            `COMPONENT_AR15SHELLCATCHER_CLIP_02`,
+            `COMPONENT_AR15PHANTOM_CLIP_02`,
+            `COMPONENT_DRACOREDGRIP_CLIP_02`,
+            `COMPONENT_DRACOPISTOL_CLIP_02`,
+            `COMPONENT_DRACOCA_CLIP_02`,
+            `COMPONENT_DRACOMICRO_CLIP_02`,
+            `COMPONENT_DRACOCUSTOM_CLIP_02`,
+            `COMPONENT_AK74_CLIP_02`,
+        },
+        usetime = 2500
+    }
+},
+
+['at_clip_drum_ar'] = {
+    label = 'AR Drum Mag',
+    type = 'skin',
+    weight = 280,
+    client = {
+        image = 'at_clip_drumar.png',
+        component = {
+            `COMPONENT_AR15_CLIP_03`,
+            `COMPONENT_LONGARP_CLIP_03`,
+            `COMPONENT_AR15FULL_CLIP_03`,
+            `COMPONENT_AR15PRINTED_CLIP_03`,
+            `COMPONENT_AR15SHELLCATCHER_CLIP_03`,
+            `COMPONENT_AR15PHANTOM_CLIP_03`,
+            `COMPONENT_AR15PDW_CLIP_03`,
+        },
+        usetime = 2500
+    }
+},
+-------------------------------------------------------- súng mới 3 --------------------------------------
 		['at_skin_luxe'] = {
 			label = 'Luxury Weapon Kit',
 			type = 'skin',
