@@ -177,7 +177,7 @@ WeaponsByHash = {
 		Name = "GLOCK20S",
 		NameSec = 'WEAPON_GLOCK20S',
 		ModelHashKey = "w_pi_glock20",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.3, force = 2.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 	[GetHashKey('WEAPON_PBGUN')] =
