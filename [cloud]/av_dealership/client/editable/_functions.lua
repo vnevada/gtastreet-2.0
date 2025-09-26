@@ -3,7 +3,12 @@ local blips = {}
 function giveKeys(vehicle)
     local plates = GetVehicleNumberPlateText(vehicle)
     dbug("giveKeys(), plates:", plates)
-    -- Add your own GiveKeys event/export here:
+    
+    Wait(100)
+
+    SetVehicleEngineOn(vehicle --[[ Vehicle ]], 	true --[[ boolean ]], 	true --[[ boolean ]], 	true --[[ boolean ]])
+    SetVehicleDoorsLocked(vehicle --[[ Vehicle ]], 	1 --[[ integer ]])
+
     if GetResourceState('qb-vehiclekeys') == "started" then
         TriggerServerEvent('qb-vehiclekeys:server:AcquireVehicleKeys', plates)
         return
