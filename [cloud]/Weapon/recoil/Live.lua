@@ -24,13 +24,16 @@ end)
 
 Citizen.CreateThread(function()
 	while true do
-		Citizen.Wait(5)
-		
-		local ped = PlayerPedId()
 
-		if not IsPlayerFreeAiming(ped) then
-			Citizen.Wait(500)
-			-- print('not aiming')
+		local ped = PlayerPedId()
+		local hasWeapon, weaponHash = GetCurrentPedWeapon(ped, true)
+
+
+		if not hasWeapon or weaponHash == `WEAPON_UNARMED` then
+			Citizen.Wait(1500)
+			print('no arm')
+		else
+			Citizen.Wait(7)
 		end
 
 		if IsPedDoingDriveby(ped) then
@@ -41,7 +44,6 @@ Citizen.CreateThread(function()
 
 
 		if IsPedShooting(ped) then
-			local _, weaponHash = GetCurrentPedWeapon(ped, true)
 			local weaponData = WeaponsByHash[weaponHash]
 			local recoil = weaponData.recoil
 			local veh = GetVehiclePedIsIn(ped, false)
@@ -50,7 +52,7 @@ Citizen.CreateThread(function()
 			local pitch, yaw
 
 			CurrentPedGunSkill = CurrentPedGunSkill + 1
-			print('skill ' ..CurrentPedGunSkill)
+			print('name: '.. weaponData.NameSec .. 'skill ' ..CurrentPedGunSkill)
 
 			if MovementSpeed > 69 then
 				MovementSpeed = 69
@@ -75,13 +77,13 @@ Citizen.CreateThread(function()
 				end
 
 
-			
+				print(pitch.. ' ' .. yaw)
 
 				applyRecoil.Pitch, applyRecoil.Yaw = calComponentRecoil(weaponHash, skillPitch, skillYaw)
                 -- HandleCameraDistanceScale(ped)
 				
-				SetGameplayCamRelativePitch(currentPitch + applyRecoil.Pitch, 1.0)
-				SetGameplayCamRelativeHeading(currentYaw + applyRecoil.Yaw)
+				SetGameplayCamRelativePitch(currentPitch + pitch, 1.0)
+				SetGameplayCamRelativeHeading(currentYaw + yaw)
 				
 				ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', 0.03)				
 			end

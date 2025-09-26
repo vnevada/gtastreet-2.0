@@ -14,15 +14,15 @@ function SQL_UpdateWeaponSkill(license, nameWeapon, value)
 	-- 	]],
 	-- 	{ nameWeapon, license, value }
     -- )
-	print(string.format("[SQL_UpdateWeaponSkill] license: %s | weapon: %s | value: %d", license, nameWeapon, value))
+	-- print(string.format("[SQL_UpdateWeaponSkill] license: %s | weapon: %s | value: %d", license, nameWeapon, value))
 end
 
 
 function SQL_GetWeaponSkill(license, nameWeapon, cb)
-    print(string.format("[SQL_GetWeaponSkill] license: %s | weapon: %s", license, nameWeapon))
+    -- print(string.format("[SQL_GetWeaponSkill] license: %s | weapon: %s", license, nameWeapon))
 
     if not cb then
-        print("[SQL_GetWeaponSkill] Missing callback!")
+        -- print("[SQL_GetWeaponSkill] Missing callback!")
         return
     end
 
@@ -78,15 +78,15 @@ end
 
 IsTableExists("skill_weapons", function(exists)
 	if exists then
-		print("Table skill_weapons exists!")
+		-- print("Table skill_weapons exists!")
 	else
-		print("Table skill_weapons does NOT exist!")
+		-- print("Table skill_weapons does NOT exist!")
 		SQL_CreateTable()
 	end
 end)
 
 
 -- exports["Weapon"]:OnWeaponChanged(function(oldWeapon, newWeapon)
--- 	print("Weapon changed from", oldWeapon, "to", newWeapon)
+-- 	-- print("Weapon changed from", oldWeapon, "to", newWeapon)
 
 -- end)
