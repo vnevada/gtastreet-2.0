@@ -31,3 +31,11 @@ RegisterCommand('crosshair', function(source)
     if not IsPremium() then return Notify(6000, 'error', 'Không phải Premium Account.', 'Bạn cần kích hoạt Premium Account để sử dụng tính năng này.') end
     exports.vCrosshair:SelectCrosshair()
 end)
+
+RegisterCommand('wam', function()
+    if not IsPremium() then
+        return Notify(6000, 'error', 'Không phải Premium Account.',
+            'Bạn cần kích hoạt Premium Account để sử dụng tính năng này.')
+    end
+    TriggerEvent('Andyyy:OpenWAM')
+end, false)

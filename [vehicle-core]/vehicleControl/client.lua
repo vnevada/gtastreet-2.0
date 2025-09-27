@@ -130,7 +130,7 @@ RegisterNetEvent('VehicleControl:client:Engine', function()
         currentState = GetIsVehicleEngineRunning(vehicleId) -- fallback an toàn hơn state
     end
 
-    print("[DEBUG] /engine pressed. Remembered engine state:", currentState)
+    -- print("[DEBUG] /engine pressed. Remembered engine state:", currentState)
 
     if currentState then
         ExecuteCommand(('ame đã tắt động cơ phương tiện xe %s.'):format(GetVehicleName(vehicleId)))
@@ -180,7 +180,7 @@ end, false)
 function SetVehicleEngine(vehicleId, boolen)
     local plate = GetVehicleNumberPlateText(vehicleId)
 
-    print("[DEBUG] SetVehicleEngine", vehicleId, "TargetState:", boolen)
+    -- print("[DEBUG] SetVehicleEngine", vehicleId, "TargetState:", boolen)
 
     -- Bật/tắt động cơ (tham số 3 = instantly, tham số 4 = disableAutoStart)
     -- disableAutoStart = true: ngăn GTA tự khởi động lại engine khi vào xe
@@ -203,8 +203,8 @@ function SetVehicleEngine(vehicleId, boolen)
     LastEngineState[plate] = boolen
     LastLocalEngineState[plate] = boolen
 
-    print("[DEBUG] Final States -> EngineRunning:", GetIsVehicleEngineRunning(vehicleId),
-          "Frozen:", IsEntityPositionFrozen(vehicleId))
+    -- print("[DEBUG] Final States -> EngineRunning:", GetIsVehicleEngineRunning(vehicleId),
+    --       "Frozen:", IsEntityPositionFrozen(vehicleId))
 end
 
 
@@ -228,12 +228,12 @@ Citizen.CreateThread(function()
 
                             -- BÊN TRONG THREAD ĐỒNG BỘ ENGINE STATE
                             if engineState then
-                                print("[DEBUG] Force ON engine:", plate)
+                                -- print("[DEBUG] Force ON engine:", plate)
                                 SetVehicleEngineOn(vehicle, true, true, true)
                                 SetVehicleKeepEngineOnWhenAbandoned(vehicle, true)
                                 -- KHÔNG đụng vào Freeze/Undriveable ở đây
                             else
-                                print("[DEBUG] Force OFF engine:", plate)
+                                -- print("[DEBUG] Force OFF engine:", plate)
                                 SetVehicleEngineOn(vehicle, false, true, true)
                                 SetVehicleKeepEngineOnWhenAbandoned(vehicle, false)
                                 -- KHÔNG đụng vào Freeze/Undriveable ở đây
