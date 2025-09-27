@@ -26,6 +26,10 @@ config = {
         "WEAPON_FLAREGUN",
         "WEAPON_STUNGUN",
         "WEAPON_REVOLVER",
+        "WEAPON_G2CTX",
+        "WEAPON_GLOCK20",
+        "WEAPON_GLOCK20S",
+        "WEAPON_SNUBNOSED",
     },
 
     -- Weapons for drawing animations.
@@ -45,5 +49,9 @@ config = {
         "WEAPON_FLAREGUN",
         "WEAPON_STUNGUN",
         "WEAPON_REVOLVER",
+        "WEAPON_G2CTX",
+        "WEAPON_GLOCK20",
+        "WEAPON_GLOCK20S",
+        "WEAPON_SNUBNOSED",
     },
 }
