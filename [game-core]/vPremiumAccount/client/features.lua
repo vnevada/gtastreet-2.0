@@ -34,6 +34,8 @@ end)
 
 RegisterCommand('wam', function()
     if not IsPremium() then
-        return Notify(6000, 'error', 'Không phải Premium Account.', 'Bạn cần kích hoạt Premium Account để sử dụng tính năng này.')
+        return Notify(6000, 'error', 'Không phải Premium Account.',
+            'Bạn cần kích hoạt Premium Account để sử dụng tính năng này.')
     end
+    TriggerEvent('Andyyy:OpenWAM')
 end, false)
