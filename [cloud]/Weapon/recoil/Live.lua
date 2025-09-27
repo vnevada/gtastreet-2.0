@@ -31,7 +31,9 @@ Citizen.CreateThread(function()
 
 		if not hasWeapon or weaponHash == `WEAPON_UNARMED` then
 			Citizen.Wait(1500)
-			print('no arm')
+			-- print('no arm')
+		else if weaponHash == `WEAPON_G2CTX` then
+			Citizen.Wait(3)
 		else
 			Citizen.Wait(7)
 		end
@@ -52,7 +54,7 @@ Citizen.CreateThread(function()
 			local pitch, yaw
 
 			CurrentPedGunSkill = CurrentPedGunSkill + 1
-			print('name: '.. weaponData.NameSec .. 'skill ' ..CurrentPedGunSkill)
+			-- print('name: '.. weaponData.NameSec .. 'skill ' ..CurrentPedGunSkill)
 
 			if MovementSpeed > 69 then
 				MovementSpeed = 69
@@ -77,7 +79,7 @@ Citizen.CreateThread(function()
 				end
 
 
-				print(pitch.. ' ' .. yaw)
+				-- print(pitch.. ' ' .. yaw)
 
 				applyRecoil.Pitch, applyRecoil.Yaw = calComponentRecoil(weaponHash, skillPitch, skillYaw)
                 -- HandleCameraDistanceScale(ped)
