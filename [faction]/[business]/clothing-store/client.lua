@@ -78,7 +78,7 @@ local heading
 local onClothingStore = false
 
 local ClothesData = {
-    Buy = 1
+    Buy = 200
 }
 
 function GetPedSex()
