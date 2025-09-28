@@ -65,6 +65,7 @@ Ui.Alert = function (data) {
     }
 
     if (data.color) {
+        console.log('DEBUG: ' + 'rgb(' + data.color + ')')
         $('.dp-alert-color').show();
         $(".dp-alert-cont h5").show();
         $('.dp-alert-color').css("background-color", 'rgb(' + data.color + ')');
