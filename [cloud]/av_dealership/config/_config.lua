@@ -1,5 +1,5 @@
 Config = {}
-Config.Debug = true -- Use it to find and debug possible errors, it will print info client and server side
+Config.Debug = false -- Use it to find and debug possible errors, it will print info client and server side
 Config.ZonesDebug = false -- Use it to draw the interactive zones for debug only
 Config.AdminCommand = "admin:dealership" -- Command used to open the admin panel /admin:dealership by default
 Config.AdminGroups = {"group.admin", "group.god"} -- Admin groups with access to AdminCommand, groups are based on your ACE Permissions
