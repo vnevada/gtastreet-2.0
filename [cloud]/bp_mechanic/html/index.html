@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css"/>
+    <link rel="stylesheet" href="main.css">
+    <script src="assets/howler.min.js" type="text/javascript"></script>
+    
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="billwait" style="display: none;">
+        <div class="billwait_menu">
+            <div class="billwait_menu_timer">
+                <svg width="2vh" height="2vh" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="timer"> <g id="timer_2"> <path id="Combined Shape" fill-rule="evenodd" clip-rule="evenodd" d="M23.0126 6H25.0126V8.02701C24.6774 8.00842 24.3398 7.999 24 7.999C23.6687 7.999 23.3395 8.00795 23.0126 8.02563V6ZM28 6H27.0126V8.25005C29.992 8.75219 32.7229 9.98647 35.014 11.7614L36.0849 10.6905L35.3691 9.97471C34.9786 9.58418 34.9786 8.95102 35.3691 8.56049C35.7596 8.16997 36.3928 8.16997 36.7833 8.56049L39.6113 11.3885C40.0018 11.779 40.0018 12.4122 39.6113 12.8027C39.2208 13.1932 38.5876 13.1932 38.1971 12.8027L37.4991 12.1047L36.5285 13.0753C39.9028 16.3471 42 20.9284 42 25.999C42 35.9393 33.9403 43.999 24 43.999C14.0597 43.999 6 35.9393 6 25.999C6 17.0764 12.4938 9.66908 21.0126 8.24582V6H20C19.4477 6 19 5.55228 19 5C19 4.44772 19.4477 4 20 4H28C28.5523 4 29 4.44772 29 5C29 5.55228 28.5523 6 28 6ZM21.0126 10.2775V11.093C21.0126 11.6453 21.4603 12.093 22.0126 12.093C22.5649 12.093 23.0126 11.6453 23.0126 11.093V10.029C23.3392 10.0091 23.6684 9.999 24 9.999C32.8357 9.999 40 17.1633 40 25.999C40 34.8347 32.8357 41.999 24 41.999C15.1643 41.999 8 34.8347 8 25.999C8 18.1842 13.6043 11.6769 21.0126 10.2775ZM24 24.999C24.5517 24.999 25 25.4473 25 25.999C25 26.5507 24.5517 26.999 24 26.999C23.4483 26.999 23 26.5507 23 25.999C23 25.4473 23.4483 24.999 24 24.999ZM25 23.1698V15.005C25 14.4527 24.5523 14.005 24 14.005C23.4477 14.005 23 14.4527 23 15.005V23.1698C21.8351 23.5819 21 24.6933 21 25.999C21 27.6553 22.3437 28.999 24 28.999C25.6563 28.999 27 27.6553 27 25.999C27 24.6933 26.1649 23.5819 25 23.1698Z" fill="#5DDBBE"/> </g> </g> </svg>
+                <div class="billwait_menu_timer_text">255s Awaiting customer response...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="billquestion" style="display: none;">
+
+        <div class="billquestion_menu">
+            <div class="overlay_paymenu_top">
+                <div class="overlay_paymenu_top_1">
+                    INVOICE PAYMENT
+                </div>
+            </div>
+
+            <div class="overlay_paymenu_destext">
+                An invoice was sent by one person for the mechanical process.
+            </div>
+
+            <div class="billquestion_price">
+              3000$
+            </div>
+
+            <div class="overlay_paymenu_buttons">
+                <div class="overlay_paymenu_buttons_1" onclick="billquestionconfirm(true)">
+                    <div class="overlay_paymenu_buttons_1_text">
+                    Accept
+                    </div>
+                </div> 
+
+                <div class="overlay_paymenu_buttons_2" onclick="billquestionconfirm(false)">
+                    <div class="overlay_paymenu_buttons_2_text">
+                    Cancel
+                    </div>
+                </div> 
+            </div>
+
+            <div class="billquestion_menu_timer">
+                <svg width="2vh" height="2vh" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="timer"> <g id="timer_2"> <path id="Combined Shape" fill-rule="evenodd" clip-rule="evenodd" d="M23.0126 6H25.0126V8.02701C24.6774 8.00842 24.3398 7.999 24 7.999C23.6687 7.999 23.3395 8.00795 23.0126 8.02563V6ZM28 6H27.0126V8.25005C29.992 8.75219 32.7229 9.98647 35.014 11.7614L36.0849 10.6905L35.3691 9.97471C34.9786 9.58418 34.9786 8.95102 35.3691 8.56049C35.7596 8.16997 36.3928 8.16997 36.7833 8.56049L39.6113 11.3885C40.0018 11.779 40.0018 12.4122 39.6113 12.8027C39.2208 13.1932 38.5876 13.1932 38.1971 12.8027L37.4991 12.1047L36.5285 13.0753C39.9028 16.3471 42 20.9284 42 25.999C42 35.9393 33.9403 43.999 24 43.999C14.0597 43.999 6 35.9393 6 25.999C6 17.0764 12.4938 9.66908 21.0126 8.24582V6H20C19.4477 6 19 5.55228 19 5C19 4.44772 19.4477 4 20 4H28C28.5523 4 29 4.44772 29 5C29 5.55228 28.5523 6 28 6ZM21.0126 10.2775V11.093C21.0126 11.6453 21.4603 12.093 22.0126 12.093C22.5649 12.093 23.0126 11.6453 23.0126 11.093V10.029C23.3392 10.0091 23.6684 9.999 24 9.999C32.8357 9.999 40 17.1633 40 25.999C40 34.8347 32.8357 41.999 24 41.999C15.1643 41.999 8 34.8347 8 25.999C8 18.1842 13.6043 11.6769 21.0126 10.2775ZM24 24.999C24.5517 24.999 25 25.4473 25 25.999C25 26.5507 24.5517 26.999 24 26.999C23.4483 26.999 23 26.5507 23 25.999C23 25.4473 23.4483 24.999 24 24.999ZM25 23.1698V15.005C25 14.4527 24.5523 14.005 24 14.005C23.4477 14.005 23 14.4527 23 15.005V23.1698C21.8351 23.5819 21 24.6933 21 25.999C21 27.6553 22.3437 28.999 24 28.999C25.6563 28.999 27 27.6553 27 25.999C27 24.6933 26.1649 23.5819 25 23.1698Z" fill="#5DDBBE"/> </g> </g> </svg>
+                <div class="billquestion_menu_timer_text">255s For Time Out</div>
+
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="mechanic_infos" style="display: none;">
+
+        <div class="mechanic_infos_toptext">
+            FREECAM MODE
+        </div>
+        <div class="mechanic_infos_line"></div>
+        <div class="mechanic_infos_1">
+          
+
+            <div class="mechanic_infos_1_text">
+                Mouse Hold
+            </div>
+
+            <div class="mechanic_infos_1_icon">
+                 <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2vh" height="2vh" viewBox="0 0 356.572 356.572" xml:space="preserve"> <g> <path d="M181.563,0C120.762,0,59.215,30.525,59.215,88.873V237.5c0,65.658,53.412,119.071,119.071,119.071 c65.658,0,119.07-53.413,119.07-119.071V88.873C297.356,27.809,237.336,0,181.563,0z M274.945,237.5 c0,53.303-43.362,96.657-96.659,96.657c-53.299,0-96.657-43.354-96.657-96.657v-69.513c20.014,6.055,57.685,15.215,102.221,15.215 c28.515,0,59.831-3.809,91.095-14.567V237.5z M274.945,144.794c-81.683,31.233-168.353,7.716-193.316-0.364V88.873 c0-43.168,51.489-66.46,99.934-66.46c46.481,0,93.382,20.547,93.382,66.46V144.794z M190.893,48.389v81.248 c0,6.187-5.023,11.208-11.206,11.208c-6.185,0-11.207-5.021-11.207-11.208V48.389c0-6.186,5.021-11.207,11.207-11.207 C185.869,37.182,190.893,42.203,190.893,48.389z M154.938,40.068V143.73c-15.879,2.802-62.566-10.271-62.566-10.271 C80.233,41.004,154.938,40.068,154.938,40.068z"/> </g> </svg>
+            </div>
+        </div>
+
+        <div class="mechanic_infos_1">
+
+            <div class="mechanic_infos_1_text">
+                Show/Hide UI 
+            </div>
+
+            <div class="mechanic_infos_1_icon" >
+                <svg width='2.5vh' height='2.5vh' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><rect width='1vh' height='1vh' stroke='none' fill='#000000' opacity='0'/> <g transform="matrix(0.42 0 0 0.42 12 12)" > <g style="" > <g transform="matrix(1 0 0 1 0 14)" id="Layer_1" > <path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255, 255, 255); fill-rule: nonzero; opacity: 1;" transform=" translate(-24, -38)" d="M 37 42 L 11 42 C 8.8 42 7 40.2 7 38 L 7 34 L 41 34 L 41 38 C 41 40.2 39.2 42 37 42 z" stroke-linecap="round" /> </g> <g transform="matrix(1 0 0 1 0 -2.5)" id="Layer_1" > <path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(207,216,220); fill-rule: nonzero; opacity: 1;" transform=" translate(-24, -21.5)" d="M 39 37 L 9 37 C 7.9 37 7 36.1 7 35 L 7 8 C 7 6.9 7.9 6 9 6 L 39 6 C 40.1 6 41 6.9 41 8 L 41 35 C 41 36.1 40.1 37 39 37 z" stroke-linecap="round" /> </g> <g transform="matrix(1 0 0 1 -0.1 -2.6)" id="Layer_1" > <path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(84,110,122); fill-rule: nonzero; opacity: 1;" transform=" translate(-23.9, -21.4)" d="M 23.9 24.5 L 24 25 L 24 25 L 24.1 24.5 L 26.200000000000003 15.2 L 28.700000000000003 15.2 L 25.1 27.6 L 22.6 27.6 L 19.1 15.200000000000001 L 21.6 15.200000000000001 L 23.9 24.5 z" stroke-linecap="round" /> </g> </g> </g> </svg>
+             
+            </div>
+        </div>
+
+        <div class="mechanic_infos_1">
+
+            <div class="mechanic_infos_1_text">
+               Scroll Zoom
+            </div>
+
+            <div class="mechanic_infos_1_icon">
+                <svg id='Mouse_Scrolling_24' width='2.5vh' height='2.5vh' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><rect width='1vh' height='1vh' stroke='none' fill='white' opacity='0'/> <g transform="matrix(0.4 0 0 0.4 12 12)" > <path style="stroke: none; stroke-width: 1vh; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255, 255, 255); fill-rule: nonzero; opacity: 1;" transform=" translate(-24.99, -25)" d="M 25 0 C 15.070313 0 7 8.070313 7 18 L 7 24.6875 C 6.941406 24.882813 6.941406 25.085938 7 25.28125 L 7 32 C 7 41.929688 15.070313 50 25 50 C 34.929688 50 43 41.929688 43 32 L 43 25.1875 C 43.027344 25.054688 43.027344 24.914063 43 24.78125 L 43 18 C 43 8.070313 34.929688 0 25 0 Z M 25 2 C 33.847656 2 41 9.152344 41 18 L 41 24 L 9 24 L 9 18 C 9 9.152344 16.152344 2 25 2 Z M 24.90625 4.96875 C 24.863281 4.976563 24.820313 4.988281 24.78125 5 C 24.75 5.007813 24.71875 5.019531 24.6875 5.03125 C 24.65625 5.039063 24.625 5.050781 24.59375 5.0625 C 24.527344 5.097656 24.464844 5.140625 24.40625 5.1875 C 24.363281 5.214844 24.320313 5.246094 24.28125 5.28125 C 24.234375 5.328125 24.191406 5.382813 24.15625 5.4375 L 20.28125 9.28125 C 19.882813 9.679688 19.882813 10.320313 20.28125 10.71875 C 20.679688 11.117188 21.320313 11.117188 21.71875 10.71875 L 24 8.4375 L 24 17.5625 L 21.71875 15.28125 C 21.476563 15.03125 21.121094 14.925781 20.78125 15 C 20.40625 15.066406 20.105469 15.339844 20 15.703125 C 19.894531 16.070313 20.003906 16.460938 20.28125 16.71875 L 24.28125 20.71875 C 24.46875 20.914063 24.730469 21.023438 25 21.023438 C 25.269531 21.023438 25.53125 20.914063 25.71875 20.71875 L 29.71875 16.71875 C 30.117188 16.320313 30.117188 15.679688 29.71875 15.28125 C 29.320313 14.882813 28.679688 14.882813 28.28125 15.28125 L 26 17.5625 L 26 8.4375 L 28.28125 10.71875 C 28.679688 11.117188 29.320313 11.117188 29.71875 10.71875 C 30.117188 10.320313 30.117188 9.679688 29.71875 9.28125 L 25.84375 5.4375 C 25.808594 5.382813 25.765625 5.328125 25.71875 5.28125 C 25.574219 5.136719 25.390625 5.035156 25.1875 5 C 25.097656 4.976563 25 4.964844 24.90625 4.96875 Z M 9 26 L 41 26 L 41 32 C 41 40.847656 33.847656 48 25 48 C 16.152344 48 9 40.847656 9 32 Z" stroke-linecap="round" /> </g> </svg>
+                
+             
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <div class="mechanic-notify-container"></div>
+
+
+    <div class="overlay" style="display: none;">
+        <div class="overlay_askmenu" style="display: none;">
+           <div class="overlay_askmenu_toptext">
+              
+                <div class="overlay_askmenu_toptext_2">
+                    Are You Sure?
+                </div>
+           </div>
+
+           <div class="overlay_askmenu_destext">
+              Are you sure you want to add this to your order list?
+           </div>
+
+           <div class="overlay_askmenu_price">
+              $250,000
+           </div>
+
+            <div class="overlay_askmenu_buttons">
+              <div class="overlay_askmenu_buttons_1" onclick="addtolist(true)" >
+                    <div class="overlay_askmenu_buttons_1_text" >
+                        Add List
+                    </div>
+              </div>
+
+               <div class="overlay_askmenu_buttons_2" onclick="addtolist(false)">
+                    <div class="overlay_askmenu_buttons_2_text">
+                        Cancel
+                    </div>
+              </div>
+           </div>
+       </div>
+
+      
+
+
+       <div class="overlay_paymenu" style="display: none;">
+           <div class="overlay_paymenu_top">
+                <div class="overlay_paymenu_top_1">
+                    PAYMENT
+                </div>
+           </div>
+
+           <div class="overlay_paymenu_destext">
+               Please select your payment method to complete your payment.
+           </div>
+
+           <div class="overlay_paymenu_price">
+            3000$
+           </div>
+
+           <div class="overlay_paymenu_buttons">
+               <div class="overlay_paymenu_buttons_1" onclick="payconfirm()">
+                   <div class="overlay_paymenu_buttons_1_text">
+                    Pay Order
+                   </div>
+               </div> 
+
+                <div class="overlay_paymenu_buttons_2" onclick="paycancel()">
+                   <div class="overlay_paymenu_buttons_2_text">
+                    Cancel
+                   </div>
+               </div> 
+           </div>
+
+           <div class="overlay_paymenu_playerlist">
+                <div class="overlay_paymenu_playerlist_text">
+                   Click to create an invoice for the customer.
+                </div>
+
+                <div class="checkbox-wrapper-4">
+                    <input class="inp-cbx" id="morning" type="checkbox"/>
+                    <label class="cbx" for="morning"><span>
+                    <svg width="12px" height="10px">
+                        <use xlink:href="#check-4"></use>
+                    </svg>
+                    <svg class="inline-svg">
+                        <symbol id="check-4" viewbox="0 0 12 10">
+                        <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+                        </symbol>
+                    </svg>
+                </div>
+           </div>
+
+           <div class="overlay_paymenu_playerlist_list" style="display: none;">
+                <div class="custom-select">
+                    <select id="customselectid">
+                        <option value="none">None Select</option>
+                        <option value="premium">Adanalı Nevzat</option>
+                        <option value="realpark">Berkay</option>
+                    </select>
+                </div>
+           </div>
+       </div>
+
+
+       <div class="overlay_safemoney" style="display: none;">
+            <div class="overlay_safemoney_top">
+                <div class="overlay_safemoney_top_1" id="safeoverlmoneywrite">
+                    WITHDRAW
+                </div>
+           </div>
+
+           <div class="overlay_safemoney_destext">
+               Enter the amount you wish to withdraw
+           </div>
+
+           <div class="overlay_safemoney_price">
+            3000$
+           </div>
+
+           <input type="number" class="overlay_safemoney_input">
+
+           <div class="overlay_safemoney_buttons">
+               <div class="overlay_safemoney_buttons_1" onclick="safemoney(true)">
+                   <div class="overlay_safemoney_buttons_1_text">
+                    Confirm
+                   </div>
+               </div> 
+
+                <div class="overlay_safemoney_buttons_2" onclick="safemoney(false)">
+                   <div class="overlay_safemoney_buttons_2_text">
+                    Cancel
+                   </div>
+               </div> 
+           </div>
+       </div>
+      
+    </div>
+
+    <div class="mechanic_orderlist" style="display: none;">
+        <div class="mechanic_orderlist_orders">
+            <svg width="30vh" height="40vh" viewBox="0 0 203 315" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M18.0881 3.68379C18.8273 2.21731 20.921 2.21732 21.6601 3.68379L35.6239 31.3896C36.2943 32.7198 35.3275 34.2897 33.838 34.2897H5.9103C4.42074 34.2897 3.4539 32.7198 4.12431 31.3896L18.0881 3.68379Z" fill="#9A9A9A"/> <path d="M57.8362 3.68379C58.5753 2.21731 60.669 2.21732 61.4082 3.68379L75.372 31.3896C76.0424 32.7198 75.0756 34.2897 73.586 34.2897H45.6583C44.1688 34.2897 43.2019 32.7198 43.8724 31.3896L57.8362 3.68379Z" fill="#9A9A9A"/> <path d="M97.5847 3.68379C98.3238 2.21731 100.418 2.21732 101.157 3.68379L115.121 31.3896C115.791 32.7198 114.824 34.2897 113.335 34.2897H85.4069C83.9173 34.2897 82.9505 32.7198 83.6209 31.3896L97.5847 3.68379Z" fill="#9A9A9A"/> <path d="M137.333 3.68379C138.072 2.21731 140.166 2.21732 140.905 3.68379L154.869 31.3896C155.539 32.7198 154.572 34.2897 153.083 34.2897H125.155C123.665 34.2897 122.699 32.7198 123.369 31.3896L137.333 3.68379Z" fill="#9A9A9A"/> <path d="M177.089 3.54359C177.828 2.07712 179.921 2.07712 180.661 3.54359L194.624 31.2494C195.295 32.5796 194.328 34.1495 192.838 34.1495H164.911C163.421 34.1495 162.454 32.5796 163.125 31.2494L177.089 3.54359Z" fill="#9A9A9A"/> <path d="M203 298.308L203 15.6916L1.52588e-05 15.6916L1.52588e-05 298.308H203Z" fill="#9A9A9A"/> <path d="M182.439 307.446C180.961 310.378 176.773 310.378 175.295 307.446L164.579 286.183C163.238 283.523 165.172 280.383 168.151 280.383H189.583C192.562 280.383 194.496 283.523 193.155 286.183L182.439 307.446Z" fill="#9A9A9A"/> <path d="M142.691 307.446C141.213 310.378 137.025 310.378 135.547 307.446L124.831 286.183C123.49 283.523 125.424 280.383 128.403 280.383H149.835C152.814 280.383 154.748 283.523 153.407 286.183L142.691 307.446Z" fill="#9A9A9A"/> <path d="M102.942 307.446C101.464 310.378 97.2768 310.378 95.7985 307.446L85.0824 286.183C83.7416 283.523 85.6752 280.383 88.6543 280.383H110.087C113.066 280.383 114.999 283.523 113.659 286.183L102.942 307.446Z" fill="#9A9A9A"/> <path d="M63.1944 307.446C61.7162 310.378 57.5287 310.378 56.0505 307.446L45.3343 286.183C43.9935 283.523 45.9272 280.383 48.9063 280.383H70.3386C73.3177 280.383 75.2514 283.523 73.9106 286.183L63.1944 307.446Z" fill="#9A9A9A"/> <path d="M23.4459 307.446C21.9677 310.378 17.7802 310.378 16.302 307.446L5.58579 286.183C4.24497 283.523 6.17864 280.383 9.15776 280.383H30.5901C33.5692 280.383 35.5029 283.523 34.1621 286.183L23.4459 307.446Z" fill="#9A9A9A"/> <rect x="31" y="80" width="141" height="1" fill="black" fill-opacity="0.33"/> <rect x="106" y="215" width="74" height="1" fill="black" fill-opacity="0.33"/> <path d="M52.3471 254.58H48V282.42H52.3471V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M64.2183 254.58H56.1929V282.42H64.2183V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M73.2466 254.58H67.2275V282.42H73.2466V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M81.9411 254.58H78.5972V282.42H81.9411V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M93.1432 254.58H87.4585V282.42H93.1432V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M103.008 254.58H97.6577V282.42H103.008V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M111.869 254.58H108.86V282.42H111.869V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M124.409 254.58H116.384V282.42H124.409V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M133.271 254.58H127.586V282.42H133.271V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M142.132 254.58H138.788V282.42H142.132V254.58Z" fill="black" fill-opacity="0.4"/> <path d="M153 254.58H147.984V282.42H153V254.58Z" fill="black" fill-opacity="0.4"/> </svg>
+            <div class="mechanic_orderlist_toptext">
+                ORDER LIST
+            </div>
+
+            <div class="mechanic_orderlist_list">
+                <div class="mechanic_orderlist_list_item">
+                    <div class="mechanic_orderlist_list_item_1">
+                        Custom Wheel 
+                    </div>
+
+                    <div class="mechanic_orderlist_list_item_2">
+                        $ 3.000
+                    </div>
+                </div>
+                <div class="mechanic_orderlist_list_item"> <div class="mechanic_orderlist_list_item_1"> Custom Wheel </div> <div class="mechanic_orderlist_list_item_2"> $ 3.000 </div> </div>
+                <div class="mechanic_orderlist_list_item"> <div class="mechanic_orderlist_list_item_1"> Custom Wheel </div> <div class="mechanic_orderlist_list_item_2"> $ 3.000 </div> </div>
+                <div class="mechanic_orderlist_list_item"> <div class="mechanic_orderlist_list_item_1"> Custom Wheel </div> <div class="mechanic_orderlist_list_item_2"> $ 3.000 </div> </div>
+            </div>
+
+            <div class="mechanic_orderlist_total">
+                <div class="mechanic_orderlist_total_item">
+                    <div class="mechanic_orderlist_total_item_1">
+                        Total Price
+                    </div>
+
+                    <div class="mechanic_orderlist_total_item_2">
+                        $ 30.000
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        
+    </div>
+
+    <div class="mechanicmain" style="display: none;">
+
+        <div class="freecam-area"></div>
+
+        <div class="mechanicmain_gradient_right">
+            <img src="gradient1.svg" alt="">
+        </div>
+
+        <div class="mechanicmain_gradient_left">
+            <img src="gradient.svg" alt="">
+        </div>
+     
+
+        <div class="mechanicmain_img1">
+            <img src="mechanic_bar.png" alt="">
+        </div>
+
+        <div class="mechanicmain_img2">
+            <img src="cartunning.png" alt="">
+        </div>
+       
+        <div class="mechanicmain_left">
+            <div class="mechanicmain_left_1">
+                <div class="mechanicmain_left_1_exit">
+                    <div class="mechanicmain_left_1_exit_1">
+                        <div class="mechanicmain_left_1_exit_text">
+                            ESC
+                        </div>
+                    </div>
+                    <div class="mechanicmain_left_1_exit_2">
+                        Close Tuning      
+                    </div>
+                </div>
+
+                <div class="mechanicmain_left_1_toplabel">
+                    <div class="mechanicmain_left_1_toplabel_iconimg">
+                        <img src="mechanic_icon.png" alt="">
+                    </div>
+
+                    <div class="mechanicmain_left_1_toplabel_1">
+                        CAR TUNING
+                    </div>
+
+                    <div class="mechanicmain_left_1_toplabel_2">
+                        Advanced vehicle modification system with premium components and professional installation services.
+                    </div>
+                </div>
+
+                <!-- <div class="mechanicmain_left_1_banner">
+                    <img src="assets/bannermain.png" alt="">
+                </div> -->
+
+                <div class="mechanicmain_left_1_mainlist">
+                    <div class="mechanicmain_left_1_mainlist_item">
+                        <div class="mechanicmain_left_1_mainlist_item_img">
+                            <img src="icons/turbo.png" alt="">
+                        </div>
+                        <div class="mechanicmain_left_1_mainlist_item_text">
+                            ENGINE
+                        </div>
+                    </div>
+                    <div class="mechanicmain_left_1_mainlist_item"> <div class="mechanicmain_left_1_mainlist_item_img"> <img src="icons/Brakes.png" alt=""> </div> <div class="mechanicmain_left_1_mainlist_item_text"> ENGINE </div> </div>
+                    <div class="mechanicmain_left_1_mainlist_item"> <div class="mechanicmain_left_1_mainlist_item_img"> <img src="icons/turbo.png" alt=""> </div> <div class="mechanicmain_left_1_mainlist_item_text"> ENGINE </div> </div>
+                    <div class="mechanicmain_left_1_mainlist_item"> <div class="mechanicmain_left_1_mainlist_item_img"> <img src="icons/custom-tire.png" alt=""> </div> <div class="mechanicmain_left_1_mainlist_item_text"> ENGINE </div> </div>
+                    <div class="mechanicmain_left_1_mainlist_item"> <div class="mechanicmain_left_1_mainlist_item_img"> <img src="icons/motor.png" alt=""> </div> <div class="mechanicmain_left_1_mainlist_item_text"> ENGINE </div> </div>
+                    <div class="mechanicmain_left_1_mainlist_item"> <div class="mechanicmain_left_1_mainlist_item_img"> <img src="icons/turbo.png" alt=""> </div> <div class="mechanicmain_left_1_mainlist_item_text"> ENGINE </div> </div>
+                    <div class="mechanicmain_left_1_mainlist_item"> <div class="mechanicmain_left_1_mainlist_item_img"> <img src="icons/turbo.png" alt=""> </div> <div class="mechanicmain_left_1_mainlist_item_text"> ENGINE </div> </div>
+
+                    
+                </div>
+
+                <div class="mechanicmain_left_1_line"></div>
+
+                <div class="mechanicmain_left_1_sublist">
+                    <div class="mechanicmain_left_1_sublist_item">
+                        <div class="mechanicmain_left_1_sublist_item_1">
+                            ENGINE #1
+                        </div>
+
+                        <div class="mechanicmain_left_1_sublist_item_2">
+                            $ 30,000
+                        </div>
+                    </div>
+                    <div class="mechanicmain_left_1_sublist_item"> <div class="mechanicmain_left_1_sublist_item_1"> ENGINE #1 </div> <div class="mechanicmain_left_1_sublist_item_2"> $ 30,000 </div> </div>
+                    <div class="mechanicmain_left_1_sublist_item"> <div class="mechanicmain_left_1_sublist_item_1"> ENGINE #1 </div> <div class="mechanicmain_left_1_sublist_item_2"> $ 30,000 </div> </div>
+                    <div class="mechanicmain_left_1_sublist_item"> <div class="mechanicmain_left_1_sublist_item_1"> ENGINE #1 </div> <div class="mechanicmain_left_1_sublist_item_2"> $ 30,000 </div> </div>
+                    <div class="mechanicmain_left_1_sublist_item"> <div class="mechanicmain_left_1_sublist_item_1"> ENGINE #1 </div> <div class="mechanicmain_left_1_sublist_item_2"> $ 30,000 </div> </div>
+                    <div class="mechanicmain_left_1_sublist_item"> <div class="mechanicmain_left_1_sublist_item_1"> ENGINE #1 </div> <div class="mechanicmain_left_1_sublist_item_2"> $ 30,000 </div> </div>
+                    <div class="mechanicmain_left_1_sublist_item"> <div class="mechanicmain_left_1_sublist_item_1"> ENGINE #1 </div> <div class="mechanicmain_left_1_sublist_item_2"> $ 30,000 </div> </div>
+                    <div class="mechanicmain_left_1_sublist_item"> <div class="mechanicmain_left_1_sublist_item_1"> ENGINE #1 </div> <div class="mechanicmain_left_1_sublist_item_2"> $ 30,000 </div> </div>
+                </div>
+
+
+                <div class="mechanicmain_left_1_line"></div>
+
+                <div class="mechanicmain_left_1_total">
+                    <div class="mechanicmain_left_1_total_1">
+                        Total:
+                    </div>
+
+                    <div class="mechanicmain_left_1_total_2">
+                        $ 400,000,000
+                    </div>
+
+                    <div class="mechanicmain_left_1_total_orderbutton" style="display: none;" onclick="OpenOrderList()">
+                        <svg width="3.2vh" height="3.5vh" viewBox="0 0 25 30" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect width="3.5vh" height="3.5vh" fill="#2E2E2E" fill-opacity="0.2"/> <path opacity="0.5" d="M18.3594 25.7396C19.0277 25.0591 20.0348 25.0591 20.7031 25.7396C21.1572 26.202 21.875 25.8328 21.875 25.1368V4.86324C21.875 4.16729 21.1572 3.79803 20.7031 4.2604C20.0348 4.94093 19.0277 4.94093 18.3594 4.2604C17.691 3.57987 16.684 3.57987 16.0156 4.2604C15.3473 4.94093 14.3402 4.94093 13.6719 4.2604C13.0035 3.57987 11.9965 3.57987 11.3281 4.2604C10.6598 4.94093 9.6527 4.94093 8.98438 4.2604C8.31605 3.57987 7.30895 3.57987 6.64062 4.2604C5.9723 4.94093 4.9652 4.94093 4.29688 4.2604C3.8428 3.79803 3.125 4.16729 3.125 4.86324V25.1368C3.125 25.8328 3.8428 26.202 4.29688 25.7396C4.9652 25.0591 5.9723 25.0591 6.64062 25.7396C7.30895 26.4201 8.31605 26.4201 8.98438 25.7396C9.6527 25.0591 10.6598 25.0591 11.3281 25.7396C11.9965 26.4201 13.0035 26.4201 13.6719 25.7396C14.3402 25.0591 15.3473 25.0591 16.0156 25.7396C16.684 26.4201 17.691 26.4201 18.3594 25.7396Z" fill="#777676"/> <path d="M7.03125 19.375C7.03125 18.8572 7.38103 18.4375 7.8125 18.4375H17.1875C17.619 18.4375 17.9688 18.8572 17.9688 19.375C17.9688 19.8928 17.619 20.3125 17.1875 20.3125H7.8125C7.38103 20.3125 7.03125 19.8928 7.03125 19.375Z" fill="#2E2E2E"/> <path d="M7.03125 15C7.03125 14.4822 7.38103 14.0625 7.8125 14.0625H17.1875C17.619 14.0625 17.9688 14.4822 17.9688 15C17.9688 15.5178 17.619 15.9375 17.1875 15.9375H7.8125C7.38103 15.9375 7.03125 15.5178 7.03125 15Z" fill="#2E2E2E"/> <path d="M7.03125 10.625C7.03125 10.1072 7.38103 9.6875 7.8125 9.6875H17.1875C17.619 9.6875 17.9688 10.1072 17.9688 10.625C17.9688 11.1428 17.619 11.5625 17.1875 11.5625H7.8125C7.38103 11.5625 7.03125 11.1428 7.03125 10.625Z" fill="#2E2E2E"/> </svg>
+                    </div>
+                </div>
+
+                <div class="mechanicmain_left_1_buttons">
+                    <div class="mechanicmain_left_1_buttons_1" onclick="purchaseclick()">
+                        <svg width="1.2vh" height="1.2vh" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_276_49)"> <path d="M15.797 14.789H13.7569V7.48825H15.797C16.2402 7.48825 16.6326 7.19491 16.7683 6.76417C16.9037 6.33238 16.7505 5.85965 16.3899 5.59682L9.24969 0.38198C8.89497 0.123324 8.41887 0.123324 8.06441 0.38198L0.924228 5.59682C0.563649 5.85965 0.410135 6.33212 0.545798 6.76417C0.680952 7.19491 1.07341 7.48825 1.51661 7.48825H3.55666V14.789H1.51661C0.952789 14.789 0.496582 15.2555 0.496582 15.832V16.875H16.817V15.832C16.817 15.2555 16.3608 14.789 15.797 14.789ZM7.63677 14.789H5.59671V7.48825H7.63677V14.789ZM11.7169 14.789H9.67682V7.48825H11.7169V14.789Z" fill="#5AFFCE"/> </g> <defs> <clipPath id="clip0_276_49"> <rect width="16.3204" height="16.6875" fill="white" transform="translate(0.496582 0.1875)"/> </clipPath> </defs> </svg>
+
+                        <div class="mechanicmain_left_1_buttons_1_text">
+                            PURCHASE
+                        </div>
+                    </div>
+
+                    <div class="mechanicmain_left_1_buttons_2" onclick="allrestart()">
+                       
+                       <svg width="1.2vh" height="1.2vh" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_276_46)"> <path d="M15.534 8.64384C15.534 10.6206 14.766 12.5164 13.3989 13.9142C12.0319 15.312 10.1778 16.0972 8.24453 16.0972C6.31124 16.0972 4.45714 15.312 3.09011 13.9142C1.72307 12.5164 0.955078 10.6206 0.955078 8.64384H1.52493C1.51926 10.3149 2.10735 11.9312 3.17984 13.1922C4.25232 14.4532 5.7362 15.2729 7.35551 15.4991C8.97481 15.7252 10.6193 15.3423 11.9832 14.4215C13.3471 13.5008 14.3375 12.1049 14.7703 10.4935C15.2031 8.88202 15.0487 7.16471 14.336 5.6609C13.6232 4.15709 12.4006 2.96915 10.8954 2.318C9.39025 1.66684 7.70502 1.59681 6.15314 2.12091C4.60126 2.64501 3.28836 3.72758 2.4586 5.16728H5.5248V5.86259H1.44469V1.69072H2.12471V4.61103C2.97585 3.25726 4.23302 2.22186 5.70792 1.65989C7.18282 1.09793 8.79609 1.03966 10.3061 1.49379C11.8161 1.94792 13.1416 2.89003 14.0841 4.179C15.0265 5.46798 15.5352 7.03446 15.534 8.64384Z" fill="#FFFA5A"/> </g> <defs> <clipPath id="clip0_276_46"> <rect width="16.3204" height="16.6875" fill="white" transform="translate(0.0844727 0.300049)"/> </clipPath> </defs> </svg>
+
+                        <div class="mechanicmain_left_1_buttons_2_text">
+                            RESTART
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+           
+
+           
+        </div>
+
+
+
+
+
+
+        <div class="mechanicmain_right">
+            <div class="mechanicmain_right_balance">
+                <div class="mechanicmain_right_balance_1">
+                    Your Balance
+                </div>
+
+                <div class="mechanicmain_right_balance_2">
+                    431.242 $
+                </div>
+
+                <div class="mechanicmain_right_balance_img">
+                    <img src="money.png" alt="">
+                </div>
+            </div>
+
+
+            <div class="mechanicmain_right_2">
+               
+
+                <div class="mechanicmain_right_2_item" data-right="color">
+                    <div class="mechanicmain_right_2_item_img" >
+                        <svg fill="white" height="1.5vh" width="1.5vh" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <g data-name="Layer 2"> <g data-name="color-palette"> <rect width="24" height="24" opacity="0"/> <path d="M19.54 5.08A10.61 10.61 0 0 0 11.91 2a10 10 0 0 0-.05 20 2.58 2.58 0 0 0 2.53-1.89 2.52 2.52 0 0 0-.57-2.28.5.5 0 0 1 .37-.83h1.65A6.15 6.15 0 0 0 22 11.33a8.48 8.48 0 0 0-2.46-6.25zm-12.7 9.66a1.5 1.5 0 1 1 .4-2.08 1.49 1.49 0 0 1-.4 2.08zM8.3 9.25a1.5 1.5 0 1 1-.55-2 1.5 1.5 0 0 1 .55 2zM11 7a1.5 1.5 0 1 1 1.5-1.5A1.5 1.5 0 0 1 11 7zm5.75.8a1.5 1.5 0 1 1 .55-2 1.5 1.5 0 0 1-.55 2z"/> </g> </g> </svg>
+                      
+                    </div>
+                </div>
+
+                <div class="mechanicmain_right_2_item" data-right="camera">
+                    <div class="mechanicmain_right_2_item_img" >
+                       <svg  fill="white" height="1.2vh" width="1.2vh" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 472.615 472.615" xml:space="preserve"> <g> <g> <circle cx="236.308" cy="266.043" r="32.532"/> </g> </g> <g> <g> <path d="M342.971,97.314l-29.203-49.696H158.847l-29.203,49.696H0v327.683h472.615V97.314H342.971z M236.308,372.906 c-58.998,0-106.826-47.83-106.826-106.827c0-58.998,47.828-106.827,106.826-106.827c58.998,0,106.826,47.829,106.826,106.827 C343.134,325.077,295.306,372.906,236.308,372.906z M423.385,167.618h-60.381v-19.692h60.381V167.618z"/> </g> </g> </svg>
+                    </div>
+                </div>
+
+                <div class="mechanicmain_right_2_item" data-right="others">
+                    <div class="mechanicmain_right_2_item_img">
+                        <svg height="1.5vh" width="1.5vh" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 143.734 143.734" xml:space="preserve"> <g> <path style="fill:white;" d="M119.743,103.298l-29.84-29.84l24.22-24.22c7.864,1.826,16.457-0.269,22.597-6.408 c6.719-6.713,8.562-16.367,5.74-24.81l-11.403,11.397c-4.034,4.046-10.693,3.92-14.893-0.28 c-4.183-4.189-4.314-10.848-0.286-14.887l11.397-11.397c-8.425-2.84-18.074-0.985-24.804,5.74 c-6.128,6.122-8.216,14.714-6.385,22.591l-24.22,24.214L47.657,31.189c1.826-7.87-0.28-16.463-6.402-22.597 c-6.713-6.719-16.361-8.568-24.804-5.746l11.397,11.403c4.04,4.034,3.92,10.699-0.286,14.893 c-4.189,4.189-10.836,4.314-14.887,0.286L1.277,18.026c-2.828,8.431-0.979,18.092,5.752,24.81 c6.116,6.134,14.708,8.216,22.591,6.396l24.208,24.202l-29.834,29.834c-5.43-0.376-10.979,1.426-15.114,5.585 c-7.626,7.614-7.626,19.965,0,27.591c7.602,7.608,19.959,7.608,27.573,0c4.147-4.147,5.943-9.702,5.597-15.132l29.816-29.828 l29.84,29.84c-0.37,5.43,1.438,10.985,5.585,15.126c7.608,7.62,19.971,7.62,27.585,0c7.614-7.614,7.614-19.965,0-27.585 C130.728,104.719,125.173,102.917,119.743,103.298z M25.311,132.56l-9.923-2.649l-2.643-9.923l7.25-7.262l9.923,2.655l2.655,9.917 L25.311,132.56z M128.335,129.929l-9.917,2.643l-7.262-7.262l2.649-9.917l9.923-2.655l7.268,7.262L128.335,129.929z"/> </g> </svg>
+                    </div>
+                </div>
+
+                <div class="mechanicmain_right_2_item" data-right="settings">
+                    <div class="mechanicmain_right_2_item_img">
+                        <svg height="1.5vh" width="1.5vh" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M14.2788 2.15224C13.9085 2 13.439 2 12.5 2C11.561 2 11.0915 2 10.7212 2.15224C10.2274 2.35523 9.83509 2.74458 9.63056 3.23463C9.53719 3.45834 9.50065 3.7185 9.48635 4.09799C9.46534 4.65568 9.17716 5.17189 8.69017 5.45093C8.20318 5.72996 7.60864 5.71954 7.11149 5.45876C6.77318 5.2813 6.52789 5.18262 6.28599 5.15102C5.75609 5.08178 5.22018 5.22429 4.79616 5.5472C4.47814 5.78938 4.24339 6.1929 3.7739 6.99993C3.30441 7.80697 3.06967 8.21048 3.01735 8.60491C2.94758 9.1308 3.09118 9.66266 3.41655 10.0835C3.56506 10.2756 3.77377 10.437 4.0977 10.639C4.57391 10.936 4.88032 11.4419 4.88029 12C4.88026 12.5581 4.57386 13.0639 4.0977 13.3608C3.77372 13.5629 3.56497 13.7244 3.41645 13.9165C3.09108 14.3373 2.94749 14.8691 3.01725 15.395C3.06957 15.7894 3.30432 16.193 3.7738 17C4.24329 17.807 4.47804 18.2106 4.79606 18.4527C5.22008 18.7756 5.75599 18.9181 6.28589 18.8489C6.52778 18.8173 6.77305 18.7186 7.11133 18.5412C7.60852 18.2804 8.2031 18.27 8.69012 18.549C9.17714 18.8281 9.46533 19.3443 9.48635 19.9021C9.50065 20.2815 9.53719 20.5417 9.63056 20.7654C9.83509 21.2554 10.2274 21.6448 10.7212 21.8478C11.0915 22 11.561 22 12.5 22C13.439 22 13.9085 22 14.2788 21.8478C14.7726 21.6448 15.1649 21.2554 15.3694 20.7654C15.4628 20.5417 15.4994 20.2815 15.5137 19.902C15.5347 19.3443 15.8228 18.8281 16.3098 18.549C16.7968 18.2699 17.3914 18.2804 17.8886 18.5412C18.2269 18.7186 18.4721 18.8172 18.714 18.8488C19.2439 18.9181 19.7798 18.7756 20.2038 18.4527C20.5219 18.2105 20.7566 17.807 21.2261 16.9999C21.6956 16.1929 21.9303 15.7894 21.9827 15.395C22.0524 14.8691 21.9088 14.3372 21.5835 13.9164C21.4349 13.7243 21.2262 13.5628 20.9022 13.3608C20.4261 13.0639 20.1197 12.558 20.1197 11.9999C20.1197 11.4418 20.4261 10.9361 20.9022 10.6392C21.2263 10.4371 21.435 10.2757 21.5836 10.0835C21.9089 9.66273 22.0525 9.13087 21.9828 8.60497C21.9304 8.21055 21.6957 7.80703 21.2262 7C20.7567 6.19297 20.522 5.78945 20.2039 5.54727C19.7799 5.22436 19.244 5.08185 18.7141 5.15109C18.4722 5.18269 18.2269 5.28136 17.8887 5.4588C17.3915 5.71959 16.7969 5.73002 16.3099 5.45096C15.8229 5.17191 15.5347 4.65566 15.5136 4.09794C15.4993 3.71848 15.4628 3.45833 15.3694 3.23463C15.1649 2.74458 14.7726 2.35523 14.2788 2.15224ZM12.5 15C14.1695 15 15.5228 13.6569 15.5228 12C15.5228 10.3431 14.1695 9 12.5 9C10.8305 9 9.47716 10.3431 9.47716 12C9.47716 13.6569 10.8305 15 12.5 15Z" fill="white"/> </svg>
+                     
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mechanicmain_right_others">
+
+
+                <div class="mechanicmain_right_others_settings" data-panel="settings" style="display: none;">
+                 
+                    <div class="mechanicmain_right_others_settings_block">
+                        <h3>Vehicle Actions</h3>
+                        <div class="settings_btn" data-action="repair">
+                            <div class="settings_btn_1">
+                                <svg height="1.2vh" width="1.3vh" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 143.734 143.734" xml:space="preserve"> <g> <path style="fill:#5AFFCE;" d="M119.743,103.298l-29.84-29.84l24.22-24.22c7.864,1.826,16.457-0.269,22.597-6.408 c6.719-6.713,8.562-16.367,5.74-24.81l-11.403,11.397c-4.034,4.046-10.693,3.92-14.893-0.28 c-4.183-4.189-4.314-10.848-0.286-14.887l11.397-11.397c-8.425-2.84-18.074-0.985-24.804,5.74 c-6.128,6.122-8.216,14.714-6.385,22.591l-24.22,24.214L47.657,31.189c1.826-7.87-0.28-16.463-6.402-22.597 c-6.713-6.719-16.361-8.568-24.804-5.746l11.397,11.403c4.04,4.034,3.92,10.699-0.286,14.893 c-4.189,4.189-10.836,4.314-14.887,0.286L1.277,18.026c-2.828,8.431-0.979,18.092,5.752,24.81 c6.116,6.134,14.708,8.216,22.591,6.396l24.208,24.202l-29.834,29.834c-5.43-0.376-10.979,1.426-15.114,5.585 c-7.626,7.614-7.626,19.965,0,27.591c7.602,7.608,19.959,7.608,27.573,0c4.147-4.147,5.943-9.702,5.597-15.132l29.816-29.828 l29.84,29.84c-0.37,5.43,1.438,10.985,5.585,15.126c7.608,7.62,19.971,7.62,27.585,0c7.614-7.614,7.614-19.965,0-27.585 C130.728,104.719,125.173,102.917,119.743,103.298z M25.311,132.56l-9.923-2.649l-2.643-9.923l7.25-7.262l9.923,2.655l2.655,9.917 L25.311,132.56z M128.335,129.929l-9.917,2.643l-7.262-7.262l2.649-9.917l9.923-2.655l7.268,7.262L128.335,129.929z"/> </g> </svg>
+                                    Repair 
+                            </div>
+                           
+                        </div>
+                        <div class="settings_btn" data-action="clean">
+                            <div class="settings_btn_1">
+                                <svg width="1.4vh" height="1.4vh" viewBox="0 0 64 64" id="filled" xmlns="http://www.w3.org/2000/svg"><defs><style>.cls-1{fill:#5AFFCE;}.cls-1,.cls-2,.cls-3{stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px;}.cls-2{fill:none;}.cls-3{fill:#ffffff;}</style></defs><title/><path class="cls-1" d="M37.062,15.1177,5.8645,34.8148A4,4,0,0,0,4,38.1971v6.1894a3,3,0,0,0,1.3359,2.4962L18.76,55.8321a6,6,0,0,0,6.5321.0806L58.602,34.875A3,3,0,0,0,60,32.3385v-6.733a3,3,0,0,0-1.3359-2.4962l-11.8049-7.87A9,9,0,0,0,37.062,15.1177Z"/><path class="cls-2" d="M11.5,40.2661l8.41,5.607a4.3389,4.3389,0,0,0,4.7237.0583L54.5,27.0688"/><circle class="cls-3" cx="15" cy="26" r="6"/><circle class="cls-3" cx="27" cy="11" r="4"/><circle class="cls-3" cx="14" cy="12" r="2"/></svg>
+                                Clean
+                            </div>
+                           
+                        </div>
+                      
+                    </div>
+
+                  
+                    <div class="mechanicmain_right_others_settings_block_hand">
+                        <h3>Handling Settings</h3>
+
+                        <!-- ⚙️ Motor -->
+
+                        <div class="mechanicmain_right_others_settings_block_hand_list">
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Engine Power</label>
+                                <input type="range" class="stance_slider" data-key="fInitialDriveForce" min="0.1" max="2.0" step="0.01" value="1.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Max Speed</label>
+                                <input type="range" class="stance_slider" data-key="fInitialDriveMaxFlatVel" min="100" max="500" step="1" value="200">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Drive Inertia</label>
+                                <input type="range" class="stance_slider" data-key="fDriveInertia" min="0.5" max="3.0" step="0.01" value="1.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <!-- ⚙️ Şanzıman -->
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Clutch Shift Up</label>
+                                <input type="range" class="stance_slider" data-key="fClutchChangeRateScaleUpShift" min="0.1" max="10.0" step="0.1" value="1.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Clutch Shift Down </label>
+                                <input type="range" class="stance_slider" data-key="fClutchChangeRateScaleDownShift" min="0.1" max="10.0" step="0.1" value="1.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <!-- ⚙️ Fren -->
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Brake Force </label>
+                                <input type="range" class="stance_slider" data-key="fBrakeForce" min="0.1" max="5.0" step="0.1" value="1.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Brake Bias Front </label>
+                                <input type="range" class="stance_slider" data-key="fBrakeBiasFront" min="0.0" max="1.0" step="0.05" value="0.5">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Handbrake Force </label>
+                                <input type="range" class="stance_slider" data-key="fHandBrakeForce" min="0.1" max="5.0" step="0.1" value="1.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <!-- ⚙️ Süspansiyon -->
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Suspension Height </label>
+                                <input type="range" class="stance_slider" data-key="fSuspensionRaise" min="-0.5" max="0.5" step="0.01" value="0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Suspension Force </label>
+                                <input type="range" class="stance_slider" data-key="fSuspensionForce" min="0.1" max="10.0" step="0.1" value="2.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Suspension Comp Damping </label>
+                                <input type="range" class="stance_slider" data-key="fSuspensionCompDamp" min="0.1" max="10.0" step="0.1" value="2.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Suspension Rebound Damping </label>
+                                <input type="range" class="stance_slider" data-key="fSuspensionReboundDamp" min="0.1" max="10.0" step="0.1" value="2.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <!-- ⚙️ Yol Tutuş -->
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Traction Min </label>
+                                <input type="range" class="stance_slider" data-key="fTractionCurveMin" min="0.5" max="5.0" step="0.1" value="1.5">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Traction Max </label>
+                                <input type="range" class="stance_slider" data-key="fTractionCurveMax" min="0.5" max="5.0" step="0.1" value="2.5">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Low Speed Grip Loss </label>
+                                <input type="range" class="stance_slider" data-key="fLowSpeedTractionLossMult" min="0.0" max="2.0" step="0.05" value="1.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <!-- ⚙️ Ağırlık -->
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Mass</label>
+                                <input type="range" class="stance_slider" data-key="fMass" min="500" max="6000" step="50" value="1500">
+                                <span class="slider_value">1.0</span>
+                            </div>
+
+                            <div class="mechanicmain_right_others_settings_block_input">
+                                <label>Drag Coefficient</label>
+                                <input type="range" class="stance_slider" data-key="fInitialDragCoeff" min="0.1" max="20.0" step="0.1" value="5.0">
+                                <span class="slider_value">1.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mechanicmain_right_others_colorpart" data-panel="color" style="display: none;">
+                    <div class="mechanicmain_right_others_colorpart_top">
+                        COLOR I
+                    </div>
+
+                    <div class="mechanicmain_right_others_colorpart_colors">
+                        <div class="mechanicmain_right_others_colorpart_colors_arrowleft" onclick="prevColorMenu()">
+                            <svg width="1.3vh" height="1.3vh" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_190_47)"> <path d="M14.4037 0.441895C14.4773 0.44191 14.5493 0.463869 14.6105 0.504996C14.6717 0.546123 14.7194 0.604568 14.7475 0.672942C14.7757 0.741317 14.783 0.81655 14.7687 0.889124C14.7543 0.961698 14.7188 1.02835 14.6667 1.08066L6.33905 9.45129C6.22224 9.56942 6.15666 9.7292 6.15666 9.89575C6.15666 10.0623 6.22224 10.2221 6.33905 10.3402L14.6667 18.7103C14.7345 18.7809 14.7721 18.8754 14.7712 18.9735C14.7704 19.0716 14.7312 19.1654 14.6622 19.2348C14.5932 19.3042 14.4998 19.3435 14.4022 19.3444C14.3046 19.3452 14.2106 19.3075 14.1404 19.2394L5.81367 10.8693C5.55715 10.6108 5.41309 10.2607 5.41309 9.89563C5.41309 9.53059 5.55715 9.18045 5.81367 8.92201L14.1413 0.551641C14.2109 0.48164 14.3052 0.44218 14.4037 0.441895Z" fill="white"/> </g> <defs> <clipPath id="clip0_190_47"> <rect width="18.8122" height="18.907" fill="white" transform="translate(0.687012 0.441895)"/> </clipPath> </defs> </svg>
+                        </div>
+
+                        <div class="mechanicmain_right_others_colorpart_colors_real">
+                           <div id="colorPanel" style="width:100%; height:100%;"></div>
+                        </div>
+
+                        <div class="mechanicmain_right_others_colorpart_colors_arrowright" onclick="nextColorMenu()">
+                            <svg width="1.3vh" height="1.3vh" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_190_51)"> <path d="M5.93863 19.1932C5.865 19.1932 5.79302 19.1713 5.73181 19.1301C5.6706 19.089 5.6229 19.0306 5.59474 18.9622C5.56658 18.8938 5.55924 18.8186 5.57362 18.746C5.58801 18.6734 5.62348 18.6068 5.67556 18.5545L14.0032 10.1838C14.12 10.0657 14.1856 9.90593 14.1856 9.73938C14.1856 9.57283 14.12 9.41304 14.0032 9.2949L5.67556 0.924784C5.60775 0.854221 5.57023 0.759712 5.57108 0.661615C5.57193 0.563519 5.61107 0.469685 5.68009 0.400318C5.74911 0.33095 5.84248 0.291599 5.94008 0.290747C6.03769 0.289894 6.13172 0.327606 6.20193 0.395758L14.5286 8.76588C14.7851 9.02431 14.9292 9.37445 14.9292 9.7395C14.9292 10.1045 14.7851 10.4547 14.5286 10.7131L6.20095 19.0835C6.13138 19.1535 6.03706 19.193 5.93863 19.1932Z" fill="white"/> </g> <defs> <clipPath id="clip0_190_51"> <rect width="18.8122" height="18.907" fill="white" transform="translate(0.840332 0.29071)"/> </clipPath> </defs> </svg>
+                           
+                        </div>
+                    </div>
+
+                    <div class="mechanicmain_right_others_colorpart_reset" onclick="addColorOrder(this)">
+                        <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                       
+                        <div class="mechanicmain_right_others_colorpart_text">
+                            Order
+                        </div>
+                    </div>
+
+                 
+                </div>
+
+                <div class="mechanicmain_right_others_camera"  data-panel="camera" style="display: none;">
+                    <div class="mechanicmain_right_others_camera_1" onclick="Freecam()" id="freecamid">
+                        <svg width="1.4vh" height="1.4vh" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10.5775 14.0918C10.4922 14.0918 10.4033 14.0705 10.3234 14.026C10.1563 13.934 10.0449 13.759 10.0449 13.558C10.0449 13.4644 10.0691 13.3764 10.1115 13.3C11.0823 11.5148 13.446 6.47097 12.712 4.6173C12.6036 4.34361 12.433 4.17654 12.1753 4.09123C11.3435 3.81754 10.1332 5.25533 9.0651 6.52605C7.95965 7.83943 6.91462 9.07995 5.80386 9.16882C5.37376 9.20259 4.97743 9.06574 4.62732 8.76183C3.529 7.811 4.26299 5.99466 4.90991 4.39336C5.24935 3.5545 5.71321 2.40461 5.54615 2.05273C5.53903 2.03674 5.52482 2.0083 5.44128 1.98341C4.78548 1.77902 3.15041 3.78731 2.09297 5.71561C1.95079 5.97331 1.62732 6.06927 1.36963 5.92711C1.11193 5.78493 1.01597 5.46146 1.15813 5.20377C1.78016 4.0681 3.95196 0.408761 5.75764 0.966808C6.10421 1.07524 6.36369 1.29205 6.50941 1.59773C6.87554 2.37083 6.42233 3.49404 5.89803 4.795C5.41106 6.00175 4.80325 7.5053 5.32576 7.95851C5.49639 8.10603 5.62611 8.11668 5.7203 8.1078C6.38678 8.0545 7.3767 6.87974 8.24932 5.84182C9.59825 4.23876 10.9934 2.58236 12.5094 3.08176C13.0674 3.26481 13.4797 3.66114 13.7037 4.22808C14.7523 6.87795 11.4288 13.1125 11.0467 13.8145C10.9507 13.9905 10.7677 14.0918 10.5775 14.0918V14.0918Z" fill="#6CFFDD"/> </svg>
+
+                        <div class="mechanicmain_right_others_camera_1_text">
+                            FREE CAM
+                        </div>
+                    </div>
+
+                    <div class="mechanicmain_right_others_camera_1" onclick="RestartFreeCam()">
+                        <svg width="1.4vh" height="1.4vh" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_149_30)"> <path d="M12.1875 8.4375C12.1875 9.3646 11.9126 10.2709 11.3975 11.0417C10.8824 11.8126 10.1504 12.4134 9.29383 12.7682C8.4373 13.123 7.4948 13.2158 6.58552 13.0349C5.67623 12.8541 4.841 12.4076 4.18544 11.7521C3.52988 11.0965 3.08344 10.2613 2.90257 9.35199C2.7217 8.4427 2.81453 7.5002 3.16932 6.64367C3.5241 5.78714 4.12491 5.05506 4.89577 4.53999C5.66662 4.02492 6.5729 3.75 7.5 3.75H10.3979L8.71767 5.43066L9.375 6.09375L12.1875 3.28125L9.375 0.46875L8.71767 1.13156L10.3993 2.8125H7.5C6.38748 2.8125 5.29995 3.1424 4.37492 3.76048C3.44989 4.37857 2.72892 5.25707 2.30318 6.28491C1.87744 7.31274 1.76604 8.44374 1.98309 9.53488C2.20013 10.626 2.73586 11.6283 3.52253 12.415C4.3092 13.2016 5.31148 13.7374 6.40262 13.9544C7.49376 14.1715 8.62476 14.0601 9.6526 13.6343C10.6804 13.2086 11.5589 12.4876 12.177 11.5626C12.7951 10.6376 13.125 9.55002 13.125 8.4375H12.1875Z" fill="#6CFFDD" fill-opacity="1"/> </g> <defs> <clipPath id="clip0_149_30"> <rect width="15" height="15" rx="3" fill="white"/> </clipPath> </defs> </svg>
+                      
+
+                        <div class="mechanicmain_right_others_camera_1_text">
+                            RESTART
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mechanicmain_right_others_others" data-panel="others" style="display: none;">
+
+                    <div class="mechanicmain_right_others_others_list">
+                        <div class="mechanicmain_right_others_others_item" data-key="Metallic" > 
+                            <div class="mechanicmain_right_others_others_item_text"> METALIC </div>
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> 
+                                <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> 
+                                </svg> </div> <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('color1')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mechanicmain_right_others_others_item" data-key="Metallic2" > <div class="mechanicmain_right_others_others_item_text"> METALIC 2 </div> 
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> 
+                                    <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> 
+                                </div> 
+                                <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> 
+                                    <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> 
+                                </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('color2')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mechanicmain_right_others_others_item" data-key="Matte" > 
+                            <div class="mechanicmain_right_others_others_item_text"> MATTE </div> 
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('color1')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="mechanicmain_right_others_others_item" data-key="Matte2" > 
+                            <div class="mechanicmain_right_others_others_item_text"> MATTE 2 </div> 
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('color2')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="mechanicmain_right_others_others_item" data-key="Metal" > 
+                            <div class="mechanicmain_right_others_others_item_text"> METAL </div> 
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('color1')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="mechanicmain_right_others_others_item" data-key="Metal2" > 
+                            <div class="mechanicmain_right_others_others_item_text"> METAL 2 </div> 
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('color2')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="mechanicmain_right_others_others_item" data-key="Pearlescent" > 
+                            <div class="mechanicmain_right_others_others_item_text"> PEARL </div> 
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('pearlescent')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mechanicmain_right_others_others_item" data-key="Wheel" > 
+                            <div class="mechanicmain_right_others_others_item_text"> WHEEL </div> 
+                            <div class="mechanicmain_right_others_others_item_change"> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> 
+                                <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> 
+                            </div> 
+
+                            <div class="mechanicmain_right_others_others_item_addmain" style="display: none;" onclick="addColorExtra('wheelColor')">
+                                <div class="mechanicmain_right_others_others_item_add">
+                                    <svg fill="white" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1vh" height="1vh" viewBox="0 0 885.389 885.389" xml:space="preserve"> <g> <path d="M560.988,212.188c-179.2,0-324.4,145.2-324.4,324.4s145.2,324.4,324.4,324.4c179.2,0,324.4-145.2,324.4-324.4 S740.188,212.188,560.988,212.188z M745.789,570.188c0,11-9,20-20,20h-91.2c-11,0-20,9-20,20v91.2c0,11-9,20-20,20h-67.2 c-11,0-20-9-20-20v-91.2c0-11-9-20-20-20H386.188c-5.5,0-10-4.5-10-10v-77.199c0-11,9-20,20-20h91.201c11,0,20-9,20-20v-91.2 c0-11,9-20,20-20h67.2c11,0,20,9,20,20v91.2c0,11,9,20,20,20h91.2c11,0,20,9,20,20V570.188z"/> <path d="M153.588,416.489c5.6,0.1,10.7-3.301,12.8-8.4l60.7-145.8c2-4.9,5.9-8.8,10.8-10.8l145.8-60.7c5.2-2.2,8.5-7.2,8.4-12.8 c-0.101-5.6-3.601-10.6-8.8-12.6l-364.4-140.1c-5.1-1.9-10.8-0.7-14.6,3.1l-0.3,0.3c-3.8,3.8-5,9.6-3.1,14.6l140.1,364.399 C142.988,412.989,147.988,416.489,153.588,416.489z"/> </g> </svg>
+                                    <div class="mechanicmain_right_others_others_item_add_text">ORDER</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mechanicmain_right_others_others_item" data-key="SmokeColor" > <div class="mechanicmain_right_others_others_item_text"> SMOKE </div> <div class="mechanicmain_right_others_others_item_change"> <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> </div> </div>
+                        <div class="mechanicmain_right_others_others_item" data-key="BulletProof" > <div class="mechanicmain_right_others_others_item_text"> BULLETPROOF </div> <div class="mechanicmain_right_others_others_item_change"> <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> </div> </div>
+                        <div class="mechanicmain_right_others_others_item" data-key="DriftTire" > <div class="mechanicmain_right_others_others_item_text"> DRIFTTIRE </div> <div class="mechanicmain_right_others_others_item_change"> <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2.88075 0C2.90434 5.01412e-06 2.9274 0.00697513 2.94702 0.0200296C2.96663 0.0330841 2.98191 0.0516354 2.99093 0.0733388C2.99996 0.0950422 3.00231 0.118923 2.9977 0.141959C2.99309 0.164995 2.98172 0.186152 2.96504 0.202756L0.296697 2.85975C0.259267 2.89724 0.238256 2.94796 0.238256 3.00083C0.238256 3.05369 0.259267 3.10441 0.296697 3.14191L2.96504 5.79874C2.98676 5.82114 2.99879 5.85114 2.99852 5.88228C2.99824 5.91341 2.9857 5.9432 2.96359 5.96522C2.94147 5.98723 2.91156 5.99972 2.88028 6C2.84901 6.00027 2.81888 5.9883 2.79638 5.96666L0.128355 3.30983C0.0461594 3.2278 0 3.11666 0 3.00079C0 2.88492 0.0461594 2.77378 0.128355 2.69174L2.79669 0.0348356C2.81898 0.012616 2.84921 9.0571e-05 2.88075 0Z" fill="white"/> </svg> </div> <div class="mechanicmain_right_others_others_item_change_2"> <div class="mechanicmain_right_others_others_item_change_2_text"> Carbon Fiber </div> </div> <div class="mechanicmain_right_others_others_item_change_1"> <svg width="0.6vh" height="0.6vh" viewBox="0 0 3 6" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.119253 6C0.0956614 5.99999 0.0725973 5.99302 0.0529842 5.97997C0.0333712 5.96692 0.0180879 5.94836 0.00906539 5.92666C4.29153e-05 5.90496 -0.0023098 5.88108 0.00229955 5.85804C0.00690913 5.835 0.018276 5.81385 0.0349634 5.79724L2.7033 3.14025C2.74073 3.10276 2.76174 3.05204 2.76174 2.99917C2.76174 2.94631 2.74073 2.89559 2.7033 2.85809L0.0349634 0.20126C0.0132358 0.178862 0.0012126 0.148862 0.00148416 0.117725C0.00175595 0.086587 0.0142994 0.0568027 0.0364146 0.0347843C0.0585299 0.0127659 0.0884449 0.000275135 0.11972 4.29153e-06C0.150994 -0.000266075 0.181125 0.0117044 0.203621 0.0333371L2.87165 2.69017C2.95384 2.7722 3 2.88334 3 2.99921C3 3.11508 2.95384 3.22622 2.87165 3.30826L0.203306 5.96516C0.181016 5.98738 0.150795 5.99991 0.119253 6Z" fill="white"/> </svg> </div> </div> </div>
+
+                      
+                    </div>
+  
+                </div>
+            </div>
+
+            <div class="mechanicmain_right_line"></div>
+
+            <div class="mechanicmain_right_vehicleinfos">
+                <div class="mechanicmain_right_vehicleinfos_item">
+                    <div class="mechanicmain_right_vehicleinfos_item_1">
+                        <div class="mechanicmain_right_vehicleinfos_item_1_1">
+                            <svg width="1.1vh" height="1.1vh" viewBox="0 0 13 10" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_321_91)"> <path d="M11.8974 4.15912H11.6362C11.5282 4.15912 11.4399 4.23284 11.4399 4.32334V7.17586C11.4399 7.26637 11.5278 7.34031 11.6362 7.34031H11.8974C12.0053 7.34031 12.0934 7.26648 12.0934 7.17586V4.32323C12.0934 4.23284 12.0054 4.15912 11.8974 4.15912Z" fill="#5AFFCE"/> <path d="M0.356131 4.0202C0.248258 4.0202 0.160156 4.09381 0.160156 4.18443V7.31592C0.160156 7.40631 0.248126 7.48025 0.356131 7.48025H0.888857C0.996862 7.48025 1.08483 7.40653 1.08483 7.31592V4.18532C1.08483 4.09492 0.996994 4.02109 0.888857 4.02109H0.356131V4.0202Z" fill="#5AFFCE"/> <path d="M7.80499 7.98117C8.24205 7.83907 8.67646 7.69264 9.11259 7.55065C9.15147 7.53809 9.19671 7.53375 9.23824 7.53286C9.56093 7.53175 9.88362 7.53175 10.2052 7.53175C10.5395 7.53175 10.7543 7.35162 10.7543 7.06854V6.14224C10.7543 6.07586 10.8181 6.02338 10.8961 6.02338L11.0354 6.02037C11.1461 6.02037 11.1526 5.98446 11.1561 5.92031L11.1588 5.38249C11.1588 5.32901 11.1072 5.28565 11.0431 5.28565H10.8937C10.8144 5.28565 10.7506 5.23194 10.7506 5.16556L10.7554 4.04246C10.7592 3.87612 10.6789 3.76148 10.5267 3.66975C10.2655 3.51187 9.49565 3.054 9.36986 2.98662C9.28335 2.93914 9.18902 2.92024 9.08353 2.92135L7.75576 2.92024C7.64258 2.92024 7.55103 2.84341 7.55103 2.74868V2.71399C7.55103 2.61825 7.64391 2.54031 7.75828 2.54031H8.96173C9.07584 2.54031 9.16898 2.46248 9.16898 2.36664V2.1655C9.16898 2.06976 9.07597 1.99182 8.96173 1.99182H4.96621C4.85184 1.99182 4.75896 2.06965 4.75896 2.1655V2.36664C4.75896 2.46237 4.85184 2.54031 4.96621 2.54031H6.26864C6.38301 2.54031 6.47603 2.61825 6.47603 2.71399V2.75401C6.47603 2.84874 6.38434 2.92658 6.2697 2.92546L4.95467 2.92135C4.70323 2.91501 4.49744 2.98662 4.30638 3.10236C4.02748 3.27181 3.75375 3.4466 3.47989 3.62139C3.41076 3.66553 3.32412 3.68977 3.23747 3.68866C2.97383 3.68643 2.70992 3.68643 2.44615 3.68866C2.11829 3.69077 1.90612 3.86756 1.90347 4.14341L1.90718 4.91072C1.90718 4.97588 1.84429 5.02958 1.76521 5.02958H1.64221C1.49268 5.02958 1.37207 5.13065 1.37207 5.25596V6.4718C1.37207 6.59699 1.49268 6.69795 1.64221 6.69795H1.7615C1.83938 6.69795 1.90334 6.75077 1.90334 6.81692C1.90334 6.99149 1.90201 7.31682 1.90334 7.50506C1.90334 7.67996 1.89962 8.0083 2.28149 8.0083H7.63794C7.69446 8.00852 7.75351 7.99907 7.80499 7.98117Z" fill="#5AFFCE"/> </g> <defs> <clipPath id="clip0_321_91"> <rect width="11.9333" height="10" fill="white" transform="translate(0.160156)"/> </clipPath> </defs> </svg>
+                        </div>
+                        <div class="mechanicmain_right_vehicleinfos_item_1_2">
+                            ENGINE
+                        </div>
+                    </div>
+
+                    <div class="mechanicmain_right_vehicleinfos_item_2">
+                        <div class="mechanicmain_right_vehicleinfos_item_2_full"></div>
+                    </div>
+                </div>
+
+
+                <div class="mechanicmain_right_vehicleinfos_item">
+                    <div class="mechanicmain_right_vehicleinfos_item_1">
+                        <div class="mechanicmain_right_vehicleinfos_item_1_1">
+                            <svg width="1.1vh" height="1.1vh" viewBox="0 0 13 10" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_321_134)"> <path d="M10.0607 3.07072H10.5355C10.9797 3.07072 11.3411 2.76789 11.3411 2.39564V0.67508C11.3411 0.30283 10.9797 0 10.5355 0H10.0607C9.61646 0 9.25505 0.30283 9.25505 0.67508V1.2948H7.25017C7.1221 0.875024 6.667 0.56372 6.12671 0.56372C5.58638 0.56372 5.13125 0.875024 5.00318 1.2948H2.99817V0.67508C2.99817 0.30283 2.63679 0 2.19264 0H1.71783C1.27358 0 0.912141 0.30283 0.912141 0.67508V2.39564C0.912141 2.76789 1.27358 3.07072 1.71786 3.07072H2.19264C2.63679 3.07072 2.99817 2.76789 2.99817 2.39564V1.77592H5.00318C5.10777 2.11874 5.43049 2.38915 5.83962 2.4768V6.96769C5.47046 7.0691 5.20299 7.36041 5.20299 7.70326V8.22402H2.99817V7.6043C2.99817 7.23205 2.63679 6.92922 2.19264 6.92922H1.71783C1.27355 6.92922 0.912109 7.23205 0.912109 7.6043V9.32486C0.912109 9.69711 1.27355 9.99994 1.71783 9.99994H2.19261C2.63676 9.99994 2.99814 9.69711 2.99814 9.32486V8.70514H5.20296V9.22593C5.20296 9.65271 5.61735 9.99992 6.12667 9.99992C6.63593 9.99992 7.05026 9.65271 7.05026 9.22593V8.70514H9.25502V9.32486C9.25502 9.69711 9.61643 9.99994 10.0607 9.99994H10.5355C10.9797 9.99994 11.341 9.69711 11.341 9.32486V7.6043C11.341 7.23205 10.9797 6.92922 10.5355 6.92922H10.0607C9.61643 6.92922 9.25502 7.23205 9.25502 7.6043V8.22402H7.05026V7.70326C7.05026 7.36047 6.78286 7.06918 6.41376 6.96774V2.47682C6.82286 2.38917 7.14554 2.11874 7.25014 1.77595H9.25502V2.39567C9.25505 2.76789 9.61646 3.07072 10.0607 3.07072ZM2.424 2.39564C2.424 2.50257 2.32023 2.58957 2.19264 2.58957H1.71783C1.59017 2.58957 1.48628 2.50257 1.48628 2.39564V0.67508C1.48628 0.568157 1.59014 0.48115 1.71783 0.48115H2.19261C2.3202 0.48115 2.42397 0.568157 2.42397 0.67508L2.424 2.39564ZM2.424 9.32492C2.424 9.43184 2.32023 9.51885 2.19264 9.51885H1.71783C1.59017 9.51885 1.48628 9.43184 1.48628 9.32492V7.60435C1.48628 7.49743 1.59014 7.41042 1.71783 7.41042H2.19261C2.3202 7.41042 2.42397 7.49743 2.42397 7.60435L2.424 9.32492ZM9.82922 7.60433C9.82922 7.49741 9.93305 7.4104 10.0607 7.4104H10.5355C10.6631 7.4104 10.7669 7.49741 10.7669 7.60433V9.32489C10.7669 9.43181 10.6631 9.51882 10.5355 9.51882H10.0607C9.93308 9.51882 9.82922 9.43181 9.82922 9.32489V7.60433ZM6.47612 9.22599C6.47612 9.38747 6.31937 9.51882 6.12671 9.51882H6.12664C5.93394 9.51882 5.77716 9.38747 5.77716 9.22599V7.70326C5.77716 7.54178 5.93398 7.4104 6.12671 7.4104C6.31937 7.4104 6.47612 7.54178 6.47612 7.70326V9.22599ZM6.14703 2.025C6.14029 2.0246 6.13356 2.02414 6.12671 2.02414C6.11985 2.02414 6.11312 2.0246 6.10639 2.025C5.79305 2.01591 5.54134 1.80009 5.54134 1.53537C5.54134 1.26492 5.80393 1.04487 6.12674 1.04487C6.44949 1.04487 6.71204 1.26489 6.71204 1.53537C6.71201 1.80009 6.4603 2.01591 6.14703 2.025ZM9.82922 0.67508C9.82922 0.568157 9.93305 0.48115 10.0607 0.48115H10.5355C10.6631 0.48115 10.7669 0.568157 10.7669 0.67508V2.39564C10.7669 2.50257 10.6631 2.58957 10.5355 2.58957H10.0607C9.93308 2.58957 9.82922 2.50257 9.82922 2.39564V0.67508Z" fill="#5AFFCE"/> </g> <defs> <clipPath id="clip0_321_134"> <rect width="11.9333" height="10" fill="white" transform="translate(0.160156)"/> </clipPath> </defs> </svg>
+                        </div>
+                        <div class="mechanicmain_right_vehicleinfos_item_1_2">
+                            BODY
+                        </div>
+                    </div>
+
+                    <div class="mechanicmain_right_vehicleinfos_item_2">
+                        <div class="mechanicmain_right_vehicleinfos_item_2_full"></div>
+                    </div>
+                </div>
+
+                <div class="mechanicmain_right_vehicleinfos_item">
+                    <div class="mechanicmain_right_vehicleinfos_item_1">
+                        <div class="mechanicmain_right_vehicleinfos_item_1_1">
+                            <svg width="1vh" height="1vh" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_321_137)"> <path d="M5.00004 0C2.24302 0 0 2.24298 0 5C0 7.75702 2.24302 10 5.00004 10C7.75702 10 10 7.75702 10 5C10 2.24298 7.75698 0 5.00004 0ZM5.00004 8.55122C3.03871 8.55122 1.44878 6.96133 1.44878 5C1.44878 3.03867 3.03871 1.44878 5.00004 1.44878C6.96129 1.44878 8.55126 3.03867 8.55126 5C8.55126 6.96133 6.96125 8.55122 5.00004 8.55122Z" fill="#5AFFCE"/> <path d="M5.00021 1.90851C3.29551 1.90851 1.90869 3.29533 1.90869 4.99999C1.90869 6.70464 3.29555 8.09146 5.00021 8.09146C6.70487 8.09146 8.09169 6.70464 8.09169 4.99999C8.09169 3.29533 6.70483 1.90851 5.00021 1.90851ZM7.69578 4.80288H6.19578C6.16513 4.61332 6.09025 4.43848 5.98225 4.28903L7.04121 3.23007C7.41295 3.65815 7.65229 4.20362 7.69578 4.80288ZM5.19417 2.30414C5.79307 2.34684 6.33835 2.58528 6.76667 2.95596L5.70794 4.01473C5.55849 3.90676 5.3837 3.83192 5.19417 3.80128V2.30414ZM4.80621 2.30414V3.80124C4.61668 3.83188 4.44185 3.90672 4.2924 4.01473L3.23363 2.956C3.66195 2.58532 4.2073 2.34684 4.80621 2.30414ZM2.95905 3.23011L4.01805 4.28907C3.91005 4.43848 3.83521 4.61332 3.80456 4.80284H2.30456C2.34805 4.20362 2.58739 3.65819 2.95905 3.23011ZM2.30412 5.19081H3.8046C3.83521 5.38033 3.91009 5.55516 4.01809 5.70461L2.95618 6.76652C2.58483 6.33742 2.3462 5.79093 2.30412 5.19081ZM4.80621 7.69584C4.20569 7.65301 3.65912 7.41343 3.23025 7.04107L4.2924 5.97892C4.44185 6.08692 4.61668 6.16177 4.80621 6.19241V7.69584ZM4.80621 5.79332V5.79615C4.72248 5.7758 4.64391 5.74272 4.57233 5.69896L4.57417 5.69711C4.4622 5.62883 4.36815 5.53477 4.29986 5.42276L4.29806 5.42457C4.25429 5.35299 4.22121 5.27445 4.20086 5.19073H4.20365C4.18852 5.12846 4.17964 5.06371 4.17964 4.99676C4.17964 4.92982 4.18856 4.86507 4.20365 4.8028H4.20086C4.22121 4.71912 4.25425 4.64058 4.29806 4.569L4.29986 4.57081C4.36815 4.45884 4.46224 4.36474 4.57417 4.2965L4.57233 4.29465C4.64391 4.25089 4.72248 4.21777 4.80621 4.19745V4.20028C4.86852 4.18516 4.93322 4.17624 5.00021 4.17624C5.06719 4.17624 5.1319 4.18516 5.19421 4.20028V4.19745C5.27793 4.21781 5.35647 4.25085 5.42801 4.29461L5.42617 4.29646C5.53818 4.3647 5.63223 4.4588 5.70051 4.57077L5.70232 4.56896C5.74613 4.64054 5.77921 4.71912 5.79956 4.80284H5.79677C5.81189 4.86511 5.82077 4.92986 5.82077 4.9968C5.82077 5.06375 5.81186 5.1285 5.79677 5.19077H5.79956C5.77921 5.27449 5.74617 5.35307 5.70232 5.42465L5.70051 5.42284C5.63223 5.53481 5.53814 5.62887 5.42617 5.69715L5.42801 5.69896C5.35647 5.74272 5.27793 5.7758 5.19421 5.79615V5.79332C5.1319 5.80845 5.06719 5.81737 5.00021 5.81737C4.93322 5.81737 4.86852 5.80849 4.80621 5.79332ZM5.19417 7.69584V6.19241C5.3837 6.16177 5.55849 6.08692 5.70794 5.97896L6.77004 7.04107C6.34122 7.41343 5.79465 7.65301 5.19417 7.69584ZM7.04416 6.76652L5.98229 5.70465C6.09029 5.5552 6.16513 5.38037 6.19581 5.19081H7.69625C7.65414 5.79093 7.41554 6.33742 7.04416 6.76652Z" fill="#5AFFCE"/> </g> <defs> <clipPath id="clip0_321_137"> <rect width="10" height="10" fill="white"/> </clipPath> </defs> </svg>
+                            
+                        </div>
+                        <div class="mechanicmain_right_vehicleinfos_item_1_2">
+                            WHEELS
+                        </div>
+                    </div>
+
+                    <div class="mechanicmain_right_vehicleinfos_item_2">
+                        <div class="mechanicmain_right_vehicleinfos_item_2_full"></div>
+                    </div>
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+
+
+
+    <!-- --------------------------------------------------------------- Safe -------------------------------------------------------------------- -->
+
+    <div class="mechanic_safe" style="display: none;">
+        <div class="mechanic_safe_1_right">
+            <img src="gradient1.svg" alt="">
+        </div>
+        <div class="mechanic_safe_1">
+            <div class="mechanic_safe_1_exit">
+                <div class="mechanic_safe_1_exit">
+                    <div class="mechanic_safe_1_exit_1">
+                        <div class="mechanic_safe_1_exit_text">
+                            ESC
+                        </div>
+                    </div>
+
+                    <div class="mechanic_safe_1_exit_2">
+                        Close Safe      
+                    </div>
+                </div>
+            </div>
+
+            <div class="mechanic_safe_1_toplabel">
+                <div class="mechanic_safe_1_toplabel_iconimg">
+                    <img src="mechanic_icon.png" alt="">
+                </div>
+
+                <div class="mechanic_safe_1_toplabel_1">
+                    TUNNING SAFE
+                </div>
+
+                <div class="mechanic_safe_1_toplabel_2">
+                    Advanced vehicle modification system with premium components and professional installation services.
+                </div>
+            </div>
+
+            <div class="mechanic_safe_1_banner">
+                <img src="banner.PNG" alt="">
+            </div>
+
+            <div class="mechanic_safe_1_line"></div>
+
+
+            <div class="mechanic_safe_1_balance">
+                <div class="mechanic_safe_1_balance_amount">
+                    <img src="money2.png" alt="">
+                    <div id="safeprice">$25,430</div>
+                </div>
+
+                <div class="mechanic_safe_1_balance_buttons">
+                    <button id="depositBtn" onclick="takemoney('give')">
+                        <svg width="1.5vh" height="1.5vh" viewBox="0 -7.5 41 41" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <title>deposit</title> <desc>Created with Sketch.</desc> <g id="icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="ui-gambling-website-lined-icnos-casinoshunter" transform="translate(-2029.000000, -547.000000)" fill="#5DDBBE" fill-rule="nonzero"> <g id="1" transform="translate(1350.000000, 120.000000)"> <path d="M702.091152,449.325161 L702.112873,449.298379 C702.720153,449.830372 703.475626,450.197346 704.309295,450.329302 L704.561671,450.361768 L704.5615,452.999971 C703.007391,452.904099 701.590231,452.302109 700.47282,451.356801 L700.253382,451.16321 L702.091152,449.325161 L702.112873,449.298379 Z M708.00819,449.188288 L709.799724,450.98129 C709.823092,451.004659 709.848443,451.024838 709.875806,451.041346 C708.780288,452.101112 707.340345,452.807021 705.740187,452.974862 L705.438325,452.999982 L705.438251,450.361776 C706.429097,450.263419 707.322885,449.835116 708.00819,449.188288 Z M700.61659,446.438341 L700.638025,446.436239 C700.711262,447.177501 700.969154,447.864498 701.365066,448.450598 L701.519912,448.665565 L701.471244,448.705254 L699.646191,450.530714 C698.762263,449.487249 698.177908,448.181949 698.02592,446.74761 L698.000018,446.438325 L700.61659,446.438341 L700.638025,446.436239 Z M709.361975,446.436239 L709.38341,446.438341 L711.999982,446.438325 C711.913714,447.837318 711.417318,449.125341 710.629548,450.183642 L710.456324,450.406861 L710.419631,450.361383 L708.583448,448.525146 C709.008477,447.923089 709.285609,447.209163 709.361975,446.436239 Z M705,442.493272 C706.936713,442.493272 708.506728,444.063287 708.506728,446 C708.506728,447.936713 706.936713,449.506728 705,449.506728 C703.063287,449.506728 701.493272,447.936713 701.493272,446 C701.493272,444.063287 703.063287,442.493272 705,442.493272 Z M708.440202,427 C709.918327,427 711.116584,428.2042 711.116584,429.689655 L711.116,430.538 L701.303155,430.539036 C700.367036,430.539036 699.599279,431.263563 699.524843,432.185078 L699.518929,432.33214 L699.518929,436.191856 C699.518929,437.132644 700.23988,437.90421 701.156847,437.979015 L701.303183,437.984959 L703.291913,437.983538 C699.630259,438.716937 696.871693,441.950113 696.871693,445.827586 C696.871693,446.771503 697.035168,447.677238 697.335352,448.518023 L681.676382,448.517241 C680.198257,448.517241 679,447.313042 679,445.827586 L679,429.689655 C679,428.2042 680.198257,427 681.676382,427 L708.440202,427 Z M699.645682,441.469887 L701.471244,443.294746 L701.519912,443.334435 C701.090235,443.894567 700.792742,444.561419 700.674063,445.288363 L700.638031,445.563692 L700.61659,445.561659 L698.000029,445.5615 C698.095985,444.006031 698.698945,442.587751 699.645682,441.469887 Z M708.408847,443.244037 L710.274142,441.376873 C711.20077,442.433138 711.815157,443.770129 711.973153,445.243698 L711.999971,445.5615 L709.38341,445.561659 L709.361969,445.563692 C709.284222,444.776922 708.998452,444.051286 708.560421,443.442545 L708.408847,443.244037 L710.274142,441.376873 Z M688.481441,442.241379 L683.396096,442.241379 C682.939032,442.241379 682.568509,442.611902 682.568509,443.068966 C682.568509,443.49087 682.884221,443.839036 683.292285,443.890104 L683.396096,443.896552 L688.481441,443.896552 C688.938504,443.896552 689.309027,443.526029 689.309027,443.068966 C689.309027,442.611902 688.938504,442.241379 688.481441,442.241379 Z M696.114086,442.241379 L691.02874,442.241379 C690.571677,442.241379 690.201154,442.611902 690.201154,443.068966 C690.201154,443.49087 690.516866,443.839036 690.92493,443.890104 L691.02874,443.896552 L696.114086,443.896552 C696.571149,443.896552 696.941672,443.526029 696.941672,443.068966 C696.941672,442.611902 696.571149,442.241379 696.114086,442.241379 Z M704.5615,439.000029 L704.561984,441.627681 L704.563692,441.638031 C703.629426,441.730353 702.781363,442.116006 702.11588,442.701681 L702.103846,442.688065 L702.103846,442.688065 L702.091152,442.674839 L700.252388,440.837706 C701.401017,439.780797 702.903305,439.102322 704.5615,439.000029 Z M705.438341,441.61659 L705.438325,439.000018 C706.95211,439.093365 708.335968,439.666905 709.439448,440.57019 L709.656361,440.755198 L707.791582,442.620295 C707.203919,442.134345 706.487393,441.798719 705.70091,441.672326 L705.436239,441.638025 L705.438341,441.61659 L705.438325,439.000018 Z M706.45003,437.983249 L711.117,437.984 L711.117373,440.827973 C709.964782,439.389982 708.325863,438.358603 706.45003,437.983249 Z M713.049767,430.256336 L719.215532,434.261998 L713.049767,438.26766 L713.048297,436.191415 L701.303167,436.191856 L701.303167,432.33214 L713.048297,432.331765 L713.049767,430.256336 Z M687.029146,430.586207 C686.495948,430.586207 686.017376,430.821249 685.690423,431.193857 C685.364534,430.821249 684.885962,430.586207 684.352764,430.586207 C683.367347,430.586207 682.568509,431.389007 682.568509,432.37931 C682.568509,433.369614 683.367347,434.172414 684.352764,434.172414 C684.885962,434.172414 685.364534,433.937372 685.691487,433.564763 C686.017376,433.937372 686.495948,434.172414 687.029146,434.172414 C688.014563,434.172414 688.813401,433.369614 688.813401,432.37931 C688.813401,431.389007 688.014563,430.586207 687.029146,430.586207 Z" id="deposit"> </path> </g> </g> </g> </svg>
+                        Deposit
+                    </button>
+                    <button id="withdrawBtn" onclick="takemoney('take')">
+                        <svg width="1.5vh" height="1.5vh" viewBox="0 -5.5 37 37" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <title>withdrawal</title> <desc>Created with Sketch.</desc> <g id="icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="ui-gambling-website-lined-icnos-casinoshunter" transform="translate(-2161.000000, -547.000000)" fill="#5DDBBE" fill-rule="nonzero"> <g id="1" transform="translate(1350.000000, 120.000000)"> <path d="M833.95742,449.325161 L833.979486,449.298794 C834.583166,449.83056 835.334085,450.197377 836.162706,450.3293 L836.413553,450.36176 L836.412987,452.999942 C834.868195,452.903984 833.459525,452.302114 832.348743,451.35704 L832.130606,451.163498 L833.95742,449.325161 L833.979486,449.298794 Z M839.839189,449.189238 L841.621348,450.98129 C841.645806,451.005617 841.670343,451.025142 841.697469,451.04088 C840.608384,452.100762 839.176833,452.806805 837.585967,452.974794 L837.285857,452.999942 L837.285291,450.36176 C838.269854,450.263422 839.15802,449.835501 839.839189,449.189238 Z M832.488859,446.438341 L832.512709,446.436239 C832.585523,447.177501 832.841921,447.864498 833.23554,448.450598 L833.389489,448.665565 L833.341103,448.705254 L831.526619,450.530714 C830.647811,449.487249 830.06684,448.181949 829.915733,446.74761 L829.88998,446.438325 L832.488859,446.438341 L832.512709,446.436239 Z M841.186135,446.436239 L841.209985,446.438341 L843.808864,446.438325 C843.723095,447.837318 843.229574,449.125341 842.446367,450.183642 L842.274146,450.406861 L842.237666,450.361383 L840.412117,448.525146 C840.834685,447.923089 841.110211,447.209163 841.186135,446.436239 Z M836.849422,442.493272 C838.774918,442.493272 840.335841,444.063287 840.335841,446 C840.335841,447.936713 838.774918,449.506728 836.849422,449.506728 C834.923926,449.506728 833.363003,447.936713 833.363003,446 C833.363003,444.063287 834.923926,442.493272 836.849422,442.493272 Z M840.2697,427 C841.739265,427 842.930582,428.2042 842.930582,429.689655 L842.93,430.538 L838.095778,430.538718 L838.095579,430.256336 C838.095579,429.266032 837.301368,428.463232 836.321658,428.463232 C835.979971,428.463232 835.645555,428.56298 835.358607,428.750486 L829.22855,432.756148 C828.405789,433.293778 828.169982,434.403805 828.701861,435.235463 C828.838171,435.448602 829.017691,435.630063 829.22855,435.767848 L833.456223,438.530833 C830.692171,439.78428 828.768189,442.57994 828.768189,445.827586 C828.768189,446.771503 828.930718,447.677238 829.229164,448.518023 L813.660882,448.517241 C812.191317,448.517241 811,447.313042 811,445.827586 L811,429.689655 C811,428.2042 812.191317,427 813.660882,427 L840.2697,427 Z M831.526113,441.469887 L833.341103,443.294746 L833.389489,443.334435 C832.962301,443.894567 832.666531,444.561419 832.548539,445.288363 L832.512716,445.563692 L832.488859,445.561659 L829.889991,445.5615 C829.985391,444.006031 830.584859,442.587751 831.526113,441.469887 Z M840.237727,443.243044 L842.093019,441.376873 C843.014281,442.433138 843.625109,443.770129 843.78219,445.243698 L843.808853,445.5615 L841.209985,445.561659 L841.186128,445.563692 C841.108793,444.776519 840.824426,444.050543 840.388553,443.44161 L840.237727,443.243044 L842.093019,441.376873 Z M820.421736,442.241379 L815.375429,442.241379 C814.918365,442.241379 814.547842,442.611902 814.547842,443.068966 C814.547842,443.49087 814.863554,443.839036 815.271618,443.890104 L815.375429,443.896552 L820.421736,443.896552 C820.8788,443.896552 821.249323,443.526029 821.249323,443.068966 C821.249323,442.611902 820.8788,442.241379 820.421736,442.241379 Z M828.010177,442.241379 L822.963869,442.241379 C822.506806,442.241379 822.136283,442.611902 822.136283,443.068966 C822.136283,443.49087 822.451995,443.839036 822.860059,443.890104 L822.963869,443.896552 L828.010177,443.896552 C828.46724,443.896552 828.837763,443.526029 828.837763,443.068966 C828.837763,442.611902 828.46724,442.241379 828.010177,442.241379 Z M836.412987,439.000058 L836.413917,441.628808 L836.415573,441.638038 C835.486963,441.73035 834.644015,442.115839 833.982047,442.701719 L833.970063,442.688086 L833.970063,442.688086 L833.95742,442.674839 L832.129611,440.837423 C833.27144,439.780778 834.76473,439.102443 836.412987,439.000058 Z M837.285224,441.619128 L837.285857,439.000058 C838.784012,439.093119 840.15414,439.662006 841.248688,440.558307 L841.478962,440.755329 L839.624735,442.620211 C839.040521,442.134328 838.32822,441.798742 837.54638,441.672343 L837.283271,441.638038 L837.285224,441.619128 L837.285857,439.000058 Z M838.290746,437.983187 L842.931,437.984 L842.931367,440.827973 C841.785388,439.389903 840.155844,438.358489 838.290746,437.983187 Z M836.32143,430.256336 L836.322891,432.331765 L848,432.33214 L848,436.191856 L836.322891,436.191415 L836.32143,438.26766 L830.191373,434.261998 L836.32143,430.256336 Z M818.982646,430.586207 C818.452535,430.586207 817.976735,430.821249 817.651675,431.193857 C817.327674,430.821249 816.851874,430.586207 816.321764,430.586207 C815.342054,430.586207 814.547842,431.389007 814.547842,432.37931 C814.547842,433.369614 815.342054,434.172414 816.321764,434.172414 C816.851874,434.172414 817.327674,433.937372 817.652734,433.564763 C817.976735,433.937372 818.452535,434.172414 818.982646,434.172414 C819.962355,434.172414 820.756567,433.369614 820.756567,432.37931 C820.756567,431.389007 819.962355,430.586207 818.982646,430.586207 Z" id="withdrawal"> </path> </g> </g> </g> </svg>
+                        Withdraw
+                    </button>
+                </div>
+            </div>
+            
+
+            <div class="mechanic_safe_1_history_toplabel">
+                history
+            </div>
+            
+            
+            <div class="mechanic_safe_1_history">
+                <div class="mechanic_safe_1_history_item positive">
+                    <span>+ $5,000</span> Paul Malon
+                </div>
+                <div class="mechanic_safe_1_history_item negative">
+                    <span>- $2,000</span> Adanalı Nevzat (Part)
+                </div>
+                <div class="mechanic_safe_1_history_item positive">
+                    <span>+ $1,200</span> Customer Invoice #303
+                </div>
+
+                <div class="mechanic_safe_1_history_item positive">
+                    <span>+ $1,200</span> Customer Invoice #303
+                </div>
+
+                <div class="mechanic_safe_1_history_item positive">
+                    <span>+ $1,200</span> Customer Invoice #303
+                </div>
+            </div>
+
+            <div class="mechanic_safe_1_line" style="margin-top: 3vh;"></div>
+
+            <div class="mechanic_safe_status">
+                <div class="mechanic_safe_status_title">Safe Status</div>
+
+                <div class="mechanic_safe_status_bar">
+                    <div class="mechanic_safe_status_fill" style="width: 65%;"></div>
+                </div>
+                <div class="mechanic_safe_status_text">65% / 100%</div>
+
+                <div class="mechanic_safe_status_stats">
+                    <div class="mechanic_safe_status_item">
+                        <span class="label">Daily Income</span>
+                        <span class="value" id="statusdaily">$12,500</span>
+                    </div>
+                    <div class="mechanic_safe_status_item">
+                        <span class="label">Invoices</span>
+                        <span class="value" id="statusinvo">34</span>
+                    </div>
+                    <div class="mechanic_safe_status_item">
+                        <span class="label">Employees</span>
+                        <span class="value" id="statusemplo">5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+</body>
+<script src="assets/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
+<script src="paintdb.js"></script>
+<script src="main.js"></script>
+</html>

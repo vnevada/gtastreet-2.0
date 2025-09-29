@@ -4,6 +4,7 @@ Citizen.CreateThread(function()
     MySQL.Async.fetchAll("SELECT * FROM 0r_mechanics",{}, function(result)
         for plate, data in pairs(result) do
             vehData[data.plate] = json.decode(data.data)
+            -- print('plate ' ..data.plate)
         end
     end)
     -- if Config.Framework == "esx" then
@@ -56,6 +57,8 @@ end)
 
 
 addElement = function(section, data)
+    print('called addElement = function(section, data)')
+
     if not vehData[data.plate] then
         vehData[data.plate] = {}
     end
@@ -84,6 +87,24 @@ addElement = function(section, data)
             })
         end
     end)
+
+    MySQL.Async.fetchAll("SELECT * FROM vehicle_core WHERE plate = @plate", {
+        ["@plate"] = data.plate
+    }, function(output)
+        if #output > 0 then
+            MySQL.Async.execute("UPDATE vehicle_core SET tunner_data = @data WHERE plate = @plate",{
+                ["@plate"] = data.plate,
+                ["@data"] = json.encode(vehData[data.plate]),
+            })
+        else
+            MySQL.Async.execute("INSERT INTO vehicle_core (plate, tunner_data) VALUES (@plate, @data)",{
+                ["@plate"] = data.plate,
+                ["@data"] = json.encode(vehData[data.plate]),
+            })
+        end
+    end)
+
+    print('[SQL] 0r_mech addElement = function(section, data)')
 
     return TriggerClientEvent("0r-mechanic:client:updateVehData", -1, vehData)
 end

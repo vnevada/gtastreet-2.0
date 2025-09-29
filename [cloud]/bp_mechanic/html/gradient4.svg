@@ -1,0 +1,11 @@
+<svg width="548" height="1080" viewBox="0 0 548 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="-7" width="555" height="1080" fill="url(#paint0_linear_609_20)"/>
+<defs>
+<linearGradient id="paint0_linear_609_20" x1="548" y1="540" x2="-7" y2="540" gradientUnits="userSpaceOnUse">
+<stop stop-color="#18181B" stop-opacity="0"/>
+<stop offset="0.329288" stop-color="#18181B" stop-opacity="0.91"/>
+<stop offset="0.514755" stop-color="#18181B"/>
+<stop offset="0.740385" stop-color="#18181B" stop-opacity="0.97"/>
+</linearGradient>
+</defs>
+</svg>

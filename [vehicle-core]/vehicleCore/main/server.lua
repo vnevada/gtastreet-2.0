@@ -404,7 +404,7 @@ Citizen.CreateThread(function()
                     local dataBody = json.decode(results.body)
                     local dataWindows = json.decode(results.windows)
 
-                    coords = vector3(dataCoords.posX, dataCoords.posY, dataCoords.posZ)
+                    coords = vector3(tonumber(dataCoords.posX), tonumber(dataCoords.posY), tonumber(dataCoords.posZ))
         
                     local properties = {
                         plate = results.plate,
@@ -452,7 +452,7 @@ Citizen.CreateThread(function()
                                 SetVehicleCustomPrimaryColour(Vehicle, tonumber(dataColour.r), tonumber(dataColour.g), tonumber(dataColour.b))
                                 SetVehicleCustomSecondaryColour(Vehicle, tonumber(dataColour2.r), tonumber(dataColour2.g), tonumber(dataColour2.b))
 
-                                TriggerClientEvent('VehicleCore:client:SetVehicleStatus', tonumber(xPlayer.id), results.name, properties.plate, dataBody, dataWindows, results.fuel, results.tuner_data)
+                                TriggerClientEvent('VehicleCore:client:SetVehicleStatus', tonumber(xPlayer.id), results.name, properties.plate, dataBody, dataWindows, results.fuel, results.mods)
 
                                 Entity(Vehicle).state:set('RealPlate', results.plate, true)
 
@@ -746,3 +746,37 @@ lib.callback.register('VehicleCore:callback:GetVehicleHealth', function(source, 
         end
     end
 end)
+
+
+
+
+
+function DumpTable(table, nb)
+	if nb == nil then
+		nb = 0
+	end
+
+	if type(table) == 'table' then
+		local s = ''
+		for _ = 1, nb + 1, 1 do
+			s = s .. "    "
+		end
+
+		s = '{\n'
+		for k, v in pairs(table) do
+			if type(k) ~= 'number' then k = '"' .. k .. '"' end
+			for _ = 1, nb, 1 do
+				s = s .. "    "
+			end
+			s = s .. '[' .. k .. '] = ' .. DumpTable(v, nb + 1) .. ',\n'
+		end
+
+		for _ = 1, nb, 1 do
+			s = s .. "    "
+		end
+
+		return s .. '}'
+	else
+		return tostring(table)
+	end
+end
