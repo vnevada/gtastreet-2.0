@@ -132,10 +132,10 @@ RegisterNUICallback('Clicked', function(data, cb)
                             SetVehicleDamage(vehResults, -5000.0, 5000.0, 5000.0, 5000.0, 100.0, true)
                             SetVehicleDamage(vehResults, 5000.0, -5000.0, -5000.0, 5000.0, 100.0, true)
                         end
-                        vehicleColour = json.decode(vehicle.colour)
+                        -- vehicleColour = json.decode(vehicle.colour)
 
-                        SetVehicleCustomPrimaryColour(vehResults, tonumber(vehicleColour.r), tonumber(vehicleColour.g), tonumber(vehicleColour.b))
-                        SetVehicleCustomSecondaryColour(vehResults, tonumber(vehicleColour.r), tonumber(vehicleColour.g), tonumber(vehicleColour.b))
+                        -- SetVehicleCustomPrimaryColour(vehResults, tonumber(vehicleColour.r), tonumber(vehicleColour.g), tonumber(vehicleColour.b))
+                        -- SetVehicleCustomSecondaryColour(vehResults, tonumber(vehicleColour.r), tonumber(vehicleColour.g), tonumber(vehicleColour.b))
                                                     
                         ESX.Game.SetVehicleProperties(vehResults, {
                             plate = vehicle.plate,
@@ -224,7 +224,7 @@ RegisterNUICallback('Clicked', function(data, cb)
                                 if neon_light.left  then SetVehicleNeonLightEnabled(vehResults, 0, true) end
                                 if neon_light.right then SetVehicleNeonLightEnabled(vehResults, 1, true) end
                                 if neon_light.front then SetVehicleNeonLightEnabled(vehResults, 2, true) end
-                                if neon_light.back  then SetVehicleNeonLightEnabled(vehResults, 3, true) end
+                                if neon_light.back  then SetVehiscleNeonLightEnabled(vehResults, 3, true) end
                             end
 
                             local tire_smoke = vMod.tire_smoke
@@ -251,6 +251,7 @@ RegisterNUICallback('Clicked', function(data, cb)
                                 end
                             end
                         end
+                        
 
                         ESX.TriggerServerCallback('FactionVehicle:server:UpdateStatusSpawn', function(callback)
                             local windows = json.decode(callback.windows)
@@ -266,6 +267,12 @@ RegisterNUICallback('Clicked', function(data, cb)
                                     SetVehicleLivery(vehResults, 0)
                                 end
                             end
+
+                            vehicleColour = json.decode(vehicle.colour)
+                            vehicleColour2 = json.decode(vehicle.colour2)
+                            
+                            SetVehicleCustomPrimaryColour(vehResults, tonumber(vehicleColour.r), tonumber(vehicleColour.g), tonumber(vehicleColour.b))
+                            SetVehicleCustomSecondaryColour(vehResults, tonumber(vehicleColour2.r), tonumber(vehicleColour2.g), tonumber(vehicleColour2.b))
 
                             Wait(500)
                             for i, v in ipairs(windows) do 
@@ -290,9 +297,6 @@ RegisterNUICallback('Clicked', function(data, cb)
         if vehicleId then
             ------------------------- SAVED VEHICLE COLOUR -------------------------
             local vProp = ESX.Game.GetVehicleProperties(vehicleId)
-
-            local r, g, b = GetVehicleCustomPrimaryColour(vehicleId)
-            local vehicleColour = {r = r, g = g, b = b}    
 
             local vehicleHealth = {
                 ['engine'] = vProp.engineHealth,
@@ -358,6 +362,10 @@ RegisterNUICallback('Clicked', function(data, cb)
             local fuel = Entity(vehicleId).state.fuel
             Entity(vehicleId).state:set('FactionVehicle', nil, true)
             
+            local r, g, b = GetVehicleCustomPrimaryColour(vehicleId)
+            local r2, g2, b2 = GetVehicleCustomSecondaryColour(vehicleId)
+            local vehicleColour = {r = r, g = g, b = b}
+            local vehicleColour2 = {r = r2, g = g2, b = b2}
 
             ESX.TriggerServerCallback('VehicleFaction:server:Despawn', function(callback)
                 if callback then
@@ -365,7 +373,7 @@ RegisterNUICallback('Clicked', function(data, cb)
                     TriggerServerEvent('VehicleFaction:client:ShowVehicleMenu', playerId, data.plate)
                     TriggerServerEvent("FactionData:server:UpdateData", GetPlayerServerId(PlayerId()))
                 end
-            end, data.plate, vehicleCoords, vehicleColour, vehicleTire, vehicleBody, vehicleWindows, vehicleHealth, fuel)
+            end, data.plate, vehicleCoords, vehicleColour, vehicleColour2, vehicleTire, vehicleBody, vehicleWindows, vehicleHealth, fuel)
         end
     end
     cb('ok')
