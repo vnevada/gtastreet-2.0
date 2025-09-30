@@ -241,3 +241,70 @@ RegisterCommand('neon', function(source, args)
 	SetVehicleNeonLightEnabled(veh, 3, true)
     SetVehicleNitroEnabled(veh, true)
 end)
+
+
+
+
+
+
+
+
+
+-- -- client.lua (in your spray resource)
+
+-- -- Convert string rgb(255, 255, 255) to r,g,b
+-- local function MapToRGBColour(str)
+--     local r, g, b = str:match("rgb%((%d+),%s*(%d+),%s*(%d+)%)")
+--     return { r = tonumber(r), g = tonumber(g), b = tonumber(b) }
+-- end
+
+exports("applySpray", function()
+    TriggerEvent("spray:apply")
+end)
+
+RegisterNetEvent("spray:apply", function()
+    print("spray:apply")
+    local ped = PlayerPedId()
+    local playerCoords = GetEntityCoords(ped)
+    local vehicle = lib.getClosestVehicle(playerCoords, 3, true)
+
+    if vehicle == 0 or not DoesEntityExist(vehicle) then
+        return lib.notify({
+            title = "Lỗi",
+            description = "Không tìm thấy phương tiện gần bạn!",
+            type = "error"
+        })
+    end
+
+    -- Dialog
+    local input = lib.inputDialog('Lựa chọn màu xe', {
+        {type = 'color', label = 'Primary Colour', description = 'Đây là màu chính của phương tiện', default = 'rgb(255, 255, 255)', format = 'rgb'},
+        {type = 'color', label = 'Secondary Colour', description = 'Đây là màu phụ của phương tiện', default = 'rgb(255, 255, 255)', format = 'rgb'},
+    })
+
+    if not input or not input[1] or not input[2] then
+        return lib.notify({
+            title = "Hủy",
+            description = "Bạn đã đóng hộp thoại hoặc chưa chọn đủ màu!",
+            type = "warning"
+        })
+    end
+
+    -- Convert dialog result to RGB table
+    local primary = MapToRGBColour(input[1])
+    local secondary = MapToRGBColour(input[2])
+
+    -- Debug (optional)
+    print(("Primary: %s, %s, %s"):format(primary.r, primary.g, primary.b))
+    print(("Secondary: %s, %s, %s"):format(secondary.r, secondary.g, secondary.b))
+
+    -- Apply immediately (force numbers with tonumber)
+    SetVehicleCustomPrimaryColour(vehicle, tonumber(primary.r), tonumber(primary.g), tonumber(primary.b))
+    SetVehicleCustomSecondaryColour(vehicle, tonumber(secondary.r), tonumber(secondary.g), tonumber(secondary.b))
+
+    lib.notify({
+        title = "Thành công",
+        description = "Xe đã được sơn lại thành công!",
+        type = "success"
+    })
+end)
