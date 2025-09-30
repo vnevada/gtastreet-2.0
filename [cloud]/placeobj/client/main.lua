@@ -45,12 +45,20 @@ exports("GetPlaceObjCallback", GetPlaceObjCallback)
 -- end)
 
 
+-----------------------------------------------------------------------------------------------------------------------------------------
+-- EDITOBJECT
+-----------------------------------------------------------------------------------------------------------------------------------------
+function EditObject(Object)
+    TriggerServerEvent("placeobj:server:PlaceObjectWithPos", Object)
+end
+exports("EditObject", EditObject)
 
 
 -----------------------------------------------------------------------------------------------------------------------------------------
 -- ADDOBJECT
 -----------------------------------------------------------------------------------------------------------------------------------------
-local function AddObject(Name, Prop, Number)
+local function AddObject(Name, Prop, Number, x, y, z, rx, ry, rz)
+	-- print("AddObject", Name, Prop, Number, x, y, z, rx, ry, rz)
 	if Placing == true then return end
 	
 	local Ped = cache.ped
@@ -63,13 +71,28 @@ local function AddObject(Name, Prop, Number)
 	CreateThread(function()
 		local boneIndex = GetPedBoneIndex(Ped, 0x2e28)
 		local PlayerCoords = GetWorldPositionOfEntityBone(Ped, boneIndex)
-		local Forward = GetEntityForwardVector(Ped)
-		local PlacePos = PlayerCoords + Forward * 2.0 + vector3(0, 0, 0.5)
-
-		local rotX, rotY, rotZ = 0.0, 0.0, GetEntityHeading(Ped)
+		local Forward
+		local PlacePos
+		local rotX, rotY, rotZ
 
 		lib.requestModel(Prop)
-		Object = CreateObjectNoOffset(Prop, PlacePos.x, PlacePos.y, PlacePos.z, false, false, false)
+
+		if x ~= nil and y ~= nil and z ~= nil then
+			Object = CreateObjectNoOffset(Prop, x, y, z, false, false, false)
+			PlacePos = vector3(x, y, z) -- start editing from actual pos
+			rotX, rotY, rotZ = rx or 0.0, ry or 0.0, rz or 0.0
+			-- print("Using provided position and rotation:", x, y, z, rotX, rotY, rotZ)
+		else
+			local boneIndex = GetPedBoneIndex(Ped, 0x2e28)
+			local PlayerCoords = GetWorldPositionOfEntityBone(Ped, boneIndex)
+			local Forward = GetEntityForwardVector(Ped)
+			PlacePos = PlayerCoords + Forward * 2.0 + vector3(0, 0, 0.5)
+
+			Object = CreateObjectNoOffset(Prop, PlacePos.x, PlacePos.y, PlacePos.z, false, false, false)
+			rotX, rotY, rotZ = 0.0, 0.0, GetEntityHeading(Ped)
+			-- print("Using default position and rotation:", PlacePos.x, PlacePos.y, PlacePos.z, rotX, rotY, rotZ)
+		end
+		
 		SetEntityAlpha(Object, 160, true)
 		SetEntityCollision(Object, false, false)
 		SetEntityCompletelyDisableCollision(Object, true, true)
@@ -146,14 +169,14 @@ local function AddObject(Name, Prop, Number)
 
 				  -- run onPlace callback if defined
                 local cbName = Config.PropList[Name].onPlace
-				print(cbName)
+				-- print(cbName)
 				if cbName then
                     local cb = GetPlaceObjCallback(cbName)
-					print(cb)
+					-- print(cb)
 					if cb then
 						cb(ObjectData) -- call with object info
 					else
-						print(("[placeobj] Warning: onPlace callback '%s' not found"):format(cbName))
+						-- print(("[placeobj] Warning: onPlace callback '%s' not found"):format(cbName))
 					end
 				end
 			end
@@ -236,7 +259,17 @@ local function TargetOptions(Object)
 			onSelect = function(data)
 				TriggerServerEvent("placeobj:server:RemoveObject",Object.id)
 			end
-		}
+		},
+		-- {
+		-- 	label = "Edit Object",
+		-- 	icon = "fa-solid fa-hand",
+		-- 	distance = 1.0,
+		-- 	onSelect = function(data)
+
+		-- 		TriggerServerEvent("placeobj:server:RemoveObject",Object.id)
+
+		-- 	end
+		-- },
 	}
 
 	local Prop = Config.PropList[Object.name]
@@ -271,7 +304,18 @@ local function RegisterContextMenu(Object)
 			onSelect = function(data)
 				TriggerServerEvent("placeobj:server:RemoveObject",Object.id)
 			end
-		}
+		},
+		{
+			title = "Edit Object",
+			description = "Move or rotate " .. Object.label,
+			icon = "fa-solid fa-arrows-rotate",
+			iconAnimation = "beat",
+			onSelect = function(data)
+				local data = Object
+				TriggerServerEvent("placeobj:server:RemoveObject", data.id)
+				EditObject(data)
+			end
+		},
 	}
 
 	local Prop = Config.PropList[Object.name]

@@ -14,7 +14,7 @@ RegisterCommand('ahelp', function(source, args)
     if args[1] == 'Junior' or args[1] == 'junior' or  args[1] == '1' then
         if v:GetPlayerAdmin() > 0 then
             v:SendClientMessage(playerId, 95, 144, 161,   "------------------- Junior Admin (1) - Commands -------------------")
-            v:SendClientMessage(playerId, 255, 255, 255,  "/a, /ahelp")
+            v:SendClientMessage(playerId, 255, 255, 255,  "/a, /ahelp, /aspray")
             v:SendClientMessage(playerId, 95, 144, 161,   "-----------------------------------------------------------------------------------")
         end
     elseif args[1] == 'Admin' or args[1] == 'admin' or  args[1] == '2' then
@@ -43,3 +43,19 @@ RegisterCommand('ahelp', function(source, args)
         end
     end
 end, false)
+
+
+RegisterCommand("aspray", function(source, args)
+
+    -- if v:GetPlayerAdmin() < 1 then return v:noAccess(1) end
+
+    if LocalPlayer.state.factionCategory ~= 'police' and v:GetPlayerAdmin() < 1 then
+        return v:noAccess(1)
+    end
+
+    -- if LocalPlayer.state.factionCategory ~= 'police' then
+    --     return v:noAccess(1)
+    -- end
+
+     exports['mechanic-business']:applySpray()
+end)
