@@ -101,4 +101,36 @@ Config.Graffiti = {
         hash    = `graffiti_bennys`,
         folder  = 'business',
     },
+
+    -----------------------------------------
+    ['graffiti_freestyle_1_X'] = {
+        name    = 'Graffiti X',
+        hash    = `graffiti_freestyle_1_X`,
+        folder  = 'gang',
+    },
+
+    ['graffiti_freestyle_1_kk'] = {
+        name    = 'Graffiti KK',
+        hash    = `graffiti_freestyle_1_kk`,
+        folder  = 'gang',
+    },
+
+    ['graffiti_freestyle_1_gumi'] = {
+        name    = 'Graffiti Gumi',
+        hash    = `graffiti_freestyle_1_gumi`,
+        folder  = 'gang',
+    },
+
+    ['graffiti_freestyle_1_666'] = {
+        name    = 'Graffiti 666',
+        hash    = `graffiti_freestyle_1_666`,
+        folder  = 'gang',
+    },
+
+    ['graffiti_freestyle_1_220'] = {
+        name    = 'Graffiti 220',
+        hash    = `graffiti_freestyle_1_220`,
+        folder  = 'gang',
+    },
+
 }

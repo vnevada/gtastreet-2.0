@@ -1,25 +1,29 @@
 local Stash = {
-    { hook =    'jgm', stash = 'JGM001',  password =       'none',    coords = vector3(-1378.219, -594.601, 30.216), weight =   50000, slot =  30},
-    { hook =    'jgm', stash = 'JGM002',  password =    'JGM2404',    coords = vector3(-1378.168, -625.674, 35.896), weight =  100000, slot = 100},
-    { hook =    'jgm', stash = 'JGM003',  password =    'JGM1503',    coords = vector3(-1388.683, -632.066, 30.214), weight =  1000000, slot = 100},
-    { hook =    'jgm', stash = 'JGM004',  password =  'JGMMoneyy',    coords = vector3(-1375.408, -602.859, 30.217), weight =       1, slot =   2},
+    -- { hook =    'jgm', stash = 'JGM001',  password =       'none',    coords = vector3(-1378.219, -594.601, 30.216), weight =   50000, slot =  30},
+    -- { hook =    'jgm', stash = 'JGM002',  password =    'JGM2404',    coords = vector3(-1378.168, -625.674, 35.896), weight =  100000, slot = 100},
+    -- { hook =    'jgm', stash = 'JGM003',  password =    'JGM1503',    coords = vector3(-1388.683, -632.066, 30.214), weight =  1000000, slot = 100},
+    -- { hook =    'jgm', stash = 'JGM004',  password =  'JGMMoneyy',    coords = vector3(-1375.408, -602.859, 30.217), weight =       1, slot =   2},
 
-    { hook =  'hayes', stash = 'HAYES01', password =    '9628447',    coords = vector3(-196.019, -1340.242, 34.899), weight =  100000, slot = 100},
-    { hook =  'hayes', stash = 'HAYES02', password =       'none',    coords = vector3(-224.226, -1319.968, 30.890), weight =   50000, slot =  30},
-    { hook =  'hayes', stash = 'HAYES03', password =       '2109',     coords = vector3(-196.862, -1332.128, 30.890), weight =   50000, slot =  50},
+    -- { hook =  'hayes', stash = 'HAYES01', password =    '9628447',    coords = vector3(-196.019, -1340.242, 34.899), weight =  100000, slot = 100},
+    -- { hook =  'hayes', stash = 'HAYES02', password =       'none',    coords = vector3(-224.226, -1319.968, 30.890), weight =   50000, slot =  30},
+    -- { hook =  'hayes', stash = 'HAYES03', password =       '2109',     coords = vector3(-196.862, -1332.128, 30.890), weight =   50000, slot =  50},
 
-    { hook = 'dimsum', stash = 'Dimsum',  password =       'DSOC',    coords = vector3(-672.557, -882.952, 24.644),  weight = 1000000, slot = 100},
-    { hook =   'lspd', stash = 'LSPD',    password =     'LSPD02',    coords = vector3(463.746, -993.916, 27.630),   weight = 1000000, slot = 100},
+    -- { hook = 'dimsum', stash = 'Dimsum',  password =       'DSOC',    coords = vector3(-672.557, -882.952, 24.644),  weight = 1000000, slot = 100},
+    { hook =   'lspd', stash = 'LSPD',    password =     '397989',    coords = vector3(465.82, -984.99, 37.26),   weight = 1000000, slot = 100},
 
 
-    { hook =   'tdc', stash = 'TDC001',  password =    'Casin0@@',    coords = vector3(964.583, 21.815, 81.804),    weight = 0, slot = 3},
-    { hook =   'tdc', stash = 'TDC002',  password =  'Casinolock',    coords = vector3(948.553, 23.348, 78.794),    weight = 1000000, slot = 100},
-    { hook =   'tdc', stash = 'TDC003',  password =     'Barlock',    coords = vector3(964.583, 21.815, 81.804),    weight = 1000000, slot = 100},
-    { hook =   'tdc', stash = 'TDC004',  password =   'Chieflock',    coords =  vector3(931.038, 8.125, 81.106),    weight = 1000000, slot = 100},
+    -- { hook =   'tdc', stash = 'TDC001',  password =    'Casin0@@',    coords = vector3(964.583, 21.815, 81.804),    weight = 0, slot = 3},
+    -- { hook =   'tdc', stash = 'TDC002',  password =  'Casinolock',    coords = vector3(948.553, 23.348, 78.794),    weight = 1000000, slot = 100},
+    -- { hook =   'tdc', stash = 'TDC003',  password =     'Barlock',    coords = vector3(964.583, 21.815, 81.804),    weight = 1000000, slot = 100},
+    -- { hook =   'tdc', stash = 'TDC004',  password =   'Chieflock',    coords =  vector3(931.038, 8.125, 81.106),    weight = 1000000, slot = 100},
 
-    { hook =   'krall', stash = 'CMBBPUB',  password =   'CMBKR',    coords =  vector3(1223.234, -420.747, 67.776),    weight = 1000000, slot = 100},
+    -- { hook =   'krall', stash = 'CMBBPUB',  password =   'CMBKR',    coords =  vector3(1223.234, -420.747, 67.776),    weight = 1000000, slot = 100},
 
-    { hook =   'tuner', stash = 'TUNER1',   password = 'none', business = 'tuner', coords = vector3(123.991, -3007.784, 7.040), weight = 1000000, slot = 500}
+    -- { hook =   'tuner', stash = 'TUNER1',   password = 'none', business = 'tuner', coords = vector3(123.991, -3007.784, 7.040), weight = 1000000, slot = 500}
+
+    { hook =   'diftwood', stash = 'diftwood1',  password =   '4539',    coords =  vector3(-561.56, -598.52, 33.72),    weight = 50000, slot = 30},
+    { hook =   'diftwood', stash = 'diftwood2',  password =   '3721',    coords =  vector3(-520.36, -617.62, 41.37),    weight = 1000000, slot = 100},
+
 
 }
 

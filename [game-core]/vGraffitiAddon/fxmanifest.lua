@@ -19,6 +19,13 @@ data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_jgm.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_hoover.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_chernyymedved.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_devilstreet.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_freestyle_X.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_kk.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_gumi.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_666.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_220.ytyp'
+
+
 
 data_file 'DLC_ITYP_REQUEST' 'stream/business/graffiti_bennys.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/business/graffiti_cardealership.ytyp'

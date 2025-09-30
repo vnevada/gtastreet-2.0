@@ -62,7 +62,7 @@ Citizen.CreateThread(function()
 
 
     GarbageBlip3 = AddBlipForCoord(vector3(-556.899, -598.571, 30.447))
-    SetBlipSprite(GarbageBlip3, 777)
+    SetBlipSprite(GarbageBlip3, 326)
     SetBlipDisplay(GarbageBlip3, 4)
     SetBlipScale(GarbageBlip3, 1.0)
     SetBlipColour(GarbageBlip3, 9)
