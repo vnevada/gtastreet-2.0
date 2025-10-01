@@ -41,7 +41,7 @@ Config.JobBillPercent = 100  --- %100 If you do 100%, all the money received fro
 
 Config.Mechanics = {
     ['1'] = {
-        label = 'Los Santos Mechanic Free', -- Garage / Mechanic name
+        label = 'Tuner Auto Shop', -- Garage / Mechanic name
         opentype = 'target', -- 'drawtext' or 'target'
         opensettings = {
             targetsize = 2.0,
@@ -52,66 +52,23 @@ Config.Mechanics = {
             key = 'E' -- Key for drawtext
         },
         blips = {
-            sprite = 446, -- Blip icon
-            color = 4,   -- Blip color
-            scale = 0.6, -- Blip size
-            label = "Los Santos Mechanic",-- Blip label
-            coord = vector3(-211.661545, -1324.786865, 30.459351)
+            sprite = 488, -- Blip icon
+            color = 2,   -- Blip color
+            scale = 0.8, -- Blip size
+            label = "Tuner Auto Shop",-- Blip label
+            coord = vector3(828.68, -2010.84, 29.34)
         },
         coords = {
-            vector4(-211.661545, -1324.786865, 30.459351, 138.897629), -- Mechanic interaction point
+            vector4(818.50, -1993.51, 29.49, 86.43),
+            vector4(819.40, -1984.92, 29.49, 83.44),
+            vector4(843.83, -2018.93, 24.96, 351.93), -- Mechanic interaction point
             -- Add more vector4 if needed for multiple mechanic points
         },
-        settingscoord = vector4(-200.8703, -1317.698, 31.0893, 267.8997), -- Mechanic settings point
+        settingscoord = vector4(814.68, -2036.04, 35.24, 239.06), -- Mechanic settings point
         job_access = {
             -- ['mechanic'] = 0, -- Access grade for normal mechanic menu
             -- ['police'] = 3, -- Example: police grade 3 can access mechanic menu
             -- -- Leave empty for everyone to access
-        },
-        settings_access = {
-            ['mechanic'] = 1, -- Access grade for mechanic settings menu
-            -- Leave empty or omit to restrict settings menu
-        },
-        mechanicvault = false,
-        mechanicmaxvault = 100000,
-        vehiclevaluepercent = 0.1,
-        vehiclevalue = false,
-        enablediscount = false,
-        handlingsettings = true,
-        freeupgradeclass = {
-            [18] = true, -- emergency class , ex. police, ambulance vehicle.
-	        [19] = true, -- military class
-        }
-    },
-
-
-    ['2'] = {
-        label = 'Los Santos Mechanic Premium', -- Garage / Mechanic name
-        opentype = 'target', -- 'drawtext' or 'target'
-        opensettings = {
-            targetsize = 2.0,
-            drawtextsize = 2.0,
-            targettext = 'Open Mechanic', -- Text for qb-target
-            drawtext = 'Mechanic', -- Text for drawtext
-            settingsdrawtext = 'Mechanic Settings',
-            key = 'E' -- Key for drawtext
-        },
-        blips = {
-            sprite = 446, -- Blip icon
-            color = 4,   -- Blip color
-            scale = 0.6, -- Blip size
-            label = "Los Santos Mechanic Premium",-- Blip label
-            coord = vector3(-338.676910, -138.421982, 38.580933)
-        },
-        coords = {
-            vector4(-338.676910, -138.421982, 38.580933, 0.0), -- Mechanic interaction point
-            -- Add more vector4 if needed for multiple mechanic points
-        },
-        settingscoord = vector4(-345.494507, -131.182419, 39.002197, 85.03), -- Mechanic settings point
-        job_access = {
-            ['mechanic'] = 0, -- Access grade for normal mechanic menu
-            ['police'] = 3, -- Example: police grade 3 can access mechanic menu
-            -- Leave empty for everyone to access
         },
         settings_access = {
             ['mechanic'] = 1, -- Access grade for mechanic settings menu
@@ -122,12 +79,57 @@ Config.Mechanics = {
         vehiclevaluepercent = 0.1,
         vehiclevalue = false,
         enablediscount = false,
-        handlingsettings = true,
+        handlingsettings = false,
         freeupgradeclass = {
             [18] = true, -- emergency class , ex. police, ambulance vehicle.
 	        [19] = true, -- military class
         }
-    }
+    },
+
+
+    -- ['2'] = {
+    --     label = 'Los Santos Mechanic Premium', -- Garage / Mechanic name
+    --     opentype = 'target', -- 'drawtext' or 'target'
+    --     opensettings = {
+    --         targetsize = 2.0,
+    --         drawtextsize = 2.0,
+    --         targettext = 'Open Mechanic', -- Text for qb-target
+    --         drawtext = 'Mechanic', -- Text for drawtext
+    --         settingsdrawtext = 'Mechanic Settings',
+    --         key = 'E' -- Key for drawtext
+    --     },
+    --     blips = {
+    --         sprite = 446, -- Blip icon
+    --         color = 4,   -- Blip color
+    --         scale = 0.6, -- Blip size
+    --         label = "Los Santos Mechanic Premium",-- Blip label
+    --         coord = vector3(-338.676910, -138.421982, 38.580933)
+    --     },
+    --     coords = {
+    --         vector4(-338.676910, -138.421982, 38.580933, 0.0), -- Mechanic interaction point
+    --         -- Add more vector4 if needed for multiple mechanic points
+    --     },
+    --     settingscoord = vector4(-345.494507, -131.182419, 39.002197, 85.03), -- Mechanic settings point
+    --     job_access = {
+    --         ['mechanic'] = 0, -- Access grade for normal mechanic menu
+    --         ['police'] = 3, -- Example: police grade 3 can access mechanic menu
+    --         -- Leave empty for everyone to access
+    --     },
+    --     settings_access = {
+    --         ['mechanic'] = 1, -- Access grade for mechanic settings menu
+    --         -- Leave empty or omit to restrict settings menu
+    --     },
+    --     mechanicvault = true,
+    --     mechanicmaxvault = 100000,
+    --     vehiclevaluepercent = 0.1,
+    --     vehiclevalue = false,
+    --     enablediscount = false,
+    --     handlingsettings = true,
+    --     freeupgradeclass = {
+    --         [18] = true, -- emergency class , ex. police, ambulance vehicle.
+	--         [19] = true, -- military class
+    --     }
+    -- }
 }
 
 
