@@ -781,6 +781,9 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 
 			print(json.decode(tuner_data))
 
+			------------------ PREPARE ------------------
+			SetVehicleModKit(vehicleId, 0)
+
 			------------------ BODY DOORS (broken) ------------------
 			local vMod = json.decode(tuner_data)
 			for id, broken in pairs(vMod.doorsBroken or {}) do
@@ -807,8 +810,7 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 
 			
 
-			------------------ PREPARE ------------------
-			SetVehicleModKit(vehicleId, 0)
+			
 
 			------------------ COLORS ------------------
 			-- Primary color

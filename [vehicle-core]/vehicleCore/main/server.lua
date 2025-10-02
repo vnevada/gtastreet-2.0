@@ -486,7 +486,7 @@ Citizen.CreateThread(function()
                                 TriggerEvent('AdminLog:server:AddLog', 'vehicles', LogData.color, LogData.title, LogData.content)
 
                                 print(Exists and 'Successfully Spawned Vehicle!' or 'Failed to Spawn Vehicle!', properties.plate, results.plate)
-                                Sleep = 0
+                                Sleep = 1000
                             end)
                         end
                     end
