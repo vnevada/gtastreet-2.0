@@ -41,7 +41,7 @@ RegisterNetEvent('vInvestment:server:AddItem', function(item, count, durability)
             exports.ox_inventory:AddItem(source, item, count, metadata)
 
             local data = {}
-            MySQL.query.await('UPDATE users SET Investment = ? WHERE identifier = ?', {data, xPlayer.identifier})
+            MySQL.query.await('UPDATE users SET Investment = ? WHERE identifier = ?', {json.encode(data), xPlayer.identifier})
         else
             -- Your code...
         end
