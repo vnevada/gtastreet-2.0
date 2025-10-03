@@ -395,7 +395,6 @@ Citizen.CreateThread(function()
                 end
 
                 if vehicleNotSpawn and results.coords ~= 'null' then
-                    local dataCoords = json.decode(results.coords)
                     local dataHealth = json.decode(results.health)
                     local dataColour = json.decode(results.colour)
                     local dataColour2 = json.decode(results.colour2)
@@ -404,8 +403,15 @@ Citizen.CreateThread(function()
                     local dataBody = json.decode(results.body)
                     local dataWindows = json.decode(results.windows)
 
-                    coords = vector3(tonumber(dataCoords.posX), tonumber(dataCoords.posY), tonumber(dataCoords.posZ))
-        
+                    local dataCoords = json.decode(results.coords or "{}")        
+
+                    if dataCoords and dataCoords.posX and dataCoords.posY and dataCoords.posZ then
+                        coords = vector3(tonumber(dataCoords.posX),tonumber(dataCoords.posY),tonumber(dataCoords.posZ))
+                    else
+                        print("[vehicleNotSpawn] Invalid coords data, using fallback position", results.id, results.name, results.plate)
+                        coords = vector3(0.0, 0.0, 0.0)
+                    end
+
                     local properties = {
                         plate = results.plate,
                         bodyHealth = dataHealth.body,
@@ -480,7 +486,7 @@ Citizen.CreateThread(function()
                                 TriggerEvent('AdminLog:server:AddLog', 'vehicles', LogData.color, LogData.title, LogData.content)
 
                                 print(Exists and 'Successfully Spawned Vehicle!' or 'Failed to Spawn Vehicle!', properties.plate, results.plate)
-                                Sleep = 0
+                                Sleep = 1000
                             end)
                         end
                     end
@@ -500,7 +506,7 @@ Citizen.CreateThread(function()
             if data[i].type == 'rental' then
                 if rental.status == 1 then
                     local rentalTime = rental.timestamp
-                    if rentalTime < os.time() then
+                    if rentalTime and rentalTime < os.time() then
                         TriggerEvent("vehiclePersonal:server:UpdateExpireRental", data[i].plate)
                     end
                 elseif rental.status == 0 then

@@ -423,8 +423,8 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 						vehicleColour = json.decode(vehicle.colour)
 						vehicleColour2 = json.decode(vehicle.colour2)
 
-						SetVehicleCustomPrimaryColour(vehResults, tonumber(vehicleColour.r), tonumber(vehicleColour.g), tonumber(vehicleColour.b))
-						SetVehicleCustomSecondaryColour(vehResults, tonumber(vehicleColour2.r), tonumber(vehicleColour2.g), tonumber(vehicleColour2.b))
+						-- SetVehicleCustomPrimaryColour(vehResults, tonumber(vehicleColour.r), tonumber(vehicleColour.g), tonumber(vehicleColour.b))
+						-- SetVehicleCustomSecondaryColour(vehResults, tonumber(vehicleColour2.r), tonumber(vehicleColour2.g), tonumber(vehicleColour2.b))
 						
 						ESX.Game.SetVehicleProperties(vehResults, {
 							plate = vehicle.fakeplate or vehicle.plate,
@@ -463,15 +463,27 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 						print(DumpTable(mods))
 						local vMod = json.decode(vehicle.mods)
 						print(DumpTable(vMod))
-						if json.encode(vMod) ~= '[]' then
+						if vMod and type(vMod) == "table" and next(vMod) then
 
 							------------------ COLORS ------------------
+							-- Primary color
 							if vMod.color1 then
-								SetVehicleCustomPrimaryColour(vehResults, vMod.color1[1], vMod.color1[2], vMod.color1[3])
+								if type(vMod.color1) == "table" then
+									SetVehicleCustomPrimaryColour(vehResults, vMod.color1[1], vMod.color1[2], vMod.color1[3])
+								elseif type(vMod.color1) == "number" then
+									SetVehicleColours(vehResults, vMod.color1, 0)
+								end
 							end
+
+							-- Secondary color
 							if vMod.color2 then
-								SetVehicleCustomSecondaryColour(vehResults, vMod.color2[1], vMod.color2[2], vMod.color2[3])
+								if type(vMod.color2) == "table" then
+									SetVehicleCustomSecondaryColour(vehResults, vMod.color2[1], vMod.color2[2], vMod.color2[3])
+								elseif type(vMod.color2) == "number" then
+									SetVehicleColours(vehResults, 0, vMod.color2)
+								end
 							end
+
 
 							if vMod.pearlescentColor and vMod.wheelColor then
 								SetVehicleExtraColours(vehResults, vMod.pearlescentColor, vMod.wheelColor)
@@ -769,6 +781,9 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 
 			print(json.decode(tuner_data))
 
+			------------------ PREPARE ------------------
+			SetVehicleModKit(vehicleId, 0)
+
 			------------------ BODY DOORS (broken) ------------------
 			local vMod = json.decode(tuner_data)
 			for id, broken in pairs(vMod.doorsBroken or {}) do
@@ -795,12 +810,25 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 
 			
 
-			------------------ PREPARE ------------------
-			SetVehicleModKit(vehicleId, 0)
+			
 
 			------------------ COLORS ------------------
-			if vMod.color1 and vMod.color2 then
-				SetVehicleColours(vehicleId, vMod.color1[1], vMod.color2[1])
+			-- Primary color
+			if vMod.color1 then
+				if type(vMod.color1) == "table" then
+					SetVehicleCustomPrimaryColour(vehicleId, vMod.color1[1], vMod.color1[2], vMod.color1[3])
+				elseif type(vMod.color1) == "number" then
+					SetVehicleColours(vehicleId, vMod.color1, 0)
+				end
+			end
+
+			-- Secondary color
+			if vMod.color2 then
+				if type(vMod.color2) == "table" then
+					SetVehicleCustomSecondaryColour(vehicleId, vMod.color2[1], vMod.color2[2], vMod.color2[3])
+				elseif type(vMod.color2) == "number" then
+					SetVehicleColours(vehicleId, 0, vMod.color2)
+				end
 			end
 
 			if vMod.pearlescentColor and vMod.wheelColor then
