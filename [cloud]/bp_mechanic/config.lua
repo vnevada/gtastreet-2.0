@@ -66,16 +66,16 @@ Config.Mechanics = {
         },
         settingscoord = vector4(814.68, -2036.04, 35.24, 239.06), -- Mechanic settings point
         job_access = {
-            -- ['mechanic'] = 0, -- Access grade for normal mechanic menu
+            ['tuner'] = 0, -- Access grade for normal mechanic menu
             -- ['police'] = 3, -- Example: police grade 3 can access mechanic menu
             -- -- Leave empty for everyone to access
         },
         settings_access = {
-            ['mechanic'] = 1, -- Access grade for mechanic settings menu
+            ['tuner'] = 2, -- Access grade for mechanic settings menu
             -- Leave empty or omit to restrict settings menu
         },
         mechanicvault = true,
-        mechanicmaxvault = 100000,
+        mechanicmaxvault = 1000000,
         vehiclevaluepercent = 0.1,
         vehiclevalue = false,
         enablediscount = false,

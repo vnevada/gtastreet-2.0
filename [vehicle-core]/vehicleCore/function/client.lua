@@ -270,7 +270,7 @@ RegisterCommand('trunk', function(source)
 		end
 	end
 
-	print(('Debug Vehicle - Open Trunk: Biển số xe (%s) - Khoảng cách với cốp xe: %s - Có thể mở: %s?'):format(GetVehicleNumberPlateText(vehicle), tdistance, tdistance < maxDistance))
+	-- print(('Debug Vehicle - Open Trunk: Biển số xe (%s) - Khoảng cách với cốp xe: %s - Có thể mở: %s?'):format(GetVehicleNumberPlateText(vehicle), tdistance, tdistance < maxDistance))
 	if tdistance < maxDistance then
 		if GetVehicleClass(vehicle) == 18 then
 			if LocalPlayer.state.factionType ~= 'gov' then
