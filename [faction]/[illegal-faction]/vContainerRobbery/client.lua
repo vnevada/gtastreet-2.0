@@ -26,7 +26,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(500)
+        Wait(1000)
         if breaking then
             local invOpen = LocalPlayer.state.invOpen
             if invOpen then exports.ox_inventory:closeInventory() end

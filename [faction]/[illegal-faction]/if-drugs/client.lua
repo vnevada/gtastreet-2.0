@@ -130,7 +130,7 @@ end
 
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        Wait(100)
         if LocalPlayer.state.BasicEffect ~= nil and LocalPlayer.state.BasicEffect > 0 then
             if ped then
                 Wait(3000)

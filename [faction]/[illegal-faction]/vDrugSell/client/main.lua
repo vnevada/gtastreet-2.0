@@ -14,7 +14,7 @@ end
 
 CreateThread(function()
     while true do
-        local sleep = 250
+        local sleep = 500
 
         if LocalPlayer.state.ToggleDrugSell == 1 and GetVehiclePedIsIn(PlayerPedId(), false) == 0 then
             local now = GetGameTimer()

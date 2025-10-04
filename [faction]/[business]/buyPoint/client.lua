@@ -144,7 +144,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        Wait(1000)
         if ShowMenu and LocalPlayer.state.isRansack then
             SetNuiFocus(false, false)
             TriggerScreenblurFadeOut(500)
