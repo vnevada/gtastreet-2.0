@@ -14,6 +14,11 @@ Config.DrawUi = 'ox' ---- ox , qb or custom
 
 Config.saveDataBase = true ---- save mods in database
 
+Config.Logs = {
+    Enable = true,
+    Name   = 'Tunershop',
+    Hooks  = 'https://discord.com/api/webhooks/1305407677609938964/b-3DmMtjCVXVEUvI0hoSm0HqCTJAShhRwKD4jSqaOvpMYwr2dJnUypujE-gDKyVc03Xf'
+}
 
 Config.Columns = { ---- !! Database settings !!
     identifier = GetResourceState("es_extended") == "started" and "owner" or 'citizenid', -- for esx 'owner', 'citizenid' or custom
@@ -75,7 +80,7 @@ Config.Mechanics = {
             -- Leave empty or omit to restrict settings menu
         },
         mechanicvault = true,
-        mechanicmaxvault = 1000000,
+        mechanicmaxvault = 10000000,
         vehiclevaluepercent = 0.1,
         vehiclevalue = false,
         enablediscount = false,
@@ -255,17 +260,92 @@ Config.Notifys = {
     ["bulletprofoff"] = "Lốp chống đạn ĐÃ GỠ",
     ["driftwheelon"] = "Lốp drift ĐÃ BẬT",
     ["driftwheeloff"] = "Lốp drift ĐÃ GỠ",
-
-
-
-
-
-
-
-
-
-        
 }
+
+Config.ModsName = {
+    ['color1'] = 'Màu chính',
+    ['color2'] = 'Màu phụ',
+    ['pearlescentColor'] = 'Màu ngọc trai',
+    ['wheelColor'] = 'Màu mâm',
+    ['interiorColor'] = 'Màu nội thất',
+    ['dashboardColor'] = 'Màu táp lô',
+
+    ['modSpoilers'] = 'Cánh gió',
+    ['modFrontBumper'] = 'Cản trước',
+    ['modRearBumper'] = 'Cản sau',
+    ['modSideSkirt'] = 'Sườn xe',
+    ['modExhaust'] = 'Ống xả',
+    ['modFrame'] = 'Khung',
+    ['modGrille'] = 'Lưới tản nhiệt',
+    ['modHood'] = 'Nắp capo',
+    ['modFender'] = 'Máng chắn bùn',
+    ['modRightFender'] = 'Máng chắn bùn phải',
+    ['modRoof'] = 'Mui xe',
+
+    ['modEngine'] = 'Động cơ',
+    ['modBrakes'] = 'Phanh',
+    ['modTransmission'] = 'Hộp số',
+    ['modHorns'] = 'Còi',
+    ['modSuspension'] = 'Hệ thống treo',
+    ['modArmor'] = 'Giáp',
+    ['modTurbo'] = 'Turbo',
+
+    ['modAPlate'] = 'Biển số A',
+    ['modPlateHolder'] = 'Khung biển số',
+    ['modVanityPlate'] = 'Biển số trang trí',
+    ['plate'] = 'Biển số xe',
+    ['plateIndex'] = 'Loại biển số',
+
+    ['modTrimA'] = 'Nội thất Trim A',
+    ['modTrimB'] = 'Nội thất Trim B',
+    ['modOrnaments'] = 'Đồ trang trí',
+    ['modDashboard'] = 'Táp lô',
+    ['modDial'] = 'Đồng hồ',
+    ['modDoorSpeaker'] = 'Loa cửa',
+    ['modSeats'] = 'Ghế ngồi',
+    ['modSteeringWheel'] = 'Vô lăng',
+    ['modShifterLeavers'] = 'Cần số',
+    ['modAerials'] = 'Ăng ten',
+    ['modArchCover'] = 'Ốp vòm bánh',
+    ['modStruts'] = 'Giằng mui',
+    ['modTank'] = 'Bình xăng',
+    ['modWindows'] = 'Kính xe',
+    ['modLivery'] = 'Tem trang trí',
+    ['modRoofLivery'] = 'Tem mui',
+
+    ['modEngineBlock'] = 'Khối động cơ',
+    ['modAirFilter'] = 'Lọc gió',
+    ['modLightbar'] = 'Đèn cảnh báo',
+
+    ['wheels'] = 'Loại mâm',
+    ['modFrontWheels'] = 'Mâm trước',
+    ['modBackWheels'] = 'Mâm sau',
+    ['modCustomFrontWheels'] = 'Mâm trước tuỳ chỉnh',
+    ['modCustomBackWheels'] = 'Mâm sau tuỳ chỉnh',
+
+    ['tyresCanBurst'] = 'Vỏ có thể nổ',
+    ['tyreBurst'] = 'Tình trạng vỏ',
+    ['tyreSmokeColor'] = 'Màu khói vỏ',
+
+    ['neonEnabled'] = 'Đèn neon bật',
+    ['neonColor'] = 'Màu đèn neon',
+    ['xenonColor'] = 'Màu đèn xenon',
+    ['modXenon'] = 'Đèn xenon',
+
+    ['modSpeakers'] = 'Loa sau',
+    ['modTrunk'] = 'Loa cốp sau',
+
+    ['dirtLevel'] = 'Độ bẩn',
+    ['bodyHealth'] = 'Tình trạng thân xe',
+    ['engineHealth'] = 'Tình trạng động cơ',
+    ['tankHealth'] = 'Tình trạng bình xăng',
+    ['fuelLevel'] = 'Mức xăng',
+
+    ['displayname'] = 'Tên xe',
+    ['model'] = 'Model xe',
+    ['type'] = 'Loại phương tiện',
+}
+
 
 function notifycustom(text,time, types)
 
