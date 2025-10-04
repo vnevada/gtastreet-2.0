@@ -1,19 +1,56 @@
 local blips = {}
 
 function giveKeys(vehicle)
-    local plates = GetVehicleNumberPlateText(vehicle)
-    dbug("giveKeys(), plates:", plates)
-    
-    Wait(100)
-
-    SetVehicleEngineOn(vehicle --[[ Vehicle ]], 	true --[[ boolean ]], 	true --[[ boolean ]], 	true --[[ boolean ]])
-    SetVehicleDoorsLocked(vehicle --[[ Vehicle ]], 	1 --[[ integer ]])
-
-    if GetResourceState('qb-vehiclekeys') == "started" then
-        TriggerServerEvent('qb-vehiclekeys:server:AcquireVehicleKeys', plates)
+    -- Wait until vehicle exists
+    local tries = 0
+    while not DoesEntityExist(vehicle) and tries < 5 do
+        Wait(200)
+        tries = tries + 1
+    end
+    if not DoesEntityExist(vehicle) then
+        dbug("giveKeys() failed: vehicle does not exist after 5 tries")
         return
     end
+
+    -- Wait until plate is valid (max 5 tries)
+    local plates = nil
+    tries = 0
+    while (not plates or plates == "") and tries < 5 do
+        plates = GetVehicleNumberPlateText(vehicle)
+        Wait(200)
+        tries = tries + 1
+    end
+
+    if not plates or plates == "" then
+        plates = "UNKNOWN"
+        dbug("giveKeys() warning: could not fetch plate, using fallback:", plates)
+    else
+        dbug("giveKeys(), plates:", plates)
+    end
+
+    -- -- Take control first
+    -- local timeout = 0
+    -- while not NetworkHasControlOfEntity(vehicle) and timeout < 50 do
+    --     NetworkRequestControlOfEntity(vehicle)
+    --     Wait(100)
+    --     timeout = timeout + 1
+    -- end
+
+    -- Unlock doors & start engine
+    SetVehicleDoorsLocked(vehicle, 0)
+    SetVehicleDoorsLockedForAllPlayers(vehicle, false)
+    SetVehicleEngineOn(vehicle, true, true, true)
+
+
+    -- Give keys depending on resource
+    if GetResourceState('qb-vehiclekeys') == "started" then
+        TriggerServerEvent('qb-vehiclekeys:server:AcquireVehicleKeys', plates)
+    elseif GetResourceState('vehicleControl') == "started" then
+        TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), plates)
+    end
 end
+
+
 
 function removeKeys(vehicle)
     local plates = GetVehicleNumberPlateText(vehicle)

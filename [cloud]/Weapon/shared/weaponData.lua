@@ -1276,3 +1276,7 @@ function FindWeaponByName(partialName)
     end
     return nil, nil
 end
+
+exports("GetWeaponsByHash", function()
+    return WeaponsByHash or {}
+end)

@@ -25,6 +25,10 @@ server_scripts {
 	'Timer/server.lua'
 }
 
+exports {
+    'GetWeaponsByHash'
+}
+
 author 'CloudMay'
 description 'Weapon system with recoil and spawn gun modules'
 version '1.0.0'

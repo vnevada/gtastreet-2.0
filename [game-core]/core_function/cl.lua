@@ -917,29 +917,94 @@ RegisterCommand('id', function(source, args)
 	end, nameFind)
 end)
 
-AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
-	CurrentWeapon = currentWeapon
-	while true do
-		local Sleep = 1
-		if IsPedShooting(PlayerPedId()) then
-			if CurrentWeapon.metadata.ammo == 0 then
-				local title 	= ('Phát hiện nghi vấn Bug Ammo (%s)'):format(LocalPlayer.state.playerName)
+-- AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
+-- 	CurrentWeapon = currentWeapon
+-- 	while true do
+-- 		local Sleep = 1
+-- 		if IsPedShooting(PlayerPedId()) then
+-- 			if CurrentWeapon.metadata.ammo == 0 then
+-- 				local title 	= ('Phát hiện nghi vấn Bug Ammo (%s)'):format(LocalPlayer.state.playerName)
 
-				local items = ''
-				local inventory = exports.ox_inventory:GetPlayerItems()
-				for i, v in pairs(inventory) do
-					if json.encode(v.metadata) ~= '[]' then
-						items = ('%s%s. %s **(Count: %s)**\n'):format(items, i, v.name, v.count)
-						items = ('%s> *(Metadata: %s)*\n'):format(items, json.encode(v.metadata))
+-- 				local items = ''
+-- 				local inventory = exports.ox_inventory:GetPlayerItems()
+-- 				for i, v in pairs(inventory) do
+-- 					if json.encode(v.metadata) ~= '[]' then
+-- 						items = ('%s%s. %s **(Count: %s)**\n'):format(items, i, v.name, v.count)
+-- 						items = ('%s> *(Metadata: %s)*\n'):format(items, json.encode(v.metadata))
+-- 					else
+-- 						items = ('%s%s. %s **(Count: %s)**\n'):format(items, i, v.name, v.count)
+-- 					end
+-- 				end
+-- 				local content 	= ('Current Weapon Name: **%s** (Serial: **%s**)\n\n%s'):format(currentWeapon.name, currentWeapon.metadata.serial, items)
+-- 				TriggerServerEvent('AdminLog:server:AddLog', 'ammo', 'red', title, content)
+-- 				Wait(1000)
+-- 			end
+-- 		end
+-- 		Wait(Sleep)
+-- 	end
+-- end)
+
+
+local CurrentWeapon = nil
+local WeaponThreadRunning = false
+local WeaponsByHash = exports.Weapon:GetWeaponsByHash()
+
+AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
+	-- print('Debug: currentWeapon', currentWeapon)
+    CurrentWeapon = currentWeapon
+	
+    if not CurrentWeapon then
+        WeaponThreadRunning = false
+        return
+    end
+
+
+    if not WeaponThreadRunning then
+        WeaponThreadRunning = true
+
+        CreateThread(function()
+            while WeaponThreadRunning do
+                local Sleep = 500
+
+                if CurrentWeapon then
+					local hash = CurrentWeapon.hash
+
+                    if WeaponsByHash[hash] then
+                        Sleep = 70
 					else
-						items = ('%s%s. %s **(Count: %s)**\n'):format(items, i, v.name, v.count)
-					end
-				end
-				local content 	= ('Current Weapon Name: **%s** (Serial: **%s**)\n\n%s'):format(currentWeapon.name, currentWeapon.metadata.serial, items)
-				TriggerServerEvent('AdminLog:server:AddLog', 'ammo', 'red', title, content)
-				Wait(1000)
-			end
-		end
-		Wait(Sleep)
-	end
+						Sleep = 1000
+                    end
+					
+                    if IsPedShooting(PlayerPedId()) then
+                        Sleep = 1
+                        if CurrentWeapon.metadata.ammo == 0 then
+                            local title = ('Phát hiện nghi vấn Bug Ammo (%s)'):format(LocalPlayer.state.playerName)
+
+                            local items = ''
+                            local inventory = exports.ox_inventory:GetPlayerItems()
+                            for i, v in pairs(inventory) do
+                                if json.encode(v.metadata) ~= '[]' then
+                                    items = ('%s%s. %s **(Count: %s)**\n'):format(items, i, v.name, v.count)
+                                    items = ('%s> *(Metadata: %s)*\n'):format(items, json.encode(v.metadata))
+                                else
+                                    items = ('%s%s. %s **(Count: %s)**\n'):format(items, i, v.name, v.count)
+                                end
+                            end
+
+                            local content = ('Current Weapon Name: **%s** (Serial: **%s**)\n\n%s')
+                                :format(CurrentWeapon.name, CurrentWeapon.metadata.serial, items)
+
+                            TriggerServerEvent('AdminLog:server:AddLog', 'ammo', 'red', title, content)
+
+                            Wait(1000) -- cooldown so it won’t spam
+                        end
+                    end
+                end
+
+                -- print('Debug: Weapon Thread Sleep', Sleep)
+                Wait(Sleep)
+            end
+            WeaponThreadRunning = false
+        end)
+    end
 end)

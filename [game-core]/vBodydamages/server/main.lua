@@ -12,9 +12,10 @@ RegisterNetEvent('vBodydamages:server:SetPlayerDamages', function(attacker, hash
         if xPlayer then
             local response = MySQL.query.await('SELECT bodydamages FROM users WHERE identifier = ?', {xPlayer.identifier})
             local caused = hash or 'không xác định'
+            local weaponData = Config.WeaponDamages[hash]
 
-            for i, v in pairs(Config.WeaponDamages) do
-                if hash == i then caused = Until.Function.FirstToUpper(v['name']) end
+            if weaponData then
+                caused = Until.Function.FirstToUpper(weaponData.name)
             end
 
             for i, v in pairs(Config.ExtendedBodypart) do

@@ -295,16 +295,27 @@ RegisterNetEvent("spray:apply", function()
     local secondary = MapToRGBColour(input[2])
 
     -- Debug (optional)
-    print(("Primary: %s, %s, %s"):format(primary.r, primary.g, primary.b))
-    print(("Secondary: %s, %s, %s"):format(secondary.r, secondary.g, secondary.b))
+    -- print(("Primary: %s, %s, %s"):format(primary.r, primary.g, primary.b))
+    -- print(("Secondary: %s, %s, %s"):format(secondary.r, secondary.g, secondary.b))
 
     -- Apply immediately (force numbers with tonumber)
-    SetVehicleCustomPrimaryColour(vehicle, tonumber(primary.r), tonumber(primary.g), tonumber(primary.b))
-    SetVehicleCustomSecondaryColour(vehicle, tonumber(secondary.r), tonumber(secondary.g), tonumber(secondary.b))
+    -- SetVehicleCustomPrimaryColour(vehicle, tonumber(primary.r), tonumber(primary.g), tonumber(primary.b))
+    -- SetVehicleCustomSecondaryColour(vehicle, tonumber(secondary.r), tonumber(secondary.g), tonumber(secondary.b))
+    
+    TriggerServerEvent("spray:server:syncColor", VehToNet(vehicle), primary, secondary)
 
     lib.notify({
         title = "Thành công",
         description = "Xe đã được sơn lại thành công!",
         type = "success"
     })
+end)
+
+
+RegisterNetEvent("spray:client:applyColor", function(vehNet, primary, secondary)
+    local vehicle = NetToVeh(vehNet)
+    if DoesEntityExist(vehicle) then
+        SetVehicleCustomPrimaryColour(vehicle, tonumber(primary.r), tonumber(primary.g), tonumber(primary.b))
+        SetVehicleCustomSecondaryColour(vehicle, tonumber(secondary.r), tonumber(secondary.g), tonumber(secondary.b))
+    end
 end)

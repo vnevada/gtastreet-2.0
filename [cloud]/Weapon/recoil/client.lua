@@ -274,12 +274,12 @@ end, false)
 
 
 
-RegisterCommand("clear", function()
-    TriggerEvent('chat:clear')
-    TriggerEvent('chat:addMessage', {
-        args = { "^2[System]^7 Chat log cleared." }
-    })
-end, false)
+-- RegisterCommand("clear", function()
+--     TriggerEvent('chat:clear')
+--     TriggerEvent('chat:addMessage', {
+--         args = { "^2[System]^7 Chat log cleared." }
+--     })
+-- end, false)
 
 
 -- local license = exports.identifier:GetIdentifier(source, "license")
