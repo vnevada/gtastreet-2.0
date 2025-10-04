@@ -51,6 +51,7 @@ return {
 		},
 		consume = 0.3,
 	},
+
 	["bandage"]                  = {
 		label = "Bandage",
 		weight = 115,
@@ -775,8 +776,8 @@ return {
 	["ogkush_weed"]              = {
 		label = "Búp cần sa (OG Kush)",
 		description = "Bạn có thể dùng nó với Giấy cuốn cần sa",
-		weight = 3,
-		degrade = 10080,
+		weight = 1,
+		degrade = 16200,
 		stack = true,
 		client = {
 			export = "if-drugs.ogkush_weed",
@@ -786,8 +787,8 @@ return {
 	["haze_weed"] = {
 		label = "Búp cần sa (Haze Weed)",
 		description = 'Bạn có thể dùng nó với Giấy cuốn cần sa',
-		weight = 3,
-		degrade = 10080,
+		weight = 1,
+		degrade = 16200,
 		stack = true,
 		client = {
 			export = 'if-drugs.haze_weed',
@@ -1407,326 +1408,14 @@ return {
 		close = true,
 	},
 
-	-- Health Parts | T1GER Mechanic System
-
-	["radiator"]                 = {
-		label = "Radiator",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["fuel_pump"]                = {
-		label = "Fuel Pump",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["brakes"]                   = {
-		label = "Brakes",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["drive_shaft"]              = {
-		label = "Drive Shaft",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["alternator"]               = {
-		label = "Alternator",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["clutch"]                   = {
-		label = "Clutch",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	-- Service Parts | T1GER Mechanic System
-
-	["oil_filter"]               = {
-		label = "Oil & Filter",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["air_filter"]               = {
-		label = "Air Filter",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["fuel_filter"]              = {
-		label = "Fuel Filter",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["coolant"]                  = {
-		label = "Coolant",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["brake_fluid"]              = {
-		label = "Brake Fluid",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["steering_fluid"]           = {
-		label = "Power Steering Fluid",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["transmission_fluid"]       = {
-		label = "Transmission Fluid",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["spark_plugs"]              = {
-		label = "Spark Plugs",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["drive_belt"]               = {
-		label = "Drive Belt",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["flywheel"]                 = {
-		label = "Flywheel",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["tires"]                    = {
-		label = "Tires",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	-- Body Parts | T1GER Mechanic System
-
-	["part_door"]                = {
-		label = "Door",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	["part_hood"]                = {
-		label = "Hood",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	["part_trunk"]               = {
-		label = "Trunk",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	["part_wheel"]               = {
-		label = "Wheel",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	["part_window"]              = {
-		label = "Window",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	-- Kits | T1GER Mechanic System
-
-	["repairkit"]                = {
-		label = "Repair Kit",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["repairkit_adv"]            = {
-		label = "Repair Kit Advanced",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["patchkit"]                 = {
-		label = "Patch Kit",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["carjack"]                  = {
-		label = "Car Jack",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["fuel_can"]                 = {
-		label = "Fuel Can",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["jump_starter"]             = {
-		label = "Jump Starter",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["tire_repairkit"]           = {
-		label = "Tire Repair Kit",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	-- Prop Emotes | T1GER Mechanic System
-
-	["roadcone"]                 = {
-		label = "Road Cone",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["toolstrolley"]             = {
-		label = "Tools Trolley",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
+	
 	-- ["toolbox"] = {
 	-- 	label = "Tool Box",
 	-- 	weight = 1,
 	-- 	stack = true,
 	-- 	close = true,
 	-- },
-	["enginehoist"]              = {
-		label = "Engine Hoist",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["consign"]                  = {
-		label = "Con Sign",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["roadbarrier"]              = {
-		label = "Road Barrier",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	-- Materials | T1GER Mechanic System
-
-	["aluminium"]                = {
-		label = "Aluminium",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	["electric_scrap"]           = {
-		label = "Electric Scrap",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["glass"]                    = {
-		label = "Glass",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	["carbon_fiber"]             = {
-		label = "Carbon Fiber",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["brass"]                    = {
-		label = "Brass",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["synthetic_oil"]            = {
-		label = "Synthetic Oil",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-	["acid"]                     = {
-		label = "Synthetic Acid",
-		weight = 1,
-		stack = true,
-		close = true,
-	},
-
-	["blue_keycard"]             = {
-		label = "Blue Keycard",
-		weight = 100,
-		stack = true,
-	},
-	["purple_keycard"]           = {
-		label = "Purple Keycard",
-		weight = 100,
-		stack = true,
-	},
-	["hack_usb"]                 = {
-		label = "Phantom USB",
-		weight = 100,
-		stack = true,
-	},
-	["hack_card"]                = {
-		label = "Spoofing Card",
-		weight = 100,
-		stack = false,
-	},
-	["coins"]                    = {
-		label = "Coins",
-		weight = 10,
-	},
-	["painting"]                 = {
-		label = "Painting",
-		weight = 100,
-	},
-	["bomb_c4"]                  = {
-		label = "C4 Explosive",
-		weight = 3000,
-	},
-	["angle_grinder"]            = {
-		label = "Angle Grinder",
-		weight = 1500,
-	},
-	["contracts_tablet"]         = {
-		label = "Contract Tablet",
-		weight = 200,
-	},
-	["classified_docs"]          = {
-		label = "Classified Documents",
-		weight = 100,
-	},
+	
 	["diamond_necklace"]         = {
 		label = "Diamond Necklace",
 		weight = 100,
@@ -1748,18 +1437,6 @@ return {
 	["gold_bar"]                 = {
 		label = "Gold Bar",
 		weight = 500,
-	},
-
-	["thermite"]                 = {
-		label = "Thermite",
-		weight = 500,
-	},
-
-	["large_drill"]              = {
-		label = "Large Drill",
-		weight = 12500,
-		stack = true,
-		close = true,
 	},
 
 	["pickaxe"]                  = {
@@ -2498,8 +2175,8 @@ return {
 ---------------------------------------------- test đồ ăn mới --------------
 	['doritos_coolranch'] = {
 		label = 'Doritos Snack',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 180,
+		degrade = 10800, -- Food
 		client = {
 			export = 'player-status.doritos_coolranch',
 		},
@@ -2507,8 +2184,8 @@ return {
 	},
 	['trollired'] = {
 		label = 'Trollie Red Snack',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 150,
+		degrade = 16200, -- Food
 		client = {
 			export = 'player-status.trollired',
 		},
@@ -2516,8 +2193,8 @@ return {
 	},
 	['trolliblue'] = {
 		label = 'Trollie Blue Snack',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 150,
+		degrade = 16200, -- Food
 		client = {
 			export = 'player-status.trolliblue',
 		},
@@ -2525,8 +2202,8 @@ return {
 	},
 	['jif'] = {
 		label = 'JIP',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 500,
+		degrade = 21600, -- Food
 		client = {
 			export = 'player-status.jif',
 		},
@@ -2535,8 +2212,8 @@ return {
 
 	['prignles_og'] = {
 		label = 'prignles',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 200,
+		degrade = 10800, -- Food
 		client = {
 			export = 'player-status.jif',
 		},
@@ -2545,8 +2222,8 @@ return {
 
 	['sweedishfish'] = {
 		label = 'sweedishfish',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 160,
+		degrade = 16200, -- Food
 		client = {
 			export = 'player-status.sweedishfish',
 		},
@@ -2554,8 +2231,8 @@ return {
 	},
 	['whoppers'] = {
 		label = 'whoppers',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 170,
+		degrade = 7200, -- Food
 		client = {
 			export = 'player-status.whoppers',
 		},
@@ -2563,8 +2240,8 @@ return {
 	},
 		['ferrero'] = {
 		label = 'ferrero',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 160,
+		degrade = 7200, -- Food
 		client = {
 			export = 'player-status.ferrero',
 		},
@@ -2572,8 +2249,8 @@ return {
 	},
 		['gummy'] = {
 		label = 'gummy',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 160,
+		degrade = 16200, -- Food
 		client = {
 			export = 'player-status.gummy',
 		},
@@ -2581,8 +2258,8 @@ return {
 	},
 		['milkduds'] = {
 		label = 'milkduds',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 180,
+		degrade = 7200, -- Food
 		client = {
 			export = 'player-status.milkduds',
 		},
@@ -2590,36 +2267,348 @@ return {
 	},
 		['hersheysgiant'] = {
 		label = 'hersheysgiant',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 160,
+		degrade = 16200, -- Food
 		client = {
 			export = 'player-status.hersheysgiant',
 		},
 		close = true,
 	},
-	['gobstopper'] = {
+			['gobstopper'] = {
 		label = 'gobstopper',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 150,
+		degrade = 16200, -- Food
 		client = {
 			export = 'player-status.gobstopper',
 		},
 		close = true,
 	},
-	['dots'] = {
+			['dots'] = {
 		label = 'dots',
-		weight = 45,
-		degrade = 4320, -- Food
+		weight = 150,
+		degrade = 16200, -- Food
 		client = {
 			export = 'player-status.dots',
 		},
-        close = true,
-    },
-	['contract'] = {
-		label = 'Contract',
-		weight = 1,
-		stack = false,
 		close = true,
-		description = 'Used to buy vehicles for dealership'
+	},
+	--------------------------- Tiger stufff-------------------------
+	    -- Body Parts
+    ["t1ger_vehicledoor"] = {
+        label = "Vehicle Door",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_vehiclehood"] = {
+        label = "Vehicle Hood",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_vehicletrunk"] = {
+        label = "Vehicle Trunk",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_vehiclewheel"] = {
+        label = "Vehicle Wheel",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_vehiclewindow"] = {
+        label = "Vehicle Window",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    -- Core Parts
+    ["t1ger_alternator"] = {
+        label = "Alternator",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_brakes"] = {
+        label = "Brakes",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_electricmotor"] = {
+        label = "Electric Motor",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_evbattery"] = {
+        label = "EV Battery",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_fuelinjector"] = {
+        label = "Fuel Injector",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_powersteeringpump"] = {
+        label = "Power Steering Pump",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_radiator"] = {
+        label = "Radiator",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_transmission"] = {
+        label = "Transmission",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    -- Service Parts
+    ["t1ger_airfilter"] = {
+        label = "Air Filter",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_batterycoolant"] = {
+        label = "Battery Coolant",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_brakefluid"] = {
+        label = "Brake Fluid",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_brakepad"] = {
+        label = "Brake Pads",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_coolant"] = {
+        label = "Coolant",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_drivebelt"] = {
+        label = "Drive Belt",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_fuelfilter"] = {
+        label = "Fuel Filter",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_hvwiring"] = {
+        label = "High Voltage Wiring",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_oilfilter"] = {
+        label = "Oil Filter",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_sparkplugs"] = {
+        label = "Spark Plugs",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_steeringfluid"] = {
+        label = "Steering Fluid",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_tires"] = {
+        label = "Tires",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_transmissionfluid"] = {
+        label = "Transmission Fluid",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    -- Kits
+    ["t1ger_repairkit"] = {
+        label = "Repair Kit",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_repairkit_adv"] = {
+        label = "Advanced Repair Kit",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_carjack"] = {
+        label = "Car Jack",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_patchkit"] = {
+        label = "Patch Kit",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_fuelcan"] = {
+        label = "Fuel Can",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_jumpstarter"] = {
+        label = "Jump Starter",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_repairkit_tire"] = {
+        label = "Tire Repair Kit",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_diagnostictool"] = {
+        label = "Vehicle Diagnostic Tool",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_servicebook"] = {
+        label = "Service Book",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    -- Prop Emotes
+    ["t1ger_roadcone"] = {
+        label = "Road Cone",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_toolstrolley"] = {
+        label = "Tools Trolley",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_toolbox"] = {
+        label = "Tool Box",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_consign"] = {
+        label = "Con Sign",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    ["t1ger_roadbarrier"] = {
+        label = "Road Barrier",
+        weight = 1,
+        stack = true,
+        close = true
+    },
+    -- Materials
+    ["scrap_metal"] = {
+		label = "Scrap Metal",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["steel"] = {
+		label = "Steel",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["aluminium"] = {
+		label = "Aluminium",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["plastic"] = {
+		label = "Plastic",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["rubber"] = {
+		label = "Rubber",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["electric_scrap"] = {
+		label = "Electric Scrap",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["glass"] = {
+		label = "Glass",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["copper"] = {
+		label = "Copper",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["carbon_fiber"] = {
+		label = "Carbon Fiber",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["brass"] = {
+		label = "Brass",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["synthetic_oil"] = {
+		label = "Synthetic Oil",
+		weight = 1,
+		stack = true,
+		close = true,
+	},
+	["acid"] = {
+		label = "Synthetic Acid",
+		weight = 1,
+		stack = true,
+		close = true,
 	},
 }
