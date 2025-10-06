@@ -84,11 +84,15 @@ end
 
 Citizen.CreateThread(function()
 	while true do
+        local sleep = 1000
+
         if PlayerData.Cooldown > 0 then
-            PlayerData.Cooldown = PlayerData.Cooldown - 1
+            PlayerData.Cooldown = PlayerData.Cooldown - 100
         end
 
         if PlayerData.Use then
+            sleep = 100
+            
             if IsControlPressed(0, 38) then
                 if PlayerData.Cooldown < 1 then
                     UseCigarettes()
@@ -98,21 +102,21 @@ Citizen.CreateThread(function()
                 StopSmoking()
             end
         end
-	    Wait(1)
+	    Wait(sleep)
 	end
 end)
 
 Citizen.CreateThread(function()
 	while true do
-        if PlayerData.Cooldown > 0 then
-            PlayerData.Cooldown = PlayerData.Cooldown - 5
-        end
+        local sleep = 10
 
         if PlayerData.Use then
             Draw2DText(('Cooldown: ~y~%s.'):format(PlayerData.Cooldown), 4, 0.020, 0.750, 1)
 			Draw2DText('~w~Bam ~y~[E]~w~ de hut thuoc - ~y~[H]~w~ de vut dieu thuoc.', 4, 0.020, 0.775, 1)
+        else
+            sleep = 1000
         end
-	    Wait(1)
+	    Wait(sleep)
 	end
 end)
 

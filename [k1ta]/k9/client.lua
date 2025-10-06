@@ -375,7 +375,7 @@ local language = {}
     -- Controls Menu
     Citizen.CreateThread(function()
         while true do
-            Citizen.Wait(0)
+            Citizen.Wait(100)
 
             -- Trigger Opens Menu
             if IsControlPressed(1, 19) and IsControlJustPressed(1, 213) then
@@ -409,7 +409,7 @@ local language = {}
     -- DO NOT TOUCH (CLEANER)
     Citizen.CreateThread(function()
         while true do
-            Citizen.Wait(0)
+            Citizen.Wait(1000)
 
             -- Setting K9 Settings
             if just_started then

@@ -134,8 +134,14 @@ end)
 
 Citizen.CreateThread(function()
 	while true do
+		local sleep = 100
 		local ped = PlayerPedId()
 		if PlayerData.UseVape then
+			
+			if PlayerData.Cooldown > 0 then
+				PlayerData.Cooldown = PlayerData.Cooldown - 100
+			end
+
 			if IsPedInAnyVehicle(ped, true) then
 				PlayerIsEnteringVehicle()
 			end
@@ -173,21 +179,23 @@ Citizen.CreateThread(function()
 					TriggerEvent('Vape:StopVaping')
 				end
 			end
+		else
+			sleep = 1000
 		end
-	  Wait(1)
+		Wait(sleep)
 	end
 end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(1)
+		local sleep = 10
         if PlayerData.UseVape then
-			if PlayerData.Cooldown > 0 then
-				PlayerData.Cooldown = PlayerData.Cooldown - 5
-			end
 			Draw2DText(('~w~Cooldown: ~y~%s.'):format(PlayerData.Cooldown), 4, 0.020, 0.750, 1)
 			Draw2DText('~w~Giu ~y~[E]~w~ de hut - ~y~[H]~w~ de cat vape.', 4, 0.020, 0.775, 1)
-        end 
+		else
+			sleep = 1000
+		end
+		Wait(sleep)
     end
 end)
 
@@ -202,7 +210,7 @@ function PlayerIsAbleToVape()
 
 	while (not HasAnimDictLoaded(ad)) do
 		RequestAnimDict(ad)
-	  Wait(1)
+	  Wait(100)
 	end
 	-- TaskPlayAnim(ped, ad, anim, 8.00, -8.00, -1, (2 + 16 + 32), 0.00, 0, 0, 0)
 

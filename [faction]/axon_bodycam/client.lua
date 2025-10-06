@@ -1,9 +1,12 @@
 local dogbodycam = false
 
-Citizen.CreateThread(function()
+CreateThread(function()
     while true do
-        Wait(0)
+        local sleep = 5000
+
         if LocalPlayer.state.factionCategory == 'police' then
+            sleep = 1000
+
             if LocalPlayer.state.factionDuty and not LocalPlayer.state.HideHUD then
                 if not dogbodycam then
                     dogbodycam = true
@@ -17,8 +20,11 @@ Citizen.CreateThread(function()
                 end
             end
         end
+
+        Wait(sleep)
     end
 end)
+
 
 RegisterNetEvent("dog-bodycam:show")
 AddEventHandler("dog-bodycam:show", function()

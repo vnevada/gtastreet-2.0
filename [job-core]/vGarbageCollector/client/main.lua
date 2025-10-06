@@ -445,10 +445,11 @@ end
 
 Citizen.CreateThread(function()
 	while true do
-		local Sleep = 100
+		local Sleep = 1000
 		local Data = LocalPlayer.state.GarbageCollector
 		if Data then
 			if Data.IsVehicle then
+				Sleep = 100
 				local vData = Entity(Data.IsVehicle.ID).state.TrashData
 				if vData then
 					if vData.Zone then
