@@ -39,6 +39,19 @@ Citizen.CreateThread(function()
     AddTextComponentString("SOUTHSIDE BAKERY")
     EndTextCommandSetBlipName(GarbageBlip)
 
+
+    GarbageBlip = AddBlipForCoord(vector3(-212.21, -318.26, 29.51))
+    SetBlipSprite(GarbageBlip, 121)
+    SetBlipDisplay(GarbageBlip, 27)
+    SetBlipScale(GarbageBlip, 0.8)
+    SetBlipColour(GarbageBlip, 0)
+    SetBlipAsShortRange(GarbageBlip, true)
+    BeginTextCommandSetBlipName("STRING")
+    AddTextComponentString("MOREO CLUB")
+    EndTextCommandSetBlipName(GarbageBlip)
+    
+    
+
     -- GarbageBlip4 = AddBlipForCoord(vector3(-705.130, 268.773, 83.107))
     -- SetBlipSprite(GarbageBlip4, 375)
     -- SetBlipDisplay(GarbageBlip4, 4)
