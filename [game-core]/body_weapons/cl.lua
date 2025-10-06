@@ -45,7 +45,7 @@ local adjust = {
     px  =   0.0,
     py  =   0.0,
     pz  =   0.0,
-    tol =   0.05,
+    tol =   0.01,
 }
 
 local weaponList = {
@@ -247,19 +247,26 @@ local Keys = {
 
 local WeaponOnBody = {}
 
-Citizen.CreateThread(function()
+CreateThread(function()
     while true do
-        local Sleep = 1
+        local sleep = 1000 
+
         if adjust.editMode then
-            draw2DText(0.78, 0.765,  ('Adjust Body Weapon ~w~ - Model: ~y~%s~w~ - Bone: ~y~%s'):format(preview.weaponName, preview.boneName))
-            draw2DText(0.78, 0.791,  '~y~[Backspace]~w~ - Tro ve              ~y~[Enter]~w~ - Luu')
-            draw2DText(0.78, 0.814,  '~y~[Up]~w~ - Di chuyen X (+X)          ~y~[Down]~w~ - Di chuyen Y (-X)')
+            sleep = 1 
+            draw2DText(0.78, 0.765, ('Adjust Body Weapon ~w~ - Model: ~y~%s~w~ - Bone: ~y~%s'):format(preview.weaponName, preview.boneName))
+            draw2DText(0.78, 0.791, '~y~[Backspace]~w~ - Tro ve              ~y~[Enter]~w~ - Luu')
+            draw2DText(0.78, 0.814, '~y~[Up]~w~ - Di chuyen X (+X)          ~y~[Down]~w~ - Di chuyen Y (-X)')
             draw2DText(0.78, 0.837, '~y~[Left]~w~ - Di chuyen Y (+Y)        ~y~[Right]~w~ - Di chuyen Y (-Y)')
             draw2DText(0.78, 0.86,  '~y~[PageUp]~w~ - Di chuyen Z (+Z)  ~y~[PageDown]~w~ - Di chuyen Z (-Z)')
             draw2DText(0.78, 0.884, '~y~[O]~w~ - Xoay X  ~y~[K]~w~ - Xoay X')
             draw2DText(0.78, 0.908, '~y~[U]~w~ - Xoay Y  ~y~[J]~w~ - Xoay Y')
             draw2DText(0.78, 0.932, '~y~[Y]~w~ - Xoay Z  ~y~[H]~w~ - Xoay Z')
-            draw3dText(GetEntityCoords(preview.object), ('Model: ~y~%s~w~\n[X: %s] [Y: %s] [Z: %s]\n[rX: %s] [rY: %s] [rZ: %s]'):format(preview.weaponName, preview.boneName, adjust.x, adjust.y, adjust.z, adjust.px, adjust.py, adjust.pz))
+
+            
+            local coords = GetEntityCoords(preview.object)
+            draw3dText(coords, ('Model: ~y~%s~w~\n[X: %s] [Y: %s] [Z: %s]\n[rX: %s] [rY: %s] [rZ: %s]')
+                :format(preview.weaponName, preview.boneName, adjust.x, adjust.y, adjust.z, adjust.px, adjust.py, adjust.pz))
+
             
             for i = 1, #WeaponOnBody do
                 if DoesEntityExist(WeaponOnBody[i].entity) then
@@ -267,121 +274,84 @@ Citizen.CreateThread(function()
                 end
             end
         end
-        Wait(Sleep)
+        Wait(sleep)
     end
 end)
 
-Citizen.CreateThread(function()
-    while true do
-        local Sleep = 1
-        if adjust.editMode then
-            local updated = false
 
-            if IsControlPressed(0, Keys['BACKSPACE']) then
+CreateThread(function()
+    local function resetAdjust()
+        adjust.editMode = false
+        adjust.x, adjust.y, adjust.z  = 0.0, 0.0, 0.0
+        adjust.px, adjust.py, adjust.pz = 0.0, 0.0, 0.0
+        adjust.tol = 0.01
+        if DoesEntityExist(preview.object) then
+            DeleteObject(preview.object)
+        end
+    end
+
+    while true do
+        local sleep = 1000 -- default when not in editMode
+
+        if adjust.editMode then
+            sleep = 10 -- default while editing but idle
+            local updated = false
+            local ped = PlayerPedId()
+
+            -- cancel edit
+            if IsControlJustPressed(0, Keys['BACKSPACE']) then
                 WEAPON.MenuAdjust(cache.serverId)
-                adjust.editMode = false
-                adjust.x        = 0.0
-                adjust.y        = 0.0
-                adjust.z        = 0.0
-                adjust.px       = 0.0
-                adjust.py       = 0.0
-                adjust.pz       = 0.0
-                adjust.tol      = 0.05
-                DeleteObject(preview.object)
+                resetAdjust()
             end
 
-            if IsControlPressed(0, Keys['ENTER']) then
+            -- save edit
+            if IsControlJustPressed(0, Keys['ENTER']) then
                 ESX.TriggerServerCallback('BodyWeapon:server:AddedBodyWeapon', function(cb)
                     if cb then
                         WEAPON.MenuAdjust(cache.serverId)
-                        adjust.editMode = false
-                        adjust.x        = 0.0
-                        adjust.y        = 0.0
-                        adjust.z        = 0.0
-                        adjust.px       = 0.0
-                        adjust.py       = 0.0
-                        adjust.pz       = 0.0
-                        adjust.tol      = 0.05
-                        DeleteObject(preview.object)
+                        resetAdjust()
                     end
                 end, adjust, preview)
+
                 for i = 1, #WeaponOnBody do
                     if WeaponOnBody[i].name == preview.weaponName then
                         table.remove(WeaponOnBody, i)
+                        break
                     end
                 end
-                Sleep = 10000
+                sleep = 10000 -- pause longer after saving
             end
 
-            if IsControlPressed(0, Keys['TOP']) then
-                adjust.x = adjust.x + adjust.tol;
-                updated = true;
-            end
+            -- position adjustments
+            if IsControlPressed(0, Keys['TOP'])    then adjust.x  = adjust.x + adjust.tol; updated = true end
+            if IsControlPressed(0, Keys['DOWN'])   then adjust.x  = adjust.x - adjust.tol; updated = true end
+            if IsControlPressed(0, Keys['LEFT'])   then adjust.y  = adjust.y + adjust.tol; updated = true end
+            if IsControlPressed(0, Keys['RIGHT'])  then adjust.y  = adjust.y - adjust.tol; updated = true end
+            if IsControlPressed(0, Keys['PAGEUP']) then adjust.z  = adjust.z + adjust.tol; updated = true end
+            if IsControlPressed(0, Keys['PAGEDOWN']) then adjust.z = adjust.z - adjust.tol; updated = true end
 
-            if IsControlPressed(0, Keys['DOWN']) then
-                adjust.x = adjust.x - adjust.tol;
-                updated = true;
-            end
+            -- rotation adjustments
+            if IsControlPressed(0, Keys['K']) then adjust.px = adjust.px + 1; updated = true end
+            if IsControlPressed(0, Keys['M']) then adjust.px = adjust.px - 1; updated = true end
+            if IsControlPressed(0, Keys['U']) then adjust.py = adjust.py + 1; updated = true end
+            if IsControlPressed(0, Keys['H']) then adjust.py = adjust.py - 1; updated = true end
+            if IsControlPressed(0, Keys['Y']) then adjust.pz = adjust.pz + 1; updated = true end
+            if IsControlPressed(0, Keys['G']) then adjust.pz = adjust.pz - 1; updated = true end
 
-            if IsControlPressed(0, Keys['LEFT']) then
-                adjust.y = adjust.y + adjust.tol;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['RIGHT']) then
-                adjust.y = adjust.y - adjust.tol;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['PAGEUP']) then
-                adjust.z = adjust.z + adjust.tol;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['PAGEDOWN']) then
-                adjust.z = adjust.z - adjust.tol;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['K']) then
-                adjust.px = adjust.px + 1;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['M']) then
-                adjust.px = adjust.px - 1;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['U']) then
-                adjust.py = adjust.py + 1;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['H']) then
-                adjust.py = adjust.py - 1;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['Y']) then
-                adjust.pz = adjust.pz + 1;
-                updated = true;
-            end
-
-            if IsControlPressed(0, Keys['G']) then
-                adjust.pz = adjust.pz - 1;
-                updated = true;
-            end
-
-            if(updated)then
-                Sleep = 100
-                DetachEntity(preview.object, true, false);
-                AttachEntityToEntity(preview.object, PlayerPedId(), GetPedBoneIndex(PlayerPedId(), preview.bone), adjust.x, adjust.y, adjust.z, adjust.px, adjust.py, adjust.pz, 1, 1, 0, 0, 2, 1);
+            -- apply changes only when needed
+            if updated then
+                sleep = 10
+                DetachEntity(preview.object, true, false)
+                AttachEntityToEntity(preview.object, ped, GetPedBoneIndex(ped, preview.bone),
+                    adjust.x, adjust.y, adjust.z, adjust.px, adjust.py, adjust.pz,
+                    true, true, false, false, 2, true)
             end
         end
-        Wait(Sleep)
+
+        Wait(sleep)
     end
 end)
+
 
 Citizen.CreateThread(function()
     while true do

@@ -32,7 +32,7 @@ Citizen.CreateThread(function()
 		if not hasWeapon or weaponHash == `WEAPON_UNARMED` then
 			Citizen.Wait(1500)
 			-- print('no arm')
-		else if weaponHash == `WEAPON_G2CTX` then
+		elseif weaponHash == `WEAPON_G2CTX` then
 			Citizen.Wait(3)
 		else
 			Citizen.Wait(7)

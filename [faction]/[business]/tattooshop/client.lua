@@ -17,13 +17,13 @@ local onTattooShop = false
 
 Citizen.CreateThread(function()
     while true do
-        local Sleep = 100
+        local Sleep = 1000
         if onTattooShop then
             local playerPed = PlayerPedId()
             TaskStandStill(playerPed, 1000)
             SetPedCanHeadIk(playerPed, false)
             if not cam then SetCameraInFront() end
-            Sleep = 0
+            Sleep = 100
         end
         Citizen.Wait(Sleep)
     end

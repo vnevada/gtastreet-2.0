@@ -49,7 +49,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        local Sleep = 1
+        local Sleep = 1000
         if RiotShield then
             if GetVehiclePedIsTryingToEnter(PlayerPedId()) > 0 then
                 exports.core_function:Notify(GetPlayerServerId(PlayerId()), 6000, 'error', 'Không thể lên phương tiên', 'Bạn cần cất Police Shield vào trước khi lên bất kì phương tiện xung quanh.')
@@ -60,34 +60,42 @@ Citizen.CreateThread(function()
     end
 end)
 
-Citizen.CreateThread(function()
+CreateThread(function()
+    local dict, clip = "anim@holding_side_vest", "holding_side_vest_clip"
+
+    RequestAnimDict(dict)
+    while not HasAnimDictLoaded(dict) do
+        Wait(10)
+    end
+
     while true do
-        Citizen.Wait(0)
+        local sleep = 2000 
+
         if RiotShield then
-		    local ped = PlayerPedId()
+            sleep = 0 
+            local ped = PlayerPedId()
+
             SetPlayerMayNotEnterAnyVehicle(ped)
 
-            local dict, clip = "anim@holding_side_vest", 'holding_side_vest_clip'
-
-            local playerCoords = GetEntityCoords(PlayerPedId())
-            if GetVehiclePedIsTryingToEnter(PlayerPedId()) > 0 then
-                SetEntityCoords(PlayerPedId(), playerCoords.x, playerCoords.y, playerCoords.z-1.0)
+            local veh = GetVehiclePedIsTryingToEnter(ped)
+            if veh > 0 then
+                local coords = GetEntityCoords(ped)
+                SetEntityCoords(ped, coords.x, coords.y, coords.z - 1.0)
             end
 
-            RequestAnimDict(dict)
-            while not HasAnimDictLoaded(dict) do Citizen.Wait(1) end
-            if not IsEntityPlayingAnim(PlayerPedId(), dict, clip, 1) then
-                TaskPlayAnim(PlayerPedId(), dict, clip, 8.0, 8.0, -1, 51, 1, false, false, false)
-                Wait(1000)
+            if not IsEntityPlayingAnim(ped, dict, clip, 1) then
+                TaskPlayAnim(ped, dict, clip, 8.0, 8.0, -1, 51, 1, false, false, false)
             end
-            DisableControlAction(0,25,true) -- Disable right click
-			DisableControlAction(1,25,true) -- Disable right click
+
+            DisableControlAction(0, 25, true) 
+            DisableControlAction(1, 25, true)
+
             if IsPlayerFreeAiming(PlayerId()) then
-                if not IsEntityPlayingAnim(PlayerPedId(), dict, clip, 1) then
-                    TaskPlayAnim(PlayerPedId(), dict, clip, 8.0, 8.0, -1, 51, 1, false, false, false)
+                if not IsEntityPlayingAnim(ped, dict, clip, 1) then
+                    TaskPlayAnim(ped, dict, clip, 8.0, 8.0, -1, 51, 1, false, false, false)
                 end
-                Wait(1000)
             end
-		end
+        end
+        Wait(sleep)
     end
 end)

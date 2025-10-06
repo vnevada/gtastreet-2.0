@@ -14,7 +14,7 @@ Citizen.CreateThread(function()
 			local distanceToBrdoor = GetDistanceBetweenCoords(brdoor, playerpos, 1)
 			local distanceToBldoor = GetDistanceBetweenCoords(bldoor, playerpos, 1)
 			local distanceToFrdoor = GetDistanceBetweenCoords(frdoor, playerpos, 1)
-				print(distanceToBrdoor, distanceToBldoor, distanceToFrdoor)
+				-- print(distanceToBrdoor, distanceToBldoor, distanceToFrdoor)
 		    if distanceToBrdoor < 0.9 and DoesVehicleHaveDoor(vehicle, 3) and not DoesEntityExist(GetPedInVehicleSeat(vehicle, 2)) and GetVehicleDoorLockStatus(vehicle) ~= 2 then
 				if (IsControlJustPressed(1, 47)) then
                  TaskEnterVehicle(PlayerPedId(), vehicle, 10000, 2, 1.0, 1, 0)

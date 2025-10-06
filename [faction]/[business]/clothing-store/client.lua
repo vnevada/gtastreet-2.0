@@ -124,7 +124,7 @@ local DefaultClothing = {
 
 Citizen.CreateThread(function()
     while true do
-        local Sleep = 100
+        local Sleep = 1000
         if onClothingStore then
             local playerPed = PlayerPedId()
             TaskStandStill(playerPed, 1000)

@@ -1186,21 +1186,26 @@ RegisterNUICallback("confirmnopay", function(data, cb)
 end)
 
 RegisterNUICallback("payconfirm", function(data, cb)
+    local veh = GetVehiclePedIsIn(PlayerPedId(), false)
+    local plate = nil
+    local modelName = nil
 
-   
+    if veh and veh ~= 0 then
+        plate = GetVehicleNumberPlateText(veh)
 
-    if data.state == 'none' then 
-
-        TriggerServerEvent('bp_mechanic:pay', ordertotal, totalprice, globalmechanicid)
-        cb(false)
-    else
-        TriggerServerEvent('bp_mechanic:sendbilltoplayer', ordertotal, totalprice, globalmechanicid, data.state)
-        cb(true)
+        local model = GetEntityModel(veh)
+        modelName = GetDisplayNameFromVehicleModel(model)
     end
 
-    
-
+    if data.state == 'none' then 
+        TriggerServerEvent('bp_mechanic:pay', ordertotal, totalprice, globalmechanicid, plate, modelName)
+        cb(false)
+    else
+        TriggerServerEvent('bp_mechanic:sendbilltoplayer', ordertotal, totalprice, globalmechanicid, data.state, plate, modelName)
+        cb(true)
+    end
 end)
+
 
 RegisterNUICallback("billquestiongo", function(data, cb)
     SetNuiFocus(false, false)
@@ -1258,11 +1263,14 @@ function OpenBillQuestion(data,totalprice)
 end
 
 RegisterNetEvent('bp_mechanic:correct')
-AddEventHandler('bp_mechanic:correct', function(data,controlsrc)
+AddEventHandler('bp_mechanic:correct', function(data, totalCost)
     local veh = globalveh
+
+    print(DumpTable(data))
+    print(DumpTable(totalCost))
+
     CloseMechanic()
-
-
+    
     if not DoesEntityExist(veh) then return end
     NetworkRequestControlOfEntity(veh)
 
@@ -1502,3 +1510,48 @@ RegisterNUICallback('close', function(data)
     totalprice = 0
    
 end)
+
+
+SendDiscordLog = function(color, title, content)
+    if Config.Logs.Enable then
+        TriggerServerEvent('bp_mechanic:server:SendDiscordEmbed', color, title, content)
+    end
+end
+
+
+function LogOrder(playerName, playerId, orderList, totalprice)
+    local lines = {}
+    for _, item in ipairs(orderList) do
+        local label = Config.ModsName[item.type] or item.label or item.name
+        table.insert(lines, ("**%s**: %s (Giá: %s)"):format(label, item.index or '-', item.price))
+    end
+
+    local content = ("👤 Người chơi: %s [ID: %s]\n💰 Tổng giá: %s\n\n📦 Danh sách mod:\n%s"):format(
+        playerName,
+        playerId,
+        totalprice,
+        table.concat(lines, "\n")
+    )
+
+    SendDiscordLog('green', "🚗 Xác nhận độ xe", content) 
+end
+
+function DumpTable(tbl, indent)
+    indent = indent or 0
+    local spacing = string.rep("  ", indent)
+
+    if type(tbl) ~= "table" then
+        print(spacing .. tostring(tbl))
+        return
+    end
+
+    for k, v in pairs(tbl) do
+        if type(v) == "table" then
+            print(spacing .. tostring(k) .. " = {")
+            DumpTable(v, indent + 1)
+            print(spacing .. "}")
+        else
+            print(spacing .. tostring(k) .. " = " .. tostring(v))
+        end
+    end
+end

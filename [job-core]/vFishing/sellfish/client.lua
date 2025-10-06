@@ -568,6 +568,8 @@ Citizen.CreateThread(function()
 				local playerCoords = GetEntityCoords(PlayerPedId())
 				local dist = #(Checkpoint.Coords - playerCoords)
 				if dist < 100 then
+					Sleep = 10
+
 					if dist < 10 then
 						RemoveBlip(Checkpoint.Blips)
 						Checkpoint = {
@@ -599,7 +601,8 @@ Citizen.CreateThread(function()
 						false,
 						false
 					)
-					Sleep = 0
+				else
+					Sleep = 1000
 				end
 			end
 		end

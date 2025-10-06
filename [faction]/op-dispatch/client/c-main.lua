@@ -194,7 +194,7 @@ CreateThread(function()
                 });
             end
         end
-        Wait(150)
+        Wait(500)
     end
 end)
 

@@ -31,7 +31,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        Wait(300)
         if playerRolling and not IsPedInAnyVehicle(PlayerPedId(), false) then
             if not IsPedUsingScenario(PlayerPedId(), 'PROP_HUMAN_PARKING_METER') then
                 TaskStartScenarioInPlace(PlayerPedId(), 'PROP_HUMAN_PARKING_METER', 0, true)

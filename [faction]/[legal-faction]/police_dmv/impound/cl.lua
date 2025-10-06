@@ -24,11 +24,28 @@ end)
 -- Vẽ Marker và thông báo
 CreateThread(function()
     while true do
-        Wait(0)
+        local sleep = 2000
+
         if ESX.IsPlayerLoaded() and LocalPlayer.state.factionCategory == 'police' then
-            local dist = #(GetEntityCoords(PlayerPedId()) - Impound.Location)
-            if dist < 15 then
-                if dist > 5 then Impound.InPoint = false end
+            local ped = PlayerPedId()
+            local dist = #(GetEntityCoords(ped) - Impound.Location)
+
+            if dist < 20 then
+                DrawMarker(
+                    1,
+                    Impound.Location - vector3(0, 0, 1),
+                    0.0, 0.0, 0.0,
+                    0.0, 0.0, 0.0,
+                    3.0, 3.0, 1.0,
+                    255, 255, 255, 255,
+                    false, false, 2, true, false, false, false
+                )
+                sleep = 0
+
+                if dist > 5 then
+                    Impound.InPoint = false
+                end
+
                 if dist < 2 and not Impound.InPoint then
                     lib.notify({
                         title = 'Giam xe',
@@ -39,11 +56,15 @@ CreateThread(function()
                 elseif dist >= 2 and Impound.InPoint then
                     Impound.InPoint = false
                 end
-                DrawMarker(1, Impound.Location - vector3(0, 0, 1), 0, 0, 0, 0, 0, 0, 3.0, 3.0, 1.0, 255, 255, 255, 255, false, false, 2, true, false, false, false)
             end
+        else
+            sleep = 5000
         end
+
+        Wait(sleep)
     end
 end)
+
 
 function GetVehicleInDirection(coordFrom, coordTo)
     local rayHandle = CastRayPointToPoint(coordFrom, coordTo, 10, PlayerPedId(), 0)

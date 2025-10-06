@@ -6,7 +6,7 @@ end
 
 
 RegisterNetEvent('VehicleControl:server:SetPlayerKeys', function(playerId, plate)
-    print('Debug Plate:', plate)
+    print('Debug Plate:', plate, playerId)
     ox:AddItem(playerId, 'vehiclekey', 1, {
         description = 'Chìa khóa xe '.. plate,
         plate = plate})

@@ -6,11 +6,8 @@ description 'spam xe'
 author 'creat by Hoangtrankhanh'
 version '1.0.0'
 
-sever_scripts {
-    '@es_extended/imports.lua',
-    'sever.lua'
-}
+shared_script 'vehicles.lua'
 
-client_scrpits {
-    'client.lua'
-}
+server_script 'server.lua'
+
+client_script 'client.lua'
