@@ -68,10 +68,14 @@ end)
 
 CreateThread(function()
     while true do
-        if isOpen and IsControlJustPressed(0, 200) then -- ESC
-            CloseExchange()
+        local sleep = 1000
+        if isOpen then
+            sleep = 100
+            if IsControlJustPressed(0, 200) then
+                CloseExchange()
+            end
         end
-        Wait(0)
+        Wait(sleep)
     end
 end)
 

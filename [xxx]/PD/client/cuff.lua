@@ -35,13 +35,16 @@ end
 CreateThread(function()
     local dict, anim, flags = "mp_arresting", "idle", 49
     while true do
-        Wait(0)
+        local sleep = 1000
+        
         if isCuffed and not isGettingCuffed then
+            sleep = 5
             local ped = PlayerPedId()
             if not IsEntityPlayingAnim(ped, dict, anim, 3) then
                 PlayAnim(dict, anim, -1, flags)
             end
         end
+        Wait(sleep)
     end
 end)
 

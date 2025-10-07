@@ -181,10 +181,12 @@ end)
 
 CreateThread(function()
     while true do
-        Wait(0)
+        local sleep = 1000
 
         local ped = PlayerPedId()
         if exports["PD"]:IsHandcuffed() and IsPedInAnyVehicle(ped, false) then
+            Wait(1)
+
             DisableControlAction(0, 75, true)
             DisableControlAction(0, 23, true)
             DisableControlAction(0, 29, true)
@@ -197,5 +199,6 @@ CreateThread(function()
             DisableControlAction(0, 289, true)
             DisableControlAction(0, 288, true)
         end
+        Wait(sleep)
     end
 end)

@@ -178,7 +178,8 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Citizen.Wait(1)
+		local sleep = 3000
+        
         if playerShowVehicleInfo then
             local vehicles = ESX.Game.GetVehicles()
 
@@ -189,12 +190,13 @@ Citizen.CreateThread(function()
                 local dist = #(playerCoords - vehicleCoords)
 
                 if dist < 30 then
+					sleep = 5
                     -- draw3dText(vehicleCoords, ('ID: %s~n~Engine Health: %s | Body Health: %s | Tank Health: %s'):format(vehId, vehicleProp.engineHealth, vehicleProp.bodyHealth, vehicleProp.tankHealth))
 					draw3dText(vehicleCoords, ('ID: %s'):format(vehId))
                 end
             end
-
         end
+		Wait(sleep)
     end
 end)
 
@@ -256,7 +258,7 @@ RegisterCommand('trunk', function(source)
 
 	while not vehicle do
 		vehicle = lib.getClosestVehicle(GetEntityCoords(PlayerPedId()), 10)
-		Wait(5)
+		Wait(100)
 	end
 
 	local vTrunkCoords = GetWorldPositionOfEntityBone(vehicle, GetEntityBoneIndexByName(vehicle,"platelight"))

@@ -500,7 +500,8 @@ end
 local sprayCounters = {} -- key "fireId_flameIndex" → count
 Citizen.CreateThread(function()
 	while true do
-		Wait(250)
+		local sleep = 250
+		
 
 		local ped = PlayerPedId()
 		local pos = GetEntityCoords(ped)
@@ -513,10 +514,15 @@ Citizen.CreateThread(function()
 		local origin = pos
 		local threshold = 5.0
 
+		if not isExtinguisher then
+			sleep = 1000
+		end
+
 		if IsPedInAnyVehicle(ped, false) then
 			local veh = GetVehiclePedIsIn(ped, false)
 			local modelHash = GetEntityModel(veh)
 			if modelHash == GetHashKey("firetruk") or modelHash == GetHashKey("firehawk") then
+				sleep = 250
 				if IsControlPressed(0, 25) then
 					sprayingWithTruck = true
 					origin = GetOffsetFromEntityInWorldCoords(veh, 0.0, 4.0, 1.5)
@@ -576,6 +582,7 @@ Citizen.CreateThread(function()
 				end
 			end
 		end
+		Wait(sleep)
 	end
 end)
 
@@ -664,7 +671,8 @@ local isBurning = false
 local lastDamage = 0
 Citizen.CreateThread(function()
 	while true do
-		Wait(250)
+		local sleep
+		sleep = 250
 		local ped = PlayerPedId()
 		if not DoesEntityExist(ped) then
 			goto cont
@@ -685,6 +693,7 @@ Citizen.CreateThread(function()
 			for _, flameCoords in pairs(data.coords or {}) do
 				if #(pos - flameCoords) < 1.5 then
 					nearFire = true
+					sleep = 250
 					break
 				end
 			end
@@ -709,6 +718,8 @@ Citizen.CreateThread(function()
 						SetEntityHealth(ped, health - Config.Healthprotect)
 					end
 				end
+			else
+				sleep = 1000
 			end
 		else
 			-- tắt bảo hộ
@@ -718,7 +729,7 @@ Citizen.CreateThread(function()
 				SetEntityProofs(ped, false, false, false, false, false, false, false, false)
 			end
 		end
-
+		Wait(sleep)
 		::cont::
 	end
 end)

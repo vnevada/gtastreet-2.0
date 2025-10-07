@@ -35,12 +35,14 @@ end)
 
 Citizen.CreateThread(function ()
 	while true do
+		local sleep = 1000
 		if FreezeLogin > 0 then
 			SetEntityCollision(PlayerPedId(), false)
 			FreezeEntityPosition(PlayerPedId(), true)
 			SetPlayerInvincible(PlayerId(), true)
+			sleep = 5
 		end
-		Citizen.Wait(1)
+		Citizen.Wait(sleep)
 	end
 end)
 

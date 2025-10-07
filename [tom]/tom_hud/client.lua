@@ -29,16 +29,55 @@ local minimapOffsets = {
 SetWeaponDamageModifier(`WEAPON_PISTOL`, 0.0)
 
 Citizen.CreateThread(function()
+    local lastPos = vector3(0,0,0)
+
     while true do
-        Wait(0)
-        local peds = GetGamePool("CPed")
-        for _, ped in ipairs(peds) do
-            if not IsPedAPlayer(ped) then
-                RemoveAllPedWeapons(ped, true)
+        local sleep = 1000
+        local ped = PlayerPedId()
+        local pos = GetEntityCoords(ped)
+        local inVeh = IsPedInAnyVehicle(ped, false)
+
+        local range = inVeh and 150.0 or 100.0
+
+        if #(pos - lastPos) < 20.0 then
+            sleep = 5000
+        else
+            local peds = GetGamePool("CPed")
+            local totalPeds = #peds
+
+            if totalPeds == 0 then
+                sleep = 10000
+            else
+                local nearbyCount = 0
+
+                for _, pedEntity in ipairs(peds) do
+                    if not IsPedAPlayer(pedEntity) then
+                        local pedPos = GetEntityCoords(pedEntity)
+                        if #(pos - pedPos) < range then
+                            RemoveAllPedWeapons(pedEntity, true)
+                            nearbyCount = nearbyCount + 1
+                        end
+                    end
+                end
+
+                if nearbyCount == 0 then
+                    sleep = 10000
+                elseif nearbyCount < 5 then
+                    sleep = 5000
+                elseif nearbyCount < 15 then
+                    sleep = 3500
+                else
+                    sleep = 2000
+                end
             end
         end
+
+        lastPos = pos
+        Wait(sleep)
     end
 end)
+
+
 
 
 
@@ -224,7 +263,7 @@ local lastVeh = nil
 
 CreateThread(function()
     while true do
-        Wait(250)
+        Wait(500)
         local ped = PlayerPedId()
         local veh = GetVehiclePedIsIn(ped, false)
 
@@ -279,7 +318,7 @@ end)
 CreateThread(function()
     local wasPaused = false
     while true do
-        Wait(500)
+        Wait(1000)
         local isPaused = IsPauseMenuActive()
         if isPaused and not wasPaused then
             wasPaused = true

@@ -120,24 +120,28 @@ end)
 
 Citizen.CreateThread(function()
     while true do
+        local sleep = 1000
         if LocalPlayer.state.Infinity then
             if LocalPlayer.state.Infinity > 0 then
+                sleep = 5
                 ResetPlayerStamina(PlayerId())
                 SetRunSprintMultiplierForPlayer(PlayerId(), 1.05)
             end
         end
-        Wait(0)
+        Wait(sleep)
     end
 end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(0)
+        local sleep = 1000
         if LocalPlayer.state.DrunkSips then
             if LocalPlayer.state.DrunkSips > 0 then
+                sleep = 5
                 Draw2DText(('~w~Hien tai con: ~y~%s sips.'):format(LocalPlayer.state.DrunkSips), 4, 0.020, 0.750, 1)
                 Draw2DText('~y~[G]~w~ de uong ruou - ~y~[H]~w~ de ngung uong', 4, 0.020, 0.775, 1)
             end
         end 
+        Wait(sleep)
     end
 end)

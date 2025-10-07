@@ -39,8 +39,11 @@ end
 
 CreateThread(function()
     while true do
-        Wait(0)
+        local sleep = 1000
+        
         if isCuffed then
+            sleep = 5
+
             local blocked = {
                 24, 25, 47, 263, 140, 141, 142, 143,
                 37, 44, 23, 21, 38, 73, 257
@@ -49,6 +52,7 @@ CreateThread(function()
                 DisableControlAction(0, control, true)
             end
         end
+        Wait(sleep)
     end
 end)
 

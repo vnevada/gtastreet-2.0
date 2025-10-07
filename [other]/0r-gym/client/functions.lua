@@ -339,7 +339,7 @@ end)
 Citizen.CreateThread(function()
     while true do
         isRange = false
-        local wait = 500
+        local wait = 1000
         local ped = PlayerPedId()
         local pedC = GetEntityCoords(ped)
         

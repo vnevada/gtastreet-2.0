@@ -136,14 +136,15 @@ Citizen.CreateThread(function()
     -- 3) Vòng lặp chính: chỉ show/minimap khi đang đi xe
     local wasInVeh = false
     while true do
-        Wait(0)
+      	local sleep = 1000
+        
         local ped = PlayerPedId()
         local inVeh = IsPedInAnyVehicle(ped, false)
 
         if inVeh and not wasInVeh then
             -- khi mới vừa lên xe, ép render minimap lần đầu
             SetRadarBigmapEnabled(true, false)
-            Wait(0)
+            sleep = 50
             SetRadarBigmapEnabled(false, false)
         end
 
@@ -158,9 +159,15 @@ Citizen.CreateThread(function()
             BeginScaleformMovieMethod(MinimapScaleform.scaleform, "SET_ZOOM_LEVEL")
             ScaleformMovieMethodAddParamInt(3)  -- ví dụ chọn level 3
             EndScaleformMovieMethod()
+			      sleep = 50
         else
             -- xuống xe thì tắt hẳn
             DisplayRadar(false)
+            sleep = 1000
         end
+        -- print(sleep)
+        Wait(sleep)
     end
 end)
+
+

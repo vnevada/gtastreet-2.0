@@ -200,9 +200,9 @@ Citizen.CreateThread(function()
                     0.25, 0.25, 0.5, 0, 255, 255, 180, false, true, 2, nil, nil, false)
             end
 
-            Citizen.Wait(0)
+            Citizen.Wait(1)
         else
-            Citizen.Wait(500)
+            Citizen.Wait(1000)
         end
     end
 end)

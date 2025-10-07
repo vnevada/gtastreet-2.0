@@ -12,11 +12,14 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Citizen.Wait(1)
+        local sleep = 1000
+        
         if headmove then
             local playerPed = PlayerPedId()
             SetPedCanHeadIk(playerPed, false)
+            sleep = 5
         end
+        Wait(sleep)
     end
 end)
 ------------------------------------------------------------

@@ -470,7 +470,7 @@ local luxuryShopFemale = vec3(-138.0, -258.0, 43.5)   -- Shop Nữ Luxury
 
 CreateThread(function()
     while true do
-        local sleep = 500
+        local sleep = 1000
         local ped = PlayerPedId()
         local coords = GetEntityCoords(ped)
 
