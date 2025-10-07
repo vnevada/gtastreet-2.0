@@ -136,6 +136,10 @@ function StartSpraycan()
         {type = 'color', label = 'Secondary Colour', description = 'Đây là màu phụ của phương tiện', default = 'rgb(255, 255, 255)', format = 'rgb'},
     })
 
+    if not input then
+        return ClearSpraycan()
+    end
+
     if not input[1] or not input[2] then
         return ClearSpraycan()
     end
