@@ -115,10 +115,10 @@ function PlayEmote(data, variation)
         return
     end
 
-    if Config.enableWeaponBlock and IsPedArmed(cache.ped, 7) then
-        Utils.notify('error', locale('not_with_weapon'))
-        return
-    end
+    -- if Config.enableWeaponBlock and IsPedArmed(cache.ped, 7) then
+    --     Utils.notify('error', locale('not_with_weapon'))
+    --     return
+    -- end
 
     if Config.enableAimShootBlock then
         CreateThread(function()
