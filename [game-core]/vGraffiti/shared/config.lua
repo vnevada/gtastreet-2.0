@@ -115,9 +115,14 @@ Config.Graffiti = {
         folder  = 'gang',
     },
 
-    ['graffiti_freestyle_1_gumi'] = {
+    ['graffiti_gang_gumi1'] = {
         name    = 'Graffiti Gumi',
-        hash    = `graffiti_freestyle_1_gumi`,
+        hash    = `graffiti_gang_gumi1`,
+        folder  = 'gang',
+    },
+    ['graffiti_gang_gumi2'] = {
+        name    = 'Graffiti Gumi 2',
+        hash    = `graffiti_gang_gumi2`,
         folder  = 'gang',
     },
 
