@@ -76,6 +76,13 @@ return {
 			export = "player-status.usingBurger",
 		},
 	},
+	['contract'] = {
+		label = 'Contract',
+		weight = 1,
+		stack = false,
+		close = true,
+		description = 'Hợp đồng mua bán xe'
+	},
 
 	["hotdog"]                   = {
 		label = "Hotdog",
