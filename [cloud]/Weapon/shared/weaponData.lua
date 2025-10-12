@@ -122,7 +122,7 @@ WeaponsByHash = {
 		PickupName = 'PICKUP_WEAPON_HK416A',
 		Name = "HK416A",
 		NameSec = 'WEAPON_HK416A',
-		ModelHashKey = "w_pi_glock20",
+		ModelHashKey = "w_ar_hk416a",
 		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.3, yaw = 2.8, force = 3.0 },
 		components = { suppressor = nil, grip = nil }
 	},
@@ -158,7 +158,7 @@ WeaponsByHash = {
 		PickupName = 'PICKUP_WEAPON_G2CTX',
 		Name = "G2CTX",
 		NameSec = 'WEAPON_G2CTX',
-		ModelHashKey = "w_pi_glock20",
+		ModelHashKey = "w_pi_g2ctx",
 		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
 		components = { suppressor = nil, grip = nil }
 	},

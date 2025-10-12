@@ -48,7 +48,18 @@ local adjust = {
     tol =   0.01,
 }
 
+local WeaponsByHash = exports.Weapon:GetWeaponsByHash()
+
 local weaponList = {
+
+    -- Custom Weapons
+    {name = 'Glock-20',                 label = 'WEAPON_GLOCK20',                object = 'w_pi_glock20'},
+    {name = 'G2CTX',                    label = 'WEAPON_G2CTX',                object = 'w_pi_g2ctx'},
+    {name = 'GLOCK45',                  label = 'WEAPON_GLOCK45',                object = 'w_pi_glock45'},
+    -- {name = 'HK416A',                   label = 'WEAPON_HK416A',                object = 'w_ar_hk416a'},
+    {name = 'Mossberg 590A1',           label = 'WEAPON_MB590',                object = 'w_sg_mb590'},
+    {name = 'LESS LAUNCHER',           label = 'WEAPON_LESSLAUNCHER',                object = 'w_lr_launcher'},
+
     {name = 'Pistol',                   label = 'WEAPON_PISTOL',                object = 'w_pi_pistol'},
     {name = 'Pistol MK-2',              label = 'WEAPON_PISTOL_MK2',            object = 'w_pi_pistol'},
     {name = 'Combat Pistol',            label = 'WEAPON_COMBATPISTOL',          object = 'w_pi_combatpistol'},
