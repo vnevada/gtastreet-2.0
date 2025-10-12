@@ -9,10 +9,10 @@ CreateThread(function()
     Config = Config or {}
     while not Config.Framework do Wait(1) end
     if Config.Framework == "esx" then
-        Database.VehiclesTable = "owned_vehicles"
+        Database.VehiclesTable = "vehicle_core"
         Database.OwnerColumn = "owner"
-        Database.ModsColumn = "vehicle"
-        Database.ModelColumn = "model"
+        Database.ModsColumn = "mods"
+        Database.ModelColumn = "name"
     end
 end)
 

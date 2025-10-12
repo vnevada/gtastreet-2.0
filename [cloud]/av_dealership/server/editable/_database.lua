@@ -15,7 +15,7 @@ function saveVehicle(playerId, model, plates, preowned, dealer, mods, netId)
         if exists then
             if Config.Framework == "qb" or Config.Framework == "qbox" then
                 local Player = getPlayer(playerId)
-                MySQL.update('UPDATE '..Database.VehiclesTable..' SET license = ?, '..Database.OwnerColumn..' = ?, state = 0 WHERE '..Database.PlatesColumn..' = ?', {
+                MySQL.update('UPDATE '..Database.VehiclesTable..' SET license = ?, '..Database.OwnerColumn..' = ?, status = 0 WHERE '..Database.PlatesColumn..' = ?', {
                     Player.PlayerData.license,
                     Player.PlayerData.citizenid,
                     plates
@@ -28,14 +28,13 @@ function saveVehicle(playerId, model, plates, preowned, dealer, mods, netId)
                 local pData = MySQL.query.await('SELECT * FROM users WHERE identifier = ?', {xPlayer.identifier})
                 local sqlid = pData[1].id
 
-                MySQL.update('UPDATE vehicle_core set identifier = ? WHERE plate = ? AND status = 0\n\
-                    (?, ?)', {
+                MySQL.update('UPDATE vehicle_core set identifier = ? WHERE plate = ?', {
                     sqlid,
                     plates
                 }, function()
                 end)
 
-                MySQL.update('UPDATE '..Database.VehiclesTable..' SET '..Database.OwnerColumn..' = ? WHERE '..Database.PlatesColumn..' = ?, stored = 0', {
+                MySQL.update('UPDATE '..Database.VehiclesTable..' SET '..Database.OwnerColumn..' = ? WHERE '..Database.PlatesColumn..' = ?', {
                     identifier,
                     plates
                 }, function()
@@ -68,12 +67,12 @@ function saveVehicle(playerId, model, plates, preowned, dealer, mods, netId)
             if identifier then
                 PortTovCore_Vehicle(playerId, model, plates, preowned, dealer, mods, netId)
                 
-                MySQL.insert('INSERT INTO '..Database.VehiclesTable..' (owner, '..Database.PlatesColumn..', vehicle, stored, type, model) VALUES (?, ?, ?, ?, ?, ?)', {
+                MySQL.insert('INSERT INTO '..Database.VehiclesTable..' (owner, '..Database.PlatesColumn..', mods, stored, type, model) VALUES (?, ?, ?, ?, ?, ?)', {
                     identifier,
                     plates,
                     mods and json.encode(mods) or {},
                     0,
-                    type,
+                    'personal',
                     model
                 })
                 TriggerClientEvent("av_dealership:notification",tonumber(playerId), Lang['title'], Lang['vehicle_purchased'], "success")

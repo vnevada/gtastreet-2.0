@@ -52,7 +52,7 @@ RegisterNetEvent("klamer_handcuffs:cuffPlayer", function(target, playerheading, 
         return
     end
 
-    -- Player(target).state.handCuff = true
+
     Player(target).state:set('handCuff', true, true)
 
     if playerheading then

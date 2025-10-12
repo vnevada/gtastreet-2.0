@@ -2611,4 +2611,10 @@ return {
 		stack = true,
 		close = true,
 	},
+	["plateflipper"] = {
+        label = "Plate Flipper",
+        weight = 1000,
+        stack = false,
+        close = true,
+    }
 }

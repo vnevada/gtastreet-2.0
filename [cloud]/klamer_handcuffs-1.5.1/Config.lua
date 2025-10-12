@@ -6,7 +6,7 @@ Config.HandsUp_key = 'GRAVE' --  default is " ~ "   | https://docs.fivem.net/doc
 Config.Notify = 'ox_lib' -- okokNotify, ox_lib | 
 
 
-Config.disable_vehicle = true   -- blocking entry and exit from the vehicle when handcuffed
+Config.disable_vehicle = false   -- blocking entry and exit from the vehicle when handcuffed
 
 
 

@@ -722,7 +722,7 @@ local function loadAnimationDictonary(dictname)
 		end
 	end
 end
-local zakajdankowany = false
+local meGetCuffed = false
 
 RegisterNetEvent("klamer_handcuffs:cuffMe", function(playerheading, playercoords, playerlocation, rope)
     local playerPed = PlayerPedId()
@@ -750,7 +750,7 @@ RegisterNetEvent("klamer_handcuffs:cuffMe", function(playerheading, playercoords
         DisablePlayerFiring(playerPed, true)
         SetEnableHandcuffs(playerPed, true)
         SetPedCanPlayGestureAnims(playerPed, false)
-        zakajdankowany = true
+        meGetCuffed = true
         Main_loop_handcuffs()
     else
         loadAnimationDictonary('mp_arresting')
@@ -761,7 +761,7 @@ RegisterNetEvent("klamer_handcuffs:cuffMe", function(playerheading, playercoords
         SetCurrentPedWeapon(playerPed, 'WEAPON_UNARMED', true)
         DisablePlayerFiring(playerPed, true)
         SetEnableHandcuffs(playerPed, true)
-        zakajdankowany = true
+        meGetCuffed = true
         Main_loop_handcuffs()
         SetPedCanPlayGestureAnims(playerPed, false)
     end
@@ -805,7 +805,7 @@ RegisterNetEvent("klamer_handcuffs:uncuffMe", function(playerheading, playercoor
         SetPedCanPlayGestureAnims(playerPed, true)
         FreezeEntityPosition(playerPed, false)
         timer = 0
-        zakajdankowany = false
+        meGetCuffed = false
     else
         local x,y,z = table.unpack(playercoords + playerlocation * 1.0)
         SetEntityCoords(playerPed, x, y, z)
@@ -821,7 +821,7 @@ RegisterNetEvent("klamer_handcuffs:uncuffMe", function(playerheading, playercoor
         SetPedCanPlayGestureAnims(playerPed, true)
         FreezeEntityPosition(playerPed, false)
         timer = 0
-        zakajdankowany = false
+        meGetCuffed = false
     end
 end)
 
@@ -967,7 +967,7 @@ function Move_3D_text_loop()
 end
 
 function Main_loop_handcuffs()
-    while zakajdankowany do
+    while meGetCuffed do
         if Config.disable_vehicle then
             DisableControlAction(0,23,true)
             DisableControlAction(0,75,true)
@@ -980,9 +980,9 @@ function Main_loop_handcuffs()
         end
         if LocalPlayer.state.handCuff then
         else
-            zakajdankowany = false
+            meGetCuffed = false
             break
         end
-        Citizen.Wait(0)
+        Citizen.Wait(300)
     end
 end
