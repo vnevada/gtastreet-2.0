@@ -9,13 +9,13 @@ WeaponsByHash = {
 		components = { suppressor = nil, grip = nil }
 	},
 	-- new Addon
-	[GetHashKey('WEAPON_GLOCK17G4T')] =
+	[GetHashKey('WEAPON_GLOCK45')] =
 	{
-		PickupName = 'PICKUP_WEAPON_GLOCK17G4T',
-		Name = "GLOCK17G4T",
-		NameSec = 'WEAPON_GLOCK17G4T',
-		ModelHashKey = "w_pi_glock20",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.3, force = 2.0 },
+		PickupName = 'PICKUP_WEAPON_GLOCK45',
+		Name = "GLOCK45",
+		NameSec = 'WEAPON_GLOCK45',
+		ModelHashKey = "w_pi_glock45",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 	[GetHashKey('WEAPON_GLOCK18C')] =
