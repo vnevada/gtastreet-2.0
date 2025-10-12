@@ -63,9 +63,11 @@ function PlayEmote(data, variation)
 
         for i = 1, #Emotes do
             local emotes = Emotes[i]
+            print (emotes)
 
             for k = 1, #emotes.options do
                 local emote = emotes.options[k]
+                 print (emotes)
 
                 if emote.Command == data.Options.Shared.OtherEmote then
                     otherEmote = emote
