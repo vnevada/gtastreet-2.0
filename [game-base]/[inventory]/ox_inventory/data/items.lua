@@ -2623,5 +2623,17 @@ return {
         weight = 1000,
         stack = false,
         close = true,
-    }
+    },
+	["nos"] = {
+		label = "NOS Bottle",
+		weight = 2000,
+		stack = false,
+		close = true,
+		client = {
+			disable = { move = true, car = true, combat = true },
+			usetime = 3500,
+			cancel = true,
+			export = "ND_Nitro.nos"
+		}
+	}
 }
