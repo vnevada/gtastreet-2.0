@@ -50,11 +50,11 @@ Config.Graffiti = {
         hash    = `graffiti_freestyle_6`,
         folder  = 'gang',
     },
-    -- ['graffiti_gang_140'] = {
-    --     name    = '140 Gang',
-    --     hash    = `graffiti_gang_140`,
-    --     folder  = 'gang',
-    -- },
+    ['graffiti_gang_140'] = {
+        name    = '140 Gang',
+        hash    = `graffiti_gang_140`,
+        folder  = 'gang',
+    },
     ['graffiti_gang_crips'] = {
         name    = 'Crips Gang',
         hash    = `graffiti_gang_crips`,
@@ -103,15 +103,15 @@ Config.Graffiti = {
     },
 
     -----------------------------------------
-    ['graffiti_freestyle_1_X'] = {
+    ['graffiti_gang_X'] = {
         name    = 'Graffiti X',
-        hash    = `graffiti_freestyle_1_X`,
+        hash    = `graffiti_gang_X`,
         folder  = 'gang',
     },
 
-    ['graffiti_freestyle_1_kk'] = {
+    ['graffiti_gang_kk'] = {
         name    = 'Graffiti KK',
-        hash    = `graffiti_freestyle_1_kk`,
+        hash    = `graffiti_gang_kk`,
         folder  = 'gang',
     },
 
@@ -126,15 +126,15 @@ Config.Graffiti = {
         folder  = 'gang',
     },
 
-    ['graffiti_freestyle_1_666'] = {
+    ['graffiti_gang_666'] = {
         name    = 'Graffiti 666',
-        hash    = `graffiti_freestyle_1_666`,
+        hash    = `graffiti_gang_666`,
         folder  = 'gang',
     },
 
-    ['graffiti_freestyle_1_220'] = {
+    ['graffiti_gang_220'] = {
         name    = 'Graffiti 220',
-        hash    = `graffiti_freestyle_1_220`,
+        hash    = `graffiti_gang_220`,
         folder  = 'gang',
     },
 
