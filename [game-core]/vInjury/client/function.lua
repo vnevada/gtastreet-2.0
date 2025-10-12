@@ -64,6 +64,7 @@ function GetPlayerRagdoll()
 end
 
 function SetPlayerStatus(status, boolen, deathCoords)
+    print('vDebug:', status, boolen, deathCoords)
     if deathCoords then
         LocalPlayer.state:set('DeadthCoords', {X = deathCoords.x, Y = deathCoords.y, Z = deathCoords.z})
     end
@@ -182,6 +183,7 @@ function EffectUpdate()
     while not HasAnimDictLoaded(dict) do Citizen.Wait(1) end
     if not IsEntityPlayingAnim(PlayerPedId(), dict, anim, 1) and not LocalPlayer.state.AttachEntity and not Ragdoll and GetVehiclePedIsIn(PlayerPedId(), false) == 0 then
         ClearPedTasksImmediately(PlayerPedId())
+        print('vDebug: Update Effect Injury & Clear Ped Tasks Immediately')
         TaskPlayAnim(PlayerPedId(), dict, anim, 8.0, 8.0, -1, 0, 1, false, false, false)
     end
 
