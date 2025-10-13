@@ -14,21 +14,14 @@
 <body>
 
   <!-- Video Background -->
-  <!-- <div class="video-container">
-  <iframe
-    id="bg-video"
-    src="https://www.youtube.com/embed/xoG9OHSfXm4?autoplay=1&mute=1&loop=1&playlist=xoG9OHSfXm4&controls=0&rel=0&modestbranding=1"
-    frameborder="0"
-    allow="autoplay; fullscreen"
-    allowfullscreen>
-  </iframe>
-</div> -->
-
-  <!-- Background Slideshow -->
-  <div id="bg-container">
-    <div class="bg-layer" id="bg1"></div>
-    <div class="bg-layer" id="bg2"></div>
-  </div>
+  <div class="video-container">
+<iframe
+  src="https://www.youtube.com/embed/0BJkX8Cxu8c?autoplay=1&mute=1&loop=1&playlist=0BJkX8Cxu8c&controls=0&rel=0&modestbranding=1"
+  frameborder="0"
+  allow="autoplay; fullscreen"
+  allowfullscreen>
+</iframe>
+</div>
 
   <div class="overlay">
     <!-- Top Bar -->
@@ -110,12 +103,17 @@
             <div class="tab-item">
               <h3>Server v2.0<h3>
                   <hr>
-                  <p>– Thêm xe mới, sửa lỗi teleport</p>
+                  <p>
+- Thêm nhiều emote gang sign mới cho các băng nhóm (đồng bộ tư thế/loop mượt hơn, dễ dùng trong tình huống RP).<br>
+- Thêm bộ emote “tactical” cho LSPD (ra hiệu, che chắn, cảnh báo… phục vụ tác vụ đội hình).<br>
+- Thêm hệ thống graffiti cho các gang.<br>
+- Thêm lệnh xóa chatlog /cmc (clear màn hình chat nhanh để tránh rối mắt khi đang tác vụ).</p>
             </div>
             <div class="tab-item">
               <h3>Patch Notes</h3>
               <hr>
-              <p>– Cải thiện hiệu suất, tối ưu map</p>
+              <p>– Tối ưu hóa các source mới để giảm lag: dọn debug client, hợp nhất vòng lặp, cache dữ liệu tạm, giảm tick không cần thiết (FPS ổn định hơn trong khu đông).<br>
+              - Điện thoại: vá một số lỗi hiển thị & tương tác (tin nhắn trễ/nhân đôi thông báo, danh bạ không cập nhật, đôi lúc không mở được app); cải thiện ổn định khi chuyển khu/vào ra server.</p>
             </div>
             <!-- ... -->
           </div>
@@ -127,16 +125,22 @@
             <div class="tab-item">
               <h3>GTA:STREET - Phím tắt</h3>
               <hr>
-              <p>F2 - Túi đồ <br>
-                F5 - Radial Menu <br>
-                FA: <br>
-                FU:
-              </p>
+              <p>
+              F1 - Tắt/Mở điện thoại <br>
+              F2 - Tắt/Bật túi đồ <br>
+              F5 - Bảng thao tác nhanh (tháo quần, áo / spawn xe, cất xe...) <br>
+              F7 - Tắt toàn bộ HUD <br>
+              F9 - Guidebook <br>
+              F11 - Chỉnh khoảng cách (nhỏ / bình thường / hét to) của giọng nói <br>
+              Tab - Hiện quick inventory <br>
+            </p>
+
             </div>
           </div>
         </div>
 
-        <audio id="bg-music" loop autoplay></audio>
+        <audio id="bg-music" src="/media/music.mp3" loop autoplay muted preload="auto"></audio>
+
         <script src="script.js"></script>
 
         <div id="loading-wrapper">

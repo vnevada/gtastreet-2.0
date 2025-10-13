@@ -13,11 +13,9 @@ files {
   'html/index.html',
   'html/style.css',
   'html/script.js',
-  -- Thêm đúng các file media hiện có:
-  'media/*.mp3',
-  'media/*.MP3',
-  -- Ảnh:
-  'images/*.png',
-  'images/*.jpg',
-  'images/*.jpeg',
+  'media/music.mp3',
+  'images/fanpage.png',
+  'images/discord.jpg',
+  'images/tiktok.png',
+  'images/logo.png',
 }
