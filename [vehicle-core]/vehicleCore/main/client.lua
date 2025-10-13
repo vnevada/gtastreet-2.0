@@ -786,196 +786,198 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 
 			------------------ BODY DOORS (broken) ------------------
 			local vMod = json.decode(tuner_data)
-			for id, broken in pairs(vMod.doorsBroken or {}) do
-				if broken then
-					SetVehicleDoorBroken(vehicleId, tonumber(id), false)
-				end
-			end
-
-			------------------ WINDOWS ------------------
-			for id, broken in pairs(vMod.windowsBroken or {}) do
-				if broken then
-					SmashVehicleWindow(vehicleId, tonumber(id))
-				else
-					FixVehicleWindow(vehicleId, tonumber(id))
-				end
-			end
-
-			------------------ VEHICLE STATE ------------------
-			Entity(vehicleId).state:set('fuel', vMod.fuelLevel or fuel, true)
-			SetVehicleBodyHealth(vehicleId, vMod.bodyHealth or 1000.0)
-			SetVehicleEngineHealth(vehicleId, vMod.engineHealth or 1000.0)
-			SetVehiclePetrolTankHealth(vehicleId, vMod.tankHealth or 1000.0)
-			SetVehicleDirtLevel(vehicleId, vMod.dirtLevel or 0.0)
-
-			
-
-			
-
-			------------------ COLORS ------------------
-			-- Primary color
-			if vMod.color1 then
-				if type(vMod.color1) == "table" then
-					SetVehicleCustomPrimaryColour(vehicleId, vMod.color1[1], vMod.color1[2], vMod.color1[3])
-				elseif type(vMod.color1) == "number" then
-					SetVehicleColours(vehicleId, vMod.color1, 0)
-				end
-			end
-
-			-- Secondary color
-			if vMod.color2 then
-				if type(vMod.color2) == "table" then
-					SetVehicleCustomSecondaryColour(vehicleId, vMod.color2[1], vMod.color2[2], vMod.color2[3])
-				elseif type(vMod.color2) == "number" then
-					SetVehicleColours(vehicleId, 0, vMod.color2)
-				end
-			end
-
-			if vMod.pearlescentColor and vMod.wheelColor then
-				SetVehicleExtraColours(vehicleId, vMod.pearlescentColor, vMod.wheelColor)
-			end
-
-			if vMod.dashboardColor then
-				SetVehicleDashboardColour(vehicleId, vMod.dashboardColor)
-			end
-			if vMod.interiorColor then
-				SetVehicleInteriorColour(vehicleId, vMod.interiorColor)
-			end
-
-			------------------ PLATES ------------------
-			if vMod.plateIndex then
-				SetVehicleNumberPlateTextIndex(vehicleId, vMod.plateIndex)
-			end
-
-			------------------ WINDOW TINT ------------------
-			if vMod.windowTint and vMod.windowTint ~= -1 then
-				SetVehicleWindowTint(vehicleId, vMod.windowTint)
-			end
-
-			------------------ MAIN MODS ------------------
-			if vMod.modSpoilers      and vMod.modSpoilers     ~= -1 then SetVehicleMod(vehicleId, 0, vMod.modSpoilers) end
-			if vMod.modFrontBumper   and vMod.modFrontBumper  ~= -1 then SetVehicleMod(vehicleId, 1, vMod.modFrontBumper) end
-			if vMod.modRearBumper    and vMod.modRearBumper   ~= -1 then SetVehicleMod(vehicleId, 2, vMod.modRearBumper) end
-			if vMod.modSideSkirt     and vMod.modSideSkirt    ~= -1 then SetVehicleMod(vehicleId, 3, vMod.modSideSkirt) end
-			if vMod.modExhaust       and vMod.modExhaust      ~= -1 then SetVehicleMod(vehicleId, 4, vMod.modExhaust) end
-			if vMod.modFrame         and vMod.modFrame        ~= -1 then SetVehicleMod(vehicleId, 5, vMod.modFrame) end
-			if vMod.modGrille        and vMod.modGrille       ~= -1 then SetVehicleMod(vehicleId, 6, vMod.modGrille) end
-			if vMod.modHood          and vMod.modHood         ~= -1 then SetVehicleMod(vehicleId, 7, vMod.modHood) end
-			if vMod.modFender        and vMod.modFender       ~= -1 then SetVehicleMod(vehicleId, 8, vMod.modFender) end
-			if vMod.modRightFender   and vMod.modRightFender  ~= -1 then SetVehicleMod(vehicleId, 9, vMod.modRightFender) end
-			if vMod.modRoof          and vMod.modRoof         ~= -1 then SetVehicleMod(vehicleId, 10, vMod.modRoof) end
-
-			if vMod.modEngine        and vMod.modEngine       ~= -1 then SetVehicleMod(vehicleId, 11, vMod.modEngine) end
-			if vMod.modBrakes        and vMod.modBrakes       ~= -1 then SetVehicleMod(vehicleId, 12, vMod.modBrakes) end
-			if vMod.modTransmission  and vMod.modTransmission ~= -1 then SetVehicleMod(vehicleId, 13, vMod.modTransmission) end
-			if vMod.modHorns         and vMod.modHorns        ~= -1 then SetVehicleMod(vehicleId, 14, vMod.modHorns) end
-			if vMod.modSuspension    and vMod.modSuspension   ~= -1 then SetVehicleMod(vehicleId, 15, vMod.modSuspension) end
-			if vMod.modArmor         and vMod.modArmor        ~= -1 then SetVehicleMod(vehicleId, 16, vMod.modArmor) end
-
-			if vMod.modTurbo ~= nil then
-				ToggleVehicleMod(vehicleId, 18, vMod.modTurbo)
-			end
-
-			------------------ LIGHTS ------------------
-			if vMod.modXenon ~= nil and vMod.modXenon then
-				ToggleVehicleMod(vehicleId, 22, true)
-				if vMod.xenonColor and vMod.xenonColor >= -1 and vMod.xenonColor <= 12 then
-					SetVehicleHeadlightsColour(vehicleId, vMod.xenonColor)
-				end
-			end
-
-			------------------ WHEELS ------------------
-			if vMod.wheels ~= nil then
-				SetVehicleWheelType(vehicleId, vMod.wheels)
-				if vMod.modFrontWheels and vMod.modFrontWheels ~= -1 then
-					SetVehicleMod(vehicleId, 23, vMod.modFrontWheels, vMod.modCustomFrontWheels or false)
-				end
-				if vMod.modBackWheels and vMod.modBackWheels ~= -1 then
-					SetVehicleMod(vehicleId, 24, vMod.modBackWheels, vMod.modCustomBackWheels or false)
-				end
-			end
-
-			------------------ NEONS ------------------
-			if vMod.neonEnabled then
-				for i = 0, 3 do
-					SetVehicleNeonLightEnabled(vehicleId, i, vMod.neonEnabled[i+1] or false)
-				end
-			end
-			if vMod.neonColor then
-				SetVehicleNeonLightsColour(vehicleId, vMod.neonColor[1], vMod.neonColor[2], vMod.neonColor[3])
-			end
-
-			------------------ SMOKE ------------------
-			if vMod.modSmokeEnabled ~= nil then
-				ToggleVehicleMod(vehicleId, 20, vMod.modSmokeEnabled == true or vMod.modSmokeEnabled == 1)
-				if vMod.tyreSmokeColor then
-					SetVehicleTyreSmokeColor(vehicleId, vMod.tyreSmokeColor[1], vMod.tyreSmokeColor[2], vMod.tyreSmokeColor[3])
-				end
-			end
-
-			------------------ OTHER SMALL MODS ------------------
-			if vMod.modPlateHolder   and vMod.modPlateHolder   ~= -1 then SetVehicleMod(vehicleId, 25, vMod.modPlateHolder) end
-			if vMod.modVanityPlate   and vMod.modVanityPlate   ~= -1 then SetVehicleMod(vehicleId, 26, vMod.modVanityPlate) end
-			if vMod.modTrimA         and vMod.modTrimA        ~= -1 then SetVehicleMod(vehicleId, 27, vMod.modTrimA) end
-			if vMod.modOrnaments     and vMod.modOrnaments    ~= -1 then SetVehicleMod(vehicleId, 28, vMod.modOrnaments) end
-			if vMod.modDashboard     and vMod.modDashboard    ~= -1 then SetVehicleMod(vehicleId, 29, vMod.modDashboard) end
-			if vMod.modDial          and vMod.modDial         ~= -1 then SetVehicleMod(vehicleId, 30, vMod.modDial) end
-			if vMod.modDoorSpeaker   and vMod.modDoorSpeaker  ~= -1 then SetVehicleMod(vehicleId, 31, vMod.modDoorSpeaker) end
-			if vMod.modSeats         and vMod.modSeats        ~= -1 then SetVehicleMod(vehicleId, 32, vMod.modSeats) end
-			if vMod.modSteeringWheel and vMod.modSteeringWheel ~= -1 then SetVehicleMod(vehicleId, 33, vMod.modSteeringWheel) end
-			if vMod.modShifterLeavers and vMod.modShifterLeavers ~= -1 then SetVehicleMod(vehicleId, 34, vMod.modShifterLeavers) end
-			if vMod.modSpeakers      and vMod.modSpeakers     ~= -1 then SetVehicleMod(vehicleId, 36, vMod.modSpeakers) end
-			if vMod.modEngineBlock   and vMod.modEngineBlock  ~= -1 then SetVehicleMod(vehicleId, 39, vMod.modEngineBlock) end
-			if vMod.modAirFilter     and vMod.modAirFilter    ~= -1 then SetVehicleMod(vehicleId, 40, vMod.modAirFilter) end
-			if vMod.modStruts        and vMod.modStruts       ~= -1 then SetVehicleMod(vehicleId, 41, vMod.modStruts) end
-			if vMod.modArchCover     and vMod.modArchCover    ~= -1 then SetVehicleMod(vehicleId, 42, vMod.modArchCover) end
-			if vMod.modAerials       and vMod.modAerials      ~= -1 then SetVehicleMod(vehicleId, 43, vMod.modAerials) end
-			if vMod.modTrimB         and vMod.modTrimB        ~= -1 then SetVehicleMod(vehicleId, 44, vMod.modTrimB) end
-			if vMod.modTank          and vMod.modTank         ~= -1 then SetVehicleMod(vehicleId, 45, vMod.modTank) end
-			if vMod.modWindows       and vMod.modWindows      ~= -1 then SetVehicleMod(vehicleId, 46, vMod.modWindows) end
-
-			------------------ LIVERIES ------------------
-			if vMod.modLivery and vMod.modLivery ~= -1 then
-				if GetVehicleLiveryCount(vehicleId) > 0 then
-					SetVehicleLivery(vehicleId, vMod.modLivery)
-				else
-					SetVehicleMod(vehicleId, 48, vMod.modLivery)
-				end
-			end
-			if vMod.modRoofLivery and vMod.modRoofLivery ~= -1 then
-				SetVehicleRoofLivery(vehicleId, vMod.modRoofLivery)
-			end
-
-			
-			if vMod.modLightbar and vMod.modLightbar ~= -1 then
-				SetVehicleMod(vehicleId, 49, vMod.modLightbar, false)
-			end
-
-			if vMod.modTrunk and vMod.modTrunk ~= -1 then
-				SetVehicleMod(vehicleId, 37, vMod.modTrunk, false)
-			end
-
-			if vMod.modHydrolic and vMod.modHydrolic ~= -1 then
-				SetVehicleMod(vehicleId, 38, vMod.modHydrolic, false)
-			end
-
-			if vMod.modAPlate and vMod.modAPlate ~= -1 then
-				SetVehicleMod(vehicleId, 35, vMod.modAPlate, false)
-			end
-
-			------------------ EXTRA MODS ------------------
-			if vMod.extras then
-				for id, enabled in pairs(vMod.extras) do
-					if enabled == 1 or enabled == true then
-						SetVehicleExtra(vehicleId, tonumber(id), 0) -- 0 = turn on
-					else
-						SetVehicleExtra(vehicleId, tonumber(id), 1) -- 1 = turn off
+			if vMod then
+				for id, broken in pairs(vMod.doorsBroken or {}) do
+					if broken then
+						SetVehicleDoorBroken(vehicleId, tonumber(id), false)
 					end
 				end
-			end
-			-- Handle tyres can burst toggle
-			if vMod.tyresCanBurst ~= nil then
-				SetVehicleTyresCanBurst(vehicleId, vMod.tyresCanBurst == 1 or vMod.tyresCanBurst == true)
+
+				------------------ WINDOWS ------------------
+				for id, broken in pairs(vMod.windowsBroken or {}) do
+					if broken then
+						SmashVehicleWindow(vehicleId, tonumber(id))
+					else
+						FixVehicleWindow(vehicleId, tonumber(id))
+					end
+				end
+
+				------------------ VEHICLE STATE ------------------
+				Entity(vehicleId).state:set('fuel', vMod.fuelLevel or fuel, true)
+				SetVehicleBodyHealth(vehicleId, vMod.bodyHealth or 1000.0)
+				SetVehicleEngineHealth(vehicleId, vMod.engineHealth or 1000.0)
+				SetVehiclePetrolTankHealth(vehicleId, vMod.tankHealth or 1000.0)
+				SetVehicleDirtLevel(vehicleId, vMod.dirtLevel or 0.0)
+
+				
+
+				
+
+				------------------ COLORS ------------------
+				-- Primary color
+				if vMod.color1 then
+					if type(vMod.color1) == "table" then
+						SetVehicleCustomPrimaryColour(vehicleId, vMod.color1[1], vMod.color1[2], vMod.color1[3])
+					elseif type(vMod.color1) == "number" then
+						SetVehicleColours(vehicleId, vMod.color1, 0)
+					end
+				end
+
+				-- Secondary color
+				if vMod.color2 then
+					if type(vMod.color2) == "table" then
+						SetVehicleCustomSecondaryColour(vehicleId, vMod.color2[1], vMod.color2[2], vMod.color2[3])
+					elseif type(vMod.color2) == "number" then
+						SetVehicleColours(vehicleId, 0, vMod.color2)
+					end
+				end
+
+				if vMod.pearlescentColor and vMod.wheelColor then
+					SetVehicleExtraColours(vehicleId, vMod.pearlescentColor, vMod.wheelColor)
+				end
+
+				if vMod.dashboardColor then
+					SetVehicleDashboardColour(vehicleId, vMod.dashboardColor)
+				end
+				if vMod.interiorColor then
+					SetVehicleInteriorColour(vehicleId, vMod.interiorColor)
+				end
+
+				------------------ PLATES ------------------
+				if vMod.plateIndex then
+					SetVehicleNumberPlateTextIndex(vehicleId, vMod.plateIndex)
+				end
+
+				------------------ WINDOW TINT ------------------
+				if vMod.windowTint and vMod.windowTint ~= -1 then
+					SetVehicleWindowTint(vehicleId, vMod.windowTint)
+				end
+
+				------------------ MAIN MODS ------------------
+				if vMod.modSpoilers      and vMod.modSpoilers     ~= -1 then SetVehicleMod(vehicleId, 0, vMod.modSpoilers) end
+				if vMod.modFrontBumper   and vMod.modFrontBumper  ~= -1 then SetVehicleMod(vehicleId, 1, vMod.modFrontBumper) end
+				if vMod.modRearBumper    and vMod.modRearBumper   ~= -1 then SetVehicleMod(vehicleId, 2, vMod.modRearBumper) end
+				if vMod.modSideSkirt     and vMod.modSideSkirt    ~= -1 then SetVehicleMod(vehicleId, 3, vMod.modSideSkirt) end
+				if vMod.modExhaust       and vMod.modExhaust      ~= -1 then SetVehicleMod(vehicleId, 4, vMod.modExhaust) end
+				if vMod.modFrame         and vMod.modFrame        ~= -1 then SetVehicleMod(vehicleId, 5, vMod.modFrame) end
+				if vMod.modGrille        and vMod.modGrille       ~= -1 then SetVehicleMod(vehicleId, 6, vMod.modGrille) end
+				if vMod.modHood          and vMod.modHood         ~= -1 then SetVehicleMod(vehicleId, 7, vMod.modHood) end
+				if vMod.modFender        and vMod.modFender       ~= -1 then SetVehicleMod(vehicleId, 8, vMod.modFender) end
+				if vMod.modRightFender   and vMod.modRightFender  ~= -1 then SetVehicleMod(vehicleId, 9, vMod.modRightFender) end
+				if vMod.modRoof          and vMod.modRoof         ~= -1 then SetVehicleMod(vehicleId, 10, vMod.modRoof) end
+
+				if vMod.modEngine        and vMod.modEngine       ~= -1 then SetVehicleMod(vehicleId, 11, vMod.modEngine) end
+				if vMod.modBrakes        and vMod.modBrakes       ~= -1 then SetVehicleMod(vehicleId, 12, vMod.modBrakes) end
+				if vMod.modTransmission  and vMod.modTransmission ~= -1 then SetVehicleMod(vehicleId, 13, vMod.modTransmission) end
+				if vMod.modHorns         and vMod.modHorns        ~= -1 then SetVehicleMod(vehicleId, 14, vMod.modHorns) end
+				if vMod.modSuspension    and vMod.modSuspension   ~= -1 then SetVehicleMod(vehicleId, 15, vMod.modSuspension) end
+				if vMod.modArmor         and vMod.modArmor        ~= -1 then SetVehicleMod(vehicleId, 16, vMod.modArmor) end
+
+				if vMod.modTurbo ~= nil then
+					ToggleVehicleMod(vehicleId, 18, vMod.modTurbo)
+				end
+
+				------------------ LIGHTS ------------------
+				if vMod.modXenon ~= nil and vMod.modXenon then
+					ToggleVehicleMod(vehicleId, 22, true)
+					if vMod.xenonColor and vMod.xenonColor >= -1 and vMod.xenonColor <= 12 then
+						SetVehicleHeadlightsColour(vehicleId, vMod.xenonColor)
+					end
+				end
+
+				------------------ WHEELS ------------------
+				if vMod.wheels ~= nil then
+					SetVehicleWheelType(vehicleId, vMod.wheels)
+					if vMod.modFrontWheels and vMod.modFrontWheels ~= -1 then
+						SetVehicleMod(vehicleId, 23, vMod.modFrontWheels, vMod.modCustomFrontWheels or false)
+					end
+					if vMod.modBackWheels and vMod.modBackWheels ~= -1 then
+						SetVehicleMod(vehicleId, 24, vMod.modBackWheels, vMod.modCustomBackWheels or false)
+					end
+				end
+
+				------------------ NEONS ------------------
+				if vMod.neonEnabled then
+					for i = 0, 3 do
+						SetVehicleNeonLightEnabled(vehicleId, i, vMod.neonEnabled[i+1] or false)
+					end
+				end
+				if vMod.neonColor then
+					SetVehicleNeonLightsColour(vehicleId, vMod.neonColor[1], vMod.neonColor[2], vMod.neonColor[3])
+				end
+
+				------------------ SMOKE ------------------
+				if vMod.modSmokeEnabled ~= nil then
+					ToggleVehicleMod(vehicleId, 20, vMod.modSmokeEnabled == true or vMod.modSmokeEnabled == 1)
+					if vMod.tyreSmokeColor then
+						SetVehicleTyreSmokeColor(vehicleId, vMod.tyreSmokeColor[1], vMod.tyreSmokeColor[2], vMod.tyreSmokeColor[3])
+					end
+				end
+
+				------------------ OTHER SMALL MODS ------------------
+				if vMod.modPlateHolder   and vMod.modPlateHolder   ~= -1 then SetVehicleMod(vehicleId, 25, vMod.modPlateHolder) end
+				if vMod.modVanityPlate   and vMod.modVanityPlate   ~= -1 then SetVehicleMod(vehicleId, 26, vMod.modVanityPlate) end
+				if vMod.modTrimA         and vMod.modTrimA        ~= -1 then SetVehicleMod(vehicleId, 27, vMod.modTrimA) end
+				if vMod.modOrnaments     and vMod.modOrnaments    ~= -1 then SetVehicleMod(vehicleId, 28, vMod.modOrnaments) end
+				if vMod.modDashboard     and vMod.modDashboard    ~= -1 then SetVehicleMod(vehicleId, 29, vMod.modDashboard) end
+				if vMod.modDial          and vMod.modDial         ~= -1 then SetVehicleMod(vehicleId, 30, vMod.modDial) end
+				if vMod.modDoorSpeaker   and vMod.modDoorSpeaker  ~= -1 then SetVehicleMod(vehicleId, 31, vMod.modDoorSpeaker) end
+				if vMod.modSeats         and vMod.modSeats        ~= -1 then SetVehicleMod(vehicleId, 32, vMod.modSeats) end
+				if vMod.modSteeringWheel and vMod.modSteeringWheel ~= -1 then SetVehicleMod(vehicleId, 33, vMod.modSteeringWheel) end
+				if vMod.modShifterLeavers and vMod.modShifterLeavers ~= -1 then SetVehicleMod(vehicleId, 34, vMod.modShifterLeavers) end
+				if vMod.modSpeakers      and vMod.modSpeakers     ~= -1 then SetVehicleMod(vehicleId, 36, vMod.modSpeakers) end
+				if vMod.modEngineBlock   and vMod.modEngineBlock  ~= -1 then SetVehicleMod(vehicleId, 39, vMod.modEngineBlock) end
+				if vMod.modAirFilter     and vMod.modAirFilter    ~= -1 then SetVehicleMod(vehicleId, 40, vMod.modAirFilter) end
+				if vMod.modStruts        and vMod.modStruts       ~= -1 then SetVehicleMod(vehicleId, 41, vMod.modStruts) end
+				if vMod.modArchCover     and vMod.modArchCover    ~= -1 then SetVehicleMod(vehicleId, 42, vMod.modArchCover) end
+				if vMod.modAerials       and vMod.modAerials      ~= -1 then SetVehicleMod(vehicleId, 43, vMod.modAerials) end
+				if vMod.modTrimB         and vMod.modTrimB        ~= -1 then SetVehicleMod(vehicleId, 44, vMod.modTrimB) end
+				if vMod.modTank          and vMod.modTank         ~= -1 then SetVehicleMod(vehicleId, 45, vMod.modTank) end
+				if vMod.modWindows       and vMod.modWindows      ~= -1 then SetVehicleMod(vehicleId, 46, vMod.modWindows) end
+
+				------------------ LIVERIES ------------------
+				if vMod.modLivery and vMod.modLivery ~= -1 then
+					if GetVehicleLiveryCount(vehicleId) > 0 then
+						SetVehicleLivery(vehicleId, vMod.modLivery)
+					else
+						SetVehicleMod(vehicleId, 48, vMod.modLivery)
+					end
+				end
+				if vMod.modRoofLivery and vMod.modRoofLivery ~= -1 then
+					SetVehicleRoofLivery(vehicleId, vMod.modRoofLivery)
+				end
+
+				
+				if vMod.modLightbar and vMod.modLightbar ~= -1 then
+					SetVehicleMod(vehicleId, 49, vMod.modLightbar, false)
+				end
+
+				if vMod.modTrunk and vMod.modTrunk ~= -1 then
+					SetVehicleMod(vehicleId, 37, vMod.modTrunk, false)
+				end
+
+				if vMod.modHydrolic and vMod.modHydrolic ~= -1 then
+					SetVehicleMod(vehicleId, 38, vMod.modHydrolic, false)
+				end
+
+				if vMod.modAPlate and vMod.modAPlate ~= -1 then
+					SetVehicleMod(vehicleId, 35, vMod.modAPlate, false)
+				end
+
+				------------------ EXTRA MODS ------------------
+				if vMod.extras then
+					for id, enabled in pairs(vMod.extras) do
+						if enabled == 1 or enabled == true then
+							SetVehicleExtra(vehicleId, tonumber(id), 0) -- 0 = turn on
+						else
+							SetVehicleExtra(vehicleId, tonumber(id), 1) -- 1 = turn off
+						end
+					end
+				end
+				-- Handle tyres can burst toggle
+				if vMod.tyresCanBurst ~= nil then
+					SetVehicleTyresCanBurst(vehicleId, vMod.tyresCanBurst == 1 or vMod.tyresCanBurst == true)
+				end
 			end
 		end
 	end

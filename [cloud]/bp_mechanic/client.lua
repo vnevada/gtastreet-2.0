@@ -1290,14 +1290,19 @@ AddEventHandler('bp_mechanic:correct', function(data, totalCost)
 
        if Config.saveDataBase then 
         local getvehmod = GetVehicleProp(veh)
+
+        -- print(DumpTable(getvehmod))
+
+        if getvehmod and getvehmod.modLivery then
+            local liveryCount = GetVehicleLiveryCount(veh)
+            if liveryCount > 0 and GetVehicleLivery(veh) == -1 then
+                getvehmod.modLivery = -1
+            end
+        end
+
         TriggerServerEvent('bp_mechanic:saveMods', getvehmod)
        end
     end
-
-
-  
-
-
 end)
 
 function insertvehicledatas(newdata, thisvehicle)
