@@ -224,7 +224,7 @@ RegisterNUICallback('Clicked', function(data, cb)
                                 if neon_light.left  then SetVehicleNeonLightEnabled(vehResults, 0, true) end
                                 if neon_light.right then SetVehicleNeonLightEnabled(vehResults, 1, true) end
                                 if neon_light.front then SetVehicleNeonLightEnabled(vehResults, 2, true) end
-                                if neon_light.back  then SetVehiscleNeonLightEnabled(vehResults, 3, true) end
+                                if neon_light.back  then SetVehicleNeonLightEnabled(vehResults, 3, true) end
                             end
 
                             local tire_smoke = vMod.tire_smoke
