@@ -64,14 +64,14 @@ Config.MixerList = {
     vanila = {
         mixer = {
             {
-                pos = vector3(-1388.257, -606.143, 31.518),
+                pos = vector3(-207.11, -321.77, 29.96),
                 distance = 3,
             },
             -- jobs = {"job","other job"} -- if left nil everyone will be able to open it
         },
         speaker = {
             {
-                pos = vector3(-1388.257, -606.143, 31.518),
+                pos = vector3(-205.98, -320.92, 29.96),
                 distance = 30,
             },
         },
