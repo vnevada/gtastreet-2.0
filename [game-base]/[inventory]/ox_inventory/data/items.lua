@@ -68,6 +68,8 @@ return {
 	},
 	['skateboard']               = { ['name'] = 'skateboard', ['label'] = 'Skateboard', ['weight'] = 3000, ['type'] = 'item', ['image'] = 'skateboard.png', ['unique'] = true, ['useable'] = true, ['shouldClose'] = true, ['combinable'] = nil, ['description'] = 'Skateboard' },
 
+	['torture_kit'] = { label = "Bộ đồ tra tấn", weight = 5000, stack = false, close = true},
+
 	["burger"]                   = {
 		label = "Burger",
 		weight = 150,
