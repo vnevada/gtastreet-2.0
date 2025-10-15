@@ -301,7 +301,8 @@ end)
 
 
 lib.callback.register('AdminCore:server:CreateVehicle', function(source, data, code)
-    local res = MySQL.query.await('SELECT id FROM users WHERE firstname = ? AND lastname = ?', {data[1], data[2]})
+
+    local res = MySQL.query.await('SELECT id, identifier FROM users WHERE firstname = ? AND lastname = ?', {data[1], data[2]})
 
     if json.encode(res) == '[]' then
         return 'invalid_player'
@@ -337,15 +338,18 @@ lib.callback.register('AdminCore:server:CreateVehicle', function(source, data, c
 	local content = ('**%s** đã tạo phương tiện cho **%s %s**\nModel: **%s** (Plate: **%s**).'):format(Player(source).state.playerName, data[1], data[2], data[3], randomString)
 	TriggerEvent('AdminLog:server:AddLog', 'createveh', 'yellow', ('Tạo phương tiện (%s)'):format(code), content)
 
-    MySQL.insert.await('INSERT INTO vehicle_core (identifier, name, type, plate, status, coords, health) VALUES\n\
-                                                 (@identifier, @name, @type, @plate, 0, @coords, @health)', {
+    MySQL.insert.await('INSERT INTO vehicle_core (identifier, name, type, plate, status, coords, health, owner) VALUES\n\
+                                                 (@identifier, @name, @type, @plate, 0, @coords, @health, @owner)', {
         ['@identifier'] = res[1].id,
         ['@name'] = data[3],
         ['@type'] = 'personal',
         ['@plate'] = randomString,
         ['@coords'] = json.encode(coords),
-        ['@health'] = json.encode(vehicleHealth)
+        ['@health'] = json.encode(vehicleHealth),
+        ['@owner'] = res[1].identifier,
     })
+
+    print('Đã tạo phương tiện '..data[3]..' cho '..data[1]..' '..data[2]..' (Plate: '..randomString ..')' .. res[1].identifier)
 
     MySQL.query.await('UPDATE accesscode SET status = 1, claimby = ?, reason = ? WHERE code = ?', {Player(source).state.playerName, 'Create Vehicle', code})
 end)

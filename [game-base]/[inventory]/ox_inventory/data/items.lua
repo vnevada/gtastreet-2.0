@@ -1922,6 +1922,29 @@ return {
 		close = true,
 	},
 
+	['spike_strip_long']               = {
+		label = 'Spike Pack',
+		weight = 5000,
+		stack = false,
+		close = true,
+	},
+
+	['spike_strip_short']               = {
+		label = 'Spike Pack',
+		weight = 5000,
+		stack = false,
+		close = true,
+	},
+
+	['spike_strip']               = {
+		label = 'Spike Pack',
+		weight = 5000,
+		stack = false,
+		close = true,
+	},
+
+	
+
 	['spikespack']               = {
 		label = 'Spike Pack',
 		weight = 5000,

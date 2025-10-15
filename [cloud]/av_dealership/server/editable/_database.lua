@@ -89,6 +89,10 @@ end
 function changeVehicleOwner(owner, newOwnerLicense, newOwnerCid, plates)
     dbug('changeVehicleOwner(owner, newOwnerLicense, newOwnerCid, plates)', owner, newOwnerLicense, newOwnerCid, plates)
     if not newOwnerLicense or not plates then return end
+
+    
+
+
     if Config.Framework == "qb" or Config.Framework == "qbox" then
         MySQL.update(
         'UPDATE ' ..
@@ -99,15 +103,27 @@ function changeVehicleOwner(owner, newOwnerLicense, newOwnerCid, plates)
             plates
         }, function() end)
     elseif Config.Framework == "esx" then
+        
+        if Config.Debug then
+            print('av_ run here 1')
+        end
+
         MySQL.update(
         'UPDATE ' .. Database.VehiclesTable ..
-        ' SET ' .. Database.OwnerColumn .. ' = ? WHERE ' .. Database.PlatesColumn .. ' = ?', {
+        ' SET ' .. Database.OwnerColumn .. ' = ?, identifier = ? WHERE ' .. Database.PlatesColumn .. ' = ?', {
             newOwnerLicense,
+            0,
             plates
         }, function() end)
     else
         warn("If using custom Framework make sure to modify server/editable/_database.lua")
     end
+
+    local xPlayer = ESX.GetPlayerFromIdentifier(owner)
+    if xPlayer then
+        TriggerEvent('VehiclePersonal:server:UpdateDataToPlayer', xPlayer.source)
+    end
+
 end
 
 function PortTovCore_Vehicle(playerId, model, plates, preowned, dealer, mods, netId)
@@ -162,9 +178,12 @@ ESX.RegisterServerCallback("av_dealership:changeVehicleOwner", function(src, cb,
     local ownerSQLId = GetSQLId(xPlayer)
     local newOwnerSQLId = GetSQLId(xOwnerPlayer)
 
+    if Config.Debug then
+        print('av_ run here 2')
+    end
     
 
-    MySQL.update('UPDATE vehicle_core SET identifier = ? WHERE plate = ?', { newOwnerSQLId, plates }, function()
+    MySQL.update('UPDATE vehicle_core SET identifier = ?, owner = ? WHERE plate = ?', { newOwnerSQLId, xOwnerPlayer.identifier, plates }, function()
         cb({ success = true, message = "Transfer" })
     end)
 end)
