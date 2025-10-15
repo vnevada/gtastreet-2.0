@@ -10,7 +10,8 @@ Config.Mechanic = {
     },
     ['tuner'] = {
         Name = 'Tuner\'s Garage',
-        GarageCoords = vec4(140.692, -3004.439, 7.030, 267.876),
-        SpawnCoords = vec4(144.063, -3002.198, 7.031, 359.812),
-    }
+        GarageCoords = vec4(864.74, -2022.31, 30.28, 261.87),
+        SpawnCoords = vec4(859.92, -2016.20, 30.13, 350.63),
+    },
+    
 }
