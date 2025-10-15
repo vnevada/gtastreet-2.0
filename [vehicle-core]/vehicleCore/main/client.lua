@@ -296,7 +296,7 @@ local vehiclePersonal = {}
 
 RegisterNetEvent('vehiclePersonal:client:UpdateDataToAll', function(data)
 	vehiclePersonal = data
-	DumpTable(data)
+	print(DumpTable(data))
 end)
 
 function GetVehiclePersonalData()
