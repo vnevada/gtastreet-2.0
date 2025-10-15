@@ -189,6 +189,7 @@ Config.WeaponDefault = {
 }
 
 Config.WeaponAddon = {
+   
     ['WEAPON_GLOCK17'] = 0.01,
     ['WEAPON_GLOCK18C'] = 0.01,
     ['WEAPON_GLOCK19'] = 0.01,
@@ -197,6 +198,8 @@ Config.WeaponAddon = {
     ['WEAPON_GLOCK20'] = 0.01,
     ['WEAPON_G2CTX'] = 0.01,
     ['WEAPON_SNUBNOSED'] = 0.01,
+    ['WEAPON_GLOCK45'] = 0.01,
+    ['WEAPON_PFS9P80'] = 0.01,,
 
     ['WEAPON_GLOCK19G1'] = 0.01,
     ['WEAPON_FN509'] = 0.01,
@@ -221,6 +224,7 @@ Config.WeaponAddon = {
     ['WEAPON_LESSLETHAL'] = 0.01,
     ['WEAPON_LESSLAUNCHER'] = 0.01,
     ['WEAPON_PBGUN'] = 0.01,
+
 }
 
 Config.WeaponDamages = {
@@ -256,58 +260,12 @@ Config.WeaponDamages = {
 
     ---------------------------------------------------- Handguns ----------------------------------------------------
     [`WEAPON_PBGUN`]        = { ['name'] = 'Ammo Paint', ['head'] = 30, ['torso'] = 15, ['hand'] = 15, ['leg'] = 15 },
-
-    [`WEAPON_NOVESKEN4`]     = { ['name'] = 'Ammo Rifle',   ['head'] = 30, ['torso'] = 15, ['hand'] = 15, ['leg'] = 15 },
-    [`WEAPON_59P`]           = { ['name'] = 'Ammo Pistol',  ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_REMINGTON870`]  = { ['name'] = 'Ammo Shotgun', ['head'] = 60, ['torso'] = 45, ['hand'] = 30, ['leg'] = 30 },
-
-    [`WEAPON_PISTOL`]        = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_GLOCK17`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_GLOCK18C`]      = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_GLOCK19`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_GLOCK19G1`]     = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_GLOCK20`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_FN509`]         = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_G2CTX`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_SNUBNOSED`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 34, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_GLOCK20S`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-
-
-    [`WEAPON_GLOCK17G4T`]    = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_GLOCKSEMI`]     = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_J941PSL`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_RENETTI`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_B1911`]         = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_HKC45`]         = { ['name'] = 'Ammo Pistol', ['head'] = 56, ['torso'] = 30, ['hand'] = 26, ['leg'] = 26 },
-
-
-    [`WEAPON_PISTOL_MK2`]    = { ['name'] = 'Ammo Pistol', ['head'] = 53, ['torso'] = 31, ['hand'] = 25, ['leg'] = 25 },
-    [`WEAPON_COMBATPISTOL`]  = { ['name'] = 'Ammo Pistol', ['head'] = 50, ['torso'] = 27, ['hand'] = 22, ['leg'] = 22 },
-    [`WEAPON_SNSPISTOL`]     = { ['name'] = 'Ammo Pistol', ['head'] = 45, ['torso'] = 22, ['hand'] = 20, ['leg'] = 20 },
-    [`WEAPON_SNSPISTOL_MK2`] = { ['name'] = 'Ammo Pistol', ['head'] = 46, ['torso'] = 22, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_VINTAGEPISTOL`] = { ['name'] = 'Ammo Pistol', ['head'] = 52, ['torso'] = 27, ['hand'] = 26, ['leg'] = 26 },
-    [`WEAPON_HEAVYPISTOL`]   = { ['name'] = 'Ammo Pistol', ['head'] = 50, ['torso'] = 39, ['hand'] = 32, ['leg'] = 32 },
-    [`WEAPON_PISTOL50`]      = { ['name'] = 'Ammo Pistol', ['head'] = 61, ['torso'] = 43, ['hand'] = 36, ['leg'] = 36 },
-    [`WEAPON_APPISTOL`]      = { ['name'] = 'Ammo Pistol', ['head'] = 36, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_REVOLVER`]      = { ['name'] = 'Ammo Pistol', ['head'] = 53, ['torso'] = 32, ['hand'] = 27, ['leg'] = 27 },
-    [`WEAPON_REVOLVER_MK2`]  = { ['name'] = 'Ammo Pistol', ['head'] = 66, ['torso'] = 40, ['hand'] = 33, ['leg'] = 33 },
-    [`WEAPON_DOUBLEACTION`]  = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_CERAMICPISTOL`] = { ['name'] = 'Ammo Pistol', ['head'] = 50, ['torso'] = 27, ['hand'] = 22, ['leg'] = 22 },
-
-    [`WEAPON_TEC9`]          = { ['name'] = 'Ammo Pistol', ['head'] = 50, ['torso'] = 20, ['hand'] = 18, ['leg'] = 18 },
-
-    [`WEAPON_HKMP5K`]        = { ['name'] = 'Ammo SMG', ['head'] = 28, ['torso'] = 18, ['hand'] = 18, ['leg'] = 18 },
-
-    [`WEAPON_MICROSMG`]      = { ['name'] = 'Ammo SMG', ['head'] = 29, ['torso'] = 15, ['hand'] = 11, ['leg'] = 11 },
-    [`WEAPON_MACHINEPISTOL`] = { ['name'] = 'Ammo SMG', ['head'] = 36, ['torso'] = 18, ['hand'] = 14, ['leg'] = 14 },
-    [`WEAPON_MINISMG`]       = { ['name'] = 'Ammo SMG', ['head'] = 34, ['torso'] = 18, ['hand'] = 13, ['leg'] = 13 },
-    [`WEAPON_SMG`]           = { ['name'] = 'Ammo SMG', ['head'] = 35, ['torso'] = 19, ['hand'] = 14, ['leg'] = 14 },
-    [`WEAPON_SMG_MK2`]       = { ['name'] = 'Ammo SMG', ['head'] = 40, ['torso'] = 23, ['hand'] = 16, ['leg'] = 16 },
-    [`WEAPON_ASSAULTSMG`]    = { ['name'] = 'Ammo SMG', ['head'] = 36, ['torso'] = 20, ['hand'] = 15, ['leg'] = 15 },
-    [`WEAPON_COMBATPDW`]     = { ['name'] = 'Ammo SMG', ['head'] = 40, ['torso'] = 20, ['hand'] = 15, ['leg'] = 15 },
-
+    [`WEAPON_GLOCK45`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_PFS9P80`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     
-
 
     ---------------------------------------------------- Rifles ----------------------------------------------------
     [`WEAPON_ASSAULTRIFLE`]       = { ['name'] = 'Ammo Rifle', ['head'] = 60, ['torso'] = 35, ['hand'] = 25, ['leg'] = 25 },
@@ -345,6 +303,7 @@ Config.WeaponDamages = {
     [`WEAPON_DBSHOTGUN`]        = { ['name'] = 'Ammo Shotgun', ['head'] = 78, ['torso'] = 39, ['hand'] = 39, ['leg'] = 39 },
     [`WEAPON_MUSKET`]           = { ['name'] = 'Ammo Shotgun', ['head'] = 50, ['torso'] = 25, ['hand'] = 25, ['leg'] = 25 },
     [`WEAPON_LESSLAUNCHER`]          = { ['name'] = 'Ammo Stun Gun', ['head'] = 5, ['torso'] = 5, ['hand'] = 5, ['leg'] = 5 },
+    [`WEAPON_REMINGTON870`]  = { ['name'] = 'Ammo Shotgun', ['head'] = 60, ['torso'] = 45, ['hand'] = 30, ['leg'] = 30 },
 
     ---------------------------------------------------- Machine Guns ----------------------------------------------------
     [`WEAPON_MG`]               = { ['name'] = 'Ammo Machine Guns', ['head'] = 60, ['torso'] = 35, ['hand'] = 25, ['leg'] = 25 },
