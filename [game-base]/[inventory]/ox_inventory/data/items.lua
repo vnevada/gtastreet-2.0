@@ -66,9 +66,24 @@ return {
 	["dirty_money"]              = {
 		label = "Tiền Cuộn",
 	},
+	
 	['skateboard']               = { ['name'] = 'skateboard', ['label'] = 'Skateboard', ['weight'] = 3000, ['type'] = 'item', ['image'] = 'skateboard.png', ['unique'] = true, ['useable'] = true, ['shouldClose'] = true, ['combinable'] = nil, ['description'] = 'Skateboard' },
 
 	['torture_kit'] = { label = "Bộ đồ tra tấn", weight = 5000, stack = false, close = true},
+	
+	["plateflipper"] = { label = "Plate Flipper", weight = 1000, stack = false, close = true},
+
+	['remove_veh_livery'] = {
+		label = 'Remove Livery',
+		weight = 100,
+		stack = false,
+		close = true,
+		description = 'Removes the custom livery from your vehicle.',
+		client = {
+			export = 'item-removeLivery.useItem',
+			usetime = 1500,
+		}
+	},
 
 	["burger"]                   = {
 		label = "Burger",
@@ -750,6 +765,26 @@ return {
 	-- 	},
 	-- 	close = true,
 	-- },
+
+	['spikestrip']   = {
+		label = 'Spike strip',
+		weight = 500,
+		stack = true,
+		close = true,
+	},
+	['spike_strip_long']               = {
+		label = 'Spike Long',
+		weight = 5000,
+		stack = false,
+		close = true,
+	},
+
+	['spike_strip_short']               = {
+		label = 'Spike Short',
+		weight = 3000,
+		stack = false,
+		close = true,
+	},
 
 	["policeshield"]             = {
 		label = "Riot Shield",
@@ -1922,29 +1957,6 @@ return {
 		close = true,
 	},
 
-	['spike_strip_long']               = {
-		label = 'Spike Pack',
-		weight = 5000,
-		stack = false,
-		close = true,
-	},
-
-	['spike_strip_short']               = {
-		label = 'Spike Pack',
-		weight = 5000,
-		stack = false,
-		close = true,
-	},
-
-	['spike_strip']               = {
-		label = 'Spike Pack',
-		weight = 5000,
-		stack = false,
-		close = true,
-	},
-
-	
-
 	['spikespack']               = {
 		label = 'Spike Pack',
 		weight = 5000,
@@ -2637,28 +2649,22 @@ return {
 		stack = true,
 		close = true,
 	},
+["nos"] = {
+    label = "NOS Bottle",
+    weight = 2000,
+    stack = false,
+    close = true,
+    client = {
+        disable = { move = true, car = true, combat = true },
+        usetime = 3500,
+        cancel = true,
+        export = "ND_Nitro.nos"
+    }
+},
 	["acid"] = {
 		label = "Synthetic Acid",
 		weight = 1,
 		stack = true,
 		close = true,
 	},
-	["plateflipper"] = {
-        label = "Plate Flipper",
-        weight = 1000,
-        stack = false,
-        close = true,
-    },
-	["nos"] = {
-		label = "NOS Bottle",
-		weight = 2000,
-		stack = false,
-		close = true,
-		client = {
-			disable = { move = true, car = true, combat = true },
-			usetime = 3500,
-			cancel = true,
-			export = "ND_Nitro.nos"
-		}
-	}
 }
