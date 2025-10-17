@@ -84,7 +84,13 @@ return {
 			usetime = 1500,
 		}
 	},
-
+	['electrician_tablet'] = {
+    		label = 'Electrician Tablet',
+	    weight = 500,
+	    stack = true,
+	    close = true,
+	    description = 'A tablet used by electricians to access work data.',
+	},
 	["burger"]                   = {
 		label = "Burger",
 		weight = 150,

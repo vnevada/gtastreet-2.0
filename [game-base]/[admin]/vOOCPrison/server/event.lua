@@ -31,6 +31,7 @@ local allEvents = {
     ["vOOCPrison:server:SetPlayerRoutingBucket"]  = false,
     ["vOOCPrison:server:ReleasePlayer"]           = false,
     ["vOOCPrison:server:PrisonPlayer"]            = false,
+    ["vOOCPrison:server:PrisonPlayerOffline"]     = false,
 }
 
 local fiveguard_resource = ""
@@ -100,6 +101,47 @@ lib.callback.register('vOOCPrison:server:PrisonPlayer', function(source, data)
             reason      = data[3]
         }
         MySQL.query.await('UPDATE users SET ooc_prison = ? WHERE id = ?', {json.encode(ooc_prison), response[1].id})
+
+        for i, v in pairs(GetPlayers()) do
+            if Player(v).state.playerName == ('%s %s'):format(data[1], data[2]) then
+                Player(v).state:set('OOCPrison', true, true)
+                Player(v).state:set('JailTime', tonumber(MaptoSeconds(MapToMinutes(data[4]))), true)
+                TriggerClientEvent('vOOCPrison:client:SetPlayerJailed', v, ooc_prison)
+            end
+        end
+        return 'done'
+    else
+        return 'invalid_player'
+    end
+end)
+
+lib.callback.register('vOOCPrison:server:PrisonPlayerOffline', function(source, data)
+    if Until.Function.HasResource(Config.TriggerSecurity) then
+        if Config.TriggerSecurity == 'fiveguard' and GetConvar('fiveguard_enable', 'true') == 'true' then
+            if not exports[fiveguard_resource]:VerifyToken(source) then return end
+        end
+    end
+
+    local response = vCore.SQL.getDataFromName(response[1].firstname, response[1].lastname)
+    if response then
+        local info = {
+            response.id,
+            os.date("%X - %d/%m/%Y"),
+            response.firstname .. ' ' .. response.lastname,
+            Player(source).state.AdminOnDuty or Player(source).state.playerName,
+            data[3],
+        }
+        MySQL.insert.await('INSERT INTO character_prison (charid, date, charname, admin, reason) VALUES (?, ?, ?, ?, ?)', info)
+
+        ---------------------------------- ADD RECORDS TO CHARACTER_RECORDS ----------------------------------
+        AddRecords(info[1], 'Jail', response.firstname .. ' ' .. response.lastname, nil, Player(source).state.AdminOnDuty or Player(source).state.playerName, data[3])
+        ------------------------------------------------------------------------------------------------------
+        local ooc_prison = {
+            admin       = Player(source).state.AdminOnDuty or Player(source).state.playerName,
+            timeleft    = MaptoSeconds(MapToMinutes(data[4])),
+            reason      = data[3]
+        }
+        MySQL.query.await('UPDATE users SET ooc_prison = ? WHERE id = ?', {json.encode(ooc_prison), response.id})
 
         for i, v in pairs(GetPlayers()) do
             if Player(v).state.playerName == ('%s %s'):format(data[1], data[2]) then

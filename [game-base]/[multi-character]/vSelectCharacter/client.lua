@@ -1,6 +1,7 @@
 local cam = nil
 local currentIndex = 1
 local spawnedPeds = {}
+local vCore = exports['vCore']:getCore()
 
 -- local characterSlots = {
 --     {
@@ -137,6 +138,7 @@ function SelectCharacter()
     characterSlots = res
     local char = characterSlots[1]
     if not char then return end
+
 
     if not cam then
         cam = CreateCam("DEFAULT_SCRIPTED_CAMERA", true)
@@ -355,7 +357,49 @@ end)
 
 
 RegisterNUICallback("selectCharacter", function(_, cb)
+    local allChars = characterSlots
     local char = characterSlots[currentIndex]
+    local name
+    local jailtime = char.jailtime
+
+    local hasActiveJail = false
+    local activeJailCharId = nil
+
+    -- print(vCore.Util.dumpTable(char))
+
+    for i, v in pairs(allChars) do
+        if v.jailtime and v.jailtime ~= "Expired" then
+            hasActiveJail = true
+            activeJailCharId = v.cid
+            name = v.name
+            break
+        end
+    end
+
+    if hasActiveJail then
+        if char.cid ~= activeJailCharId then
+            lib.notify({
+                title = 'Thông báo',
+                description = ('Bạn không thể chọn nhân vật khác trong khi nhân vật %s đang trong OOC Prison.'):format(name),
+                type = 'error',
+                duration = 5000
+            })
+            cb({})
+            return
+        end
+    end
+
+    -- if jailtime and jailtime ~= "Expired" then
+    --     lib.notify({
+    --         title = 'Thông báo',
+    --         description = ('Nhân vật của bạn đang trong thời gian OOC Prison còn lại: %s.'):format(jailtime),
+    --         type = 'error',
+    --         duration = 5000
+    --     })
+    --     cb({})
+    --     return
+    -- end
+
     print("Selected: ", char.name, char.identifier)
     SetNuiFocus(false, false)
     SendNUIMessage({ action = "closeUI" })

@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#tactical-container {
+  position: absolute;
+  bottom: 30%;
+  right: 30%;
+  font-size: 30px;
+  padding: 20px;
+  border: 3px solid yellow;
+}
+
+
+#tactical-room {
+  font-size: 18px;
+  font-weight: bold;
+  color: #00ff00; /* green for tactical room */
+  margin-bottom: 8px;
+}
+
+#tactical-players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#tactical-players li {
+  font-size: 15px;
+  margin: 2px 0;
+}
+
+#tactical-players li.idle {
+  color: #ffff00; /* yellow when idle */
+}
+
+#tactical-players li.active {
+  color: #00aaff; /* 🔵 blue when talking */
+  font-weight: bold;
+}

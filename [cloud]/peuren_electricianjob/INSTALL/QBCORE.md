@@ -1,0 +1,3 @@
+1. Add these to qb-core/shared/items.lua:
+
+	["electrician_tablet"] 				 = {["name"] = "electrician_tablet", 			  	  			["label"] = "Electrician tablet", 					["decay"] = nil,		["weight"] = 500, 		["type"] = "item", 		["image"] = "electrician_tablet.png", 				["unique"] = true,	 	["useable"] = true,		["created"] = nil,		["decay"] = nil, 	["shouldClose"] = false, ["combinable"] = nil,   ["description"] = ""},

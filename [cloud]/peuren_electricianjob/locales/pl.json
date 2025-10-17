@@ -1,0 +1,289 @@
+{
+    "electrical_task_interact": "Napraw problem elektryczny",
+    "electrical_task_progress": "Patrzę na zgłoszony problem....",
+    "electrical_task_busy": "Ktoś już wykonuje to zadanie!",
+
+    "job_menu_header": "Elektryk",
+    "interact_with_job_npc": "Porozmawiaj z menedżerem pracy",
+    "incorrect_group_pass": "Nieprawidłowe hasło grupy",
+    "left_group_job": "Pomyślnie opuściłeś grupę",
+    "entered_group_job": "Pomyślnie dołączyłeś do grupy",
+
+    "you_have_job": "Nie możesz dołączyć lub rozpocząć nowej pracy, ponieważ już masz pracę",
+    "max_players_reached_for_this_job": "Nie możesz teraz wykonywać tej pracy, ponieważ jest zbyt wielu graczy ją wykonujących!",
+    "successfully_started_job": "Rozpocząłeś nową pracę!",
+    "job_successfully_finished": "Praca została zakończona!",
+    "cant_start_job_no_space": "Nie ma dostępnego miejsca na wyciągnięcie pojazdu pracy!",
+
+    "you_do_not_have_job": "Nie masz dostępu do tabletu elektryka!", 
+    "not_group_owner_tablet": "Tablet jest dostępny tylko dla lidera grupy!",
+
+    "reported_big_power_outage": "W mieście jest duża awaria zasilania!",
+    "reported_big_power_outage_fixed": "Duża awaria zasilania została naprawiona!",
+    
+    "skills": {
+        "title": "Umiejętności elektryka",
+        "subtitle": "Popraw swoje umiejętności poprzez doświadczenie",
+        "level": "Poziom",
+        "loading": "Ładowanie danych umiejętności..."
+    },
+
+    "interaction_return_vehicle": "[E] - Zwróć ciężarówkę i zakończ pracę",
+    "not_job_vehicle": "To nie jest dostarczony pojazd pracy!",
+    "job_vehicle_not_finished_loading": "Pojazd pracy nadal się ładuje. Podejdź do pojazdu, aż otrzymasz klucze!",
+
+    "vehicle_toolbox_header": "Skrzynka narzędziowa",
+    "vehicle_toolbox_interact": "Otwórz skrzynkę narzędziową",
+    "vehicle_toolbox_return_interact": "Zwróć przedmiot ze skrzynki narzędziowej",
+    "electrical_no_tools_fix": "Potrzebujesz: %s!",
+
+    "task_fix_problems": "Napraw problemy elektryczne",
+    "task_drive_to_location": "Jedź do lokalizacji",
+    "task_use_tablet_to_start": "Użyj dostarczonego przedmiotu tabletu/laptopa lub komendy /tablet",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Praca",
+            "job_skills_title": "Umiejętności"
+        },
+
+        "home": {
+            "groups_header_title": "Grupy",
+            "group_job_description": "Rozpocznij nową pracę i zaproś innych do wspólnej pracy",
+            "groups_description": "Dołącz do istniejących grup i pracuj w zespole",
+            "job_header_title": "Elektryk",
+            "job_header_descriptions": "Szukasz stabilnej, satysfakcjonującej pracy? Dołącz do Los Santos Electrical Services! Jako elektryk odgrywasz kluczową rolę w utrzymaniu i naprawie systemów elektrycznych w całym mieście. Ciesz się konkurencyjnymi wynagrodzeniami, doskonałymi świadczeniami i satysfakcją z utrzymywania świateł włączonych każdego dnia. Pracuj z poświęconym zespołem, obsługuj specjalistyczny sprzęt elektryczny i doświadcz infrastruktury Los Santos z unikalnej perspektywy. Nie wymagane wcześniejsze doświadczenie; zapewniamy wszystkie niezbędne szkolenia.",
+            "start_job": "Rozpocznij nową pracę",
+            "join_group": "Dołącz do grupy",
+            "start_solo_job": "Utwórz nową grupę",
+            "join_group_title": "Dołącz do grupy",
+            "features": {
+                "competitive_pay": {
+                    "title": "Konkurencyjne wynagrodzenie",
+                    "description": "Zarabiaj świetne wynagrodzenia z bonusami za wydajność"
+                },
+                "flexible_hours": {
+                    "title": "Elastyczne godziny",
+                    "description": "Pracuj wtedy, kiedy ci najlepiej pasuje"
+                },
+                "career_growth": {
+                    "title": "Rozwój kariery",
+                    "description": "Awansuj poprzez poziomy umiejętności i odblokuj nowe umiejętności"
+                },
+                "team_environment": {
+                    "title": "Środowisko zespołowe",
+                    "description": "Pracuj solo lub połącz siły z innymi operatorami"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMACJE",
+            "group_members_title": "CZŁONKOWIE GRUPY",
+            "prompt_not": "Nie",
+            "prompt_yes": "Tak",
+            "group_owner_tag": "WŁAŚCICIEL",
+            "group_member_tag": "CZŁONEK",
+            "group_id": "ID grupy: ",
+            "group_password": "Hasło: ",
+            "group_kick_player_confirm": "Czy na pewno chcesz wyrzucić tego członka?",
+            "group_kick_player_confirm_yes": "Tak",
+            "group_kick_player_confirm_no": "Nie",
+            "want_to_start_job": "Czy chcesz rozpocząć tę pracę?",
+            "group_your_profile": "TWÓJ PROFIL",
+            "group_start_job": "Rozpocznij pracę",
+            "group_leave_job": "Opuść pracę",
+            "job_controls": "Sterowanie pracą",
+            "job_statistics": "Statystyki pracy",
+            "group_end_job": "Zakończ pracę",
+            "completed_jobs": "Ukończone prace",
+            "total_earnings": "Całkowite zarobki"
+        },
+        
+        "groups": {
+            "groups_header_title": "Dostępne grupy",
+            "group_title": "Grupa",
+            "group_password": "Hasło",
+            "search_groups": "Szukaj grup po ID...",
+            "join_group": "Dołącz do grupy",
+            "active_status": "Aktywny",
+            "members_count": "Członkowie",
+            "enter_password": "Wprowadź hasło grupy",
+            "cancel": "Anuluj",
+            "join": "Dołącz do grupy",
+            "subtitle": "Znajdź i dołącz do dostępnych grup pracy",
+            "no_groups_title": "Brak dostępnych grup",
+            "no_groups_description": "Obecnie nie ma grup, do których możesz dołączyć. Spróbuj utworzyć nową grupę."
+        },
+
+        "skills": {
+            "title": "Umiejętności",
+            "subtitle": "Popraw swoje umiejętności poprzez doświadczenie",
+            "level": "Poziom",
+            "to_next_level": "do następnego poziomu",
+            "next_level": "Następny poziom",
+            "tip": "Ukończ prace elektryczne, aby poprawić swoje umiejętności i odblokować nowe umiejętności."
+        },
+
+        "tablet": {
+            "active_calls": "Zgłoszone awarie",
+            "no_active_calls": "Obecnie brak zgłoszonych awarii",
+            "no_pending_calls": "Brak oczekujących awarii wymagających uwagi",
+            "accept_call": "Akceptuj połączenie",
+            "accept_call_confirm": "Czy na pewno chcesz zaakceptować to połączenie?",
+            "electrical_grid_malfunction": "Panne du réseau électrique",
+            "yes": "Tak",
+            "no": "Nie",
+            "clipboard_success": "Skopiowane do schowka",
+            "waypoint_confirm_title": "Ustaw punkt nawigacyjny",
+            "waypoint_set": "Punkt nawigacyjny ustawiony",
+            "waypoint_set_description": "Punkt nawigacyjny został ustawiony na twojej mapie",
+            "current_job": "Aktualna praca",
+            "arrived": "Przybyłeś",
+            "loaded": "Załadowane",
+            "finished": "Zakończone",
+            "next_step": "Następny krok",
+            "cancel_job": "Anuluj pracę",
+            "cancel_job_confirm": "Czy na pewno chcesz anulować tę pracę?",
+            "password_copied": "Hasło skopiowane do schowka",
+            "player_stats": "Statystyki gracza",
+            "job_stats": "Statystyki aktualnej pracy",
+            "level": "Poziom",
+            "completed_jobs": "Ukończone prace",
+            "total_earnings": "Całkowite zarobki",
+            "zone_up_info": "Ta strefa jest włączona i działa. Nie wymaga działania.",
+            "zone_down_info": "Ta strefa jest wyłączona. Możesz zaakceptować połączenie, aby ją naprawić.",
+            "zone_taken_info": "Ta strefa jest obecnie obsługiwana przez inną grupę.",
+            "not_active_worker": "Nie jesteś aktywnym pracownikiem elektrykiem",
+            "tablet_not_accessible": "Aplikacja tabletu nie jest dostępna."
+        },
+
+        "rank": {
+            "level": "Poziom",
+            "unlockables": "Odblokowane prace",
+            "required_level": "Wymagany poziom:"
+        },
+
+        "task": {
+            "header": "Aktualne zadanie",
+            "subtitle": "Ukończ zadanie, aby kontynuować",
+            "progress": "Postęp"
+        },
+
+        "minigames": {
+            "tools": {
+                "title": "Wybór narzędzi",
+                "description": "Wybierz odpowiednie narzędzie dla każdego opisanego zadania, aby naprawić system elektryczny.",
+                "instructions": {
+                    "read": "Dokładnie przeczytaj każdy opis zadania",
+                    "select": "Wybierz odpowiednie narzędzie dla zadania",
+                    "complete": "Ukończ wszystkie zadania przed upływem czasu"
+                },
+                "task_progress": "Zadania: {{completed}}/{{total}}",
+                "time_remaining": "Pozostały czas",
+                "start_button": "Rozpocznij wybór narzędzi",
+                "complete_repair": "Ukończ naprawę",
+                "close": "Zamknij",
+                "results": {
+                    "won": {
+                        "title": "Wszystkie zadania ukończone!",
+                        "message": "Pomyślnie ukończyłeś wszystkie zadania naprawcze."
+                    },
+                    "correct": {
+                        "title": "Prawidłowe narzędzie!",
+                        "message": "{{tool}} jest właściwym narzędziem do tej pracy."
+                    },
+                    "time_up": {
+                        "title": "Czas minął!",
+                        "message": "Skonczył ci się czas na wybór narzędzia."
+                    },
+                    "incorrect": {
+                        "title": "Złe narzędzie!",
+                        "message": "Prawidłowe narzędzie to: {{tool}}"
+                    }
+                }
+            },
+            "fuzepattern": {
+                "title": "Wyzwanie wzoru bezpieczników",
+                "subtitle": "Pamiętaj i powtórz sekwencję",
+                "description": "Obserwuj sekwencję aktywacji bezpieczników i powtórz ją poprawnie, aby ukończyć wyzwanie.",
+                "instructions": {
+                    "watch": "Obserwuj, jak bezpieczniki zapalają się w sekwencji",
+                    "click": "Kliknij bezpieczniki w tej samej kolejności",
+                    "complete": "Ukończ wszystkie wzory przed upływem czasu"
+                },
+                "pattern_progress": "Wzór {{current}}/{{total}}",
+                "time_remaining": "Pozostały czas",
+                "start_button": "Rozpocznij wyzwanie",
+                "results": {
+                    "correct": {
+                        "next_level": "Poprawnie! Pokazywany następny wzór...",
+                        "next_pattern": "Wzór {{pattern}} ukończony! Rozpoczynanie nowego wzoru..."
+                    },
+                    "incorrect": "Zła sekwencja! Spróbuj ponownie.",
+                    "won": "Gratulacje, ukończyłeś wszystkie wzory!"
+                },
+                "close": "Zamknij"
+            },
+            "distributor": {
+                "title": "Dystrybucja energii",
+                "task_description": "Najpierw włącz wszystkie generatory, następnie wybierz poziomy energii dla każdej strefy bez przekraczania pojemności generatora. Generatory przekraczające pojemność ulegną awarii.",
+                "description": "Skonfiguruj dystrybucję energii dla wszystkich stref, najpierw aktywując wszystkie generatory, następnie wybierając odpowiednie poziomy energii dla każdej strefy.",
+                "instructions": {
+                    "activate": "Aktywuj wszystkie generatory, aby odblokować wybór energii stref",
+                    "capacity": "Każdy generator ma maksymalną pojemność energii w kW",
+                    "select": "Wybierz poziomy energii dla stref bez przekraczania limitów generatora",
+                    "keep": "Trzymaj wszystkie generatory poniżej ich maksymalnej pojemności",
+                    "complete": "Ukończ w ciągu {{time}} sekund"
+                },
+                "generators_active": "Aktywne generatory: {{active}}/{{total}}",
+                "generators_in_range": "Generatory: {{in_range}}/{{total}}",
+                "zones_in_range": "Strefy: {{in_range}}/{{total}}",
+                "power_generators": "Generatory energii",
+                "power_zones": "Strefy energii",
+                "generator_assigned": "Generator: {{gen}}",
+                "power_level": "Poziom energii: {{level}} kW",
+                "time_remaining": "Pozostały czas",
+                "start_button": "Rozpocznij dystrybucję",
+                "results": {
+                    "won": {
+                        "title": "Dystrybucja ukończona",
+                        "message": "Wszystkie strefy zasilane poprawnie!"
+                    },
+                    "failed": {
+                        "title": "Dystrybucja nie powiodła się",
+                        "message": "{{reason}}"
+                    }
+                },
+                "complete": "Ukończ",
+                "close": "Zamknij"
+            },
+            "cables": {
+                "title": "Inspekcja kabli",
+                "task_description": "Znajdź i zaznacz wszystkie wady kabli przed przejściem przez skaner",
+                "description": "Znajdź i zaznacz wszystkie uszkodzone sekcje na kablu elektrycznym, gdy przechodzi przez skaner.",
+                "instructions": {
+                    "watch": "Obserwuj czerwone wady poruszające się wzdłuż kabla",
+                    "click": "Kliknij wady, gdy przechodzą przez czerwony skaner",
+                    "miss": "Pominięcie więcej niż {{max}} wad spowoduje niepowodzenie inspekcji"
+                },
+                "defects_found": "Znaleziono: {{found}}/{{total}}",
+                "defects_missed": "Pominięto: {{missed}}/{{max}}",
+                "inspection_progress": "Postęp inspekcji",
+                "start_button": "Rozpocznij inspekcję",
+                "results": {
+                    "won": {
+                        "title": "Inspekcja ukończona",
+                        "message": "Wszystkie wady znalezione pomyślnie!"
+                    },
+                    "failed": {
+                        "title": "Inspekcja nie powiodła się",
+                        "message": "Pominięto {{missed}} krytycznych wad"
+                    }
+                },
+                "complete_repair": "Ukończ naprawę",
+                "close": "Zamknij"
+            }
+        }
+    }
+}
