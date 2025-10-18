@@ -1,4 +1,19 @@
-local vCore = exports['vCore']:getCore()
+
+
+local vCore
+
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(1000)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(1000)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
 
 
 function HexToDecimal(hexString)

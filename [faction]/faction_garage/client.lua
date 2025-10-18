@@ -1,5 +1,20 @@
 local NUI = {}
 
+local vCore
+
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(1000)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(1000)
+    until vCore ~= nil
+
+    print('[Faction Garage] vCore loaded successfully!')
+end)
+
 -- RegisterCommand('fvlist', function(source)
 --     ESX.TriggerServerCallback('VehicleFaction:server:GetFactionData', function(cb)
 --         for i, v in pairs(cb) do
@@ -359,7 +374,12 @@ RegisterNUICallback('Clicked', function(data, cb)
                 { ['name'] = 'window_sc',  ['id'] = 6, ['status'] = window_sc  },
                 { ['name'] = 'window_scr', ['id'] = 7, ['status'] = window_scr },
             }
-            local fuel = Entity(vehicleId).state.fuel
+            
+
+
+            local fuel = vCore.Vehicle.GetFuel(vehicleId)
+            -- local fuel = Entity(vehicleId).state.fuel
+
             Entity(vehicleId).state:set('FactionVehicle', nil, true)
             
             local r, g, b = GetVehicleCustomPrimaryColour(vehicleId)

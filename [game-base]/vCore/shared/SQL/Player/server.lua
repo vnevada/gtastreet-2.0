@@ -43,4 +43,10 @@ function SQL.getDataFromName(firstName, lastName)
 end
 
 
-vCore.RegisterModule('SQL', SQL)
+CreateThread(function()
+    while not _G.vCore or not vCore.RegisterModule do
+        Wait(1000)
+    end
+
+    vCore.RegisterModule('SQL', SQL)
+end)

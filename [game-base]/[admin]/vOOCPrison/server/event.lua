@@ -1,3 +1,18 @@
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(1000)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(1000)
+    until vCore ~= nil
+
+    print('[vOOC Prison] vCore loaded successfully!')
+end)
+
 RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
     local response = MySQL.query.await('SELECT * FROM users WHERE identifier = ?', {xPlayer.identifier})
 
