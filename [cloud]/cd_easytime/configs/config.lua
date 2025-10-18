@@ -119,7 +119,7 @@ Config.Time = {
     METHOD = 'game', --Choose between 'game' (GTA time) or 'real' (real-world time).
 
     GameTime = { --If you chose 'game', you have the following configurable options:
-        time_cycle_speed = 5 --How long a full day/night cycle lasts. 1 = 24 mins, 2 = 48 mins, 3 = 72 mins, etc. 2 is the default same as GTA.
+        time_cycle_speed = 30 --How long a full day/night cycle lasts. 1 = 24 mins, 2 = 48 mins, 3 = 72 mins, etc. 2 is the default same as GTA.
     },
 
     RealTime = { --If you chose 'real', you have the following configurable options:
