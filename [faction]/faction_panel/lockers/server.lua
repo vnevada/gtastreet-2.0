@@ -63,6 +63,10 @@ RegisterServerEvent('FactionLocker:server:GivePlayerSpikes', function(id, player
         exports.ox_inventory:AddItem(playerId, 'spike2', 1)
         local content = ('%s **%s** (#%s) đã lấy **1 Spike Long** từ trong tủ đồ.'):format(Player(playerId).state.factionRank, xPlayer.getName(), Player(playerId).state.factionBadgeNum)
         TriggerEvent('Faction:server:LockerLogs', category, 10236197, 'Locker - Take Spike', content)
+    elseif id == 204 then
+        exports.ox_inventory:AddItem(playerId, 'spike_strip_long', 1)
+    elseif id == 308 then
+        exports.ox_inventory:AddItem(playerId, 'spikestrip', 1)    
     else
         exports.ox_inventory:AddItem(playerId, 'spike', 1)
         local content = ('%s **%s** (#%s) đã lấy **1 Spike Short** từ trong tủ đồ.'):format(Player(playerId).state.factionRank, xPlayer.getName(), Player(playerId).state.factionBadgeNum)

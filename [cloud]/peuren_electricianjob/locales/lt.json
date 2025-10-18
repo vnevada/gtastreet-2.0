@@ -1,0 +1,289 @@
+{
+    "electrical_task_interact": "Ištaisyti elektros problemą",
+    "electrical_task_progress": "Žiūriu į praneštą problemą....",
+    "electrical_task_busy": "Kažkas jau dirba šią užduotį!",
+
+    "job_menu_header": "Elektrikas",
+    "interact_with_job_npc": "Pasikalbėti su darbo vadovu",
+    "incorrect_group_pass": "Neteisingas grupės slaptažodis",
+    "left_group_job": "Sėkmingai palikote grupę",
+    "entered_group_job": "Sėkmingai prisijungėte prie grupės",
+
+    "you_have_job": "Negalite prisijungti arba pradėti naujo darbo, nes jau turite darbą",
+    "max_players_reached_for_this_job": "Šiuo metu negalite dirbti šio darbo, nes yra per daug žaidėjų jį dirbančių!",
+    "successfully_started_job": "Pradėjote naują darbą!",
+    "job_successfully_finished": "Darbas buvo baigtas!",
+    "cant_start_job_no_space": "Nėra laisvos vietos išimti darbo transporto priemonę!",
+
+    "you_do_not_have_job": "Neturite prieigos prie elektriko planšetės!", 
+    "not_group_owner_tablet": "Planšetė prieinama tik grupės vadovui!",
+
+    "reported_big_power_outage": "Mieste yra didelis elektros energijos nutraukimas!",
+    "reported_big_power_outage_fixed": "Didelis elektros energijos nutraukimas buvo ištaisytas!",
+    
+    "skills": {
+        "title": "Elektriko įgūdžiai",
+        "subtitle": "Tobulinkite savo gebėjimus per patirtį",
+        "level": "Lygis",
+        "loading": "Kraunama įgūdžių duomenys..."
+    },
+
+    "interaction_return_vehicle": "[E] - Grąžinti sunkvežimį ir baigti darbą",
+    "not_job_vehicle": "Tai nėra suteikta darbo transporto priemonė!",
+    "job_vehicle_not_finished_loading": "Darbo transporto priemonė vis dar kraunasi. Eikite prie transporto priemonės, kol gausite raktus iš jos!",
+
+    "vehicle_toolbox_header": "Įrankių dėžė",
+    "vehicle_toolbox_interact": "Atidaryti įrankių dėžę",
+    "vehicle_toolbox_return_interact": "Grąžinti įrankių dėžės daiktą",
+    "electrical_no_tools_fix": "Jums reikia: %s!",
+
+    "task_fix_problems": "Ištaisyti elektros problemas",
+    "task_drive_to_location": "Važiuoti į vietą",
+    "task_use_tablet_to_start": "Naudoti suteiktą planšetės/kompiuterio daiktą arba komandą /tablet",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Darbas",
+            "job_skills_title": "Įgūdžiai"
+        },
+
+        "home": {
+            "groups_header_title": "Grupės",
+            "group_job_description": "Pradėti naują darbą ir pakviesti kitus dirbti kartu",
+            "groups_description": "Prisijungti prie esamų grupių ir dirbti komandoje",
+            "job_header_title": "Elektrikas",
+            "job_header_descriptions": "Ieškote stabilaus, apmokamo darbo? Prisijunkite prie Los Santos elektros paslaugų! Kaip elektrikas, vaidinsite svarbų vaidmenį prižiūrint ir taisant elektros sistemas visame mieste. Mėgaukitės konkurencingais atlyginimais, puikiomis naudomis ir pasitenkinimu, kad kasdien palaikote šviesas įjungtas. Dirbkite su atsidavusia komanda, naudokite specializuotą elektros įrangą ir patirkite Los Santos infrastruktūrą iš unikalaus požiūrio. Nereikia ankstesnės patirties; mes suteikiame visą reikalingą mokymą.",
+            "start_job": "Pradėti naują darbą",
+            "join_group": "Prisijungti prie grupės",
+            "start_solo_job": "Sukurti naują grupę",
+            "join_group_title": "Prisijungti prie grupės",
+            "features": {
+                "competitive_pay": {
+                    "title": "Konkurencingas atlyginimas",
+                    "description": "Uždirbkite puikius atlyginimus su našumo premijomis"
+                },
+                "flexible_hours": {
+                    "title": "Lankstūs valandos",
+                    "description": "Dirbkite tada, kai jums geriausia"
+                },
+                "career_growth": {
+                    "title": "Karjeros augimas",
+                    "description": "Tobulėkite per įgūdžių lygius ir atrakinkite naujus gebėjimus"
+                },
+                "team_environment": {
+                    "title": "Komandos aplinka",
+                    "description": "Dirbkite vienas arba prisijunkite prie kitų operatorių"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMACIJA",
+            "group_members_title": "GRUPĖS NARIAI",
+            "prompt_not": "Ne",
+            "prompt_yes": "Taip",
+            "group_owner_tag": "SAVININKAS",
+            "group_member_tag": "NARIS",
+            "group_id": "Grupės ID: ",
+            "group_password": "Slaptažodis: ",
+            "group_kick_player_confirm": "Ar tikrai norite išmesti šį narį?",
+            "group_kick_player_confirm_yes": "Taip",
+            "group_kick_player_confirm_no": "Ne",
+            "want_to_start_job": "Ar norėtumėte pradėti šį darbą?",
+            "group_your_profile": "JŪSŲ PROFILIS",
+            "group_start_job": "Pradėti darbą",
+            "group_leave_job": "Palikti darbą",
+            "job_controls": "Darbo valdymas",
+            "job_statistics": "Darbo statistika",
+            "group_end_job": "Baigti darbą",
+            "completed_jobs": "Baigti darbai",
+            "total_earnings": "Bendri uždarbiai"
+        },
+        
+        "groups": {
+            "groups_header_title": "Prieinamos grupės",
+            "group_title": "Grupė",
+            "group_password": "Slaptažodis",
+            "search_groups": "Ieškoti grupių pagal ID...",
+            "join_group": "Prisijungti prie grupės",
+            "active_status": "Aktyvus",
+            "members_count": "Nariai",
+            "enter_password": "Įvesti grupės slaptažodį",
+            "cancel": "Atšaukti",
+            "join": "Prisijungti prie grupės",
+            "subtitle": "Rasti ir prisijungti prie prieinamų darbo grupių",
+            "no_groups_title": "Nėra prieinamų grupių",
+            "no_groups_description": "Šiuo metu nėra prieinamų grupių prisijungti. Pabandykite sukurti naują grupę."
+        },
+
+        "skills": {
+            "title": "Įgūdžiai",
+            "subtitle": "Tobulinkite savo gebėjimus per patirtį",
+            "level": "Lygis",
+            "to_next_level": "iki kito lygio",
+            "next_level": "Kitas lygis",
+            "tip": "Užbaikite elektros darbus, kad pagerintumėte savo įgūdžius ir atrakintumėte naujus gebėjimus."
+        },
+
+        "tablet": {
+            "active_calls": "Pranešti gedimai",
+            "no_active_calls": "Šiuo metu nėra praneštų gedimų",
+            "no_pending_calls": "Nėra laukiančių gedimų, reikalaujančių dėmesio",
+            "accept_call": "Priimti skambutį",
+            "accept_call_confirm": "Ar tikrai norite priimti šį skambutį?",
+            "electrical_grid_malfunction": "Elektros tinklo gedimas",
+            "yes": "Taip",
+            "no": "Ne",
+            "clipboard_success": "Nukopijuota į iškarpinę",
+            "waypoint_confirm_title": "Nustatyti maršrutą",
+            "waypoint_set": "Maršrutas nustatytas",
+            "waypoint_set_description": "Maršrutas buvo nustatytas jūsų žemėlapyje",
+            "current_job": "Dabartinis darbas",
+            "arrived": "Atvykta",
+            "loaded": "Įkrauta",
+            "finished": "Baigta",
+            "next_step": "Kitas žingsnis",
+            "cancel_job": "Atšaukti darbą",
+            "cancel_job_confirm": "Ar tikrai norite atšaukti šį darbą?",
+            "password_copied": "Slaptažodis nukopijuotas į iškarpinę",
+            "player_stats": "Žaidėjo statistika",
+            "job_stats": "Dabartinio darbo statistika",
+            "level": "Lygis",
+            "completed_jobs": "Baigti darbai",
+            "total_earnings": "Bendri uždarbiai",
+            "zone_up_info": "Ši zona veikia ir dirba. Nereikia veiksmų.",
+            "zone_down_info": "Ši zona neveikia. Galite priimti skambutį, kad ją ištaisytumėte.",
+            "zone_taken_info": "Šią zoną šiuo metu taiso kita grupė.",
+            "not_active_worker": "Jūs nesate aktyvus elektrikas",
+            "tablet_not_accessible": "Planšetės programa neprieinama."
+        },
+
+        "rank": {
+            "level": "Lygis",
+            "unlockables": "Atrakinti darbai",
+            "required_level": "Reikalingas lygis:"
+        },
+
+        "task": {
+            "header": "Dabartinė užduotis",
+            "subtitle": "Užbaikite užduotį, kad tęstumėte",
+            "progress": "Pažanga"
+        },
+
+        "minigames": {
+            "tools": {
+                "title": "Įrankių pasirinkimas",
+                "description": "Pasirinkite teisingą įrankį kiekvienai aprašytai užduočiai, kad suremontuotumėte elektros sistemą.",
+                "instructions": {
+                    "read": "Atsidžiai perskaitykite kiekvieną užduoties aprašymą",
+                    "select": "Pasirinkite tinkamą įrankį užduočiai",
+                    "complete": "Užbaikite visas užduotis prieš pasibaigiant laikui"
+                },
+                "task_progress": "Užduotys: {{completed}}/{{total}}",
+                "time_remaining": "Likęs laikas",
+                "start_button": "Pradėti įrankių pasirinkimą",
+                "complete_repair": "Užbaigti remontą",
+                "close": "Uždaryti",
+                "results": {
+                    "won": {
+                        "title": "Visos užduotys užbaigtos!",
+                        "message": "Sėkmingai užbaigėte visas remonto užduotis."
+                    },
+                    "correct": {
+                        "title": "Teisingas įrankis!",
+                        "message": "{{tool}} yra tinkamas įrankis šiam darbui."
+                    },
+                    "time_up": {
+                        "title": "Laikas baigėsi!",
+                        "message": "Jums baigėsi laikas pasirinkti įrankį."
+                    },
+                    "incorrect": {
+                        "title": "Neteisingas įrankis!",
+                        "message": "Teisingas įrankis buvo: {{tool}}"
+                    }
+                }
+            },
+            "fuzepattern": {
+                "title": "Saugiklių modelio iššūkis",
+                "subtitle": "Prisiminkite ir pakartokite seką",
+                "description": "Stebėkite saugiklių aktyvacijos seką ir pakartokite ją teisingai, kad užbaigtumėte iššūkį.",
+                "instructions": {
+                    "watch": "Stebėkite, kaip saugikliai užsidega sekoje",
+                    "click": "Spustelėkite saugiklius ta pačia tvarka",
+                    "complete": "Užbaikite visus modelius prieš pasibaigiant laikui"
+                },
+                "pattern_progress": "Modelis {{current}}/{{total}}",
+                "time_remaining": "Likęs laikas",
+                "start_button": "Pradėti iššūkį",
+                "results": {
+                    "correct": {
+                        "next_level": "Teisingai! Rodomas kitas modelis...",
+                        "next_pattern": "Modelis {{pattern}} užbaigtas! Pradedamas naujas modelis..."
+                    },
+                    "incorrect": "Neteisinga seka! Bandykite dar kartą.",
+                    "won": "Sveikiname, užbaigėte visus modelius!"
+                },
+                "close": "Uždaryti"
+            },
+            "distributor": {
+                "title": "Energijos paskirstymas",
+                "task_description": "Pirmiausia įjunkite visus generatorius, tada pasirinkite energijos lygius kiekvienai zonai, neviršydami generatoriaus talpos. Generatoriai, viršijantys talpą, sugestys.",
+                "description": "Konfigūruokite energijos paskirstymą visoms zonoms pirmiausia aktyvuodami visus generatorius, tada pasirinkdami tinkamus energijos lygius kiekvienai zonai.",
+                "instructions": {
+                    "activate": "Aktyvuokite visus generatorius, kad atrakintumėte zonų energijos pasirinkimą",
+                    "capacity": "Kiekvienas generatorius turi maksimalią energijos talpą kW",
+                    "select": "Pasirinkite energijos lygius zonoms neviršydami generatoriaus ribų",
+                    "keep": "Laikykite visus generatorius žemiau jų maksimalios talpos",
+                    "complete": "Užbaikite per {{time}} sekundes"
+                },
+                "generators_active": "Aktyvūs generatoriai: {{active}}/{{total}}",
+                "generators_in_range": "Generatoriai: {{in_range}}/{{total}}",
+                "zones_in_range": "Zonos: {{in_range}}/{{total}}",
+                "power_generators": "Energijos generatoriai",
+                "power_zones": "Energijos zonos",
+                "generator_assigned": "Generatorius: {{gen}}",
+                "power_level": "Energijos lygis: {{level}} kW",
+                "time_remaining": "Likęs laikas",
+                "start_button": "Pradėti paskirstymą",
+                "results": {
+                    "won": {
+                        "title": "Paskirstymas užbaigtas",
+                        "message": "Visos zonos maitinamos teisingai!"
+                    },
+                    "failed": {
+                        "title": "Paskirstymas nepavyko",
+                        "message": "{{reason}}"
+                    }
+                },
+                "complete": "Užbaigti",
+                "close": "Uždaryti"
+            },
+            "cables": {
+                "title": "Kabelių patikrinimas",
+                "task_description": "Raskite ir pažymėkite visus kabelių defektus prieš jiems praeinant skenerį",
+                "description": "Raskite ir pažymėkite visus pažeistus skyrius elektros kabeliuose, kai jie praeina pro skenerį.",
+                "instructions": {
+                    "watch": "Stebėkite raudonus defektus, judančius kabeliu",
+                    "click": "Spustelėkite defektus, kai jie praeina pro raudoną skenerį",
+                    "miss": "Praleidus daugiau nei {{max}} defektų, patikrinimas nepavyks"
+                },
+                "defects_found": "Rasta: {{found}}/{{total}}",
+                "defects_missed": "Praleista: {{missed}}/{{max}}",
+                "inspection_progress": "Patikrinimo pažanga",
+                "start_button": "Pradėti patikrinimą",
+                "results": {
+                    "won": {
+                        "title": "Patikrinimas užbaigtas",
+                        "message": "Visi defektai rasti sėkmingai!"
+                    },
+                    "failed": {
+                        "title": "Patikrinimas nepavyko",
+                        "message": "Praleista {{missed}} kritinių defektų"
+                    }
+                },
+                "complete_repair": "Užbaigti remontą",
+                "close": "Uždaryti"
+            }
+        }
+    }
+}

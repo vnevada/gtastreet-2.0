@@ -1324,9 +1324,9 @@ function ShowPlayerLocker(playerId, tag, category, id)
             TriggerServerEvent('FactionLocker:server:GivePlayerHandcuff', playerId, category, input[1])
 
         elseif data.value == 'button_spikelong' then
-            TriggerServerEvent('FactionLocker:server:GivePlayerSpikes', 3, playerId, category)
+            TriggerServerEvent('FactionLocker:server:GivePlayerSpikes', 204, playerId, category)
         elseif data.value == 'button_spikeshort' then
-            TriggerServerEvent('FactionLocker:server:GivePlayerSpikes', 5, playerId, category)
+            TriggerServerEvent('FactionLocker:server:GivePlayerSpikes', 308, playerId, category)
 
         elseif data.value == 'button_armour' then
             SetEntityHealth(PlayerPedId(), GetEntityMaxHealth(PlayerPedId()))

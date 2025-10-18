@@ -1,3 +1,6 @@
+local vCore = exports['vCore']:getCore()
+
+
 function HexToDecimal(hexString)
     local cleanedHexString = hexString:gsub("^steam:", "")
     local decimalNum = tonumber(cleanedHexString, 16)
@@ -116,6 +119,18 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                     model = `mp_f_freemode_01`
                 end
 
+                
+                local remainTime
+
+                if json.encode(GetData[i].ooc_prison) ~= '[]' then
+                    local prison = json.decode(GetData[i].ooc_prison)
+                    if prison.timeleft then
+                        remainTime =  vCore.Util.secondsToHMS(prison.timeleft)
+                    else
+                        remainTime = "Expired"
+                    end
+                end
+
                 TriggerClientEvent('vSelectCharacter:client:debug', v.identifier)
                 CharData[i] = {
                     identifier = v.identifier,
@@ -127,6 +142,7 @@ lib.callback.register('vSelectCharacter:callback:GetDataCharacters', function(so
                     model = model,
                     coords = SpawnCoords[i].coords,
                     cam = SpawnCoords[i].cam,
+                    jailtime = remainTime,
                 }
             end
         end

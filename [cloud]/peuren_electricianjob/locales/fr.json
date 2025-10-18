@@ -1,0 +1,289 @@
+{
+    "electrical_task_interact": "Réparer le problème électrique",
+    "electrical_task_progress": "Regarder le problème signalé....",
+    "electrical_task_busy": "Quelqu'un travaille déjà sur cette tâche !",
+
+    "job_menu_header": "Électricien",
+    "interact_with_job_npc": "Parler avec le gestionnaire de travail",
+    "incorrect_group_pass": "Mot de passe de groupe incorrect",
+    "left_group_job": "Vous avez quitté le groupe avec succès",
+    "entered_group_job": "Vous avez rejoint le groupe avec succès",
+
+    "you_have_job": "Vous ne pouvez pas rejoindre ou commencer un nouveau travail, car vous avez déjà un travail",
+    "max_players_reached_for_this_job": "Vous ne pouvez pas faire ce travail pour le moment, car il y a trop de joueurs qui le font !",
+    "successfully_started_job": "Vous avez commencé un nouveau travail !",
+    "job_successfully_finished": "Le travail a été terminé !",
+    "cant_start_job_no_space": "Il n'y a pas d'espace disponible pour sortir un véhicule de travail !",
+
+    "you_do_not_have_job": "Vous n'avez pas accès à la tablette d'électricien !", 
+    "not_group_owner_tablet": "La tablette n'est accessible qu'au chef de groupe !",
+
+    "reported_big_power_outage": "Il y a une grande panne de courant dans la ville !",
+    "reported_big_power_outage_fixed": "La grande panne de courant a été réparée !",
+    
+    "skills": {
+        "title": "Compétences d'électricien",
+        "subtitle": "Améliorez vos capacités grâce à l'expérience",
+        "level": "Niveau",
+        "loading": "Chargement des données de compétences..."
+    },
+
+    "interaction_return_vehicle": "[E] - Retourner le camion et terminer le travail",
+    "not_job_vehicle": "Ce n'est pas le véhicule de travail fourni !",
+    "job_vehicle_not_finished_loading": "Le véhicule de travail se charge encore. Allez près du véhicule jusqu'à ce que vous obteniez les clés !",
+
+    "vehicle_toolbox_header": "Boîte à outils",
+    "vehicle_toolbox_interact": "Ouvrir la boîte à outils",
+    "vehicle_toolbox_return_interact": "Retourner l'objet de la boîte à outils",
+    "electrical_no_tools_fix": "Vous avez besoin : %s !",
+
+    "task_fix_problems": "Réparer les problèmes électriques",
+    "task_drive_to_location": "Conduire vers l'emplacement",
+    "task_use_tablet_to_start": "Utiliser l'objet tablette/ordinateur fourni ou la commande /tablet",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Travail",
+            "job_skills_title": "Compétences"
+        },
+
+        "home": {
+            "groups_header_title": "Groupes",
+            "group_job_description": "Commencer un nouveau travail et inviter d'autres à travailler ensemble",
+            "groups_description": "Rejoindre des groupes existants et travailler en équipe",
+            "job_header_title": "Électricien",
+            "job_header_descriptions": "À la recherche d'un travail stable et gratifiant ? Rejoignez Los Santos Electrical Services ! En tant qu'électricien, vous jouez un rôle crucial dans la maintenance et la réparation des systèmes électriques dans toute la ville. Profitez de salaires compétitifs, d'excellents avantages et de la satisfaction de garder les lumières allumées chaque jour. Travaillez avec une équipe dédiée, opérez des équipements électriques spécialisés et expérimentez l'infrastructure dynamique de Los Santos d'une perspective unique. Aucune expérience préalable requise ; nous fournissons toute la formation nécessaire.",
+            "start_job": "Commencer un nouveau travail",
+            "join_group": "Rejoindre un groupe",
+            "start_solo_job": "Créer un nouveau groupe",
+            "join_group_title": "Rejoindre un groupe",
+            "features": {
+                "competitive_pay": {
+                    "title": "Salaire compétitif",
+                    "description": "Gagnez de grands salaires avec des bonus de performance"
+                },
+                "flexible_hours": {
+                    "title": "Heures flexibles",
+                    "description": "Travaillez quand cela vous convient le mieux"
+                },
+                "career_growth": {
+                    "title": "Croissance de carrière",
+                    "description": "Avancez à travers les niveaux de compétences et débloquez de nouvelles capacités"
+                },
+                "team_environment": {
+                    "title": "Environnement d'équipe",
+                    "description": "Travaillez seul ou rejoignez d'autres opérateurs"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMATIONS",
+            "group_members_title": "MEMBRES DU GROUPE",
+            "prompt_not": "Non",
+            "prompt_yes": "Oui",
+            "group_owner_tag": "PROPRIÉTAIRE",
+            "group_member_tag": "MEMBRE",
+            "group_id": "ID du groupe : ",
+            "group_password": "Mot de passe : ",
+            "group_kick_player_confirm": "Êtes-vous sûr de vouloir expulser ce membre ?",
+            "group_kick_player_confirm_yes": "Oui",
+            "group_kick_player_confirm_no": "Non",
+            "want_to_start_job": "Voulez-vous commencer ce travail ?",
+            "group_your_profile": "VOTRE PROFIL",
+            "group_start_job": "Commencer le travail",
+            "group_leave_job": "Quitter le travail",
+            "job_controls": "Contrôles du travail",
+            "job_statistics": "Statistiques du travail",
+            "group_end_job": "Terminer le travail",
+            "completed_jobs": "Travaux terminés",
+            "total_earnings": "Gains totaux"
+        },
+        
+        "groups": {
+            "groups_header_title": "Groupes disponibles",
+            "group_title": "Groupe",
+            "group_password": "Mot de passe",
+            "search_groups": "Rechercher des groupes par ID...",
+            "join_group": "Rejoindre le groupe",
+            "active_status": "Actif",
+            "members_count": "Membres",
+            "enter_password": "Entrer le mot de passe du groupe",
+            "cancel": "Annuler",
+            "join": "Rejoindre le groupe",
+            "subtitle": "Trouver et rejoindre des groupes de travail disponibles",
+            "no_groups_title": "Aucun groupe disponible",
+            "no_groups_description": "Il n'y a actuellement aucun groupe disponible pour rejoindre. Essayez de créer un nouveau groupe à la place."
+        },
+
+        "skills": {
+            "title": "Compétences",
+            "subtitle": "Améliorez vos capacités grâce à l'expérience",
+            "level": "Niveau",
+            "to_next_level": "au prochain niveau",
+            "next_level": "Prochain niveau",
+            "tip": "Terminez des travaux électriques pour améliorer vos compétences et débloquer de nouvelles capacités."
+        },
+
+        "tablet": {
+            "active_calls": "Pannes signalées",
+            "no_active_calls": "Aucune panne signalée pour le moment",
+            "no_pending_calls": "Aucune panne en attente nécessitant une attention",
+            "accept_call": "Accepter l'appel",
+            "accept_call_confirm": "Êtes-vous sûr de vouloir accepter cet appel ?",
+            "electrical_grid_malfunction": "Panne du réseau électrique",
+            "yes": "Oui",
+            "no": "Non",
+            "clipboard_success": "Copié dans le presse-papiers",
+            "waypoint_confirm_title": "Définir le point de cheminement",
+            "waypoint_set": "Point de cheminement défini",
+            "waypoint_set_description": "Le point de cheminement a été défini sur votre carte",
+            "current_job": "Travail actuel",
+            "arrived": "Arrivé",
+            "loaded": "Chargé",
+            "finished": "Terminé",
+            "next_step": "Prochaine étape",
+            "cancel_job": "Annuler le travail",
+            "cancel_job_confirm": "Êtes-vous sûr de vouloir annuler ce travail ?",
+            "password_copied": "Mot de passe copié dans le presse-papiers",
+            "player_stats": "Statistiques du joueur",
+            "job_stats": "Statistiques du travail actuel",
+            "level": "Niveau",
+            "completed_jobs": "Travaux terminés",
+            "total_earnings": "Gains totaux",
+            "zone_up_info": "Cette zone est active et fonctionne. Aucune action requise.",
+            "zone_down_info": "Cette zone est hors service. Vous pouvez accepter l'appel pour la réparer.",
+            "zone_taken_info": "Cette zone est actuellement travaillée par un autre groupe.",
+            "not_active_worker": "Vous n'êtes pas un travailleur électricien actif",
+            "tablet_not_accessible": "L'application tablette n'est pas accessible."
+        },
+
+        "rank": {
+            "level": "Niveau",
+            "unlockables": "Travaux débloquables",
+            "required_level": "Niveau requis :"
+        },
+
+        "task": {
+            "header": "Tâche actuelle",
+            "subtitle": "Terminez la tâche pour continuer",
+            "progress": "Progrès"
+        },
+
+        "minigames": {
+            "tools": {
+                "title": "Sélection d'outils",
+                "description": "Sélectionnez l'outil correct pour chaque tâche décrite afin de réparer le système électrique.",
+                "instructions": {
+                    "read": "Lisez attentivement chaque description de tâche",
+                    "select": "Sélectionnez l'outil approprié pour la tâche",
+                    "complete": "Terminez toutes les tâches avant que le temps ne s'écoule"
+                },
+                "task_progress": "Tâches : {{completed}}/{{total}}",
+                "time_remaining": "Temps restant",
+                "start_button": "Commencer la sélection d'outils",
+                "complete_repair": "Terminer la réparation",
+                "close": "Fermer",
+                "results": {
+                    "won": {
+                        "title": "Toutes les tâches terminées !",
+                        "message": "Vous avez terminé avec succès toutes les tâches de réparation."
+                    },
+                    "correct": {
+                        "title": "Outil correct !",
+                        "message": "{{tool}} est l'outil approprié pour ce travail."
+                    },
+                    "time_up": {
+                        "title": "Temps écoulé !",
+                        "message": "Vous avez manqué de temps pour sélectionner un outil."
+                    },
+                    "incorrect": {
+                        "title": "Mauvais outil !",
+                        "message": "L'outil correct était : {{tool}}"
+                    }
+                }
+            },
+            "fuzepattern": {
+                "title": "Défi du motif de fusible",
+                "subtitle": "Souviens-toi et répète la séquence",
+                "description": "Observe la séquence d'activation des fusibles et répète-la correctement pour terminer le défi.",
+                "instructions": {
+                    "watch": "Observe les fusibles s'allumer en séquence",
+                    "click": "Clique sur les fusibles dans le même ordre",
+                    "complete": "Termine tous les motifs avant que le temps ne s'écoule"
+                },
+                "pattern_progress": "Motif {{current}}/{{total}}",
+                "time_remaining": "Temps restant",
+                "start_button": "Commencer le défi",
+                "results": {
+                    "correct": {
+                        "next_level": "Correct ! Affichage du prochain motif...",
+                        "next_pattern": "Motif {{pattern}} terminé ! Démarrage d'un nouveau motif..."
+                    },
+                    "incorrect": "Séquence incorrecte ! Essaie encore.",
+                    "won": "Félicitations, vous avez terminé tous les motifs !"
+                },
+                "close": "Fermer"
+            },
+            "distributor": {
+                "title": "Distribution d'énergie",
+                "task_description": "Allume d'abord tous les générateurs, puis sélectionne les niveaux d'énergie pour chaque zone sans dépasser la capacité du générateur. Les générateurs dépassant la capacité tomberont en panne.",
+                "description": "Configure la distribution d'énergie pour toutes les zones en activant d'abord tous les générateurs, puis en sélectionnant des niveaux d'énergie appropriés pour chaque zone.",
+                "instructions": {
+                    "activate": "Active tous les générateurs pour débloquer la sélection d'énergie des zones",
+                    "capacity": "Chaque générateur a une capacité d'énergie maximale en kW",
+                    "select": "Sélectionne les niveaux d'énergie pour les zones sans dépasser les limites du générateur",
+                    "keep": "Garde tous les générateurs en dessous de leur capacité max",
+                    "complete": "Termine en {{time}} secondes"
+                },
+                "generators_active": "Générateurs actifs : {{active}}/{{total}}",
+                "generators_in_range": "Générateurs : {{in_range}}/{{total}}",
+                "zones_in_range": "Zones : {{in_range}}/{{total}}",
+                "power_generators": "Générateurs d'énergie",
+                "power_zones": "Zones d'énergie",
+                "generator_assigned": "Générateur : {{gen}}",
+                "power_level": "Niveau d'énergie : {{level}} kW",
+                "time_remaining": "Temps restant",
+                "start_button": "Commencer la distribution",
+                "results": {
+                    "won": {
+                        "title": "Distribution terminée",
+                        "message": "Toutes les zones sont alimentées correctement !"
+                    },
+                    "failed": {
+                        "title": "Distribution échouée",
+                        "message": "{{reason}}"
+                    }
+                },
+                "complete": "Terminer",
+                "close": "Fermer"
+            },
+            "cables": {
+                "title": "Inspection des câbles",
+                "task_description": "Trouve et marque tous les défauts de câble avant qu'ils ne passent le scanner",
+                "description": "Trouve et marque toutes les sections endommagées sur le câble électrique alors qu'il passe à travers le scanner.",
+                "instructions": {
+                    "watch": "Surveille les défauts rouges se déplaçant le long du câble",
+                    "click": "Clique sur les défauts lorsqu'ils passent à travers le scanner rouge",
+                    "miss": "Manquer plus de {{max}} défauts échouera l'inspection"
+                },
+                "defects_found": "Trouvés : {{found}}/{{total}}",
+                "defects_missed": "Manqués : {{missed}}/{{max}}",
+                "inspection_progress": "Progrès de l'inspection",
+                "start_button": "Commencer l'inspection",
+                "results": {
+                    "won": {
+                        "title": "Inspection terminée",
+                        "message": "Tous les défauts trouvés avec succès !"
+                    },
+                    "failed": {
+                        "title": "Inspection échouée",
+                        "message": "{{missed}} défauts critiques manqués"
+                    }
+                },
+                "complete_repair": "Terminer la réparation",
+                "close": "Fermer"
+            }
+        }
+    }
+}
