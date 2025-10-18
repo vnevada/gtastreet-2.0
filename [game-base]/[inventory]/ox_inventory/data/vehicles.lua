@@ -238,7 +238,7 @@ return {
     [15] = {31, 100000},     -- Helicopter
     [16] = {51, 150000},     -- Plane
     [17] = {30, 30000},       -- Service
-    [18] = {30, 30000},       -- Emergency
+    [18] = {50, 30000},       -- Emergency
     [19] = {6, 30000},       -- Military
     [20] = {30, 30000},       -- Commercial (trucks)
 		models = {

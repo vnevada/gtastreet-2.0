@@ -16,6 +16,8 @@ local Stash = {
 
 
 
+
+
     -- { hook =   'tdc', stash = 'TDC001',  password =    'Casin0@@',    coords = vector3(964.583, 21.815, 81.804),    weight = 0, slot = 3},
     -- { hook =   'tdc', stash = 'TDC002',  password =  'Casinolock',    coords = vector3(948.553, 23.348, 78.794),    weight = 1000000, slot = 100},
     -- { hook =   'tdc', stash = 'TDC003',  password =     'Barlock',    coords = vector3(964.583, 21.815, 81.804),    weight = 1000000, slot = 100},
@@ -30,6 +32,7 @@ local Stash = {
     { hook =   'Moreo', stash = 'Moreo1',    password =     'Micheal1234',    coords = vector3(-225.52, -333.60, 30.08),   weight = 500000, slot = 30},
     { hook =   'Moreo', stash = 'Moreo2',    password =     'Micheal1234',    coords = vector3(-218.80, -297.23, 30.08),   weight = 500000, slot = 30},
     { hook =   'Tuner', stash = 'Tuner01',    password =     '9111',    coords = vector3(812.30, -1995.10, 29.34),   weight = 1000000, slot = 100},
+    { hook =   '220Blocc', stash = '220B01',    password =     '1812',    coords = vector3(227.83, -1762.92, 28.70),   weight = 500000, slot = 100},
     
 }
 
