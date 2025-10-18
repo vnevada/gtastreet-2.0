@@ -199,7 +199,7 @@ Config.WeaponAddon = {
     ['WEAPON_G2CTX'] = 0.01,
     ['WEAPON_SNUBNOSED'] = 0.01,
     ['WEAPON_GLOCK45'] = 0.01,
-    ['WEAPON_PFS9P80'] = 0.01,,
+    ['WEAPON_PFS9P80'] = 0.01,
 
     ['WEAPON_GLOCK19G1'] = 0.01,
     ['WEAPON_FN509'] = 0.01,
