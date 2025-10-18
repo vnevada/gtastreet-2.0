@@ -11,7 +11,7 @@ local Stash = {
     -- { hook = 'dimsum', stash = 'Dimsum',  password =       'DSOC',    coords = vector3(-672.557, -882.952, 24.644),  weight = 1000000, slot = 100},
     { hook =   'lspd', stash = 'LSPD',    password =     '397989',    coords = vector3(465.82, -984.99, 37.26),   weight = 1000000, slot = 100},
     { hook =   'taco', stash = 'Taco',    password =     'Micheal1234',    coords = vector3(10.06, -1600.94, 29.39),   weight = 500000, slot = 30},
-    { hook =   'ykncasa', stash = 'ykncasa',    password =     '2805',    coords = vector3(-1789.40, 446.17, 132.37),   weight = 1000000, slot = 100},
+    { hook =   'YKN', stash = 'ykncasa',    password =     '2805',    coords = vector3(-1789.40, 446.17, 132.37),   weight = 1000000, slot = 100},
 
 
 
@@ -29,6 +29,7 @@ local Stash = {
     { hook =   'diftwood', stash = 'diftwood2',  password =   '3721',    coords =  vector3(-520.36, -617.62, 41.37),    weight = 1000000, slot = 100},
     { hook =   'Moreo', stash = 'Moreo1',    password =     'Micheal1234',    coords = vector3(-225.52, -333.60, 30.08),   weight = 500000, slot = 30},
     { hook =   'Moreo', stash = 'Moreo2',    password =     'Micheal1234',    coords = vector3(-218.80, -297.23, 30.08),   weight = 500000, slot = 30},
+    { hook =   'Tuner', stash = 'Tuner01',    password =     '9111',    coords = vector3(812.30, -1995.10, 29.34),   weight = 1000000, slot = 100},
     
 }
 
