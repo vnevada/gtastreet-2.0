@@ -12,8 +12,8 @@ anims[`GROUP_RIFLE`] = { 'wlz_weaponanimation2@animation', 'wlz_clip', 400, 'wlz
 anims[`GROUP_SMG`] = anims[`GROUP_RIFLE`] 
 anims[`GROUP_SHOTGUN`] = anims[`GROUP_RIFLE`]
 
-local policeRifleAnim = { 'reaction@intimidation@1h', 'intro', 800, 'reaction@intimidation@1h', 'outro', 850 }
-local policeHolsterAnim = { 'reaction@intimidation@cop@unarmed', 'intro', 200, 'reaction@intimidation@cop@unarmed', 'outro', 200 }
+local policeRifleAnim = { 'move_action@p_m_zero@holster', '2h_holster_2h', 649, 'move_action@p_m_zero@holster', 'unarmed_holster_2h', 649 }
+local policeHolsterAnim = { 'reaction@intimidation@cop@unarmed', 'intro', 174, 'reaction@intimidation@cop@unarmed', 'outro', 174 }
 
 local function vehicleIsCycle(vehicle)
     local class = GetVehicleClass(vehicle)
@@ -33,7 +33,7 @@ function Weapon.Equip(item, data, noWeaponAnim)
         local isPolice = LocalPlayer.state.factionCategory == 'police' -- client.hasGroup(shared.police)
         local anim = data.anim or anims[GetWeapontypeGroup(data.hash)]
 
-        if GetWeapontypeGroup(data.hash) == `GROUP_RIFLE` or GetWeapontypeGroup(data.hash) == `GROUP_SMG` then
+        if GetWeapontypeGroup(data.hash) == `GROUP_RIFLE` or GetWeapontypeGroup(data.hash) == `GROUP_SMG` or GetWeapontypeGroup(data.hash) == `GROUP_HEAVY` then
             if isPolice then
                 anim = policeRifleAnim 
             end
