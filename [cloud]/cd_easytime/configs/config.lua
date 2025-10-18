@@ -71,7 +71,7 @@ Config.Permissions = { --Define which players can access the cd_easytime feature
 
 
 Config.Debug = false -- Set to true to enable debug prints for troubleshooting.
-Config.APIKey = 'CHANGE_ME' --You need this when using real time or weather. Get your free API key from https://openweathermap.org/api.
+Config.APIKey = '5bde33239f4c48712e4994e682b5b6fe' --You need this when using real time or weather. Get your free API key from https://openweathermap.org/api.
 
 
 --███╗   ███╗ █████╗ ██╗███╗   ██╗
@@ -109,7 +109,7 @@ Config.Weather = {
     },
 
     RealWeather = { --If you chose 'real', you have the following configurable options:
-        city = 'London', --The city from which you want to fetch the weather, e.g., London, Miami, Dubai, or Paris.
+        city = 'Ho Chi Minh', --The city from which you want to fetch the weather, e.g., London, Miami, Dubai, or Paris.
         weather_check = 30, --How often (in minutes) to check for weather changes.
         weather_types = { ['CLEAR'] = {802}, ['CLOUDS'] = {803}, ['EXTRASUNNY'] = {800,801}, ['OVERCAST'] = {804}, ['CLEARING'] = {300,301,310,311,313,321}, ['RAIN'] = {501,502,503,504,511,522,531}, ['NEUTRAL'] = {302,312,314,500,520,521}, ['THUNDER'] = {200,201,202,210,211,212,221,230,231,232}, ['SMOG'] = {701,711,721,731,771}, ['FOGGY'] = {741,751,761,762,781}, ['SNOWLIGHT'] = {611,615,616}, ['SNOW'] = {600,620}, ['BLIZZARD'] = {612,613,620,621,622}, ['XMAS'] = {601,602} } --Weather types and their codes (do not change this).
     }
@@ -123,8 +123,8 @@ Config.Time = {
     },
 
     RealTime = { --If you chose 'real', you have the following configurable options:
-        city = 'London', --The city from which you want to fetch the time, e.g., London, Miami, Dubai, or Paris.
-        manual_UTC_offset = 0, --Manually set the time zone offset (in hours) if automatic detection is inaccurate. For example, use 3 for UTC+3 or -2 for UTC-2. Set to nil to disable this feature.
+        city = 'Los Angeles', --The city from which you want to fetch the time, e.g., London, Miami, Dubai, or Paris.
+        manual_UTC_offset = -8, --Manually set the time zone offset (in hours) if automatic detection is inaccurate. For example, use 3 for UTC+3 or -2 for UTC-2. Set to nil to disable this feature.
         transition_speed = 10 --The speed at which time transitions occur to ensure smooth minute-to-minute changes (in seconds).
     }
 }
