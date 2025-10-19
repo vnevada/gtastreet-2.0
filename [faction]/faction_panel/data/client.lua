@@ -1103,6 +1103,8 @@ function ShowPlayerGarage(playerId, tag, id)
             local fuel = vCore.Vehicle.GetFuel(vehicleId)
             -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(vehicleId)
 
+            if not fuel then fuel = Entity(vehicleId).state.fuel end
+
             ESX.TriggerServerCallback('FactionVehicle:server:Despawn', function(callback)
                 if callback then
                     menu.close()

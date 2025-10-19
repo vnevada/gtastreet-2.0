@@ -2,6 +2,7 @@
   "notifications": {
     "taxi_called": "Đã gọi taxi! Xe đang trên đường.",
     "taxi_arrived": "Taxi của bạn đã đến!",
+    "taxi_left_due_to_inactivity": "Taxi đã rời đi vì bạn không lên xe trong thời gian quy định!",
     "trip_complete": "Chuyến đi hoàn tất! Tổng chi phí: $%s",
     "stuck_message": "Taxi có vẻ bị kẹt, đang tìm đường lại...",
     "unreachable_location": "Cảnh báo: Điểm đến có thể không thể tiếp cận trực tiếp bằng đường.",
@@ -22,7 +23,10 @@
     "payment_successful": "Thanh toán thành công!",
     "partial_fare_paid": "Đã thanh toán một phần phí do rời xe sớm: $%s",
     "payment_failed": "Thanh toán thất bại! Bạn đã được đưa trở lại điểm đón.",
-    "teleported_back": "Không đủ tiền! Bạn đã được đưa trở lại điểm đón."
+    "teleported_back": "Không đủ tiền! Bạn đã được đưa trở lại điểm đón.",
+    "taxi_taking_too_long": "Taxi mất quá nhiều thời gian, đang được dịch chuyển lại gần bạn!",
+    "taxi_relocated": "Taxi đã được dịch chuyển lại gần bạn.",
+    "stuck_recovery": "Taxi đang cố gắng thoát khỏi tình huống kẹt..."
   },
   "dialogs": {
     "confirm_destination_header": "Xác nhận điểm đến",

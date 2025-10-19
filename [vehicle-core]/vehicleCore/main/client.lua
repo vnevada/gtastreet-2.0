@@ -773,6 +773,10 @@ function RemoveVehicle(vehiclePlate, vehicleName, garage)
 
 		local fuel = vCore.Vehicle.GetFuel(vehicleId)
 
+		if not fuel then
+			fuel = Entity(vehicleId).state.fuel
+		end
+		
 		ESX.TriggerServerCallback('vehiclePersonal:server:UpdateStatusDespawn', function(callback)
 			if callback then
 				TriggerServerEvent('vehiclePersonal:server:DeleteEntityVehicle', vehiclePlate)

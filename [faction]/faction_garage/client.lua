@@ -139,8 +139,12 @@ RegisterNUICallback('Clicked', function(data, cb)
 
                     ESX.Game.SpawnVehicle(vehicle.name, coords, heading, function(vehResults)
                         vehicleHealth = json.decode(vehicle.health)
-                        if vehicleHealth.tank < 0 then vehicleHealth.tank = 1000.0 end
+                        
+                        if not vehicleHealth.tank or vehicleHealth.tank < 0 then vehicleHealth.tank = 1000.0 end
+
+                        -- if vehicleHealth.tank < 0 then vehicleHealth.tank = 1000.0 end
                         if vehicleHealth.engine < 0 then vehicleHealth.engine = -4000.0 end
+                        
                         if vehicleHealth.body < 500.0 then
                             SetVehicleDamage(vehResults, -5000.0, 5000.0, 5000.0, 5000.0, 100.0, true)
                             SetVehicleDamage(vehResults, 5000.0, -5000.0, -5000.0, 5000.0, 100.0, true)
@@ -378,7 +382,10 @@ RegisterNUICallback('Clicked', function(data, cb)
 
 
             local fuel = vCore.Vehicle.GetFuel(vehicleId)
-            -- local fuel = Entity(vehicleId).state.fuel
+
+            if fuel == nil or fuel == false then
+                fuel = 100
+            end
 
             Entity(vehicleId).state:set('FactionVehicle', nil, true)
             

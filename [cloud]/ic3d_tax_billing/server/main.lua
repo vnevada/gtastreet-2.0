@@ -169,8 +169,8 @@ ESX.RegisterServerCallback('esx_billing:pay_TaxBill', function(source, cb, billI
     -- CASE 1: special account society_tax_system
     if result.target == "society_tax_system" then
         MySQL.update.await(
-            'UPDATE addon_account_data SET money = money + ? WHERE account_name = ?',
-            { amount, "society_tax_system" }
+            'UPDATE addon_account_data SET money = money + ? WHERE account_name = ? AND owner = ?',
+            { amount, "society_tax_system", 'server' }
         )
     else
         -- CASE 2: normal society account

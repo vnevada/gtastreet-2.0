@@ -67,14 +67,14 @@ function saveVehicle(playerId, model, plates, preowned, dealer, mods, netId)
             if identifier then
                 PortTovCore_Vehicle(playerId, model, plates, preowned, dealer, mods, netId)
                 
-                MySQL.insert('INSERT INTO '..Database.VehiclesTable..' (owner, '..Database.PlatesColumn..', mods, stored, type, model) VALUES (?, ?, ?, ?, ?, ?)', {
-                    identifier,
-                    plates,
-                    mods and json.encode(mods) or {},
-                    0,
-                    'personal',
-                    model
-                })
+                -- MySQL.insert('INSERT INTO '..Database.VehiclesTable..' (owner, '..Database.PlatesColumn..', mods, status, type, model) VALUES (?, ?, ?, ?, ?, ?)', {
+                --     identifier,
+                --     plates,
+                --     mods and json.encode(mods) or {},
+                --     0,
+                --     'personal',
+                --     model
+                -- })
                 TriggerClientEvent("av_dealership:notification",tonumber(playerId), Lang['title'], Lang['vehicle_purchased'], "success")
             end
         else

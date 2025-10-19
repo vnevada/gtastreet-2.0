@@ -696,6 +696,7 @@ RegisterNetEvent('esx:playerDropped', function(playerId, reason)
                     }
 
                     local fuel = vCore.Vehicle.GetFuel(vehicle[v])
+                    if not fuel then fuel = Entity(vehicleId).state.fuel end
 
                     MySQL.Async.fetchAll('UPDATE vehicle_core SET coords = @coords,\n\
                                           \
