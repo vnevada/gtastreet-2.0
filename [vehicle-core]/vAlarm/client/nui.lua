@@ -1,5 +1,21 @@
 local Client = {}
 local vlib = exports.core_function    
+
+local vCore
+
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(1000)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(1000)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 local MechanicItem = {
     ['item-toolkit'] = {
         item        = 'toolkit',
@@ -151,6 +167,8 @@ function Client.OpenAlarmMenu(vehicleId)
         }
     end
 
+    local fuel = vCore.Vehicle.GetFuel(vehicleId)
+
     SendNUIMessage({
         display     = true,
         type        = 'information',
@@ -164,7 +182,7 @@ function Client.OpenAlarmMenu(vehicleId)
             body   = ('%.0f'):format(VehicleData.BodyHealth/10),
             tank   = ('%.0f'):format(VehicleData.TankHealth/10),
         },
-        vehicleFuel     = ('%.0f'):format(Entity(vehicleId).state.fuel or 0.0),
+        vehicleFuel     = ('%.0f'):format(fuel),
         vehicleAlarm    = Entity(vehicleId).state.Alarm or 'Không có',
 
     })

@@ -1,3 +1,19 @@
+
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(1000)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(1000)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 function StringTrim(value)
     return (string.gsub(value, "^%s*(.-)%s*$", "%1"))
 end
@@ -679,12 +695,15 @@ RegisterNetEvent('esx:playerDropped', function(playerId, reason)
                         { ['name'] = 'trunk',   ['id'] = 5, ['status'] = 0 },
                     }
 
+                    local fuel = vCore.Vehicle.GetFuel(vehicle[v])
+                    if not fuel then fuel = Entity(vehicleId).state.fuel end
+
                     MySQL.Async.fetchAll('UPDATE vehicle_core SET coords = @coords,\n\
                                           \
                                           fuel = @fuel, tires = @tires, health = @health, windows = @windows, body = @body\n\
                                           \
                                           WHERE plate = @plate', {
-                        ['@fuel'] = Entity(vehicle[v]).state.fuel or 70,
+                        ['@fuel'] = fuel or 70,
                         ['@tires'] = json.encode(vehicleTire),
                         ['@health'] = json.encode(vehicleHealth),
                         ['@windows'] = json.encode(vehicleWindows),

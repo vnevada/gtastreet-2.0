@@ -4,6 +4,13 @@ ESX = exports["es_extended"]:getSharedObject()
 local v = exports.core_function
 local playerId = GetPlayerServerId(PlayerId())
 
+
+local data = exports['cd_easytime']:GetAllData()
+
+print(data.hours) -- 08 [number]
+print(data.mins) -- 00 [number]
+
+
 -- TriggerEvent('chat:addSuggestions', {
 --     {
 --         name='/trogiup',
@@ -50,11 +57,19 @@ RegisterCommand('my', function(source, args)
 	elseif args[1] == 'time' then
 		local RealTime = lib.callback.await('CharacterStats:callback:GetServerTime')
         local year, month, day, hour, minutes, seconds = GetLocalTime()
-		local ServerHours = lib.callback.await('AdvancedWeather:server:GetServerTime')
+		-- local ServerHours = lib.callback.await('AdvancedWeather:server:GetServerTime')
+
+		local ServerHours = data.hours
 
 		if string.len(seconds) == 1 then seconds = '0' .. seconds end
 		if string.len(minutes) == 1 then minutes = '0' .. minutes end
-		if string.len(ServerHours) == 1 then ServerHours = '0' .. ServerHours end
+		
+		if ServerHours == nil then
+			ServerHours = "00"
+		elseif string.len(ServerHours) == 1 then
+			ServerHours = '0' .. ServerHours
+		end
+
 
 		local pHours = LocalPlayer.state.PlayHours
 		v:SendClientMessage(playerId, 255, 255, 255, ('~y~[Character Online]~s~ %s giờ %s phút %s giây.'):format(pHours.Hours, pHours.Minutes, pHours.Seconds))

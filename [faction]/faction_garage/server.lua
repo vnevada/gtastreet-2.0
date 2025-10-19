@@ -63,7 +63,7 @@ ESX.RegisterServerCallback('VehicleFaction:server:GetFactionVehicle', function(s
 end)
 
 
-ESX.RegisterServerCallback('VehicleFaction:server:Despawn', function(source, callback, plate, coords, colour, tires, body, windows, health, fuel)
+ESX.RegisterServerCallback('VehicleFaction:server:Despawn', function(source, callback, plate, coords, colour, colour2, tires, body, windows, health, fuel)
     MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = @plate', {
         ['@plate'] = plate,
     }, function(results)
@@ -105,13 +105,14 @@ ESX.RegisterServerCallback('VehicleFaction:server:Despawn', function(source, cal
         end
         
         MySQL.Async.fetchAll('UPDATE vehicle_core SET status = 0, fuel = @fuel, tires = @tires, body = @body, windows = @windows, \n\
-                                                          coords = @coords, colour = @colour, health = @health WHERE plate = @plate', {
-            ['@fuel'] = tonumber(fuel),
+                                                          coords = @coords, colour = @colour, colour2 = @colour2, health = @health WHERE plate = @plate', {
+            ['@fuel'] = tonumber(fuel) or 100,
             ['@tires'] = json.encode(dataTires),
             ['@body'] = json.encode(dataBody),
             ['@windows'] = json.encode(dataWindows),
             ['@coords'] = json.encode(coords),
             ['@colour'] = json.encode(colour),
+            ['@colour2'] = json.encode(colour2),
             ['@health'] = json.encode(health),
             -- ['@glovebox'] = json.encode(items),
             ['@plate'] = plate,

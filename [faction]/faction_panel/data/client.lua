@@ -1,6 +1,20 @@
 local FactionEdit = {}
 local v = exports.core_function
 
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(1000)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(1000)
+    until vCore ~= nil
+
+    print('[Faction Panel] vCore loaded successfully!')
+end)
+
 local businessType = {
     {type = 'mart', name = 'Mart'},
     {type = 'clothing', name = 'Clothing'},
@@ -1085,7 +1099,12 @@ function ShowPlayerGarage(playerId, tag, id)
                 { ['name'] = 'window_sc',  ['id'] = 6, ['status'] = window_sc  },
                 { ['name'] = 'window_scr', ['id'] = 7, ['status'] = window_scr },
             }
-            local fuel = Entity(vehicleId).state.fuel
+            -- local fuel = Entity(vehicleId).state.fuel
+            local fuel = vCore.Vehicle.GetFuel(vehicleId)
+            -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(vehicleId)
+
+            if not fuel then fuel = Entity(vehicleId).state.fuel end
+
             ESX.TriggerServerCallback('FactionVehicle:server:Despawn', function(callback)
                 if callback then
                     menu.close()

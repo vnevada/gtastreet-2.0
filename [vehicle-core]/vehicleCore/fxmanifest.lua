@@ -36,3 +36,5 @@ files {
 	'NUI/JS/**.js',
 	'NUI/imgs/**.png'
 }
+
+dependency 'vCore'

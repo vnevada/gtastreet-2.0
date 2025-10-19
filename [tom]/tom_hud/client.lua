@@ -1,6 +1,20 @@
 -- ✅ Tối ưu và sửa lỗi bởi ChatGPT
 -- Test
 ESX = exports["es_extended"]:getSharedObject()
+local vCore
+
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(1000)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(1000)
+    until vCore ~= nil
+
+    print('[Tom Hud] vCore loaded successfully!')
+end)
 
 local isHudVisible = true
 local lastSpeed = -1
@@ -273,7 +287,9 @@ CreateThread(function()
             -- Chỉ thực hiện khi vừa vào xe hoặc đổi xe
             if veh ~= lastVeh then
                 lastVeh = veh
-                local fuel = Entity(veh).state.fuel or 0.0
+                -- local fuel = Entity(veh).state.fuel or 0.0
+                -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(veh) or 0.0
+                local fuel = vCore.Vehicle.GetFuel(veh)
 
                 if GetPedInVehicleSeat(veh, -1) == ped and not IsElectricVehicle(veh) then
                     if fuel <= 0.1 then
@@ -300,7 +316,10 @@ CreateThread(function()
             if speed ~= lastSpeed then
                 lastSpeed = speed
                 local percentSpeed = math.min(math.floor(speed), 100)
-                local fuel = Entity(veh).state.fuel or 0.0
+                -- local fuel = Entity(veh).state.fuel or 0.0
+                -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(veh) or 0.0
+                local fuel = vCore.Vehicle.GetFuel(veh)
+
                 local showFuel = not IsElectricVehicle(veh)
                 local fuelValue = showFuel and fuel or -1
                 SendNUIMessage({
