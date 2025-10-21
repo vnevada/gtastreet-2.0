@@ -5,13 +5,17 @@ Config.TriggerSecurity = 'fiveguard'
 Config.Mechanic = {
     ['benny'] = {
         Name = 'Benny\'s Garage',
-        GarageCoords = vec4(-160.918, -1293.565, 31.292, 180.15),
-        SpawnCoords = vec4(-164.079, -1295.124, 31.171, 139.153),
+        GarageCoords = vec4(-187.92, -1335.21, 31.31, 93.90),
+        SpawnCoords = vec4(-182.50, -1334.00, 31.30, 359.86),
     },
     ['tuner'] = {
         Name = 'Tuner\'s Garage',
         GarageCoords = vec4(864.74, -2022.31, 30.28, 261.87),
         SpawnCoords = vec4(859.92, -2016.20, 30.13, 350.63),
     },
-    
+    ['Hayes'] = {
+        Name = 'Hayes Auto Garage',
+        GarageCoords = vec4(1131.60, -792.03, 57.60, 267.70),
+        SpawnCoords = vec4(1121.25, -791.36, 57.74, 352.82),
+    },
 }
