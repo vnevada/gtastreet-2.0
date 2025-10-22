@@ -26,7 +26,13 @@ function PermissionsCheck(source)
 
         if Config.Framework == 'esx' then 
             local xPlayer = ESX.GetPlayerFromId(source)
+            if not xPlayer then
+                print("Error: xPlayer is nil for source "..tostring(source))
+                return
+            end
+
             local perms = xPlayer.getGroup()
+
             for c, d in ipairs(Config.Permissions.Framework[Config.Framework]) do
                 if perms == d then
                     return true

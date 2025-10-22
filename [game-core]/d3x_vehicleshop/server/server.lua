@@ -153,10 +153,11 @@ ESX.RegisterServerCallback("d3x_vehicleshop:buyVehicle", function(src, cb, vehic
 		}
 
 		MySQL.insert.await(
-			"INSERT INTO vehicle_core (identifier, name, type, plate, status, colour, coords, health) VALUES\n\
-			(@identifier, @name, @type, @plate, 0, @colour, @coords, @health)",
+			"INSERT INTO vehicle_core (identifier, owner, name, type, plate, status, colour, coords, health) VALUES\n\
+			(@identifier, @owner, @name, @type, @plate, 0, @colour, @coords, @health)",
 			{
 				["@identifier"] = GetSQLId(xPlayer),
+				["@owner"] = xPlayer.identifier,
 				["@name"] = vehicleModel,
 				["@type"] = "personal",
 				["@plate"] = randomString,

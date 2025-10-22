@@ -23,7 +23,7 @@ end
 Core = {}
 Core.Framework = LoadModule("framework", Config.Framework)
 Core.Inventory = LoadModule("inventory", Config.Inventory)
-Core.VehicleKeys = LoadModule("vehiclekeys", Config.VehicleKeys)
+-- Core.VehicleKeys = LoadModule("vehiclekeys", Config.VehicleKeys)
 Core.ProgressBar = LoadModule("progressbar", Config.ProgessBar)
 Core.Notify = LoadModule("notifications", Config.Notifications)
 Core.Weather = LoadModule("weathersync", Config.WeatherSync)

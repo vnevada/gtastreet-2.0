@@ -155,9 +155,10 @@ function PortTovCore_Vehicle(playerId, model, plates, preowned, dealer, mods, ne
 
     -- TriggerEvent('VehicleControl:server:SetPlayerKeys', playerId, plates)
 
-    MySQL.update('INSERT INTO vehicle_core (identifier, name, type, plate, status, colour, colour2, coords, health, mods) VALUES\n\
+    MySQL.update('INSERT INTO vehicle_core (identifier, owner, name, type, plate, status, colour, colour2, coords, health, mods) VALUES\n\
         (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', {
         sqlid,
+        xPlayer.identifier
         model,
         'personal',
         plates,
@@ -169,6 +170,40 @@ function PortTovCore_Vehicle(playerId, model, plates, preowned, dealer, mods, ne
         mods and json.encode(mods) or {},
     }, function()
     end)
+
+    local rentResult = MySQL.Sync.fetchAll("SELECT * FROM `av_rentals` WHERE identifier = '"..xPlayer.identifier.."' AND plates = '"..plates.."' LIMIT 1")
+
+    local rentalData = {}
+
+    if rentResult[1] then
+        local days = tonumber(rentResult[1].days) or 3
+
+        -- Get current date table
+        local current = os.date("*t")
+
+        -- Add rental days properly (handles month/year change safely)
+        local expireDate = os.date("*t", os.time(current) + (days * 24 * 60 * 60))
+        local expireTimestamp = os.time(expireDate)
+
+        rentalData = {
+            timestamp = expireTimestamp,                                 
+            renew = 999999,
+            status = 1,
+            time = os.date("%H:%M:%S %d/%m/%Y", expireTimestamp)         
+        }
+
+        MySQL.update('UPDATE vehicle_core SET type = ?, rental = ? WHERE plate = ?', {
+            'rental',
+            json.encode(rentalData),
+            rentResult[1].plates
+        }, function() end)
+    end
+
+    local xPlayer = ESX.GetPlayerFromIdentifier(playerId)
+    if xPlayer then
+        TriggerEvent('VehiclePersonal:server:UpdateDataToPlayer', xPlayer.source)
+    end
+
 end
 
 ESX.RegisterServerCallback("av_dealership:changeVehicleOwner", function(src, cb, owner, newOwner, plates, data)
