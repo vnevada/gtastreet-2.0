@@ -1,29 +1,29 @@
 Config.Minigames = {--Basic minigame configuration data, like questions or other parameters
     ['tools'] = {
         tools = {--Tools with their answer id names and labels
-            { id = 'pliers',        name = 'Pliers',              icon = 'pi pi-wrench' },
-            { id = 'screwdriver',   name = 'Screwdriver',         icon = 'pi pi-cog' },
-            { id = 'tape',          name = 'Insulation Tape',     icon = 'pi pi-circle' },
-            { id = 'cutter',        name = 'Wire Cutter',         icon = 'pi pi-key' },
-            { id = 'tester',        name = 'Voltage Tester',      icon = 'pi pi-bolt' },
-            { id = 'wrench',        name = 'Wrench',              icon = 'pi pi-cog' },
+            { id = 'pliers',        name = 'Kìm điện',              icon = 'pi pi-wrench' },
+            { id = 'screwdriver',   name = 'Tua vít',         icon = 'pi pi-cog' },
+            { id = 'tape',          name = 'Băng keo cách điện',     icon = 'pi pi-circle' },
+            { id = 'cutter',        name = 'Kéo cắt dây điện',         icon = 'pi pi-key' },
+            { id = 'tester',        name = 'Bút thử điện',      icon = 'pi pi-bolt' },
+            { id = 'wrench',        name = 'Cờ lê',              icon = 'pi pi-cog' },
         },
         tasks = {--Repair situations and the correct required tool to do it
-            { description = 'Connect two wires', id = 'pliers' },
-            { description = 'Tighten the screw in the panel', id = 'screwdriver' },
-            { description = 'Insulate the damaged wire', id = 'tape' },
-            { description = 'Cut the overextended wire', id = 'cutter' },
-            { description = 'Check socket voltage', id = 'tester' },
-            { description = 'Tighten generator bolt', id = 'wrench' },
-            { description = 'Loosen the panel cover', id = 'screwdriver' },
-            { description = 'Crimp the wire terminal', id = 'pliers' },
+            { description = 'Nối hai sợi dây điện lại với nhau', id = 'pliers' },
+            { description = 'Siết chặt con ốc trong bảng điều khiển', id = 'screwdriver' },
+            { description = 'Bọc cách điện cho đoạn dây bị hở', id = 'tape' },
+            { description = 'Cắt bớt đoạn dây điện bị dư', id = 'cutter' },
+            { description = 'Kiểm tra điện áp ổ cắm', id = 'tester' },
+            { description = 'Siết chặt bu-lông của máy phát điện', id = 'wrench' },
+            { description = 'Tháo nắp bảng điện', id = 'screwdriver' },
+            { description = 'Ép chặt đầu cốt dây điện', id = 'pliers' },
         }
     },
     ['distributor'] = {
         generators = {
-            { id = 'g1', name = 'Generator 1', output = { min = 50, max = 100 } },
-            { id = 'g', name = 'Generator 2', output = { min = 100, max = 220 } },
-            { id = 'g3', name = 'Generator 3', output = { min = 40, max = 90 } },
+            { id = 'g1', name = 'Máy phát 1', output = { min = 50, max = 100 } },
+            { id = 'g', name = 'Máy phát 2', output = { min = 100, max = 220 } },
+            { id = 'g3', name = 'Máy phát 3', output = { min = 40, max = 90 } },
         },
         consumers = {
             { id = 'c1', name = 'Zone A', demand = { min = 50, max = 90 },  isPowered = false, outageDuration = 0, connectedGenerators = {} },

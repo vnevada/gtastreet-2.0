@@ -1,0 +1,289 @@
+{
+    "electrical_task_interact": "Sửa chữa sự cố điện",
+    "electrical_task_progress": "Đang kiểm tra vấn đề được báo cáo...",
+    "electrical_task_busy": "Đã có người đang thực hiện nhiệm vụ này!",
+
+    "job_menu_header": "Thợ điện",
+    "interact_with_job_npc": "Nói chuyện với quản lý công việc",
+    "incorrect_group_pass": "Mật khẩu nhóm không chính xác",
+    "left_group_job": "Bạn đã rời nhóm thành công",
+    "entered_group_job": "Bạn đã tham gia nhóm thành công",
+
+    "you_have_job": "Bạn không thể nhận hoặc bắt đầu công việc mới vì bạn đang có việc làm hiện tại",
+    "max_players_reached_for_this_job": "Không thể làm việc này ngay bây giờ vì đã đủ người tham gia!",
+    "successfully_started_job": "Bạn đã bắt đầu một công việc mới!",
+    "job_successfully_finished": "Công việc đã hoàn thành!",
+    "cant_start_job_no_space": "Không có chỗ trống để lấy xe làm việc!",
+
+    "you_do_not_have_job": "Bạn không có quyền truy cập vào máy tính bảng của thợ điện!",
+    "not_group_owner_tablet": "Chỉ trưởng nhóm mới có thể sử dụng máy tính bảng!",
+
+    "reported_big_power_outage": "Có sự cố mất điện lớn trong thành phố!",
+    "reported_big_power_outage_fixed": "Sự cố mất điện lớn đã được khắc phục!",
+
+    "skills": {
+        "title": "Kỹ năng thợ điện",
+        "subtitle": "Nâng cao khả năng của bạn thông qua kinh nghiệm",
+        "level": "Cấp độ",
+        "loading": "Đang tải dữ liệu kỹ năng..."
+    },
+
+    "interaction_return_vehicle": "[E] - Trả xe tải và kết thúc công việc",
+    "not_job_vehicle": "Đây không phải là xe được cấp cho công việc!",
+    "job_vehicle_not_finished_loading": "Xe làm việc vẫn đang được tải. Hãy lại gần xe cho đến khi bạn nhận được chìa khóa!",
+
+    "vehicle_toolbox_header": "Hộp dụng cụ",
+    "vehicle_toolbox_interact": "Mở hộp dụng cụ",
+    "vehicle_toolbox_return_interact": "Trả lại dụng cụ",
+    "electrical_no_tools_fix": "Bạn cần có: %s!",
+
+    "task_fix_problems": "Sửa chữa các sự cố điện",
+    "task_drive_to_location": "Lái xe đến vị trí chỉ định",
+    "task_use_tablet_to_start": "Sử dụng máy tính bảng/laptop hoặc lệnh /tablet để bắt đầu",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Công việc",
+            "job_skills_title": "Kỹ năng"
+        },
+
+        "home": {
+            "groups_header_title": "Nhóm",
+            "group_job_description": "Bắt đầu công việc mới và mời người khác cùng làm",
+            "groups_description": "Tham gia nhóm có sẵn và làm việc cùng nhau",
+            "job_header_title": "Thợ điện",
+            "job_header_descriptions": "Bạn đang tìm một công việc ổn định và hấp dẫn? Hãy gia nhập Dịch vụ Điện lực Los Santos! Là một thợ điện, bạn sẽ đóng vai trò quan trọng trong việc bảo trì và sửa chữa hệ thống điện trên toàn thành phố. Hưởng mức lương cạnh tranh, chế độ đãi ngộ hấp dẫn và niềm vui khi 'giữ ánh sáng luôn bật' mỗi ngày. Làm việc cùng đội ngũ chuyên nghiệp, vận hành các thiết bị chuyên dụng và khám phá cơ sở hạ tầng năng động của Los Santos từ một góc nhìn đặc biệt. Không yêu cầu kinh nghiệm – chúng tôi sẽ đào tạo toàn bộ.",
+            "start_job": "Bắt đầu công việc mới",
+            "join_group": "Tham gia nhóm",
+            "start_solo_job": "Tạo nhóm mới",
+            "join_group_title": "Tham gia nhóm",
+            "features": {
+                "competitive_pay": {
+                    "title": "Lương hấp dẫn",
+                    "description": "Kiếm thu nhập tốt cùng thưởng theo hiệu suất"
+                },
+                "flexible_hours": {
+                    "title": "Giờ làm linh hoạt",
+                    "description": "Làm việc vào thời gian phù hợp nhất với bạn"
+                },
+                "career_growth": {
+                    "title": "Thăng tiến nghề nghiệp",
+                    "description": "Tăng cấp kỹ năng và mở khóa khả năng mới"
+                },
+                "team_environment": {
+                    "title": "Môi trường đồng đội",
+                    "description": "Làm việc một mình hoặc phối hợp cùng người khác"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "THÔNG TIN",
+            "group_members_title": "THÀNH VIÊN NHÓM",
+            "prompt_not": "Không",
+            "prompt_yes": "Có",
+            "group_owner_tag": "TRƯỞNG NHÓM",
+            "group_member_tag": "THÀNH VIÊN",
+            "group_id": "ID nhóm: ",
+            "group_password": "Mật khẩu: ",
+            "group_kick_player_confirm": "Bạn có chắc muốn đuổi thành viên này không?",
+            "group_kick_player_confirm_yes": "Có",
+            "group_kick_player_confirm_no": "Không",
+            "want_to_start_job": "Bạn có muốn bắt đầu công việc này không?",
+            "group_your_profile": "HỒ SƠ CỦA BẠN",
+            "group_start_job": "Bắt đầu công việc",
+            "group_leave_job": "Rời nhóm",
+            "job_controls": "Điều khiển công việc",
+            "job_statistics": "Thống kê công việc",
+            "group_end_job": "Kết thúc công việc",
+            "completed_jobs": "Công việc đã hoàn thành",
+            "total_earnings": "Tổng thu nhập"
+        },
+        
+        "groups": {
+            "groups_header_title": "Danh sách nhóm có sẵn",
+            "group_title": "Nhóm",
+            "group_password": "Mật khẩu",
+            "search_groups": "Tìm nhóm theo ID...",
+            "join_group": "Tham gia nhóm",
+            "active_status": "Đang hoạt động",
+            "members_count": "Thành viên",
+            "enter_password": "Nhập mật khẩu nhóm",
+            "cancel": "Hủy",
+            "join": "Tham gia",
+            "subtitle": "Tìm và tham gia các nhóm công việc có sẵn",
+            "no_groups_title": "Không có nhóm nào",
+            "no_groups_description": "Hiện không có nhóm nào để tham gia. Hãy thử tạo nhóm mới."
+        },
+
+        "skills": {
+            "title": "Kỹ năng",
+            "subtitle": "Nâng cao khả năng của bạn qua kinh nghiệm",
+            "level": "Cấp độ",
+            "to_next_level": "đến cấp tiếp theo",
+            "next_level": "Cấp kế tiếp",
+            "tip": "Hoàn thành các nhiệm vụ điện để tăng kỹ năng và mở khóa khả năng mới."
+        },
+
+        "tablet": {
+            "active_calls": "Sự cố được báo cáo",
+            "no_active_calls": "Hiện không có sự cố nào được báo cáo",
+            "no_pending_calls": "Không có sự cố đang chờ xử lý",
+            "accept_call": "Nhận nhiệm vụ",
+            "accept_call_confirm": "Bạn có chắc muốn nhận nhiệm vụ này không?",
+            "electrical_grid_malfunction": "Sự cố hệ thống điện",
+            "yes": "Có",
+            "no": "Không",
+            "clipboard_success": "Đã sao chép vào clipboard",
+            "waypoint_confirm_title": "Đặt điểm đến",
+            "waypoint_set": "Đã đặt điểm đến",
+            "waypoint_set_description": "Điểm đến đã được đánh dấu trên bản đồ của bạn",
+            "current_job": "Công việc hiện tại",
+            "arrived": "Đã đến nơi",
+            "loaded": "Đã tải",
+            "finished": "Hoàn thành",
+            "next_step": "Bước tiếp theo",
+            "cancel_job": "Hủy công việc",
+            "cancel_job_confirm": "Bạn có chắc muốn hủy công việc này không?",
+            "password_copied": "Đã sao chép mật khẩu vào clipboard",
+            "player_stats": "Thống kê cá nhân",
+            "job_stats": "Thống kê công việc hiện tại",
+            "level": "Cấp độ",
+            "completed_jobs": "Công việc đã hoàn thành",
+            "total_earnings": "Tổng thu nhập",
+            "zone_up_info": "Khu vực này đang hoạt động tốt, không cần xử lý.",
+            "zone_down_info": "Khu vực này đang gặp sự cố. Bạn có thể nhận nhiệm vụ để sửa.",
+            "zone_taken_info": "Khu vực này hiện đang được xử lý bởi nhóm khác.",
+            "not_active_worker": "Bạn hiện không là nhân viên thợ điện đang làm việc",
+            "tablet_not_accessible": "Ứng dụng máy tính bảng không thể truy cập."
+        },
+
+        "rank": {
+            "level": "Cấp độ",
+            "unlockables": "Công việc mở khóa",
+            "required_level": "Yêu cầu cấp:"
+        },
+
+        "task": {
+            "header": "Nhiệm vụ hiện tại",
+            "subtitle": "Hoàn thành nhiệm vụ để tiếp tục",
+            "progress": "Tiến độ"
+        },
+
+         "minigames": {
+            "tools": {
+                "title": "Chọn dụng cụ",
+                "description": "Chọn đúng dụng cụ cho từng nhiệm vụ được mô tả để sửa hệ thống điện.",
+                "instructions": {
+                    "read": "Đọc kỹ mô tả từng nhiệm vụ",
+                    "select": "Chọn dụng cụ phù hợp",
+                    "complete": "Hoàn thành tất cả nhiệm vụ trước khi hết thời gian"
+                },
+                "task_progress": "Nhiệm vụ: {{completed}}/{{total}}",
+                "time_remaining": "Thời gian còn lại",
+                "start_button": "Bắt đầu chọn dụng cụ",
+                "complete_repair": "Hoàn tất sửa chữa",
+                "close": "Đóng",
+                "results": {
+                    "won": {
+                        "title": "Hoàn tất tất cả nhiệm vụ!",
+                        "message": "Bạn đã hoàn thành toàn bộ công việc sửa chữa."
+                    },
+                    "correct": {
+                        "title": "Dụng cụ chính xác!",
+                        "message": "{{tool}} là dụng cụ phù hợp cho nhiệm vụ này."
+                    },
+                    "time_up": {
+                        "title": "Hết thời gian!",
+                        "message": "Bạn đã hết thời gian để chọn dụng cụ."
+                    },
+                    "incorrect": {
+                        "title": "Sai dụng cụ!",
+                        "message": "Dụng cụ chính xác là: {{tool}}"
+                    }
+                }
+            },
+            "fuzepattern": {
+                "title": "Thử thách Mẫu cầu chì",
+                "subtitle": "Ghi nhớ và lặp lại chuỗi",
+                "description": "Quan sát trình tự các cầu chì sáng và lặp lại chính xác để hoàn thành thử thách.",
+                "instructions": {
+                    "watch": "Quan sát cầu chì sáng lần lượt",
+                    "click": "Nhấp theo đúng thứ tự đã hiển thị",
+                    "complete": "Hoàn thành tất cả chuỗi trước khi hết thời gian"
+                },
+                "pattern_progress": "Chuỗi {{current}}/{{total}}",
+                "time_remaining": "Thời gian còn lại",
+                "start_button": "Bắt đầu thử thách",
+                "results": {
+                    "correct": {
+                        "next_level": "Chính xác! Chuỗi tiếp theo...",
+                        "next_pattern": "Chuỗi {{pattern}} đã hoàn thành! Bắt đầu chuỗi mới..."
+                    },
+                    "incorrect": "Sai trình tự! Hãy thử lại.",
+                    "won": "Chúc mừng, bạn đã hoàn thành toàn bộ thử thách!"
+                },
+                "close": "Đóng"
+            },
+            "distributor": {
+                "title": "Phân phối điện",
+                "task_description": "Bật tất cả máy phát, sau đó điều chỉnh mức điện cho từng khu vực mà không vượt quá giới hạn công suất.",
+                "description": "Cấu hình phân phối điện bằng cách kích hoạt máy phát và chọn mức công suất phù hợp cho từng khu vực.",
+                "instructions": {
+                    "activate": "Kích hoạt tất cả máy phát để mở khóa điều chỉnh khu vực",
+                    "capacity": "Mỗi máy phát có công suất tối đa (kW)",
+                    "select": "Chọn mức công suất cho từng khu vực sao cho không vượt giới hạn",
+                    "keep": "Giữ tất cả máy phát dưới giới hạn công suất",
+                    "complete": "Hoàn thành trong {{time}} giây"
+                },
+                "generators_active": "Máy phát hoạt động: {{active}}/{{total}}",
+                "generators_in_range": "Máy phát: {{in_range}}/{{total}}",
+                "zones_in_range": "Khu vực: {{in_range}}/{{total}}",
+                "power_generators": "Máy phát điện",
+                "power_zones": "Khu vực điện",
+                "generator_assigned": "Máy phát: {{gen}}",
+                "power_level": "Mức công suất: {{level}} kW",
+                "time_remaining": "Thời gian còn lại",
+                "start_button": "Bắt đầu phân phối",
+                "results": {
+                    "won": {
+                        "title": "Phân phối hoàn tất",
+                        "message": "Tất cả khu vực đã được cấp điện chính xác!"
+                    },
+                    "failed": {
+                        "title": "Phân phối thất bại",
+                        "message": "{{reason}}"
+                    }
+                },
+                "complete": "Hoàn tất",
+                "close": "Đóng"
+            },
+            "cables": {
+                "title": "Kiểm tra cáp điện",
+                "task_description": "Tìm và đánh dấu các lỗi trên cáp trước khi chúng đi qua máy quét.",
+                "description": "Phát hiện và đánh dấu các đoạn cáp bị hư hỏng khi chúng đi qua máy quét điện tử.",
+                "instructions": {
+                    "watch": "Quan sát các vết đỏ di chuyển trên cáp",
+                    "click": "Nhấp khi lỗi đi qua vùng quét đỏ",
+                    "miss": "Bỏ lỡ quá {{max}} lỗi sẽ khiến kiểm tra thất bại"
+                },
+                "defects_found": "Đã phát hiện: {{found}}/{{total}}",
+                "defects_missed": "Bỏ sót: {{missed}}/{{max}}",
+                "inspection_progress": "Tiến trình kiểm tra",
+                "start_button": "Bắt đầu kiểm tra",
+                "results": {
+                    "won": {
+                        "title": "Kiểm tra hoàn tất",
+                        "message": "Tất cả lỗi đã được phát hiện thành công!"
+                    },
+                    "failed": {
+                        "title": "Kiểm tra thất bại",
+                        "message": "Bỏ sót {{missed}} lỗi nghiêm trọng"
+                    }
+                },
+                "complete_repair": "Hoàn tất sửa chữa",
+                "close": "Đóng"
+            }
+        }
+    }
+}
