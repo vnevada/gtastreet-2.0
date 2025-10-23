@@ -513,3 +513,59 @@ end)
 --         print(i, v.name, v.garage)
 --     end
 -- end)
+
+
+
+
+
+RegisterNetEvent('admin_core:giveItemWithMetadata', function(targetId, item, count, rawMetadata)
+    local src = source
+
+    print('[DEBUG] Event called by:', src)
+    print('[DEBUG] Target:', targetId, 'Item:', item, 'Count:', count)
+    print('[DEBUG] Raw Metadata String:', rawMetadata)
+
+    -- Clean/validate
+    if not GetPlayerName(targetId) then
+        TriggerClientEvent('chat:addMessage', src, {
+            color = { 255, 0, 0 },
+            args = { "[Error]", "Target player not online or invalid." }
+        })
+        return
+    end
+
+    -- Convert raw string into valid JSON (in case quotes got changed)
+    rawMetadata = rawMetadata:gsub("'", '"') -- just in case single quotes were passed
+
+    -- Attempt to decode
+    local ok, metadata = pcall(json.decode, rawMetadata)
+
+    print('[DEBUG] JSON decode success:', ok)
+    print('[DEBUG] Parsed Metadata:', ok and json.encode(metadata) or 'N/A')
+
+    if not ok or type(metadata) ~= "table" then
+        TriggerClientEvent('chat:addMessage', src, {
+            color = { 255, 100, 0 },
+            args = { "[Error]", "Invalid JSON metadata." }
+        })
+        return
+    end
+
+    -- Add item with metadata
+    local added = exports.ox_inventory:AddItem(targetId, item, count, metadata)
+
+    if added then
+        TriggerClientEvent('chat:addMessage', src, {
+            color = { 0, 255, 0 },
+            args = { "[GiveItem]", ("Gave %d x %s to ID %s."):format(count, item, targetId) }
+        })
+    else
+        TriggerClientEvent('chat:addMessage', src, {
+            color = { 255, 0, 0 },
+            args = { "[Error]", "Failed to give item. Inventory may be full or item is invalid." }
+        })
+    end
+end)
+
+
+

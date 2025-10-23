@@ -121,8 +121,8 @@ Config.NotificationsResource = nil -- The notification system folder name that y
     vms_notifyv2
 ]]
 
-Config.WeatherSync = nil
-Config.WeatherSyncResource = nil -- The weather sync system resource folder name
+Config.WeatherSync = 'cd_easytime'
+Config.WeatherSyncResource = 'cd_easytime' -- The weather sync system resource folder name
 --SUPPORTED WEATHER SYNC SCRIPT NAMES TO PUT IN: Config.WeatherSync = ""
 --[[
     tmc
@@ -150,8 +150,8 @@ Config.DispatchResource = nil -- The dispatch system resource folder name
     redutzu-mdt
 ]]
 
-Config.Fuel = nil
-Config.FuelResource = nil -- The fuel system resource folder name
+Config.Fuel = 'frkn-fuelstationv4'
+Config.FuelResource = 'frkn-fuelstationv4' -- The fuel system resource folder name
 --SUPPORTED FUEL SCRIPT NAMES TO PUT IN: Config.Fuel = ""
 --[[
     tmc
@@ -174,8 +174,8 @@ Config.FuelResource = nil -- The fuel system resource folder name
     frkn-fuelstationv4
 ]]
 
-Config.VehicleKeys = nil
-Config.VehicleKeysResource = nil -- The vehicle key system resource folder name
+Config.VehicleKeys = 'VehicleControl'
+Config.VehicleKeysResource = 'VehicleControl' -- The vehicle key system resource folder name
 --SUPPORTED VEHICLE KEY SCRIPT NAMES TO PUT IN: Config.VehicleKeys = ""
 --[[
     jaksam

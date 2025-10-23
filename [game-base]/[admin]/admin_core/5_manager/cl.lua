@@ -7,6 +7,39 @@ TriggerEvent("chat:addSuggestion", "/makeadmin", "Lệnh dùng để set Admin L
 	{ name = "Admin Level", help = "Vui lòng nhập Level của Admin (1-5)" },
 })
 
+
+
+RegisterCommand('giveitemmeta', function(_, args)
+	local playerId = GetPlayerServerId(PlayerId())
+    local targetId = tonumber(args[1])
+    local item = args[2]
+    local count = tonumber(args[3]) or 1
+
+	if v:GetPlayerAdmin() < 5 then
+        return v:noAccess(5)
+    end
+
+    if not targetId or not item then
+        print("Usage: /giveitemmeta <id> <item> <count> <metadata>")
+        return
+    end
+
+	if not v:GetPlayerOnline(targetId) then
+        return v:SendClientMessage(
+            playerId,
+            255, 255, 255,
+            "~r~Warning~w~: Người chơi ~r~không tồn tại~w~, vui lòng kiểm tra lại."
+        )
+    end
+
+    -- Rebuild full metadata string from the 4th arg onward
+    local rawMetadata = table.concat(args, ' ', 4)
+
+    -- Send to server (still as a string!)
+    TriggerServerEvent('admin_core:giveItemWithMetadata', targetId, item, count, rawMetadata)
+end)
+
+
 RegisterCommand("makeadmin", function(source, args)
 	local playerId = GetPlayerServerId(PlayerId())
 	local targetId = tonumber(args[1])
