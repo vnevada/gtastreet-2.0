@@ -1,3 +1,0 @@
-ItemLabels = {
-    ["water"] = "Water bottle",
-}

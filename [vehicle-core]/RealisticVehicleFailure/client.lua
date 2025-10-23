@@ -269,8 +269,8 @@ end
 
 -- ========== Police ==========
 local policeCoords = {
-    -- vector3(447.235, -975.876, 30.661),
-    -- vector3(446.864, -985.005, 43.691)
+    vector3(447.235, -975.876, 30.661),
+    vector3(446.864, -985.005, 43.691)
 }
 local function buildPolice()
     removePairs(repairPolice)
@@ -282,7 +282,7 @@ end
 
 -- ========== Medic ==========
 local medicCoords = {
-    -- vector3(249.074, -1403.470, 30.587),
+    vector3(249.074, -1403.470, 30.587),
 }
 local function buildMedic()
     removePairs(repairMedic)
@@ -333,7 +333,7 @@ RegisterNetEvent('RealisticVehicleFailure:client:StartRepair', function(type)
     local vehicleId = GetVehiclePedIsIn(PlayerPedId(), false)
 	
     if vehicleId == 0 then return v:SendErrorMessage(playerId, 'Bạn ~r~không ngồi~w~ trên phương tiện nào cả.') end
-	if exports.ox_inventory:GetItemCount('money') < 50 then return v:SendErrorMessage(GetPlayerServerId(PlayerId()), 'Bạn ~r~không có đủ $300~w~ để sửa xe.') end
+	if exports.ox_inventory:GetItemCount('money') < 300 then return v:SendErrorMessage(GetPlayerServerId(PlayerId()), 'Bạn ~r~không có đủ $300~w~ để sửa xe.') end
 
 	if Entity(vehicleId).state.RepairVehicle == true then
 		return v:SendErrorMessage(playerId, 'Phương tiện này ~r~đang được sửa chữa~w~.')
@@ -342,7 +342,7 @@ RegisterNetEvent('RealisticVehicleFailure:client:StartRepair', function(type)
 	SetVehicleEngineOn(vehicleId, false, true, false)
     Entity(vehicleId).state:set('Engine', false, true)
 
-	TriggerServerEvent('RealisticVehicleFailure:server:RemoveMoney', playerId, 50)
+	TriggerServerEvent('RealisticVehicleFailure:server:RemoveMoney', playerId, 300)
 	-- Entity(vehicleId).state:set('RepairVehicle', true, true)
 	-- Entity(vehicleId).state:set('RepairTimeleft', 60, true)
 	-- v:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, ('~y~[Vehicle Repair]~s~ Tiến hành sửa chữa phương tiện: ~y~%s~s~ trong ~y~60 giây~s~.'):format(GetVehicleNumberPlateText(vehicleId)))
@@ -417,7 +417,7 @@ end)
 
 RegisterNetEvent('iens:repair')
 AddEventHandler('iens:repair', function()
-	if exports.ox_inventory:GetItemCount('money') < 50 then return v:SendErrorMessage(GetPlayerServerId(PlayerId()), 'Bạn ~r~không có đủ $300~w~ để sửa xe.') end
+	if exports.ox_inventory:GetItemCount('money') < 300 then return v:SendErrorMessage(GetPlayerServerId(PlayerId()), 'Bạn ~r~không có đủ $300~w~ để sửa xe.') end
 
 	if isPedDrivingAVehicle() then
 		local ped = PlayerPedId()
@@ -432,7 +432,7 @@ AddEventHandler('iens:repair', function()
 					healthEngineLast=1000.0
 					healthPetrolTankLast=1000.0
 					SetVehicleEngineOn(vehicle, true, false )
-					TriggerServerEvent('RealisticVehicleFailure:server:RemoveMoney', GetPlayerServerId(PlayerId()), 50)
+					TriggerServerEvent('RealisticVehicleFailure:server:RemoveMoney', GetPlayerServerId(PlayerId()), 300)
 					notification("~g~Phuong tien cua ban da duoc sua toan bo")
 				else
 					notification("~r~Phuong tien cua ban khong duoc sua chua vi ban da di chuyen ra kho ikhu vuc.")
