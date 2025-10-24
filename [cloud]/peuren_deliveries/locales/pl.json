@@ -1,0 +1,208 @@
+{
+    "interact_with_job_npc": "Porozmawiaj z kierownikiem pracy",
+    "job_menu_header": "Poczta",
+
+    "delivery_job_blip_name": "Magazyn pocztowy",
+
+    "left_group_job": "Pomyślnie opuściłeś grupę",
+    "entered_group_job": "Pomyślnie dołączyłeś do grupy",
+
+    "you_have_job": "Nie możesz dołączyć ani rozpocząć nowej pracy, ponieważ masz już przydzielone zadanie dostawy",
+    "max_players_reached_for_this_job": "Nie możesz teraz wykonać tej pracy, ponieważ za dużo graczy ją wykonuje!",
+    "successfully_started_job": "Rozpocząłeś nową pracę!",
+
+    "interaction_take_package": "Weź paczkę",
+    "interaction_place_package": "Połóż paczkę",
+
+    "unable_start_job_spawn_point": "Nie można rozpocząć pracy, brak wolnych punktów spawnu!",
+
+    "interact_with_warehouse_npc_return": "Zwróć paletę",
+
+    "interaction_pickup": "Podnieś",
+    "interaction_move_pallet": "Przesuń paletę",
+
+    "textui_carry_place": "[X] - Połóż",
+    "textui_carry_bag": "[U] - Wyjmij pocztę",
+    "textui_carry_bag_return": "[U] - Zwróć pocztę",
+
+    "interact_deliver_npc": "Dostarcz towary",
+    "interact_with_warehouse_npc_vehicle": "Zwróć pojazd służbowy",
+    "interact_with_warehouse_npc_return_bag": "Zwróć torbę",
+    "interact_with_warehouse_delivery": "Dostarcz paczki",
+
+    "task_pickup_mail": "Zbierz pocztę",
+    "task_deliver_mail": "Dostarcz pocztę",
+
+    "task_load_veh": "Załaduj pojazd paczkami",
+    "task_return_pallet": "Zwróć paletę do kierownika magazynu",
+    "task_return_to_hq": "Wróć do magazynu",
+
+    "load-veh": "Zbierz paczki i umieść je w pojeździe",
+    "delivery": "Dostarcz paczki",
+
+    "interact_collect_mail": "Zbierz pocztę",
+    "interact_collect_packages": "Zbierz paczki",
+
+    "progress_collecting_mail": "Zbieranie poczty...",
+
+    "stock-limit": "Paczki w magazynie muszą zostać dostarczone przed zebraniem nowych!",
+    "stock-empty": "W magazynie nie ma wystarczającej ilości paczek, aby rozpocząć pracę dostawczą!",
+
+    "vehicle_returned": "Pojazd służbowy został pomyślnie zwrócony",
+    "bag_returned": "Torba pocztowa została pomyślnie zwrócona",
+
+    "job_finished_go_back": "Praca zakończona, wróć do magazynu i porozmawiaj z kierownikiem magazynu",
+
+    "finished_next_location": "Zakończono, udaj się do następnej lokalizacji!",
+
+    "delivered_warehouse_package": "Dostarczono!",
+    "offloaded_all_packages": "Paczki zostały pomyślnie dostarczone, zwróć pojazd!",
+
+    "return_pallet_to_npc": "Zwróć paletę do kierownika magazynu!",
+    "deliver_packages": "Udaj się do oznaczonego miejsca i dostarcz pocztę!",
+
+    "job_type_not_supported": "Praca listonosza jest przeznaczona do wykonywania samodzielnie, nie w grupie!",
+    "incorrect_group_pass": "Nieprawidłowe hasło grupy!",
+
+    "job_loading_wait": "Praca wciąż się ładuje, poczekaj przed zakończeniem",
+    "need_to_have_bag_on_you": "Musisz mieć przy sobie torbę, aby móc ją zwrócić",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Praca",
+            "job_stock_title": "Magazyn",
+            "job_rank_title": "Ranga"
+        },        "warehouse": {
+            "stock_header": "Stan magazynowy",
+            "stock_description": "Tutaj możesz sprawdzić bieżący stan zapasów każdego rodzaju paczek. Różne kategorie paczek są potrzebne do różnych rodzajów pracy. Jeśli nie ma zapasów lub jest ich za dużo dla danego rodzaju paczki, nie będziesz mógł rozpocząć tej pracy.",
+            "features": {
+                "stock_management": {
+                    "title": "Zarządzanie zapasami",
+                    "description": "Monitoruj i śledź poziomy zapasów w czasie rzeczywistym"
+                },
+                "inventory_tracking": {
+                    "title": "Śledzenie zapasów",
+                    "description": "Śledź poziomy zapasów i otrzymuj powiadomienia o niskim stanie magazynowym"
+                },
+                "stock_rotation": {
+                    "title": "Rotacja zapasów",
+                    "description": "Efektywnie zarządzaj rotacją zapasów i przepływem towarów"
+                }
+            }
+        },
+
+        "home": {
+            "groups_header_title": "Grupy",
+            "group_job_description": "Rozpocznij nową pracę i zaproś innych do wspólnej pracy",
+            "groups_description": "Dołącz do istniejących grup i pracuj zespołowo",
+            "job_header_title": "Praca dostawcza",
+            "job_header_descriptions": "Szukasz stabilnej i satysfakcjonującej pracy? Dołącz do Służby Pocztowej Los Santos! Jako kierowca dostawczy odegrasz kluczową rolę w bezpiecznym dostarczaniu paczek i poczty do ludzi. Ciesz się konkurencyjnym wynagrodzeniem, doskonałymi świadczeniami i satysfakcją z codziennego świadczenia ważnej usługi. Pracuj z zaangażowanym zespołem, obsługuj nowoczesne pojazdy i doświadczaj dynamicznych ulic Los Santos z unikalnej perspektywy. Nie wymagamy wcześniejszego doświadczenia - zapewniamy wszystkie niezbędne szkolenia.",
+            "start_job": "Rozpocznij nową pracę",
+            "join_group": "Dołącz do grupy",
+            "start_solo_job": "Utwórz nową grupę",
+            "join_group_title": "Dołącz do grupy",
+            "features": {
+                "competitive_pay": {
+                    "title": "Konkurencyjne wynagrodzenie",
+                    "description": "Zarabiaj dobrze z premiami za wyniki"
+                },
+                "flexible_hours": {
+                    "title": "Elastyczne godziny",
+                    "description": "Pracuj, kiedy najbardziej Ci to odpowiada"
+                },
+                "career_growth": {
+                    "title": "Rozwój kariery",
+                    "description": "Awansuj poprzez zdobywanie umiejętności i odblokowuj nowe możliwości"
+                },
+                "team_environment": {
+                    "title": "Praca zespołowa",
+                    "description": "Pracuj samodzielnie lub współpracuj z innymi pracownikami"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMACJE",
+            "group_members_title": "CZŁONKOWIE GRUPY",
+            "prompt_not": "Nie",
+            "prompt_yes": "Tak",
+            "group_owner_tag": "WŁAŚCICIEL",
+            "group_member_tag": "CZŁONEK",
+            "group_id": "ID grupy: ",
+            "group_password": "Hasło: ",
+            "group_kick_player_confirm": "Czy na pewno chcesz usunąć tego członka?",
+            "group_kick_player_confirm_yes": "Tak",
+            "group_kick_player_confirm_no": "Nie",
+            "want_to_start_job": "Czy chciałbyś rozpocząć tę pracę?",
+            "group_your_profile": "TWÓJ PROFIL",
+            "group_start_job": "Rozpocznij pracę",
+            "group_leave_job": "Opuść pracę",
+            "job_controls": "Sterowanie pracą",
+            "job_statistics": "Statystyki pracy",
+            "group_end_job": "Zakończ pracę",
+            "completed_jobs": "Zrealizowane zlecenia",
+            "total_earnings": "Łączne zarobki",
+            "vehicle_warning_title": "Pojazd nie został zwrócony",
+            "vehicle_warning_message": "Czy chcesz zakończyć pracę bez zwrócenia pojazdu? Nie otrzymasz zapłaty bez zwrócenia pojazdu.",
+            "end_without_return": "Zakończ bez zwrotu",
+            "return_to_job": "Wróć do pracy"
+        },
+        
+        "groups": {
+            "groups_header_title": "Dostępne grupy",
+            "group_title": "Grupa",
+            "group_password": "Hasło",
+            "search_groups": "Szukaj grup według ID...",
+            "join_group": "Dołącz do grupy",
+            "active_status": "Aktywna",
+            "members_count": "Członkowie",
+            "enter_password": "Wprowadź hasło grupy",
+            "cancel": "Anuluj",
+            "join": "Dołącz do grupy",
+            "subtitle": "Znajdź i dołącz do dostępnych grup dostawczych",
+            "no_groups_title": "Brak dostępnych grup",
+            "no_groups_description": "Obecnie nie ma dostępnych grup do dołączenia. Spróbuj zamiast tego utworzyć nową grupę."
+        },
+
+        "rank": {
+            "level": "Poziom",
+            "unlockables": "Odblokowywane prace",
+            "required_level": "Wymagany poziom:",
+            "rank_unlockable_jobs_header": "Odblokowywane prace",
+            "want_to_start_job": "Czy chciałbyś rozpocząć tę pracę?",
+            "profile_level": "Aktualny poziom",
+            "profile_xp": "Doświadczenie",
+            "profile_next_level": "Następny poziom",
+            "job_locked": "Praca zablokowana",
+            "job_unlocked": "Praca odblokowana"
+        },
+
+        "selectJobs": {
+            "header": "Wybierz rodzaj pracy",
+            "subtitle": "Wybierz rodzaj pracy dostawczej, którą chcesz wykonywać",
+            "pickup": {
+                "title": "Prace odbioru",
+                "description": "Zbieraj paczki z różnych miejsc i dostarczaj je z powrotem do magazynu"
+            },
+            "delivery": {
+                "title": "Prace dostawcze",
+                "description": "Dostarczaj paczki z magazynu do różnych miejsc w mieście"
+            },
+            "select_job": "Wybierz",
+            "stock_status": "Status zapasów",
+            "stock_full": "Zapas pełny",
+            "no_stock": "Brak zapasów",
+            "multiplayer": "Wielu graczy",
+            "not_multiplayer": "Nie dla wielu graczy",
+            "want_to_start_job": "Czy chciałbyś rozpocząć tę pracę dostawczą?",
+            "loading": "Ładowanie dostępnych prac...",
+            "no_jobs": "Brak dostępnych prac w tym czasie"
+        },
+
+        "task": {
+            "header": "Bieżące zadanie",
+            "subtitle": "Ukończ zadanie, aby kontynuować",
+            "progress": "Postęp"
+        }
+    }
+}

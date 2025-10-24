@@ -1,0 +1,208 @@
+{
+    "interact_with_job_npc": "Kalbėtis su darbo vadovu",
+    "job_menu_header": "Pašto skyrius",
+
+    "delivery_job_blip_name": "Pašto sandėlis",
+
+    "left_group_job": "Sėkmingai palikote grupę",
+    "entered_group_job": "Sėkmingai prisijungėte prie grupės",
+
+    "you_have_job": "Negalite prisijungti ar pradėti naujo darbo, nes jau turite pristatymo užduotį",
+    "max_players_reached_for_this_job": "Negalite atlikti šio darbo dabar, nes per daug žaidėjų jį atlieka!",
+    "successfully_started_job": "Pradėjote naują darbą!",
+
+    "interaction_take_package": "Paimti paketą",
+    "interaction_place_package": "Padėti paketą",
+
+    "unable_start_job_spawn_point": "Negalima pradėti darbo, nėra laisvų atsiradimo taškų!",
+
+    "interact_with_warehouse_npc_return": "Grąžinti padėklą",
+
+    "interaction_pickup": "Paimti",
+    "interaction_move_pallet": "Judinti padėklą",
+
+    "textui_carry_place": "[X] - Padėti",
+    "textui_carry_bag": "[U] - Išimti paštą",
+    "textui_carry_bag_return": "[U] - Grąžinti paštą",
+
+    "interact_deliver_npc": "Pristatyti prekes",
+    "interact_with_warehouse_npc_vehicle": "Grąžinti darbo automobilį",
+    "interact_with_warehouse_npc_return_bag": "Grąžinti krepšį",
+    "interact_with_warehouse_delivery": "Pristatyti paketus",
+
+    "task_pickup_mail": "Surinkti paštą",
+    "task_deliver_mail": "Pristatyti paštą",
+
+    "task_load_veh": "Pakrauti automobilį paketais",
+    "task_return_pallet": "Grąžinti padėklą sandėlio vadovui",
+    "task_return_to_hq": "Grįžti į sandėlį",
+
+    "load-veh": "Surinkite paketus ir sudėkite juos į automobilį",
+    "delivery": "Pristatykite paketus",
+
+    "interact_collect_mail": "Surinkti paštą",
+    "interact_collect_packages": "Surinkti paketus",
+
+    "progress_collecting_mail": "Renkami laiškai...",
+
+    "stock-limit": "Sandėlyje esantys paketai turi būti pristatyti prieš renkant naujus!",
+    "stock-empty": "Sandėlyje nėra pakankamai paketų pradėti pristatymo darbui!",
+
+    "vehicle_returned": "Darbo automobilis sėkmingai grąžintas",
+    "bag_returned": "Pašto krepšys sėkmingai grąžintas",
+
+    "job_finished_go_back": "Darbas baigtas, grįžkite į sandėlį ir pakalbėkite su sandėlio vadovu",
+
+    "finished_next_location": "Baigta, vykite į kitą vietą!",
+
+    "delivered_warehouse_package": "Pristatyta!",
+    "offloaded_all_packages": "Paketai sėkmingai pristatyti, grąžinkite automobilį!",
+
+    "return_pallet_to_npc": "Grąžinkite padėklą sandėlio vadovui!",
+    "deliver_packages": "Vykite į pažymėtą vietą ir pristatykite paštą!",
+
+    "job_type_not_supported": "Pašto išnešiotojo darbas skirtas atlikti vienam, ne grupėje!",
+    "incorrect_group_pass": "Neteisingas grupės slaptažodis!",
+
+    "job_loading_wait": "Darbas vis dar kraunasi, palaukite prieš baigiant",
+    "need_to_have_bag_on_you": "Turite turėti krepšį su savimi, kad galėtumėte jį grąžinti",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Darbas",
+            "job_stock_title": "Sandėlis",
+            "job_rank_title": "Ranga"
+        },        "warehouse": {
+            "stock_header": "Sandėlio atsargos",
+            "stock_description": "Čia galite peržiūrėti dabartinį kiekvienos paketo tipo kategorijos atsargų kiekį. Skirtingoms paketo kategorijoms reikalingi skirtingi darbo tipai. Jei šiai paketo tipui nėra atsargų arba jų per daug, negalėsite pradėti to darbo.",
+            "features": {
+                "stock_management": {
+                    "title": "Atsargų valdymas",
+                    "description": "Stebėkite ir sekite savo inventoriaus lygius realiuoju laiku"
+                },
+                "inventory_tracking": {
+                    "title": "Inventoriaus sekimas",
+                    "description": "Sekite atsargų lygius ir gaukite pranešimus apie mažą inventorių"
+                },
+                "stock_rotation": {
+                    "title": "Atsargų rotacija",
+                    "description": "Efektyviai valdykite atsargų rotaciją ir inventoriaus srautą"
+                }
+            }
+        },
+
+        "home": {
+            "groups_header_title": "Grupės",
+            "group_job_description": "Pradėkite naują darbą ir kvieskite kitus dirbti kartu",
+            "groups_description": "Prisijunkite prie esamų grupių ir dirbkite kaip komanda",
+            "job_header_title": "Pristatymo darbas",
+            "job_header_descriptions": "Ieškote stabilaus, pelningo darbo? Prisijunkite prie Los Santos pašto tarnybos! Kaip pristatymų vairuotojas, vaidinsite svarbų vaidmenį saugiai pristatant paketus ir paštą žmonėms. Mėgaukitės konkurencingais atlyginimais, puikiomis naudomis ir pasitenkinimu, kad kiekvieną dieną teikiate svarbią paslaugą. Dirbkite su atsidavusia komanda, valdykite modernų transportą ir patirkite dinamiškas Los Santos gatves iš unikalios perspektyvos. Patirties nereikia; mes suteikiame visą būtiną mokymą.",
+            "start_job": "Pradėti naują darbą",
+            "join_group": "Prisijungti prie grupės",
+            "start_solo_job": "Sukurti naują grupę",
+            "join_group_title": "Prisijungti prie grupės",
+            "features": {
+                "competitive_pay": {
+                    "title": "Konkurencingas atlyginimas",
+                    "description": "Uždirbkite puikius atlyginimus su našumo premijomis"
+                },
+                "flexible_hours": {
+                    "title": "Lankstus darbo laikas",
+                    "description": "Dirbkite, kai jums patogiausia"
+                },
+                "career_growth": {
+                    "title": "Karjeros augimas",
+                    "description": "Kilkite per įgūdžių lygius ir atrakinkite naujas galimybes"
+                },
+                "team_environment": {
+                    "title": "Komandinė aplinka",
+                    "description": "Dirbkite savarankiškai arba susijunkite su kitais operatoriais"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMACIJA",
+            "group_members_title": "GRUPĖS NARIAI",
+            "prompt_not": "Ne",
+            "prompt_yes": "Taip",
+            "group_owner_tag": "SAVININKAS",
+            "group_member_tag": "NARYS",
+            "group_id": "Grupės ID: ",
+            "group_password": "Slaptažodis: ",
+            "group_kick_player_confirm": "Ar tikrai norite pašalinti šį narį?",
+            "group_kick_player_confirm_yes": "Taip",
+            "group_kick_player_confirm_no": "Ne",
+            "want_to_start_job": "Ar norėtumėte pradėti šį darbą?",
+            "group_your_profile": "JŪSŲ PROFILIS",
+            "group_start_job": "Pradėti darbą",
+            "group_leave_job": "Palikti darbą",
+            "job_controls": "Darbo valdikliai",
+            "job_statistics": "Darbo statistika",
+            "group_end_job": "Baigti darbą",
+            "completed_jobs": "Užbaigti užsakymai",
+            "total_earnings": "Bendra uždarbis",
+            "vehicle_warning_title": "Automobilis negrąžintas",
+            "vehicle_warning_message": "Ar norite baigti darbą negrąžinę automobilio? Negausite užmokesčio negrąžinę automobilio.",
+            "end_without_return": "Baigti be grąžinimo",
+            "return_to_job": "Grįžti prie darbo"
+        },
+        
+        "groups": {
+            "groups_header_title": "Pasiekiamos grupės",
+            "group_title": "Grupė",
+            "group_password": "Slaptažodis",
+            "search_groups": "Ieškoti grupių pagal ID...",
+            "join_group": "Prisijungti prie grupės",
+            "active_status": "Aktyvus",
+            "members_count": "Nariai",
+            "enter_password": "Įveskite grupės slaptažodį",
+            "cancel": "Atšaukti",
+            "join": "Prisijungti prie grupės",
+            "subtitle": "Raskite ir prisijunkite prie pasiekiamų pristatymo grupių",
+            "no_groups_title": "Nėra pasiekiamų grupių",
+            "no_groups_description": "Šiuo metu nėra pasiekiamų grupių, prie kurių galima prisijungti. Vietoj to, pabandykite sukurti naują grupę."
+        },
+
+        "rank": {
+            "level": "Lygis",
+            "unlockables": "Atrakinti darbai",
+            "required_level": "Reikalingas lygis:",
+            "rank_unlockable_jobs_header": "Atrakinti darbai",
+            "want_to_start_job": "Ar norėtumėte pradėti šį darbą?",
+            "profile_level": "Dabartinis lygis",
+            "profile_xp": "Patirtis",
+            "profile_next_level": "Kitas lygis",
+            "job_locked": "Darbas užrakintas",
+            "job_unlocked": "Darbas atrakintas"
+        },
+
+        "selectJobs": {
+            "header": "Pasirinkite darbo tipą",
+            "subtitle": "Pasirinkite pristatymo darbą, kurį norite atlikti",
+            "pickup": {
+                "title": "Pakavimo darbai",
+                "description": "Surinkite paketus iš įvairių vietų ir pristatykite juos atgal į sandėlį"
+            },
+            "delivery": {
+                "title": "Pristatymo darbai",
+                "description": "Pristatykite paketus iš sandėlio į įvairias miesto vietas"
+            },
+            "select_job": "Pasirinkti",
+            "stock_status": "Atsargų būsena",
+            "stock_full": "Atsargos pilnos",
+            "no_stock": "Nėra atsargų",
+            "multiplayer": "Daugelio žaidėjų",
+            "not_multiplayer": "Nėra daugelio žaidėjų",
+            "want_to_start_job": "Ar norėtumėte pradėti šį pristatymo darbą?",
+            "loading": "Kraunamos prieinamos užduotys...",
+            "no_jobs": "Šiuo metu nėra prieinamų užduočių"
+        },
+
+        "task": {
+            "header": "Dabartinė užduotis",
+            "subtitle": "Užbaikite užduotį, kad galėtumėte tęsti",
+            "progress": "Progresas"
+        }
+    }
+}

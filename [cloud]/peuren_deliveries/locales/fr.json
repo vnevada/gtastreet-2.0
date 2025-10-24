@@ -1,0 +1,210 @@
+{
+    "interact_with_job_npc": "Parler avec le responsable des emplois",
+    "job_menu_header": "Bureau de poste",
+
+    "delivery_job_blip_name": "Entrepôt postal",
+
+    "left_group_job": "Vous avez quitté le groupe avec succès",
+    "entered_group_job": "Vous avez rejoint le groupe avec succès",
+
+    "you_have_job": "Vous ne pouvez pas rejoindre ou commencer un nouveau travail car vous avez déjà un emploi de livraison",
+    "max_players_reached_for_this_job": "Vous ne pouvez pas faire ce travail maintenant car trop de joueurs le font déjà !",
+    "successfully_started_job": "Vous avez commencé un nouveau travail !",
+
+    "interaction_take_package": "Prendre le colis",
+    "interaction_place_package": "Placer le colis",
+
+    "unable_start_job_spawn_point": "Impossible de commencer le travail, aucun point d'apparition disponible !",
+
+    "interact_with_warehouse_npc_return": "Retourner la palette",
+
+    "interaction_pickup": "Ramasser",
+    "interaction_move_pallet": "Déplacer la palette",
+
+    "textui_carry_place": "[X] - Placer",
+    "textui_carry_bag": "[U] - Sortir le courrier",
+    "textui_carry_bag_return": "[U] - Retourner le courrier",
+
+    "interact_deliver_npc": "Livrer les marchandises",
+    "interact_with_warehouse_npc_vehicle": "Retourner le véhicule de travail",
+    "interact_with_warehouse_npc_return_bag": "Retourner le sac",
+    "interact_with_warehouse_delivery": "Livrer les colis",
+
+    "task_pickup_mail": "Collecter le courrier",
+    "task_deliver_mail": "Livrer le courrier",
+
+    "task_load_veh": "Charger le véhicule avec les colis",
+    "task_return_pallet": "Retourner la palette au responsable de l'entrepôt",
+    "task_return_to_hq": "Retourner à l'entrepôt",
+
+    "load-veh": "Collecter les colis et les placer dans le véhicule",
+    "delivery": "Livrer les colis",
+
+    "interact_collect_mail": "Collecter le courrier",
+    "interact_collect_packages": "Collecter les colis",
+
+    "progress_collecting_mail": "Collecte du courrier...",
+
+    "stock-limit": "Les colis à l'intérieur de l'installation doivent être livrés avant de pouvoir en collecter de nouveaux !",
+    "stock-empty": "Il n'y a pas assez de colis dans l'installation pour commencer un travail de livraison !",
+
+    "vehicle_returned": "Le véhicule de travail a été retourné avec succès",
+    "bag_returned": "Le sac postal a été retourné avec succès",
+
+    "job_finished_go_back": "Travail terminé, retournez à l'entrepôt et parlez au responsable de l'entrepôt",
+
+    "finished_next_location": "Terminé, allez au prochain emplacement !",
+
+    "delivered_warehouse_package": "Livré !",
+    "offloaded_all_packages": "Les colis ont été livrés avec succès, retournez le véhicule !",
+
+    "return_pallet_to_npc": "Retournez la palette au responsable de l'entrepôt !",
+    "deliver_packages": "Allez à l'emplacement marqué et livrez le courrier !",
+
+    "job_type_not_supported": "Le travail de facteur est destiné à être fait seul, pas en groupe !",
+    "incorrect_group_pass": "Mot de passe de groupe incorrect !",
+
+    "job_loading_wait": "Le travail est encore en cours de chargement, veuillez attendre avant de terminer",
+    "need_to_have_bag_on_you": "Vous devez avoir le sac sur vous pour pouvoir le retourner",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Travail",
+            "job_stock_title": "Entrepôt",
+            "job_rank_title": "Rang"
+        },
+        
+        "warehouse": {
+            "stock_header": "Stock de l'entrepôt",
+            "stock_description": "Ici, vous pouvez voir la quantité actuelle de stock de chaque catégorie de type de colis. Différentes catégories de colis sont nécessaires pour différents types de travaux. S'il n'y a pas de stock ou trop de stock pour ce type de colis, vous ne pourrez pas commencer ce travail.",
+            "features": {
+                "stock_management": {
+                    "title": "Gestion des stocks",
+                    "description": "Surveillez et suivez vos niveaux de stock en temps réel"
+                },
+                "inventory_tracking": {
+                    "title": "Suivi des inventaires",
+                    "description": "Suivez les niveaux de stock et recevez des alertes pour un inventaire faible"
+                },
+                "stock_rotation": {
+                    "title": "Rotation des stocks",
+                    "description": "Gérez efficacement la rotation des stocks et le flux d'inventaire"
+                }
+            }
+        },
+
+        "home": {
+            "groups_header_title": "Groupes",
+            "group_job_description": "Commencez un nouveau travail et invitez d'autres personnes à travailler ensemble",
+            "groups_description": "Rejoignez les groupes existants et travaillez en équipe",
+            "job_header_title": "Travail de livraison",
+            "job_header_descriptions": "Vous cherchez un emploi stable et gratifiant ? Rejoignez le Service postal de Los Santos ! En tant que chauffeur-livreur, vous jouerez un rôle crucial dans la livraison sécurisée des colis et du courrier aux gens de toute la ville. Profitez d'un salaire compétitif, d'excellents avantages sociaux et de la satisfaction de fournir un service essentiel chaque jour. Travaillez avec une équipe dévouée, utilisez des véhicules modernes et découvrez les rues dynamiques de Los Santos sous une perspective unique. Aucune expérience préalable requise ; nous fournissons toute la formation nécessaire.",
+            "start_job": "Commencer un nouveau travail",
+            "join_group": "Rejoindre un groupe",
+            "start_solo_job": "Créer un nouveau groupe",
+            "join_group_title": "Rejoindre un groupe",
+            "features": {
+                "competitive_pay": {
+                    "title": "Salaire compétitif",
+                    "description": "Gagnez d'excellents salaires avec des primes de performance"
+                },
+                "flexible_hours": {
+                    "title": "Horaires flexibles",
+                    "description": "Travaillez quand cela vous convient le mieux"
+                },
+                "career_growth": {
+                    "title": "Évolution de carrière",
+                    "description": "Progressez à travers les niveaux de compétences et débloquez de nouvelles capacités"
+                },
+                "team_environment": {
+                    "title": "Environnement d'équipe",
+                    "description": "Travaillez seul ou joignez vos forces à d'autres opérateurs"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMATIONS",
+            "group_members_title": "MEMBRES DU GROUPE",
+            "prompt_not": "Non",
+            "prompt_yes": "Oui",
+            "group_owner_tag": "PROPRIÉTAIRE",
+            "group_member_tag": "MEMBRE",
+            "group_id": "ID du groupe : ",
+            "group_password": "Mot de passe : ",
+            "group_kick_player_confirm": "Êtes-vous sûr de vouloir exclure ce membre ?",
+            "group_kick_player_confirm_yes": "Oui",
+            "group_kick_player_confirm_no": "Non",
+            "want_to_start_job": "Voulez-vous commencer ce travail ?",
+            "group_your_profile": "VOTRE PROFIL",
+            "group_start_job": "Commencer le travail",
+            "group_leave_job": "Quitter le travail",
+            "job_controls": "Contrôles du travail",
+            "job_statistics": "Statistiques du travail",
+            "group_end_job": "Terminer le travail",
+            "completed_jobs": "Commandes terminées",
+            "total_earnings": "Gains totaux",
+            "vehicle_warning_title": "Véhicule non retourné",
+            "vehicle_warning_message": "Voulez-vous terminer le travail sans retourner le véhicule ? Vous ne serez pas payé sans retourner le véhicule.",
+            "end_without_return": "Terminer sans retour",
+            "return_to_job": "Retourner au travail"
+        },
+        
+        "groups": {
+            "groups_header_title": "Groupes disponibles",
+            "group_title": "Groupe",
+            "group_password": "Mot de passe",
+            "search_groups": "Rechercher des groupes par ID...",
+            "join_group": "Rejoindre le groupe",
+            "active_status": "Actif",
+            "members_count": "Membres",
+            "enter_password": "Entrer le mot de passe du groupe",
+            "cancel": "Annuler",
+            "join": "Rejoindre le groupe",
+            "subtitle": "Trouvez et rejoignez les groupes de travail de livraison disponibles",
+            "no_groups_title": "Aucun groupe disponible",
+            "no_groups_description": "Il n'y a actuellement aucun groupe disponible à rejoindre. Essayez de créer un nouveau groupe à la place."
+        },
+
+        "rank": {
+            "level": "Niveau",
+            "unlockables": "Travaux débloquables",
+            "required_level": "Niveau requis :",
+            "rank_unlockable_jobs_header": "Travaux débloquables",
+            "want_to_start_job": "Voulez-vous commencer ce travail ?",
+            "profile_level": "Niveau actuel",
+            "profile_xp": "Expérience",
+            "profile_next_level": "Niveau suivant",
+            "job_locked": "Travail verrouillé",
+            "job_unlocked": "Travail débloqué"
+        },
+
+        "selectJobs": {
+            "header": "Sélectionner le type de travail",
+            "subtitle": "Choisissez le type de travail de livraison que vous voulez faire",
+            "pickup": {
+                "title": "Travaux de ramassage",
+                "description": "Collectez les colis de divers emplacements et livrez-les de retour à l'entrepôt"
+            },
+            "delivery": {
+                "title": "Travaux de livraison",
+                "description": "Livrez les colis de l'entrepôt à divers emplacements autour de la ville"
+            },
+            "select_job": "Sélectionner",
+            "stock_status": "État du stock",
+            "stock_full": "Stock plein",
+            "no_stock": "Pas de stock",
+            "multiplayer": "Multijoueur",
+            "not_multiplayer": "Pas multijoueur",
+            "want_to_start_job": "Voulez-vous commencer ce travail de livraison ?",
+            "loading": "Chargement des travaux disponibles...",
+            "no_jobs": "Aucun travail disponible en ce moment"
+        },
+
+        "task": {
+            "header": "Tâche actuelle",
+            "subtitle": "Terminez la tâche pour continuer",
+            "progress": "Progrès"
+        }
+    }
+}

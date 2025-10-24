@@ -1,0 +1,208 @@
+{
+    "interact_with_job_npc": "Talk with the job manager",
+    "job_menu_header": "Post op",
+
+    "delivery_job_blip_name": "Post op warehouse",
+
+    "left_group_job": "You successfully left the group",
+    "entered_group_job": "You have successfully joined the group",
+
+    "you_have_job": "You can't join or start a new job, because you already have a delivery job",
+    "max_players_reached_for_this_job": "You can't do this job right now, because there are too many players doing it!",
+    "successfully_started_job": "You have started a new job!",
+
+    "interaction_take_package": "Take package",
+    "interaction_place_package": "Place package",
+
+    "unable_start_job_spawn_point": "Unable to start the job, there is no clear spawnpoints!",
+
+    "interact_with_warehouse_npc_return": "Return pallet",
+
+    "interaction_pickup": "Pickup",
+    "interaction_move_pallet": "Move pallet",
+
+    "textui_carry_place": "[X] - Place",
+    "textui_carry_bag": "[U] - Take out mail",
+    "textui_carry_bag_return": "[U] - Return mail",
+
+    "interact_deliver_npc": "Deliver the goods",
+    "interact_with_warehouse_npc_vehicle": "Return job vehicle",
+    "interact_with_warehouse_npc_return_bag": "Return bag",
+    "interact_with_warehouse_delivery": "Deliver packages",
+
+    "task_pickup_mail": "Collect mail",
+    "task_deliver_mail": "Deliver mail",
+
+    "task_load_veh": "Load the vehicle with packages",
+    "task_return_pallet": "Return the pallet to the warehouse manager",
+    "task_return_to_hq": "Return to the warehouse",
+
+    "load-veh": "Collect the packages and place them in the vehicle",
+    "delivery": "Deliver the packages",
+
+    "interact_collect_mail": "Collect mail",
+    "interact_collect_packages": "Collect packages",
+
+    "progress_collecting_mail": "Collecting mail...",
+
+    "stock-limit": "The packages inside of the facility needs to be delivered out to collect new packages!",
+    "stock-empty": "There is not enough packages inside of the facility to start a delivery job!",
+
+    "vehicle_returned": "The job vehicle was successfully returned",
+    "bag_returned": "The job mail bag was successfully returned",
+
+    "job_finished_go_back": "Job has been finished, go back to the warehouse and talk to the warehouse manager",
+
+    "finished_next_location": "Finished, go to the next location!",
+
+    "delivered_warehouse_package": "Delivered!",
+    "offloaded_all_packages": "Packages have been successfully delivered, return the vehicle!",
+
+    "return_pallet_to_npc": "Return the pallet to warehouse manager!",
+    "deliver_packages": "Go to the marked location and deliver the mail!",
+
+    "job_type_not_supported": "Mail boy job was meant to be done alone, not in a group!",
+    "incorrect_group_pass" : "Incorrect group password!",
+
+    "job_loading_wait": "Job is still loading, please wait before ending",
+    "need_to_have_bag_on_you": "You need to have the bag on you to be able to return it",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Job",
+            "job_stock_title": "Warehouse",
+            "job_rank_title": "Rank"
+        },        "warehouse": {
+            "stock_header": "Warehouse Stock",
+            "stock_description": "Here you can view current inventory stock amount of each package type category. Different package categories are needed for different job types. If there is no stock or too much stock for that package type, you will not be able to start that job.",
+            "features": {
+                "stock_management": {
+                    "title": "Stock Management",
+                    "description": "Monitor and track your inventory levels in real-time"
+                },
+                "inventory_tracking": {
+                    "title": "Inventory Tracking",
+                    "description": "Track stock levels and get alerts for low inventory"
+                },
+                "stock_rotation": {
+                    "title": "Stock Rotation",
+                    "description": "Efficiently manage stock rotation and inventory flow"
+                }
+            }
+        },
+
+        "home": {
+            "groups_header_title": "Groups",
+            "group_job_description": "Start a new job and invite others to work together",
+            "groups_description": "Join existing groups and work as a team",
+            "job_header_title": "Delivery job",
+            "job_header_descriptions": "Looking for a stable, rewarding job? Join the Los Santos Postal Service! As a delivery driver, you'll play a crucial role in safely delivering packages and mail to people throughout the city. Enjoy competitive pay, excellent benefits, and the satisfaction of providing an essential service every day. Work with a dedicated team, operate modern vehicles, and experience the dynamic streets of Los Santos from a unique perspective. No prior experience required; we provide all necessary training.",
+            "start_job": "Start a new job",
+            "join_group": "Join a group",
+            "start_solo_job": "Create new group",
+            "join_group_title": "Join a Group",
+            "features": {
+                "competitive_pay": {
+                    "title": "Competitive Pay",
+                    "description": "Earn great wages with performance bonuses"
+                },
+                "flexible_hours": {
+                    "title": "Flexible Hours",
+                    "description": "Work when it suits you best"
+                },
+                "career_growth": {
+                    "title": "Career Growth",
+                    "description": "Advance through skill levels and unlock new abilities"
+                },
+                "team_environment": {
+                    "title": "Team Environment",
+                    "description": "Work solo or join forces with other operators"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMATION",
+            "group_members_title": "GROUP MEMBERS",
+            "prompt_not": "No",
+            "prompt_yes": "Yes",
+            "group_owner_tag": "OWNER",
+            "group_member_tag": "MEMBER",
+            "group_id": "Group ID: ",
+            "group_password": "Password: ",
+            "group_kick_player_confirm": "Are you sure you want to kick this member?",
+            "group_kick_player_confirm_yes": "Yes",
+            "group_kick_player_confirm_no": "No",
+            "want_to_start_job": "Would you like to start this job?",
+            "group_your_profile": "YOUR PROFILE",
+            "group_start_job": "Start job",
+            "group_leave_job": "Leave job",
+            "job_controls": "Job Controls",
+            "job_statistics": "Job Statistics",
+            "group_end_job": "End Job",
+            "completed_jobs": "Completed orders",
+            "total_earnings": "Total Earnings",
+            "vehicle_warning_title": "Vehicle Not Returned",
+            "vehicle_warning_message": "Do you want to end the job without returning the vehicle? You won't get paid without returning the vehicle.",
+            "end_without_return": "End Without Return",
+            "return_to_job": "Return to Job"
+        },
+        
+        "groups": {
+            "groups_header_title": "Available Groups",
+            "group_title": "Group",
+            "group_password": "Password",
+            "search_groups": "Search groups by ID...",
+            "join_group": "Join Group",
+            "active_status": "Active",
+            "members_count": "Members",
+            "enter_password": "Enter Group Password",
+            "cancel": "Cancel",
+            "join": "Join Group",
+            "subtitle": "Find and join available job groups",
+            "no_groups_title": "No Groups Available",
+            "no_groups_description": "There are currently no groups available to join. Try creating a new group instead."
+        },
+
+        "rank": {
+            "level": "Level",
+            "unlockables": "Unlockable jobs",
+            "required_level": "Required Level:",
+            "rank_unlockable_jobs_header": "Unlockable Jobs",
+            "want_to_start_job": "Would you like to start this job?",
+            "profile_level": "Current Level",
+            "profile_xp": "Experience",
+            "profile_next_level": "Next Level",
+            "job_locked": "Job Locked",
+            "job_unlocked": "Job Unlocked"
+        },
+
+        "selectJobs": {
+            "header": "Select Job Type",
+            "subtitle": "Choose the type of delivery work you want to do",
+            "pickup": {
+                "title": "Pick Up Jobs",
+                "description": "Collect packages from various locations and deliver them back to the warehouse"
+            },
+            "delivery": {
+                "title": "Delivery Jobs",
+                "description": "Deliver packages from the warehouse to various locations around the city"
+            },
+            "select_job": "Select",
+            "stock_status": "Stock Status",
+            "stock_full": "Stock Full",
+            "no_stock": "No Stock",
+            "multiplayer": "Multiplayer",
+            "not_multiplayer": "Not Multiplayer",
+            "want_to_start_job": "Would you like to start this delivery job?",
+            "loading": "Loading available jobs...",
+            "no_jobs": "No jobs available at this time"
+        },
+
+        "task": {
+            "header": "Current Task",
+            "subtitle": "Complete the task to proceed",
+            "progress": "Progress"
+        }
+    }
+}
