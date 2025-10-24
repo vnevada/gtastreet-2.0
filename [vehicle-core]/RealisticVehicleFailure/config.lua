@@ -154,12 +154,12 @@ cfg = {
 repairCfg = {
 	mechanics = {
 		-- {name="Repair Vehicle", id=446, r=25.0, x=-223.576813,  y=-1329.435059,  z=30.890385},	-- LSC Burton
-		{name="Repair Vehicle", id= 446, r= 25.0, x=-211.750, y=-1324.084,  z=30.890},	-- Mirror Park
+		-- {name="Repair Vehicle", id= 446, r= 25.0, x=-211.750, y=-1324.084,  z=30.890},	-- Mirror Park
 		-- -211.750, -1324.084, 30.890, 188.921
 	},
 
 	zone = {
-		{x=-223.576813,  y=-1329.435059,  z=30.890385},	-- LSC Burton
+		-- {x=-223.576813,  y=-1329.435059,  z=30.890385},	-- LSC Burton
 		-- {x=453.298004,  y=-1022.281311,  z=28.419512},	-- LSC Burton
 		-- {x=325.611420,  y=-555.489502,  z=28.743797},	-- LSC Burton
 	},
