@@ -1,288 +1,288 @@
 {
-    "electrical_task_interact": "Fix electrical problem",
-    "electrical_task_progress": "Looking at the reported problem....",
-    "electrical_task_busy": "Someone is already doing this task!",
+    "electrical_task_interact": "Sửa chữa sự cố điện",
+    "electrical_task_progress": "Đang kiểm tra vấn đề được báo cáo...",
+    "electrical_task_busy": "Đã có người đang thực hiện nhiệm vụ này!",
 
-    "job_menu_header": "Electrician",
-    "interact_with_job_npc": "Talk with the job manager",
-    "incorrect_group_pass": "Incorrect group password",
-    "left_group_job": "You successfully left the group",
-    "entered_group_job": "You have successfully joined the group",
+    "job_menu_header": "Thợ điện",
+    "interact_with_job_npc": "Nói chuyện với quản lý công việc",
+    "incorrect_group_pass": "Mật khẩu nhóm không chính xác",
+    "left_group_job": "Bạn đã rời nhóm thành công",
+    "entered_group_job": "Bạn đã tham gia nhóm thành công",
 
-    "you_have_job": "You can't join or start a new job, because you already have a job",
-    "max_players_reached_for_this_job": "You can't do this job right now, because there are too many players doing it!",
-    "successfully_started_job": "You have started a new job!",
-    "job_successfully_finished": "The job has been finished!",
-    "cant_start_job_no_space": "There is no available space to take out a job vehicle!",
+    "you_have_job": "Bạn không thể nhận hoặc bắt đầu công việc mới vì bạn đang có việc làm hiện tại",
+    "max_players_reached_for_this_job": "Không thể làm việc này ngay bây giờ vì đã đủ người tham gia!",
+    "successfully_started_job": "Bạn đã bắt đầu một công việc mới!",
+    "job_successfully_finished": "Công việc đã hoàn thành!",
+    "cant_start_job_no_space": "Không có chỗ trống để lấy xe làm việc!",
 
-    "you_do_not_have_job": "You don't have access to the electrician tablet!", 
-    "not_group_owner_tablet": "Tablet is only accessible to the group leader!",
+    "you_do_not_have_job": "Bạn không có quyền truy cập vào máy tính bảng của thợ điện!",
+    "not_group_owner_tablet": "Chỉ trưởng nhóm mới có thể sử dụng máy tính bảng!",
 
-    "reported_big_power_outage": "There is a major power outage in the city!",
-    "reported_big_power_outage_fixed": "The major power outage has been fixed!",
-    
+    "reported_big_power_outage": "Có sự cố mất điện lớn trong thành phố!",
+    "reported_big_power_outage_fixed": "Sự cố mất điện lớn đã được khắc phục!",
+
     "skills": {
-        "title": "Electrician Skills",
-        "subtitle": "Improve your abilities through experience",
-        "level": "Level",
-        "loading": "Loading skills data..."
+        "title": "Kỹ năng thợ điện",
+        "subtitle": "Nâng cao khả năng của bạn thông qua kinh nghiệm",
+        "level": "Cấp độ",
+        "loading": "Đang tải dữ liệu kỹ năng..."
     },
 
-    "interaction_return_vehicle": "[E] - Return truck and end job",
-    "not_job_vehicle": "This isn't the provided job vehicle!",
-    "job_vehicle_not_finished_loading": "The job vehicle is still loading. Go near the vehicle till you get the keys from it!",
+    "interaction_return_vehicle": "[E] - Trả xe tải và kết thúc công việc",
+    "not_job_vehicle": "Đây không phải là xe được cấp cho công việc!",
+    "job_vehicle_not_finished_loading": "Xe làm việc vẫn đang được tải. Hãy lại gần xe cho đến khi bạn nhận được chìa khóa!",
 
-    "vehicle_toolbox_header": "Tool box",
-    "vehicle_toolbox_interact": "Open toolbox",
-    "vehicle_toolbox_return_interact": "Return tool box item",
-    "electrical_no_tools_fix": "You need: %s!",
+    "vehicle_toolbox_header": "Hộp dụng cụ",
+    "vehicle_toolbox_interact": "Mở hộp dụng cụ",
+    "vehicle_toolbox_return_interact": "Trả lại dụng cụ",
+    "electrical_no_tools_fix": "Bạn cần có: %s!",
 
-    "task_fix_problems": "Fix the electrical problems",
-    "task_drive_to_location": "Drive to the location",
-    "task_use_tablet_to_start": "Use the given tablet/laptop item or command /tablet",
+    "task_fix_problems": "Sửa chữa các sự cố điện",
+    "task_drive_to_location": "Lái xe đến vị trí chỉ định",
+    "task_use_tablet_to_start": "Sử dụng máy tính bảng/laptop hoặc lệnh /tablet để bắt đầu",
 
     "ui": {
         "header": {
-            "job_tab_title": "Job",
-            "job_skills_title": "Skills"
+            "job_tab_title": "Công việc",
+            "job_skills_title": "Kỹ năng"
         },
 
         "home": {
-            "groups_header_title": "Groups",
-            "group_job_description": "Start a new job and invite others to work together",
-            "groups_description": "Join existing groups and work as a team",
-            "job_header_title": "Electrician",
-            "job_header_descriptions": "Looking for a stable, rewarding job? Join Los Santos Electrical Services! As an electrician, you'll play a crucial role in maintaining and repairing electrical systems throughout the city. Enjoy competitive pay, excellent benefits, and the satisfaction of keeping the lights on every day. Work with a dedicated team, operate specialized electrical equipment, and experience the dynamic infrastructure of Los Santos from a unique perspective. No prior experience required; we provide all necessary training.",
-            "start_job": "Start a new job",
-            "join_group": "Join a group",
-            "start_solo_job": "Create new group",
-            "join_group_title": "Join a Group",
+            "groups_header_title": "Nhóm",
+            "group_job_description": "Bắt đầu công việc mới và mời người khác cùng làm",
+            "groups_description": "Tham gia nhóm có sẵn và làm việc cùng nhau",
+            "job_header_title": "Thợ điện",
+            "job_header_descriptions": "Bạn đang tìm một công việc ổn định và hấp dẫn? Hãy gia nhập Dịch vụ Điện lực Los Santos! Là một thợ điện, bạn sẽ đóng vai trò quan trọng trong việc bảo trì và sửa chữa hệ thống điện trên toàn thành phố. Hưởng mức lương cạnh tranh, chế độ đãi ngộ hấp dẫn và niềm vui khi 'giữ ánh sáng luôn bật' mỗi ngày. Làm việc cùng đội ngũ chuyên nghiệp, vận hành các thiết bị chuyên dụng và khám phá cơ sở hạ tầng năng động của Los Santos từ một góc nhìn đặc biệt. Không yêu cầu kinh nghiệm – chúng tôi sẽ đào tạo toàn bộ.",
+            "start_job": "Bắt đầu công việc mới",
+            "join_group": "Tham gia nhóm",
+            "start_solo_job": "Tạo nhóm mới",
+            "join_group_title": "Tham gia nhóm",
             "features": {
                 "competitive_pay": {
-                    "title": "Competitive Pay",
-                    "description": "Earn great wages with performance bonuses"
+                    "title": "Lương hấp dẫn",
+                    "description": "Kiếm thu nhập tốt cùng thưởng theo hiệu suất"
                 },
                 "flexible_hours": {
-                    "title": "Flexible Hours",
-                    "description": "Work when it suits you best"
+                    "title": "Giờ làm linh hoạt",
+                    "description": "Làm việc vào thời gian phù hợp nhất với bạn"
                 },
                 "career_growth": {
-                    "title": "Career Growth",
-                    "description": "Advance through skill levels and unlock new abilities"
+                    "title": "Thăng tiến nghề nghiệp",
+                    "description": "Tăng cấp kỹ năng và mở khóa khả năng mới"
                 },
                 "team_environment": {
-                    "title": "Team Environment",
-                    "description": "Work solo or join forces with other operators"
+                    "title": "Môi trường đồng đội",
+                    "description": "Làm việc một mình hoặc phối hợp cùng người khác"
                 }
             }
         },
 
         "jobStart": {
-            "group_information": "INFORMATION",
-            "group_members_title": "GROUP MEMBERS",
-            "prompt_not": "No",
-            "prompt_yes": "Yes",
-            "group_owner_tag": "OWNER",
-            "group_member_tag": "MEMBER",
-            "group_id": "Group ID: ",
-            "group_password": "Password: ",
-            "group_kick_player_confirm": "Are you sure you want to kick this member?",
-            "group_kick_player_confirm_yes": "Yes",
-            "group_kick_player_confirm_no": "No",
-            "want_to_start_job": "Would you like to start this job?",
-            "group_your_profile": "YOUR PROFILE",
-            "group_start_job": "Start job",
-            "group_leave_job": "Leave job",
-            "job_controls": "Job Controls",
-            "job_statistics": "Job Statistics",
-            "group_end_job": "End Job",
-            "completed_jobs": "Completed Jobs",
-            "total_earnings": "Total Earnings"
+            "group_information": "THÔNG TIN",
+            "group_members_title": "THÀNH VIÊN NHÓM",
+            "prompt_not": "Không",
+            "prompt_yes": "Có",
+            "group_owner_tag": "TRƯỞNG NHÓM",
+            "group_member_tag": "THÀNH VIÊN",
+            "group_id": "ID nhóm: ",
+            "group_password": "Mật khẩu: ",
+            "group_kick_player_confirm": "Bạn có chắc muốn đuổi thành viên này không?",
+            "group_kick_player_confirm_yes": "Có",
+            "group_kick_player_confirm_no": "Không",
+            "want_to_start_job": "Bạn có muốn bắt đầu công việc này không?",
+            "group_your_profile": "HỒ SƠ CỦA BẠN",
+            "group_start_job": "Bắt đầu công việc",
+            "group_leave_job": "Rời nhóm",
+            "job_controls": "Điều khiển công việc",
+            "job_statistics": "Thống kê công việc",
+            "group_end_job": "Kết thúc công việc",
+            "completed_jobs": "Công việc đã hoàn thành",
+            "total_earnings": "Tổng thu nhập"
         },
         
         "groups": {
-            "groups_header_title": "Available Groups",
-            "group_title": "Group",
-            "group_password": "Password",
-            "search_groups": "Search groups by ID...",
-            "join_group": "Join Group",
-            "active_status": "Active",
-            "members_count": "Members",
-            "enter_password": "Enter Group Password",
-            "cancel": "Cancel",
-            "join": "Join Group",
-            "subtitle": "Find and join available job groups",
-            "no_groups_title": "No Groups Available",
-            "no_groups_description": "There are currently no groups available to join. Try creating a new group instead."
+            "groups_header_title": "Danh sách nhóm có sẵn",
+            "group_title": "Nhóm",
+            "group_password": "Mật khẩu",
+            "search_groups": "Tìm nhóm theo ID...",
+            "join_group": "Tham gia nhóm",
+            "active_status": "Đang hoạt động",
+            "members_count": "Thành viên",
+            "enter_password": "Nhập mật khẩu nhóm",
+            "cancel": "Hủy",
+            "join": "Tham gia",
+            "subtitle": "Tìm và tham gia các nhóm công việc có sẵn",
+            "no_groups_title": "Không có nhóm nào",
+            "no_groups_description": "Hiện không có nhóm nào để tham gia. Hãy thử tạo nhóm mới."
         },
 
         "skills": {
-            "title": "Skills",
-            "subtitle": "Improve your abilities through experience",
-            "level": "Level",
-            "to_next_level": "to next level",
-            "next_level": "Next Level",
-            "tip": "Complete electrical jobs to improve your skills and unlock new abilities."
+            "title": "Kỹ năng",
+            "subtitle": "Nâng cao khả năng của bạn qua kinh nghiệm",
+            "level": "Cấp độ",
+            "to_next_level": "đến cấp tiếp theo",
+            "next_level": "Cấp kế tiếp",
+            "tip": "Hoàn thành các nhiệm vụ điện để tăng kỹ năng và mở khóa khả năng mới."
         },
 
         "tablet": {
-            "active_calls": "Reported outages",
-            "no_active_calls": "No reported outages at the moment",
-            "no_pending_calls": "No pending outages requiring attention",
-            "accept_call": "Accept Call",
-            "accept_call_confirm": "Are you sure you want to accept this call?",
-            "electrical_grid_malfunction": "Electrical Grid Malfunction",
-            "yes": "Yes",
-            "no": "No",
-            "clipboard_success": "Copied to clipboard",
-            "waypoint_confirm_title": "Set Waypoint",
-            "waypoint_set": "Waypoint Set",
-            "waypoint_set_description": "The waypoint has been set on your map",
-            "current_job": "Current Job",
-            "arrived": "Arrived",
-            "loaded": "Loaded",
-            "finished": "Finished",
-            "next_step": "Next Step",
-            "cancel_job": "Cancel Job",
-            "cancel_job_confirm": "Are you sure you want to cancel this job?",
-            "password_copied": "Password copied to clipboard",
-            "player_stats": "Player Stats",
-            "job_stats": "Current job Stats",
-            "level": "Level",
-            "completed_jobs": "Completed Jobs",
-            "total_earnings": "Total Earnings",
-            "zone_up_info": "This zone is up and working. No action required.",
-            "zone_down_info": "This zone is down. You can accept the call to fix it.",
-            "zone_taken_info": "This zone is currently being worked on by another group.",
-            "not_active_worker": "You are not an active electrician worker",
-            "tablet_not_accessible": "The tablet app is not accessible."
+            "active_calls": "Sự cố được báo cáo",
+            "no_active_calls": "Hiện không có sự cố nào được báo cáo",
+            "no_pending_calls": "Không có sự cố đang chờ xử lý",
+            "accept_call": "Nhận nhiệm vụ",
+            "accept_call_confirm": "Bạn có chắc muốn nhận nhiệm vụ này không?",
+            "electrical_grid_malfunction": "Sự cố hệ thống điện",
+            "yes": "Có",
+            "no": "Không",
+            "clipboard_success": "Đã sao chép vào clipboard",
+            "waypoint_confirm_title": "Đặt điểm đến",
+            "waypoint_set": "Đã đặt điểm đến",
+            "waypoint_set_description": "Điểm đến đã được đánh dấu trên bản đồ của bạn",
+            "current_job": "Công việc hiện tại",
+            "arrived": "Đã đến nơi",
+            "loaded": "Đã tải",
+            "finished": "Hoàn thành",
+            "next_step": "Bước tiếp theo",
+            "cancel_job": "Hủy công việc",
+            "cancel_job_confirm": "Bạn có chắc muốn hủy công việc này không?",
+            "password_copied": "Đã sao chép mật khẩu vào clipboard",
+            "player_stats": "Thống kê cá nhân",
+            "job_stats": "Thống kê công việc hiện tại",
+            "level": "Cấp độ",
+            "completed_jobs": "Công việc đã hoàn thành",
+            "total_earnings": "Tổng thu nhập",
+            "zone_up_info": "Khu vực này đang hoạt động tốt, không cần xử lý.",
+            "zone_down_info": "Khu vực này đang gặp sự cố. Bạn có thể nhận nhiệm vụ để sửa.",
+            "zone_taken_info": "Khu vực này hiện đang được xử lý bởi nhóm khác.",
+            "not_active_worker": "Bạn hiện không là nhân viên thợ điện đang làm việc",
+            "tablet_not_accessible": "Ứng dụng máy tính bảng không thể truy cập."
         },
 
         "rank": {
-            "level": "Level",
-            "unlockables": "Unlockable jobs",
-            "required_level": "Required Level:"
+            "level": "Cấp độ",
+            "unlockables": "Công việc mở khóa",
+            "required_level": "Yêu cầu cấp:"
         },
 
         "task": {
-            "header": "Current Task",
-            "subtitle": "Complete the task to proceed",
-            "progress": "Progress"
+            "header": "Nhiệm vụ hiện tại",
+            "subtitle": "Hoàn thành nhiệm vụ để tiếp tục",
+            "progress": "Tiến độ"
         },
 
-        "minigames": {
+         "minigames": {
             "tools": {
-                "title": "Tools Selection",
-                "description": "Select the correct tool for each described task to repair the electrical system.",
+                "title": "Chọn dụng cụ",
+                "description": "Chọn đúng dụng cụ cho từng nhiệm vụ được mô tả để sửa hệ thống điện.",
                 "instructions": {
-                    "read": "Read each task description carefully",
-                    "select": "Select the appropriate tool for the task",
-                    "complete": "Complete all tasks before time runs out"
+                    "read": "Đọc kỹ mô tả từng nhiệm vụ",
+                    "select": "Chọn dụng cụ phù hợp",
+                    "complete": "Hoàn thành tất cả nhiệm vụ trước khi hết thời gian"
                 },
-                "task_progress": "Tasks: {{completed}}/{{total}}",
-                "time_remaining": "Time Remaining",
-                "start_button": "Start Tool Selection",
-                "complete_repair": "Complete Repair",
-                "close": "Close",
+                "task_progress": "Nhiệm vụ: {{completed}}/{{total}}",
+                "time_remaining": "Thời gian còn lại",
+                "start_button": "Bắt đầu chọn dụng cụ",
+                "complete_repair": "Hoàn tất sửa chữa",
+                "close": "Đóng",
                 "results": {
                     "won": {
-                        "title": "All Tasks Complete!",
-                        "message": "You've successfully completed all repair tasks."
+                        "title": "Hoàn tất tất cả nhiệm vụ!",
+                        "message": "Bạn đã hoàn thành toàn bộ công việc sửa chữa."
                     },
                     "correct": {
-                        "title": "Correct Tool!",
-                        "message": "{{tool}} is the right tool for this job."
+                        "title": "Dụng cụ chính xác!",
+                        "message": "{{tool}} là dụng cụ phù hợp cho nhiệm vụ này."
                     },
                     "time_up": {
-                        "title": "Time's Up!",
-                        "message": "You ran out of time to select a tool."
+                        "title": "Hết thời gian!",
+                        "message": "Bạn đã hết thời gian để chọn dụng cụ."
                     },
                     "incorrect": {
-                        "title": "Wrong Tool!",
-                        "message": "The correct tool was: {{tool}}"
+                        "title": "Sai dụng cụ!",
+                        "message": "Dụng cụ chính xác là: {{tool}}"
                     }
                 }
             },
             "fuzepattern": {
-                "title": "Fuse Pattern Challenge",
-                "subtitle": "Remember and repeat the sequence",
-                "description": "Watch the sequence of fuse activations and repeat them correctly to complete the challenge.",
+                "title": "Thử thách Mẫu cầu chì",
+                "subtitle": "Ghi nhớ và lặp lại chuỗi",
+                "description": "Quan sát trình tự các cầu chì sáng và lặp lại chính xác để hoàn thành thử thách.",
                 "instructions": {
-                    "watch": "Watch the fuses light up in sequence",
-                    "click": "Click the fuses in the same order",
-                    "complete": "Complete all patterns before time runs out"
+                    "watch": "Quan sát cầu chì sáng lần lượt",
+                    "click": "Nhấp theo đúng thứ tự đã hiển thị",
+                    "complete": "Hoàn thành tất cả chuỗi trước khi hết thời gian"
                 },
-                "pattern_progress": "Pattern {{current}}/{{total}}",
-                "time_remaining": "Time Remaining",
-                "start_button": "Start Challenge",
+                "pattern_progress": "Chuỗi {{current}}/{{total}}",
+                "time_remaining": "Thời gian còn lại",
+                "start_button": "Bắt đầu thử thách",
                 "results": {
                     "correct": {
-                        "next_level": "Correct! Showing next sequence...",
-                        "next_pattern": "Pattern {{pattern}} completed! Starting new pattern..."
+                        "next_level": "Chính xác! Chuỗi tiếp theo...",
+                        "next_pattern": "Chuỗi {{pattern}} đã hoàn thành! Bắt đầu chuỗi mới..."
                     },
-                    "incorrect": "Wrong sequence! Try again.",
-                    "won": "Congratulations, you've completed all patterns!"
+                    "incorrect": "Sai trình tự! Hãy thử lại.",
+                    "won": "Chúc mừng, bạn đã hoàn thành toàn bộ thử thách!"
                 },
-                "close": "Close"
+                "close": "Đóng"
             },
             "distributor": {
-                "title": "Power Distribution",
-                "task_description": "Power on all generators first, then select power levels for each zone without exceeding generator capacity. Generators exceeding capacity will fail.",
-                "description": "Configure power distribution for all zones by first activating all generators, then selecting appropriate power levels for each zone.",
+                "title": "Phân phối điện",
+                "task_description": "Bật tất cả máy phát, sau đó điều chỉnh mức điện cho từng khu vực mà không vượt quá giới hạn công suất.",
+                "description": "Cấu hình phân phối điện bằng cách kích hoạt máy phát và chọn mức công suất phù hợp cho từng khu vực.",
                 "instructions": {
-                    "activate": "Activate all generators to unlock zone power selection",
-                    "capacity": "Each generator has a maximum power capacity in kW",
-                    "select": "Select power levels for zones without exceeding generator limits",
-                    "keep": "Keep all generators below their max capacity",
-                    "complete": "Complete within {{time}} seconds"
+                    "activate": "Kích hoạt tất cả máy phát để mở khóa điều chỉnh khu vực",
+                    "capacity": "Mỗi máy phát có công suất tối đa (kW)",
+                    "select": "Chọn mức công suất cho từng khu vực sao cho không vượt giới hạn",
+                    "keep": "Giữ tất cả máy phát dưới giới hạn công suất",
+                    "complete": "Hoàn thành trong {{time}} giây"
                 },
-                "generators_active": "Generators Active: {{active}}/{{total}}",
-                "generators_in_range": "Generators: {{in_range}}/{{total}}",
-                "zones_in_range": "Zones: {{in_range}}/{{total}}",
-                "power_generators": "Power Generators",
-                "power_zones": "Power Zones",
-                "generator_assigned": "Generator: {{gen}}",
-                "power_level": "Power Level: {{level}} kW",
-                "time_remaining": "Time Remaining",
-                "start_button": "Start Distribution",
+                "generators_active": "Máy phát hoạt động: {{active}}/{{total}}",
+                "generators_in_range": "Máy phát: {{in_range}}/{{total}}",
+                "zones_in_range": "Khu vực: {{in_range}}/{{total}}",
+                "power_generators": "Máy phát điện",
+                "power_zones": "Khu vực điện",
+                "generator_assigned": "Máy phát: {{gen}}",
+                "power_level": "Mức công suất: {{level}} kW",
+                "time_remaining": "Thời gian còn lại",
+                "start_button": "Bắt đầu phân phối",
                 "results": {
                     "won": {
-                        "title": "Distribution Complete",
-                        "message": "All zones powered correctly!"
+                        "title": "Phân phối hoàn tất",
+                        "message": "Tất cả khu vực đã được cấp điện chính xác!"
                     },
                     "failed": {
-                        "title": "Distribution Failed",
+                        "title": "Phân phối thất bại",
                         "message": "{{reason}}"
                     }
                 },
-                "complete": "Complete",
-                "close": "Close"
+                "complete": "Hoàn tất",
+                "close": "Đóng"
             },
             "cables": {
-                "title": "Cable Inspection",
-                "task_description": "Find and mark all cable defects before they pass the scanner",
-                "description": "Find and mark all damaged sections on the electrical cable as they pass through the scanner.",
+                "title": "Kiểm tra cáp điện",
+                "task_description": "Tìm và đánh dấu các lỗi trên cáp trước khi chúng đi qua máy quét.",
+                "description": "Phát hiện và đánh dấu các đoạn cáp bị hư hỏng khi chúng đi qua máy quét điện tử.",
                 "instructions": {
-                    "watch": "Watch for red defects moving along the cable",
-                    "click": "Click defects when they pass through the red scanner",
-                    "miss": "Missing more than {{max}} defects will fail the inspection"
+                    "watch": "Quan sát các vết đỏ di chuyển trên cáp",
+                    "click": "Nhấp khi lỗi đi qua vùng quét đỏ",
+                    "miss": "Bỏ lỡ quá {{max}} lỗi sẽ khiến kiểm tra thất bại"
                 },
-                "defects_found": "Found: {{found}}/{{total}}",
-                "defects_missed": "Missed: {{missed}}/{{max}}",
-                "inspection_progress": "Inspection Progress",
-                "start_button": "Start Inspection",
+                "defects_found": "Đã phát hiện: {{found}}/{{total}}",
+                "defects_missed": "Bỏ sót: {{missed}}/{{max}}",
+                "inspection_progress": "Tiến trình kiểm tra",
+                "start_button": "Bắt đầu kiểm tra",
                 "results": {
                     "won": {
-                        "title": "Inspection Complete",
-                        "message": "All defects found successfully!"
+                        "title": "Kiểm tra hoàn tất",
+                        "message": "Tất cả lỗi đã được phát hiện thành công!"
                     },
                     "failed": {
-                        "title": "Inspection Failed",
-                        "message": "Missed {{missed}} critical defects"
+                        "title": "Kiểm tra thất bại",
+                        "message": "Bỏ sót {{missed}} lỗi nghiêm trọng"
                     }
                 },
-                "complete_repair": "Complete Repair",
-                "close": "Close"
+                "complete_repair": "Hoàn tất sửa chữa",
+                "close": "Đóng"
             }
         }
     }
