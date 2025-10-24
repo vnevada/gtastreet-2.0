@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Addiction Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="addictionUI" class="addiction-container" style="display: none">
+      <div class="main-panel">
+        <div class="header">
+          <div class="title-section">
+            <div class="icon-wrapper">
+              <i class="fas fa-heart-broken"></i>
+            </div>
+            <div class="title-text">
+              <h1>ADDICTION MONITOR</h1>
+              <p>Neural Status Analysis</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <div class="view-toggle-btn" id="viewToggleBtn">
+              <i class="fas fa-compress-alt"></i>
+            </div>
+            <div class="close-btn" id="closeBtn">
+              <i class="fas fa-times"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-overview">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Mental State</span>
+              <span class="stat-value" id="mentalState">STABLE</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Risk Level</span>
+              <span class="stat-value" id="riskLevel">LOW</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="addictions-grid" id="addictionsGrid">
+          <!-- Addiction cards -->
+        </div>
+
+        <div class="bottom-panel">
+          <div class="controls-section">
+            <button class="control-btn" id="detoxBtn">
+              <i class="fas fa-medkit"></i>
+              <span>Request Detox</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="detailModal" class="modal" style="display: none">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modalTitle">Substance Details</h2>
+            <span class="modal-close" id="modalClose">&times;</span>
+          </div>
+          <div class="modal-body" id="modalBody">
+            <!-- Detailed addiction info -->
+          </div>
+        </div>
+      </div>
+
+      <div id="confirmationModal" class="modal" style="display: none">
+        <div class="modal-content confirmation-modal">
+          <div class="modal-header">
+            <h2 id="confirmationTitle">Confirm Treatment</h2>
+            <span class="modal-close" id="confirmationClose">&times;</span>
+          </div>
+          <div class="modal-body" id="confirmationBody">
+            <div class="confirmation-content">
+              <div class="confirmation-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="confirmation-details">
+                <div class="cost-info">
+                  <span class="cost-label">Treatment Cost:</span>
+                  <span class="cost-value" id="confirmationCost">$0</span>
+                </div>
+                <div class="duration-info">
+                  <span class="duration-label">Duration:</span>
+                  <span class="duration-value" id="confirmationDuration"
+                    >0 minutes</span
+                  >
+                </div>
+              </div>
+              <div class="disclaimer">
+                <div class="disclaimer-header">
+                  <i class="fas fa-info-circle"></i>
+                  <span>Important Notice</span>
+                </div>
+                <p class="disclaimer-text">
+                  If you leave the rehabilitation center during treatment, you
+                  will not receive the full benefits and will forfeit your
+                  payment. Please ensure you can remain in the facility for the
+                  entire duration.
+                </p>
+              </div>
+              <div class="confirmation-actions">
+                <button class="confirmation-btn cancel" id="confirmationCancel">
+                  <i class="fas fa-times"></i>
+                  Cancel
+                </button>
+                <button
+                  class="confirmation-btn confirm"
+                  id="confirmationConfirm"
+                >
+                  <i class="fas fa-check"></i>
+                  Proceed
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="jobUI" class="job-container" style="display: none">
+      <div class="main-panel">
+        <div class="header">
+          <div class="title-section">
+            <div class="icon-wrapper job-icon">
+              <i class="fas fa-vial"></i>
+            </div>
+            <div class="title-text">
+              <h1 id="jobUITitle">BLOOD TESTING STATION</h1>
+              <p>Authorized Medical Personnel Access</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <div class="view-toggle-btn" id="jobViewToggleBtn">
+              <i class="fas fa-compress-alt"></i>
+            </div>
+            <div class="close-btn" id="jobCloseBtn">
+              <i class="fas fa-times"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-selection-panel" id="subjectSelectionPanel">
+          <div class="stats-overview">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Available Subjects</span>
+                <span class="stat-value" id="subjectCount">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Priority Cases</span>
+                <span class="stat-value" id="severeCount">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="subjects-grid" id="subjectsGrid">
+            <!-- Subject cards -->
+          </div>
+
+          <div class="controls-section">
+            <button class="control-btn" id="refreshSubjects">
+              <i class="fas fa-sync"></i>
+              <span>Refresh List</span>
+            </button>
+            <button class="control-btn secondary" id="viewHistory">
+              <i class="fas fa-history"></i>
+              <span>Test History</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="blood-testing-panel"
+          id="bloodTestingPanel"
+          style="display: none"
+        >
+          <div class="testing-header">
+            <button class="back-btn" id="backToSelection">
+              <i class="fas fa-arrow-left"></i>
+              <span>Cancel Analysis</span>
+            </button>
+            <div class="subject-info">
+              <div class="subject-name" id="currentSubjectName">
+                Unknown Subject
+              </div>
+              <div class="subject-details" id="currentSubjectDetails">
+                Vial #0000 | Blood Sample Analysis
+              </div>
+            </div>
+          </div>
+
+          <div class="testing-status" id="testingStatus">
+            <div class="status-icon">
+              <i class="fas fa-vial" id="statusIcon"></i>
+            </div>
+            <div class="status-text">
+              <h3 id="statusTitle">Preparing Blood Test</h3>
+              <p id="statusDescription">
+                Please have the subject lie on the testing bed...
+              </p>
+            </div>
+          </div>
+
+          <div class="testing-progress" id="testingProgress">
+            <div class="progress-step" id="step1">
+              <div class="step-icon">
+                <i class="fas fa-flask"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Sample Preparation</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="step1Fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-step" id="step2">
+              <div class="step-icon">
+                <i class="fas fa-microscope"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Toxicology Screening</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="step2Fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-step" id="step3">
+              <div class="step-icon">
+                <i class="fas fa-atom"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Chemical Analysis</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="step3Fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-step" id="step4">
+              <div class="step-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Data Processing</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="step4Fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="blood-results-panel"
+          id="bloodResultsPanel"
+          style="display: none"
+        >
+          <div class="results-header">
+            <button class="back-btn" id="backToSelectionFromResults">
+              <i class="fas fa-arrow-left"></i>
+              <span>New Analysis</span>
+            </button>
+            <div class="subject-info">
+              <div class="subject-name" id="resultsSubjectName">
+                Unknown Subject
+              </div>
+              <div class="subject-details" id="resultsSubjectDetails">
+                Blood Analysis Results
+              </div>
+            </div>
+          </div>
+
+          <div class="results-summary">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div class="summary-info">
+                <span class="summary-label">Mental State</span>
+                <span class="summary-value" id="resultsMentalState"
+                  >STABLE</span
+                >
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="summary-info">
+                <span class="summary-label">Risk Level</span>
+                <span class="summary-value" id="resultsRiskLevel">LOW</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-grid" id="resultsGrid">
+            <!-- Blood test results -->
+          </div>
+        </div>
+
+        <div
+          class="blood-history-panel"
+          id="bloodHistoryPanel"
+          style="display: none"
+        >
+          <div class="history-header">
+            <button class="back-btn" id="backToSelectionFromHistory">
+              <i class="fas fa-arrow-left"></i>
+              <span>Back to Selection</span>
+            </button>
+            <div class="subject-info">
+              <div class="subject-name">Blood Test History</div>
+              <div class="subject-details">
+                Recent laboratory analysis records
+              </div>
+            </div>
+          </div>
+
+          <div class="history-content">
+            <div class="history-stats">
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fas fa-vial"></i>
+                </div>
+                <div class="stat-info">
+                  <div class="stat-label">Total Tests</div>
+                  <div class="stat-value" id="totalTests">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-info">
+                  <div class="stat-label">High Risk Cases</div>
+                  <div class="stat-value" id="highRiskCases">0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="history-grid" id="historyGrid">
+              <!-- History records -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="jobDetailModal" class="modal" style="display: none">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="jobModalTitle">Substance Details</h2>
+            <span class="modal-close" id="jobModalClose">&times;</span>
+          </div>
+          <div class="modal-body" id="jobModalBody">
+            <!-- Detailed addiction info -->
+          </div>
+        </div>
+      </div>
+
+      <div id="treatmentModal" class="modal" style="display: none">
+        <div class="modal-content confirmation-modal">
+          <div class="modal-header">
+            <h2>Authorize Treatment</h2>
+            <span class="modal-close" id="treatmentModalClose">&times;</span>
+          </div>
+          <div class="modal-body">
+            <div class="confirmation-content">
+              <div class="confirmation-icon">
+                <i class="fas fa-syringe"></i>
+              </div>
+              <div class="confirmation-details">
+                <div class="treatment-info">
+                  <span class="treatment-label">Substance:</span>
+                  <span class="treatment-value" id="treatmentSubstance"
+                    >Unknown</span
+                  >
+                </div>
+                <div class="treatment-info">
+                  <span class="treatment-label">Subject:</span>
+                  <span class="treatment-value" id="treatmentSubject"
+                    >Unknown</span
+                  >
+                </div>
+                <div class="treatment-info">
+                  <span class="treatment-label">Cost:</span>
+                  <span class="treatment-value"
+                    >FREE (Medical Authorization)</span
+                  >
+                </div>
+              </div>
+              <div class="disclaimer">
+                <div class="disclaimer-header">
+                  <i class="fas fa-info-circle"></i>
+                  <span>Medical Authorization</span>
+                </div>
+                <p class="disclaimer-text">
+                  This treatment will be administered under medical authority.
+                  The subject will be required to remain in the rehabilitation
+                  facility for the duration of treatment. This action will be
+                  logged in official records.
+                </p>
+              </div>
+              <div class="confirmation-actions">
+                <button class="confirmation-btn cancel" id="treatmentCancel">
+                  <i class="fas fa-times"></i>
+                  Cancel
+                </button>
+                <button class="confirmation-btn confirm" id="treatmentConfirm">
+                  <i class="fas fa-check"></i>
+                  Authorize Treatment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="commitmentModal" class="modal" style="display: none">
+        <div class="modal-content commitment-modal">
+          <div class="modal-header">
+            <h2>Confirm Involuntary Commitment</h2>
+            <span class="modal-close" id="commitmentClose">&times;</span>
+          </div>
+          <div class="modal-body">
+            <div class="commitment-warning">
+              <div class="warning-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="warning-text">
+                <h3>WARNING</h3>
+                <p>
+                  You are about to commit this subject to involuntary
+                  rehabilitation. This action will:
+                </p>
+                <ul>
+                  <li>
+                    Immediately transport the subject to the rehabilitation
+                    facility
+                  </li>
+                  <li>Prevent them from leaving during treatment</li>
+                  <li>Apply full detox treatment at no cost to the subject</li>
+                  <li>Be logged in official records</li>
+                </ul>
+              </div>
+            </div>
+            <div class="commitment-subject-info">
+              <div class="subject-summary" id="commitmentSubjectSummary">
+                <!-- Subject info -->
+              </div>
+            </div>
+            <div class="commitment-actions">
+              <button class="commitment-btn cancel" id="commitmentCancel">
+                <i class="fas fa-times"></i>
+                Cancel
+              </button>
+              <button class="commitment-btn confirm" id="commitmentConfirm">
+                <i class="fas fa-gavel"></i>
+                Confirm Commitment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stomachPumpUI" class="job-container" style="display: none">
+      <div class="main-panel">
+        <div class="header">
+          <div class="title-section">
+            <div class="icon-wrapper job-icon">
+              <i class="fas fa-procedures"></i>
+            </div>
+            <div class="title-text">
+              <h1 id="stomachPumpUITitle">STOMACH PUMP STATION</h1>
+              <p>Emergency Overdose Treatment Facility</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <div class="view-toggle-btn" id="stomachPumpViewToggleBtn">
+              <i class="fas fa-compress-alt"></i>
+            </div>
+            <div class="close-btn" id="stomachPumpCloseBtn">
+              <i class="fas fa-times"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-selection-panel" id="stomachPumpSelectionPanel">
+          <div class="stats-overview">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-user-injured"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Overdosed Patients</span>
+                <span class="stat-value" id="overdosedCount">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Critical Cases</span>
+                <span class="stat-value" id="criticalCount">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="subjects-grid" id="overdosedGrid">
+            <!-- Overdosed patients -->
+          </div>
+
+          <div class="controls-section">
+            <button class="control-btn" id="refreshOverdosed">
+              <i class="fas fa-sync"></i>
+              <span>Refresh List</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="blood-testing-panel" id="stomachPumpProcessPanel" style="display: none">
+          <div class="testing-header">
+            <button class="back-btn" id="backToOverdosedSelection">
+              <i class="fas fa-arrow-left"></i>
+              <span>Cancel Procedure</span>
+            </button>
+            <div class="subject-info">
+              <div class="subject-name" id="pumpPatientName">Unknown Patient</div>
+              <div class="subject-details" id="pumpPatientDetails">Emergency Stomach Pump Procedure</div>
+            </div>
+          </div>
+
+          <div class="testing-status" id="pumpStatus">
+            <div class="status-icon">
+              <i class="fas fa-procedures" id="pumpStatusIcon"></i>
+            </div>
+            <div class="status-text">
+              <h3 id="pumpStatusTitle">Preparing Emergency Procedure</h3>
+              <p id="pumpStatusDescription">Initializing stomach pump equipment and emergency protocols...</p>
+            </div>
+          </div>
+
+          <div class="testing-progress" id="pumpProgress">
+            <div class="progress-step" id="pumpStep1">
+              <div class="step-icon">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Patient Preparation</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="pumpStep1Fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-step" id="pumpStep2">
+              <div class="step-icon">
+                <i class="fas fa-syringe"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Tube Insertion</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="pumpStep2Fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-step" id="pumpStep3">
+              <div class="step-icon">
+                <i class="fas fa-tint"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Gastric Lavage</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="pumpStep3Fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-step" id="pumpStep4">
+              <div class="step-icon">
+                <i class="fas fa-heartbeat"></i>
+              </div>
+              <div class="step-info">
+                <span class="step-label">Recovery Monitoring</span>
+                <div class="step-bar">
+                  <div class="step-fill" id="pumpStep4Fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blood-results-panel" id="stomachPumpResultsPanel" style="display: none">
+          <div class="results-header">
+            <button class="back-btn" id="backToOverdosedFromResults">
+              <i class="fas fa-arrow-left"></i>
+              <span>New Procedure</span>
+            </button>
+            <div class="subject-info">
+              <div class="subject-name" id="resultsPumpPatientName">Unknown Patient</div>
+              <div class="subject-details" id="resultsPumpPatientDetails">Emergency Procedure Results</div>
+            </div>
+          </div>
+
+          <div class="results-summary">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div class="summary-info">
+                <span class="summary-label">Procedure Status</span>
+                <span class="summary-value" id="pumpProcedureStatus">SUCCESS</span>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="summary-info">
+                <span class="summary-label">Recovery Time</span>
+                <span class="summary-value" id="pumpRecoveryTime">15-30 minutes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-grid" id="pumpResultsGrid">
+            <div class="procedure-results">
+              <div class="result-item">
+                <i class="fas fa-check-circle text-success"></i>
+                <span>Nasogastric tube successfully inserted</span>
+              </div>
+              <div class="result-item">
+                <i class="fas fa-check-circle text-success"></i>
+                <span>Stomach contents successfully evacuated</span>
+              </div>
+              <div class="result-item">
+                <i class="fas fa-check-circle text-success"></i>
+                <span>Gastric lavage completed with saline solution</span>
+              </div>
+              <div class="result-item">
+                <i class="fas fa-check-circle text-success"></i>
+                <span>Patient vitals stabilized</span>
+              </div>
+              <div class="result-item">
+                <i class="fas fa-exclamation-triangle text-warning"></i>
+                <span>Continue monitoring for next 24 hours</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="paintingUI" class="painting-container" style="display: none">
+      <div class="main-panel">
+        <div class="header">
+          <div class="title-section">
+            <div class="icon-wrapper painting-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <div class="title-text">
+              <h1 id="paintingUITitle">Therapeutic Painting</h1>
+              <p>Calming Art Therapy Session</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <div class="close-btn" id="paintingCloseBtn">
+              <i class="fas fa-times"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="painting-content">
+          <div class="painting-stats">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-percentage"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Artwork Progress</span>
+                <span class="stat-value" id="paintingCoverage">0%</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-target"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Required Progress</span>
+                <span class="stat-value" id="paintingRequiredCoverage">75%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="painting-workspace">
+            <div class="painting-tools">
+              <div class="tool-section">
+                <h4>Brush Tools</h4>
+                <div class="brush-sizes">
+                  <button class="brush-btn active" data-size="2" title="Small Brush">
+                    <i class="fas fa-circle" style="font-size: 8px;"></i>
+                  </button>
+                  <button class="brush-btn" data-size="5" title="Medium Brush">
+                    <i class="fas fa-circle" style="font-size: 12px;"></i>
+                  </button>
+                  <button class="brush-btn" data-size="10" title="Large Brush">
+                    <i class="fas fa-circle" style="font-size: 16px;"></i>
+                  </button>
+                </div>
+                
+                <div class="tool-modes">
+                  <button class="tool-mode-btn active" data-mode="brush" title="Brush Tool">
+                    <i class="fas fa-paint-brush"></i>
+                  </button>
+                  <button class="tool-mode-btn" data-mode="spray" title="Spray Tool">
+                    <i class="fas fa-spray-can"></i>
+                  </button>
+                  <button class="tool-mode-btn" data-mode="line" title="Line Tool">
+                    <i class="fas fa-minus"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tool-section">
+                <h4>Actions</h4>
+                <div class="tool-actions">
+                  <button class="tool-btn" id="undoBtn" title="Undo (Ctrl+Z)">
+                    <i class="fas fa-undo"></i>
+                    <span>Undo</span>
+                  </button>
+                  <button class="tool-btn" id="clearCanvas" title="Clear Canvas">
+                    <i class="fas fa-trash"></i>
+                    <span>Clear</span>
+                  </button>
+                  <button class="tool-btn" id="eraserTool" title="Eraser">
+                    <i class="fas fa-eraser"></i>
+                    <span>Eraser</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="painting-canvas-area">
+              <div class="canvas-container">
+                <canvas id="paintingCanvas" width="600" height="600"></canvas>
+                <div class="canvas-overlay">
+                  <div class="progress-ring">
+                    <svg class="progress-ring-svg" width="60" height="60">
+                      <circle
+                        class="progress-ring-bg"
+                        stroke="#374151"
+                        stroke-width="4"
+                        fill="transparent"
+                        r="26"
+                        cx="30"
+                        cy="30"/>
+                      <circle
+                        class="progress-ring-progress"
+                        stroke="#3B82F6"
+                        stroke-width="4"
+                        fill="transparent"
+                        r="26"
+                        cx="30"
+                        cy="30"
+                        id="paintingProgressRing"/>
+                    </svg>
+                    <div class="progress-text" id="paintingProgressText">0%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="painting-colors">
+                <div class="tool-section">
+                  <h4>Colors</h4>
+                  <div class="color-palette">
+                    <button class="color-btn active" data-color="#FF0000" style="background-color: #FF0000;" title="Red"></button>
+                    <button class="color-btn" data-color="#FF8C00" style="background-color: #FF8C00;" title="Orange"></button>
+                    <button class="color-btn" data-color="#FFFF00" style="background-color: #FFFF00;" title="Yellow"></button>
+                    <button class="color-btn" data-color="#00FF00" style="background-color: #00FF00;" title="Green"></button>
+                    
+                    <button class="color-btn" data-color="#0000FF" style="background-color: #0000FF;" title="Blue"></button>
+                    <button class="color-btn" data-color="#4B0082" style="background-color: #4B0082;" title="Indigo"></button>
+                    <button class="color-btn" data-color="#8B00FF" style="background-color: #8B00FF;" title="Violet"></button>
+                    <button class="color-btn" data-color="#FF1493" style="background-color: #FF1493;" title="Hot Pink"></button>
+                    
+                    <button class="color-btn" data-color="#8B4513" style="background-color: #8B4513;" title="Saddle Brown"></button>
+                    <button class="color-btn" data-color="#228B22" style="background-color: #228B22;" title="Forest Green"></button>
+                    <button class="color-btn" data-color="#4682B4" style="background-color: #4682B4;" title="Steel Blue"></button>
+                    <button class="color-btn" data-color="#DC143C" style="background-color: #DC143C;" title="Crimson"></button>
+                    
+                    <button class="color-btn" data-color="#FFB6C1" style="background-color: #FFB6C1;" title="Light Pink"></button>
+                    <button class="color-btn" data-color="#98FB98" style="background-color: #98FB98;" title="Pale Green"></button>
+                    <button class="color-btn" data-color="#87CEEB" style="background-color: #87CEEB;" title="Sky Blue"></button>
+                    <button class="color-btn" data-color="#DDA0DD" style="background-color: #DDA0DD;" title="Plum"></button>
+                    
+                    <button class="color-btn" data-color="#FFD700" style="background-color: #FFD700;" title="Gold"></button>
+                    <button class="color-btn" data-color="#C0C0C0" style="background-color: #C0C0C0;" title="Silver"></button>
+                    <button class="color-btn" data-color="#CD7F32" style="background-color: #CD7F32;" title="Bronze"></button>
+                    <button class="color-btn" data-color="#800080" style="background-color: #800080;" title="Purple"></button>
+                    
+                    <button class="color-btn" data-color="#000000" style="background-color: #000000;" title="Black"></button>
+                    <button class="color-btn" data-color="#FFFFFF" style="background-color: #FFFFFF; border: 1px solid #374151;" title="White"></button>
+                    <button class="color-btn" data-color="#808080" style="background-color: #808080;" title="Gray"></button>
+                    <button class="color-btn" data-color="#2F4F4F" style="background-color: #2F4F4F;" title="Dark Slate Gray"></button>
+                  </div>
+                  <div class="color-picker-section">
+                    <label for="colorWheelPicker" class="color-picker-label">Custom Color:</label>
+                    <input type="color" id="colorWheelPicker" class="color-wheel-picker" value="#3B82F6" title="Choose custom color">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="painting-controls">
+            <div class="completion-status" id="paintingCompletionStatus">
+              <i class="fas fa-clock"></i>
+              <span>Continue painting to complete this therapy session</span>
+            </div>
+            <button class="control-btn primary disabled" id="completePaintingBtn" disabled>
+              <i class="fas fa-check"></i>
+              <span>Complete Painting Session</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="clearCanvasModal" class="modal" style="display: none">
+        <div class="modal-content confirmation-modal">
+          <div class="modal-header">
+            <h2>Clear Canvas</h2>
+            <span class="modal-close" id="clearCanvasModalClose">&times;</span>
+          </div>
+          <div class="modal-body">
+            <div class="confirmation-content">
+              <div class="confirmation-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="confirmation-details">
+                <p>Are you sure you want to clear the entire canvas? This action cannot be undone and will erase all your progress.</p>
+              </div>
+              <div class="confirmation-actions">
+                <button class="confirmation-btn cancel" id="clearCanvasCancel">
+                  <i class="fas fa-times"></i>
+                  Cancel
+                </button>
+                <button class="confirmation-btn confirm" id="clearCanvasConfirm">
+                  <i class="fas fa-trash"></i>
+                  Clear Canvas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="notifications" class="notifications-container"></div>
+
+    <script src="script.js"></script>
+
+    <div class="countdown-overlay" id="countdownOverlay" style="display: none;">
+        <div class="countdown-container">
+            <div class="countdown-inner">
+                <div class="countdown-header">
+                    <div class="countdown-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="countdown-title">
+                        <h3 id="countdownTitle">Rehabilitation Time</h3>
+                        <p id="countdownSubtitle">Time remaining in treatment</p>
+                    </div>
+                </div>
+                <div class="countdown-display">
+                    <div class="time-segment">
+                        <span class="time-value" id="hoursValue">00</span>
+                        <span class="time-label">Hours</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-segment">
+                        <span class="time-value" id="minutesValue">00</span>
+                        <span class="time-label">Minutes</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-segment">
+                        <span class="time-value" id="secondsValue">00</span>
+                        <span class="time-label">Seconds</span>
+                    </div>
+                </div>
+                <div class="countdown-progress">
+                    <div class="progress-bar-container">
+                        <div class="countdown-progress-bar">
+                            <div class="countdown-progress-fill" id="countdownProgressFill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressPercentage">0%</span> Complete
+                        </div>
+                    </div>
+                </div>
+                <div class="countdown-status" id="countdownStatus">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Treatment in Progress</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="puzzleUI" style="display: none;">
+      <div class="main-panel">
+        <div class="header">
+          <div class="title-section">
+            <div class="icon-wrapper">
+              <i class="fas fa-puzzle-piece"></i>
+            </div>
+            <div class="title-text">
+              <h1>Therapeutic Puzzle</h1>
+              <p>Complete the tile swap puzzle to progress your recovery</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <button class="close-btn" id="puzzleCloseBtn">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="puzzle-container">
+          <!-- Left Column: Stats and Reference -->
+          <div class="puzzle-left-column">
+            <div class="puzzle-stats-section">
+              <div class="stats-overview">
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-mouse-pointer"></i>
+                  </div>
+                  <div class="stat-info">
+                    <div class="stat-label">MOVES</div>
+                    <div class="stat-value" id="puzzleMoves">0</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-bullseye"></i>
+                  </div>
+                  <div class="stat-info">
+                    <div class="stat-label">TARGET</div>
+                    <div class="stat-value" id="puzzleTarget">25</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="puzzle-reference">
+              <h4>Reference Image</h4>
+              <div class="reference-image-container">
+                <img id="puzzleReferenceImage" class="reference-image" src="" alt="Puzzle Reference">
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Column: Puzzle Board -->
+          <div class="puzzle-center-column">
+            <div class="puzzle-board" id="puzzleBoard">
+              <!-- Puzzle tiles -->
+            </div>
+          </div>
+
+          <!-- Right Column: Controls and Status -->
+          <div class="puzzle-right-column">
+            <div class="puzzle-status-section">
+              <div class="puzzle-status" id="puzzleStatus">
+                <i class="fas fa-clock"></i>
+                <span>Swap adjacent tiles to solve the puzzle</span>
+              </div>
+            </div>
+            
+            <div class="puzzle-actions-section">
+              <button class="control-btn secondary" id="shufflePuzzleBtn">
+                <i class="fas fa-random"></i>
+                <span>New Puzzle</span>
+              </button>
+              <button class="control-btn secondary" id="resetPuzzleBtn">
+                <i class="fas fa-undo"></i>
+                <span>Reset</span>
+              </button>
+              <button class="control-btn primary disabled" id="completePuzzleBtn" disabled>
+                <i class="fas fa-check"></i>
+                <span>Complete Puzzle</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Memory Card Matching UI -->
+    <div id="memoryUI" style="display: none;">
+      <div class="main-panel">
+        <div class="header">
+          <div class="title-section">
+            <div class="icon-wrapper">
+              <i class="fas fa-brain"></i>
+            </div>
+            <div class="title-text">
+              <h1>Memory Training</h1>
+              <p>Match pairs of cards to improve cognitive function</p>
+            </div>
+          </div>
+          <div class="header-controls">
+            <button class="close-btn" id="memoryCloseBtn">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="memory-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">FLIPS</div>
+              <div class="stat-value" id="memoryFlips">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-check-double"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">MATCHES</div>
+              <div class="stat-value" id="memoryMatches">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">ACCURACY</div>
+              <div class="stat-value" id="memoryAccuracy">0%</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">TIME</div>
+              <div class="stat-value" id="memoryTime">0:00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-container">
+          <div class="memory-game-area">
+            <div class="memory-board" id="memoryBoard">
+              <!-- Memory cards will be generated here -->
+            </div>
+          </div>
+
+          <div class="memory-controls">
+            <div class="memory-info">
+              <div class="memory-status" id="memoryStatus">
+                <i class="fas fa-clock"></i>
+                <span>Click cards to flip them and find matching pairs</span>
+              </div>
+              <div class="memory-settings">
+                <div class="difficulty-selector">
+                  <label for="memoryDifficulty">Difficulty:</label>
+                  <select id="memoryDifficulty" class="difficulty-select">
+                    <option value="easy">Easy (4x3)</option>
+                    <option value="medium" selected>Medium (4x4)</option>
+                    <option value="hard">Hard (6x4)</option>
+                  </select>
+                </div>
+                <div class="theme-selector">
+                  <label for="memoryTheme">Theme:</label>
+                  <select id="memoryTheme" class="theme-select">
+                    <option value="nature" selected>Nature</option>
+                    <option value="positive">Positive Symbols</option>
+                    <option value="calming">Calming Colors</option>
+                    <option value="geometric">Geometric Patterns</option>
+                  </select>
+                </div>
+              </div>
+              <div class="memory-actions">
+                <button class="control-btn secondary" id="newMemoryGame">
+                  <i class="fas fa-plus"></i>
+                  <span>New Game</span>
+                </button>
+                <button class="control-btn secondary" id="resetMemoryGame">
+                  <i class="fas fa-undo"></i>
+                  <span>Reset</span>
+                </button>
+                <!-- <button class="control-btn primary disabled" id="completeMemoryGame" disabled>
+                  <i class="fas fa-check"></i>
+                  <span>Complete Session</span>
+                </button> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

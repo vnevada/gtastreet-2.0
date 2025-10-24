@@ -1,0 +1,208 @@
+{
+    "interact_with_job_npc": "Mit dem Jobmanager sprechen",
+    "job_menu_header": "Postamt",
+
+    "delivery_job_blip_name": "Post Lagerhaus",
+
+    "left_group_job": "Du hast die Gruppe erfolgreich verlassen",
+    "entered_group_job": "Du bist der Gruppe erfolgreich beigetreten",
+
+    "you_have_job": "Du kannst keinen neuen Job beginnen, da du bereits einen Lieferauftrag hast",
+    "max_players_reached_for_this_job": "Du kannst diesen Job momentan nicht ausführen, da zu viele Spieler ihn bereits machen!",
+    "successfully_started_job": "Du hast einen neuen Job begonnen!",
+
+    "interaction_take_package": "Paket nehmen",
+    "interaction_place_package": "Paket ablegen",
+
+    "unable_start_job_spawn_point": "Job kann nicht gestartet werden, keine freien Spawnpunkte!",
+
+    "interact_with_warehouse_npc_return": "Palette zurückbringen",
+
+    "interaction_pickup": "Aufheben",
+    "interaction_move_pallet": "Palette bewegen",
+
+    "textui_carry_place": "[X] - Ablegen",
+    "textui_carry_bag": "[U] - Post entnehmen",
+    "textui_carry_bag_return": "[U] - Post zurückgeben",
+
+    "interact_deliver_npc": "Waren liefern",
+    "interact_with_warehouse_npc_vehicle": "Fahrzeug zurückgeben",
+    "interact_with_warehouse_npc_return_bag": "Tasche zurückgeben",
+    "interact_with_warehouse_delivery": "Pakete liefern",
+
+    "task_pickup_mail": "Post sammeln",
+    "task_deliver_mail": "Post ausliefern",
+
+    "task_load_veh": "Fahrzeug mit Paketen beladen",
+    "task_return_pallet": "Palette zum Lagerverwalter zurückbringen",
+    "task_return_to_hq": "Zurück zum Lager",
+
+    "load-veh": "Sammle die Pakete und lade sie ins Fahrzeug",
+    "delivery": "Liefere die Pakete aus",
+
+    "interact_collect_mail": "Post einsammeln",
+    "interact_collect_packages": "Pakete einsammeln",
+
+    "progress_collecting_mail": "Sammle Post...",
+
+    "stock-limit": "Die Pakete im Lager müssen ausgeliefert werden, bevor neue gesammelt werden können!",
+    "stock-empty": "Es sind nicht genug Pakete im Lager, um einen Lieferjob zu starten!",
+
+    "vehicle_returned": "Das Jobfahrzeug wurde erfolgreich zurückgegeben",
+    "bag_returned": "Die Posttasche wurde erfolgreich zurückgegeben",
+
+    "job_finished_go_back": "Job beendet, kehre zum Lager zurück und sprich mit dem Lagerverwalter",
+
+    "finished_next_location": "Fertig, weiter zum nächsten Standort!",
+
+    "delivered_warehouse_package": "Geliefert!",
+    "offloaded_all_packages": "Pakete wurden erfolgreich geliefert, bringe das Fahrzeug zurück!",
+
+    "return_pallet_to_npc": "Bringe die Palette zum Lagerverwalter zurück!",
+    "deliver_packages": "Gehe zum markierten Ort und liefere die Post aus!",
+
+    "job_type_not_supported": "Der Postbotenjob ist für Einzelpersonen gedacht, nicht für Gruppen!",
+    "incorrect_group_pass": "Falsches Gruppenpasswort!",
+
+    "job_loading_wait": "Job lädt noch, bitte warte vor dem Beenden",
+    "need_to_have_bag_on_you": "Du musst die Tasche bei dir haben, um sie zurückgeben zu können",
+
+    "ui": {
+        "header": {
+            "job_tab_title": "Job",
+            "job_stock_title": "Lagerhaus",
+            "job_rank_title": "Rang"
+        },        "warehouse": {
+            "stock_header": "Lagerbestand",
+            "stock_description": "Hier kannst du die aktuelle Bestandsmenge jeder Paketkategorie einsehen. Verschiedene Paketkategorien werden für verschiedene Jobtypen benötigt. Wenn kein oder zu viel Lagerbestand für diesen Pakettyp vorhanden ist, kannst du diesen Job nicht starten.",
+            "features": {
+                "stock_management": {
+                    "title": "Bestandsverwaltung",
+                    "description": "Überwache und verfolge deine Bestandsmengen in Echtzeit"
+                },
+                "inventory_tracking": {
+                    "title": "Inventarverfolgung",
+                    "description": "Verfolge den Lagerbestand und erhalte Benachrichtigungen bei niedrigem Inventar"
+                },
+                "stock_rotation": {
+                    "title": "Bestandsrotation",
+                    "description": "Verwalte effizient die Bestandsrotation und den Warenfluss"
+                }
+            }
+        },
+
+        "home": {
+            "groups_header_title": "Gruppen",
+            "group_job_description": "Starte einen neuen Job und lade andere ein, gemeinsam zu arbeiten",
+            "groups_description": "Tritt bestehenden Gruppen bei und arbeite im Team",
+            "job_header_title": "Lieferjob",
+            "job_header_descriptions": "Suchst du nach einem stabilen, lohnenden Job? Schließe dich dem Postdienst von Los Santos an! Als Lieferfahrer spielst du eine entscheidende Rolle dabei, Pakete und Post sicher zu den Menschen zu bringen. Genieße ein wettbewerbsfähiges Gehalt, ausgezeichnete Leistungen und die Zufriedenheit, jeden Tag einen wichtigen Service zu leisten. Arbeite mit einem engagierten Team, bediene modernste Fahrzeuge und erlebe die dynamischen Straßen von Los Santos aus einer einzigartigen Perspektive. Keine Vorkenntnisse erforderlich; wir stellen alle notwendigen Schulungen zur Verfügung.",
+            "start_job": "Neuen Job starten",
+            "join_group": "Gruppe beitreten",
+            "start_solo_job": "Neue Gruppe erstellen",
+            "join_group_title": "Gruppe beitreten",
+            "features": {
+                "competitive_pay": {
+                    "title": "Wettbewerbsfähige Bezahlung",
+                    "description": "Verdiene tolles Gehalt mit Leistungsprämien"
+                },
+                "flexible_hours": {
+                    "title": "Flexible Arbeitszeiten",
+                    "description": "Arbeite, wann es dir am besten passt"
+                },
+                "career_growth": {
+                    "title": "Karrierewachstum",
+                    "description": "Steige durch Fähigkeitsstufen auf und schalte neue Fähigkeiten frei"
+                },
+                "team_environment": {
+                    "title": "Teamumgebung",
+                    "description": "Arbeite alleine oder schließe dich mit anderen Betreibern zusammen"
+                }
+            }
+        },
+
+        "jobStart": {
+            "group_information": "INFORMATION",
+            "group_members_title": "GRUPPENMITGLIEDER",
+            "prompt_not": "Nein",
+            "prompt_yes": "Ja",
+            "group_owner_tag": "EIGENTÜMER",
+            "group_member_tag": "MITGLIED",
+            "group_id": "Gruppen-ID: ",
+            "group_password": "Passwort: ",
+            "group_kick_player_confirm": "Bist du sicher, dass du dieses Mitglied ausschließen möchtest?",
+            "group_kick_player_confirm_yes": "Ja",
+            "group_kick_player_confirm_no": "Nein",
+            "want_to_start_job": "Möchtest du diesen Job starten?",
+            "group_your_profile": "DEIN PROFIL",
+            "group_start_job": "Job starten",
+            "group_leave_job": "Job verlassen",
+            "job_controls": "Jobsteuerung",
+            "job_statistics": "Jobstatistiken",
+            "group_end_job": "Job beenden",
+            "completed_jobs": "Abgeschlossene Aufträge",
+            "total_earnings": "Gesamteinnahmen",
+            "vehicle_warning_title": "Fahrzeug nicht zurückgegeben",
+            "vehicle_warning_message": "Möchten Sie den Job beenden, ohne das Fahrzeug zurückzugeben? Sie werden nicht bezahlt, wenn Sie das Fahrzeug nicht zurückgeben.",
+            "end_without_return": "Ohne Rückgabe beenden",
+            "return_to_job": "Zurück zum Job"
+        },
+        
+        "groups": {
+            "groups_header_title": "Verfügbare Gruppen",
+            "group_title": "Gruppe",
+            "group_password": "Passwort",
+            "search_groups": "Gruppen nach ID suchen...",
+            "join_group": "Gruppe beitreten",
+            "active_status": "Aktiv",
+            "members_count": "Mitglieder",
+            "enter_password": "Gruppenpasswort eingeben",
+            "cancel": "Abbrechen",
+            "join": "Gruppe beitreten",
+            "subtitle": "Finde und trete verfügbaren Liefergruppen bei",
+            "no_groups_title": "Keine Gruppen verfügbar",
+            "no_groups_description": "Derzeit sind keine Gruppen verfügbar, um beizutreten. Versuche stattdessen, eine neue Gruppe zu erstellen."
+        },
+
+        "rank": {
+            "level": "Stufe",
+            "unlockables": "Freischaltbare Jobs",
+            "required_level": "Benötigte Stufe:",
+            "rank_unlockable_jobs_header": "Freischaltbare Jobs",
+            "want_to_start_job": "Möchtest du diesen Job starten?",
+            "profile_level": "Aktuelle Stufe",
+            "profile_xp": "Erfahrung",
+            "profile_next_level": "Nächste Stufe",
+            "job_locked": "Job Gesperrt",
+            "job_unlocked": "Job Freigeschaltet"
+        },
+
+        "selectJobs": {
+            "header": "Jobtyp auswählen",
+            "subtitle": "Wähle die Art der Lieferarbeit, die du machen möchtest",
+            "pickup": {
+                "title": "Abholjobs",
+                "description": "Pakete von verschiedenen Standorten abholen und zurück zum Lager liefern"
+            },
+            "delivery": {
+                "title": "Lieferjobs",
+                "description": "Pakete vom Lager zu verschiedenen Orten in der Stadt liefern"
+            },
+            "select_job": "Auswählen",
+            "stock_status": "Lagerstatus",
+            "stock_full": "Lager Voll",
+            "no_stock": "Kein Lagerbestand",
+            "multiplayer": "Mehrspieler",
+            "not_multiplayer": "Nicht Mehrspieler",
+            "want_to_start_job": "Möchtest du diesen Lieferjob starten?",
+            "loading": "Verfügbare Jobs werden geladen...",
+            "no_jobs": "Derzeit keine Jobs verfügbar"
+        },
+
+        "task": {
+            "header": "Aktuelle Aufgabe",
+            "subtitle": "Schließe die Aufgabe ab, um fortzufahren",
+            "progress": "Fortschritt"
+        }
+    }
+}
