@@ -269,7 +269,7 @@ end
 
 -- ========== Police ==========
 local policeCoords = {
-    vector3(447.235, -975.876, 30.661),
+    vector3(477.77, -1035.61, 20.00),
     vector3(446.864, -985.005, 43.691)
 }
 local function buildPolice()

@@ -40,6 +40,12 @@ return {
 			durability = 0.4,
 			ammoname = 'ammo-9',
 		},
+		['WEAPON_FN509'] = {
+			label = 'FN509',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
 
 		['WEAPON_HKC45'] = {
 			label = 'HK Compact 45',
