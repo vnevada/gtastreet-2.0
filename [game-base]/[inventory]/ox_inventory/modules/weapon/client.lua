@@ -13,23 +13,23 @@ local Utils = require 'modules.utils.client'
 local Config = {
     Animations = {
         police = {
-            title = 'Withdraw From Your Hip',
-            description = 'Set animation to Police Animation!',
+            title = 'Rút từ hông của bạn',
+            description = 'Thiết lập animation rút súng kiểu cảnh sát!',
             anim = { 'reaction@intimidation@cop@unarmed', 'intro', 200, 'reaction@intimidation@cop@unarmed', 'outro', 200 }
         },
         default_ox = {
-            title = 'Withdraw From Behind',
-            description = 'Set animation to Default OX Animation!',
+            title = 'Rút từ phía sau lưng',
+            description = 'Thiết lập animation mặc định!',
             anim = { 'reaction@intimidation@1h', 'intro', 1200, 'reaction@intimidation@1h', 'outro', 1400 }
         },
         pistol = {
-            title = 'Withdraw From The Front',
-            description = 'Set animation to the Custom Front Holster Animation!',
+            title = 'Rút từ phía trước',
+            description = 'Thiết lập animation rút súng ngắn từ trước!',
             anim = { 'weaponanimation@wlz', 'wlz_clip', 400, 'weaponanimation@wlz', 'wlz_clip', 450 }
         },
         rifle = {
-            title = 'Withdraw From The Chest',
-            description = 'Set animation to the Chest Holster Animation!',
+            title = 'Rút từ ngực',
+            description = 'Thiết lập animation rút súng từ trước ngực!',
             anim = { 'wlz_weaponanimation2@animation', 'wlz_clip', 400, 'wlz_weaponanimation2@animation', 'wlz_clip', 450 }
         },
         heavy = {
@@ -39,17 +39,17 @@ local Config = {
         },
         shotgun = {
             title = 'Shotgun Animation',
-            description = 'Animation for shotguns',
+            description = 'Animation dành cho các loại shotgun',
             anim = { 'wlz_weaponanimation2@animation', 'wlz_clip', 400, 'wlz_weaponanimation2@animation', 'wlz_clip', 450 }
         },
         smg = {
             title = 'SMG Animation',
-            description = 'Animation for SMGs',
+            description = 'Animation dành cho các loại súng tiểu liên (SMG)',
             anim = { 'wlz_weaponanimation2@animation', 'wlz_clip', 400, 'wlz_weaponanimation2@animation', 'wlz_clip', 450 }
         },
         melee = {
             title = 'Melee Animation',
-            description = 'Animation for melee weapons',
+            description = 'Animation dành cho các loại vũ khí cận chiến',
             anim = { 'melee@holster', 'unholster', 200, 'melee@holster', 'holster', 600 }
         }
     },
