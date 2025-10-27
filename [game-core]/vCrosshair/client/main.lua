@@ -2,75 +2,67 @@ local CrosshairCustom = false
 
 CreateThread(function()
     while true do
-        local Sleep = 5000
-        local IsLoaded = ESX.IsPlayerLoaded()
-		if IsLoaded then
+        local Sleep = 500
+        if ESX.IsPlayerLoaded() then
             if LocalPlayer.state.Premium then
                 if LocalPlayer.state.Crosshair and LocalPlayer.state.Crosshair ~= 'default' then
-                    if IsPedArmed(PlayerPedId(), 4 | 2) then
-                        if (IsPlayerFreeAiming(PlayerId())) and GetFollowPedCamViewMode() ~= 3 | 4 then
+                    local ped = PlayerPedId()
+                    if IsPedArmed(ped, 4 | 2) then
+                        -- ✅ Fix: Khi combat script tắt lockon, ta dựa thêm vào control input
+                        local isAiming = IsPlayerFreeAiming(PlayerId())
+                        local isShooting = IsPedShooting(ped)
+                        local aimingInput = IsControlPressed(0, 25) -- chuột phải / LT (nhắm)
+                        local camMode = GetFollowPedCamViewMode()
+
+                        if (isAiming or isShooting or aimingInput)
+                        and (camMode ~= 3 and camMode ~= 4) then
+                            -- ✅ Hiển thị crosshair custom
                             SendNUIMessage({
                                 display = "crosshairShow",
-                                type    = LocalPlayer.state.Crosshair or 'crosshair_gtasa',
+                                type = LocalPlayer.state.Crosshair or 'crosshair_gtasa',
                             })
                             CrosshairCustom = true
                             Sleep = 100
                         else
-                            SendNUIMessage({display = "crosshairHide"})
-                            CrosshairCustom = false
-                            Sleep = 100
+                            if CrosshairCustom then
+                                SendNUIMessage({display = "crosshairHide"})
+                                CrosshairCustom = false
+                            end
+                            Sleep = 300
                         end
                     else
+                        if CrosshairCustom then
+                            SendNUIMessage({display = "crosshairHide"})
+                            CrosshairCustom = false
+                        end
+                        Sleep = 1000
+                    end
+                else
+                    if CrosshairCustom then
                         SendNUIMessage({display = "crosshairHide"})
                         CrosshairCustom = false
-                        Sleep = 100
                     end
+                    Sleep = 1500
                 end
             end
         end
-        Citizen.Wait(Sleep)
+        Wait(Sleep)
     end
 end)
 
+-- 🔧 Ẩn crosshair mặc định GTA khi custom đang bật
 CreateThread(function()
     while true do
-        local Sleep = 5000
-        if LocalPlayer.state.Premium then
-            if LocalPlayer.state.Crosshair and LocalPlayer.state.Crosshair ~= 'default' then
+        local Sleep = 1000
+        if LocalPlayer.state.Premium and LocalPlayer.state.Crosshair and LocalPlayer.state.Crosshair ~= 'default' then
+            if CrosshairCustom then
                 HideHudComponentThisFrame(14)
-                Sleep = 1
-            else
-                if CrosshairCustom then
-                    SendNUIMessage({display = "crosshairHide"})
-                    CrosshairCustom = false
-                end
             end
+            Sleep = 1
+        else
+            ShowHudComponentThisFrame(14)
+            Sleep = 1000
         end
-        Citizen.Wait(Sleep)
+        Wait(Sleep)
     end
 end)
-
-
--- local fontId
-
--- Citizen.CreateThread(function()
---     -- RegisterFontFile('Roboto')
---     -- fontId = RegisterFontId('Roboto')
---     while true do
---         Wait(0)
-
---         SetTextColour(255, 255, 255, 255)
---         SetTextScale(0.4, 0.3)
---         SetTextFont(8)
---         SetTextDropshadow(0, 0, 0, 0, 255)
---         SetTextDropShadow()
---         SetTextOutline()
---         SetTextCentre(true)
-
---         BeginTextCommandDisplayText("STRING")
---         AddTextComponentSubstringPlayerName("<FONT FACE = 'Roboto'>".."Việt Hoá nè!")
---         SetDrawOrigin(-480.930, -644.893, 32.736, 0)
---         EndTextCommandDisplayText(0.0, 0.0)
---         ClearDrawOrigin()
---     end
--- end)

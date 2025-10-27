@@ -4,7 +4,6 @@ local function ApplyCombatSettings()
     if not DoesEntityExist(playerPed) then return end
     SetCanAttackFriendly(playerPed, true, true)
     NetworkSetFriendlyFireOption(true)
-    SetPlayerTargetingMode(0)
     SetPlayerLockon(playerId, false)
     SetPlayerLockonRangeOverride(playerId, 0.0)
     DisablePlayerVehicleRewards(playerId)
