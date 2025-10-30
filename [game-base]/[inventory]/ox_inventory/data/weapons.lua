@@ -33,9 +33,27 @@ return {
 		-- 	durability = 0.2,
 		-- 	ammoname = 'ammo-paint',
 		-- },
+		['WEAPON_PFS9P80'] = {
+			label = 'PFS9P80',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK45'] = {
+			label = 'Glock 45',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
 
 		['WEAPON_GLOCK20'] = {
 			label = 'Glock-20',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_FN509'] = {
+			label = 'FN509',
 			weight = 3000,
 			durability = 0.4,
 			ammoname = 'ammo-9',

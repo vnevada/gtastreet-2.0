@@ -101,9 +101,9 @@ AddEventHandler('cd_easytime:SyncTime', function(data)
     if not PauseSync.state and not self.freeze then
         if self.timemethod == 'game' then
             time_transition = true
-            print('set 1')
+            -- print('set 1')
             SmoothChangeTime(data, 1)
-            print('set 2')
+            -- print('set 2')
             time_transition = false
             self.hours = data.hours
             self.mins = data.mins
@@ -211,10 +211,10 @@ RegisterNUICallback('change', function(data)
     TriggerServerEvent('cd_easytime:ForceUpdate', data.values)
     if data.savesettings then
         NUI_status = false
-        print('Saving Settings - please wait 2 seconds ...')
+        -- print('Saving Settings - please wait 2 seconds ...')
         Wait(2000)
         TriggerServerEvent('cd_easytime:SaveSettings')
-        print('Settings Saved.')
+        -- print('Settings Saved.')
     end
 end)
 

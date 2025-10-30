@@ -27,6 +27,11 @@ data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_666.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_220.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_cribb1.ytyp'
 data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_cribb2.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_666_2.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_66604.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_66603.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/gang/graffiti_gang_22001.ytyp'
+
 
 
 

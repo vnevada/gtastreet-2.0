@@ -147,5 +147,26 @@ Config.Graffiti = {
         hash    = `graffiti_gang_cribb2`,
         folder  = 'gang',
     },
+    ['graffiti_gang_666_2'] = {
+        name    = 'Graffiti 666 02',
+        hash    = `graffiti_gang_666_2`,
+        folder  = 'gang',
+    },
+    ['graffiti_gang_66604'] = {
+        name    = 'Graffiti 666 04',
+        hash    = `graffiti_gang_66604`,
+        folder  = 'gang',
+    },
+    ['graffiti_gang_66603'] = {
+        name    = 'Graffiti 666 03',
+        hash    = `graffiti_gang_66603`,
+        folder  = 'gang',
+    },
+    ['graffiti_gang_22001'] = {
+        name    = 'Graffiti 220 01',
+        hash    = `graffiti_gang_22001`,
+        folder  = 'gang',
+    },
+
 
 }

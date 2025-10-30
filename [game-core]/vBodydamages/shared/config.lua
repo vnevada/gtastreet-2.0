@@ -265,8 +265,9 @@ Config.WeaponDamages = {
     [`WEAPON_SNUBNOSED`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 34, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_GLOCK45`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_PFS9P80`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_FN509`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     
-
+    [`WEAPON_HKMP5K`]        = { ['name'] = 'Ammo SMG', ['head'] = 28, ['torso'] = 18, ['hand'] = 18, ['leg'] = 18 },
     ---------------------------------------------------- Rifles ----------------------------------------------------
     [`WEAPON_ASSAULTRIFLE`]       = { ['name'] = 'Ammo Rifle', ['head'] = 60, ['torso'] = 35, ['hand'] = 25, ['leg'] = 25 },
     [`WEAPON_ASSAULTRIFLE_MK2`]   = { ['name'] = 'Ammo Rifle', ['head'] = 84, ['torso'] = 49, ['hand'] = 35, ['leg'] = 35 },

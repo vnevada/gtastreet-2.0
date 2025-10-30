@@ -51,7 +51,13 @@ return {
 		},
 		consume = 0.3,
 	},
-
+	['electrician_tablet'] = {
+    		label = 'Electrician Tablet',
+	    weight = 500,
+	    stack = true,
+	    close = true,
+	    description = 'A tablet used by electricians to access work data.',
+	},
 	["bandage"]                  = {
 		label = "Bandage",
 		weight = 115,
@@ -71,7 +77,68 @@ return {
 
 	['torture_kit'] = { label = "Bộ đồ tra tấn", weight = 5000, stack = false, close = true},
 	
-	["plateflipper"] = { label = "Plate Flipper", weight = 1000, stack = false, close = true},
+	['forceps'] = {
+    label = 'forceps',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['gauze'] = {
+    label = 'gauze',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['iodine'] = {
+    label = 'iodine',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['bandageg'] = {
+    label = 'Bandage',
+    description = "Stops Bleeding",
+    weight = 30,
+    stack = true
+},
+['pill'] = {
+    label = 'pill',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['surgical-gloves'] = {
+    label = 'surgical gloves',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['surgical-staple'] = {
+    label = 'surgical staple',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['surgical-tray'] = {
+    label = 'surgical tray',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['syringe'] = {
+    label = 'Syringe',
+    description = "",
+    weight = 30,
+    stack = true
+},
+['tape'] = {
+    label = 'Tape',
+    description = "",
+    weight = 30,
+    stack = true
+},
+
+
 
 	['remove_veh_livery'] = {
 		label = 'Remove Livery',
@@ -84,13 +151,7 @@ return {
 			usetime = 1500,
 		}
 	},
-	['electrician_tablet'] = {
-    		label = 'Electrician Tablet',
-	    weight = 500,
-	    stack = true,
-	    close = true,
-	    description = 'A tablet used by electricians to access work data.',
-	},
+
 	["burger"]                   = {
 		label = "Burger",
 		weight = 150,
@@ -1435,7 +1496,18 @@ return {
 		label = "Lucky Wheel Ticket",
 		description = "Lucky Wheel Ticket dùng để quay vòng quay may mắn tại Casino.",
 	},
-
+	["voucher20"]             = {
+		label = "Benny Voucher 20%",
+		description = "Voucher giảm giá 20%.",
+	},
+	["voucher30"]             = {
+		label = "Benny Voucher 30%",
+		description = "Voucher giảm giá 30%.",
+	},
+	["voucher50"]             = {
+		label = "Benny Voucher 50%",
+		description = "Voucher giảm giá 50%.",
+	},
 	-- ['test_chip'] = {
 	-- 	label = 'Chip',
 	-- 	description = 'Chip được sử dụng để Test.',
