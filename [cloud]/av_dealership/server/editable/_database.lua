@@ -155,10 +155,10 @@ function PortTovCore_Vehicle(playerId, model, plates, preowned, dealer, mods, ne
 
     -- TriggerEvent('VehicleControl:server:SetPlayerKeys', playerId, plates)
 
-    MySQL.update('INSERT INTO vehicle_core (identifier, owner, name, type, plate, status, colour, colour2, coords, health, mods) VALUES\n\
-        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', {
+    MySQL.insert('INSERT INTO vehicle_core (identifier, owner, name, type, plate, status, colour, colour2, coords, health, mods) VALUES\n\
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', {
         sqlid,
-        xPlayer.identifier
+        xPlayer.identifier,
         model,
         'personal',
         plates,
