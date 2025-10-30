@@ -483,7 +483,6 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 							Entity(vehResults).state:set('Locked', false, true)
 						end
 
-						print(DumpTable(mods))
 						local vMod = json.decode(vehicle.mods)
 						print(DumpTable(vMod))
 						if vMod and type(vMod) == "table" and next(vMod) then
@@ -549,14 +548,44 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 							if vMod.modSuspension    and vMod.modSuspension   ~= -1 then SetVehicleMod(vehResults, 15, vMod.modSuspension) end -- VMT_SUSPENSION
 							if vMod.modArmor         and vMod.modArmor        ~= -1 then SetVehicleMod(vehResults, 16, vMod.modArmor) end -- VMT_ARMOUR
 
-							-- Turbo / xenon
+							-- Turbo
 							if vMod.modTurbo ~= nil then
 								ToggleVehicleMod(vehResults, 18, vMod.modTurbo) -- VMT_TURBO
 							end
+							
+							-- Xenon
 							if vMod.modXenon ~= nil and vMod.modXenon then
-								ToggleVehicleMod(vehResults, 22, true) -- VMT_XENON_LIGHTS
-								if vMod.xenonColor then
-									SetVehicleHeadlightsColour(vehResults, vMod.xenonColor)
+								ToggleVehicleMod(vehResults, 22, true)
+							else
+								if vMod.xenonColor ~= nil then
+									ToggleVehicleMod(vehResults, 22, true)
+								end
+							end
+
+							if vMod.xenonColor ~= nil then
+								local color = tonumber(vMod.xenonColor)
+								if color >= 0 and color <= 255 then
+									SetVehicleXenonLightsColor(vehResults, color)
+								else
+									SetVehicleXenonLightsColor(vehResults, -1)
+								end
+							end
+
+							-- Neon
+							if vMod.neonEnabled then
+								for i = 0, 3 do
+									SetVehicleNeonLightEnabled(vehResults, i, vMod.neonEnabled[i+1] or false)
+								end
+							end
+							if vMod.neonColor then
+								SetVehicleNeonLightsColour(vehResults, vMod.neonColor[1], vMod.neonColor[2], vMod.neonColor[3])
+							end
+
+							-- Smoke
+							if vMod.modSmokeEnabled ~= nil then
+								ToggleVehicleMod(vehResults, 20, vMod.modSmokeEnabled == true or vMod.modSmokeEnabled == 1)
+								if vMod.tyreSmokeColor then
+									SetVehicleTyreSmokeColor(vehResults, vMod.tyreSmokeColor[1], vMod.tyreSmokeColor[2], vMod.tyreSmokeColor[3])
 								end
 							end
 
@@ -911,10 +940,21 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 				------------------ LIGHTS ------------------
 				if vMod.modXenon ~= nil and vMod.modXenon then
 					ToggleVehicleMod(vehicleId, 22, true)
-					if vMod.xenonColor and vMod.xenonColor >= -1 and vMod.xenonColor <= 12 then
-						SetVehicleHeadlightsColour(vehicleId, vMod.xenonColor)
+				else
+					if vMod.xenonColor ~= nil then
+						ToggleVehicleMod(vehicleId, 22, true)
 					end
 				end
+
+				if vMod.xenonColor ~= nil then
+					local color = tonumber(vMod.xenonColor)
+					if color >= 0 and color <= 255 then
+						SetVehicleXenonLightsColor(vehicleId, color)
+					else
+						SetVehicleXenonLightsColor(vehicleId, -1)
+					end
+				end
+
 
 				------------------ WHEELS ------------------
 				if vMod.wheels ~= nil then
