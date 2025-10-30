@@ -6,10 +6,58 @@
 ------------------------------------------------------------------------
 ------------------------------------------------------------------------
 
+
 -- variables
 local display = false
 local AimAnim = GetResourceKvpString("AimAnim")
 local HolsterAnim = GetResourceKvpString("HolsterAnim")
+
+-- Functions
+function SetDisplay(bool)
+    display = bool
+    SetNuiFocus(bool, bool)
+    SendNUIMessage({
+        type = "open",
+        status = bool
+    })
+    print('UI Display', bool)
+end
+
+function CheckWeapon(ped)
+	if IsEntityDead(ped) then
+		blocked = false
+			return false
+		else
+			for i = 1, #config.DrawingWeapons do
+				if GetHashKey(config.DrawingWeapons[i]) == GetSelectedPedWeapon(ped) then
+					return true
+				end
+			end
+		return false
+	end
+end
+
+function CheckWeapon2(ped)
+	if IsEntityDead(ped) then
+		blocked = false
+			return false
+		else
+			for i = 1, #config.AimWeapons do
+				if GetHashKey(config.AimWeapons[i]) == GetSelectedPedWeapon(ped) then
+					return true
+				end
+			end
+		return false
+	end
+end
+
+function loadAnimDict(dict)
+	while (not HasAnimDictLoaded(dict)) do
+		RequestAnimDict(dict)
+		Citizen.Wait(50)
+	end
+end
+
 
 RegisterCommand('ngunaim', function(source)
     if LocalPlayer.state.Premium then
@@ -17,57 +65,50 @@ RegisterCommand('ngunaim', function(source)
     end
 end)
 
+RegisterCommand('ngunaim', function(source, args)
+    if LocalPlayer.state.Premium then
+        
+        if tonumber(args[1]) == 1 then
+            SetResourceKvp("AimAnim", "nil")
+            AimAnim = GetResourceKvpString("AimAnim")
+        end
+        if tonumber(args[1]) == 2 then
+            SetResourceKvp("AimAnim", "GangsterAS")
+            AimAnim = GetResourceKvpString("AimAnim")
+        end
+        if tonumber(args[1]) == 3 then
+            SetResourceKvp("AimAnim", "HillbillyAS")
+            AimAnim = GetResourceKvpString("AimAnim")
+        end
+        if tonumber(args[1]) == 4 then
+            SetResourceKvp("HolsterAnim", "nil")
+            HolsterAnim = GetResourceKvpString("HolsterAnim")
+        end
+        if tonumber(args[1]) == 5 then
+            SetResourceKvp("HolsterAnim", "BackHolsterAnimation")
+            HolsterAnim = GetResourceKvpString("HolsterAnim")
+        end
+        if tonumber(args[1]) == 6 then
+            SetResourceKvp("HolsterAnim", "SideHolsterAnimation")
+            HolsterAnim = GetResourceKvpString("HolsterAnim")
+        end
+        if tonumber(args[1]) == 7 then
+            SetResourceKvp("HolsterAnim", "FrontHolsterAnimation")
+            HolsterAnim = GetResourceKvpString("HolsterAnim")
+        end
+        if tonumber(args[1]) == 8 then
+            SetResourceKvp("HolsterAnim", "AgressiveFrontHolsterAnimation")
+            HolsterAnim = GetResourceKvpString("HolsterAnim")
+        end
+        if tonumber(args[1]) == 8 then
+            SetResourceKvp("HolsterAnim", "SideLegHolsterAnimation")
+            HolsterAnim = GetResourceKvpString("HolsterAnim")
+        end
+    end
+end)
+
 -- Close when NUI callback is close.
 RegisterNUICallback("close", function(data)
-    SetDisplay(false)
-end)
-
--- Click on images callback.
-RegisterNUICallback("1", function(data)
-    SetResourceKvp("AimAnim", "nil")
-    AimAnim = GetResourceKvpString("AimAnim")
-    SetDisplay(false)
-end)
-RegisterNUICallback("2", function(data)
-    SetResourceKvp("AimAnim", "GangsterAS")
-    AimAnim = GetResourceKvpString("AimAnim")
-    SetDisplay(false)
-end)
-RegisterNUICallback("3", function(data)
-    SetResourceKvp("AimAnim", "HillbillyAS")
-    AimAnim = GetResourceKvpString("AimAnim")
-    SetDisplay(false)
-end)
-
-RegisterNUICallback("4", function(data)
-    SetResourceKvp("HolsterAnim", "nil")
-    HolsterAnim = GetResourceKvpString("HolsterAnim")
-    SetDisplay(false)
-end)
-RegisterNUICallback("5", function(data)
-    SetResourceKvp("HolsterAnim", "BackHolsterAnimation")
-    HolsterAnim = GetResourceKvpString("HolsterAnim")
-    SetDisplay(false)
-end)
-RegisterNUICallback("6", function(data)
-    SetResourceKvp("HolsterAnim", "SideHolsterAnimation")
-    HolsterAnim = GetResourceKvpString("HolsterAnim")
-    SetDisplay(false)
-end)
-
-RegisterNUICallback("7", function(data)
-    SetResourceKvp("HolsterAnim", "FrontHolsterAnimation")
-    HolsterAnim = GetResourceKvpString("HolsterAnim")
-    SetDisplay(false)
-end)
-RegisterNUICallback("8", function(data)
-    SetResourceKvp("HolsterAnim", "AgressiveFrontHolsterAnimation")
-    HolsterAnim = GetResourceKvpString("HolsterAnim")
-    SetDisplay(false)
-end)
-RegisterNUICallback("9", function(data)
-    SetResourceKvp("HolsterAnim", "SideLegHolsterAnimation")
-    HolsterAnim = GetResourceKvpString("HolsterAnim")
     SetDisplay(false)
 end)
 
@@ -334,48 +375,3 @@ CreateThread(function()
         Citizen.Wait(100)
     end
 end)
-
--- Functions
-function SetDisplay(bool)
-    display = bool
-    SetNuiFocus(bool, bool)
-    SendNUIMessage({
-        type = "open",
-        status = bool
-    })
-end
-
-function CheckWeapon(ped)
-	if IsEntityDead(ped) then
-		blocked = false
-			return false
-		else
-			for i = 1, #config.DrawingWeapons do
-				if GetHashKey(config.DrawingWeapons[i]) == GetSelectedPedWeapon(ped) then
-					return true
-				end
-			end
-		return false
-	end
-end
-
-function CheckWeapon2(ped)
-	if IsEntityDead(ped) then
-		blocked = false
-			return false
-		else
-			for i = 1, #config.AimWeapons do
-				if GetHashKey(config.AimWeapons[i]) == GetSelectedPedWeapon(ped) then
-					return true
-				end
-			end
-		return false
-	end
-end
-
-function loadAnimDict(dict)
-	while (not HasAnimDictLoaded(dict)) do
-		RequestAnimDict(dict)
-		Citizen.Wait(50)
-	end
-end

@@ -4,7 +4,7 @@
     <Item key="GangFemale">
       <Fallback>Gang</Fallback>
       <WeaponAnimations>
-        <Item key="WEAPON_ADVANCEDRIFLE">
+        <Item key="WEAPON_HK416A">
           <CoverMovementClipSetHash />
           <CoverMovementExtraClipSetHash />
           <CoverAlternateMovementClipSetHash />
