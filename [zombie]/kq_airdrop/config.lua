@@ -1,7 +1,7 @@
 Config = {}
 
 -- Enabled additional debug prints as well as displays all the possible (automatic) drop zones on the map
-Config.debug = true
+Config.debug = false
 
 
 --- SETTINGS FOR ESX
@@ -34,6 +34,7 @@ Config.item = {
 			'food',
 			'drink',
 			'medical',
+			'beer',
 		},
 	}
 }
@@ -53,7 +54,7 @@ Config.misc = {
 	flareLifetime = 120, -- time in seconds
 
 	-- Whether or not to show the planes on the map
-	planeBlips = true,
+	planeBlips = false,
 
 	-- Whether or not to show the crates on the map
 	crateBlips = true,
@@ -88,7 +89,7 @@ Config.plane = {
 	-- before dropping the crates
 
 	-- Recommended values between 20 and 100. Anything under or over may cause visual issues
-	flightSpeed = 100.0,
+	flightSpeed = 60.0,
 }
 
 -------------------------------------------------
@@ -186,18 +187,22 @@ Config.types = {
 		chunks = 'prop_ld_crate_lid_01',
 		loot = {
 			radius = 4.0,
-			amount = 3,
+			amount = 8,
 			loot = {
 				{
 					hash = 'prop_mil_crate_01',
 					items = {
-						{ item = 'WEAPON_ASSAULTSHOTGUN', chance = 10, amount = { min = 1, max = 1 } },
-						{ item = 'WEAPON_ASSAULTRIFLE_MK2', chance = 12, amount = { min = 1, max = 1 } },
-						{ item = 'WEAPON_ADVANCEDRIFLE', chance = 15, amount = { min = 1, max = 1 } },
-						{ item = 'WEAPON_GLOCK20', chance = 30, amount = { min = 1, max = 1 } },
-						{ item = 'WEAPON_SNIPERRIFLE', chance = 8, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_GLOCK45', chance = 14, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_PFS9P80', chance = 14, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_GLOCK20', chance = 11, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_FN509', chance = 10, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_HK416A', chance = 10, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_AK74', chance = 11, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_MP5SDFM', chance = 10, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_MPX', chance = 10, amount = { min = 1, max = 1 } },
+						{ item = 'WEAPON_M4A1', chance = 10, amount = { min = 1, max = 1 } },
 					},
-					chance = 30,
+					chance = 100,
 					textureVariation = 0,
 					minimumDistanceBetween = 1.0,
 					offset = { x = 0.0, y = 0.0, z = 0.0 },
@@ -212,21 +217,21 @@ Config.types = {
 	},
 
 	['ammo'] = {
-		amount = 2,
+		amount = 3,
 		model = 'xm3_prop_xm3_box_pile_tq_01a',
 		chunks = 'prop_ld_crate_lid_01',
 		loot = {
-			radius = 4.0,
-			amount = 3,
+			radius = 2.0,
+			amount = 10,
 			loot = {
 				{
 					hash = 'hei_prop_hei_ammo_pile',
 					items = {
-						{ item = 'ammo-9', chance = 40, amount = { min = 10, max = 30 } },
-						{ item = 'ammo-rifle', chance = 25, amount = { min = 15, max = 40 } },
-						{ item = 'ammo-rifle2', chance = 15, amount = { min = 10, max = 25 } },
-						{ item = 'ammo-shotgun', chance = 12, amount = { min = 5, max = 15 } },
-						{ item = 'ammo-sniper', chance = 8, amount = { min = 3, max = 10 } },
+						{ item = 'ammo-9', chance = 40, amount = { min = 20, max = 40 } },
+						{ item = 'ammo-rifle', chance = 25, amount = { min = 25, max = 50 } },
+						{ item = 'ammo-rifle2', chance = 15, amount = { min = 20, max = 35 } },
+						{ item = 'ammo-shotgun', chance = 12, amount = { min = 15, max = 25 } },
+						{ item = 'ammo-sniper', chance = 8, amount = { min = 5, max = 15 } },
 					},
 					chance = 30,
 					textureVariation = 0,
@@ -248,7 +253,7 @@ Config.types = {
 		chunks = 'prop_ld_crate_lid_01',
 		loot = {
 			radius = 5.0,
-			amount = 5,
+			amount = 8,
 			loot = {
 				{
 					hash = 'xm3_prop_xm3_product_box_01',
@@ -286,7 +291,7 @@ Config.types = {
 		chunks = 'prop_ld_crate_lid_01',
 		loot = {
 			radius = 5.0,
-			amount = 4,
+			amount = 8,
 			loot = {
 				{
 					hash = 'xm3_prop_xm3_crate_phac_01b',
@@ -318,13 +323,14 @@ Config.types = {
 		chunks = 'prop_ld_crate_lid_01',
 		loot = {
 			radius = 3.5,
-			amount = 4,
+			amount = 8,
 			loot = {
 				{
 					hash = 'ba_prop_battle_crate_m_medical', -- 
 					items = {
-						{ item = 'bandage', chance = 70, amount = { min = 1, max = 3 } },
-						{ item = 'medikit', chance = 30, amount = { min = 1, max = 1 } },
+						{ item = 'bandage', chance = 70, amount = { min = 3, max = 10 } },
+						{ item = 'medikit', chance = 15, amount = { min = 1, max = 3 } },
+						{ item = 'medkit', chance = 15, amount = { min = 1, max = 3 } },
 					},
 					chance = 70,
 					textureVariation = 0,
@@ -339,102 +345,37 @@ Config.types = {
 			},
 		},
 	},
-
-
-	['coke'] = {
+	['beer'] = {
 		amount = 1,
-		model = 'xm3_prop_xm3_box_pile_tq_01a',
+		model = 'xm3_prop_xm3_crate_phac_01b',
 		chunks = 'prop_ld_crate_lid_01',
 		loot = {
-			-- Radius around which items will spawn from the crashed plane
-			radius = 5.0,
-			-- Amount of loot items that will be spawned
+			radius = 3.5,
 			amount = 8,
 			loot = {
 				{
-					hash = 'm23_1_prop_m31_roostercrate_03a',
+					hash = 'xm3_prop_xm3_crate_phac_01b',
 					items = {
-						{
-							item = 'kq_cocaine_brick',
-							chance = 100,
-							amount = {
-								min = 1,
-								max = 1,
-							},
-						}
-					},
-					chance = 100,
-					textureVariation = 0,
-					minimumDistanceBetween = 1.0,
-					offset = {
-						x = 0.0, y = 0.0, z = 0.0,
-					},
-					animation = Config.pickupAnimation,
-					labelSingular = 'Cocaine brick',
-					labelPlurar = 'Cocaine brick',
-					collectMessage = 'Pickup the cocaine brick',
-					icon = 'fas fa-box',
-				},
-			},
-		},
-	},
-	['tequila'] = {
-		amount = 1,
-		model = 'prop_lev_crate_01',
-		chunks = 'prop_ld_crate_lid_01',
-		loot = {
-			-- Radius around which items will spawn from the crashed plane
-			radius = 5.0,
-			-- Amount of loot items that will be spawned
-			amount = 8,
-			loot = {
-				{
-					hash = 'xm3_prop_xm3_product_box_01',
-					items = {
-						{
-							item = 'kq_tequila',
-							chance = 100,
-							amount = {
-								min = 2,
-								max = 3,
-							},
-						}
+						{ item = 'b52-cocktail', chance = 37, amount = { min = 3, max = 10 } },
+						{ item = 'vodka', chance = 8, amount = { min = 1, max = 5 } },
+						{ item = 'whiskey', chance = 8, amount = { min = 1, max = 5 } },
+						{ item = 'jagerbomb-cocktail', chance = 8, amount = { min = 1, max = 5 } },
+						{ item = 'knockout-cocktail', chance = 8, amount = { min = 1, max = 5 } },
+						{ item = 'macallan-1926', chance = 8, amount = { min = 1, max = 5 } },
+						{ item = 'jagermeister', chance = 8, amount = { min = 1, max = 5 } },
+						{ item = 'rum', chance = 8, amount = { min = 1, max = 5 } },
+						{ item = 'vodkanga', chance = 7, amount = { min = 1, max = 5 } },
+
 					},
 					chance = 70,
 					textureVariation = 0,
 					minimumDistanceBetween = 1.0,
-					offset = {
-						x = 0.0, y = 0.0, z = 0.0,
-					},
+					offset = { x = 0.0, y = 0.0, z = 0.0 },
 					animation = Config.pickupAnimation,
-					labelSingular = 'Tequila box',
-					labelPlurar = 'Tequila boxes',
-					collectMessage = 'Pickup the tequila box',
-					icon = 'fas fa-box',
-				},
-				{
-					hash = 'prop_tequila_bottle',
-					items = {
-						{
-							item = 'kq_tequila',
-							chance = 100,
-							amount = {
-								min = 1,
-								max = 1,
-							},
-						}
-					},
-					chance = 30,
-					textureVariation = 0,
-					minimumDistanceBetween = 1.0,
-					offset = {
-						x = 0.0, y = 0.0, z = 0.0,
-					},
-					animation = Config.pickupAnimation,
-					labelSingular = 'Tequila bottle',
-					labelPlurar = 'Tequila bottle',
-					collectMessage = 'Pickup the tequila bottle',
-					icon = 'fas fa-box',
+					labelSingular = 'Medical Supply Crate',
+					labelPlurar = 'Medical Crates',
+					collectMessage = 'You found medical supplies!',
+					icon = 'fas fa-briefcase-medical',
 				},
 			},
 		},

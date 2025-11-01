@@ -8,6 +8,118 @@ WeaponsByHash = {
 		recoil = { vehiclePitch = 0, vehicleYaw = 0, gripMultiplier = 0, suppressorMultiplier = 0, pitch = 0, yaw = 0, force = 0 },
 		components = { suppressor = nil, grip = nil }
 	},
+	-- start of Zombie weapon
+	
+	[GetHashKey('WEAPON_MINIUZI')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MINIUZI',
+		Name = "WEAPON_MINIUZI",
+		NameSec = 'WEAPON_MINIUZI',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 1.6, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_MCXRATTLER')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MCXRATTLER',
+		Name = "WEAPON_MCXRATTLER",
+		NameSec = 'WEAPON_MCXRATTLER',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.6, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_MK47BANSHEE2')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MK47BANSHEE2',
+		Name = "WEAPON_MK47BANSHEE2",
+		NameSec = 'WEAPON_MK47BANSHEE2',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.6, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_MK47BANSHEE')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MK47BANSHEE',
+		Name = "WEAPON_MK47BANSHEE",
+		NameSec = 'WEAPON_MK47BANSHEE',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.6, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_AK74')] =
+	{
+		PickupName = 'PICKUP_WEAPON_AK74',
+		Name = "WEAPON_AK74",
+		NameSec = 'WEAPON_AK74',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.6, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_MCXSPEAR')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MCXSPEAR',
+		Name = "PICKUP_WEAPON_MCXSPEAR",
+		NameSec = 'WEAPON_MCXSPEAR',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.6, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_HKUMP')] =
+	{
+		PickupName = 'PICKUP_WEAPON_HKUMP',
+		Name = "WEAPON_HKUMP",
+		NameSec = 'WEAPON_HKUMP',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 1.6, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_MP5SDFM')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MP5SDFM',
+		Name = "WEAPON_MP5SDFM",
+		NameSec = 'WEAPON_MP5SDFM',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.1, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_MK18')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MK18',
+		Name = "WEAPON_MK18",
+		NameSec = 'WEAPON_MK18',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.1, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_HK417')] =
+	{
+		PickupName = 'PICKUP_WEAPON_HK417',
+		Name = "WEAPON_HK417",
+		NameSec = 'WEAPON_HK417',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.1, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_MPX')] =
+	{
+		PickupName = 'PICKUP_WEAPON_MPX',
+		Name = "GLOCK17G4T",
+		NameSec = 'WEAPON_MPX',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 1.5, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_M4A1')] =
+	{
+		PickupName = 'PICKUP_WEAPON_M4A1',
+		Name = "GLOCK18C",
+		NameSec = 'WEAPON_M4A1',
+		ModelHashKey = "w_pi_glock20",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 4.1, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	-- end of Zombie weapon
+
 	-- new Addon
 	[GetHashKey('WEAPON_GLOCK45')] =
 	{

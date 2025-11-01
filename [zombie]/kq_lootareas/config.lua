@@ -8,7 +8,7 @@ Config.esxSettings = {
     enabled = true,
     oldEsx = false,
     -- Whether or not to use the new ESX export method
-    useNewESXExport = false,
+    useNewESXExport = true,
 }
 
 --- SETTINGS FOR QBCORE
@@ -18,7 +18,7 @@ Config.qbSettings = {
 }
 
 Config.target = {
-    enabled = false,
+    enabled = true,
     system = 'ox_target' -- 'qtarget' or 'qb-target' or 'ox_target'  (Other systems might work as well)
 }
 
@@ -35,5 +35,7 @@ Config.keybinds = {
 -- List of JSON areas located within the `json_areas` folder (withot the file format (.json))
 -- After adding a new area. Make sure to do `/refresh` on your server before restarting the script.
 Config.jsonAreas = {
-    --'example_area',
+    'lspd1',
+    'hospital',
+    'ammo',
 }

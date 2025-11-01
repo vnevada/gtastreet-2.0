@@ -1,0 +1,69 @@
+{
+  "name": "ammo",
+  "renderDistance": 50,
+  "coords": {
+    "x": 388.94,
+    "y": -1620.05,
+    "z": 29.29
+  },
+  "radius": 8,
+  "amount": 20,
+  "regrowTime": 5800,
+  "blip": {
+    "blipVisible": false,
+    "areaVisible": false,
+    "icon": 306,
+    "color": 2,
+    "scale": 1
+  },
+  "items": [
+    {
+      "item": "ammo-9",
+      "chance": 35,
+      "amount": {
+        "min": 120,
+        "max": 320
+      }
+    },
+    {
+      "item": "ammo-rifle",
+      "chance": 30,
+      "amount": {
+        "min": 90,
+        "max": 200
+      }
+    },
+    {
+      "item": "ammo-rifle2",
+      "chance": 35,
+      "amount": {
+        "min": 100,
+        "max": 200
+      }
+    }
+  ],
+  "props": [
+    {
+      "hash": "hei_prop_hei_ammo_pile",
+      "textureVariation": 0,
+      "minimumDistanceBetween": 0.5,
+      "chance": 100,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "collectMessage": "Open crate",
+      "labelSingular": "",
+      "labelPlurar": "",
+      "upsideDown": false,
+      "forceZCoordinate": false,
+      "icon": "fas fa-wine-bottle"
+    }
+  ]
+}

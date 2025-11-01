@@ -1,0 +1,61 @@
+{
+  "name": "lspd",
+  "renderDistance": 50,
+  "coords": {
+    "x": -269.6,
+    "y": -665.42,
+    "z": 33.25
+  },
+  "radius": 30,
+  "amount": 5,
+  "regrowTime": 3600,
+  "blip": {
+    "blipVisible": false,
+    "areaVisible": false,
+    "icon": 306,
+    "color": 2,
+    "scale": 1
+  },
+  "items": [
+    {
+      "item": "bandage",
+      "chance": 100,
+      "amount": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    {
+      "item": "medikit",
+      "chance": 100,
+      "amount": {
+        "min": 1,
+        "max": 4
+      }
+    }
+  ],
+  "props": [
+    {
+      "hash": "prop_mil_crate_01",
+      "textureVariation": 0,
+      "minimumDistanceBetween": 1,
+      "chance": 100,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "collectMessage": "Open crate",
+      "labelSingular": "",
+      "labelPlurar": "",
+      "upsideDown": false,
+      "forceZCoordinate": false,
+      "icon": "fas fa-wine-bottle"
+    }
+  ]
+}

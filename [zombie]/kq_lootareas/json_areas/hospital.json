@@ -1,0 +1,69 @@
+{
+  "name": "hospital",
+  "renderDistance": 50,
+  "coords": {
+    "x": 302.53,
+    "y": -1444.36,
+    "z": 28.79
+  },
+  "radius": 10,
+  "amount": 30,
+  "regrowTime": 1800,
+  "blip": {
+    "blipVisible": false,
+    "areaVisible": false,
+    "icon": 306,
+    "color": 2,
+    "scale": 1
+  },
+  "items": [
+    {
+      "item": "bandage",
+      "chance": 35,
+      "amount": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    {
+      "item": "medkit",
+      "chance": 35,
+      "amount": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    {
+      "item": "antidote",
+      "chance": 30,
+      "amount": {
+        "min": 1,
+        "max": 10
+      }
+    }
+  ],
+  "props": [
+    {
+      "hash": "ba_prop_battle_crate_m_medical",
+      "textureVariation": 0,
+      "minimumDistanceBetween": 0.5,
+      "chance": 100,
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "collectMessage": "Medical Crate",
+      "labelSingular": "",
+      "labelPlurar": "",
+      "upsideDown": false,
+      "forceZCoordinate": false,
+      "icon": ""
+    }
+  ]
+}

@@ -39,6 +39,7 @@ Config.CarryItemsEnabled = true -- Should the Carry Items system be enabled
     tgiann-inventory
     codem-inventory
     origen_inventory
+    jaksam_inventory
 ]]
 
 Config.Target = nil
@@ -129,10 +130,12 @@ Config.WeatherSyncResource = 'cd_easytime' -- The weather sync system resource f
     renewed-weathersync
     qb-weathersync
     cd_easytime
+    av_weather
+    cs_weather
 ]]
 
-Config.Dispatch = nil
-Config.DispatchResource = nil -- The dispatch system resource folder name
+Config.Dispatch = 'op-dispatch'
+Config.DispatchResource = 'op-dispatch' -- The dispatch system resource folder name
 --SUPPORTED DISPATCH SCRIPT NAMES TO PUT IN: Config.Dispatch = ""
 --[[
     tmc
@@ -148,6 +151,7 @@ Config.DispatchResource = nil -- The dispatch system resource folder name
     qs-dispatch
     tk_dispatch
     redutzu-mdt
+    op-dispatch
 ]]
 
 Config.Fuel = 'frkn-fuelstationv4'
@@ -174,8 +178,8 @@ Config.FuelResource = 'frkn-fuelstationv4' -- The fuel system resource folder na
     frkn-fuelstationv4
 ]]
 
-Config.VehicleKeys = 'VehicleControl'
-Config.VehicleKeysResource = 'VehicleControl' -- The vehicle key system resource folder name
+Config.VehicleKeys = nil
+Config.VehicleKeysResource = nil -- The vehicle key system resource folder name
 --SUPPORTED VEHICLE KEY SCRIPT NAMES TO PUT IN: Config.VehicleKeys = ""
 --[[
     jaksam
@@ -320,7 +324,8 @@ local function AutoDetectConfig()
             AutoOption("tgiann-inventory"),
             AutoOption("codem-inventory"),
             AutoOption("origen_inventory"),
-            AutoOption("tmc")
+            AutoOption("tmc"),
+            AutoOption("jaksam_inventory")
         }},
         { key = "Target", resourceKey = "TargetResource", options = {
             AutoOption("ox_target"),
@@ -378,7 +383,9 @@ local function AutoDetectConfig()
             AutoOption("tmc"),
             AutoOption("renewed-weathersync"),
             AutoOption("qb-weathersync"),
-            AutoOption("cd_easytime")
+            AutoOption("cd_easytime"),
+            AutoOption("av_weather"),
+            AutoOption("cs_weather")
         }},
         { key = "Dispatch", resourceKey = "DispatchResource", options = {
             AutoOption("cd_dispatch"),
@@ -392,7 +399,8 @@ local function AutoDetectConfig()
             AutoOption("qs-dispatch"),
             AutoOption("tk_dispatch"),
             AutoOption("redutzu-mdt"),
-            AutoOption("tmc")
+            AutoOption("tmc"),
+            AutoOption("op-dispatch")
         }},
         { key = "Fuel", resourceKey = "FuelResource", options = {
             AutoOption("LegacyFuel"),
