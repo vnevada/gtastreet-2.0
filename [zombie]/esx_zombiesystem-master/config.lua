@@ -31,7 +31,7 @@ Config.ZombieTypes = {
 ------------------------------------------------------------
 -- ⚙️ SPAWN & AI (KHỚP client FX edition)
 ------------------------------------------------------------
-Config.SpawnZombie       = 25    -- zombie tối đa quanh người chơi
+Config.SpawnZombie       = 10    -- zombie tối đa quanh người chơi
 Config.MinSpawnDistance  = 70
 Config.MaxSpawnDistance  = 100
 Config.DespawnDistance   = 150

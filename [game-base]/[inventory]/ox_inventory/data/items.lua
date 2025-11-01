@@ -68,6 +68,14 @@ return {
 			usetime = 2500,
 		},
 	},
+	
+	['kq_airdrop_flare'] = {
+		label = 'Airdrop Flare',
+		weight = 200,
+		stack = true,
+		close = true,
+		description = 'Used to call an airdrop supply crate.',
+	},
 
 	["dirty_money"]              = {
 		label = "Tiền Cuộn",
@@ -78,65 +86,65 @@ return {
 	['torture_kit'] = { label = "Bộ đồ tra tấn", weight = 5000, stack = false, close = true},
 	
 	['forceps'] = {
-    label = 'forceps',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['gauze'] = {
-    label = 'gauze',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['iodine'] = {
-    label = 'iodine',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['bandageg'] = {
-    label = 'Bandage',
-    description = "Stops Bleeding",
-    weight = 30,
-    stack = true
-},
-['pill'] = {
-    label = 'pill',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['surgical-gloves'] = {
-    label = 'surgical gloves',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['surgical-staple'] = {
-    label = 'surgical staple',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['surgical-tray'] = {
-    label = 'surgical tray',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['syringe'] = {
-    label = 'Syringe',
-    description = "",
-    weight = 30,
-    stack = true
-},
-['tape'] = {
-    label = 'Tape',
-    description = "",
-    weight = 30,
-    stack = true
-},
+		label = 'forceps',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['gauze'] = {
+		label = 'gauze',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['iodine'] = {
+		label = 'iodine',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['bandageg'] = {
+		label = 'Bandage',
+		description = "Stops Bleeding",
+		weight = 30,
+		stack = true
+	},
+	['pill'] = {
+		label = 'pill',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['surgical-gloves'] = {
+		label = 'surgical gloves',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['surgical-staple'] = {
+		label = 'surgical staple',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['surgical-tray'] = {
+		label = 'surgical tray',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['syringe'] = {
+		label = 'Syringe',
+		description = "",
+		weight = 30,
+		stack = true
+	},
+	['tape'] = {
+		label = 'Tape',
+		description = "",
+		weight = 30,
+		stack = true
+	},
 
 
 
