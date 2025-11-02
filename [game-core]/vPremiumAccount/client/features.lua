@@ -4,11 +4,11 @@ function IsPremium()
     return LocalPlayer.state.Premium
 end
 
-RegisterCommand('gunaim', function(source, args)
-    if not IsPremium() then return Notify(6000, 'error', 'Không phải Premium Account.', 'Bạn cần kích hoạt Premium Account để sử dụng tính năng này.') end
-    if not args[1] then vlib:ArgsNull('/gunaim [lựa chọn]', 'Lựa chọn: ~r~default~w~, ~r~gang~w~, ~r~hillbilly~w~.') end
-    exports.vGunAim:setAimAnim(args[1])
-end)
+-- RegisterCommand('gunaim', function(source, args)
+--     if not IsPremium() then return Notify(6000, 'error', 'Không phải Premium Account.', 'Bạn cần kích hoạt Premium Account để sử dụng tính năng này.') end
+--     if not args[1] then vlib:ArgsNull('/gunaim [lựa chọn]', 'Lựa chọn: ~r~default~w~, ~r~gang~w~, ~r~hillbilly~w~.') end
+--     exports.vGunAim:setAimAnim(args[1])
+-- end)
 
 RegisterCommand('moveclip', function(source, args)
     if not IsPremium() then return Notify(6000, 'error', 'Không phải Premium Account.', 'Bạn cần kích hoạt Premium Account để sử dụng tính năng này.') end
