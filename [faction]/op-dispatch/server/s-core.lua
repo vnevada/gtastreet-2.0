@@ -18,14 +18,14 @@ if Config.Framework == 'ESX' then
     local CarBoosting = {}
 
     RegisterServerEvent("Opto_dispatch:Server:SendAlert")
-    AddEventHandler("Opto_dispatch:Server:SendAlert", function(aljob, title, text, coords, panic, id)
+    AddEventHandler("Opto_dispatch:Server:SendAlert", function(aljob, title, text, coords, panic, id, color)
 
         for _, playerId in ipairs(GetPlayers()) do
             local xPlayer = ESX.GetPlayerFromId(playerId)
             if xPlayer then
 
                 if Player(playerId).state.factionCategory == aljob then
-                    if title == 'Shooting' then
+                    if title == 'NỔ SÚNG' then
                         local Update = false
                         for i, v in pairs(ShootingAlert) do
                             if #(v.coords - coords) < 30 then
@@ -35,12 +35,12 @@ if Config.Framework == 'ESX' then
                             end
                         end
                         if not Update then
-                            table.insert(ShootingAlert, {job = aljob, title = title, text = text, coords = coords, panic = panic, id = id, time = (os.time()+60*2)+30})
+                            table.insert(ShootingAlert, {job = aljob, title = title, text = text, coords = coords, panic = panic, id = id})
                         end
                     elseif title == 'Car Boosting' then
                         table.insert(CarBoosting, {job = aljob, title = title, text = text, coords = coords, panic = panic, id = id, time = os.time()+60*1})
                     else
-                        TriggerClientEvent("Opto_dispatch:Client:SendAlert", playerId, title, text, coords, panic, id)
+                        TriggerClientEvent("Opto_dispatch:Client:SendAlert", playerId, title, text, coords, panic, id, color)
                     end
                     
                 end
@@ -52,19 +52,19 @@ if Config.Framework == 'ESX' then
         while true do
             local Sleep = 20000
             if ShootingAlert[1] then
-                for i, v in pairs(ShootingAlert) do
-                    if v.time < os.time() then
-                        for _, playerId in ipairs(GetPlayers()) do
-                            local xPlayer = ESX.GetPlayerFromId(playerId)
-                            if xPlayer then
-                                if Player(playerId).state.factionCategory == v.job then
-                                    TriggerClientEvent("Opto_dispatch:Client:SendAlert", playerId, v.title, v.text, v.coords, v.panic, v.id)
-                                    TriggerClientEvent('Opto_dispatch:client:SetShootingBlip', playerId, v.coords)
-                                    table.remove(ShootingAlert, i)
-                                end
+                for i = #ShootingAlert, 1, -1 do
+                    local v = ShootingAlert[i]
+                    for _, playerId in ipairs(GetPlayers()) do
+                        local xPlayer = ESX.GetPlayerFromId(playerId)
+                        if xPlayer then
+                            if Player(playerId).state.factionCategory == v.job then
+                                TriggerClientEvent("Opto_dispatch:Client:SendAlert", playerId, v.title, v.text, v.coords, v.panic, v.id)
+                                TriggerClientEvent('Opto_dispatch:client:SetShootingBlip', playerId, v.coords)
+                                print("Triggered SetShootingBlip for player " .. playerId .. " at " .. v.coords.x .. ", " .. v.coords.y .. ", " .. v.coords.z)
                             end
                         end
                     end
+                    table.remove(ShootingAlert, i)
                 end
                 Sleep = 1000
             end
@@ -120,12 +120,12 @@ if Config.Framework == 'QBCore' then
     end)
 
     RegisterServerEvent("Opto_dispatch:Server:SendAlert")
-    AddEventHandler("Opto_dispatch:Server:SendAlert", function(aljob, title, text, coords, panic, id)
+    AddEventHandler("Opto_dispatch:Server:SendAlert", function(aljob, title, text, coords, panic, id, color)
         for k, v in pairs(QBCore.Functions.GetPlayers()) do
             local Player = QBCore.Functions.GetPlayer(v)
 
             if Player.PlayerData.job.name == aljob and Player.PlayerData.job.onduty then
-                TriggerClientEvent("Opto_dispatch:Client:SendAlert", v, title, text, coords, panic, id)
+                TriggerClientEvent("Opto_dispatch:Client:SendAlert", v, title, text, coords, panic, id, color)
             end
         end
     end)

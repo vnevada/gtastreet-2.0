@@ -1,23 +1,124 @@
 SocietyBanking = {
-    [Society.GTAStreet] = {
+    [Society.QsBanking] = {
         AddMoney = function(money)
-            local response = MySQL.query.await('SELECT asset FROM vSociety WHERE tag = ?', {'TDC'})
-            local Asset = json.decode(response[1].asset)
-
-            Asset['black_chip'] += money
-            MySQL.query.await('UPDATE vSociety SET asset = ? WHERE tag = ?', {json.encode(Asset), 'TDC'})
+            exports['qs-banking']:AddMoney(Config.SocietyName, money, "casino")
         end,
         RemoveMoney = function(money)
-            local response = MySQL.query.await('SELECT asset FROM vSociety WHERE tag = ?', {'TDC'})
-            local Asset = json.decode(response[1].asset)
-
-            Asset['black_chip'] -= money
-            MySQL.query.await('UPDATE vSociety SET asset = ? WHERE tag = ?', {json.encode(Asset), 'TDC'})
+            exports['qs-banking']:RemoveMoney(Config.SocietyName, money, "casino")
         end,
         GetBalance = function()
-            local response = MySQL.query.await('SELECT asset FROM vSociety WHERE tag = ?', {'TDC'})
-            local Asset = json.decode(response[1].asset)
-            return Asset['black_chip']
+            local accountData = exports['qs-banking']:GetAccount(Config.SocietyName)
+            return accountData and (accountData.balance or accountData.money or accountData.amount) or 0
+        end
+    },
+    [Society.Tgiann] = {
+        AddMoney = function(money)
+            exports["tgiann-bank"]:AddJobMoney(Config.SocietyName, money)
+        end,
+        RemoveMoney = function(money)
+            exports["tgiann-bank"]:RemoveJobMoney(Config.SocietyName, money)
+        end,
+        GetBalance = function()
+            return exports["tgiann-bank"]:GetJobAccountBalance(Config.SocietyName)
+        end
+    },
+    [Society.Origen] = {
+        AddMoney = function(money)
+            exports['origen_masterjob']:AddBusinessMoney(Config.SocietyName, money)
+        end,
+        RemoveMoney = function(money)
+            exports['origen_masterjob']:RemoveBusinessMoney(Config.SocietyName, money)
+        end,
+        GetBalance = function()
+            return exports['origen_masterjob']:GetBusinessMoney(Config.SocietyName)
+        end
+    },
+    [Society.WasabiBanking] = {
+        AddMoney = function(money)
+            exports.wasabi_banking:AddMoney(Config.SocietyName, money)
+        end,
+        RemoveMoney = function(money)
+            exports.wasabi_banking:RemoveMoney(Config.SocietyName, money)
+        end,
+        GetBalance = function()
+            local account = exports.wasabi_banking:GetAccount(Config.SocietyName)
+            return account.balance or account.money or account.amount or 0
+        end
+    },
+    [Society.ManagementFunds] = {
+        AddMoney = function(money)
+            local result = MySQL.query.await(
+                "SELECT amount FROM `management_funds` WHERE `job_name` = @businessName LIMIT 1", {
+                    ['@businessName'] = Config.SocietyName
+                })
+
+            if result and next(result) then
+                local currentAmount = result[1].amount
+                local newAmount = currentAmount + money
+
+                if newAmount <= 0 then
+                    return
+                end
+
+                MySQL.query.await("UPDATE `management_funds` SET `amount` = @amount WHERE `job_name` = @businessName", {
+                    ['@businessName'] = Config.SocietyName,
+                    ['@amount'] = newAmount
+                })
+            end
+        end,
+        RemoveMoney = function(money)
+            local result = MySQL.query.await(
+                "SELECT amount FROM `management_funds` WHERE `job_name` = @businessName LIMIT 1", {
+                    ['@businessName'] = Config.SocietyName
+                })
+
+            if result and next(result) then
+                local currentAmount = result[1].amount
+                local newAmount = currentAmount - money
+
+                if newAmount <= 0 then
+                    return
+                end
+
+                MySQL.query.await("UPDATE `management_funds` SET `amount` = @amount WHERE `job_name` = @businessName", {
+                    ['@businessName'] = Config.SocietyName,
+                    ['@amount'] = newAmount
+                })
+            end
+        end,
+        GetBalance = function()
+            local retval = 0
+            local result = MySQL.query.await(
+                "SELECT amount FROM `management_funds` WHERE `job_name` = @businessName LIMIT 1", {
+                    ['@businessName'] = Config.SocietyName
+                })
+
+            if result and next(result) then
+                retval = result[1].amount
+            end
+            return retval
+        end
+    },
+    [Society.SnipeBanking] = {
+        AddMoney = function(money)
+            exports["snipe-banking"]:AddMoneyToAccount(Config.SocietyName, money)
+        end,
+        RemoveMoney = function(money)
+            exports["qb-banking"]:RemoveMoneyFromAccount(Config.SocietyName, money)
+        end,
+        GetBalance = function()
+            return exports['qb-banking']:GetAccountBalance(Config.SocietyName)
+        end
+    },
+    [Society.Tgg] = {
+        AddMoney = function(money)
+            exports['tgg-banking']:AddSocietyMoney(Config.SocietyName, money)
+        end,
+        RemoveMoney = function(money)
+            exports['tgg-banking']:RemoveSocietyMoney(Config.SocietyName, money)
+        end,
+        GetBalance = function()
+            return exports['tgg-banking']:GetSocietyAccountMoney(Config.SocietyName) or 0
         end
     },
     [Society.QbBanking] = {
@@ -88,13 +189,13 @@ SocietyBanking = {
     },
     [Society.FdBanking] = {
         AddMoney = function(money)
-            exports['fd-banking']:AddMoney(Config.SocietyName, money, 'Society add')
+            exports['fd_banking']:AddMoney(Config.SocietyName, money, 'Society add')
         end,
         RemoveMoney = function(money)
-            exports['fd-banking']:RemoveMoney(Config.SocietyName, money, 'Society remove')
+            exports['fd_banking']:RemoveMoney(Config.SocietyName, money, 'Society remove')
         end,
         GetBalance = function()
-            return exports['fd-banking']:GetAccount(Config.SocietyName)
+            return exports['fd_banking']:GetAccount(Config.SocietyName)
         end
     },
     [Society.EsxAddonAccount] = {
@@ -133,35 +234,41 @@ SocietyBanking = {
             Citizen.Await(promise)
             return money
         end
-    },
+    }
 }
 
-lib.callback.register('rcore_casino:callback:GetChipFromSociety', function(source, item)
-    local response = MySQL.query.await('SELECT asset FROM vSociety WHERE tag = ?', {'TDC'})
-    local Asset = json.decode(response[1].asset)
-    return Asset[item] or 0
-end)
-
 function RemoveMoneyFromSociety(money)
-    local response = MySQL.query.await('SELECT asset FROM vSociety WHERE tag = ?', {'TDC'})
-    local Asset = json.decode(response[1].asset)
-
-    Asset['black_chip'] -= money
-    MySQL.query.await('UPDATE vSociety SET asset = ? WHERE tag = ?', {json.encode(Asset), 'TDC'})
+    local societyFramework = GetSocietyResource()
+    local banking = SocietyBanking[societyFramework]
+    if banking then
+        banking.RemoveMoney(money)
+    else
+        print('^1No society resource found.^0')
+    end
 end
 
 function GiveMoneyToSociety(money)
-    local response = MySQL.query.await('SELECT asset FROM vSociety WHERE tag = ?', {'TDC'})
-    local Asset = json.decode(response[1].asset)
-
-    Asset['black_chip'] += money
-    MySQL.query.await('UPDATE vSociety SET asset = ? WHERE tag = ?', {json.encode(Asset), 'TDC'})
+    local societyFramework = GetSocietyResource()
+    local banking = SocietyBanking[societyFramework]
+    if banking then
+        banking.AddMoney(money)
+    else
+        print('^1No society resource found.^0')
+    end
 end
 
 function GetMoneyFromSociety()
-    local response = MySQL.query.await('SELECT asset FROM vSociety WHERE tag = ?', {'TDC'})
-    local Asset = json.decode(response[1].asset)
-    return Asset['black_chip'] or 0
+    if not Config.EnableSociety then
+        return 2147483647
+    end
+    local societyFramework = GetSocietyResource()
+    local banking = SocietyBanking[societyFramework]
+    if banking then
+        return banking.GetBalance()
+    else
+        print('^1No society resource found.^0')
+        return 0
+    end
 end
 
 local currentSociety
@@ -177,8 +284,13 @@ function GetSocietyResource()
 
     -- we can check before hand if the server is running qb-banking and is specific version for exports if not we will simply remove it from the Society list because we dont need it.
     local qbBakingResourceName = SocietyResourceName[Society.QbBanking]
-    if IsResourceStarted(qbBakingResourceName) and GetResourceMetadata(qbBakingResourceName, 'version', 0) >= '2.0.0' then
-        currentSociety = Society.QbBanking
+
+    if IsResourceStarted(qbBakingResourceName) then
+        local qbBakingResourceVersion = GetResourceMetadata(qbBakingResourceName, "version"):gsub("%D+", "")
+        qbBakingResourceVersion = tonumber(qbBakingResourceVersion)
+        if (qbBakingResourceVersion or 0) >= 200 then
+            currentSociety = Society.QbBanking
+        end
         return currentSociety
     else
         if Society[Society.QbBanking] then

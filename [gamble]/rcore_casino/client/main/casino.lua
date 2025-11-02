@@ -1,4 +1,5 @@
 -- main variables
+HEIST_MODE = false
 IN_GARAGE = false
 IN_CASINO = false
 INSIDE_TRACK = false
@@ -361,10 +362,14 @@ function ForgotLastStartedGameType(ifGame)
     end
 end
 
-function Podium_ShowFullscreenInfo()
+function Podium_ShowFullscreenInfo(pauseMenu)
     if (IsAtJob(Config.JobName, nil, 1, Config.BossGrade) or PLAYER_IS_ADMIN) then
         FullscreenPrompt(Translation.Get("BOSS_FULLSCREEN_PODIUM_CAPT"), Translation.Get("PODIUM_INFO_4"), nil, nil)
         SetNewWaypoint(934.481, -1.952)
+        if pauseMenu then
+            ActivateFrontendMenu(GetHashKey('FE_MENU_VERSION_MP_PAUSE'), 0, -1)
+            PauseMenuceptionGoDeeper(0)
+        end
     else
         local m
         if PODIUM_PROPS then
@@ -409,10 +414,6 @@ local function InteractionKeyPressed()
     elseif LAST_INTERACTION_GAME == "poker" then
         Poker_OnInteraction()
     elseif LAST_INTERACTION_GAME == "blackjack" then
-        local res = lib.callback.await('rcore_casino:callback:GetChipFromSociety', source, 'black_chip')
-        if res < 100 then
-            return print('Casino hết Chip rồi!')
-        end
         Blackjack_OnInteraction()
     elseif LAST_INTERACTION_GAME == "cashier" then
         Cashier_OnInteraction()
@@ -502,9 +503,9 @@ end
 -- check if a button was pressed
 local function HandleControls()
     DebugStart("HandleControls")
-    if IsDisabledControlJustReleased(0, 46) then
+    if IsDisabledControlJustPressed(2, 46) then
         InteractionKeyPressed()
-    elseif IsDisabledControlJustReleased(0, 202) then -- 177 (BACKSPACE / ESC / RIGHT MOUSE BUTTON) > 202 (BACKSPACE / ESC)
+    elseif IsDisabledControlJustPressed(2, 177) then -- 177 (BACKSPACE / ESC / RIGHT MOUSE BUTTON) > 202 (BACKSPACE / ESC)
         LeaveKeyPressed()
     end
 end
@@ -594,7 +595,7 @@ function InfoPanel_Update(txtDict, txtName, label, description, description2, so
     GAME_INFO_PANEL = panel
 
     if sound then
-        PlaySoundFrontend(-1, "DLC_VW_RULES", "dlc_vw_table_games_frontend_sounds", true)
+        PlaySound("DLC_VW_RULES", "dlc_vw_table_games_frontend_sounds")
     end
 
     return panel
@@ -769,6 +770,26 @@ local function SlowTimer()
             Cleaner_SpawnDirtAroundPlayerArea()
         end
     end
+
+    --[[
+    local data = RefreshPlayerData()
+    local chipsCount = 0
+    local moneyCount = 0
+    for i, v in ipairs(data.items or data.inventory) do
+        if v.name == Config.ChipsInventoryItem then
+            chipsCount = chipsCount + v.count
+        elseif Config.MoneyInventoryItemName and v.name == Config.MoneyInventoryItemName then
+            moneyCount = moneyCount + v.count
+        end
+    end
+    if not Config.MoneyInventoryItemName then
+        for k, v in pairs(data.accounts) do
+            if v.name == "money" or v.name == "cash" then
+                moneyCount = v.money
+            end
+        end
+    end]]
+
     TriggerServerEvent("Casino:GetBalance")
     GetDrunkPercentage()
 end
@@ -900,7 +921,7 @@ local function CheckForInteractions()
     end
 
     -- check for podium
-    if #(playerPos - PODIUMOBJECT_POS) < (Config.MapType == 4 and 2.0 or 6.5) then
+    if #(playerPos - PODIUMOBJECT_POS) < (Config.MapType == 4 and 2.0 or 5.5) then
         InteractableObjectExists("podium", nil, PODIUMOBJECT_POS)
         return
     end
@@ -942,7 +963,7 @@ local function CheckForInteractions()
     end
 
     -- check fo office
-    if #(playerPos - OfficeTableEnterPosition) < 1.0 and LocalPlayer.state.Business.tag == 'TDC' then
+    if #(playerPos - OfficeTableEnterPosition) < 1.0 and PLAYER_IS_BOSS then
         InteractableObjectExists("cameras", nil, nil)
         return
     end
@@ -1091,12 +1112,15 @@ CreateThread(function()
         Wait(CasinoUpdateSpeed)
         if IN_CASINO then
             DrawCasinoMiniMap()
-            RestrictControls()
             OneSecondTimer()
-            CheckForInteractions()
-            DrawInfoPanel()
-            HandleControls()
-            TimerBar.DrawAll()
+            if not HEIST_MODE then
+                RestrictControls()
+                CheckForInteractions()
+                DrawInfoPanel()
+                HandleControls()
+                TimerBar.DrawAll()
+            end
+
             ScenePed_ProcessPedsShisFrame()
             SetPedCapsule(PlayerPedId(), 0.2)
 
@@ -1175,6 +1199,9 @@ CreateThread(function()
             else
                 OnLeaveInsideTrack()
             end
+
+            -- release sounds
+            ReleaseSounds()
         end
     end
 end, true)
@@ -1378,7 +1405,7 @@ local function CasinoGarage_ReplaceCallback(state)
 
         if Config.MapType == 1 and not IsEntityInCasino(PlayerPedId()) then
             Garage_AnimateCamera(500)
-            PlaySoundFrontend(-1, "Garage_Door_Open", "GTAO_Script_Doors_Faded_Screen_Sounds", true)
+            PlaySound("Garage_Door_Open", "GTAO_Script_Doors_Faded_Screen_Sounds")
             SetVehicleDoorsLocked(myVeh, 2)
             SetEntityHeading(myVeh, 329.0)
             Wait(2000)
@@ -1428,9 +1455,11 @@ end
 local function CasinoOpenStateChanged(isOpen, nextOpenTime, forceClosed)
     OPEN_STATE = {isOpen, nextOpenTime}
     FORCE_CLOSED = forceClosed
-    if not OPEN_STATE[1] and IsEntityInCasino(PlayerPedId()) then
-        Casino_ShowNotInOpenHoursPrompt(true)
-        StopFromPlaying()
+    if IN_CASINO then
+        if not OPEN_STATE[1] and IsEntityInCasino(PlayerPedId()) then
+            Casino_ShowNotInOpenHoursPrompt(true)
+            StopFromPlaying()
+        end
     end
 end
 
@@ -1476,8 +1505,45 @@ function OnEnterCasino()
         ClearAreaOfPeds(pPos.x, pPos.y, pPos.z, 100.0, 0)
     end
     Debug("Entered casino. Loading stuff")
-
-    if Config.MapType == 5 then
+    -- delete unused/extra objects from maps
+    if Config.MapType == 10 then
+        local jWheel = GetClosestObjectOfType(941.064, 16.61, 75.47, 2.0, 2064258414)
+        if jWheel ~= 0 then
+            ForceDeleteEntity(jWheel)
+        end
+        Wait(100)
+    elseif Config.MapType == 4 then
+        local int = GetInteriorAtCoords(vector3(965.5146, 52.25026, 83.01856))
+        local refresh = IsInteriorEntitySetActive(int, "k4_luckywheel")
+        if refresh then
+            ActivateInteriorEntitySet(int, "k4_luckywheel2")
+            DeactivateInteriorEntitySet(int, "k4_luckywheel")
+            RefreshInterior(int)
+        end
+    elseif Config.MapType == 11 then
+        local jWheel = GetClosestObjectOfType(-247.98390, -906.78, 31.32, 100.0,
+            GetHashKey("johanni_jurassic_asset_lucky_wheel"))
+        if jWheel ~= 0 then
+            ForceDeleteEntity(jWheel)
+        end
+        Wait(100)
+    elseif Config.MapType == 12 then
+        CreateModelSwap(-1501.01, -592.945, 30.28, 1.0, GetHashKey("vw_prop_casino_3cardpoker_01b"),
+            GetHashKey("vw_prop_casino_3cardpoker_01"))
+        CreateModelSwap(-1505.3, -592.8, 30.28, 1.0, GetHashKey("vw_prop_casino_roulette_01b"),
+            GetHashKey("vw_prop_casino_roulette_01"))
+        CreateModelSwap(-1509.7, -592.4, 30.2, 1.0, GetHashKey("vw_prop_casino_roulette_01b"),
+            GetHashKey("vw_prop_casino_roulette_01"))
+        CreateModelSwap(-1513.6, -591.6, 30.28, 1.0, GetHashKey("vw_prop_casino_blckjack_01b"),
+            GetHashKey("vw_prop_casino_blckjack_01"))
+    elseif Config.MapType == 13 then
+        CreateModelSwap(-1378.6, -1057.6, 10.7, 1.0, GetHashKey("vw_prop_casino_roulette_01b"),
+            GetHashKey("vw_prop_casino_roulette_01"))
+        CreateModelSwap(-1375.2, -1057.2, 10.7, 1.0, GetHashKey("vw_prop_casino_3cardpoker_01b"),
+            GetHashKey("vw_prop_casino_3cardpoker_01"))
+        CreateModelSwap(-1374.23, -1066.28, 10.7, 1.0, GetHashKey("vw_prop_casino_blckjack_01b"),
+            GetHashKey("vw_prop_casino_blckjack_01"))
+    elseif Config.MapType == 5 then
         -- Request coliision on enter
         -- SetEntityCoordsNoOffset(PlayerPedId(), Config.EnterPosition)
         SetEntityHeading(PlayerPedId(), 247.53)
@@ -1539,8 +1605,13 @@ function OnEnterCasino()
     if IsNamedRendertargetRegistered("casinoscreen_02") then
         ReleaseNamedRendertarget("casinoscreen_02")
     end
-    screenTargetGlobal = CreateScaleformHandle("casinoscreen_02", (Config.MapType == 5 and
-        "rcore_vw_vwint01_betting_screen" or "vw_vwint01_betting_screen"))
+    local bigScreenModel = "vw_vwint01_betting_screen"
+    if Config.MapType == 5 then
+        bigScreenModel = "rcore_vw_vwint01_betting_screen"
+    elseif Config.MapType == 10 then
+        bigScreenModel = "molo_casino_props_betting_screen"
+    end
+    screenTargetGlobal = CreateScaleformHandle("casinoscreen_02", bigScreenModel)
 
     -- hide exterior icon
     RemoveBlip(CASINO_BLIP)
@@ -2094,7 +2165,7 @@ end)
 RegisterNetEvent("Casino:ElectricityBroke")
 AddEventHandler("Casino:ElectricityBroke", function()
     ELECTRICITY_BROKEN = true
-    PlaySoundFrontend(-1, "FLIGHT_SCHOOL_LESSON_PASSED", "HUD_AWARDS", false)
+    PlaySound("FLIGHT_SCHOOL_LESSON_PASSED", "HUD_AWARDS")
     SetArtificialLightsState(true)
     StopStream()
     Casino_CreateFuseBox()
@@ -2103,7 +2174,7 @@ end)
 RegisterNetEvent("Casino:WallBroke")
 AddEventHandler("Casino:WallBroke", function()
     DigitalWall_Broken = true
-    PlaySoundFrontend(-1, "FLIGHT_SCHOOL_LESSON_PASSED", "HUD_AWARDS", false)
+    PlaySound("FLIGHT_SCHOOL_LESSON_PASSED", "HUD_AWARDS")
     DigitalWall_SetTheme(4, false, 255)
     Casino_CreateFuseBox()
 end)
@@ -2197,6 +2268,12 @@ AddEventHandler("Casino:AdminShowMenu", function(states)
     GameStates_ShowMenu()
 end)
 
+-- server allows player to open chip management
+RegisterNetEvent("Casino:AdminChipManagement")
+AddEventHandler("Casino:AdminChipManagement", function(playerList)
+    GameStates_ChipManagement(playerList)
+end)
+
 -- standalone: server allows player to open the workers menu & edit workers
 RegisterNetEvent("Casino:AdminShowWorkers")
 AddEventHandler("Casino:AdminShowWorkers", function(workers)
@@ -2282,6 +2359,10 @@ RegisterCommand("casinoveh", function(source, args, rawCommand)
     CasinoGarage_OnInteraction()
 end)
 
+RegisterCommand("casinocar", function(source, args, rawCommand)
+    Podium_ShowFullscreenInfo(true)
+end)
+
 RegisterCommand("casinovehremove", function(source, args, rawCommand)
     TriggerServerEvent("Casino:PodiumRemove")
 end)
@@ -2298,7 +2379,7 @@ AddEventHandler("Casino:StartFuseBox", function(state)
         board.LoadAndStart(d.CircuitBoardLevel, d.CircuitBoardLifes, function(succ)
             if succ then
                 TriggerServerEvent("Casino:FuseBoxFixed")
-                PlaySoundFromEntity(-1, 'MP_WAVE_COMPLETE', PlayerPedId(), "HUD_FRONTEND_DEFAULT_SOUNDSET", true, 20)
+                PlaySound('MP_WAVE_COMPLETE', "HUD_FRONTEND_DEFAULT_SOUNDSET", PlayerPedId(), true)
             end
             UnblockPlayerInteraction()
         end)
@@ -2321,7 +2402,7 @@ AddEventHandler("Casino:FuseBoxStateChanged", function(wallBroken, electricityBr
 
     if electricityBroken ~= ELECTRICITY_BROKEN then
         ELECTRICITY_BROKEN = electricityBroken
-        PlaySoundFrontend(-1, "FLIGHT_SCHOOL_LESSON_PASSED", "HUD_AWARDS", false)
+        PlaySound("FLIGHT_SCHOOL_LESSON_PASSED", "HUD_AWARDS")
         SetArtificialLightsState(electricityBroken)
 
         if electricityBroken then
@@ -2373,11 +2454,17 @@ AddEventHandler("Casino:StandaloneVehicleSpawned", function(vehicle, vehicleProp
     end
 end)
 
--- if Config.Debug then
---     RegisterCommand("office", function(source, args, rawCommand)
---         SetEntityCoordsNoOffset(PlayerPedId(), 959.038757, 55.897293, 75.442551)
---     end)
--- end
+-- heist mode has changed
+RegisterNetEvent("Casino:ToggleHeistMode")
+AddEventHandler("Casino:ToggleHeistMode", function(heistMode)
+    HEIST_MODE = heistMode
+end)
+
+if Config.Debug then
+    RegisterCommand("office", function(source, args, rawCommand)
+        SetEntityCoordsNoOffset(PlayerPedId(), 959.038757, 55.897293, 75.442551)
+    end)
+end
 
 function Casino_ShowNotInOpenHoursPrompt(tp)
     local m = string.format(Translation.Get("OPENINGHOURS_CLOSED"), OPEN_STATE[2])
@@ -2531,7 +2618,7 @@ function StartElevatorScene(elevator)
 
         local s = PlaySynchronizedScene(animOffset, animRotation, "anim@apt_trans@elevator", "elev_2", false)
         WaitSynchronizedSceneToReachTime(s, 0.30, 5000, 500)
-        PlaySoundFrontend(-1, "FAKE_ARRIVE", "MP_PROPERTIES_ELEVATOR_DOORS", 1)
+        PlaySound("FAKE_ARRIVE", "MP_PROPERTIES_ELEVATOR_DOORS")
         WaitSynchronizedSceneToReachTime(s, 0.75, 5000, 500)
 
         for k, v in pairs(elevDoors) do
@@ -2555,7 +2642,7 @@ function StartElevatorScene(elevator)
 
         DoScreenFadeIn(500)
         Wait(500)
-        PlaySoundFrontend(-1, "FAKE_ARRIVE", "MP_PROPERTIES_ELEVATOR_DOORS", 1)
+        PlaySound("FAKE_ARRIVE", "MP_PROPERTIES_ELEVATOR_DOORS")
     end, true)
 end
 
@@ -2578,6 +2665,20 @@ end
 CASINO_BLIP = SetCasinoBlip(BLIP_POS_EXTERIORBLIP, Config.CASINO_BLIP_ID, Translation.Get("BLIP_CASINO"), true)
 
 function StartCasinoBouncerScene()
+    local initialCoords = vector3(917.190674, 67.115181, 79.661957)
+    local sceneCoords = vector3(922.668030, 42.495995, 81.106354 - 0.9)
+    local sceneRot = vector3(0, 0, 0)
+    local camAnimCoord = vec3(916.739746, 51.812984, 81.547272)
+    local camAnimRot = vec3(-1.216172, 0.057050, -120.999947)
+
+    if Config.MapType == 11 then
+        initialCoords = vec3(-266.877411, -899.825500, 32.317165)
+        sceneCoords = vec3(-266.877411, -899.825500 + 1.4, 32.317165 - 0.9)
+        camAnimCoord = vec3(-277.613556, -895.336609, 35.284294)
+        camAnimRot = vec3(-14.885425, 0.057705, -109.154701)
+        sceneRot = vector3(0, 0, 90.0)
+    end
+
     if CASINO_BEING_KICKED then
         return
     end
@@ -2590,7 +2691,7 @@ function StartCasinoBouncerScene()
     end)
     DoScreenFadeOut(500)
     Wait(500)
-    SetEntityCoordsNoOffset(PlayerPedId(), 917.190674, 67.115181, 79.661957)
+    SetEntityCoordsNoOffset(PlayerPedId(), camAnimCoord)
     Wait(500)
 
     local tOutDict = "mini@strip_club@throwout_d@"
@@ -2604,7 +2705,6 @@ function StartCasinoBouncerScene()
         Wait(33)
     end
 
-    local sceneCoords = vector3(922.668030, 42.495995, 81.106354 - 0.9)
     local bouncer1 = CreatePed(4, GetHashKey("s_m_m_bouncer_01"), sceneCoords)
     local bouncer2 = CreatePed(4, GetHashKey("s_m_m_bouncer_02"), sceneCoords)
     local myself = ClonePed(PlayerPedId(), 0.0, false)
@@ -2620,13 +2720,15 @@ function StartCasinoBouncerScene()
     SetPedComponentVariation(bouncer1, 11, 0, 0, 0)
     SetPedComponentVariation(bouncer1, 8, 1, 0, 0)
 
-    local cam = CreateCam("DEFAULT_ANIMATED_CAMERA", true)
-    SetCamCoord(cam, 922.668030, 42.495995, 81.106354)
+    local cam = CreateCam("DEFAULT_SCRIPTED_CAMERA", true)
+    SetCamCoord(cam, camAnimCoord.x, camAnimCoord.y, camAnimCoord.z)
+    SetCamRot(cam, camAnimRot.x, camAnimRot.y, camAnimRot.z, 2)
     SetCamActive(cam, true)
+    SetCamFov(cam, 60.0)
     RenderScriptCams(true, true, 1, true, true)
-    PlayCamAnim(cam, "throwout_d_cam", tOutDict, 910.080, 45.454, 79.894, 0.0, 0.0, 200.0, 0, 0)
+    ShakeCam(cam, "HAND_SHAKE", 1.5)
 
-    local initialPos, initialRot = GetInitialAnimOffsets(tOutDict, "throwout_d_victim", sceneCoords, 0, 0, 0)
+    local initialPos, initialRot = GetInitialAnimOffsets(tOutDict, "throwout_d_victim", sceneCoords, sceneRot)
     local scene = CreateSynchronizedScene(initialPos, initialRot, 2)
 
     TaskSynchronizedScene(myself, scene, tOutDict, "throwout_d_victim", 2.0, -1.5, 13, 16, 2.0, 0)
@@ -2712,4 +2814,16 @@ if Framework.Active == 3 then
     TriggerServerEvent("Casino:GetProgress")
 end
 
+-- rename this horse because of the anticheat
 -- AddTextEntry("ITH_NAME_056", "Miss Triggered") -- replace the name here
+--[[
+
+-- delete casino valet in front of the building
+CreateThread(function()
+    SetPedModelIsSuppressed(GetHashKey("s_m_y_valet_01"), true)
+    local pos = vec3(926.310852, 51.628044, 81.106346)
+    local size = 5
+    local thickness = 300
+    SetPedNonCreationArea(pos.x - size, pos.y - size, pos.z - thickness, pos.x + size, pos.y + size, pos.z + thickness)
+end)
+]]

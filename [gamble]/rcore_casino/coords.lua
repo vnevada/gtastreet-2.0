@@ -1,3 +1,837 @@
+vehicleReplacementCoords = vector3(934.481, -1.952, 78.764)
+horseChairs = {{947.73120, 78.91850, 69.03276}, {948.63250, 79.12659, 69.03276}, {951.93240, 79.92471, 69.03276},
+
+               {952.83370, 80.13280, 69.03276}, {953.83240, 80.36337, 69.03276}, {954.73360, 80.57192, 69.03276},
+
+               {958.04430, 81.29948, 69.03276}, {958.94580, 81.50755, 69.03276}, {947.81390, 76.11526, 69.03276},
+
+               {948.71520, 76.32335, 69.03276}, {952.55090, 77.24567, 69.03255}, {953.45230, 77.45328, 69.03276},
+
+               {954.45100, 77.68385, 69.03276}, {955.35230, 77.89193, 69.03276}, {959.19890, 78.74368, 69.03276},
+
+               {960.10010, 78.95177, 69.03276}}
+horseChairsHeading = -167
+
+horseDisplayCoords = {
+    [1] = {
+        coords = vector3(947.54718017578, 79.719497680664, 70.057754516602),
+        heading = -32.0
+    },
+    [2] = {
+        coords = vector3(948.44848632812, 79.927581787109, 70.057754516602),
+        heading = -32.0
+    },
+    [3] = {
+        coords = vector3(951.75036621094, 80.688705444336, 70.057754516602),
+        heading = -32.0
+    },
+    [4] = {
+        coords = vector3(952.65167236328, 80.896789550781, 70.057754516602),
+        heading = -32.0
+    },
+    [5] = {
+        coords = vector3(953.650390625, 81.127365112305, 70.057754516602),
+        heading = -32.0
+    },
+    [6] = {
+        coords = vector3(954.55157470703, 81.335914611816, 70.057754516602),
+        heading = -32.0
+    },
+    [7] = {
+        coords = vector3(957.86029052734, 82.100471496582, 70.057754516602),
+        heading = -32.0
+    },
+    [8] = {
+        coords = vector3(958.76177978516, 82.308547973633, 70.057754516602),
+        heading = -32.0
+    },
+    [9] = {
+        coords = vector3(947.6298828125, 76.91625213623, 70.057754516602),
+        heading = -32.0
+    },
+    [10] = {
+        coords = vector3(948.53118896484, 77.12434387207, 70.057754516602),
+        heading = -32.0
+    },
+    [11] = {
+        coords = vector3(952.36889648438, 78.009658813477, 70.057540893555),
+        heading = -32.0
+    },
+    [12] = {
+        coords = vector3(953.27026367188, 78.217269897461, 70.057754516602),
+        heading = -32.0
+    },
+    [13] = {
+        coords = vector3(954.26898193359, 78.447845458984, 70.057754516602),
+        heading = -32.0
+    },
+    [14] = {
+        coords = vector3(955.17028808594, 78.655921936035, 70.057754516602),
+        heading = -32.0
+    },
+    [15] = {
+        coords = vector3(959.01489257812, 79.544677734375, 70.057754516602),
+        heading = -32.0
+    },
+    [16] = {
+        coords = vector3(959.91607666016, 79.75276184082, 70.057754516602),
+        heading = -32.0
+    }
+}
+
+DrinkingBarChairs = {{
+    coords = {937.36140, 29.32331, 70.83323},
+    rotation = {0.0, 0.0, -154.28580},
+    heading = 205.714
+}, {
+    coords = {938.899, 29.675, 70.833},
+    rotation = {0.0, 0.0, 180.0},
+    heading = 180.0
+}, {
+    coords = {940.453, 29.327, 70.833},
+    rotation = {0.0, 0.0, 154.285},
+    heading = 154.286
+}, {
+    coords = {941.695, 28.331, 70.833},
+    rotation = {0.0, 0.0, 128.571},
+    heading = 128.571
+}, {
+    coords = {942.377, 26.902, 70.833},
+    rotation = {0.0, 0.0, 102.857},
+    heading = 102.857
+}, {
+    coords = {941.699, 23.907, 70.833},
+    rotation = {0.0, 0.0, 51.428},
+    heading = 51.429
+}, {
+    coords = {940.461, 22.898, 70.833},
+    rotation = {0.0, 0.0, 25.714},
+    heading = 25.714
+}, {
+    coords = {938.917, 22.544, 70.833},
+    rotation = {0.0, 0.0, 0.0},
+    heading = 0.0
+}, {
+    coords = {937.3594, 22.9068, 70.833},
+    rotation = {0.0, 0.0, -25.714},
+    heading = 334.286
+}, {
+    coords = {936.112, 23.891, 70.833},
+    rotation = {0.0, 0.0, -51.428},
+    heading = 308.572
+}, {
+    coords = {935.426, 25.314, 70.833},
+    rotation = {0.0, 0.0, -77.142},
+    heading = 282.857
+}, {
+    coords = {935.435, 26.901, 70.833},
+    rotation = {0.0, 0.0, -102.857},
+    heading = 257.143
+}}
+
+CashierDatas = {{
+    coords = vector3(950.038879, 31.957714, 71.838463),
+    heading = 79.5398,
+    model = "a_f_y_bevhills_02",
+    enabled = false
+}, {
+    coords = vector3(950.305969, 33.064224, 71.838608),
+    heading = 62.3299,
+    model = "a_f_y_business_04",
+    enabled = true
+}, {
+    coords = vector3(951.129578, 33.638176, 71.838776),
+    heading = 29.9910,
+    model = "a_f_y_bevhills_04",
+    enabled = false
+}}
+
+RestrictedAreas = {{
+    coords = vector3(971.588440, 55.133335, 71.232895),
+    radius = 4,
+    safearea = vector3(970.177429, 60.277283, 70.833603),
+    type = 1 -- vip area
+}, {
+    coords = vector3(973.960022, 43.803104, 71.232925),
+    radius = 4,
+    safearea = vector3(975.234436, 39.013519, 70.833046),
+    type = 1
+}, {
+    coords = vector3(973.904480, 72.475937, 70.233070),
+    radius = 4,
+    safearea = vector3(978.945190, 67.074020, 70.232880),
+    type = 2 -- boss area
+}, {
+    coords = vector3(983.803284, 31.696259, 70.239868),
+    radius = 4,
+    safearea = vector3(985.455200, 36.655685, 70.232964),
+    type = 2 -- boss area #2
+}}
+
+CasinoSeating = {{
+    type = "vip",
+    coords = vector3(973.864197, 57.084072, 70.683571),
+    heading = 127.8010559082
+}, {
+    type = "vip",
+    coords = vector3(974.217041, 56.559361, 70.683617),
+    heading = 118.2010559082
+}, {
+    type = "vip",
+    coords = vector3(974.477234, 55.974682, 70.683617),
+    heading = 105.9010559082
+}, {
+    type = "vip",
+    coords = vector3(974.602844, 55.398994, 70.683571),
+    heading = 97.5010559082
+}, {
+    type = "vip",
+    coords = vector3(974.623779, 54.772339, 70.683571),
+    heading = 85.8010559082
+}, {
+    type = "vip",
+    coords = vector3(974.531067, 54.148682, 70.683571),
+    heading = 73.801055908201
+}, {
+    type = "vip",
+    coords = vector3(974.297791, 53.572998, 70.683571),
+    heading = 63.301055908201
+}, {
+    type = "vip",
+    coords = vector3(973.956787, 53.066277, 70.683571),
+    heading = 51.901055908201
+}, {
+    type = "vip",
+    coords = vector3(973.511169, 52.604530, 70.683571),
+    heading = 40.501055908201
+}, {
+    type = "vip",
+    coords = vector3(973.026672, 52.262718, 70.683571),
+    heading = 28.501055908201
+}, {
+    type = "vip",
+    coords = vector3(972.455444, 51.992867, 70.683571),
+    heading = 18.901055908201
+}, {
+    type = "vip",
+    coords = vector3(971.872253, 51.866936, 70.683571),
+    heading = 7.5010559082008
+}, {
+    type = "vip",
+    coords = vector3(971.220276, 51.821964, 70.683655),
+    heading = -3.5989440917991
+}, {
+    type = "vip",
+    coords = vector3(970.637085, 51.935902, 70.683655),
+    heading = -15.298944091799
+}, {
+    type = "vip",
+    coords = vector3(970.056885, 52.181767, 70.683655),
+    heading = -25.798944091799
+}, {
+    type = "vip",
+    coords = vector3(969.539490, 52.484600, 70.683655),
+    heading = -38.098944091799
+}, {
+    type = "vip",
+    coords = vector3(969.063965, 52.910366, 70.683655),
+    heading = -46.798944091799
+}, {
+    type = "vip",
+    coords = vector3(968.737976, 53.405094, 70.683655),
+    heading = -57.598944091799
+}, {
+    type = "vip",
+    coords = vector3(968.441895, 53.950798, 70.683578),
+    heading = -71.698944091799
+}, {
+    type = "vip",
+    coords = vector3(968.295349, 54.556465, 70.683578),
+    heading = -82.798944091799
+}, {
+    type = "vip",
+    coords = vector3(968.271423, 55.183121, 70.683578),
+    heading = -92.098944091799
+}, {
+    type = "vip",
+    coords = vector3(968.367126, 55.803780, 70.683578),
+    heading = -102.5989440918
+}, {
+    type = "vip",
+    coords = vector3(971.462097, 42.408127, 70.683571),
+    heading = 307.801
+}, {
+    type = "vip",
+    coords = vector3(971.100220, 42.911850, 70.683571),
+    heading = 298.201
+}, {
+    type = "vip",
+    coords = vector3(970.863953, 43.505524, 70.683571),
+    heading = 287.401
+}, {
+    type = "vip",
+    coords = vector3(970.711426, 44.102196, 70.683571),
+    heading = 276.601
+}, {
+    type = "vip",
+    coords = vector3(970.684509, 44.740845, 70.683571),
+    heading = 264.601
+}, {
+    type = "vip",
+    coords = vector3(970.783203, 45.343513, 70.683571),
+    heading = 254.401
+}, {
+    type = "vip",
+    coords = vector3(971.022461, 45.928192, 70.683571),
+    heading = 242.401
+}, {
+    type = "vip",
+    coords = vector3(971.351440, 46.449905, 70.683571),
+    heading = 232.801
+}, {
+    type = "vip",
+    coords = vector3(971.785095, 46.923645, 70.683571),
+    heading = 220.501
+}, {
+    type = "vip",
+    coords = vector3(972.278564, 47.286446, 70.683571),
+    heading = 210.001
+}, {
+    type = "vip",
+    coords = vector3(972.879700, 47.520317, 70.683571),
+    heading = 198.901
+}, {
+    type = "vip",
+    coords = vector3(973.465881, 47.661240, 70.683571),
+    heading = 187.201
+}, {
+    type = "vip",
+    coords = vector3(974.090942, 47.685226, 70.683571),
+    heading = 176.701
+}, {
+    type = "vip",
+    coords = vector3(974.698059, 47.598274, 70.683571),
+    heading = 163.8009
+}, {
+    type = "vip",
+    coords = vector3(975.293213, 47.382393, 70.683571),
+    heading = 153.90099999999
+}, {
+    type = "vip",
+    coords = vector3(975.825562, 47.067566, 70.683571),
+    heading = 141.30099999999
+}, {
+    type = "vip",
+    coords = vector3(976.283142, 46.632805, 70.683571),
+    heading = 131.40099999999
+}, {
+    type = "vip",
+    coords = vector3(976.645020, 46.117088, 70.683571),
+    heading = 119.70099999999
+}, {
+    type = "vip",
+    coords = vector3(976.890259, 45.559395, 70.683571),
+    heading = 109.50099999999
+}, {
+    type = "vip",
+    coords = vector3(977.048767, 44.959724, 70.683571),
+    heading = 96.600999999993
+}, {
+    type = "vip",
+    coords = vector3(977.075684, 44.324074, 70.683571),
+    heading = 86.400999999994
+}, {
+    type = "vip",
+    coords = vector3(977.006897, 43.685425, 70.683571),
+    heading = 75.600999999994
+}, {
+    type = "main",
+    coords = vector3(949.020020, 25.384600, 71.283943),
+    heading = 383.401
+}, {
+    type = "main",
+    coords = vector3(948.412903, 25.117577, 71.283943),
+    heading = 387.301
+}, {
+    type = "main",
+    coords = vector3(947.799805, 24.733543, 71.283943),
+    heading = 392.101
+}, {
+    type = "main",
+    coords = vector3(947.234558, 24.331509, 71.283943),
+    heading = 398.701
+}, {
+    type = "main",
+    coords = vector3(946.678284, 23.845467, 71.283943),
+    heading = 402.601
+}, {
+    type = "main",
+    coords = vector3(946.175842, 23.368425, 71.283943),
+    heading = 407.101
+}, {
+    type = "main",
+    coords = vector3(945.748169, 22.843380, 71.283943),
+    heading = 411.301
+}, {
+    type = "main",
+    coords = vector3(945.320496, 22.252329, 71.283943),
+    heading = 413.401
+}, {
+    type = "main",
+    coords = vector3(944.964600, 21.718283, 71.283943),
+    heading = 413.401
+}, {
+    type = "main",
+    coords = vector3(944.551880, 21.247242, 71.283943),
+    heading = 408.601
+}, {
+    type = "main",
+    coords = vector3(944.142151, 20.761200, 71.283943),
+    heading = 404.101
+}, {
+    type = "main",
+    coords = vector3(943.696533, 20.353165, 71.283943),
+    heading = 399.901
+}, {
+    type = "main",
+    coords = vector3(943.215027, 19.975132, 71.283943),
+    heading = 393.601
+}, {
+    type = "main",
+    coords = vector3(942.655762, 19.636103, 71.283943),
+    heading = 390.301
+}, {
+    type = "main",
+    coords = vector3(942.096497, 19.339077, 71.283943),
+    heading = 384.301
+}, {
+    type = "main",
+    coords = vector3(941.540222, 19.117058, 71.283943),
+    heading = 378.901
+}, {
+    type = "main",
+    coords = vector3(940.957031, 18.907040, 71.283943),
+    heading = 375.301
+}, {
+    type = "main",
+    coords = vector3(940.328979, 18.760027, 71.283943),
+    heading = 370.501
+}, {
+    type = "main",
+    coords = vector3(939.715881, 18.667019, 71.283943),
+    heading = 364.201
+}, {
+    type = "main",
+    coords = vector3(939.102783, 18.652018, 71.283943),
+    heading = 360.601
+}, {
+    type = "main",
+    coords = vector3(938.474731, 18.673019, 71.283943),
+    heading = 355.801
+}, {
+    type = "main",
+    coords = vector3(937.837708, 18.721024, 71.283943),
+    heading = 352.201
+}, {
+    type = "main",
+    coords = vector3(937.248535, 18.787029, 71.283943),
+    heading = 347.101
+}, {
+    type = "main",
+    coords = vector3(936.599548, 18.991047, 71.283943),
+    heading = 345.301
+}, {
+    type = "main",
+    coords = vector3(935.923645, 19.123058, 71.283943),
+    heading = 349.501
+}, {
+    type = "main",
+    coords = vector3(935.238770, 19.210066, 71.283943),
+    heading = 355.201
+}, {
+    type = "main",
+    coords = vector3(934.506042, 19.231068, 71.283943),
+    heading = 359.401
+}, {
+    type = "main",
+    coords = vector3(933.764343, 19.222067, 71.283943),
+    heading = 364.201
+}, {
+    type = "main",
+    coords = vector3(933.070496, 19.117058, 71.283943),
+    heading = 369.601
+}, {
+    type = "main",
+    coords = vector3(932.430481, 18.985046, 71.283943),
+    heading = 372.301
+}, {
+    type = "corner1",
+    coords = vector3(948.023865, 37.068600, 71.104912),
+    heading = 388.801
+}, {
+    type = "corner1",
+    coords = vector3(953.250854, 36.772335, 71.104912),
+    heading = 320.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(931.415771, 36.241268, 71.545090),
+    heading = 146.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(932.543274, 35.710560, 71.545090),
+    heading = 158.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(933.709656, 35.356754, 71.545090),
+    heading = 167.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(934.944824, 35.281796, 71.545090),
+    heading = 178.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(936.102234, 35.320774, 71.545090),
+    heading = 185.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(937.304504, 35.626606, 71.545090),
+    heading = 197.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(938.393127, 36.034382, 71.545090),
+    heading = 205.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(939.478760, 36.667034, 71.544601),
+    heading = 214.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(940.390930, 37.497578, 71.544601),
+    heading = 224.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(941.204407, 38.508022, 71.544601),
+    heading = 233.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(941.808533, 39.608418, 71.544601),
+    heading = 245.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(942.230225, 40.783772, 71.544601),
+    heading = 252.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(942.415649, 41.956127, 71.544601),
+    heading = 263.0
+}, {
+    type = "aroundpodium",
+    coords = vector3(942.427612, 42.984562, 71.544601),
+    heading = 272.3
+}, {
+    type = "office_sofa",
+    coords = vector3(955.623840, 61.706299, 74.866776),
+    heading = 236.65
+}, {
+    type = "office_sofa",
+    coords = vector3(956.034241, 62.426178, 74.866776),
+    heading = 236.65
+}, {
+    type = "office_sofa",
+    coords = vector3(956.474670, 63.116062, 74.866776),
+    heading = 236.65
+}, {
+    type = "office_chair",
+    coords = vector3(958.139893, 57.111599, 74.949997),
+    heading = -69.35 + 180.0
+}, {
+    type = "office_chair",
+    coords = vector3(957.042297, 57.897167, 74.949997),
+    heading = 189.4
+}}
+
+SLOT_MACHINE_COORDS = {{654385216, vector3(941.029907, 51.136482, 70.432777), 13.000042915344,
+                        vector3(0.0, 0.0, 13.000043)},
+                       {161343630, vector3(941.731262, 51.398033, 70.432777), 28.000038146973,
+                        vector3(0.0, 0.0, 28.000038)},
+                       {1096374064, vector3(942.337402, 51.835964, 70.432777), 42.999984741211,
+                        vector3(0.0, 0.0, 42.999985)},
+                       {207578973, vector3(942.814697, 52.407734, 70.432777), 57.999969482422,
+                        vector3(0.0, 0.0, 57.999969)},
+                       {-487222358, vector3(943.127686, 53.084503, 70.432777), 73.000068664551,
+                        vector3(0.0, 0.0, 73.000069)},
+                       {-1932041857, vector3(953.007874, 54.348637, 70.432762), 283.00006103516,
+                        vector3(0.0, 0.0, -76.999924)},
+                       {-1519644200, vector3(953.274963, 53.648956, 70.432762), 298.0, vector3(0.0, 0.0, -62.000008)},
+                       {-430989390, vector3(953.712097, 53.039745, 70.432762), 313.00003051758,
+                        vector3(0.0, 0.0, -46.999981)},
+                       {654385216, vector3(954.290283, 52.559547, 70.432762), 328.0, vector3(0.0, 0.0, -32.000000)},
+                       {161343630, vector3(954.970764, 52.248093, 70.432762), 342.99996948242,
+                        vector3(0.0, 0.0, -17.000023)},
+                       {1096374064, vector3(955.706421, 52.122353, 70.432762), 358.0, vector3(0.0, 0.0, -1.999995)},
+                       {207578973, vector3(956.448669, 52.192181, 70.432770), 12.99991607666,
+                        vector3(0.0, 0.0, 12.999916)},
+                       {-1932041857, vector3(959.764221, 42.677299, 70.432777), 223.00009155273,
+                        vector3(0.0, 0.0, -136.999908)},
+                       {-1519644200, vector3(959.289917, 42.107395, 70.432777), 238.00001525879,
+                        vector3(0.0, 0.0, -121.999985)},
+                       {-430989390, vector3(958.983582, 41.427593, 70.432777), 253.0, vector3(0.0, 0.0, -106.999992)},
+                       {161343630, vector3(955.422791, 41.357056, 70.432762), 76.000022888184,
+                        vector3(0.0, 0.0, 76.000023)},
+                       {654385216, vector3(958.857544, 40.694187, 70.432777), 268.00006103516,
+                        vector3(0.0, 0.0, -91.999931)},
+                       {161343630, vector3(958.932800, 39.952370, 70.432777), 283.00006103516,
+                        vector3(0.0, 0.0, -76.999924)},
+                       {1096374064, vector3(954.714355, 40.779537, 70.432762), 4.0000133514404,
+                        vector3(0.0, 0.0, 4.000013)},
+                       {207578973, vector3(953.946228, 41.274803, 70.432762), 292.0, vector3(0.0, 0.0, -68.000015)},
+                       {-487222358, vector3(954.179932, 42.158409, 70.432762), 220.00006103516,
+                        vector3(0.0, 0.0, -139.999939)},
+                       {654385216, vector3(955.092407, 42.209244, 70.432762), 147.99998474121,
+                        vector3(0.0, 0.0, 147.999985)},
+                       {-430989390, vector3(954.687195, 46.439892, 70.432762), 4.0000133514404,
+                        vector3(0.0, 0.0, 4.000013)},
+                       {-1519644200, vector3(955.395569, 47.017410, 70.432762), 76.000022888184,
+                        vector3(0.0, 0.0, 76.000023)},
+                       {-1932041857, vector3(955.065247, 47.869606, 70.432762), 147.99998474121,
+                        vector3(0.0, 0.0, 147.999985)},
+                       {161343630, vector3(954.152649, 47.818771, 70.432762), 220.00006103516,
+                        vector3(0.0, 0.0, -139.999939)},
+                       {161343630, vector3(950.745789, 50.208580, 70.432762), 76.000022888184,
+                        vector3(0.0, 0.0, 76.000023)},
+                       {1096374064, vector3(950.037354, 49.631062, 70.432762), 4.0000133514404,
+                        vector3(0.0, 0.0, 4.000013)},
+                       {207578973, vector3(949.269165, 50.126331, 70.432762), 292.0, vector3(0.0, 0.0, -68.000015)},
+                       {-487222358, vector3(949.502869, 51.009930, 70.432762), 220.00006103516,
+                        vector3(0.0, 0.0, -139.999939)},
+                       {-1932041857, vector3(945.133911, 49.087036, 70.432762), 147.99998474121,
+                        vector3(0.0, 0.0, 147.999985)},
+                       {-1519644200, vector3(945.464294, 48.234848, 70.432762), 76.000022888184,
+                        vector3(0.0, 0.0, 76.000023)},
+                       {-430989390, vector3(944.755859, 47.657326, 70.432762), 4.0000133514404,
+                        vector3(0.0, 0.0, 4.000013)},
+                       {654385216, vector3(943.987671, 48.152596, 70.432762), 292.0, vector3(0.0, 0.0, -68.000015)},
+                       {161343630, vector3(944.221313, 49.036198, 70.432762), 220.00006103516,
+                        vector3(0.0, 0.0, -139.999939)},
+                       {-1519644200, vector3(977.284912, 48.752167, 69.232758), 57.999969482422,
+                        vector3(0.000000, 0.000000, 57.999969)},
+                       {-430989390, vector3(977.595337, 49.430489, 69.232758), 72.999900817871,
+                        vector3(0.000000, 0.000000, 72.999901)},
+                       {654385216, vector3(977.721558, 50.173805, 69.232758), 87.999961853027,
+                        vector3(0.000000, 0.000000, 87.999962)},
+                       {161343630, vector3(977.649353, 50.915798, 69.232758), 103.00006103516,
+                        vector3(0.000000, -0.000000, 103.000061)},
+                       {1096374064, vector3(977.386047, 51.612301, 69.232758), 117.99999237061,
+                        vector3(0.000000, -0.000000, 117.999992)},
+                       {207578973, vector3(976.952820, 52.213417, 69.232758), 133.00001525879,
+                        vector3(0.000000, -0.000000, 133.000015)},
+                       {-487222358, vector3(976.377747, 52.682724, 69.232758), 147.99998474121,
+                        vector3(0.000000, -0.000000, 147.999985)}}
+
+AMBIENT_POKER_COORDS = {vector3(985.048096, 66.630257, 69.232758), vector3(988.462524, 64.285561, 69.232758),
+                        vector3(994.909546, 58.218338, 68.432755), vector3(996.348633, 51.735916, 68.432755),
+                        vector3(993.234497, 43.616024, 69.232758), vector3(998.439453, 61.031857, 68.432755),
+                        vector3(991.465027, 40.094330, 69.232758), vector3(1000.784363, 51.024963, 68.432755)}
+
+AMBIENT_BJ_COORDS = {vector3(982.489319, 62.903961, 69.232689), vector3(985.903748, 60.559361, 69.232689),
+                     vector3(989.037842, 45.724499, 69.232689), vector3(987.268433, 42.203384, 69.232689),
+                     vector3(1002.383057, 60.507923, 68.432755), vector3(1004.183716, 53.192421, 68.432755)}
+
+AMBIENT_RL_COORDS = {vector3(982.164490, 52.203957, 69.232758), vector3(984.302185, 55.935375, 69.232750),
+                     vector3(985.912476, 49.010471, 69.232750), vector3(999.481628, 57.888916, 68.432755),
+                     vector3(999.885986, 54.403336, 68.432755), vector3(1004.790466, 57.295071, 68.432755)}
+
+CASINO_MAIN_DOORS = {{
+    doorhash = "cas_ent_1",
+    model = 21324050,
+    coords = vec3(924.859009, 45.119484, 81.543098)
+}, {
+    doorhash = "cas_ent_2",
+    model = 21324050,
+    coords = vec3(926.347046, 47.515320, 81.543098)
+}, {
+    doorhash = "cas_ent_3",
+    model = 21324050,
+    coords = vec3(924.785339, 44.822117, 81.534195)
+}, {
+    doorhash = "cas_ent_4",
+    model = 21324050,
+    coords = vec3(960.274231, 32.653469, 72.404907)
+}, {
+    doorhash = "cas_ent_5",
+    model = 21324050,
+    coords = vec3(958.141296, 33.978157, 72.404907)
+}, {
+    doorhash = "cas_ent_6",
+    model = 21324050,
+    coords = vec3(923.376038, 42.731743, 81.543098)
+}, {
+    doorhash = "cas_ent_7",
+    model = 21324050,
+    coords = vec3(926.188293, 47.248829, 81.543098)
+}, {
+    doorhash = "cas_ent_8",
+    model = 21324050,
+    coords = vec3(923.450500, 42.696152, 81.534195)
+}, {
+    doorhash = "cas_ent_9",
+    model = 21324050,
+    coords = vec3(926.271179, 47.206696, 81.534195)
+}, {
+    doorhash = "cas_ent_10",
+    model = 21324050,
+    coords = vec3(924.706238, 44.862366, 81.543098)
+}, {
+    doorhash = "cas_ent_11",
+    model = 21324050,
+    coords = vec3(926.438171, 47.468220, 81.534195)
+}, {
+    doorhash = "cas_ent_12",
+    model = 21324050,
+    coords = vec3(927.676880, 49.645515, 81.543098)
+}, {
+    doorhash = "cas_ent_13",
+    model = 21324050,
+    coords = vec3(927.773926, 49.594986, 81.534195)
+}}
+
+CASINO_SECOND_ROOM_COORDS = vector3(976.686646, 56.992809, 70.833015)
+LUCKY_WHEEL_COORDS = vector3(949.696777, 45.061569, 70.632759)
+LUCKY_WHEEL_HEADING = 328.0
+
+DrinkingBar_Bartenders = {{
+    id = 1,
+    model = "a_f_y_juggalo_01",
+    animCoords = vector3(936.87, 28.062, 72.098),
+    animRot = vector3(0.0, 0.0, 230.0),
+    pedCoords = vector3(937.470, 27.262, 71.833710),
+    heading = 51.795830,
+    initialPos = vector3(936.056213, 28.557487, 71.866394),
+    initialHeading = 232.476425,
+    ped = nil,
+    beingUsed = false
+}, {
+    id = 2,
+    model = "a_f_y_skater_01",
+    animCoords = vector3(940.574585, 26.011707, 71.833725) - vector3(-0.785522, 0.447319, -0.219734) +
+        vector3(0.25, 0.0, 0.04),
+    animRot = vector3(0.0, 0.0, -100.207207 + 180),
+    pedCoords = vector3(940.574585, 26.011707, 71.833725) + vector3(0.25, 0.0, 0.0),
+    heading = 85.861 + 180.0,
+    initialPos = vector3(942.597107, 25.532, 71.8337),
+    initialHeading = 85.86169,
+    ped = nil,
+    beingUsed = false
+}}
+
+OfficeCameraDevices = {{
+    coords = vector3(925.024780, 50.432518, 75.058456),
+    rotation = vector3(-15.839401, 0.055073, -177.802414)
+}, {
+    coords = vector3(928.227783, 35.230648, 75.059410),
+    rotation = vector3(-19.787815, 0.056088, -41.583603)
+}, {
+    coords = vector3(931.025024, 24.558271, 75.057327),
+    rotation = vector3(-24.753372, 0.053798, -76.945351)
+}, {
+    coords = vector3(956.598572, 44.455349, 74.993057),
+    rotation = vector3(-15.054199, 0.056523, 99.147614)
+}, {
+    coords = vector3(946.468750, 51.119892, 75.055443),
+    rotation = vector3(-16.119329, 0.055979, -142.443512)
+}, {
+    coords = vector3(965.696655, 62.316010, 73.037582),
+    rotation = vector3(-14.242103, 0.058238, 179.804932)
+}, {
+    coords = vector3(975.784302, 58.566769, 72.850052),
+    rotation = vector3(-16.115484, 0.058053, -135.433838)
+}, {
+    coords = vector3(990.005310, 57.423016, 72.849609),
+    rotation = vector3(-24.068998, 0.055350, -101.218811)
+}, {
+    coords = vector3(992.928040, 52.029884, 72.847641),
+    rotation = vector3(-16.826946, 0.057177, 89.742340)
+}, {
+    coords = vector3(987.553406, 42.199780, 72.908089),
+    rotation = vector3(-38.920761, 0.045590, -89.961861)
+}, {
+    coords = vector3(982.671997, 63.062813, 72.911072),
+    rotation = vector3(-33.802067, 0.049521, -78.948074)
+}, {
+    coords = vector3(972.825684, 35.062084, 72.717789),
+    rotation = vector3(-11.154554, 0.055674, -43.145477)
+}, {
+    coords = vector3(968.624878, 69.226860, 73.600983),
+    rotation = vector3(-12.115792, 0.057562, 111.385239)
+}, {
+    coords = vector3(956.772949, 65.128922, 73.596024),
+    rotation = vector3(-14.139241, 0.057556, 17.286900)
+}}
+
+OfficeBossMarkerPosition = vector3(958.92, 55.23, 74.44)
+OfficeTableEnterPosition = vector3(957.281433, 54.995884, 75.442604)
+OfficeTableAnimPosition = vector3(956.668579, 55.526340, 75.442604)
+OfficeTableAnimHeading = 143.0
+
+CASINO_AREA_MIN = vector3(917.2999, 11.4262, 69.3906)
+CASINO_AREA_MAX = vector3(1008.9715, 87.1460, 81.4528)
+INSIDE_TRACK_AREA = vector3(953.096069, 78.122246, 71.277939)
+BAR_CAMERA_POS_BEFORE = vector3(932.636902, 38.688480, 74.394287)
+BAR_CAMERA_POS = vector3(935.007813, 33.887733, 73.609909)
+BLIP_POS_INSIDETRACK = vector(954.561646, 72.986542)
+BLIP_POS_TABLEGAMES = vector(989.810486, 53.888123)
+BLIP_POS_EXTERIORBLIP = vector(928.574463, 47.377232)
+
+RADAR_MAP_POS = vector(974.893921, 22.800049)
+WAITRESS_MODEL = "a_f_y_juggalo_01" -- set to nil if you want to disable the walking waitress
+WAITRESS_PATH = {{932.287720, 50.718979, 72.069969}, {929.538452, 50.887203, 72.072639},
+                 {925.719971, 42.768543, 72.277740}, {925.934570, 39.950974, 72.273712},
+                 {929.062317, 35.397503, 72.202820}, {937.187622, 33.535217, 71.833702},
+                 {945.774536, 38.778717, 71.433044}, {945.697632, 44.169106, 71.432899},
+                 {947.562134, 49.304249, 71.432869}, {946.247131, 62.416157, 70.833008},
+                 {967.909668, 68.196686, 70.832970}, {969.801575, 63.434124, 70.832970},
+                 {977.080078, 57.232189, 70.832970}, {979.985107, 51.520607, 70.237991},
+                 {979.922791, 44.187733, 70.833862}, {976.404297, 37.064850, 70.832863},
+                 {971.814209, 38.145546, 70.832893}, {964.692261, 45.328400, 70.832909},
+                 {960.282227, 47.010174, 71.437874}, {955.739197, 44.384418, 71.432907},
+                 {952.182068, 44.324543, 71.432892}, {950.350098, 39.840286, 71.432899},
+                 {934.543945, 32.319328, 71.833702}, {929.583923, 33.902943, 71.833702},
+                 {926.595825, 40.193607, 72.273888}, {923.816406, 47.192982, 72.073524},
+                 {924.071167, 48.997070, 72.073395}, {929.166138, 51.117424, 72.072861}}
+
+INSIDE_TRACK_CAM_POS = vector3(955.19, 71.98, 73.34)
+INSIDE_TRACK_CAM_ROT = vector3(-13.88, 0.05, 11.87)
+
+CASINO_TOILET_POS = vector3(997.90 + 1.2, 80.980 - 0.2, 69.929718017578 + 0.35)
+CASINO_TOILET_HEADING = 280.0
+
+PRICE_ANIM_HEADING = 190
+CASHIER_DOORS = {
+    pos = vector3(951.095581, 27.268860, 71.983383),
+    heading = 237.84129333496
+}
+
+INSIDE_TRACK_WALL = {
+    coords = vector3(952.819, 82.3239, 71.750),
+    heading = 328.4
+}
+DIGITAL_WALL_MODEL = "vw_vwint01_video_overlay"
+
+PODIUMOBJECT_POS = vector3(935.104980, 42.565639, 71.273697)
+ELEVATORS = {{
+    leftPosition = vec3(975.526794, 73.482430, 69.229164),
+    rightPosition = vec3(978.059021, 71.900017, 69.229149),
+    rotation = vector3(0.000000, -0.000000, 328.0),
+    heading = 328.0,
+    dropPosition = vec3(954.240234, 57.936405, 75.432686)
+}, {
+    leftPosition = vec3(952.449341, 57.643650, 74.429672),
+    rightPosition = vec3(953.845398, 59.877773, 74.431488),
+    rotation = vector3(0.000000, -0.000000, 57.99993896484),
+    heading = 57.99993896484,
+    dropPosition = vec3(976.083862, 71.525627, 70.233093)
+}}
+
 if Config.MapType == 5 then
     CASINO_AREA_MIN = vector3(2502.754, -229.5215, -71.7371) - vector3(100.0, 100.0, 100.0)
     CASINO_AREA_MAX = vector3(2502.754, -229.5215, -71.7371) + vector3(100.0, 100.0, 100.0)
@@ -937,23 +1771,23 @@ if Config.MapType == 4 then
     local playerPos = GetEntityCoords(PlayerPedId())
     local playerHead = GetEntityHeading(PlayerPedId())
 
-    -- -- Overwrite Cashier
-    -- CashierDatas = {{
-    --     coords = vector3(964.814087, 24.109047, 81.006119),
-    --     heading = 358.34365844727,
-    --     model = "a_f_y_bevhills_02",
-    --     enabled = false
-    -- }, {
-    --     coords = vector3(965.686340, 23.773956, 81.006119),
-    --     heading = 321.41479492188,
-    --     model = "a_f_y_business_04",
-    --     enabled = true
-    -- }, {
-    --     coords = vector3(966.861450, 23.109438, 81.006111),
-    --     heading = 326.52542114258,
-    --     model = "a_f_y_bevhills_04",
-    --     enabled = false
-    -- }}
+    -- Overwrite Cashier
+    CashierDatas = {{
+        coords = vector3(964.814087, 24.109047, 81.006119),
+        heading = 358.34365844727,
+        model = "a_f_y_bevhills_02",
+        enabled = false
+    }, {
+        coords = vector3(965.686340, 23.773956, 81.006119),
+        heading = 321.41479492188,
+        model = "a_f_y_business_04",
+        enabled = true
+    }, {
+        coords = vector3(966.861450, 23.109438, 81.006111),
+        heading = 326.52542114258,
+        model = "a_f_y_bevhills_04",
+        enabled = false
+    }}
 
     -- Overwrite bartenders
     DrinkingBar_Bartenders = {{
@@ -3750,8 +4584,7 @@ if Config.MapType == 9 then
         heading = 57.61438369751,
         model = "a_f_y_bevhills_02",
         enabled = true
-    },
-    {
+    }, {
         coords = vec3(945.018555, 7.782346, 75.741241),
         heading = 349.81402587891,
         model = "a_f_y_bevhills_02",
@@ -4042,8 +4875,7 @@ if Config.MapType == 9 then
         radius = 3.3,
         safearea = vec3(933.268921, 21.542259, 75.519638),
         type = 1 -- vip area
-    },
-    {
+    }, {
         coords = vec3(955.862671, 14.957845, 75.741295),
         radius = 3.3,
         safearea = vec3(952.151367, 11.748615, 75.741302),
@@ -4246,5 +5078,3398 @@ if Config.MapType == 9 then
     Config.POKER_JUNIOR_COORDS = {2522.606, -229.628, -62.123}
     Config.BLACKJACK_JUNIOR_COORDS = {2528.104, -224.126, -62.123}
     Config.ROULETTE_JUNIOR_COORDS = {2524.081, -225.606, -62.123}
+    Config.CAS_DOUBLECHECK_COORDS = CASINO_SECOND_ROOM_COORDS
+end
+
+if Config.MapType == 10 then
+    CASINO_AREA_MIN = vector3(905.41943359375, -25.823637008667, 76.498481750488) - vector3(10, 10, 10)
+    CASINO_AREA_MAX = vector3(1021.7744140625, 96.170440673828, 93.509437561035) + vector3(10, 10, 10)
+    CreateModelSwap(920.291, 15.625, 74.887, 1.0, -1650151675, GetHashKey("vw_prop_casino_blckjack_01"), 0)
+    CreateModelSwap(928.49, 16.57, 74.88, 1.0, -2124909194, GetHashKey("vw_prop_casino_roulette_01"), 0)
+    CreateModelSwap(922.81, 4.451, 74.88, 1.0, -122933904, GetHashKey("vw_prop_casino_3cardpoker_01"), 0)
+    CreateModelSwap(931.86, -1.68, 74.88, 1.0, -2124909194, GetHashKey("vw_prop_casino_roulette_01"), 0)
+    CreateModelSwap(950.559, 39.697, 74.649, 1.0, 1810615184, GetHashKey("vw_prop_casino_blckjack_01"), 0)
+    CreateModelSwap(953.215, 24.92, 74.63, 1.0, -906113020, GetHashKey("vw_prop_casino_3cardpoker_01"), 0)
+    CreateModelSwap(965.67, 44.05, 74.65, 1.0, 1810615184, GetHashKey("vw_prop_casino_blckjack_01"), 0)
+
+    CreateModelSwap(993.79, 57.30, 79.98, 1.0, -122933904, GetHashKey("vw_prop_casino_blckjack_01"), 0)
+    CreateModelSwap(997.37, 59.6, 79.99, 1.0, -122933904, GetHashKey("vw_prop_casino_3cardpoker_01"), 0)
+    CreateModelSwap(999.56, 56.95, 79.99, 1.0, -1650151675, GetHashKey("vw_prop_casino_blckjack_01"), 0)
+    CreateModelSwap(998.9, 52.53, 79.98, 1.0, -2124909194, GetHashKey("vw_prop_casino_roulette_01"), 0)
+    CreateModelSwap(995.14, 49.46, 79.97, 1.0, -122933904, GetHashKey("vw_prop_casino_3cardpoker_01"), 0)
+    CreateModelSwap(972.25, 77.84, 79.93, 1.0, -2124909194, GetHashKey("vw_prop_casino_roulette_01b"), 0)
+    CreateModelSwap(976.269, 78.92, 79.92, 1.0, -122933904, GetHashKey("vw_prop_casino_3cardpoker_01b"), 0)
+    CreateModelSwap(977.06, 73.97, 79.92, 1.0, -1650151675, GetHashKey("vw_prop_casino_blckjack_01b"), 0)
+
+    vehicleReplacementCoords = vec3(976.999146, 5.256740, 80.990143)
+
+    -- Overwrite Cashier
+    CashierDatas = {{
+        coords = vec3(969.283630, 12.452242, 80.898941),
+        heading = 60.355606079102,
+        model = "a_f_y_bevhills_02",
+        enabled = true
+    }, {
+        coords = vec3(972.459595, 17.707670, 80.898964),
+        heading = 60.891262054443,
+        model = "a_f_y_business_04",
+        enabled = true
+    }, {
+        coords = vec3(975.630493, 22.860163, 80.898956),
+        heading = 58.930255889893,
+        model = "a_f_y_bevhills_04",
+        enabled = true
+    }}
+
+    -- Overwrite bartenders
+    DrinkingBar_Bartenders = {{
+        id = 1,
+        model = "a_f_y_juggalo_01",
+        animCoords = vector3(0, 0, 0),
+        animRot = vector3(0, 0, 0),
+
+        pedCoords = vec3(949.085449, 10.432271, 76.506248),
+        heading = 54.893218994141,
+
+        initialPos = vector3(0, 0, 0),
+        initialHeading = 0,
+        ped = nil,
+        beingUsed = false
+    }, {
+        id = 2,
+        model = "a_f_y_juggalo_01",
+        animCoords = vector3(0, 0, 0),
+        animRot = vector3(0, 0, 0),
+
+        pedCoords = vec3(950.057129, 11.998116, 76.506142),
+        heading = 53.462398529053,
+
+        initialPos = vector3(0, 0, 0),
+        initialHeading = 0,
+        ped = nil,
+        beingUsed = false
+    }, {
+        id = 3,
+        model = "a_f_y_juggalo_01",
+        animCoords = vector3(0, 0, 0),
+        animRot = vector3(0, 0, 0),
+
+        pedCoords = vec3(927.638611, 7.960016, 75.900314),
+        heading = 112.14289093018,
+
+        initialPos = vector3(0, 0, 0),
+        initialHeading = 0,
+        ped = nil,
+        beingUsed = false
+    }}
+
+    for i = 1, #DrinkingBar_Bartenders do
+        local b = DrinkingBar_Bartenders[i]
+        b.initialPos = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.0, 1.5, 0.0)
+        b.initialHeading = b.heading - 180.0
+        b.animCoords = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.2, 0.9, 0.264)
+        b.animRot = vector3(0, 0, b.heading - 180.0)
+    end
+
+    -- Overwrite Drinking Bar Chairs
+    DrinkingBarChairs = {{
+        coords = {951.83557128906, 14.519468307495, 76.567771911621 - 1.0},
+        rotation = {0.0, 0.0, 143.4},
+        heading = 143.4
+    }, {
+        coords = {950.03491210938, 14.73240852356, 76.579788208008 - 1.0},
+        rotation = {0.0, 0.0, 54.8 + 180.0},
+        heading = 54.8 + 180.0
+    }, {
+        coords = {949.13403320312, 13.412378311157, 76.579788208008 - 1.0},
+        rotation = {0.0, 0.0, 51.4 + 180.0},
+        heading = 51.4 + 180.0
+    }, {
+        coords = {948.4033203125, 12.39235496521, 76.579788208008 - 1.0},
+        rotation = {0.0, 0.0, 51.4 + 180.0},
+        heading = 51.4 + 180.0
+    }, {
+        coords = {947.51245117188, 11.042324066162, 76.579788208008 - 1.0},
+        rotation = {0.0, 0.0, 51.4 + 180.0},
+        heading = 51.4 + 180.0
+    }, {
+        coords = {946.6416015625, 9.6922931671143, 76.579788208008 - 1.0},
+        rotation = {0.0, 0.0, 51.4 + 180.0},
+        heading = 51.4 + 180.0
+    }, {
+        coords = {947.001953125, 7.8522510528564, 76.579788208008 - 1.0},
+        rotation = {0.0, 0.0, 144.6 + 180.0},
+        heading = 144.6 + 180.0
+    }}
+
+    for i = 1, #DrinkingBarChairs do
+        local x = DrinkingBarChairs[i]
+        x.coords = GetObjectOffsetFromCoords(x.coords[1], x.coords[2], x.coords[3], x.heading, 0.0, 0.05, 0.0)
+    end
+
+    -- Overwrite Ambient Slots
+
+    SLOT_MACHINE_COORDS = {{207578973, vector3(2495.9301757813, -264.98416137695, -60.123783111572), 324.0,
+                            vector3(0.0, 0.0, 324.0)}}
+
+    -- Overwrite Poker Ambient Coords
+    AMBIENT_POKER_COORDS = {vector3(0.0, 0.0, 0.0)}
+
+    -- Overwrite Blackjack Ambient Coords
+
+    AMBIENT_BJ_COORDS = {vector3(0.0, 0.0, 0.0)}
+
+    -- Overwrite Roulette Ambient Coords
+    AMBIENT_RL_COORDS = {vector3(0.0, 0.0, 0.0)}
+
+    -- Overwrite Casino Seating
+
+    CasinoSeating = { -- vip
+    {
+        type = "vip",
+        coords = vector3(925.91064453125, -3.1357908248901, 75.59340057373),
+        heading = -111.2 + 180.0
+    }, {
+        type = "vip",
+        coords = vector3(925.71044921875, -3.7797441482544, 75.59340057373),
+        heading = 58.480000000004
+    }, {
+        type = "vip",
+        coords = vector3(925.42431640625, -4.2097129821777, 75.59340057373),
+        heading = 59.620000000004
+    }, {
+        type = "vip",
+        coords = vector3(925.33154296875, -4.2307114601135, 75.59340057373),
+        heading = 48.640000000002
+    }, {
+        type = "vip",
+        coords = vector3(924.93896484375, -4.5696868896484, 75.59340057373),
+        heading = 39.980000000001
+    }, {
+        type = "vip",
+        coords = vector3(924.41943359375, -4.9096622467041, 75.59340057373),
+        heading = 27.18
+    }, {
+        type = "vip",
+        coords = vector3(923.90673828125, -5.1226468086243, 75.59340057373),
+        heading = 16.98
+    }, {
+        type = "vip",
+        coords = vector3(923.26513671875, -5.244637966156, 75.59340057373),
+        heading = 1.68
+    }, {
+        type = "vip",
+        coords = vector3(922.68798828125, -5.1906418800354, 75.59340057373),
+        heading = -7.1399999999999
+    }, {
+        type = "vip",
+        coords = vector3(922.14306640625, -5.0686507225037, 75.59340057373),
+        heading = -16.66
+    }, {
+        type = "vip",
+        coords = vector3(921.66162109375, -4.8436670303345, 75.59340057373),
+        heading = -27.719999999999
+    }, {
+        type = "vip",
+        coords = vector3(921.18896484375, -4.5496883392334, 75.59340057373),
+        heading = -38.68
+    }, {
+        type = "vip",
+        coords = vector3(920.74169921875, -4.0947213172913, 75.59340057373),
+        heading = -48.820000000002
+    }, {
+        type = "vip",
+        coords = vector3(920.44482421875, -3.6217555999756, 75.59340057373),
+        heading = -58.820000000004
+    }, {
+        type = "vip",
+        coords = vector3(920.19287109375, -3.0947937965393, 75.59340057373),
+        heading = -71.820000000003
+    }, {
+        type = "vip",
+        coords = vector3(920.06787109375, -2.5458335876465, 75.59340057373),
+        heading = -82.540000000001
+    }, {
+        type = "vip",
+        coords = vector3(920.12353515625, -1.9828722476959, 75.59340057373),
+        heading = -94.779999999998
+    }, {
+        type = "vip",
+        coords = vector3(920.27392578125, -1.4468472003937, 75.59340057373),
+        heading = -104.6
+    }, {
+        type = "vip",
+        coords = vector3(920.48974609375, -0.89182776212692, 75.59340057373),
+        heading = -121.99999999999
+    }, {
+        type = "vip",
+        coords = vector3(920.78076171875, -0.43083369731903, 75.59340057373),
+        heading = -129.61999999999
+    }, {
+        type = "vip",
+        coords = vector3(921.16064453125, -0.047835659235716, 75.59340057373),
+        heading = -138.96
+    }, {
+        type = "vip",
+        coords = vector3(921.65576171875, 0.30716389417648, 75.59340057373),
+        heading = -148.82
+    }, {
+        type = "vip",
+        coords = vector3(922.17822265625, 0.52516108751297, 75.59340057373),
+        heading = -158.32000000001
+    }, {
+        type = "vip",
+        coords = vector3(919.36181640625, 6.0843439102173, 75.59340057373),
+        heading = 32.319999999999
+    }, {
+        type = "vip",
+        coords = vector3(918.87939453125, 5.7453684806824, 75.59340057373),
+        heading = 26.04
+    }, {
+        type = "vip",
+        coords = vector3(918.35302734375, 5.5123853683472, 75.59340057373),
+        heading = 19.16
+    }, {
+        type = "vip",
+        coords = vector3(918.01416015625, 5.420392036438, 75.59340057373),
+        heading = 9.1599999999999
+    }, {
+        type = "vip",
+        coords = vector3(917.27294921875, 5.4013934135437, 75.59340057373),
+        heading = -1.78
+    }, {
+        type = "vip",
+        coords = vector3(916.72802734375, 5.4373908042908, 75.59340057373),
+        heading = -11.62
+    }, {
+        type = "vip",
+        coords = vector3(916.15087890625, 5.666374206543, 75.59340057373),
+        heading = -23.9
+    }, {
+        type = "vip",
+        coords = vector3(915.71826171875, 5.9753518104553, 75.59340057373),
+        heading = -34.64
+    }, {
+        type = "vip",
+        coords = vector3(915.28076171875, 6.311327457428, 75.59340057373),
+        heading = -44.600000000001
+    }, {
+        type = "vip",
+        coords = vector3(914.91943359375, 6.7512955665588, 75.59340057373),
+        heading = -57.680000000003
+    }, {
+        type = "vip",
+        coords = vector3(914.65966796875, 7.3192543983459, 75.59340057373),
+        heading = -71.480000000003
+    }, {
+        type = "vip",
+        coords = vector3(914.56103515625, 7.8742141723633, 75.59340057373),
+        heading = -79.360000000001
+    }, {
+        type = "vip",
+        coords = vector3(914.51220703125, 8.4613914489746, 75.59340057373),
+        heading = -90.979999999999
+    }, {
+        type = "vip",
+        coords = vector3(914.60595703125, 9.0096130371094, 75.59340057373),
+        heading = -99.839999999997
+    }, {
+        type = "vip",
+        coords = vector3(914.76513671875, 9.5548334121704, 75.59340057373),
+        heading = -115.85999999999
+    }, {
+        type = "vip",
+        coords = vector3(915.04541015625, 10.036027908325, 75.59340057373),
+        heading = -127.25999999999
+    }, {
+        type = "vip",
+        coords = vector3(915.45361328125, 10.472204208374, 75.59340057373),
+        heading = -139.0
+    }, {
+        type = "vip",
+        coords = vector3(915.92529296875, 10.818344116211, 75.59340057373),
+        heading = -147.32
+    }, {
+        type = "vip",
+        coords = vector3(916.41650390625, 11.038433074951, 75.59340057373),
+        heading = -158.94000000001
+    }, {
+        type = "vip",
+        coords = vector3(916.93798828125, 11.189494132996, 75.59340057373),
+        heading = -172.20000000001
+    }, {
+        type = "vip",
+        coords = vector3(917.56201171875, 11.247517585754, 75.59340057373),
+        heading = -182.50000000002
+    }, {
+        type = "vip",
+        coords = vector3(918.11181640625, 11.151478767395, 75.59340057373),
+        heading = -190.44000000002
+    }, -- vip end
+    {
+        type = "main",
+        coords = vector3(922.69580078125, 17.728256225586, 75.318576049805),
+        heading = -140.7
+    }, {
+        type = "main",
+        coords = vector3(923.11120605469, 18.813074111938, 75.318576049805),
+        heading = -73.0
+    }, {
+        type = "main",
+        coords = vector3(922.0751953125, 19.682928085327, 75.318576049805),
+        heading = -19.6
+    }, {
+        type = "main",
+        coords = vector3(921.23937988281, 19.97287940979, 75.318576049805),
+        heading = -19.6
+    }, {
+        type = "main",
+        coords = vector3(920.62878417969, 20.97271156311, 75.318576049805),
+        heading = -109.7
+    }, {
+        type = "main",
+        coords = vector3(920.96411132812, 21.877559661865, 75.318576049805),
+        heading = -109.7
+    }, {
+        type = "main",
+        coords = vector3(921.28942871094, 22.82740020752, 75.318576049805),
+        heading = -109.7
+    }, {
+        type = "main",
+        coords = vector3(922.25036621094, 23.232332229614, 75.318576049805),
+        heading = -199.79999999999
+    }, {
+        type = "main",
+        coords = vector3(923.18627929688, 22.892389297485, 75.318576049805),
+        heading = -199.79999999999
+    }, {
+        type = "main",
+        coords = vector3(924.52758789062, 22.877391815186, 75.318576049805),
+        heading = -153.0
+    }, {
+        type = "main",
+        coords = vector3(924.91296386719, 24.162176132202, 75.318576049805),
+        heading = -61.500000000001
+    }, {
+        type = "main",
+        coords = vector3(937.28845214844, 24.764348983765, 75.947270202637),
+        heading = -50.0
+    }, {
+        type = "main",
+        coords = vector3(936.41760253906, 25.194276809692, 75.947270202637),
+        heading = 3.8
+    }, {
+        type = "main",
+        coords = vector3(935.33154296875, 24.404409408569, 75.947270202637),
+        heading = 58.800000000001
+    }, {
+        type = "main",
+        coords = vector3(934.82604980469, 23.60954284668, 75.947270202637),
+        heading = 58.800000000001
+    }, {
+        type = "main",
+        coords = vector3(933.73999023438, 23.269599914551, 75.947270202637),
+        heading = -32.0
+    }, {
+        type = "main",
+        coords = vector3(932.97924804688, 23.794511795044, 75.947270202637),
+        heading = -32.0
+    }, {
+        type = "main",
+        coords = vector3(932.18347167969, 24.294427871704, 75.947270202637),
+        heading = -32.0
+    }, {
+        type = "main",
+        coords = vector3(931.8681640625, 25.339252471924, 75.947270202637),
+        heading = -118.9
+    }, {
+        type = "main",
+        coords = vector3(932.41369628906, 26.114122390747, 75.947270202637),
+        heading = -122.9
+    }, {
+        type = "main",
+        coords = vector3(932.81408691406, 27.303922653198, 75.947270202637),
+        heading = -77.5
+    }, {
+        type = "main",
+        coords = vector3(931.92822265625, 28.16877746582, 75.947270202637),
+        heading = -2.3
+    }, {
+        type = "main",
+        coords = vector3(941.80401611328, 9.0573902130127, 75.947270202637),
+        heading = -62.100000000001
+    }, {
+        type = "main",
+        coords = vector3(940.86309814453, 9.6374034881592, 75.947270202637),
+        heading = 5.6
+    }, {
+        type = "main",
+        coords = vector3(939.73699951172, 8.7823839187622, 75.947270202637),
+        heading = 56.100000000001
+    }, {
+        type = "main",
+        coords = vector3(939.20147705078, 7.9073638916016, 75.947270202637),
+        heading = 56.100000000001
+    }, {
+        type = "main",
+        coords = vector3(938.13043212891, 7.7123594284058, 75.947270202637),
+        heading = -31.5
+    }, {
+        type = "main",
+        coords = vector3(937.38470458984, 8.1723699569702, 75.947270202637),
+        heading = -36.5
+    }, {
+        type = "main",
+        coords = vector3(936.60894775391, 8.6973819732666, 75.947270202637),
+        heading = -36.5
+    }, {
+        type = "main",
+        coords = vector3(936.37371826172, 9.772406578064, 75.947270202637),
+        heading = -120.5
+    }, {
+        type = "main",
+        coords = vector3(936.84918212891, 10.527423858643, 75.947270202637),
+        heading = -120.5
+    }, {
+        type = "main",
+        coords = vector3(937.17950439453, 11.852454185486, 75.947270202637),
+        heading = -67.6
+    }, {
+        type = "main",
+        coords = vector3(936.18353271484, 12.547470092773, 75.947270202637),
+        heading = 5.6
+    }, {
+        type = "main",
+        coords = vector3(945.94964599609, 57.395652770996, 75.000),
+        heading = -174.09999999999
+    }, {
+        type = "main",
+        coords = vector3(946.77044677734, 58.070796966553, 75.000),
+        heading = -102.7
+    }, {
+        type = "main",
+        coords = vector3(946.39508056641, 59.366073608398, 75.000),
+        heading = -52.1
+    }, {
+        type = "main",
+        coords = vector3(945.70941162109, 60.156242370605, 75.000),
+        heading = -52.1
+    }, {
+        type = "main",
+        coords = vector3(945.78948974609, 61.286483764648, 75.000),
+        heading = -141.3
+    }, {
+        type = "main",
+        coords = vector3(946.53021240234, 61.886611938477, 75.000),
+        heading = -141.3
+    }, {
+        type = "main",
+        coords = vector3(947.33099365234, 62.546752929688, 75.000),
+        heading = -141.3
+    }, {
+        type = "main",
+        coords = vector3(948.30694580078, 62.39672088623, 75.000),
+        heading = -229.29999999999
+    }, {
+        type = "main",
+        coords = vector3(948.85748291016, 61.681568145752, 75.000),
+        heading = -229.29999999999
+    }, {
+        type = "main",
+        coords = vector3(949.92352294922, 60.901401519775, 75.000),
+        heading = -187.99999999999
+    }, {
+        type = "main",
+        coords = vector3(951.08465576172, 61.661563873291, 75.000),
+        heading = -99.199999999999
+    }, {
+        type = "main",
+        coords = vector3(980.39978027344, 58.258476257324, 80.3000),
+        heading = 79.1
+    }, {
+        type = "main",
+        coords = vector3(981.00036621094, 57.168243408203, 80.3000),
+        heading = 161.0
+    }, {
+        type = "main",
+        coords = vector3(982.32165527344, 57.383289337158, 80.3000),
+        heading = 209.19999999999
+    }, {
+        type = "main",
+        coords = vector3(983.13244628906, 57.823383331299, 80.3000),
+        heading = 209.19999999999
+    }, {
+        type = "main",
+        coords = vector3(984.22351074219, 57.603336334229, 80.3000),
+        heading = 115.5
+    }, {
+        type = "main",
+        coords = vector3(984.64392089844, 56.803165435791, 80.3000),
+        heading = 115.5
+    }, {
+        type = "main",
+        coords = vector3(985.14440917969, 55.927978515625, 80.3000),
+        heading = 115.5
+    }, {
+        type = "main",
+        coords = vector3(984.86413574219, 54.907760620117, 80.3000),
+        heading = 27.3
+    }, {
+        type = "main",
+        coords = vector3(984.0283203125, 54.457664489746, 80.3000),
+        heading = 27.3
+    }, {
+        type = "main",
+        coords = vector3(983.04235839844, 53.527465820312, 80.3000),
+        heading = 80.4
+    }, {
+        type = "main",
+        coords = vector3(983.56286621094, 52.30220413208, 80.3000),
+        heading = 157.7
+    }, {
+        type = "main",
+        coords = vector3(962.36401367188, 2.0547533035278, 80.3000),
+        heading = 15.4
+    }, {
+        type = "main",
+        coords = vector3(961.60827636719, 1.1997529268265, 80.3000),
+        heading = 87.499999999999
+    }, {
+        type = "main",
+        coords = vector3(962.24890136719, -0.070246078073978, 80.3000),
+        heading = 135.8
+    }, {
+        type = "main",
+        coords = vector3(962.94958496094, -0.7452455163002, 80.3000),
+        heading = 135.8
+    }, {
+        type = "main",
+        coords = vector3(963.02465820312, -1.765244603157, 80.3000),
+        heading = 42.8
+    }, {
+        type = "main",
+        coords = vector3(962.333984375, -2.4902555942535, 80.3000),
+        heading = 42.8
+    }, {
+        type = "main",
+        coords = vector3(961.69836425781, -3.1702711582184, 80.3000),
+        heading = 42.8
+    }, {
+        type = "main",
+        coords = vector3(960.66735839844, -3.2402727603912, 80.3000),
+        heading = -45.7
+    }, {
+        type = "main",
+        coords = vector3(959.95666503906, -2.5602571964264, 80.3000),
+        heading = -45.7
+    }, {
+        type = "main",
+        coords = vector3(958.73046875, -1.9852441549301, 80.3000),
+        heading = 11.2
+    }, {
+        type = "main",
+        coords = vector3(957.80456542969, -2.8152627944946, 80.3000),
+        heading = 88.399999999999
+    }, {
+        type = "main",
+        coords = vector3(944.97705078125, -9.3253078460693, 80.3000),
+        heading = -27.2
+    }, {
+        type = "main",
+        coords = vector3(943.81591796875, -9.4553108215332, 80.3000),
+        heading = 42.3
+    }, {
+        type = "main",
+        coords = vector3(943.33544921875, -10.530335426331, 80.3000),
+        heading = 88.299999999999
+    }, {
+        type = "main",
+        coords = vector3(943.37048339844, -11.490357398987, 80.3000),
+        heading = 88.299999999999
+    }, {
+        type = "main",
+        coords = vector3(942.56469726562, -12.340376853943, 80.3000),
+        heading = 0.099999999999999
+    }, {
+        type = "main",
+        coords = vector3(941.673828125, -12.340376853943, 80.3000),
+        heading = 0.099999999999999
+    }, {
+        type = "main",
+        coords = vector3(940.74792480469, -12.340376853943, 80.3000),
+        heading = 0.099999999999999
+    }, {
+        type = "main",
+        coords = vector3(940.07727050781, -11.525358200073, 80.3000),
+        heading = -89.999999999999
+    }, {
+        type = "main",
+        coords = vector3(940.07727050781, -10.710339546204, 80.3000),
+        heading = -89.999999999999
+    }, {
+        type = "main",
+        coords = vector3(939.751953125, -9.465311050415, 80.3000),
+        heading = -38.9
+    }, {
+        type = "main",
+        coords = vector3(938.35559082031, -9.2753067016602, 80.3000),
+        heading = 34.3
+    }, {
+        type = "main",
+        coords = vector3(919.06768798828, 1.213428735733, 80.3000),
+        heading = -196.59999999999
+    }, {
+        type = "main",
+        coords = vector3(920.09368896484, 1.5134284496307, 80.3000),
+        heading = -131.0
+    }, {
+        type = "main",
+        coords = vector3(920.28887939453, 2.8584475517273, 80.3000),
+        heading = -79.7
+    }, {
+        type = "main",
+        coords = vector3(920.01861572266, 3.8834710121155, 80.3000),
+        heading = -79.7
+    }, {
+        type = "main",
+        coords = vector3(920.53912353516, 4.7434906959534, 80.3000),
+        heading = -165.09999999999
+    }, {
+        type = "main",
+        coords = vector3(921.47003173828, 4.9984965324402, 80.3000),
+        heading = -165.09999999999
+    }, {
+        type = "main",
+        coords = vector3(922.38092041016, 5.1985011100769, 80.3000),
+        heading = -165.09999999999
+    }, {
+        type = "main",
+        coords = vector3(923.35687255859, 4.6484885215759, 80.3000),
+        heading = -257.79999999999
+    }, {
+        type = "main",
+        coords = vector3(923.55706787109, 3.7084670066833, 80.3000),
+        heading = -257.79999999999
+    }, {
+        type = "main",
+        coords = vector3(924.13763427734, 2.6084418296814, 80.3000),
+        heading = -210.59999999999
+    }, {
+        type = "main",
+        coords = vector3(925.49896240234, 2.7934460639954, 80.3000),
+        heading = -131.2
+    }, {
+        type = "main",
+        coords = vector3(950.7236328125, 67.520805358887, 80.3000),
+        heading = -191.49999999999
+    }, {
+        type = "main",
+        coords = vector3(951.71960449219, 67.835632324219, 80.3000),
+        heading = -127.2
+    }, {
+        type = "main",
+        coords = vector3(951.90478515625, 69.149909973145, 80.3000),
+        heading = -75.5
+    }, {
+        type = "main",
+        coords = vector3(951.66455078125, 70.099388122559, 80.3000),
+        heading = -75.5
+    }, {
+        type = "main",
+        coords = vector3(952.19506835938, 71.093841552734, 80.3000),
+        heading = -166.99999999999
+    }, {
+        type = "main",
+        coords = vector3(952.9658203125, 71.293731689453, 80.3000),
+        heading = -166.99999999999
+    }, {
+        type = "main",
+        coords = vector3(954.11193847656, 71.618553161621, 80.3000),
+        heading = -166.99999999999
+    }, {
+        type = "main",
+        coords = vector3(954.89270019531, 70.913940429688, 80.3000),
+        heading = -255.49999999999
+    }, {
+        type = "main",
+        coords = vector3(955.09790039062, 70.089393615723, 80.3000),
+        heading = -255.49999999999
+    }, {
+        type = "main",
+        coords = vector3(955.73852539062, 68.999992370605, 80.3000),
+        heading = -207.29999999999
+    }, {
+        type = "main",
+        coords = vector3(957.12487792969, 69.224868774414, 80.3000),
+        heading = -113.9
+    }, {
+        type = "main",
+        coords = vector3(946.05694580078, 57.431690216064, 75.200),
+        heading = -164.19999999999
+    }, {
+        type = "main",
+        coords = vector3(946.80267333984, 58.266868591309, 75.200),
+        heading = -101.1
+    }, {
+        type = "main",
+        coords = vector3(946.29217529297, 59.437118530273, 75.200),
+        heading = -48.8
+    }, {
+        type = "main",
+        coords = vector3(945.70660400391, 60.177276611328, 75.200),
+        heading = -48.8
+    }, {
+        type = "main",
+        coords = vector3(945.73162841797, 61.257507324219, 75.200),
+        heading = -138.7
+    }, {
+        type = "main",
+        coords = vector3(946.50738525391, 61.897644042969, 75.200),
+        heading = -138.7
+    }, {
+        type = "main",
+        coords = vector3(947.16802978516, 62.45276260376, 75.200),
+        heading = -138.7
+    }, {
+        type = "main",
+        coords = vector3(948.28411865234, 62.34774017334, 75.200),
+        heading = -231.79999999999
+    }, {
+        type = "main",
+        coords = vector3(948.91973876953, 61.657592773438, 75.200),
+        heading = -231.79999999999
+    }, {
+        type = "main",
+        coords = vector3(949.99578857422, 60.932437896729, 75.200),
+        heading = -183.99999999999
+    }, {
+        type = "main",
+        coords = vector3(951.01177978516, 61.607582092285, 75.200),
+        heading = -104.4
+    }, {
+        type = "main",
+        coords = vector3(962.43127441406, 67.534164428711, 75.3500),
+        heading = -190.59999999999
+    }, {
+        type = "main",
+        coords = vector3(964.05285644531, 67.249320983887, 75.3500),
+        heading = -190.59999999999
+    }, {
+        type = "main",
+        coords = vector3(965.39916992188, 67.004455566406, 75.3500),
+        heading = -190.59999999999
+    }, {
+        type = "main",
+        coords = vector3(967.00573730469, 66.689628601074, 75.3500),
+        heading = -190.59999999999
+    }, {
+        type = "main",
+        coords = vector3(929.08355712891, 38.840747833252, 75.35),
+        heading = -30.9
+    }, {
+        type = "main",
+        coords = vector3(928.39788818359, 39.270839691162, 75.35),
+        heading = -30.9
+    }, {
+        type = "main",
+        coords = vector3(927.72723388672, 39.635917663574, 75.35),
+        heading = -30.9
+    }, {
+        type = "main",
+        coords = vector3(932.74713134766, 39.865966796875, 75.35),
+        heading = -82.1
+    }, {
+        type = "main",
+        coords = vector3(933.57794189453, 41.041217803955, 75.35),
+        heading = -131.1
+    }, {
+        type = "main",
+        coords = vector3(938.96643066406, 49.136215209961, 75.618435668945),
+        heading = -25.7
+    }}
+
+    -- Overwrite Restricted Areas
+    RestrictedAreas = {{
+        coords = vec3(917.444946, 8.470601, 76.288902),
+        radius = 3.3,
+        safearea = vec3(923.930847, 9.947842, 75.899750),
+        type = 1 -- vip area
+    }, {
+        coords = vec3(923.230530, -2.361033, 76.288925),
+        radius = 3.3,
+        safearea = vec3(926.671448, 0.826211, 75.906113),
+        type = 1
+    }, {
+        coords = vec3(936.865051, 53.922688, 75.891518),
+        radius = 4,
+        safearea = vec3(944.049805, 56.203739, 75.895416),
+        type = 2 -- boss area
+    }}
+
+    -- Overwrite Wheel Coords
+    LUCKY_WHEEL_COORDS = vector3(915.99110, 20.29741, 79.88520)
+    LUCKY_WHEEL_HEADING = 133.0
+
+    -- Owerwrite Other Coords
+    INSIDE_TRACK_AREA = vec3(986.484436, 68.488480, 80.502968)
+    CASINO_SECOND_ROOM_COORDS = vector3(974.628296, 66.974182, 80.899712)
+
+    -- Owerwrite Bar Camera Animation (calculated from bartender pos)
+    BAR_CAMERA_POS_BEFORE = vec3(943.055176, 15.061932, 78.575073)
+    BAR_CAMERA_POS = vec3(944.772095, 13.929926, 78.570824)
+
+    CasinoBlips = {}
+    BLIP_POS_INSIDETRACK = vector(INSIDE_TRACK_AREA.x, INSIDE_TRACK_AREA.y)
+    BLIP_POS_TABLEGAMES = vector(974.108887, 74.291145, 82.164604)
+    BLIP_POS_EXTERIORBLIP = vector(928.574463, 47.377232)
+
+    WAITRESS_MODEL = "a_f_y_juggalo_01" -- set to nil if you want to disable the walking waitress
+    WAITRESS_PATH = {{933.79266357422, 32.306392669678, 78.699432373047},
+                     {933.79266357422, 32.306392669678, 78.699432373047},
+                     {934.20782470703, 33.016456604004, 78.699394226074},
+                     {934.90991210938, 34.405673980713, 79.744346618652},
+                     {935.63842773438, 35.771137237549, 80.77360534668},
+                     {936.57482910156, 37.244079589844, 80.898178100586},
+                     {937.53820800781, 38.715301513672, 80.898590087891},
+                     {938.50317382812, 40.1803855896, 80.898590087891},
+                     {939.28491210938, 41.531951904297, 80.634483337402},
+                     {939.92541503906, 42.760063171387, 79.669769287109},
+                     {940.62799072266, 44.081161499023, 78.656661987305},
+                     {941.66693115234, 45.105339050293, 78.699638366699},
+                     {943.12896728516, 44.196758270264, 78.699111938477},
+                     {943.41021728516, 42.95210647583, 78.699325561523},
+                     {942.36535644531, 41.799217224121, 78.295906066895},
+                     {941.55499267578, 40.584167480469, 77.300788879395},
+                     {940.73919677734, 39.269081115723, 76.50830078125},
+                     {939.90222167969, 37.893218994141, 76.49885559082},
+                     {940.00415039062, 36.569747924805, 76.49878692627}, {940.5390625, 34.909515380859, 76.49878692627},
+                     {940.61169433594, 33.190223693848, 76.49878692627},
+                     {940.43188476562, 31.447843551636, 76.49878692627},
+                     {940.39599609375, 29.695539474487, 76.499183654785},
+                     {940.39514160156, 27.949373245239, 76.498794555664},
+                     {940.19604492188, 26.222328186035, 76.498794555664},
+                     {940.37512207031, 24.486042022705, 76.498802185059},
+                     {940.67181396484, 22.769287109375, 76.498931884766},
+                     {941.19189453125, 21.109230041504, 76.498970031738},
+                     {941.91607666016, 19.566167831421, 76.498962402344},
+                     {941.93170166016, 17.814758300781, 76.498893737793},
+                     {941.99493408203, 16.060771942139, 76.50154876709},
+                     {943.20050048828, 14.926485061646, 76.499000549316},
+                     {944.70251464844, 14.011543273926, 76.499320983887},
+                     {946.16644287109, 13.051292419434, 76.500038146973},
+                     {947.53845214844, 13.420336723328, 76.501907348633},
+                     {948.58874511719, 14.807457923889, 76.498901367188},
+                     {949.57080078125, 16.257085800171, 76.49877166748},
+                     {950.5224609375, 17.591815948486, 76.49877166748},
+                     {951.85424804688, 18.71897315979, 76.49877166748},
+                     {952.96899414062, 20.052192687988, 76.499794006348},
+                     {954.5302734375, 20.788953781128, 76.500045776367},
+                     {956.14300537109, 21.469999313354, 76.499824523926},
+                     {957.69049072266, 22.278423309326, 76.499610900879},
+                     {959.001953125, 23.43017578125, 76.499710083008},
+                     {960.16754150391, 24.727575302124, 76.499435424805},
+                     {961.31964111328, 26.042701721191, 76.498901367188},
+                     {962.34173583984, 27.449602127075, 76.498992919922},
+                     {963.34411621094, 28.878156661987, 76.499114990234},
+                     {964.29620361328, 30.345676422119, 76.499114990234},
+                     {965.18994140625, 31.855093002319, 76.499908447266},
+                     {966.07727050781, 33.355072021484, 76.500045776367},
+                     {966.96124267578, 34.864879608154, 76.498970031738},
+                     {967.90954589844, 36.319114685059, 76.49845123291},
+                     {968.90063476562, 37.730556488037, 76.498046875},
+                     {970.36358642578, 38.34704208374, 76.497611999512},
+                     {971.47229003906, 37.058082580566, 76.497718811035},
+                     {972.46575927734, 35.625267028809, 76.498435974121},
+                     {971.83563232422, 34.137157440186, 76.498908996582},
+                     {970.64929199219, 32.852245330811, 76.505813598633},
+                     {969.60668945312, 31.45202255249, 76.683097839355},
+                     {968.56030273438, 30.040086746216, 76.995399475098},
+                     {967.5146484375, 28.629480361938, 77.315414428711},
+                     {966.47802734375, 27.223777770996, 77.621726989746},
+                     {965.44293212891, 25.818040847778, 77.927909851074},
+                     {964.40753173828, 24.412036895752, 78.234146118164},
+                     {963.37438964844, 23.009387969971, 78.539649963379},
+                     {962.34973144531, 21.583238601685, 78.847732543945},
+                     {961.42706298828, 20.087026596069, 79.156379699707},
+                     {960.51983642578, 18.579692840576, 79.464782714844},
+                     {959.61535644531, 17.076745986938, 79.771514892578},
+                     {958.71026611328, 15.572812080383, 80.078460693359},
+                     {957.80651855469, 14.070708274841, 80.385101318359},
+                     {956.90942382812, 12.577383995056, 80.560211181641},
+                     {956.01934814453, 11.068422317505, 80.707397460938},
+                     {955.09625244141, 9.5835580825806, 80.80558013916},
+                     {954.16931152344, 8.1008987426758, 80.83846282959},
+                     {953.22760009766, 6.6248216629028, 80.85718536377},
+                     {952.24090576172, 5.1735935211182, 80.862655639648},
+                     {951.23278808594, 3.7349925041199, 80.884887695312},
+                     {950.11499023438, 2.3884902000427, 80.898292541504},
+                     {948.79284667969, 1.2621141672134, 80.899147033691},
+                     {947.3203125, 0.31181281805038, 80.899147033691},
+                     {945.83776855469, -0.6084788441658, 80.899147033691},
+                     {944.33465576172, -1.5132793188095, 80.899147033691},
+                     {942.80999755859, -2.3682639598846, 80.899147033691},
+                     {941.23565673828, -3.1247029304504, 80.899215698242},
+                     {939.57153320312, -3.6395137310028, 80.89933013916},
+                     {937.85229492188, -3.9759125709534, 80.899436950684},
+                     {936.11468505859, -4.2244262695312, 80.899536132812},
+                     {934.37426757812, -4.1984663009644, 80.899620056152},
+                     {932.63128662109, -3.9931004047394, 80.899726867676},
+                     {931.02795410156, -3.4462203979492, 80.899772644043},
+                     {929.79327392578, -2.2293040752411, 80.899772644043},
+                     {928.37689208984, -1.3679921627045, 80.899772644043},
+                     {926.65002441406, -1.4024950265884, 80.900054931641},
+                     {925.06048583984, -0.70626705884933, 80.900199890137},
+                     {923.36376953125, -0.29241439700127, 80.900444030762},
+                     {921.68920898438, -0.50992840528488, 80.900779724121},
+                     {919.99017333984, -0.75642472505569, 80.90007019043},
+                     {919.82824707031, -1.0121201276779, 80.900039672852},
+                     {920.98559570312, -2.2972710132599, 80.900703430176},
+                     {922.55651855469, -3.0284428596497, 80.900451660156},
+                     {924.21954345703, -3.5785403251648, 80.900169372559},
+                     {925.92077636719, -3.9535808563232, 80.900718688965},
+                     {927.62731933594, -4.3060812950134, 80.900543212891},
+                     {929.35406494141, -4.6224284172058, 80.900352478027},
+                     {931.07403564453, -4.9208660125732, 80.900199890137},
+                     {932.79187011719, -5.2186493873596, 80.900093078613},
+                     {934.52325439453, -5.5017380714417, 80.900009155273},
+                     {936.26409912109, -5.6575522422791, 80.89990234375},
+                     {938.0078125, -5.5500140190125, 80.899810791016},
+                     {939.74053955078, -5.7210974693298, 80.899795532227},
+                     {941.48852539062, -5.8252186775208, 80.899795532227},
+                     {943.23681640625, -5.8461203575134, 80.899795532227},
+                     {944.84954833984, -5.3908023834229, 80.899742126465},
+                     {945.927734375, -4.0159978866577, 80.899551391602},
+                     {947.03631591797, -2.6646902561188, 80.899391174316},
+                     {948.12414550781, -1.2944084405899, 80.899230957031},
+                     {949.19549560547, 0.092148929834366, 80.899185180664},
+                     {950.24731445312, 1.4820750951767, 80.899047851562},
+                     {951.27905273438, 2.8934607505798, 80.89363861084},
+                     {952.34216308594, 4.2912964820862, 80.866065979004},
+                     {953.42999267578, 5.6560435295105, 80.85587310791},
+                     {954.47222900391, 7.0503716468811, 80.857513427734},
+                     {955.42742919922, 8.5107860565186, 80.814994812012},
+                     {956.37298583984, 9.9756717681885, 80.757011413574},
+                     {957.32238769531, 11.447457313538, 80.619735717773},
+                     {958.26782226562, 12.912443161011, 80.470245361328},
+                     {959.22033691406, 14.388883590698, 80.202102661133},
+                     {960.16540527344, 15.853114128113, 79.896301269531},
+                     {961.12042236328, 17.312852859497, 79.590835571289},
+                     {962.09991455078, 18.771640777588, 79.283088684082},
+                     {963.0234375, 20.258455276489, 78.976722717285},
+                     {963.94915771484, 21.757015228271, 78.668571472168},
+                     {964.90795898438, 23.208099365234, 78.36393737793},
+                     {965.90637207031, 24.635324478149, 78.058219909668},
+                     {966.8828125, 26.089815139771, 77.750549316406},
+                     {967.85247802734, 27.540775299072, 77.444068908691},
+                     {968.85760498047, 28.968774795532, 77.137382507324},
+                     {969.85791015625, 30.394292831421, 76.832244873047},
+                     {970.58410644531, 31.992366790771, 76.671897888184},
+                     {971.11901855469, 33.665557861328, 76.505966186523},
+                     {971.51702880859, 35.366100311279, 76.49845123291},
+                     {971.72503662109, 37.102931976318, 76.497718811035},
+                     {971.84210205078, 38.848445892334, 76.501480102539},
+                     {972.16387939453, 40.554504394531, 76.50252532959},
+                     {972.58636474609, 42.208652496338, 76.501861572266},
+                     {972.94879150391, 43.901802062988, 76.501205444336},
+                     {972.72564697266, 45.613708496094, 76.50065612793},
+                     {972.12487792969, 47.249382019043, 76.499725341797},
+                     {971.44818115234, 48.83939743042, 76.434829711914},
+                     {970.77105712891, 50.401901245117, 76.296363830566},
+                     {969.72430419922, 51.759799957275, 76.15894317627},
+                     {968.73388671875, 53.13200378418, 76.020484924316},
+                     {967.71130371094, 54.515838623047, 75.899108886719},
+                     {966.61627197266, 55.87703704834, 75.901718139648},
+                     {965.36022949219, 57.078094482422, 75.901405334473},
+                     {963.76489257812, 57.73006439209, 75.902206420898},
+                     {962.15655517578, 58.264499664307, 75.902297973633},
+                     {960.63720703125, 59.105144500732, 75.901596069336},
+                     {958.90606689453, 59.166095733643, 75.901847839355},
+                     {957.17950439453, 59.397937774658, 75.90119934082},
+                     {955.47967529297, 59.106201171875, 75.901039123535},
+                     {953.84240722656, 58.502456665039, 75.901237487793},
+                     {952.24749755859, 57.75316619873, 75.897941589355},
+                     {950.80023193359, 56.76708984375, 75.897193908691},
+                     {949.54272460938, 55.545207977295, 75.897132873535},
+                     {948.52972412109, 54.133548736572, 75.897514343262},
+                     {948.07366943359, 52.479095458984, 75.898178100586},
+                     {947.72985839844, 51.878257751465, 75.8974609375},
+                     {948.98406982422, 51.630249023438, 75.898834228516},
+                     {950.67456054688, 51.251197814941, 75.902099609375},
+                     {952.16864013672, 50.517528533936, 76.498031616211},
+                     {953.55291748047, 49.601238250732, 76.498794555664},
+                     {953.23706054688, 49.015048980713, 76.498794555664},
+                     {951.73907470703, 48.845664978027, 76.498741149902},
+                     {951.04547119141, 48.52978515625, 76.498741149902},
+                     {949.61047363281, 47.60623550415, 76.498741149902},
+                     {948.51702880859, 46.252090454102, 76.498741149902},
+                     {947.62091064453, 44.737285614014, 76.498741149902},
+                     {946.74865722656, 43.2190284729, 76.498741149902},
+                     {945.75128173828, 41.775936126709, 76.498741149902},
+                     {944.76519775391, 40.330337524414, 76.498741149902},
+                     {943.88061523438, 38.853492736816, 76.498741149902},
+                     {942.701171875, 37.873245239258, 76.498741149902},
+                     {941.38879394531, 38.22053527832, 76.498741149902},
+                     {940.29083251953, 38.730751037598, 76.498741149902},
+                     {940.34814453125, 38.799751281738, 76.498741149902},
+                     {941.19281005859, 39.923694610596, 76.620590209961},
+                     {941.86126708984, 41.41822052002, 77.76725769043},
+                     {942.88104248047, 42.7317237854, 78.697326660156},
+                     {943.99700927734, 43.601268768311, 78.699264526367},
+                     {943.89678955078, 43.705131530762, 78.699333190918},
+                     {942.62768554688, 44.218105316162, 78.699333190918},
+                     {941.08435058594, 44.999607086182, 78.699333190918},
+                     {940.80517578125, 45.009037017822, 78.698883056641},
+                     {940.05572509766, 43.714920043945, 78.894966125488},
+                     {939.98028564453, 43.56226348877, 79.104972839355}}
+
+    INSIDE_TRACK_CAM_POS = vec3(982.139893, 65.068161, 83.504967)
+    INSIDE_TRACK_CAM_ROT = vec3(-8.199289, 0.061734, -46.221107)
+
+    CASINO_TOILET_POS = vec3(974.589478, 26.608953, 76.556282)
+    CASINO_TOILET_HEADING = 150.06867980957
+
+    PRICE_ANIM_HEADING = 178
+
+    horseChairs = {{984.52465820312, 74.789901733398, 79.525756835938},
+                   {985.14672851562, 74.115272521973, 79.525756835938},
+                   {987.45141601562, 71.642631530762, 79.525756835938},
+                   {988.09887695312, 70.952011108398, 79.525756835938},
+                   {988.79809570312, 70.199424743652, 79.525756835938},
+                   {989.41821289062, 69.529792785645, 79.525756835938},
+                   {991.72778320312, 67.041160583496, 79.525756835938},
+                   {992.35083007812, 66.365531921387, 79.525756835938},
+                   {982.13989257812, 73.32470703125, 79.525756835938},
+                   {982.75903320312, 72.657073974609, 79.525756835938},
+                   {985.44555664062, 69.766662597656, 79.525756835938},
+                   {986.08129882812, 69.081039428711, 79.525756835938},
+                   {986.77954101562, 68.33544921875, 79.525756835938},
+                   {987.40942382812, 67.65682220459, 79.525756835938},
+                   {990.08911132812, 64.772407531738, 79.525756835938},
+                   {990.72192382812, 64.093780517578, 79.525756835938}}
+    horseChairsHeading = 130.0
+    horseDisplayCoords = {
+        [1] = {
+            coords = vector3(985.02795410156, 75.248268127441, 80.525756835938),
+            heading = -92.8
+        },
+        [2] = {
+            coords = vector3(985.65002441406, 74.573638916016, 80.525756835938),
+            heading = -92.8
+        },
+        [3] = {
+            coords = vector3(987.95471191406, 72.100997924805, 80.525756835938),
+            heading = -92.8
+        },
+        [4] = {
+            coords = vector3(988.60217285156, 71.410377502441, 80.525756835938),
+            heading = -92.8
+        },
+        [5] = {
+            coords = vector3(989.30139160156, 70.657791137695, 80.525756835938),
+            heading = -92.8
+        },
+        [6] = {
+            coords = vector3(989.92150878906, 69.988159179688, 80.525756835938),
+            heading = -92.8
+        },
+        [7] = {
+            coords = vector3(992.23107910156, 67.499526977539, 80.525756835938),
+            heading = -92.8
+        },
+        [8] = {
+            coords = vector3(992.85412597656, 66.82389831543, 80.525756835938),
+            heading = -92.8
+        },
+        [9] = {
+            coords = vector3(982.64318847656, 73.783073425293, 80.525756835938),
+            heading = -92.8
+        },
+        [10] = {
+            coords = vector3(983.26232910156, 73.115440368652, 80.525756835938),
+            heading = -92.8
+        },
+        [11] = {
+            coords = vector3(985.94885253906, 70.225028991699, 80.525756835938),
+            heading = -92.8
+        },
+        [12] = {
+            coords = vector3(986.58459472656, 69.539405822754, 80.525756835938),
+            heading = -92.8
+        },
+        [13] = {
+            coords = vector3(987.28283691406, 68.793815612793, 80.525756835938),
+            heading = -92.8
+        },
+        [14] = {
+            coords = vector3(987.91271972656, 68.115188598633, 80.525756835938),
+            heading = -92.8
+        },
+        [15] = {
+            coords = vector3(990.59240722656, 65.230773925781, 80.525756835938),
+            heading = -92.8
+        },
+        [16] = {
+            coords = vector3(991.22521972656, 64.552146911621, 80.525756835938),
+            heading = -92.8
+        }
+    }
+
+    DIGITAL_WALL_MODEL = nil
+    INSIDE_TRACK_WALL.coords = vector3(989.90618896484, 71.892150878906, 82.473609924316)
+
+    OfficeCameraDevices = {{
+        coords = vec3(975.994385, 59.846935, 82.602692),
+        rotation = vec3(-6.693911, 0.060217, 135.756439)
+    }, {
+        coords = vec3(970.886108, 68.995781, 82.602463),
+        rotation = vec3(-14.753111, 0.057632, -33.524498)
+    }, {
+        coords = vec3(920.457520, 26.053818, 82.600761),
+        rotation = vec3(-15.660182, 0.060999, 160.810318)
+    }, {
+        coords = vec3(943.139282, 16.071606, 78.326149),
+        rotation = vec3(-15.558161, 0.061971, -123.337242)
+    }, {
+        coords = vec3(948.735718, 25.412176, 78.324944),
+        rotation = vec3(-19.870499, 0.058731, -37.623028)
+    }}
+
+    ELEVATORS = {}
+
+    OfficeBossMarkerPosition = vector3(935.095825, 42.191540, 74.889076)
+    OfficeTableEnterPosition = vector3(935.606506, 40.120502, 75.887985)
+    OfficeTableAnimPosition = vector3(934.908508, 39.397194, 75.887970)
+    OfficeTableAnimHeading = 55.751285552979 + 180.0
+
+    PODIUMOBJECT_POS = vector3(918.47595214844, 13.849636077881, 79.691314697266 + 0.05)
+
+    Config.POKER_JUNIOR_COORDS = {2522.606, -229.628, -62.123}
+    Config.BLACKJACK_JUNIOR_COORDS = {2528.104, -224.126, -62.123}
+    Config.ROULETTE_JUNIOR_COORDS = {2524.081, -225.606, -62.123}
+
+    Config.CAS_DOUBLECHECK_COORDS = CASINO_SECOND_ROOM_COORDS
+end
+
+if Config.MapType == 11 then
+    vehicleReplacementCoords = vec3(-277.613556, -895.336609, 35.284294)
+    CreateModelSwap(-242.84101867676, -909.23376464844, 31.313972473145, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_blckjack_01b"), 0)
+
+    CreateModelSwap(-261.53768920898, -917.01477050781, 31.313972473145, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_3cardpoker_01"), 0)
+
+    CreateModelSwap(-258.06918334961, -916.19903564453, 31.313972473145, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_3cardpoker_01b"), 0)
+
+    CreateModelSwap(-237.65744018555, -912.99621582031, 31.313972473145, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_blckjack_01"), 0)
+
+    CreateModelSwap(-241.89778137207, -924.30120849609, 31.313972473145, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_3cardpoker_01"), 0)
+
+    CreateModelSwap(-257.03799438477, -905.63903808594, 31.313972473145, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_blckjack_01"), 0)
+
+    CreateModelSwap(-264.8046875, -913.43249511719, 45.270736694336, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_blckjack_01b"), 0)
+
+    CreateModelSwap(-252.00549316406, -905.89996337891, 31.313972473145, 1.0, -1351267304,
+        GetHashKey("vw_prop_casino_blckjack_01"), 0)
+
+    CASINO_AREA_MIN = vector3(-267.86373901367, -935.99420166016, 32.31413269043) - vector3(10, 10, 30)
+    CASINO_AREA_MAX = vector3(-230.66877746582, -894.01586914062, 34.83406829834) + vector3(10, 10, 30)
+
+    -- Overwrite Cashier
+    CashierDatas = {{
+        coords = vec3(-263.372223, -913.197205, 32.314674),
+        heading = 34.0,
+        model = "a_f_y_business_04",
+        enabled = true
+    }}
+
+    -- Overwrite bartenders
+    DrinkingBar_Bartenders = {{
+        id = 1,
+        model = "a_f_y_juggalo_01",
+        animCoords = vector3(0, 0, 0),
+        animRot = vector3(0, 0, 0),
+
+        pedCoords = vec3(-251.288788, -913.435242, 32.664204),
+        heading = 54.8,
+
+        initialPos = vector3(0, 0, 0),
+        initialHeading = 0,
+        ped = nil,
+        beingUsed = false
+    }, {
+        id = 2,
+        model = "a_f_y_juggalo_01",
+        animCoords = vector3(0, 0, 0),
+        animRot = vector3(0, 0, 0),
+
+        pedCoords = vec3(-248.374283, -916.740295, 32.6),
+        heading = 205.91027832031,
+
+        initialPos = vector3(0, 0, 0),
+        initialHeading = 0,
+        ped = nil,
+        beingUsed = false
+    }}
+
+    for i = 1, #DrinkingBar_Bartenders do
+        local b = DrinkingBar_Bartenders[i]
+        b.initialPos = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.0, 1.5, 0.0)
+        b.initialHeading = b.heading - 180.0
+        b.animCoords = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.2, 0.9, 0.264)
+        b.animRot = vector3(0, 0, b.heading - 180.0)
+    end
+
+    -- Overwrite Drinking Bar Chairs
+    DrinkingBarChairs = {{
+        coords = {-249.08206176758, -918.35760498047, 32.294452667236},
+        rotation = {-0.0, -0.0, -7.0},
+        heading = -7.0
+    }, {
+        coords = {-246.96322631836, -917.17645263672, 32.294452667236},
+        rotation = {0.0, 0.0, 58.0},
+        heading = 58.0
+    }, {
+        coords = {-246.10369873047, -915.33465576172, 32.294452667236},
+        rotation = {0.0, 0.0, 33.0},
+        heading = 33.0
+    }, {
+        coords = {-246.44351196289, -913.13250732422, 32.294452667236},
+        rotation = {0.0, -0.0, 128.0},
+        heading = 128.0
+    }, {
+        coords = {-247.78277587891, -911.68109130859, 32.294452667236},
+        rotation = {0.0, -0.0, 153.0},
+        heading = 153.0
+    }, {
+        coords = {-249.91160583496, -911.33074951172, 32.294452667236},
+        rotation = {0.0, -0.0, 197.0},
+        heading = 197.0
+    }, {
+        coords = {-251.97047424316, -911.93133544922, 32.294452667236},
+        rotation = {-0.0, -0.0, 251.0},
+        heading = 251.0
+    }, {
+        coords = {-253.30973815918, -914.24359130859, 32.294452667236},
+        rotation = {0.0, 0.0, 287.0},
+        heading = 287.0
+    }, {
+        coords = {-252.68008422852, -916.72601318359, 32.294452667236},
+        rotation = {-0.0, -0.0, 323.0},
+        heading = 323.0
+    }}
+
+    for i = 1, #DrinkingBarChairs do
+        local x = DrinkingBarChairs[i]
+        x.coords = GetObjectOffsetFromCoords(x.coords[1], x.coords[2], x.coords[3], x.heading, 0.0, 0.00, -0.65)
+    end
+
+    -- Overwrite Ambient Slots
+
+    SLOT_MACHINE_COORDS = {{207578973, vector3(0.0, 0.0, 0.0), 0.0, vector3(0.0, 0.0, 0.0)}}
+
+    -- Overwrite Poker Ambient Coords
+    AMBIENT_POKER_COORDS = {vector3(0.0, 0.0, 0.0)}
+
+    -- Overwrite Blackjack Ambient Coords
+
+    AMBIENT_BJ_COORDS = {vector3(0.0, 0.0, 0.0)}
+
+    -- Overwrite Roulette Ambient Coords
+    AMBIENT_RL_COORDS = {vector3(0.0, 0.0, 0.0)}
+
+    -- Overwrite Casino Seating
+
+    CasinoSeating = {{
+        type = "main",
+        coords = vector3(-241.71165466309, -914.95269775391, 31.9821434021),
+        heading = -76.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-241.56173706055, -915.68341064453, 31.9821434021),
+        heading = -83.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-241.78161621094, -917.37506103516, 31.9821434021),
+        heading = -108.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-242.07145690918, -918.10577392578, 31.9821434021),
+        heading = -115.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-243.06091308594, -919.48712158203, 31.9821434021),
+        heading = -143.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-243.65058898926, -920.05767822266, 31.9821434021),
+        heading = -143.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-245.03982543945, -919.81744384766, 31.9821434021),
+        heading = -215.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-268.03439331055, -912.61602783203, 45.785789489746),
+        heading = 164.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-267.18356323242, -910.42388916016, 45.785789489746),
+        heading = -27.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-265.66207885742, -908.49200439453, 45.785789489746),
+        heading = -233.0 + 180.0
+    }, {
+        type = "main",
+        coords = vector3(-264.10055541992, -909.13262939453, 45.785789489746),
+        heading = -167.0 + 180.0
+    }}
+    -- Overwrite Restricted Areas
+    RestrictedAreas = {{
+        coords = vector3(0, 0, 0),
+        radius = 0.0,
+        safearea = vector3(0, 0, 0),
+        type = 1 -- vip area
+    }}
+
+    -- Overwrite Wheel Coords
+    LUCKY_WHEEL_COORDS = vector3(-247.98390, -906.78, 31.32)
+    LUCKY_WHEEL_HEADING = 340.0
+
+    -- Owerwrite Other Coords
+    INSIDE_TRACK_AREA = vector3(2479.111328, -236.914764, -60.508701)
+    CASINO_SECOND_ROOM_COORDS = vec3(-234.139191, -922.968445, 32.313599)
+
+    -- Owerwrite Bar Camera Animation (calculated from bartender pos)
+    BAR_CAMERA_POS_BEFORE = vec3(-256.739044, -912.838928, 34.732113)
+    BAR_CAMERA_POS = vec3(-256.739044, -912.838928, 34.732113)
+
+    CasinoBlips = {}
+    BLIP_POS_INSIDETRACK = vector(INSIDE_TRACK_AREA.x, INSIDE_TRACK_AREA.y)
+    BLIP_POS_TABLEGAMES = vector(-257.514526, -912.561951, 32.310551)
+    BLIP_POS_EXTERIORBLIP = vector(-262.960999, -901.709045)
+    WAITRESS_MODEL = "a_f_y_juggalo_01" -- set to nil if you want to disable the walking waitress
+    WAITRESS_PATH = {{-260.52624511719, -921.42370605469, 32.314212799072},
+                     {-258.87194824219, -920.97326660156, 32.314212799072},
+                     {-257.19250488281, -920.44354248047, 32.314212799072},
+                     {-255.83418273926, -919.44805908203, 32.314212799072},
+                     {-255.51065063477, -917.74340820312, 32.314212799072},
+                     {-255.60800170898, -916.02276611328, 32.314212799072},
+                     {-255.73870849609, -914.30511474609, 32.314212799072},
+                     {-255.09672546387, -912.70245361328, 32.31421661377},
+                     {-253.99598693848, -911.34948730469, 32.314205169678},
+                     {-252.80297851562, -910.07232666016, 32.314208984375},
+                     {-251.3763885498, -909.09027099609, 32.314239501953},
+                     {-249.68399047852, -908.98931884766, 32.31428527832},
+                     {-248.04710388184, -909.59216308594, 32.314273834229},
+                     {-246.39176940918, -910.15667724609, 32.314258575439},
+                     {-244.72476196289, -910.70751953125, 32.314258575439},
+                     {-243.05058288574, -911.24053955078, 32.314228057861},
+                     {-241.36807250977, -911.76239013672, 32.314258575439},
+                     {-240.08666992188, -912.83355712891, 32.314258575439},
+                     {-239.48156738281, -914.45599365234, 32.314258575439},
+                     {-239.17352294922, -916.18603515625, 32.314258575439},
+                     {-239.1314239502, -917.92181396484, 32.314258575439},
+                     {-239.88720703125, -919.43658447266, 32.314258575439},
+                     {-241.06314086914, -920.71820068359, 32.314258575439},
+                     {-242.32330322266, -921.92297363281, 32.314258575439},
+                     {-243.83239746094, -922.78662109375, 32.314258575439},
+                     {-245.53523254395, -922.94720458984, 32.314258575439},
+                     {-247.06521606445, -922.12170410156, 32.314258575439},
+                     {-248.56964111328, -921.22332763672, 32.314262390137},
+                     {-250.12171936035, -920.40972900391, 32.314258575439},
+                     {-251.67921447754, -919.62658691406, 32.314258575439},
+                     {-253.19839477539, -918.76147460938, 32.314258575439},
+                     {-254.0565032959, -917.24816894531, 32.314258575439},
+                     {-254.86885070801, -915.70202636719, 32.314258575439},
+                     {-255.68437194824, -914.13781738281, 32.314258575439},
+                     {-256.50662231445, -912.57849121094, 32.314258575439},
+                     {-257.52209472656, -911.1484375, 32.314258575439},
+                     {-258.82998657227, -909.98803710938, 32.314258575439},
+                     {-260.37728881836, -909.18890380859, 32.314258575439},
+                     {-261.9538269043, -908.44061279297, 32.314258575439},
+                     {-263.56146240234, -907.77258300781, 32.314258575439},
+                     {-265.03485107422, -908.32452392578, 32.314258575439},
+                     {-265.23220825195, -909.97192382812, 32.314258575439},
+                     {-263.66513061523, -910.61846923828, 32.314258575439},
+                     {-261.98217773438, -911.04901123047, 32.314208984375},
+                     {-260.35681152344, -911.66265869141, 32.314208984375},
+                     {-259.63174438477, -913.09759521484, 32.314208984375},
+                     {-259.84301757812, -914.83966064453, 32.314208984375},
+                     {-259.87854003906, -916.59533691406, 32.314208984375},
+                     {-259.95816040039, -918.34820556641, 32.314208984375},
+                     {-260.05572509766, -920.02386474609, 32.470268249512},
+                     {-260.2375793457, -920.70886230469, 32.316482543945},
+                     {-260.24002075195, -920.71789550781, 32.062782287598}}
+
+    INSIDE_TRACK_CAM_POS = vector3(0.0, 0.0, 0.0)
+    INSIDE_TRACK_CAM_ROT = vector3(0.0, 0.0, 0.0)
+
+    CASINO_TOILET_POS = vec3(-234.039627, -932.889832, 32.320534)
+    CASINO_TOILET_HEADING = 153.0
+    PRICE_ANIM_HEADING = 0.0
+
+    horseChairs = {{0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0},
+                   {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0},
+                   {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}}
+    horseChairsHeading = 238
+    horseDisplayCoords = {
+        [1] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [2] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [3] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [4] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [5] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [6] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [7] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [8] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [9] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [10] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [11] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [12] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [13] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [14] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [15] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [16] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        }
+    }
+    DIGITAL_WALL_MODEL = nil
+    INSIDE_TRACK_WALL.coords = vector3(0.0, 0.0, 0.0)
+
+    OfficeCameraDevices = {{
+        coords = vec3(-232.907440, -920.602417, 35.397999),
+        rotation = vec3(-11.147180, 0.057954, 73.426765)
+    }, {
+        coords = vec3(-248.050674, -915.722595, 35.588623),
+        rotation = vec3(-21.130121, 0.057207, -109.161194)
+    }, {
+        coords = vec3(-259.526031, -918.946899, 34.896645),
+        rotation = vec3(-18.287457, 0.060122, -66.593422)
+    }, {
+        coords = vec3(-250.608582, -909.658203, 35.212063),
+        rotation = vec3(-22.393282, 0.060473, 118.026413)
+    }, {
+        coords = vec3(-255.556000, -920.905396, 35.210323),
+        rotation = vec3(-18.241343, 0.057658, -69.803291)
+    }}
+
+    ELEVATORS = {}
+
+    -- office elevator
+
+    OfficeBossMarkerPosition = vector3(-265.758698, -906.195007, 45.301895)
+    OfficeTableEnterPosition = vector3(-263.766937, -907.254395, 46.301895)
+    OfficeTableAnimPosition = vec3(-263.555634, -906.801270, 47.301895)
+    OfficeTableAnimHeading = 335.0
+
+    PODIUMOBJECT_POS = vec3(-233.856949, -920.412903, 32.128735)
+    PODIUMOBJECT_HEADING = 160.153030
+    Config.POKER_JUNIOR_COORDS = {0.0, 0.0, 0.0}
+    Config.BLACKJACK_JUNIOR_COORDS = {0.0, 0.0, 0.0}
+    Config.ROULETTE_JUNIOR_COORDS = {0.0, 0.0, 0.0}
+
+    Config.CAS_DOUBLECHECK_COORDS = CASINO_SECOND_ROOM_COORDS
+end
+
+if Config.MapType == 12 then
+
+    CASINO_AREA_MIN = vector3(-1550.4104003906, -612.73968505859, 27.29732131958)
+    CASINO_AREA_MAX = vector3(-1465.1842041016, -549.34686279297, 48.402229309082)
+
+    -- Overwrite Cashier
+    CashierDatas = {{
+        coords = vector3(-1517.9285888672, -601.91735839844, 31.284715652466),
+        heading = 84.947967529297,
+        model = "s_f_y_casino_01",
+        enabled = true
+    }, {
+        coords = vector3(-1517.7292480469, -600.09954833984, 31.284715652466),
+        heading = 83.511749267578,
+        model = "s_f_y_casino_01",
+        enabled = true
+    }, {
+        coords = vector3(-1517.5463867188, -597.75451660156, 31.312177658081),
+        heading = 89.701583862305,
+        model = "s_f_y_casino_01",
+        enabled = true
+    }, {
+        coords = vector3(950.24786376953, 33.11693572998, 71.838600158691),
+        heading = 52.07682418823,
+        model = "s_f_y_casino_01",
+        enabled = true
+    }, {
+        coords = vector3(-1538.7415771484, -601.41540527344, 31.29581451416),
+        heading = 177.1965637207,
+        model = "s_f_y_casino_01",
+        enabled = true
+    }}
+
+    -- Overwrite bartenders
+    DrinkingBar_Bartenders = {{
+        id = 1,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1507.8160400391, -603.53643798828, 31.284715652466),
+        heading = 354.75036621094
+    }, {
+        id = 2,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1509.0600585938, -603.48986816406, 31.298824310303),
+        heading = 355.44128417969
+    }, {
+        id = 3,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1527.5816650391, -598.79351806641, 31.270973205566),
+        heading = 87.399032592773
+    }, {
+        id = 4,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1527.4006347656, -601.34466552734, 31.284715652466),
+        heading = 172.13305664062
+    }}
+
+    for i = 1, #DrinkingBar_Bartenders do
+        local b = DrinkingBar_Bartenders[i]
+        b.initialPos = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.0, 1.5, 0.0)
+        b.initialHeading = b.heading - 180.0
+        b.animCoords = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.2, 0.9, 0.4)
+        b.animRot = vector3(0, 0, b.heading - 180.0)
+    end
+
+    -- Overwrite Drinking Bar Chairs
+    DrinkingBarChairs = {{
+        coords = vector3(-1504.4260253906, -604.20867919922, 31.222867965698),
+        rotation = vector3(0.0, 0.0, 85.620986938477),
+        heading = 85.620986938477
+    }, {
+        coords = vector3(-1512.3715820312, -604.10314941406, 31.216707229614),
+        rotation = vector3(0.0, 0.0, 264.38259887695),
+        heading = 264.38259887695
+    }, {
+        coords = vector3(-1526.9946289062, -603.27703857422, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 353.69149780273),
+        heading = 353.69149780273
+    }, {
+        coords = vector3(-1529.4449462891, -600.28442382812, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 267.46145629883),
+        heading = 267.46145629883
+    }, {
+        coords = vector3(-1512.5046386719, -605.44226074219, 31.230983734131),
+        rotation = vector3(0.0, 0.0, 264.55447387695),
+        heading = 264.55447387695
+    }, {
+        coords = vector3(-1504.5310058594, -605.52770996094, 31.23003578186),
+        rotation = vector3(0.0, 0.0, 85.506423950195),
+        heading = 85.506423950195
+    }, {
+        coords = vector3(-1525.5693359375, -595.39227294922, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 175.21546936035),
+        heading = 175.21546936035
+    }, {
+        coords = vector3(-1529.5330810547, -601.57775878906, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 267.63333129883),
+        heading = 267.63333129883
+    }, {
+        coords = vector3(-1529.2475585938, -597.986328125, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 267.28958129883),
+        heading = 267.28958129883
+    }, {
+        coords = vector3(-1506.0151367188, -601.98193359375, 31.215564727783),
+        rotation = vector3(0.0, 0.0, 177.69471740723),
+        heading = 177.69471740723
+    }, {
+        coords = vector3(-1508.2384033203, -601.82360839844, 31.214172363281),
+        rotation = vector3(0.0, 0.0, 178.03807067871),
+        heading = 178.03807067871
+    }, {
+        coords = vector3(-1529.1732177734, -596.833984375, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 267.17501831055),
+        heading = 267.17501831055
+    }, {
+        coords = vector3(-1509.3974609375, -601.7060546875, 31.200927734375),
+        rotation = vector3(0.0, 0.0, 178.09530639648),
+        heading = 178.09530639648
+    }, {
+        coords = vector3(-1507.1551513672, -601.93365478516, 31.183965682983),
+        rotation = vector3(0.0, 0.0, 177.98083496094),
+        heading = 177.98083496094
+    }, {
+        coords = vector3(-1526.8903808594, -595.28167724609, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 175.32992553711),
+        heading = 175.32992553711
+    }, {
+        coords = vector3(-1525.9201660156, -603.39581298828, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 353.74871826172),
+        heading = 353.74871826172
+    }, {
+        coords = vector3(-1529.3021240234, -599.12268066406, 31.206493377686),
+        rotation = vector3(0.0, 0.0, 267.34689331055),
+        heading = 267.34689331055
+    }}
+
+    for i = 1, #DrinkingBarChairs do
+        local x = DrinkingBarChairs[i]
+        x.coords = GetObjectOffsetFromCoords(x.coords[1], x.coords[2], x.coords[3], x.heading, 0.0, 0.00, -0.70)
+    end
+
+    -- Overwrite Ambient Slots
+    SLOT_MACHINE_COORDS = {{1096374064, vector3(-1500.5484619141, -578.70361328125, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {207578973, vector3(-1499.1422119141, -578.8291015625, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-1519644200, vector3(-1519.0233154297, -577.05444335938, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {207578973, vector3(-1497.1569824219, -579.00799560547, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {1096374064, vector3(-1511.4409179688, -577.73095703125, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {161343630, vector3(-1509.7158203125, -577.88494873047, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-487222358, vector3(-1515.1461181641, -577.40020751953, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-1932041857, vector3(-1516.9196777344, -577.24188232422, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {207578973, vector3(-1513.1697998047, -577.57666015625, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-1932041857, vector3(-1507.9982910156, -578.03857421875, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-1519644200, vector3(-1506.07421875, -578.21026611328, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-430989390, vector3(-1504.0281982422, -578.39300537109, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {654385216, vector3(-1502.1571044922, -578.55999755859, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-1932041857, vector3(-1492.4372558594, -580.50415039062, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {-1519644200, vector3(-1492.5867919922, -582.17883300781, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {-430989390, vector3(-1492.7543945312, -584.05670166016, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {654385216, vector3(-1492.9890136719, -586.71459960938, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {161343630, vector3(-1493.1385498047, -588.38928222656, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {1096374064, vector3(-1493.3061523438, -590.26715087891, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {-1932041857, vector3(-1493.8686523438, -596.52752685547, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {-487222358, vector3(-1493.7010498047, -594.64965820312, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {207578973, vector3(-1493.5515136719, -592.97497558594, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {-1519644200, vector3(-1494.0960693359, -599.09698486328, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {-430989390, vector3(-1494.2457275391, -600.77166748047, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {654385216, vector3(-1494.4133300781, -602.64953613281, 34.25553894043), 264.89892578125,
+                            vector3(0.0, -0.0, -95.101081848145)},
+                           {-1519644200, vector3(-1518.6501464844, -577.08361816406, 34.244384765625), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-1932041857, vector3(-1516.8731689453, -577.24188232422, 34.244384765625), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-487222358, vector3(-1515.099609375, -577.40020751953, 34.244384765625), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {-487222358, vector3(-1498.9741210938, -607.27563476562, 34.25553894043), 218.89894104004,
+                            vector3(0.0, -0.0, -141.10105895996)},
+                           {207578973, vector3(-1497.1823730469, -605.84069824219, 34.25553894043), 218.89894104004,
+                            vector3(0.0, -0.0, -141.10105895996)},
+                           {1096374064, vector3(-1495.4281005859, -579.16229248047, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)},
+                           {161343630, vector3(-1493.7030029297, -579.31628417969, 30.28387260437), 354.89895629883,
+                            vector3(-0.0, -0.0, -5.1010584831238)}}
+
+    -- Overwrite Poker Ambient Coords
+    AMBIENT_POKER_COORDS = {vec3(-1501.012695, -592.945435, 30.283873)}
+
+    -- Overwrite Blackjack Ambient Coords
+
+    AMBIENT_BJ_COORDS = {vec3(-1513.605957, -591.645874, 30.283873)}
+
+    -- Overwrite Roulette Ambient Coords
+    AMBIENT_RL_COORDS = {vec3(-1505.347168, -592.893860, 30.283873), vec3(-1509.726685, -592.410278, 30.283873)}
+
+    -- Overwrite Casino Seating
+
+    CasinoSeating = {{
+        type = "normal",
+        coords = vector3(-1538.541015625, -594.74444580078, 30.804670333862),
+        heading = 108.95994567871
+    }, {
+        type = "normal",
+        coords = vector3(-1499.4354248047, -602.66632080078, 34.774318695068),
+        heading = 356.45672607422
+    }, {
+        type = "normal",
+        coords = vector3(-1495.8774414062, -598.2548828125, 30.841979980469),
+        heading = 353.99493408203
+    }, {
+        type = "normal",
+        coords = vector3(-1527.9243164062, -606.87884521484, 30.798717498779),
+        heading = 84.16227722168
+    }, {
+        type = "normal",
+        coords = vector3(-1501.3323974609, -583.96612548828, 34.785743713379),
+        heading = 357.14343261719
+    }, {
+        type = "normal",
+        coords = vector3(-1544.0727539062, -605.08660888672, 34.203056335449),
+        heading = 358.50494384766
+    }, {
+        type = "normal",
+        coords = vector3(-1544.6458740234, -602.14868164062, 30.804670333862),
+        heading = 83.99040222168
+    }, {
+        type = "normal",
+        coords = vector3(-1519.8206787109, -588.72833251953, 34.785743713379),
+        heading = 357.77310180664
+    }, {
+        type = "normal",
+        coords = vector3(-1544.2766113281, -597.92846679688, 30.804670333862),
+        heading = 147.35932922363
+    }, {
+        type = "normal",
+        coords = vector3(-1502.2125244141, -583.83233642578, 34.785743713379),
+        heading = 351.41387939453
+    }, {
+        type = "normal",
+        coords = vector3(-1518.0931396484, -588.87652587891, 34.785743713379),
+        heading = 357.60137939453
+    }, {
+        type = "normal",
+        coords = vector3(-1530.7374267578, -607.42578125, 30.798717498779),
+        heading = 266.60269165039
+    }, {
+        type = "normal",
+        coords = vector3(-1496.1671142578, -585.74871826172, 34.774318695068),
+        heading = 173.73971557617
+    }, {
+        type = "normal",
+        coords = vector3(-1498.3358154297, -599.58123779297, 34.774318695068),
+        heading = 179.01152038574
+    }, {
+        type = "normal",
+        coords = vector3(-1528.0205078125, -607.81018066406, 30.798717498779),
+        heading = 84.16227722168
+    }, {
+        type = "normal",
+        coords = vector3(-1536.8868408203, -594.26245117188, 30.804670333862),
+        heading = 286.80596923828
+    }, {
+        type = "normal",
+        coords = vector3(-1532.142578125, -607.37622070312, 30.798717498779),
+        heading = 83.990425109863
+    }, {
+        type = "normal",
+        coords = vector3(-1511.0450439453, -583.12548828125, 34.785743713379),
+        heading = 357.31521606445
+    }, {
+        type = "normal",
+        coords = vector3(-1496.6475830078, -598.17388916016, 30.841979980469),
+        heading = 354.05218505859
+    }, {
+        type = "normal",
+        coords = vector3(-1541.9163818359, -597.10571289062, 30.804670333862),
+        heading = 331.22100830078
+    }, {
+        type = "normal",
+        coords = vector3(-1540.7640380859, -593.43115234375, 34.233592987061),
+        heading = 216.58227539062
+    }, {
+        type = "normal",
+        coords = vector3(-1498.2016601562, -598.28485107422, 34.774318695068),
+        heading = 356.68566894531
+    }, {
+        type = "normal",
+        coords = vector3(-1497.0268554688, -602.70983886719, 30.841979980469),
+        heading = 354.45281982422
+    }, {
+        type = "normal",
+        coords = vector3(-1518.4764404297, -587.83947753906, 30.834474563599),
+        heading = 32.075744628906
+    }, {
+        type = "normal",
+        coords = vector3(-1523.951171875, -608.22625732422, 30.798717498779),
+        heading = 84.21955871582
+    }, {
+        type = "normal",
+        coords = vector3(-1497.0545654297, -595.21417236328, 34.774318695068),
+        heading = 173.51080322266
+    }, {
+        type = "normal",
+        coords = vector3(-1543.1988525391, -605.11029052734, 34.203056335449),
+        heading = 358.44769287109
+    }, {
+        type = "normal",
+        coords = vector3(-1538.9993896484, -593.20343017578, 34.233592987061),
+        heading = 113.56444549561
+    }, {
+        type = "normal",
+        coords = vector3(-1534.9182128906, -607.20257568359, 30.798717498779),
+        heading = 266.25894165039
+    }, {
+        type = "normal",
+        coords = vector3(-1495.1409912109, -599.70812988281, 30.841979980469),
+        heading = 176.14901733398
+    }, {
+        type = "normal",
+        coords = vector3(-1547.8815917969, -605.85522460938, 30.798717498779),
+        heading = 265.97247314453
+    }, {
+        type = "normal",
+        coords = vector3(-1542.5620117188, -594.64733886719, 30.804670333862),
+        heading = 212.43600463867
+    }, {
+        type = "normal",
+        coords = vector3(-1520.4893798828, -587.17321777344, 30.834474563599),
+        heading = 265.56680297852
+    }, {
+        type = "normal",
+        coords = vector3(-1538.5941162109, -594.80017089844, 34.233592987061),
+        heading = 102.21985626221
+    }, {
+        type = "normal",
+        coords = vector3(-1511.8953857422, -583.03247070312, 34.785743713379),
+        heading = 357.37246704102
+    }, {
+        type = "normal",
+        coords = vector3(-1544.1744384766, -602.22332763672, 34.203056335449),
+        heading = 175.33015441895
+    }, {
+        type = "normal",
+        coords = vector3(-1523.8547363281, -607.27398681641, 30.798717498779),
+        heading = 84.334136962891
+    }, {
+        type = "normal",
+        coords = vector3(-1530.6899414062, -606.65216064453, 30.798717498779),
+        heading = 266.48809814453
+    }, {
+        type = "normal",
+        coords = vector3(-1526.5789794922, -606.22338867188, 30.798717498779),
+        heading = 266.83184814453
+    }, {
+        type = "normal",
+        coords = vector3(-1534.9468994141, -594.20153808594, 34.231090545654),
+        heading = 40.386940002441
+    }, {
+        type = "normal",
+        coords = vector3(-1534.8050537109, -605.48767089844, 30.798717498779),
+        heading = 266.48809814453
+    }, {
+        type = "normal",
+        coords = vector3(-1497.3973388672, -598.33142089844, 34.774318695068),
+        heading = 356.74291992188
+    }, {
+        type = "normal",
+        coords = vector3(-1495.8385009766, -590.10913085938, 30.841979980469),
+        heading = 176.09178161621
+    }, {
+        type = "normal",
+        coords = vector3(-1495.005859375, -598.34747314453, 30.841979980469),
+        heading = 353.93771362305
+    }, {
+        type = "normal",
+        coords = vector3(-1496.8814697266, -593.81854248047, 34.774318695068),
+        heading = 356.85739135742
+    }, {
+        type = "normal",
+        coords = vector3(-1495.7712402344, -588.78753662109, 30.841979980469),
+        heading = 353.76599121094
+    }, {
+        type = "normal",
+        coords = vector3(-1546.9645996094, -604.7978515625, 34.203056335449),
+        heading = 358.67663574219
+    }, {
+        type = "normal",
+        coords = vector3(-1494.5850830078, -585.66198730469, 30.841979980469),
+        heading = 175.97735595703
+    }, {
+        type = "normal",
+        coords = vector3(-1547.7602539062, -604.14416503906, 30.798717498779),
+        heading = 266.08706665039
+    }, {
+        type = "normal",
+        coords = vector3(-1523.7830810547, -606.55169677734, 30.798717498779),
+        heading = 84.391418457031
+    }, {
+        type = "normal",
+        coords = vector3(-1542.0059814453, -597.06414794922, 34.233592987061),
+        heading = 330.88745117188
+    }, {
+        type = "normal",
+        coords = vector3(-1534.7724609375, -593.79150390625, 30.80192565918),
+        heading = 69.31111907959
+    }, {
+        type = "normal",
+        coords = vector3(-1518.9913330078, -588.81390380859, 34.785743713379),
+        heading = 357.65863037109
+    }, {
+        type = "normal",
+        coords = vector3(-1498.5460205078, -602.72320556641, 34.77458190918),
+        heading = 356.45672607422
+    }, {
+        type = "normal",
+        coords = vector3(-1543.3999023438, -596.28399658203, 30.804670333862),
+        heading = 330.93478393555
+    }, {
+        type = "normal",
+        coords = vector3(-1547.8206787109, -605.00231933594, 30.798717498779),
+        heading = 265.97247314453
+    }, {
+        type = "normal",
+        coords = vector3(-1542.6058349609, -594.65710449219, 34.233592987061),
+        heading = 210.68084716797
+    }, {
+        type = "normal",
+        coords = vector3(-1495.9981689453, -599.65045166016, 30.841979980469),
+        heading = 176.20625305176
+    }, {
+        type = "normal",
+        coords = vector3(-1537.0806884766, -593.41864013672, 34.233592987061),
+        heading = 291.35317993164
+    }, {
+        type = "normal",
+        coords = vector3(938.68444824219, 35.335464477539, 75.725868225098),
+        heading = 0.0
+    }, {
+        type = "normal",
+        coords = vector3(-1537.3184814453, -592.62933349609, 30.804670333862),
+        heading = 286.97778320312
+    }, {
+        type = "normal",
+        coords = vector3(-1520.3570556641, -585.45544433594, 30.834474563599),
+        heading = 265.73867797852
+    }, {
+        type = "normal",
+        coords = vector3(-1497.8308105469, -595.12512207031, 34.774318695068),
+        heading = 173.45358276367
+    }, {
+        type = "normal",
+        coords = vector3(-1538.8302001953, -593.955078125, 34.233592987061),
+        heading = 102.16257476807
+    }, {
+        type = "normal",
+        coords = vector3(-1518.4094238281, -584.99359130859, 30.834474563599),
+        heading = 152.22505187988
+    }, {
+        type = "normal",
+        coords = vector3(-1494.1193847656, -588.97052001953, 30.841979980469),
+        heading = 353.65151977539
+    }, {
+        type = "normal",
+        coords = vector3(-1520.4204101562, -586.28381347656, 30.834474563599),
+        heading = 265.62408447266
+    }, {
+        type = "normal",
+        coords = vector3(-1497.3685302734, -590.22497558594, 34.774318695068),
+        heading = 173.51080322266
+    }, {
+        type = "normal",
+        coords = vector3(-1498.1939697266, -590.13024902344, 34.774318695068),
+        heading = 173.45358276367
+    }, {
+        type = "normal",
+        coords = vector3(-1496.2174072266, -593.64855957031, 30.841979980469),
+        heading = 353.88049316406
+    }, {
+        type = "normal",
+        coords = vector3(-1494.6647949219, -595.21362304688, 30.841979980469),
+        heading = 176.03456115723
+    }, {
+        type = "normal",
+        coords = vector3(-1527.8546142578, -606.18988037109, 30.798717498779),
+        heading = 84.276847839355
+    }, {
+        type = "normal",
+        coords = vector3(-1497.2390136719, -588.85760498047, 34.774318695068),
+        heading = 356.91461181641
+    }, {
+        type = "normal",
+        coords = vector3(-1511.6496582031, -580.05004882812, 34.785743713379),
+        heading = 180.04180908203
+    }, {
+        type = "normal",
+        coords = vector3(-1501.1372070312, -581.02435302734, 34.785743713379),
+        heading = 173.91139221191
+    }, {
+        type = "normal",
+        coords = vector3(-1498.1721191406, -588.80541992188, 34.774318695068),
+        heading = 356.80014038086
+    }, {
+        type = "normal",
+        coords = vector3(-1496.1583251953, -602.75427246094, 30.841979980469),
+        heading = 354.22387695312
+    }, {
+        type = "normal",
+        coords = vector3(-1538.9947509766, -593.10681152344, 30.804670333862),
+        heading = 109.13178253174
+    }, {
+        type = "normal",
+        coords = vector3(-1497.8513183594, -585.560546875, 34.774318695068),
+        heading = 173.6252746582
+    }, {
+        type = "normal",
+        coords = vector3(-1498.703125, -595.02325439453, 34.774318695068),
+        heading = 173.33915710449
+    }, {
+        type = "normal",
+        coords = vector3(-1512.7507324219, -582.93365478516, 34.785743713379),
+        heading = 357.48690795898
+    }, {
+        type = "normal",
+        coords = vector3(-1535.0207519531, -592.44952392578, 30.823766708374),
+        heading = 126.7214050293
+    }, {
+        type = "normal",
+        coords = vector3(-1494.0992431641, -590.27099609375, 30.841979980469),
+        heading = 175.97735595703
+    }, {
+        type = "normal",
+        coords = vector3(-1547.5515136719, -602.162109375, 30.798717498779),
+        heading = 266.14434814453
+    }, {
+        type = "normal",
+        coords = vector3(-1493.7746582031, -585.71978759766, 30.841979980469),
+        heading = 175.92013549805
+    }, {
+        type = "normal",
+        coords = vector3(-1495.3549804688, -602.83795166016, 30.841979980469),
+        heading = 354.05218505859
+    }, {
+        type = "normal",
+        coords = vector3(-1547.3929443359, -600.46343994141, 30.798717498779),
+        heading = 266.25894165039
+    }, {
+        type = "normal",
+        coords = vector3(-1544.9488525391, -604.97210693359, 30.804840087891),
+        heading = 83.875831604004
+    }, {
+        type = "normal",
+        coords = vector3(-1520.4354248047, -586.02130126953, 34.785743713379),
+        heading = 266.2717590332
+    }, {
+        type = "normal",
+        coords = vector3(-1497.4509277344, -599.65106201172, 34.774318695068),
+        heading = 179.06874084473
+    }, {
+        type = "normal",
+        coords = vector3(-1520.4874267578, -586.80755615234, 34.785743713379),
+        heading = 266.21447753906
+    }, {
+        type = "normal",
+        coords = vector3(-1494.9465332031, -588.87847900391, 30.841979980469),
+        heading = 353.70874023438
+    }, {
+        type = "normal",
+        coords = vector3(-1544.3961181641, -597.89544677734, 34.233592987061),
+        heading = 152.86978149414
+    }, {
+        type = "normal",
+        coords = vector3(-1547.4676513672, -601.29345703125, 30.798717498779),
+        heading = 266.20166015625
+    }, {
+        type = "normal",
+        coords = vector3(-1498.69921875, -593.70373535156, 34.774318695068),
+        heading = 356.68566894531
+    }, {
+        type = "normal",
+        coords = vector3(-1531.9791259766, -605.83178710938, 30.798717498779),
+        heading = 84.104995727539
+    }, {
+        type = "normal",
+        coords = vector3(-1544.5476074219, -601.21520996094, 30.804670333862),
+        heading = 84.162261962891
+    }, {
+        type = "normal",
+        coords = vector3(-1526.673828125, -607.89013671875, 30.798717498779),
+        heading = 266.71728515625
+    }, {
+        type = "normal",
+        coords = vector3(-1496.4543457031, -588.89990234375, 34.774318695068),
+        heading = 356.97186279297
+    }, {
+        type = "normal",
+        coords = vector3(-1496.8394775391, -599.59466552734, 30.841979980469),
+        heading = 176.26348876953
+    }, {
+        type = "normal",
+        coords = vector3(-1530.6337890625, -605.75201416016, 30.798717498779),
+        heading = 266.43081665039
+    }, {
+        type = "normal",
+        coords = vector3(-1542.7524414062, -596.646484375, 34.233592987061),
+        heading = 330.77294921875
+    }, {
+        type = "normal",
+        coords = vector3(-1499.1248779297, -599.56683349609, 34.774318695068),
+        heading = 178.95428466797
+    }, {
+        type = "normal",
+        coords = vector3(-1542.822265625, -598.75225830078, 30.804670333862),
+        heading = 147.47380065918
+    }, {
+        type = "normal",
+        coords = vector3(-1495.4301757812, -585.6025390625, 30.841979980469),
+        heading = 176.03456115723
+    }, {
+        type = "normal",
+        coords = vector3(-1540.7923583984, -593.46746826172, 30.804670333862),
+        heading = 218.10830688477
+    }, {
+        type = "normal",
+        coords = vector3(-1495.0244140625, -590.197265625, 30.841979980469),
+        heading = 176.03456115723
+    }, {
+        type = "normal",
+        coords = vector3(-1537.3071289062, -592.62451171875, 34.233592987061),
+        heading = 291.41046142578
+    }, {
+        type = "normal",
+        coords = vector3(-1513.2954101562, -580.77386474609, 34.785743713379),
+        heading = 237.22311401367
+    }, {
+        type = "normal",
+        coords = vector3(-1542.8624267578, -598.75561523438, 34.22806930542),
+        heading = 152.52629089355
+    }, {
+        type = "normal",
+        coords = vector3(-1534.8547363281, -606.24731445312, 30.798717498779),
+        heading = 266.25894165039
+    }, {
+        type = "normal",
+        coords = vector3(-1510.6472167969, -601.62274169922, 31.217525482178),
+        heading = 178.32418823242
+    }, {
+        type = "normal",
+        coords = vector3(-1532.05859375, -606.58624267578, 30.798717498779),
+        heading = 83.990425109863
+    }, {
+        type = "normal",
+        coords = vector3(-1543.2120361328, -602.30291748047, 34.203056335449),
+        heading = 175.27293395996
+    }, {
+        type = "normal",
+        coords = vector3(-1497.7279052734, -593.77124023438, 34.774318695068),
+        heading = 356.80014038086
+    }, {
+        type = "normal",
+        coords = vector3(-1543.5296630859, -598.29931640625, 30.803112030029),
+        heading = 147.41656494141
+    }, {
+        type = "normal",
+        coords = vector3(-1536.8759765625, -594.26208496094, 34.233592987061),
+        heading = 291.2958984375
+    }, {
+        type = "normal",
+        coords = vector3(-1542.6193847656, -596.71771240234, 30.804670333862),
+        heading = 331.10650634766
+    }, {
+        type = "normal",
+        coords = vector3(-1538.8168945312, -593.93872070312, 30.804670333862),
+        heading = 103.28765106201
+    }, {
+        type = "normal",
+        coords = vector3(-1496.3507080078, -595.08245849609, 30.841979980469),
+        heading = 176.14901733398
+    }, {
+        type = "normal",
+        coords = vector3(-1497.0084228516, -585.65557861328, 34.774318695068),
+        heading = 173.68249511719
+    }, {
+        type = "normal",
+        coords = vector3(-1494.6586914062, -593.81805419922, 30.841979980469),
+        heading = 353.76599121094
+    }, {
+        type = "normal",
+        coords = vector3(-1537.1020507812, -593.45635986328, 30.804670333862),
+        heading = 286.92050170898
+    }, {
+        type = "normal",
+        coords = vector3(-1520.5422363281, -587.62268066406, 34.785743713379),
+        heading = 266.15716552734
+    }, {
+        type = "normal",
+        coords = vector3(-1517.5595703125, -586.6806640625, 30.834474563599),
+        heading = 89.314270019531
+    }, {
+        type = "normal",
+        coords = vector3(-1510.4298095703, -581.06829833984, 34.785743713379),
+        heading = 122.80331420898
+    }, {
+        type = "normal",
+        coords = vector3(-1544.9046630859, -604.98400878906, 34.203056335449),
+        heading = 358.56216430664
+    }, {
+        type = "normal",
+        coords = vector3(-1499.1606445312, -598.22833251953, 34.774318695068),
+        heading = 356.62844848633
+    }, {
+        type = "normal",
+        coords = vector3(-1543.4881591797, -596.23382568359, 34.233592987061),
+        heading = 330.71569824219
+    }, {
+        type = "normal",
+        coords = vector3(-1495.4733886719, -593.72906494141, 30.841979980469),
+        heading = 353.8232421875
+    }, {
+        type = "normal",
+        coords = vector3(-1545.0457763672, -605.85858154297, 30.804840087891),
+        heading = 83.761253356934
+    }, {
+        type = "normal",
+        coords = vector3(-1500.4996337891, -584.00769042969, 34.785743713379),
+        heading = 357.20068359375
+    }, {
+        type = "normal",
+        coords = vector3(-1499.97265625, -581.97912597656, 34.785743713379),
+        heading = 122.45970916748
+    }, {
+        type = "normal",
+        coords = vector3(-1526.6219482422, -606.98480224609, 30.798717498779),
+        heading = 266.77456665039
+    }, {
+        type = "normal",
+        coords = vector3(-1496.5404052734, -590.31909179688, 34.774318695068),
+        heading = 173.6252746582
+    }, {
+        type = "normal",
+        coords = vector3(-1495.5423583984, -595.1376953125, 30.841979980469),
+        heading = 176.09178161621
+    }, {
+        type = "normal",
+        coords = vector3(-1546.1336669922, -604.84942626953, 34.203056335449),
+        heading = 358.6194152832
+    }, {
+        type = "normal",
+        coords = vector3(-1497.74609375, -602.77270507812, 34.77458190918),
+        heading = 356.51397705078
+    }, {
+        type = "normal",
+        coords = vector3(-1547.8306884766, -604.7470703125, 34.203056335449),
+        heading = 358.73385620117
+    }, {
+        type = "normal",
+        coords = vector3(-1543.6190185547, -598.32830810547, 34.233592987061),
+        heading = 152.7552947998
+    }}
+
+    -- Overwrite Restricted Areas
+    RestrictedAreas = {{
+        coords = vec3(-1517.990723, -604.281067, 35.246960),
+        radius = 2.0,
+        safearea = vec3(-1516.604492, -597.239014, 35.241695),
+        type = 2 -- boss area
+    }}
+    -- Overwrite Wheel Coords
+    LUCKY_WHEEL_COORDS = vector3(-1515.8834228516, -600.11895751953, 30.284715652466)
+    LUCKY_WHEEL_HEADING = 87.428672790527
+
+    -- Owerwrite Other Coords
+    INSIDE_TRACK_AREA = vector3(2479.111328, -236.914764, -60.508701)
+    CASINO_SECOND_ROOM_COORDS = vec3(-1507.490112, -595.863464, 32.461174)
+
+    -- Owerwrite Bar Camera Animation (calculated from bartender pos)
+    BAR_CAMERA_POS_BEFORE = vec3(-1507.514526, -595.925598, 33.113987)
+    BAR_CAMERA_POS = vec3(-1507.514526, -595.925598, 33.113987)
+
+    CasinoBlips = {}
+    BLIP_POS_INSIDETRACK = vector(INSIDE_TRACK_AREA.x, INSIDE_TRACK_AREA.y)
+    BLIP_POS_TABLEGAMES = vec3(-1506.616821, -594.756714, 31.284723)
+    BLIP_POS_EXTERIORBLIP = vector(-1550.4104003906, -612.73968505859)
+    WAITRESS_MODEL = "a_f_y_juggalo_01" -- set to nil if you want to disable the walking waitress
+
+    WAITRESS_PATH = {{-1538.7137451172, -599.1591796875, 31.284706115723},
+                     {-1538.4307861328, -599.07171630859, 31.284706115723},
+                     {-1536.7038574219, -598.55255126953, 31.284706115723},
+                     {-1535.0875244141, -597.91833496094, 31.284706115723},
+                     {-1533.6467285156, -596.92242431641, 31.284708023071},
+                     {-1532.2094726562, -595.91467285156, 31.284708023071},
+                     {-1530.7651367188, -594.91448974609, 31.284708023071},
+                     {-1529.2648925781, -594.03747558594, 31.284708023071},
+                     {-1527.5711669922, -593.80102539062, 31.284708023071},
+                     {-1525.8471679688, -594.11444091797, 31.284734725952},
+                     {-1524.1259765625, -594.44555664062, 31.284734725952},
+                     {-1522.4018554688, -594.77764892578, 31.28472328186},
+                     {-1520.6940917969, -594.99096679688, 31.28472328186},
+                     {-1519.3411865234, -594.20446777344, 31.28472328186},
+                     {-1518.6790771484, -592.59552001953, 31.28472328186},
+                     {-1517.9045410156, -591.01751708984, 31.28472328186},
+                     {-1517.1162109375, -589.45709228516, 31.284729003906},
+                     {-1516.2878417969, -587.90832519531, 31.284729003906},
+                     {-1515.2467041016, -586.50982666016, 31.284729003906},
+                     {-1514.4213867188, -584.99969482422, 31.284729003906},
+                     {-1513.4864501953, -583.56597900391, 31.284729003906},
+                     {-1512.6315917969, -582.044921875, 31.284729003906},
+                     {-1511.4479980469, -580.76147460938, 31.284729003906},
+                     {-1509.884765625, -580.28637695312, 31.284729003906},
+                     {-1508.1303710938, -580.34759521484, 31.284729003906},
+                     {-1506.375, -580.39428710938, 31.284729003906},
+                     {-1504.6334228516, -580.43731689453, 31.284719467163},
+                     {-1502.9781494141, -580.72467041016, 31.284717559814},
+                     {-1501.935546875, -582.11175537109, 31.284717559814},
+                     {-1501.0749511719, -583.62445068359, 31.284717559814},
+                     {-1500.1193847656, -585.09045410156, 31.284717559814},
+                     {-1499.0196533203, -586.46441650391, 31.284717559814},
+                     {-1497.9144287109, -587.81304931641, 31.284717559814},
+                     {-1497.4290771484, -589.41296386719, 31.284700393677},
+                     {-1497.5307617188, -591.16815185547, 31.284702301025},
+                     {-1497.5987548828, -592.92260742188, 31.284702301025},
+                     {-1497.6977539062, -594.66632080078, 31.284702301025},
+                     {-1497.8679199219, -596.41687011719, 31.284702301025},
+                     {-1498.0511474609, -598.14910888672, 31.284702301025},
+                     {-1498.3940429688, -599.82122802734, 31.284702301025},
+                     {-1500.0012207031, -600.35180664062, 31.284702301025},
+                     {-1501.7041015625, -600.75067138672, 31.284702301025},
+                     {-1503.4318847656, -601.00604248047, 31.284702301025},
+                     {-1505.1790771484, -600.88317871094, 31.284702301025},
+                     {-1506.9263916016, -600.69952392578, 31.284702301025},
+                     {-1508.6739501953, -600.58184814453, 31.284702301025},
+                     {-1510.4287109375, -600.46984863281, 31.284702301025},
+                     {-1511.6077880859, -599.60302734375, 31.284702301025},
+                     {-1511.9709472656, -597.89996337891, 31.284702301025},
+                     {-1512.1019287109, -596.16015625, 31.284702301025},
+                     {-1512.3553466797, -594.43963623047, 31.284702301025},
+                     {-1513.8690185547, -593.88360595703, 31.284702301025},
+                     {-1515.5974121094, -593.58142089844, 31.284702301025},
+                     {-1517.3315429688, -593.28295898438, 31.284702301025},
+                     {-1518.5162353516, -594.10803222656, 31.284702301025},
+                     {-1519.5672607422, -595.07958984375, 31.284702301025},
+                     {-1521.2985839844, -594.95495605469, 31.284702301025},
+                     {-1523.0462646484, -594.91088867188, 31.284713745117},
+                     {-1524.7696533203, -594.67095947266, 31.284717559814},
+                     {-1526.4481201172, -594.20373535156, 31.284696578979},
+                     {-1528.158203125, -594.13336181641, 31.284734725952},
+                     {-1529.7061767578, -594.95721435547, 31.284732818604},
+                     {-1531.2862548828, -595.71954345703, 31.284732818604},
+                     {-1532.8427734375, -596.50848388672, 31.284729003906},
+                     {-1534.3990478516, -597.29760742188, 31.284729003906},
+                     {-1535.9537353516, -598.08618164062, 31.284725189209},
+                     {-1537.5062255859, -598.87384033203, 31.284725189209},
+                     {-1538.1875, -599.21893310547, 31.284725189209}}
+
+    INSIDE_TRACK_CAM_POS = vector3(0.0, 0.0, 0.0)
+    INSIDE_TRACK_CAM_ROT = vector3(0.0, 0.0, 0.0)
+
+    CASINO_TOILET_POS = vec3(-1507.276001, -599.853149, 31.284706)
+
+    CASINO_TOILET_HEADING = 153.0
+    PRICE_ANIM_HEADING = 0.0
+
+    horseChairs = {{0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0},
+                   {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0},
+                   {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}}
+    horseChairsHeading = 238
+    horseDisplayCoords = {
+        [1] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [2] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [3] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [4] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [5] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [6] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [7] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [8] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [9] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [10] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [11] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [12] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [13] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [14] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [15] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        },
+        [16] = {
+            coords = vector3(0.0, 0.0, 0.0),
+            heading = 0
+        }
+    }
+    DIGITAL_WALL_MODEL = nil
+    INSIDE_TRACK_WALL.coords = vector3(0.0, 0.0, 0.0)
+
+    OfficeCameraDevices = {{
+        coords = vec3(-1547.633179, -605.920776, 33.382195),
+        rotation = vec3(-16.046846, 0.061533, -52.785973)
+    }, {
+        coords = vec3(-1534.818726, -598.712952, 34.073200),
+        rotation = vec3(-18.333929, 0.057725, -95.890762)
+    }, {
+        coords = vec3(-1546.421875, -596.202820, 36.654449),
+        rotation = vec3(-21.013540, 0.060261, -160.356918)
+    }, {
+        coords = vec3(-1519.242554, -579.106689, 33.625374),
+        rotation = vec3(-11.790203, 0.061024, -148.280167)
+    }, {
+        coords = vec3(-1496.275513, -603.822510, 33.624081),
+        rotation = vec3(-10.274010, 0.060840, 42.873550)
+    }}
+
+    ELEVATORS = {}
+
+    -- office elevator
+
+    OfficeBossMarkerPosition = vector3(-265.758698, -906.195007, 45.301895)
+
+    OfficeTableEnterPosition = vec3(-1519.708984, -606.407227, 35.5)
+    OfficeTableAnimPosition = vec3(-1519.708984, -606.407227, 35.5)
+
+    OfficeTableAnimHeading = 355.46569824219 + 180.0 + 30.0
+
+    PODIUMOBJECT_POS = vec3(-1501.593384, -605.628601, 29.8)
+
+    Config.POKER_JUNIOR_COORDS = {0.0, 0.0, 0.0}
+    Config.BLACKJACK_JUNIOR_COORDS = {0.0, 0.0, 0.0}
+    Config.ROULETTE_JUNIOR_COORDS = {0.0, 0.0, 0.0}
+
+    Config.CAS_DOUBLECHECK_COORDS = CASINO_SECOND_ROOM_COORDS
+    vehicleReplacementCoords = vec3(-1496.747681, -613.896545, 30.507809)
+end
+
+if Config.MapType == 13 then
+    vehicleReplacementCoords = vec3(-1327.965576, -1077.714966, 6.925338)
+    WAITRESS_PATH = {{-1352.65, -1069.46, 11.47}, {-1352.28, -1069.25, 11.47}, {-1350.86, -1068.43, 11.47},
+                     {-1349.33, -1067.56, 11.47}, {-1347.82, -1066.69, 11.47}, {-1346.29, -1065.81, 11.47},
+                     {-1344.76, -1064.93, 11.47}, {-1343.63, -1063.62, 11.47}, {-1343.34, -1061.92, 11.47},
+                     {-1343.64, -1060.18, 11.47}, {-1344.17, -1058.51, 11.47}, {-1345.04, -1057.18, 11.47},
+                     {-1345.97, -1055.72, 11.47}, {-1347.09, -1054.4, 11.47}, {-1348.48, -1053.32, 11.47},
+                     {-1349.85, -1052.22, 11.47}, {-1351.19, -1051.11, 11.47}, {-1352.54, -1049.98, 11.47},
+                     {-1353.89, -1048.88, 11.47}, {-1355.41, -1048.03, 11.47}, {-1357.11, -1047.73, 11.47},
+                     {-1358.83, -1047.99, 11.47}, {-1360.45, -1048.63, 11.47}, {-1362.05, -1049.35, 11.47},
+                     {-1363.63, -1050.11, 11.47}, {-1365.21, -1050.87, 11.47}, {-1366.78, -1051.64, 11.47},
+                     {-1368.3, -1052.5, 11.47}, {-1369.68, -1053.55, 11.47}, {-1370.84, -1054.86, 11.47},
+                     {-1370.94, -1056.54, 11.47}, {-1370.22, -1058.13, 11.47}, {-1369.41, -1059.69, 11.47},
+                     {-1368.54, -1061.2, 11.47}, {-1367.4, -1062.54, 11.47}, {-1366.11, -1063.73, 11.47},
+                     {-1364.48, -1064.29, 11.47}, {-1362.74, -1064.14, 11.47}, {-1361.12, -1063.48, 11.47},
+                     {-1359.55, -1062.72, 11.47}, {-1357.98, -1061.95, 11.47}, {-1356.42, -1061.18, 11.47},
+                     {-1354.9, -1060.29, 11.47}, {-1353.4, -1059.41, 11.47}, {-1351.88, -1058.52, 11.47},
+                     {-1350.36, -1057.63, 11.47}, {-1348.85, -1056.74, 11.47}, {-1347.31, -1055.9, 11.47},
+                     {-1345.67, -1055.92, 11.47}, {-1345.0, -1057.48, 11.47}, {-1344.11, -1058.83, 11.47},
+                     {-1343.42, -1060.4, 11.47}, {-1343.19, -1062.13, 11.47}, {-1343.63, -1063.74, 11.47},
+                     {-1344.97, -1064.83, 11.47}, {-1346.47, -1065.73, 11.47}, {-1347.99, -1066.63, 11.47},
+                     {-1349.53, -1067.47, 11.47}, {-1351.08, -1068.31, 11.47}, {-1352.64, -1069.13, 11.47},
+                     {-1354.23, -1069.86, 11.47}, {-1355.77, -1070.67, 11.47}, {-1356.21, -1072.29, 11.47},
+                     {-1355.56, -1073.89, 11.47}, {-1354.51, -1075.29, 11.47}, {-1352.91, -1075.22, 11.47},
+                     {-1352.1, -1074.8, 11.47}, {-1350.54, -1074.81, 11.47}, {-1349.16, -1075.79, 11.47},
+                     {-1349.22, -1076.19, 11.47}, {-1350.42, -1077.11, 11.47}, {-1351.65, -1078.17, 11.83},
+                     {-1353.02, -1079.01, 12.62}, {-1354.33, -1079.81, 13.36}, {-1355.58, -1080.74, 14.11},
+                     {-1356.92, -1081.76, 14.46}, {-1357.31, -1083.41, 14.46}, {-1356.36, -1084.82, 14.46},
+                     {-1355.56, -1086.37, 14.46}, {-1354.75, -1087.93, 14.46}, {-1353.93, -1089.48, 14.46},
+                     {-1353.05, -1090.99, 14.46}, {-1351.98, -1092.3, 14.46}, {-1351.76, -1094.03, 14.46},
+                     {-1351.73, -1095.78, 14.46}, {-1352.36, -1097.4, 14.46}, {-1353.3, -1098.79, 14.46},
+                     {-1354.95, -1098.56, 14.46}, {-1356.57, -1097.9, 14.46}, {-1357.85, -1096.78, 14.46},
+                     {-1358.38, -1095.12, 14.46}, {-1358.57, -1093.41, 14.46}, {-1357.4, -1092.15, 14.46},
+                     {-1356.1, -1090.97, 14.46}, {-1354.94, -1089.67, 14.46}, {-1354.43, -1088.04, 14.46},
+                     {-1355.18, -1086.47, 14.46}, {-1356.0, -1084.92, 14.46}, {-1356.89, -1083.4, 14.46},
+                     {-1357.63, -1081.84, 14.46}, {-1356.48, -1080.78, 14.46}, {-1355.18, -1080.07, 13.86},
+                     {-1353.89, -1079.43, 13.18}, {-1352.64, -1078.79, 12.49}, {-1351.37, -1078.07, 11.79},
+                     {-1349.98, -1077.08, 11.47}, {-1350.66, -1075.58, 11.47}, {-1351.99, -1074.53, 11.47},
+                     {-1353.44, -1075.45, 11.47}, {-1355.09, -1075.4, 11.47}, {-1355.89, -1073.88, 11.48},
+                     {-1356.65, -1072.37, 11.52}, {-1355.97, -1071.31, 11.47}, {-1355.88, -1071.25, 11.47},
+                     {-1355.88, -1071.25, 11.47}}
+
+    CASINO_AREA_MIN = vector3(-1389.8260498047, -1109.5089111328, 3.3133034706116)
+
+    CASINO_AREA_MAX = vector3(-1262.0787353516, -995.59692382812, 29.320137023926)
+
+    CASINO_AREA1_MIN = vector3(-1372.8631591797, -1084.7935791016, 10.517930984497)
+    CASINO_AREA1_MAX = vector3(-1283.5416259766, -1016.4841918945, 16.698303222656)
+
+    CASINO_AREA2_MIN = vector3(-1366.4658203125, -1105.8272705078, 13.046929359436)
+    CASINO_AREA2_MAX = vector3(-1339.7239990234, -1077.8782958984, 16.60277557373)
+
+    CasinoSeating = {{
+        type = "normal",
+        coords = vector3(-1352.1420898438, -1088.2111816406, 6.4813890457153),
+        heading = 166.38526916504
+    }, {
+        type = "normal",
+        coords = vector3(-1355.455078125, -1089.1695556641, 6.4813890457153),
+        heading = -147.77839660645
+    }, {
+        type = "normal",
+        coords = vector3(-1354.8833007812, -1088.8092041016, 6.4813890457153),
+        heading = -147.77830505371
+    }, {
+        type = "normal",
+        coords = vector3(-1351.0418701172, -1090.1105957031, 6.4813890457153),
+        heading = 80.44164276123
+    }, {
+        type = "normal",
+        coords = vector3(-1354.2976074219, -1088.4400634766, 6.4813890457153),
+        heading = -147.77822875977
+    }, {
+        type = "normal",
+        coords = vector3(938.68444824219, 35.335464477539, 75.725868225098),
+        heading = 0.0
+    }, {
+        type = "normal",
+        coords = vector3(-1338.5911865234, -1070.4151611328, 6.4661703109741),
+        heading = 117.70317840576
+    }, {
+        type = "normal",
+        coords = vector3(-1347.1910400391, -1069.5629882812, 10.982879638672),
+        heading = 116.17164611816
+    }, {
+        type = "normal",
+        coords = vector3(-1329.919921875, -1048.3134765625, 11.693395614624),
+        heading = -151.83233642578
+    }, {
+        type = "normal",
+        coords = vector3(-1360.0655517578, -1089.8479003906, 14.060675621033),
+        heading = -61.670841217041
+    }, {
+        type = "normal",
+        coords = vector3(-1328.2364501953, -1047.3458251953, 11.693395614624),
+        heading = -151.83218383789
+    }, {
+        type = "normal",
+        coords = vector3(-1351.3145751953, -1098.2805175781, 14.068893432617),
+        heading = 159.85639953613
+    }, {
+        type = "normal",
+        coords = vector3(-1317.4793701172, -1039.07421875, 12.131683349609),
+        heading = 170.5113067627
+    }, {
+        type = "normal",
+        coords = vector3(-1350.3209228516, -1070.3305664062, 10.982879638672),
+        heading = -60.482009887695
+    }, {
+        type = "normal",
+        coords = vector3(-1348.6025390625, -1073.435546875, 6.4937262535095),
+        heading = 32.722778320312
+    }, {
+        type = "normal",
+        coords = vector3(-1341.4077148438, -1069.1732177734, 6.4661703109741),
+        heading = -150.62385559082
+    }, {
+        type = "normal",
+        coords = vector3(-1309.0908203125, -1054.2967529297, 12.044809341431),
+        heading = 120.38571166992
+    }, {
+        type = "normal",
+        coords = vector3(-1342.1166992188, -1073.26953125, 11.020572662354),
+        heading = 31.191518783569
+    }, {
+        type = "normal",
+        coords = vector3(-1320.8291015625, -1040.0759277344, 12.131683349609),
+        heading = -57.709011077881
+    }, {
+        type = "normal",
+        coords = vector3(-1339.384765625, -1069.1510009766, 6.4661703109741),
+        heading = 123.43260192871
+    }, {
+        type = "normal",
+        coords = vector3(-1330.6812744141, -1048.8249511719, 11.693395614624),
+        heading = -146.10292053223
+    }, {
+        type = "normal",
+        coords = vector3(-1316.2412109375, -1036.951171875, 12.131683349609),
+        heading = -51.978565216064
+    }, {
+        type = "normal",
+        coords = vector3(-1345.5778808594, -1062.0465087891, 6.4937262535095),
+        heading = -156.35382080078
+    }, {
+        type = "normal",
+        coords = vector3(-1350.7620849609, -1071.4188232422, 6.4937262535095),
+        heading = -150.62370300293
+    }, {
+        type = "normal",
+        coords = vector3(-1343.7635498047, -1074.2021484375, 11.020572662354),
+        heading = 31.191679000854
+    }, {
+        type = "normal",
+        coords = vector3(-1318.3558349609, -1038.3084716797, 12.131683349609),
+        heading = 124.67460632324
+    }, {
+        type = "normal",
+        coords = vector3(-1346.6748046875, -1069.0708007812, 6.4937262535095),
+        heading = -150.62393188477
+    }, {
+        type = "normal",
+        coords = vector3(-1318.8233642578, -1037.4300537109, 12.131683349609),
+        heading = 124.67449951172
+    }, {
+        type = "normal",
+        coords = vector3(-1305.2279052734, -1054.1627197266, 12.044809341431),
+        heading = 28.713554382324
+    }, {
+        type = "normal",
+        coords = vector3(-1309.9771728516, -1056.9202880859, 12.044809341431),
+        heading = 28.712306976318
+    }, {
+        type = "normal",
+        coords = vector3(-1331.34375, -1063.6052246094, 11.693395614624),
+        heading = -60.159942626953
+    }, {
+        type = "normal",
+        coords = vector3(-1342.857421875, -1095.7554931641, 14.068893432617),
+        heading = 63.416725158691
+    }, {
+        type = "normal",
+        coords = vector3(-1345.6632080078, -1068.5905761719, 11.000538825989),
+        heading = -60.48165512085
+    }, {
+        type = "normal",
+        coords = vector3(-1343.1279296875, -1067.1834716797, 10.982879638672),
+        heading = 116.17190551758
+    }, {
+        type = "normal",
+        coords = vector3(-1349.5958251953, -1082.8637695312, 6.5058498382568),
+        heading = 120.86888885498
+    }, {
+        type = "normal",
+        coords = vector3(-1349.6301269531, -1063.8208007812, 6.4937262535095),
+        heading = -150.62408447266
+    }, {
+        type = "normal",
+        coords = vector3(-1315.9732666016, -1038.2000732422, 12.131683349609),
+        heading = -92.085678100586
+    }, {
+        type = "normal",
+        coords = vector3(-1322.4431152344, -1044.7623291016, 11.627261161804),
+        heading = 127.95411682129
+    }, {
+        type = "normal",
+        coords = vector3(-1321.2370605469, -1039.2966308594, 12.131683349609),
+        heading = -57.708885192871
+    }, {
+        type = "normal",
+        coords = vector3(-1347.5982666016, -1068.7927246094, 10.982879638672),
+        heading = 116.17160797119
+    }, {
+        type = "normal",
+        coords = vector3(-1316.3029785156, -1035.0216064453, 12.131683349609),
+        heading = -155.11079406738
+    }, {
+        type = "normal",
+        coords = vector3(-1359.9143066406, -1087.1474609375, 14.060675621033),
+        heading = -147.61465454102
+    }, {
+        type = "normal",
+        coords = vector3(-1343.4329833984, -1065.6306152344, 6.5069909095764),
+        heading = -150.62400817871
+    }, {
+        type = "normal",
+        coords = vector3(-1351.8310546875, -1065.0598144531, 6.4937262535095),
+        heading = -150.62393188477
+    }, {
+        type = "normal",
+        coords = vector3(-1359.4288330078, -1086.8394775391, 14.060675621033),
+        heading = -153.34408569336
+    }, {
+        type = "normal",
+        coords = vector3(-1306.9820556641, -1053.048828125, 12.044809341431),
+        heading = -57.230396270752
+    }, {
+        type = "normal",
+        coords = vector3(-1307.9067382812, -1052.2462158203, 12.044809341431),
+        heading = -11.394085884094
+    }, {
+        type = "normal",
+        coords = vector3(-1311.7408447266, -1055.8178710938, 12.044809341431),
+        heading = -57.231594085693
+    }, {
+        type = "normal",
+        coords = vector3(-1332.3341064453, -1049.7406005859, 11.693395614624),
+        heading = -146.10304260254
+    }, {
+        type = "normal",
+        coords = vector3(-1334.7907714844, -1051.1685791016, 11.693395614624),
+        heading = -146.10319519043
+    }, {
+        type = "normal",
+        coords = vector3(-1304.2241210938, -1053.5842285156, 12.044809341431),
+        heading = 28.713659286499
+    }, {
+        type = "normal",
+        coords = vector3(-1340.5469970703, -1068.6887207031, 6.4661703109741),
+        heading = -150.62377929688
+    }, {
+        type = "normal",
+        coords = vector3(-1350.8634033203, -1085.9750976562, 14.068893432617),
+        heading = -28.256778717041
+    }, {
+        type = "normal",
+        coords = vector3(-1336.7008056641, -1052.4095458984, 11.693395614624),
+        heading = -146.10372924805
+    }, {
+        type = "normal",
+        coords = vector3(-1338.0533447266, -1071.4591064453, 6.4661703109741),
+        heading = 123.43280792236
+    }, {
+        type = "normal",
+        coords = vector3(-1315.2756347656, -1034.4135742188, 12.131683349609),
+        heading = -149.38116455078
+    }, {
+        type = "normal",
+        coords = vector3(-1318.0625, -1056.8348388672, 11.653854370117),
+        heading = 31.514087677002
+    }, {
+        type = "normal",
+        coords = vector3(-1348.5140380859, -1073.5216064453, 10.982879638672),
+        heading = -60.482215881348
+    }, {
+        type = "normal",
+        coords = vector3(-1309.4226074219, -1053.3332519531, 12.044809341431),
+        heading = 80.278831481934
+    }, {
+        type = "normal",
+        coords = vector3(-1313.9517822266, -1034.7829589844, 12.131683349609),
+        heading = 118.94567871094
+    }, {
+        type = "normal",
+        coords = vector3(-1345.9608154297, -1048.76953125, 11.000623703003),
+        heading = 171.46266174316
+    }, {
+        type = "normal",
+        coords = vector3(-1360.3511962891, -1089.3179931641, 14.060675621033),
+        heading = -61.670780181885
+    }, {
+        type = "normal",
+        coords = vector3(-1342.4422607422, -1067.5656738281, 6.4933032989502),
+        heading = 26.992841720581
+    }, {
+        type = "normal",
+        coords = vector3(-1331.9632568359, -1062.5251464844, 11.693395614624),
+        heading = -60.160003662109
+    }, {
+        type = "normal",
+        coords = vector3(-1342.4083251953, -1052.5877685547, 11.000623703003),
+        heading = 74.060188293457
+    }, {
+        type = "normal",
+        coords = vector3(-1351.2730712891, -1100.7996826172, 14.068893432617),
+        heading = 33.805828094482
+    }, {
+        type = "normal",
+        coords = vector3(-1342.5598144531, -1095.1608886719, 14.068893432617),
+        heading = 63.416675567627
+    }, {
+        type = "normal",
+        coords = vector3(-1344.2840576172, -1049.4080810547, 11.000623703003),
+        heading = 119.89659881592
+    }, {
+        type = "normal",
+        coords = vector3(-1316.5319824219, -1038.8693847656, 12.131683349609),
+        heading = -143.65194702148
+    }, {
+        type = "normal",
+        coords = vector3(-1336.5762939453, -1054.5922851562, 11.693395614624),
+        heading = -54.43062210083
+    }, {
+        type = "normal",
+        coords = vector3(-1321.7181396484, -1045.9064941406, 11.627261161804),
+        heading = 122.22461700439
+    }, {
+        type = "normal",
+        coords = vector3(-1335.7019042969, -1051.7384033203, 11.693395614624),
+        heading = -151.83312988281
+    }, {
+        type = "normal",
+        coords = vector3(-1345.0758056641, -1096.3869628906, 14.068893432617),
+        heading = -28.256408691406
+    }, {
+        type = "normal",
+        coords = vector3(-1351.8050537109, -1101.1558837891, 14.068893432617),
+        heading = 33.805877685547
+    }, {
+        type = "normal",
+        coords = vector3(-1304.6468505859, -1050.4332275391, 12.044809341431),
+        heading = 68.82088470459
+    }, {
+        type = "normal",
+        coords = vector3(-1313.478515625, -1035.638671875, 12.131683349609),
+        heading = 136.13447570801
+    }, {
+        type = "normal",
+        coords = vector3(-1343.4793701172, -1055.9216308594, 11.000623703003),
+        heading = 22.494194030762
+    }, {
+        type = "normal",
+        coords = vector3(-1351.6857910156, -1083.6328125, 14.068893432617),
+        heading = -107.50788879395
+    }, {
+        type = "normal",
+        coords = vector3(-1346.0675048828, -1094.7901611328, 14.068893432617),
+        heading = -91.281631469727
+    }, {
+        type = "normal",
+        coords = vector3(-1320.7043457031, -1040.8580322266, 12.131683349609),
+        heading = -109.27535247803
+    }, {
+        type = "normal",
+        coords = vector3(-1345.3059082031, -1071.5152587891, 6.4937262535095),
+        heading = 32.72261428833
+    }, {
+        type = "normal",
+        coords = vector3(-1353.9459228516, -1099.8719482422, 14.068893432617),
+        heading = -92.244773864746
+    }, {
+        type = "normal",
+        coords = vector3(-1308.7561035156, -1052.4321289062, 12.044809341431),
+        heading = 34.442367553711
+    }, {
+        type = "normal",
+        coords = vector3(-1342.5979003906, -1054.3852539062, 11.000623703003),
+        heading = 74.060340881348
+    }, {
+        type = "normal",
+        coords = vector3(-1343.5472412109, -1066.4376220703, 10.982879638672),
+        heading = 116.17181396484
+    }, {
+        type = "normal",
+        coords = vector3(-1350.0238037109, -1071.0032958984, 6.4937262535095),
+        heading = -150.62377929688
+    }, {
+        type = "normal",
+        coords = vector3(-1348.498046875, -1085.0584716797, 14.068893432617),
+        heading = 63.416248321533
+    }, {
+        type = "normal",
+        coords = vector3(-1325.8072509766, -1061.2476806641, 11.653854370117),
+        heading = 31.513671875
+    }, {
+        type = "normal",
+        coords = vector3(-1329.0467529297, -1063.2030029297, 11.651073455811),
+        heading = 31.513517379761
+    }, {
+        type = "normal",
+        coords = vector3(-1341.2513427734, -1072.7456054688, 11.020572662354),
+        heading = 31.191467285156
+    }, {
+        type = "normal",
+        coords = vector3(-1323.7830810547, -1044.7253417969, 11.693395614624),
+        heading = -146.1022644043
+    }, {
+        type = "normal",
+        coords = vector3(-1324.7515869141, -1045.283203125, 11.693395614624),
+        heading = -146.10234069824
+    }, {
+        type = "normal",
+        coords = vector3(-1341.6882324219, -1069.6127929688, 10.982879638672),
+        heading = 116.17162322998
+    }, {
+        type = "normal",
+        coords = vector3(-1312.6446533203, -1054.99609375, 12.044809341431),
+        heading = -5.665584564209
+    }, {
+        type = "normal",
+        coords = vector3(-1344.4158935547, -1064.0947265625, 6.4745240211487),
+        heading = 26.99273109436
+    }, {
+        type = "normal",
+        coords = vector3(-1323.2608642578, -1059.8588867188, 11.653854370117),
+        heading = 31.513828277588
+    }, {
+        type = "normal",
+        coords = vector3(-1324.0793457031, -1060.3607177734, 11.653854370117),
+        heading = 31.513776779175
+    }, {
+        type = "normal",
+        coords = vector3(-1331.5164794922, -1049.2602539062, 11.693395614624),
+        heading = -151.83255004883
+    }, {
+        type = "normal",
+        coords = vector3(-1357.0743408203, -1087.9106445312, 14.060675621033),
+        heading = 120.71245574951
+    }, {
+        type = "normal",
+        coords = vector3(-1328.9852294922, -1047.8129882812, 11.693395614624),
+        heading = -146.1026763916
+    }, {
+        type = "normal",
+        coords = vector3(-1325.6771240234, -1045.9051513672, 11.693395614624),
+        heading = -146.10243225098
+    }, {
+        type = "normal",
+        coords = vector3(-1345.9200439453, -1089.1479492188, 6.5058498382568),
+        heading = 120.86885070801
+    }, {
+        type = "normal",
+        coords = vector3(-1343.0189208984, -1050.8240966797, 11.000623703003),
+        heading = 119.89669799805
+    }, {
+        type = "normal",
+        coords = vector3(-1324.9635009766, -1060.8055419922, 11.653854370117),
+        heading = 31.513725280762
+    }, {
+        type = "normal",
+        coords = vector3(-1345.6975097656, -1071.9373779297, 10.982879638672),
+        heading = 121.90100097656
+    }, {
+        type = "normal",
+        coords = vector3(-1349.8631591797, -1082.7065429688, 14.068893432617),
+        heading = 166.5485534668
+    }, {
+        type = "normal",
+        coords = vector3(-1304.310546875, -1051.509765625, 12.044809341431),
+        heading = 120.38704681396
+    }, {
+        type = "normal",
+        coords = vector3(-1357.4038085938, -1087.3559570312, 14.060675621033),
+        heading = 120.71240234375
+    }, {
+        type = "normal",
+        coords = vector3(-1342.876953125, -1092.8740234375, 14.068893432617),
+        heading = 120.71221160889
+    }, {
+        type = "normal",
+        coords = vector3(-1344.2005615234, -1071.0717773438, 10.982879638672),
+        heading = -60.481979370117
+    }, {
+        type = "normal",
+        coords = vector3(-1311.2475585938, -1056.6752929688, 12.044809341431),
+        heading = -57.231468200684
+    }, {
+        type = "normal",
+        coords = vector3(-1349.9086914062, -1071.05859375, 10.982879638672),
+        heading = -60.482078552246
+    }, {
+        type = "normal",
+        coords = vector3(-1309.0002441406, -1056.3851318359, 12.044809341431),
+        heading = 34.44193649292
+    }, {
+        type = "normal",
+        coords = vector3(-1321.7080078125, -1058.9068603516, 11.653854370117),
+        heading = 31.513931274414
+    }, {
+        type = "normal",
+        coords = vector3(-1306.5032958984, -1053.8806152344, 12.044809341431),
+        heading = -57.230335235596
+    }, {
+        type = "normal",
+        coords = vector3(-1337.0845947266, -1053.7060546875, 11.693395614624),
+        heading = -60.160133361816
+    }, {
+        type = "normal",
+        coords = vector3(-1322.4345703125, -1059.3522949219, 11.653854370117),
+        heading = 31.513879776001
+    }, {
+        type = "normal",
+        coords = vector3(-1344.5604248047, -1074.6846923828, 11.020572662354),
+        heading = 31.191781997681
+    }, {
+        type = "normal",
+        coords = vector3(-1342.5443115234, -1093.4339599609, 14.068893432617),
+        heading = 120.71226501465
+    }, {
+        type = "normal",
+        coords = vector3(-1312.7032470703, -1036.2957763672, 12.131683349609),
+        heading = 159.05282592773
+    }, {
+        type = "normal",
+        coords = vector3(-1342.8999023438, -1073.7100830078, 11.020572662354),
+        heading = 31.191570281982
+    }, {
+        type = "normal",
+        coords = vector3(938.68444824219, 35.335464477539, 75.725868225098),
+        heading = 0.0
+    }, {
+        type = "normal",
+        coords = vector3(-1345.3974609375, -1075.1525878906, 11.020572662354),
+        heading = 31.191884994507
+    }, {
+        type = "normal",
+        coords = vector3(-1354.1063232422, -1066.3406982422, 6.4937262535095),
+        heading = -150.62385559082
+    }, {
+        type = "normal",
+        coords = vector3(-1321.0083007812, -1037.7006835938, 12.131683349609),
+        heading = -149.38198852539
+    }, {
+        type = "normal",
+        coords = vector3(-1346.1008300781, -1072.0260009766, 6.4937262535095),
+        heading = 32.722667694092
+    }, {
+        type = "normal",
+        coords = vector3(-1303.8570556641, -1052.3905029297, 12.044809341431),
+        heading = 120.38700866699
+    }, {
+        type = "normal",
+        coords = vector3(-1344.5021972656, -1092.5093994141, 14.068893432617),
+        heading = -148.57725524902
+    }, {
+        type = "normal",
+        coords = vector3(-1318.9672851562, -1057.3259277344, 11.653854370117),
+        heading = 31.514036178589
+    }, {
+        type = "normal",
+        coords = vector3(-1346.0717773438, -1067.8688964844, 10.982879638672),
+        heading = -60.481792449951
+    }, {
+        type = "normal",
+        coords = vector3(-1308.6145019531, -1055.1091308594, 12.044809341431),
+        heading = 120.38565826416
+    }, {
+        type = "normal",
+        coords = vector3(-1317.0361328125, -1056.2749023438, 11.653854370117),
+        heading = 31.514190673828
+    }, {
+        type = "normal",
+        coords = vector3(-1349.2470703125, -1082.8538818359, 14.068893432617),
+        heading = 166.54859924316
+    }, {
+        type = "normal",
+        coords = vector3(-1320.0374755859, -1037.1260986328, 12.131683349609),
+        heading = -149.38189697266
+    }, {
+        type = "normal",
+        coords = vector3(-1330.0264892578, -1063.8037109375, 11.651073455811),
+        heading = 31.513465881348
+    }, {
+        type = "normal",
+        coords = vector3(-1349.3664550781, -1073.9263916016, 6.4937262535095),
+        heading = 32.722831726074
+    }, {
+        type = "normal",
+        coords = vector3(-1328.1234130859, -1062.6368408203, 11.651073455811),
+        heading = 31.513568878174
+    }, {
+        type = "normal",
+        coords = vector3(-1347.4826660156, -1069.5255126953, 6.4937262535095),
+        heading = -150.62385559082
+    }, {
+        type = "normal",
+        coords = vector3(-1316.4282226562, -1055.0346679688, 11.573064804077),
+        heading = 123.18753814697
+    }, {
+        type = "normal",
+        coords = vector3(-1317.0891113281, -1053.9403076172, 11.619193077087),
+        heading = 123.18762969971
+    }, {
+        type = "normal",
+        coords = vector3(-1348.7806396484, -1085.6234130859, 14.068893432617),
+        heading = 63.416351318359
+    }}
+
+    DrinkingBar_Bartenders = {{
+        id = 1,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1362.98828125, -1056.4221191406, 10.67293548584),
+        heading = 103.21499633789
+    }, {
+        id = 2,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1349.5915527344, -1063.3870849609, 11.475118637085),
+        heading = -150.07249450684
+    }, {
+        id = 3,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1359.4714355469, -1055.9228515625, 10.673831939697),
+        heading = -77.289627075195
+    }, {
+        id = 4,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(937.54455566406, 27.291053771973, 71.833618164062),
+        heading = 40.43869
+    }, {
+        id = 5,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1356.5496826172, -1073.4553222656, 6.9542746543884),
+        heading = -58.029483795166
+    }, {
+        id = 6,
+        model = "a_f_y_juggalo_01",
+        pedCoords = vector3(-1357.6328125, -1071.6359863281, 6.9601125717163),
+        heading = -70.163139343262
+    }}
+
+    for i = 1, #DrinkingBar_Bartenders do
+        local b = DrinkingBar_Bartenders[i]
+        b.initialPos = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.0, 1.5, 0.0)
+        b.initialHeading = b.heading - 180.0
+        b.animCoords = GetObjectOffsetFromCoords(b.pedCoords, b.heading, 0.2, 0.9, 0.264)
+        b.animRot = vector3(0, 0, b.heading - 180.0)
+    end
+
+    CashierDatas = {{
+        coords = vector3(-1367.2928466797, -1046.6683349609, 11.466174125671),
+        heading = -151.13836669922,
+        model = "s_f_y_casino_01",
+        enabled = true
+    }, {
+        coords = vector3(-1341.1273193359, -1071.9509277344, 7.0003604888916),
+        heading = 161.78314208984,
+        model = "s_f_y_casino_01",
+        enabled = true
+    }}
+
+    DrinkingBarChairs = {{
+        coords = vector3(-1347.0466308594, -1063.9836425781, 10.471138381958),
+        rotation = vector3(0.0, 0.0, 31.192153930664),
+        heading = 31.192153930664
+    }, {
+        coords = vector3(-1363.8233642578, -1057.6264648438, 9.7373428344727),
+        rotation = vector3(0.0, 0.0, -58.039524078369),
+        heading = -58.039524078369
+    }, {
+        coords = vector3(-1348.0946044922, -1064.5877685547, 10.471138381958),
+        rotation = vector3(0.0, 0.0, 31.192050933838),
+        heading = 31.192050933838
+    }, {
+        coords = vector3(-1352.4512939453, -1067.0909423828, 10.471138381958),
+        rotation = vector3(0.0, 0.0, 31.191518783569),
+        heading = 31.191518783569
+    }, {
+        coords = vector3(-1350.3193359375, -1065.9028320312, 10.471138381958),
+        rotation = vector3(0.0, 0.0, 31.191843032837),
+        heading = 31.191843032837
+    }, {
+        coords = vector3(-1360.3922119141, -1059.1003417969, 9.7373428344727),
+        rotation = vector3(0.0, 0.0, 10.715647697449),
+        heading = 10.715647697449
+    }, {
+        coords = vector3(-1362.2952880859, -1059.0576171875, 9.7373428344727),
+        rotation = vector3(0.0, 0.0, -29.391511917114),
+        heading = -29.391511917114
+    }, {
+        coords = vector3(-1345.9818115234, -1063.3389892578, 10.471138381958),
+        rotation = vector3(0.0, 0.0, 31.192205429077),
+        heading = 31.192205429077
+    }, {
+        coords = vector3(-1363.6860351562, -1054.2404785156, 9.7532482147217),
+        rotation = vector3(0.0, 0.0, -109.60612487793),
+        heading = -109.60612487793
+    }, {
+        coords = vector3(-1358.2254638672, -1056.51171875, 9.7532482147217),
+        rotation = vector3(0.0, 0.0, 78.50643157959),
+        heading = 78.50643157959
+    }, {
+        coords = vector3(-1358.6901855469, -1054.6650390625, 9.7532482147217),
+        rotation = vector3(0.0, 0.0, 124.34293365479),
+        heading = 124.34293365479
+    }, {
+        coords = vector3(-1362.0485839844, -1053.1809082031, 9.7532482147217),
+        rotation = vector3(0.0, 0.0, -161.17253112793),
+        heading = -161.17253112793
+    }, {
+        coords = vector3(-1360.1547851562, -1053.3438720703, 9.7532482147217),
+        rotation = vector3(0.0, 0.0, 158.72027587891),
+        heading = 158.72027587891
+    }, {
+        coords = vector3(-1351.4135742188, -1066.4937744141, 10.471138381958),
+        rotation = vector3(0.0, 0.0, 31.191738128662),
+        heading = 31.191738128662
+    }, {
+        coords = vector3(-1364.2620849609, -1055.8237304688, 9.7532482147217),
+        rotation = vector3(0.0, 0.0, -92.417259216309),
+        heading = -92.417259216309
+    }, {
+        coords = vector3(-1358.7757568359, -1058.0721435547, 9.7078475952148),
+        rotation = vector3(0.0, 0.0, 61.317958831787),
+        heading = 61.317958831787
+    }, {
+        coords = vector3(-1349.2618408203, -1065.2625732422, 10.471138381958),
+        rotation = vector3(0.0, 0.0, 31.191951751709),
+        heading = 31.191951751709
+    }, {
+        coords = vector3(-1353.5960693359, -1075.1789550781, 6.0060005187988),
+        rotation = vector3(0.0, 0.0, 120.22023010254),
+        heading = 120.22023010254
+    }, {
+        coords = vector3(-1356.5456542969, -1070.1778564453, 6.0147061347961),
+        rotation = vector3(0.0, 0.0, 120.22050476074),
+        heading = 120.22050476074
+    }, {
+        coords = vector3(-1357.4572753906, -1068.6127929688, 6.0147061347961),
+        rotation = vector3(0.0, 0.0, 120.2205581665),
+        heading = 120.2205581665
+    }, {
+        coords = vector3(-1355.5496826172, -1071.8247070312, 6.0208315849304),
+        rotation = vector3(0.0, 0.0, 120.22036743164),
+        heading = 120.22036743164
+    }, {
+        coords = vector3(-1354.5139160156, -1073.5765380859, 6.0060005187988),
+        rotation = vector3(0.0, 0.0, 120.2202835083),
+        heading = 120.2202835083
+    }}
+
+    LUCKY_WHEEL_COORDS = vector3(-1356.6199951172, -1064.1906738281, 10.781478881836)
+    LUCKY_WHEEL_HEADING = -148.20440673828
+    CASINO_SECOND_ROOM_COORDS = vec3(-1369.213745, -1058.574219, 11.466178)
+
+    CASINO_TOILET_POS = vec3(-1356.237549, -1086.170776, 6.939301)
+    CASINO_TOILET_HEADING = 81.620498657227
+
+    RestrictedAreas = {{
+        coords = vec3(-1352.682373, -1091.740845, 6.962942),
+        radius = 4,
+        safearea = vec3(-1347.572876, -1089.961548, 6.939304),
+        type = 2 -- boss
+    }}
+
+    OfficeBossMarkerPosition = vec3(-1357.657104, -1092.146973, 5.939306)
+    OfficeTableEnterPosition = vec3(-1359.038574, -1092.467896, 6.939244)
+    OfficeTableAnimPosition = vec3(-1359.534180, -1093.066895, 6.939307)
+    OfficeTableAnimHeading = 210.120811462402
+    INSIDE_TRACK_AREA = vec3(0, 0, 0)
+
+    BAR_CAMERA_POS_BEFORE = vec3(-1354.210938, -1054.612183, 12.220999)
+    BAR_CAMERA_POS = vec3(-1354.210938, -1054.612183, 12.220999)
+    BLIP_POS_INSIDETRACK = vector(0, 0)
+    BLIP_POS_TABLEGAMES = vector(-1370.662476, -1059.101196)
+    BLIP_POS_EXTERIORBLIP = vector(-1336.323975, -1085.000977)
+
+    RADAR_MAP_POS = vector(974.893921, 22.800049)
+    WAITRESS_MODEL = "a_f_y_juggalo_01" -- set to nil if you want to disable the walking waitress
+
+    INSIDE_TRACK_CAM_POS = vector3(99955.19, 71.98, 73.34)
+    INSIDE_TRACK_CAM_ROT = vector3(-13.88, 0.05, 11.87)
+
+    PRICE_ANIM_HEADING = 190
+    CASHIER_DOORS = {
+        pos = vector3(951.095581, 27.268860, 71.983383),
+        heading = 237.84129333496
+    }
+
+    INSIDE_TRACK_WALL = {
+        coords = vector3(-1350.68, -1094.12, 8.32),
+        heading = 210.0
+    }
+    DIGITAL_WALL_MODEL = "vw_vwint01_video_overlay"
+
+    PODIUMOBJECT_POS = vector3(0, 0, 0)
+    ELEVATORS = {{
+        leftPosition = vec3(975.526794, 73.482430, 69.229164),
+        rightPosition = vec3(978.059021, 71.900017, 69.229149),
+        rotation = vector3(0.000000, -0.000000, 328.0),
+        heading = 328.0,
+        dropPosition = vec3(954.240234, 57.936405, 75.432686)
+    }, {
+        leftPosition = vec3(952.449341, 57.643650, 74.429672),
+        rightPosition = vec3(953.845398, 59.877773, 74.431488),
+        rotation = vector3(0.000000, -0.000000, 57.99993896484),
+        heading = 57.99993896484,
+        dropPosition = vec3(976.083862, 71.525627, 70.233093)
+    }}
+
+    OfficeCameraDevices = {{
+        coords = vec3(-1361.263062, -1077.960327, 14.336711),
+        rotation = vec3(-17.858274, 0.058416, -56.994942)
+    }, {
+        coords = vec3(-1336.727905, -1063.735718, 14.331164),
+        rotation = vec3(-15.224014, 0.057530, -50.059681)
+    }, {
+        coords = vec3(-1315.704956, -1053.551758, 16.520248),
+        rotation = vec3(-17.349457, 0.059189, -15.433336)
+    }, {
+        coords = vec3(-1342.077515, -1052.677979, 13.745071),
+        rotation = vec3(-14.108527, 0.058667, 90.235397)
+    }, {
+        coords = vec3(-1369.058105, -1051.741089, 14.171814),
+        rotation = vec3(-16.740303, 0.061046, 155.683823)
+    }, {
+        coords = vec3(-1364.239014, -1049.007080, 14.171337),
+        rotation = vec3(-24.697571, 0.059684, -151.484650)
+    }, {
+        coords = vec3(-1356.335693, -1058.632324, 13.838931),
+        rotation = vec3(-17.145357, 0.060601, 178.364624)
+    }, {
+        coords = vec3(-1352.352539, -1081.718262, 9.305723),
+        rotation = vec3(-18.516590, 0.059118, 0.467729)
+    }, {
+        coords = vec3(-1359.934204, -1069.656982, 9.303009),
+        rotation = vec3(-15.930521, 0.059808, -90.652649)
+    }, {
+        coords = vec3(-1353.851807, -1079.938110, 9.302453),
+        rotation = vec3(-15.928793, 0.059744, -56.761948)
+    }, {
+        coords = vec3(-1340.795410, -1075.840698, 11.509978),
+        rotation = vec3(-21.656609, 0.058543, -149.402786)
+    }, {
+        coords = vec3(-1335.263306, -1071.998535, 14.697473),
+        rotation = vec3(-14.261313, 0.058378, 62.246441)
+    }}
     Config.CAS_DOUBLECHECK_COORDS = CASINO_SECOND_ROOM_COORDS
 end

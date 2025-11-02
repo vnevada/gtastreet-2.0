@@ -44,6 +44,59 @@ end, true, {
 	}
 })
 
+local AllowedJobs = {
+    ["electricity"] = true
+}
+
+ESX.RegisterCommand('user:setjob', 'user', function(xPlayer, args, showError)
+    local target = args.playerId
+    if not target then
+        return showError('Usage: /user:setjob [playerId]')
+    end
+
+    local playerJob = xPlayer.getJob()
+
+    -- Check if job is allowed
+    if not AllowedJobs[playerJob.name] then
+        return showError('Your job is not allowed to assign jobs.')
+    end
+
+    -- Check if player's job grade is 2 or above
+    if playerJob.grade < 2 then
+        return showError('You must be job grade 2 or higher to assign jobs.')
+    end
+
+    -- Validate that the job exists with grade 0
+    if not ESX.DoesJobExist(playerJob.name, 0) then
+        return showError('This job does not have grade 0 available.')
+    end
+
+    -- Set target player to same job, grade 0
+    target.setJob(playerJob.name, 0)
+
+    -- Notifications
+    xPlayer.showNotification(('You have assigned %s to job %s (grade 0).'):format(target.name, playerJob.name))
+    target.showNotification(('You have been assigned to job %s by %s.'):format(playerJob.name, xPlayer.name))
+
+    -- Logging
+    if Config.AdminLogging then
+        ESX.DiscordLogFields("UserActions", "Job Assignment /setjob Triggered!", "pink", {
+            { name = "Player", value = xPlayer.name, inline = true },
+            { name = "ID", value = xPlayer.source, inline = true },
+            { name = "Target", value = target.name, inline = true },
+            { name = "Job", value = playerJob.name, inline = true },
+            { name = "Grade", value = "0", inline = true },
+        })
+    end
+end, false, {
+    help = 'Assign your current job (grade 0) to another player (requires grade 2+)',
+    validate = true,
+    arguments = {
+        { name = 'playerId', help = 'Target player ID', type = 'player' }
+    }
+})
+
+
 local upgrades = Config.SpawnVehMaxUpgrades and
 	{
 		--plate = "ADMINCAR",

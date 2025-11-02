@@ -6,10 +6,10 @@ dependencies {
     '/onesync',
     '/gameBuild:2060',
     'rcore_casino_assets',
-    -- 'rcore_casino_interior'
+   -- 'rcore_casino_interior'
 }
 
-version '1.2.0'
+version '1.8.1'
 
 client_scripts {
     '@ox_lib/init.lua', -- for ox_notify
@@ -56,13 +56,9 @@ client_scripts {
     "client/job/*.lua",
     "client/games/missions.lua",
     "xmas/xmas_cl.lua",
-
-    "client/*.lua"
-
 }
 
 server_scripts {
-    '@ox_lib/init.lua', -- for ox_notify
     "@mysql-async/lib/MySQL.lua",
     "const.lua",
     "config.lua",
@@ -90,7 +86,6 @@ server_scripts {
     "server/utils/*.lua",
     "server/games/missions.lua",
     "xmas/xmas_sv.lua",
-    "server/*.lua"
 }
 
 shared_scripts {
@@ -138,10 +133,13 @@ files {
     'client/html/scripts/*',
     'client/interior/peddata.txt',
     'client/interior/peddata_gabz.txt',
+    'client/interior/peddata_molo.txt',
     'client/interior/peddata_k4mb1.txt',
     'client/interior/peddata_gtao.txt',
     'client/interior/peddata_oldk4mb1.txt',
     'client/interior/peddata_cawles.txt',
+    'client/interior/peddata_atlantis.txt',
+    'client/interior/peddata_town.txt',
 }
 
 lua54 "yes"

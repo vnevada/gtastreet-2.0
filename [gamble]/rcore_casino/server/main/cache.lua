@@ -370,6 +370,9 @@ end
 
 function Cache:Save(identifier)
     DebugStart("Cache:Save")
+    if not identifier or identifier == -1 then
+        return
+    end
     -- props for this player don't exist
     local cache = PlayerCache[identifier]
     if not cache then
@@ -613,7 +616,7 @@ local function Framework_Check()
     -- check for inventory items
     if not Config.UseOnlyMoney then
         if Framework.Active == 1 then
-            if ESX and ESX.GetItemLabel then
+            if ESX and type(ESX.GetItemLabel) == "function" then
                 local label = ESX.GetItemLabel(Config.ChipsInventoryItem)
                 if not label then
                     print("^3[Casino][Warning] It looks like the '" .. Config.ChipsInventoryItem ..
