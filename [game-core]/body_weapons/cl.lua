@@ -107,15 +107,19 @@ local weaponList = {
 
     --Addon Weapon
     {name = 'Less Launcher',            label = 'WEAPON_LESSLAUNCHER',          object = 'w_lr_launcher'},
-    {name = 'Glock-20',                 label = 'WEAPON_GLOCK20',                object = 'w_pi_glock20'},
+    {name = 'Less Lethal',              label = 'WEAPON_LESSLETHAL',            object = 'w_sg_lesslethal'},
+    {name = 'Glock-20',                 label = 'WEAPON_GLOCK20',               object = 'w_pi_glock20'},
     {name = 'G2CTX',                    label = 'WEAPON_G2CTX',                 object = 'w_pi_g2ctx'},
-    {name = 'GLOCK45',                  label = 'WEAPON_GLOCK45',                object = 'w_pi_glock45'},
+    {name = 'GLOCK45',                  label = 'WEAPON_GLOCK45',               object = 'w_pi_glock45'},
     {name = 'HK416A',                   label = 'WEAPON_HK416A',                object = 'w_ar_hk416a'},
-    {name = 'Mossberg 590A1',           label = 'WEAPON_MB590',                object = 'w_sg_mb590'},
+    {name = 'Mossberg 590A1',           label = 'WEAPON_MB590',                 object = 'w_sg_mb590'},
+    {name = 'FN509',                    label = 'WEAPON_FN509',                 object = 'w_pi_fn509'},
+    {name = 'MP5',                    label = 'WEAPON_HKMP5K',                 object = 'w_sb_hkmp5k'},
+
 }
 
 local Keys = {
-	["BACKSPACE"] = 177, ["ENTER"] = 18, ["PAGEUP"] = 10, ["PAGEDOWN"] = 11,
+	["BACKSPACE"] = 177, ["ENTER"] = 18, ["PLUS"] = 83, ["MINUS"] = 84,
 	["LEFT"] = 174, ["RIGHT"] = 175, ["TOP"] = 27, ["DOWN"] = 173,
     ["K"] = 311, ["M"] = 244, ["U"] = 303, ["H"] = 74, ["Y"] = 246, ["G"] = 47
 }
@@ -299,13 +303,10 @@ CreateThread(function() -- Edit mode UI thread
         if adjust.editMode then
             sleep = 1
             draw2DText(0.78, 0.765, ('Adjust Body Weapon ~w~ - Model: ~y~%s~w~ - Bone: ~y~%s'):format(preview.weaponName, preview.boneName))
-            draw2DText(0.78, 0.791, '~y~[Backspace]~w~ - Tro ve              ~y~[Enter]~w~ - Luu')
-            draw2DText(0.78, 0.814, '~y~[Up]~w~ - Di chuyen X (+X)          ~y~[Down]~w~ - Di chuyen Y (-X)')
-            draw2DText(0.78, 0.837, '~y~[Left]~w~ - Di chuyen Y (+Y)        ~y~[Right]~w~ - Di chuyen Y (-Y)')
-            draw2DText(0.78, 0.86,  '~y~[PageUp]~w~ - Di chuyen Z (+Z)  ~y~[PageDown]~w~ - Di chuyen Z (-Z)')
-            draw2DText(0.78, 0.884, '~y~[O]~w~ - Xoay X  ~y~[K]~w~ - Xoay X')
-            draw2DText(0.78, 0.908, '~y~[U]~w~ - Xoay Y  ~y~[J]~w~ - Xoay Y')
-            draw2DText(0.78, 0.932, '~y~[Y]~w~ - Xoay Z  ~y~[H]~w~ - Xoay Z')
+            draw2DText(0.78, 0.791, '~y~[Backspace]~w~ - Tro ve | ~y~[Enter]~w~ - Luu')
+            draw2DText(0.78, 0.814, '~y~[Arrows]~w~: Di chuyen X/Y')
+            draw2DText(0.78, 0.837, '~y~[+/-]~w~: Di chuyen Z')
+            draw2DText(0.78, 0.860, '~y~[K/M]~w~: Xoay X | ~y~[U/H]~w~: Xoay Y | ~y~[Y/G]~w~: Xoay Z')
 
             local coords = GetEntityCoords(preview.object)
             draw3dText(coords, ('Model: ~y~%s~w~\n[X: %.2f] [Y: %.2f] [Z: %.2f]\n[rX: %.0f] [rY: %.0f] [rZ: %.0f]')
@@ -343,8 +344,8 @@ CreateThread(function() -- Edit mode controls thread
             if IsControlPressed(0, Keys["DOWN"])   then adjust.x  = adjust.x - adjust.tol; updated = true end
             if IsControlPressed(0, Keys["LEFT"])   then adjust.y  = adjust.y + adjust.tol; updated = true end
             if IsControlPressed(0, Keys["RIGHT"])  then adjust.y  = adjust.y - adjust.tol; updated = true end
-            if IsControlPressed(0, Keys["PAGEUP"]) then adjust.z  = adjust.z + adjust.tol; updated = true end
-            if IsControlPressed(0, Keys["PAGEDOWN"]) then adjust.z = adjust.z - adjust.tol; updated = true end
+            if IsControlPressed(0, Keys["PLUS"]) then adjust.z  = adjust.z + adjust.tol; updated = true end
+            if IsControlPressed(0, Keys["MINUS"]) then adjust.z = adjust.z - adjust.tol; updated = true end
 
             if IsControlPressed(0, Keys["K"]) then adjust.px = adjust.px + 1.0; updated = true end
             if IsControlPressed(0, Keys["M"]) then adjust.px = adjust.px - 1.0; updated = true end
@@ -443,6 +444,14 @@ RegisterNetEvent('BodyWeapon:client:RefreshWeapons', function()
             end
         end
     end)
+end)
+
+AddEventHandler('onResourceStop', function(resourceName)
+    if GetCurrentResourceName() == resourceName then
+        for weaponName, _ in pairs(attachedWeapons) do
+            detachWeapon(weaponName)
+        end
+    end
 end)
 
 -- #endregion

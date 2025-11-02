@@ -27,7 +27,11 @@ config = {
         "WEAPON_STUNGUN",
         "WEAPON_REVOLVER",
         "WEAPON_GLOCK45",
+        "WEAPON_FN509",
+        "WEAPON_G2CTX",
+        "WEAPON_GLOCK20",
         "WEAPON_PFS9P80",
+        "WEAPON_SNUBNOSED",
     },
 
     -- Weapons for drawing animations.
@@ -47,7 +51,5 @@ config = {
         "WEAPON_FLAREGUN",
         "WEAPON_STUNGUN",
         "WEAPON_REVOLVER",
-        "WEAPON_GLOCK45",
-        "WEAPON_PFS9P80",
     },
 }

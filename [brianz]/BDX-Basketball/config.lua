@@ -14,7 +14,7 @@ Config = {}
 -- END THE GAME:
 -- Use Command /endbasketballgame to finish you current game early.
 
-Config.Debug = true 
+Config.Debug = false 
 
 Config.Framework = "esx" -- Pick your framework: "qb", "esx", "vrp" or "custom".
 Config.Target = "ox" -- 'none', 'ox', 'qb'
@@ -69,6 +69,7 @@ Config.GameStartPositions = {
     Spot2 = {x = -1275.1116, y = -1530.6647, z = 4.3136},
     Spot3 = {x = -224.2627,  y = -1536.0229, z = 31.6283},
     Spot4 = {x = -910.1489,  y = -724.5370,  z = 19.9164},
+    Spot5 = {x = 1157.66,  y = -788.29,  z = 57.60},
 }
 -- Basketball hoops for each spot
 Config.BasketballHoopPositions = {
@@ -87,6 +88,10 @@ Config.BasketballHoopPositions = {
     Spot4 = {
         {label = "1A", x = -910.1739, y = -712.7087, z = 22.6323}, -- Spot 4, Hoop A
         {label = "1B", x = -910.1548, y = -736.2028, z = 22.6322}, -- Spot 4, Hoop B
+    },
+    Spot5 = {
+        {label = "1A", x = 1157.85, y = -782.41, z = 60.41}, -- Spot 4, Hoop A
+        {label = "1B", x = 1157.88, y = -793.61, z = 60.52}, -- Spot 4, Hoop B
     }
 }
 -- Define team positions (Spot 1 example, with 5 positions for each team)
@@ -153,6 +158,14 @@ Config.TeamPositions = {
             {x = -914.0140, y = -730.4129, z = 18.9211, heading = 2.5077},   -- Team B Player 3
             {x = -906.6805, y = -735.3353, z = 18.9242, heading = 357.4924}, -- Team B Player 4
             {x = -906.7444, y = -730.3101, z = 18.9204, heading = 2.2570},   -- Team B Player 5
+        }
+    },
+    Spot5 = {
+        TeamA = {
+            {x = 1157.82, y = -793.16, z = 57.59, heading = 355.39}, -- Team A Player 1    
+        },
+        TeamB = {
+            {x = 1157.80, y = -782.99, z = 57.60, heading = 177.57},   -- Team B Player 1
         }
     },
 }

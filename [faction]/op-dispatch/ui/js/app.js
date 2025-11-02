@@ -59,7 +59,6 @@ Ui.Alert = function (data) {
     calls = data.allcalls;
 
     if (data.color) {
-        $(".page-cont").removeClass('panic');
         $('.dp-alert-color').show();
         $(".dp-alert-cont h5").show();
         $('.dp-alert-color').css("background-color", 'rgb(' + data.color + ')');
