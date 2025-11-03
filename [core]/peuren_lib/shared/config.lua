@@ -154,8 +154,8 @@ Config.DispatchResource = 'op-dispatch' -- The dispatch system resource folder n
     op-dispatch
 ]]
 
-Config.Fuel = 'frkn-fuelstationv4'
-Config.FuelResource = 'frkn-fuelstationv4' -- The fuel system resource folder name
+Config.Fuel = 'ox_fuel'
+Config.FuelResource = 'ox_fuel' -- The fuel system resource folder name
 --SUPPORTED FUEL SCRIPT NAMES TO PUT IN: Config.Fuel = ""
 --[[
     tmc

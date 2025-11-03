@@ -227,22 +227,43 @@ function ReloadSkin(playerPed, id)
                 end
             end
 
+
             -- Set Ped Components / Clothes --
-            for i = 1, #clothes.components do
-                cData = clothes.components[i]
-                if cData.components_id ~= 0 and cData.components_id ~= 2 then
-                    SetPedComponentVariation(playerPed, cData.component_id, cData.drawable, cData.texture, 0)
+            if clothes.components and type(clothes.components) == "table" then
+                for i = 1, #clothes.components do
+                    local cData = clothes.components[i]
+                    if cData and cData.component_id and cData.drawable and cData.texture then
+                        if cData.component_id ~= 0 and cData.component_id ~= 2 then
+                            SetPedComponentVariation(playerPed, cData.component_id, cData.drawable, cData.texture, 0)
+                        end
+                    end
                 end
+            else
+                print("[WARNING] clothes.components is missing or invalid")
             end
 
-            SetPedComponentVariation(playerPed, 2, appearance.hair.style, appearance.hair.texture, 0)
-            SetPedHairColor(playerPed, appearance.hair.color, appearance.hair.highlight)
-            SetPedEyeColor(playerPed, appearance.eyeColor)
+            -- Set Hair Style/Color --
+            if appearance and appearance.hair then
+                SetPedComponentVariation(playerPed, 2, appearance.hair.style or 0, appearance.hair.texture or 0, 0)
+                SetPedHairColor(playerPed, appearance.hair.color or 0, appearance.hair.highlight or 0)
+            else
+                print("[WARNING] appearance.hair is missing or invalid")
+            end
 
+            if appearance and appearance.eyeColor then
+                SetPedEyeColor(playerPed, appearance.eyeColor or 0)
+            end
+            
             -- Set Ped Components / Accessories --
-            for i = 1, #clothes.props do
-                pData = clothes.props[i]
-                SetPedPropIndex(playerPed, pData.prop_id, pData.drawable, 0, true)
+            if clothes.props and type(clothes.props) == "table" then
+                for i = 1, #clothes.props do
+                    local pData = clothes.props[i]
+                    if pData and pData.prop_id and pData.drawable then
+                        SetPedPropIndex(playerPed, pData.prop_id, pData.drawable, 0, true)
+                    end
+                end
+            else
+                print("[WARNING] clothes.props is missing or invalid")
             end
         end
         SetEntityCollision(playerPed, true)

@@ -58,18 +58,17 @@ Ui.Clear = function (data) {
 Ui.Alert = function (data) {
     calls = data.allcalls;
 
-    if (data.panic) {
-        $(".page-cont").addClass('panic');
-    } else {
-        $(".page-cont").removeClass('panic');
-    }
-
     if (data.color) {
         $('.dp-alert-color').show();
         $(".dp-alert-cont h5").show();
         $('.dp-alert-color').css("background-color", 'rgb(' + data.color + ')');
     } else {
-        $('.dp-alert-color').hide()
+        if (data.panic) {
+            $(".page-cont").addClass('panic');
+        } else {
+            $(".page-cont").removeClass('panic');
+        }
+        $('.dp-alert-color').hide();
         $(".dp-alert-cont h5").hide();
     }
 
@@ -83,18 +82,18 @@ Ui.Alert = function (data) {
 };
 
 Ui.SetAlert = function (data) {
-    if (data.panic) {
-        $(".page-cont").addClass('panic');
-    } else {
-        $(".page-cont").removeClass('panic');
-    }
-
     if (data.color) {
+        $(".page-cont").removeClass('panic');
         $('.dp-alert-color').show();
         $(".dp-alert-cont h5").show();
         $('.dp-alert-color').css("background-color", 'rgb(' + data.color + ')');
     } else {
-        $('.dp-alert-color').hide()
+        if (data.panic) {
+            $(".page-cont").addClass('panic');
+        } else {
+            $(".page-cont").removeClass('panic');
+        }
+        $('.dp-alert-color').hide();
         $(".dp-alert-cont h5").hide();
     }
 

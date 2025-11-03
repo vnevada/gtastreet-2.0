@@ -438,10 +438,7 @@ TimerBar.DrawAll = function()
     end
     TimerBar.BeginDraw()
     local busySpinner = BusyspinnerIsOn()
-    local drawY = (busySpinner and TimerBar.initialBusySpinnerY or TimerBar.initialY)
-    if INSTRUCTIONAL_BUTTONS_ACTIVE then
-        drawY = 0.877
-    end
+    local drawY = ((busySpinner or INSTRUCTIONAL_BUTTONS_ACTIVE) and TimerBar.initialBusySpinnerY or TimerBar.initialY)
     for _, v in pairs(TimerBar.pool) do
         if v.visible then
             v.draw(drawY)

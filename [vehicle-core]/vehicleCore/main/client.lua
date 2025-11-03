@@ -442,6 +442,7 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 						
 						------------------ PREPARE ------------------
 						SetVehicleModKit(vehResults, 0)
+						Wait(200) -- wait vehicle setup to finish
 
 						vehicleColour = json.decode(vehicle.colour)
 						vehicleColour2 = json.decode(vehicle.colour2)
@@ -488,21 +489,30 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 						if vMod and type(vMod) == "table" and next(vMod) then
 
 							------------------ COLORS ------------------
-							-- Primary color
-							if vMod.color1 then
-								if type(vMod.color1) == "table" then
-									SetVehicleCustomPrimaryColour(vehResults, vMod.color1[1], vMod.color1[2], vMod.color1[3])
-								elseif type(vMod.color1) == "number" then
-									SetVehicleColours(vehResults, vMod.color1, 0)
-								end
-							end
+							if vMod.color1 or vMod.color2 then
+								local primaryIndex, secondaryIndex = 0, 0
 
-							-- Secondary color
-							if vMod.color2 then
-								if type(vMod.color2) == "table" then
-									SetVehicleCustomSecondaryColour(vehResults, vMod.color2[1], vMod.color2[2], vMod.color2[3])
-								elseif type(vMod.color2) == "number" then
-									SetVehicleColours(vehResults, 0, vMod.color2)
+								-- Primary color
+								if vMod.color1 then
+									if type(vMod.color1) == "table" then
+										SetVehicleCustomPrimaryColour(vehResults, vMod.color1[1], vMod.color1[2], vMod.color1[3])
+									elseif type(vMod.color1) == "number" then
+										primaryIndex = vMod.color1
+									end
+								end
+
+								-- Secondary color
+								if vMod.color2 then
+									if type(vMod.color2) == "table" then
+										SetVehicleCustomSecondaryColour(vehResults, vMod.color2[1], vMod.color2[2], vMod.color2[3])
+									elseif type(vMod.color2) == "number" then
+										secondaryIndex = vMod.color2
+									end
+								end
+
+								-- Apply indexed colors only if one or both are numbers
+								if type(vMod.color1) == "number" or type(vMod.color2) == "number" then
+									SetVehicleColours(vehResults, primaryIndex, secondaryIndex)
 								end
 							end
 
@@ -551,6 +561,11 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 							-- Turbo
 							if vMod.modTurbo ~= nil then
 								ToggleVehicleMod(vehResults, 18, vMod.modTurbo) -- VMT_TURBO
+							end
+							
+							-- WINDOW TINT 
+							if vMod.windowTint and vMod.windowTint ~= -1 then
+								SetVehicleWindowTint(vehicleId, vMod.windowTint)
 							end
 							
 							-- Xenon
@@ -843,6 +858,7 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 
 			------------------ PREPARE ------------------
 			SetVehicleModKit(vehicleId, 0)
+			Wait(200) -- wait vehicle setup to finish
 
 			------------------ BODY DOORS (broken) ------------------
 			local vMod = json.decode(tuner_data)
@@ -870,27 +886,34 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 				SetVehicleDirtLevel(vehicleId, vMod.dirtLevel or 0.0)
 
 				
-
-				
-
 				------------------ COLORS ------------------
-				-- Primary color
-				if vMod.color1 then
-					if type(vMod.color1) == "table" then
-						SetVehicleCustomPrimaryColour(vehicleId, vMod.color1[1], vMod.color1[2], vMod.color1[3])
-					elseif type(vMod.color1) == "number" then
-						SetVehicleColours(vehicleId, vMod.color1, 0)
+				if vMod.color1 or vMod.color2 then
+					local primaryIndex, secondaryIndex = 0, 0
+
+					-- Primary color
+					if vMod.color1 then
+						if type(vMod.color1) == "table" then
+							SetVehicleCustomPrimaryColour(vehicleId, vMod.color1[1], vMod.color1[2], vMod.color1[3])
+						elseif type(vMod.color1) == "number" then
+							primaryIndex = vMod.color1
+						end
+					end
+
+					-- Secondary color
+					if vMod.color2 then
+						if type(vMod.color2) == "table" then
+							SetVehicleCustomSecondaryColour(vehicleId, vMod.color2[1], vMod.color2[2], vMod.color2[3])
+						elseif type(vMod.color2) == "number" then
+							secondaryIndex = vMod.color2
+						end
+					end
+
+					-- Apply indexed colors only if one or both are numbers
+					if type(vMod.color1) == "number" or type(vMod.color2) == "number" then
+						SetVehicleColours(vehicleId, primaryIndex, secondaryIndex)
 					end
 				end
 
-				-- Secondary color
-				if vMod.color2 then
-					if type(vMod.color2) == "table" then
-						SetVehicleCustomSecondaryColour(vehicleId, vMod.color2[1], vMod.color2[2], vMod.color2[3])
-					elseif type(vMod.color2) == "number" then
-						SetVehicleColours(vehicleId, 0, vMod.color2)
-					end
-				end
 
 				if vMod.pearlescentColor and vMod.wheelColor then
 					SetVehicleExtraColours(vehicleId, vMod.pearlescentColor, vMod.wheelColor)

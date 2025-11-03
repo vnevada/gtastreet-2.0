@@ -15,7 +15,7 @@ ShowLarg = false
 -----------------------
 
 RegisterNetEvent("Opto_dispatch:Client:SendAlert")
-AddEventHandler("Opto_dispatch:Client:SendAlert", function(title, text, coords, panic, id)
+AddEventHandler("Opto_dispatch:Client:SendAlert", function(title, text, coords, panic, id, color)
     Numcall = Numcall + 1
     Allcalls = Allcalls + 1
 
@@ -27,7 +27,8 @@ AddEventHandler("Opto_dispatch:Client:SendAlert", function(title, text, coords, 
             numcall = Numcall,
             allcalls = Allcalls,
             panic = panic,
-            id = id
+            id = id,
+            color = color
         });
 
         table.insert(Calls, {
@@ -36,6 +37,7 @@ AddEventHandler("Opto_dispatch:Client:SendAlert", function(title, text, coords, 
             title = title,
             panic = panic,
             id = id,
+            color = color
         })
 
         if Config.Sound then
@@ -50,7 +52,8 @@ AddEventHandler("Opto_dispatch:Client:SendAlert", function(title, text, coords, 
             panic = panic,
             numcall = Numcall,
             allcalls = Allcalls,
-            id = id
+            id = id,
+            color = color
         });
 
         table.insert(Calls, {
@@ -58,7 +61,8 @@ AddEventHandler("Opto_dispatch:Client:SendAlert", function(title, text, coords, 
             coords = coords,
             title = title,
             panic = panic,
-            id = id
+            id = id,
+            color = color
         })
 
         if Config.Sound then
@@ -198,83 +202,108 @@ CreateThread(function()
     end
 end)
 
--- CreateThread(function()
---     while true do
---         local ped = PlayerPedId()
---         if Config.ShootingAlerts and IsPedShooting(ped) then
---             for k, v in pairs(Config.Jobs) do
---                 local job = v
---                 local coords = GetEntityCoords(ped)
---                 local substreet = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
---                 local streetname = GetStreetNameFromHashKey(substreet)
---                 local id = GetPlayerServerId(PlayerId())
---                 local text = LC['Shooting_Alert'] .. " " .. streetname
---                 local title = LC['Shotting_Title']
---                 local panic = true
 
---                 if Cooldown == false then
---                     TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, coords, panic, id)
---                     ShootingBlip()
---                     TriggerEvent('Opto_dispatch:Client:Cooldown')
---                 end
---             end
---         end
---         Wait(1)
---     end
--- end)
+local currentWeapon = nil
+local shootingCooldown = false
 
-AddEventHandler("CEventShockingGunshotFired", function(entities, eventEntity, args)
-    if not Config.ShootingAlerts then return end
-
-    -- Toạ độ phát hiện tiếng súng (từ event)
-    local Coords = vector3(args[1][1], args[1][2], args[1][3])
-
-    -- Debounce theo thời gian
-    local now = GetGameTimer()
-    local minGap = (Config.ShootingCooldown or 10) * 1000
-    if Cooldown or (now - lastGunshotAlertAt) < minGap then
-        return
+AddEventHandler('ox_inventory:currentWeapon', function(data)
+    if data then
+        currentWeapon = data.name
+        print(('[DEBUG] Equipped weapon: %s'):format(currentWeapon))
+    else
+        currentWeapon = nil
     end
-
-    -- Debounce theo khoảng cách (chặn spam nhiều event cùng chỗ)
-    if lastGunshotCoords then
-        if #(Coords - lastGunshotCoords) < (GUNSHOT_DISTANCE_BUCKET or 75.0) then
-            return
-        end
-    end
-
-    -- Đánh dấu trạng thái trước khi gửi để chống race
-    Cooldown = true
-    lastGunshotAlertAt = now
-    lastGunshotCoords = Coords
-
-    -- Gom info và gửi 1 lần
-    local nearbyPlayers = lib.getNearbyPlayers(Coords, 50, true)
-    local mycoords = GetEntityCoords(PlayerPedId())
-    local streetHash = GetStreetNameAtCoord(mycoords.x, mycoords.y, mycoords.z)
-    local streetname = GetStreetNameFromHashKey(streetHash)
-    local id = GetPlayerServerId(PlayerId())
-    local text = ('Phát hiện có tiếng súng tại %s, nghi khu vực có khoảng %s đối tượng.'):format(streetname, #nearbyPlayers)
-    local title = LC['Shotting_Title']
-    local panic = true
-
-    -- (Tuỳ chọn) Giới hạn job nhận alert chỉ police (tránh double gửi cho medic)
-    -- for _, job in ipairs(Config.Jobs) do  -- cũ: {'police','medic'}
-    --     if job == 'police' then
-    --         TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, mycoords, panic, id)
-    --     end
-    -- end
-
-    -- Nếu bạn vẫn muốn gửi cho cả police + medic, dùng vòng lặp cũ:
-    for _, job in ipairs(Config.Jobs) do
-        TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, mycoords, panic, id)
-    end
-
-    -- Hết cooldown sau X giây
-    SetTimeout((Config.ShootingCooldown or 10) * 1000, function()
-        Cooldown = false
-    end)
 end)
+
+
+CreateThread(function()
+    while true do
+        Wait(5)
+
+        if not Config.ShootingAlerts or not currentWeapon then
+            Wait(1000)
+            goto continue
+        end
+
+        local ped = PlayerPedId()
+        if IsPedShooting(ped) and not shootingCooldown then
+            local coords = GetEntityCoords(ped)
+            local streetHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
+            local streetName = GetStreetNameFromHashKey(streetHash)
+            local id = GetPlayerServerId(PlayerId())
+            local text = LC['Shooting_Alert'] .. " " .. streetName
+            local title = LC['Shotting_Title']
+            local panic = true
+
+            for _, job in pairs(Config.Jobs) do
+                TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, coords, panic, id)
+            end
+
+            shootingCooldown = true
+            TriggerEvent('Opto_dispatch:Client:Cooldown')
+
+            SetTimeout(3000, function()
+                shootingCooldown = false
+            end)
+        end
+
+        ::continue::
+    end
+end)
+
+
+-- AddEventHandler("CEventShockingGunshotFired", function(entities, eventEntity, args)
+--     if not Config.ShootingAlerts then return end
+-- 
+--     -- Toạ độ phát hiện tiếng súng (từ event)
+--     local Coords = vector3(args[1][1], args[1][2], args[1][3])
+-- 
+--     -- Debounce theo thời gian
+--     local now = GetGameTimer()
+--     local minGap = (Config.ShootingCooldown or 10) * 1000
+--     if Cooldown or (now - lastGunshotAlertAt) < minGap then
+--         return
+--     end
+-- 
+--     -- Debounce theo khoảng cách (chặn spam nhiều event cùng chỗ)
+--     if lastGunshotCoords then
+--         if #(Coords - lastGunshotCoords) < (GUNSHOT_DISTANCE_BUCKET or 75.0) then
+--             return
+--         end
+--     end
+-- 
+--     -- Đánh dấu trạng thái trước khi gửi để chống race
+--     Cooldown = true
+--     lastGunshotAlertAt = now
+--     lastGunshotCoords = Coords
+-- 
+--     -- Gom info và gửi 1 lần
+--     local nearbyPlayers = lib.getNearbyPlayers(Coords, 50, true)
+--     local mycoords = GetEntityCoords(PlayerPedId())
+--     local streetHash = GetStreetNameAtCoord(mycoords.x, mycoords.y, mycoords.z)
+--     local streetname = GetStreetNameFromHashKey(streetHash)
+--     local id = GetPlayerServerId(PlayerId())
+--     local text = ('Phát hiện có tiếng súng tại %s, nghi khu vực có khoảng %s đối tượng.'):format(streetname, #nearbyPlayers)
+--     local title = LC['Shotting_Title']
+--     local panic = true
+-- 
+--     -- (Tuỳ chọn) Giới hạn job nhận alert chỉ police (tránh double gửi cho medic)
+--     -- for _, job in ipairs(Config.Jobs) do  -- cũ: {'police','medic'}
+--     --     if job == 'police' then
+--     --         TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, mycoords, panic, id)
+--     --     end
+--     -- end
+-- 
+--     -- Nếu bạn vẫn muốn gửi cho cả police + medic, dùng vòng lặp cũ:
+--     for _, job in ipairs(Config.Jobs) do
+--         TriggerServerEvent('Opto_dispatch:Server:SendAlert', job, title, text, mycoords, panic, id)
+--     end
+-- 
+--     -- Hết cooldown sau X giây
+--     SetTimeout((Config.ShootingCooldown or 10) * 1000, function()
+--         Cooldown = false
+--     end)
+-- end)
 
 
 local ShootingBlips = {}
@@ -287,19 +316,16 @@ RegisterNetEvent('Opto_dispatch:client:SetShootingBlip', function(coords)
     if json.encode(ShootingBlips) == '[]' then id = 1
     else id = #ShootingBlips + 1 end
 
-    ShootingBlips[id] = AddBlipForRadius(coords.x+randomX, coords.y+randomY, coords.z, 200.0) -- you can use a higher number for a bigger zone
+    local blip = AddBlipForRadius(coords.x+randomX, coords.y+randomY, coords.z, 100.0)
+    ShootingBlips[id] = blip
     
-    SetBlipHighDetail(ShootingBlips[id], true)
-    SetBlipColour(ShootingBlips[id], 6)
-    SetBlipAlpha(ShootingBlips[id], 150)
+    SetBlipHighDetail(blip, true)
+    SetBlipColour(blip, 1)
+    SetBlipAlpha(blip, 150)
 
-    Wait(60000)
-    SetBlipAlpha(ShootingBlips[id], 100)
-    Wait(60000)
-    SetBlipAlpha(ShootingBlips[id], 50)
-    Wait(60000)
-
-    RemoveBlip(ShootingBlips[id])
+    SetTimeout(30000, function()
+        RemoveBlip(blip)
+    end)
 end)
 
 CreateThread(function()
@@ -323,7 +349,7 @@ ShootingBlip = function ()
     local randomX = math.random(-50, 50)
     local randomY = math.random(-50, 50)
     
-    local blip = AddBlipForRadius(coords.x+randomX, coords.y+randomY, coords.z, 200.0) -- you can use a higher number for a bigger zone
+    local blip = AddBlipForRadius(coords.x+randomX, coords.y+randomY, coords.z, 100.0)
     
     SetBlipHighDetail(blip, true)
     SetBlipColour(blip, 6)

@@ -2,6 +2,7 @@
 -- (unload only Casino stuff, don't unload casino-used anims that were already loaded before entering)
 -- (not to break other resources?)
 local CasinoAssets = {}
+local CasinoSounds = {}
 local RequestTimeout = 2000
 local SceneTimeout = 10000
 
@@ -400,6 +401,24 @@ end
 
 function PrepareDefaultInterior(interior)
     PinInteriorInMemory(interior)
+end
+
+function ShowTextInputBox(caption, defaultText, onFinish)
+    EditorInputActive = true
+    AddTextEntry("FMMC_KEY_TIP8", caption)
+    DisplayOnscreenKeyboard(false, "FMMC_KEY_TIP8", "", defaultText, "", "", "", 120)
+    CreateThread(function()
+        local keyboardInput = ""
+        while UpdateOnscreenKeyboard() == 0 do
+            Wait(100)
+        end
+        if UpdateOnscreenKeyboard() == 1 then
+            keyboardInput = GetOnscreenKeyboardResult()
+        end
+        if onFinish then
+            onFinish(keyboardInput)
+        end
+    end)
 end
 
 function LoadCasinoAtCoordsAndWait()
@@ -1032,19 +1051,38 @@ function LerpEntityAdvanced(entity, x, y, z, speed)
     return o
 end
 
+
 function IsEntityInCasino(entity)
     local int = GetInteriorFromEntity(entity)
-    local roomCount = GetInteriorRoomCount(int)
+
+    if Config.MapType == 13 then
+        if int == 0 then
+            return IsEntityInArea(PlayerPedId(), CASINO_AREA1_MIN, CASINO_AREA1_MAX, true, true) or
+                       IsEntityInArea(PlayerPedId(), CASINO_AREA2_MIN, CASINO_AREA2_MAX, true, true)
+        end
+    end
 
     if int == 0 then
         return false
     end
+
+    local roomCount = GetInteriorRoomCount(int)
     local firstRoom = GetInteriorRoomName(int, 1)
+    if Config.MapType == 13 then
+        return firstRoom == "main"
+    end
+
+    if Config.MapType == 12 then
+        return firstRoom == "room01"
+    end
+
     if Config.MapType == 9 then
         return firstRoom == "RM_1"
     end
     if Config.MapType == 10 then
-        --  print(firstRoom)
+        return firstRoom == "room01"
+    end
+    if Config.MapType == 11 then
         return firstRoom == "mainhall"
     end
 
@@ -1055,41 +1093,46 @@ function IsEntityInCasino(entity)
 
     -- maptype 8
     if Config.MapType == 8 then
-        return roomCount >= 8 and firstRoom == "patoche_casino_room1"
+        return roomCount >= 8 and GetInteriorRoomName(int, 1) == "patoche_casino_room1"
     end
 
     -- k4casino
     if Config.MapType == 4 then
         local c = int ~= 0 and roomCount == 10 and
-                      (firstRoom == "k4casinomain" or GetInteriorRoomName(int, 2) == "k4casinoentrance")
+                      (GetInteriorRoomName(int, 1) == "k4casinomain" or GetInteriorRoomName(int, 2) ==
+                          "k4casinoentrance")
         -- toilet room is a part of a different interior
         if not c then
-            c = int ~= 0 and roomCount >= 1 and firstRoom == "k4restrooms"
+            c = int ~= 0 and roomCount >= 1 and GetInteriorRoomName(int, 1) == "k4restrooms"
         end
         -- office area
         if not c then
-            c = int ~= 0 and roomCount >= 6 and firstRoom == "k4casinolobby"
-        end
-
-        if firstRoom == "k4casinolobby" then
-            LOAD_SCENE = false
+            c = int ~= 0 and roomCount >= 6 and GetInteriorRoomName(int, 1) == "k4casinolobby"
         end
 
         local roomHash = GetRoomKeyFromEntity(entity)
         local roomId = GetInteriorRoomIndexByHash(int, roomHash)
 
         if roomId ~= -1 then
+
+            if GetInteriorRoomName(int, 1) == "k4casinolobby" then
+                Config.LOAD_SCENE = false
+            end
+
             local roomName = GetInteriorRoomName(int, roomId)
             if roomName == "k4casinobay" then
                 -- ignore in garage
                 c = false
             end
+
         end
+
         return c
     end
     -- others
     local inside = int ~= 0 and roomCount > 10 and
-                       (firstRoom == "rm_GamingFloor_01" or GetInteriorRoomName(int, 2) == "rm_GamingFloor_01")
+                       (GetInteriorRoomName(int, 1) == "rm_GamingFloor_01" or GetInteriorRoomName(int, 2) ==
+                           "rm_GamingFloor_01")
     return inside
 end
 
@@ -1145,6 +1188,8 @@ function ShowHelpNotification(text)
                 type = 'info'
             })
             return
+        elseif Config.NotifySystem == 6 and text and text ~= "" then
+            exports["origen_notify"]:ShowNotification(text)
         end
     end
     BeginTextCommandDisplayHelp("THREESTRINGS")
@@ -1304,7 +1349,7 @@ function ShowFullscreenBonusNotify(captionText, mainText, descriptionText, color
         local timeout = GAME_TIMER + 3000
         CreateThread(function()
             Wait(500)
-            PlaySoundFrontend(-1, "MEDAL_UP", "HUD_MINI_GAME_SOUNDSET", 1)
+            PlaySound("MEDAL_UP", "HUD_MINI_GAME_SOUNDSET")
             StartScreenEffect("HeistCelebToast")
         end)
 
@@ -1857,4 +1902,29 @@ function FullscreenPrompt(caption, message, onclose, bottomText)
         Wait(1000)
         PROMPT_ACTIVE = false
     end)
+end
+
+function PlaySound(soundName, soundDict, entity, isNetwork)
+    local sound = GetSoundId()
+    if not isNetwork then
+        isNetwork = false
+    end
+    if not entity then
+        PlaySoundFrontend(sound, soundName, soundDict, true)
+    else
+        PlaySoundFromEntity(sound, soundName, entity, soundDict, isNetwork, 20)
+    end
+    CasinoSounds[sound] = {
+        time = GetGameTimer()
+    }
+end
+
+function ReleaseSounds()
+    for k, v in pairs(CasinoSounds) do
+        if GetGameTimer() - v.time > 2000 then
+            StopSound(k)
+            ReleaseSoundId(k)
+            CasinoSounds[k] = nil
+        end
+    end
 end
