@@ -209,7 +209,10 @@ local shootingCooldown = false
 AddEventHandler('ox_inventory:currentWeapon', function(data)
     if data then
         currentWeapon = data.name
-        print(('[DEBUG] Equipped weapon: %s'):format(currentWeapon))
+        if data.name == 'WEAPON_ACIDPACKAGE' or data.name == 'WEAPON_FIREEXTINGUISHER' then
+            currentWeapon = nil
+        end
+        -- print(('[DEBUG] Equipped weapon: %s'):format(data.name))
     else
         currentWeapon = nil
     end

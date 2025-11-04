@@ -96,6 +96,48 @@ end, false, {
     }
 })
 
+ESX.RegisterCommand('user:kickjob', 'user', function(xPlayer, args, showError)
+    local target = args.playerId
+    if not target then
+        return showError('Usage: /user:kickjob [playerId]')
+    end
+
+    local playerJob = xPlayer.getJob()
+    local targetJob = target.getJob()
+
+    if not AllowedJobs[playerJob.name] then
+        return showError('Your job is not allowed to kick members.')
+    end
+
+    if playerJob.grade < 2 then
+        return showError('You must be job grade 2 or higher to kick members.')
+    end
+
+    if targetJob.name ~= playerJob.name then
+        return showError('Target player is not part of your job.')
+    end
+
+    target.setJob('unemployed', 0)
+
+    xPlayer.showNotification(('You have kicked %s from job %s.'):format(target.name, playerJob.name))
+    target.showNotification(('You have been removed from job %s by %s.'):format(playerJob.name, xPlayer.name))
+
+    if Config.AdminLogging then
+        ESX.DiscordLogFields("UserActions", "Job Kick /kickjob Triggered!", "red", {
+            { name = "Player", value = xPlayer.name, inline = true },
+            { name = "ID", value = xPlayer.source, inline = true },
+            { name = "Target", value = target.name, inline = true },
+            { name = "Old Job", value = playerJob.name, inline = true },
+            { name = "New Job", value = "unemployed", inline = true },
+        })
+    end
+end, false, {
+    help = 'Kick a player from your job (requires grade 2+)',
+    validate = true,
+    arguments = {
+        { name = 'playerId', help = 'Target player ID', type = 'player' }
+    }
+})
 
 local upgrades = Config.SpawnVehMaxUpgrades and
 	{

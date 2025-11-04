@@ -178,7 +178,7 @@ UpdateSkill = function(skill, amount)
         return
     end
 
-    local SkillAmount = Config.Skills[skill]["Current"]
+    local SkillAmount = Config.Skills[skill]["Current"] or 0
 
     if SkillAmount + tonumber(amount) < 0 then
         Config.Skills[skill]["Current"] = 0
@@ -199,9 +199,11 @@ UpdateSkill = function(skill, amount)
 end
 
 
-function round(num) 
-    return math.floor(num+.5) 
+function round(num)
+    num = tonumber(num) or 0
+    return math.floor(num + 0.5)
 end
+
 
 RefreshSkills = function()
     for type, value in pairs(Config.Skills) do

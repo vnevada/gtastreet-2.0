@@ -60,7 +60,9 @@ function GiveRewards(source, groupId)
     local payout = result.args.earnings
     
     if Config.Job.rewards.groupMultiplier then
-        payout *= result.pCount
+        -- payout *= result.pCount
+        local multiplier = 1.0 + (result.pCount - 1) * 0.2
+        payout = math.floor(payout * multiplier)
     end
 
     lib.Print("GROUP PAYOUT: "..payout)

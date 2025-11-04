@@ -10,8 +10,8 @@ Config.RepairProgress = 5000--Progress bar time when trying to repair the proble
 Config.Job = {
     rewards = {--Payout after doing the jobs
         account = 'bank',
-        groupMultiplier = true, --Multiply this reward by the group count
-        amount = { min = 10 , max = 30 } --Per fixed electrical problem
+        groupMultiplier = false, --Multiply this reward by the group count
+        amount = { min = 5 , max = 30 } --Per fixed electrical problem
     },
 
     timeBetweenNewCalls = { min = 5, sec = 0 },--Time in seconds between new calls popping up

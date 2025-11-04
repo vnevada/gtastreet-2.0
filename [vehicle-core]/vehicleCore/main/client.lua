@@ -98,7 +98,7 @@ RegisterCommand('v', function(source, args)
 	elseif option == 'fuel' then
 		local vehicleId = GetVehiclePedIsIn(PlayerPedId(), false)
 		if vehicleId > 0 then
-			local fuel = exports["frkn-fuelstationv4"]:GetFuel(vehicleId)
+			local fuel = vCore.Vehicle.GetFuel(vehicleId)
 			vfunc:SendClientMessage(playerId, 255, 255, 255, ('~y~[Vehicle Fuel]~s~ %s'):format(fuel))
 		else
 			vfunc:Notify(playerId, 6000, 'error', 'Không ngồi trên phương tiện', 'Nhân vật bạn cần phải ngồi trên phương tiện để thực hiện lệnh này.')
@@ -818,6 +818,7 @@ function RemoveVehicle(vehiclePlate, vehicleName, garage)
 		local fuel = vCore.Vehicle.GetFuel(vehicleId)
 
 		if not fuel then
+			Entity(vehicleId).state:set('Fuel', 100, true)
 			fuel = Entity(vehicleId).state.fuel
 		end
 		
@@ -879,7 +880,7 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 				end
 
 				------------------ VEHICLE STATE ------------------
-				Entity(vehicleId).state:set('fuel', vMod.fuelLevel or fuel, true)
+				Entity(vehicleId).state:set('fuel', fuel, true)
 				SetVehicleBodyHealth(vehicleId, vMod.bodyHealth or 1000.0)
 				SetVehicleEngineHealth(vehicleId, vMod.engineHealth or 1000.0)
 				SetVehiclePetrolTankHealth(vehicleId, vMod.tankHealth or 1000.0)
