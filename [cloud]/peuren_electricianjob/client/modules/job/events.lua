@@ -41,6 +41,11 @@ end)
 
 RegisterNetEvent('peuren_electricianjob:group:Updated', function(data, isOwner)
     Jobs.Data = data
+
+    Interface.Update('center', {
+        page = 'start-job',
+        current = data
+    })
 end)
 
 RegisterNetEvent('peuren_electricianjob:group:Deleted', function(data, isOwner)

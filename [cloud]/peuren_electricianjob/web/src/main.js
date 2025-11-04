@@ -5,6 +5,16 @@ import PrimeVue from 'primevue/config';
 import "primevue/resources/themes/aura-dark-green/theme.css";
 import 'primeicons/primeicons.css';
 
+ const {
+   getSettings,
+   getNetworkSettings,
+   getDevices,
+   appReady,
+   sendNotification,
+   onSettingsChange,
+   onNetworkChange,
+ } = window;
+
 const app = createApp(App);
 app.use(PrimeVue, { ripple: true });
 

@@ -50,3 +50,4 @@ data_file 'VEHICLE_VARIATION_FILE' 'data/carvariations.meta'
 
 escrow_ignore { '**/**' }
 dependency '/assetpacks'
+dependency '/assetpacks'

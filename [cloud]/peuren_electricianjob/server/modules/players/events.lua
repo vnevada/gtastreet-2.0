@@ -17,9 +17,3 @@ AddEventHandler('txAdmin:events:scheduledRestart', function(eventData)
         Players.Save(id)
     end
 end)
-
----@param source number
----@param args table
-RegisterCommand('addskills', function(source, args)
-    Players.AddSkillXP(source, args[1], tonumber(args[2]) or 0)
-end)

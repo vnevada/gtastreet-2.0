@@ -7,18 +7,23 @@ Electrician = {
 
         Wait(50 + math.random(100, 300))
 
-        local data = Electrician.Data?.problems[task]
-        if not data then return end
+        local isBusy = lib.Framework.Callbacks.Trigger("peuren_electricianjob:getBusyState", {
+            id = groupId, task = task
+        })
 
-        if data.busy then
+        if isBusy then
             lib.Notify(lib.Locale("electrical_task_busy"))
             return
         end
+
+        local data = Electrician.Data?.problems[task]
+        if not data then return end
 
         local id = Jobs.Data?.args?.groupId
         local carrying = Cache.Get(id, 'carrying')
         if not carrying or not carrying.state or carrying.tool ~= data.task then
             lib.Notify(nil, lib.Locale("electrical_no_tools_fix"):format(Config.Toolbox[data.task].title), 'error')
+            TriggerServerEvent('peuren_electricianjob:resetBusyState', groupId, task)
             return
         end
 
@@ -26,7 +31,6 @@ Electrician = {
         TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_CLIPBOARD', 0, true)
         FreezeEntityPosition(ped, true)
         Cache.Set(id, 'carrying', { state = false, entity = nil, tool = nil })
-        TriggerServerEvent('peuren_electricianjob:Electrician:SetTaskBusy', groupId, task, true)
 
         local success = lib.ProgressBar(lib.Locale("electrical_task_progress"), Config.RepairProgress, {
             disableCarMovement = true,
@@ -38,9 +42,10 @@ Electrician = {
         FreezeEntityPosition(ped, false)
 
         if not success then
-            local flatbed = NetworkGetEntityFromNetworkId(Jobs.Data?.args?.veh)
-            while not DoesEntityExist(flatbed) do Wait(100) end
-            Vehicle.TakeTool(data.task, flatbed, true)
+            local vehicle = NetworkGetEntityFromNetworkId(Jobs.Data?.args?.veh)
+            while not DoesEntityExist(vehicle) do Wait(100) end
+            Vehicle.TakeTool(data.task, vehicle, true)
+            TriggerServerEvent('peuren_electricianjob:resetBusyState', groupId, task)
             return
         end
 
@@ -59,6 +64,7 @@ Electrician = {
         ClearPedTasks(ped)
 
         if not success then
+            TriggerServerEvent('peuren_electricianjob:resetBusyState', groupId, task)
             RequestNamedPtfxAsset("scr_mp_house")
             while not HasNamedPtfxAssetLoaded("scr_mp_house") do Wait(10) end
             UseParticleFxAsset("scr_mp_house")
@@ -68,8 +74,6 @@ Electrician = {
             SetPedToRagdoll(ped, 1000, 1000, 0, true, true, false)
             Wait(1500)
         end
-        
-        TriggerServerEvent('peuren_electricianjob:Electrician:SetTaskBusy', groupId, task, false)
 
         local flatbed = NetworkGetEntityFromNetworkId(Jobs.Data?.args?.veh)
         while not DoesEntityExist(flatbed) do Wait(100) end
@@ -155,16 +159,6 @@ Electrician = {
         if Electrician.Data.problems[task] then
             Electrician.Data.problems[task] = nil
         end
-    end,
-
-    UpdateTaskState = function(task, state)
-        if not task then return end
-
-        if not Electrician.Data.problems[task] then
-            return
-        end
-
-        Electrician.Data.problems[task].busy = state
     end,
 
     Clear = function(notContinue)

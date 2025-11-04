@@ -104,5 +104,4 @@ function Minigames:StopMinigame(success)
     result = success
 end
 
--- Create a global instance
 Minigames = Minigames.new()

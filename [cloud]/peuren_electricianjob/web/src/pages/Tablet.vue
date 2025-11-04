@@ -197,7 +197,7 @@ const updateMapMarkers = (locations) => {
             iconSize: [32, 32],
             iconAnchor: [16, 16]
           });
-          stateIcons.value.push(L.marker(center, { icon: stateIcon, interactive: false }).addTo(map.value));  // Modified: Track the state icon in the array
+          stateIcons.value.push(L.marker(center, { icon: stateIcon, interactive: false }).addTo(map.value));
         } catch (error) {
           console.error('Error creating polygon:', error, zone);
         }
@@ -362,7 +362,7 @@ const mapLoaded = ref(false);
 const isOwner = ref(false);
 let jobUpdateInterval;
 
-onMounted(async () => {
+const initializeData = async () => {
   const [alerts, currentJob, stats, profile] = await Promise.all([
     fetchNui("getAlertData"),
     fetchNui("getCurrentCall"),
@@ -432,6 +432,15 @@ onMounted(async () => {
       console.error('Failed to fetch current job or stats:', error);
     }
   }, 5000);
+};
+
+const retryInitialization = async () => {
+  loading.value = true;
+  await initializeData();
+};
+
+onMounted(async () => {
+  await initializeData();
 });
 
 const createZonePopup = (zone, latlng) => {
@@ -507,6 +516,7 @@ const copyToClipboard = (text) => {
       <i class="pi pi-exclamation-triangle"></i>
       <h2>{{ locale('tablet', 'not_active_worker') }}</h2>
       <p>{{ locale('tablet', 'tablet_not_accessible') }}</p>
+      <Button @click="retryInitialization" label="Try Again" class="p-button-primary p-button-sm" />
     </div>
   </div>
   <div v-else class="tablet-container" :class="{ 'tablet-full': globalState.isTabletMode.value }" @keydown.esc.prevent="closePopup() || fetchNui('close')">
@@ -707,34 +717,34 @@ const copyToClipboard = (text) => {
 
 <style scoped lang="scss">
 .tablet-container {
-  position: relative;
-  padding: 0.5vh 0.5vh 0.5vh 0.5vh;
-  height: 100%;
-  width: 70%;
-  color: white;
-  min-height: 71vh;
-  max-height: 71vh;
-  background-color: black;
-  border-radius: 1vh;
-
-  &.tablet-full {
-    width: 100%;
-    min-height: unset;
-    max-height: unset;
-  }
-
-  .main-content {
-    width: 100%;
+    position: relative;
+    padding: 0.5vh 0.5vh 0.5vh 0.5vh;
     height: 100%;
-    border-radius: 0.6vh;
-    overflow: hidden;
+    width: 70%;
+    color: white;
+    min-height: 71vh;
+    max-height: 71vh;
+    background-color: black;
+    border-radius: 1vh;
 
-    #map {
+    &.tablet-full {
+      width: 100%;
+      min-height: unset;
+      max-height: unset;
+    }
+
+    .main-content {
       width: 100%;
       height: 100%;
       border-radius: 0.6vh;
+      overflow: hidden;
+
+      #map {
+        width: 100%;
+        height: 100%;
+        border-radius: 0.6vh;
+      }
     }
-  }
   }
 
   .stats-sidebar {
@@ -1293,6 +1303,11 @@ const copyToClipboard = (text) => {
     p {
       font-size: 1.8vh;
       color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2vh;
+    }
+
+    .p-button {
+      margin-top: 1vh;
     }
   }
 }

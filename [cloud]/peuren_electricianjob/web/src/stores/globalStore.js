@@ -12,6 +12,7 @@ export const useGlobalState = createGlobalState(() => {
         const selectJobs = ref(false);
         const isTabletMode = ref(false);
         const alertData = ref([]);
+        const { appReady } = window;
 
         const changeCurrentTab = (newTab) => {
             currentTab.value = newTab;
@@ -30,11 +31,19 @@ export const useGlobalState = createGlobalState(() => {
 
         window.addEventListener("message", async (event) => {
             await fetchLocale();
-
+            
             if (event.data === 'componentsLoaded') {
                 visible.value = true;
                 isTabletMode.value = true;
                 changeCurrentTab('tablet')
+                return
+            };
+            
+            if (event.data === 'parentReady') {
+                visible.value = true;
+                isTabletMode.value = true;
+                changeCurrentTab('tablet')
+                appReady();
                 return
             };
 

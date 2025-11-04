@@ -46,11 +46,44 @@ const loadSkillsData = async () => {
 const skillsWithProgress = computed(() => {
   if (!Array.isArray(skills.value)) return [];
   return skills.value.map(skill => {
+    const currentLevel = skill.Level;
+    const currentXP = skill.XP || 0;
     const totalLevels = skill.Levels.length;
-    const progress = totalLevels > 1 ? ((skill.Level - 1) / (totalLevels - 1)) * 100 : 0;
+    
+    let progress = 0;
+    let xpForNext = 0;
+    let currentLevelMinXP = 0;
+    
+    if (currentLevel >= totalLevels) {
+      // Max level reached
+      progress = 100;
+    } else {
+      // Find the XP range for current level progress
+      const currentLevelData = skill.Levels[currentLevel - 1]; // Current level (0-indexed)
+      const nextLevelData = skill.Levels[currentLevel]; // Next level (0-indexed)
+      
+      if (currentLevelData && nextLevelData) {
+        currentLevelMinXP = currentLevelData.minXP || 0;
+        const nextLevelMinXP = nextLevelData.minXP || 0;
+        xpForNext = nextLevelMinXP;
+        const xpRangeForLevel = nextLevelMinXP - currentLevelMinXP;
+        const xpProgress = currentXP - currentLevelMinXP;
+        
+        progress = xpRangeForLevel > 0 ? (xpProgress / xpRangeForLevel) * 100 : 0;
+      } else if (currentLevelData) {
+        // Last level, show progress within current level
+        currentLevelMinXP = currentLevelData.minXP || 0;
+        const xpProgress = currentXP - currentLevelMinXP;
+        progress = Math.min((xpProgress / 1000) * 100, 100); // Assume 1000 XP increments for max level
+      }
+    }
+    
     return {
       ...skill,
-      progress: Math.round(progress)
+      progress: Math.max(0, Math.min(100, Math.round(progress))),
+      currentXP,
+      xpForNext,
+      currentLevelMinXP
     };
   });
 });
@@ -114,7 +147,8 @@ onMounted(() => {
                 
                 <div class="progress-text">
                   <span class="skill-level-text">{{ locale('skills', 'level') || 'Level' }} {{ skill.Level }}/{{ skill.Levels.length }}</span>
-                  <span class="progress-percentage">{{ skill.progress }}%</span>
+                  <span class="progress-xp" v-if="skill.Level < skill.Levels.length">{{ skill.currentXP }} / {{ skill.xpForNext }} XP</span>
+                  <span class="progress-xp" v-else>{{ skill.currentXP }} XP (Max Level)</span>
                 </div>
               </div>
             </div>
@@ -427,20 +461,20 @@ onMounted(() => {
   color: rgb(180, 180, 180);
 }
 
-// Green percentage
-.skill-card:nth-child(3n+1) .progress-percentage {
+// Green XP text
+.skill-card:nth-child(3n+1) .progress-xp {
   color: rgb(87, 182, 87);
   font-weight: 600;
 }
 
-// Blue percentage
-.skill-card:nth-child(3n+2) .progress-percentage {
+// Blue XP text
+.skill-card:nth-child(3n+2) .progress-xp {
   color: rgb(70, 130, 180);
   font-weight: 600;
 }
 
-// Orange percentage
-.skill-card:nth-child(3n+3) .progress-percentage {
+// Orange XP text
+.skill-card:nth-child(3n+3) .progress-xp {
   color: rgb(255, 165, 0);
   font-weight: 600;
 }

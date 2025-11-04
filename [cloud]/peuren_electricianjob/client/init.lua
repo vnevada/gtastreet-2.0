@@ -3,17 +3,19 @@ lib.LoadLocales()
 
 local loaded = false
 
+local function Initialize()
+    if loaded then return end
+    loaded = true
+    Center.SpawnNpc()
+    Cache.Init()
+end
+
 AddEventHandler('onResourceStart', function(resource)
-    if resource == GetCurrentResourceName() and not loaded then
-        Center.SpawnNpc()
-        Cache.Init()
-        loaded = true
+    if resource == GetCurrentResourceName() then
+        Initialize()
     end
 end)
 
 RegisterNetEvent('peuren_lib:PlayerLoaded', function()
-    if loaded then return end
-    Center.SpawnNpc()
-    Cache.Init()
-    loaded = true
+    Initialize()
 end)

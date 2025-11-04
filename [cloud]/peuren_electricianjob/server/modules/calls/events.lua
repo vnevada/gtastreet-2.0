@@ -32,15 +32,6 @@ end)
 
 ---@param groupId string
 ---@param task table
----@param state boolean
-RegisterNetEvent('peuren_electricianjob:Electrician:SetTaskBusy', function(groupId, task, state)
-    if not groupId or not task or not state then return end
-
-    lib.Groups.SendEvent(source, groupId, 'peuren_electricianjob:Electrician:UpdateTaskState', { task = task, busy = state })
-end)
-
----@param groupId string
----@param task table
 ---@param type string
 RegisterNetEvent('peuren_electricianjob:Electrician:FinishTask', function(groupId, task, type)
     if not groupId or not task or not type then return end

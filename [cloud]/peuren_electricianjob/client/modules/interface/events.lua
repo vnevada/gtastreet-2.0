@@ -134,6 +134,7 @@ RegisterNuiCallback("getSkillsData", function(data, cb)
     for k,v in pairs(skills) do
         local skill = Cache.Player.skills[k]
         v.Level = skill and skill.Level or 1
+        v.XP = skill and skill.XP or 0
     end
 
     cb(skills)

@@ -6,6 +6,14 @@ Config.LaptopScript = 'default'
     fd_laptop
 ]]
 
+Config.LaptopOpened = function()
+    --Client-side code to run when laptop is opened
+end
+
+Config.LaptopClosed = function()
+    --Client-side code to run when laptop is closed
+end
+
 CreateThread(function()
     local id = GetCurrentResourceName()
     local url = GetResourceMetadata(id, "ui_page", 0)

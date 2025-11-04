@@ -17,11 +17,6 @@ RegisterNetEvent('peuren_electricianjob:Electrician:RemoveTask', function(task)
     Electrician.RemoveTask(task)
 end)
 
-RegisterNetEvent('peuren_electricianjob:Electrician:UpdateTaskState', function(data)
-    if not data then return end
-    Electrician.UpdateTaskState(data.task, data.state)
-end)
-
 RegisterNetEvent('peuren_electricianjob:client:returnVehicle', function(data)
     if not data then return end
     

@@ -5,7 +5,7 @@ Interactions = {
         ['vehicle'] = function(id, netId, bedNetId)
             if not id or not netId or not bedNetId then return end
 
-            lib.Target.AddEntity(netId, {
+            lib.Target.AddNetworkedEntity(netId, {
                 {
                     name = lib.Locale("vehicle_toolbox_interact"),
                     label = lib.Locale("vehicle_toolbox_interact"),
