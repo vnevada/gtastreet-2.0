@@ -6,21 +6,9 @@ Config.TriggerSecurity = 'fiveguard'
 Config.ZoneData = {
     [0] = {
         Cooldown = 8 * 3600,
-        Count    = 40
+        Count    = 60
     },
     [1] = {
-        Cooldown = 8 * 3600,
-        Count    = 40
-    },
-    [2] = {
-        Cooldown = 8 * 3600,
-        Count    = 40
-    },
-    [3] = {
-        Cooldown = 8 * 3600,
-        Count    = 40
-    },
-    [4] = {
         Cooldown = 8 * 3600,
         Count    = 40
     }
@@ -35,52 +23,22 @@ Config.PolyZone = {
 Config.Rate = {
     [0] = {
         Interact = {
-            ['Trade']       = { Status = true,  Chance = 90 },
+            ['Trade']       = { Status = true,  Chance = 85 },
             ['Police']      = { Status = true,  Chance = 20 },
             ['Criticize']   = { Status = true,  Chance = 40 },
         },
-        -- BlackMarket = { Status = true, Chance = 60 },
-        Cash        = { Min = 1, Max = 30, Offer = 51 },
+        BlackMarket = { Status = true, Chance = 60 },
+        Cash        = { Min = 10, Max = 30, Offer = 51 },
         Amount      = { Min =  2, Max = 8 },
     },
     [1] = {
         Interact = {
-            ['Trade']       = { Status = true,  Chance = 90 },
+            ['Trade']       = { Status = true,  Chance = 85 },
             ['Police']      = { Status = true,  Chance = 20 },
             ['Criticize']   = { Status = true,  Chance = 40 },
         },
-        -- BlackMarket = { Status = true, Chance = 60 },
-        Cash        = { Min = 1, Max = 30, Offer = 51 },
-        Amount      = { Min =  3, Max = 8 },
-    },
-    [2] = {
-        Interact = {
-            ['Trade']       = { Status = true,  Chance = 90 },
-            ['Police']      = { Status = true,  Chance = 20 },
-            ['Criticize']   = { Status = true,  Chance = 40 },
-        },
-        -- BlackMarket = { Status = true, Chance = 60 },
-        Cash        = { Min = 1, Max = 30, Offer = 51 },
-        Amount      = { Min =  3, Max = 8 },
-    },
-    [3] = {
-        Interact = {
-            ['Trade']       = { Status = true,  Chance = 90 },
-            ['Police']      = { Status = true,  Chance = 20 },
-            ['Criticize']   = { Status = true,  Chance = 40 },
-        },
-        -- BlackMarket = { Status = true, Chance = 60 },
-        Cash        = { Min = 1, Max = 30, Offer = 51 },
-        Amount      = { Min =  3, Max = 8 },
-    },
-    [4] = {
-        Interact = {
-            ['Trade']       = { Status = true,  Chance = 90 },
-            ['Police']      = { Status = true,  Chance = 20 },
-            ['Criticize']   = { Status = true,  Chance = 40 },
-        },
-        -- BlackMarket = { Status = true, Chance = 60 },
-        Cash        = { Min = 1, Max = 30, Offer = 51 },
+        BlackMarket = { Status = true, Chance = 60 },
+        Cash        = { Min = 10, Max = 30, Offer = 51 },
         Amount      = { Min =  3, Max = 8 },
     },
 }
@@ -95,6 +53,7 @@ Config.BlacklistModel = {
     `g_m_y_famfor_01`,
     `csb_mweather`,
     `csb_burgerdrug`,
+    `s_m_y_construct_01`,
 
     `a_f_m_downtown_01`,
     `a_f_m_eastsa_02`,
@@ -118,27 +77,6 @@ Config.BlacklistModel = {
     `s_m_m_postal_01`,
     `a_c_rottweiler`,
     `cs_chengsr`,
-    `s_m_y_cop_01`,
-    `s_f_y_cop_01`,
-    `s_m_y_sheriff_01`,
-    `s_m_y_hwaycop_01`,
-    `s_m_y_swat_01`,
-    `s_m_m_paramedic_01`,
-    `s_m_y_fireman_01`,
-    `s_m_m_security_01`,
-    `s_m_m_ciasec_01`,
-    `s_m_m_postal_02`,
-    `s_m_m_dockwork_01`,
-    `s_m_m_trucker_01`,
-    `s_m_m_linecook`,
-    `s_f_m_fembarber`,
-    `s_f_m_shop_high`,
-    `u_m_m_bankman`,
-    `u_m_m_jewelthief`,
-    `u_m_y_prisoner_01`,
-    `u_m_y_zombie_01`,
-    `u_m_y_imporage`,
-    `ig_josh`,
     -- Animals
     `a_c_cat_01`,
     `a_c_chop`,

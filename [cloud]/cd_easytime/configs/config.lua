@@ -102,7 +102,7 @@ Config.Weather = {
         snow_chance = 5, --Chance of snow (0-100%) if the rain WeatherGroup is randomly selected.
         WeatherGroups = { --Different weather groups to cycle through.
             [1] = {'CLEAR', 'CLOUDS','EXTRASUNNY', 'OVERCAST'},--Clear weather
-            [2] = {'CLEARING', 'RAIN', 'NEUTRAL', 'THUNDER'},--Rainy weather
+            [2] = {'CLEARING', 'RAIN', 'THUNDER'},--Rainy weather
             [3] = {'SMOG', 'FOGGY'},--Foggy weather
             [4] = {'SNOWLIGHT', 'SNOW', 'BLIZZARD', 'XMAS'}--Snowy weather
         }

@@ -9,12 +9,12 @@ Config.RepairProgress = 5000--Progress bar time when trying to repair the proble
 
 Config.Job = {
     rewards = {--Payout after doing the jobs
-        account = 'bank',
-        groupMultiplier = false, --Multiply this reward by the group count
-        amount = { min = 5 , max = 30 } --Per fixed electrical problem
+        account = 'money',
+        groupMultiplier = true, --Multiply this reward by the group count
+        amount = { min = 5 , max = 25 } --Per fixed electrical problem
     },
 
-    timeBetweenNewCalls = { min = 5, sec = 0 },--Time in seconds between new calls popping up
+    timeBetweenNewCalls = { min = 15, sec = 0 },--Time in seconds between new calls popping up
     blackout = {
         enabled = true,--Enable or disable blackouts when there is too many power outages
         minReportedPowerOutages = 10,--Minimum amount of reported power outages to trigger a blackout
