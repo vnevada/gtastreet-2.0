@@ -21,8 +21,8 @@ Config.AddRepCommand = { --Add reputation to player manually (admin feature). Se
 }
 
 Config.Jobs = { 
-    policeRequired = 0,--How many police officer have to be on, to get a job 
-    policeJobs = { 'leo', 'police' }, --Police job names
+    policeRequired = 1,--How many police officer have to be on, to get a job 
+    policeJobs = { 'leo', 'police','gov' }, --Police job names
     searchingTime = false,--Chop vehicle searching time, if you don't need this set it to: searchingTime = false
     timeToFind = { min = 20, sec = 10 },--How much time you have to find a given location and hack the keys, if you don't need this set it to: timeToFind = false
     decreaseRepOnExpiredTime = { min = 1, max = 2 },--How much reputation does a player loose on failing to chop the vehicle

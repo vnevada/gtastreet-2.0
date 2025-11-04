@@ -104,7 +104,8 @@ Jobs = {
         end
 
         local id         = GetPlayerServerId(PlayerId())
-        local colorTag   = Config.Dispatch.color or 1
+        local r, g, b = GetVehicleColor(veh)
+        local colorString = r .. ', ' .. g .. ', ' .. b
         local policeJobs = (Config.Jobs and (Config.Jobs.policeJobs or Config.Jobs)) or { "police" }
 
         local hasOp =
@@ -118,7 +119,7 @@ Jobs = {
 
             -- Gửi đúng event Vehicle Robbery -> panel có Calls, Enter đặt waypoint
             for _, job in pairs(policeJobs) do
-                TriggerServerEvent("Opto_dispatch:Server:SendVehRob", job, posTbl, niceName, plate, colorTag, id)
+                TriggerServerEvent("Opto_dispatch:Server:SendVehRob", job, posTbl, niceName, plate, colorString, id)
             end
 
             if lib and lib.Notify then
