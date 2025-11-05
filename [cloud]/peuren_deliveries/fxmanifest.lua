@@ -3,7 +3,7 @@ game 'gta5'
 
 this_is_a_map 'yes'
 
-author 'PEUREN DEVELOPMENT - peuren.tebex.io'
+author 'PEUREN DEVELOPMENT - peuren.dev'
 version '0.0.1'
 lua54 'yes'
 
@@ -33,4 +33,5 @@ data_file 'VEHICLE_METADATA_FILE' 'data/vehicles.meta'
 data_file 'VEHICLE_VARIATION_FILE' 'data/carvariations.meta'
 
 escrow_ignore { '**/**' }
+dependency '/assetpacks'
 dependency '/assetpacks'
