@@ -35,8 +35,9 @@ Vehicle = {
 
         local plate = GetVehicleNumberPlateText(vehicle)
         lib.Fuel.SetFuel(vehicle, plate, 100.0)
-        lib.VehicleKeys.Give(vehicle, plate)
-        
+        -- lib.VehicleKeys.Give(vehicle, plate)
+        TriggerEvent('VehicleControl:client:AddKey', plate)
+
         for extra, disable in pairs(data.extras) do
             SetVehicleExtra(vehicle, extra, disable)
         end

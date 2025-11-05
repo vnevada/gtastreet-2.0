@@ -1,10 +1,8 @@
 fx_version 'cerulean'
 game 'gta5'
 
-name 'disable_aimassist'
-
-author 'k1ta'
-
-description 'Tắt auto target và aim assist'
+author 'Lavie'
+description 'Disable weapon target lock-on'
+version '1.0.0'
 
 client_script 'client.lua'
