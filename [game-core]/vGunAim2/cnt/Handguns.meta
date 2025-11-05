@@ -8,17 +8,17 @@
           <CoverMovementClipSetHash>cover@move@ai@base@1h</CoverMovementClipSetHash>
           <CoverMovementExtraClipSetHash />
           <CoverAlternateMovementClipSetHash>cover@move@ai@base@1h</CoverAlternateMovementClipSetHash>
-          <CoverWeaponClipSetHash>Cover_Wpn_APPistol</CoverWeaponClipSetHash>
+          <CoverWeaponClipSetHash>Cover_Wpn_Pistol</CoverWeaponClipSetHash>
           <MotionClipSetHash>move_ped_wpn_jerrycan_generic</MotionClipSetHash>
           <MotionFilterHash>BothArms_filter</MotionFilterHash>
           <MotionCrouchClipSetHash />
           <MotionStrafingClipSetHash />
           <MotionStrafingStealthClipSetHash />
           <MotionStrafingUpperBodyClipSetHash />
-          <WeaponClipSetHash>weapons@pistol@ap_pistol</WeaponClipSetHash>
-          <WeaponClipSetStreamedHash>weapons@pistol@ap_pistol_str</WeaponClipSetStreamedHash>
-          <WeaponClipSetHashInjured>weapons@pistol@ap_pistol_injured</WeaponClipSetHashInjured>
-          <WeaponClipSetHashStealth>weapons@pistol@ap_pistol@stealth</WeaponClipSetHashStealth>
+          <WeaponClipSetHash>weapons@pistol@pistol</WeaponClipSetHash>
+          <WeaponClipSetStreamedHash>weapons@pistol@pistol_str</WeaponClipSetStreamedHash>
+          <WeaponClipSetHashInjured>weapons@pistol@pistol_injured</WeaponClipSetHashInjured>
+          <WeaponClipSetHashStealth>weapons@pistol@pistol@stealth</WeaponClipSetHashStealth>
           <WeaponClipSetHashHiCover />
           <AlternativeClipSetWhenBlocked />
           <ScopeWeaponClipSet />
@@ -41,28 +41,28 @@
           <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
           <AnimFireRateModifier value="1.000000" />
           <AnimBlindFireRateModifier value="1.000000" />
-          <AnimWantingToShootFireRateModifier value="-1.000000" />
+          <AnimWantingToShootFireRateModifier value="3.000000" />
           <UseFromStrafeUpperBodyAimNetwork value="true" />
           <AimingDownTheBarrel value="true" />
           <WeaponSwapData ref="SWAP_DEFAULT" />
           <AimGrenadeThrowNormalClipsetHash>Wpn_Thrown_Grenade_Aiming_Rifle</AimGrenadeThrowNormalClipsetHash>
           <AimGrenadeThrowAlternateClipsetHash />
         </Item>
-          <Item key="WEAPON_G2CTX">
+        <Item key="WEAPON_G2CTX">
           <CoverMovementClipSetHash>cover@move@ai@base@1h</CoverMovementClipSetHash>
           <CoverMovementExtraClipSetHash />
           <CoverAlternateMovementClipSetHash>cover@move@ai@base@1h</CoverAlternateMovementClipSetHash>
-          <CoverWeaponClipSetHash>Cover_Wpn_APPistol</CoverWeaponClipSetHash>
+          <CoverWeaponClipSetHash>Cover_Wpn_Pistol</CoverWeaponClipSetHash>
           <MotionClipSetHash>move_ped_wpn_jerrycan_generic</MotionClipSetHash>
           <MotionFilterHash>BothArms_filter</MotionFilterHash>
           <MotionCrouchClipSetHash />
           <MotionStrafingClipSetHash />
           <MotionStrafingStealthClipSetHash />
           <MotionStrafingUpperBodyClipSetHash />
-          <WeaponClipSetHash>weapons@pistol@ap_pistol</WeaponClipSetHash>
-          <WeaponClipSetStreamedHash>weapons@pistol@ap_pistol_str</WeaponClipSetStreamedHash>
-          <WeaponClipSetHashInjured>weapons@pistol@ap_pistol_injured</WeaponClipSetHashInjured>
-          <WeaponClipSetHashStealth>weapons@pistol@ap_pistol@stealth</WeaponClipSetHashStealth>
+          <WeaponClipSetHash>weapons@pistol@pistol</WeaponClipSetHash>
+          <WeaponClipSetStreamedHash>weapons@pistol@pistol_str</WeaponClipSetStreamedHash>
+          <WeaponClipSetHashInjured>weapons@pistol@pistol_injured</WeaponClipSetHashInjured>
+          <WeaponClipSetHashStealth>weapons@pistol@pistol@stealth</WeaponClipSetHashStealth>
           <WeaponClipSetHashHiCover />
           <AlternativeClipSetWhenBlocked />
           <ScopeWeaponClipSet />
@@ -85,28 +85,28 @@
           <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
           <AnimFireRateModifier value="1.000000" />
           <AnimBlindFireRateModifier value="1.000000" />
-          <AnimWantingToShootFireRateModifier value="-1.000000" />
+          <AnimWantingToShootFireRateModifier value="3.000000" />
           <UseFromStrafeUpperBodyAimNetwork value="true" />
           <AimingDownTheBarrel value="true" />
           <WeaponSwapData ref="SWAP_DEFAULT" />
           <AimGrenadeThrowNormalClipsetHash>Wpn_Thrown_Grenade_Aiming_Rifle</AimGrenadeThrowNormalClipsetHash>
           <AimGrenadeThrowAlternateClipsetHash />
         </Item>
-         <Item key="WEAPON_PFS9P80">
+        <Item key="WEAPON_PFS9P80">
           <CoverMovementClipSetHash>cover@move@ai@base@1h</CoverMovementClipSetHash>
           <CoverMovementExtraClipSetHash />
           <CoverAlternateMovementClipSetHash>cover@move@ai@base@1h</CoverAlternateMovementClipSetHash>
-          <CoverWeaponClipSetHash>Cover_Wpn_APPistol</CoverWeaponClipSetHash>
+          <CoverWeaponClipSetHash>Cover_Wpn_Pistol</CoverWeaponClipSetHash>
           <MotionClipSetHash>move_ped_wpn_jerrycan_generic</MotionClipSetHash>
           <MotionFilterHash>BothArms_filter</MotionFilterHash>
           <MotionCrouchClipSetHash />
           <MotionStrafingClipSetHash />
           <MotionStrafingStealthClipSetHash />
           <MotionStrafingUpperBodyClipSetHash />
-          <WeaponClipSetHash>weapons@pistol@ap_pistol</WeaponClipSetHash>
-          <WeaponClipSetStreamedHash>weapons@pistol@ap_pistol_str</WeaponClipSetStreamedHash>
-          <WeaponClipSetHashInjured>weapons@pistol@ap_pistol_injured</WeaponClipSetHashInjured>
-          <WeaponClipSetHashStealth>weapons@pistol@ap_pistol@stealth</WeaponClipSetHashStealth>
+          <WeaponClipSetHash>weapons@pistol@pistol</WeaponClipSetHash>
+          <WeaponClipSetStreamedHash>weapons@pistol@pistol_str</WeaponClipSetStreamedHash>
+          <WeaponClipSetHashInjured>weapons@pistol@pistol_injured</WeaponClipSetHashInjured>
+          <WeaponClipSetHashStealth>weapons@pistol@pistol@stealth</WeaponClipSetHashStealth>
           <WeaponClipSetHashHiCover />
           <AlternativeClipSetWhenBlocked />
           <ScopeWeaponClipSet />
@@ -129,7 +129,7 @@
           <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
           <AnimFireRateModifier value="1.000000" />
           <AnimBlindFireRateModifier value="1.000000" />
-          <AnimWantingToShootFireRateModifier value="-1.000000" />
+          <AnimWantingToShootFireRateModifier value="3.000000" />
           <UseFromStrafeUpperBodyAimNetwork value="true" />
           <AimingDownTheBarrel value="true" />
           <WeaponSwapData ref="SWAP_DEFAULT" />

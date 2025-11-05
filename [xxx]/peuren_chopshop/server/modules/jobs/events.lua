@@ -1,3 +1,18 @@
+local function GetOnDutyPoliceCount()
+    local count = 0
+    local players = GetPlayers()
+    for _, playerId in ipairs(players) do
+        local player = Player(tonumber(playerId))
+        if player then
+            local playerState = player.state
+            if playerState and playerState.factionCategory == 'police' and playerState.factionDuty then
+                count = count + 1
+            end
+        end
+    end
+    return count
+end
+
 lib.Framework.RegisterCallback('peuren_chopshop:GetNewJob', function(source, cb, dealer)
     if not dealer then return end
 
@@ -13,7 +28,8 @@ lib.Framework.RegisterCallback('peuren_chopshop:GetNewJob', function(source, cb,
     if not hasItems then return cb('no_required_job_items') end
     if Jobs.Get(source, dealer) then return cb('you_have_house') end
 
-    local policeOn = lib.Framework.GetJobPlayerCount(Config.Jobs.policeJobs)
+    local policeOn = GetOnDutyPoliceCount()
+    TriggerClientEvent('peuren_chopshop:client:DebugPoliceCount', source, policeOn)
     if policeOn < Config.Jobs.policeRequired then return cb('not_enough_police_to_start') end
 
     local result = Jobs.Set(source, dealer)
