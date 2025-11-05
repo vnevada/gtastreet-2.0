@@ -6608,13 +6608,6 @@ return {
     Options = { Flags = { Loop = false } },
 },
 {
-    Label = 'Gun Pose 2 (from94)',
-    Command = 'gunpose2_from94',
-    Animation = 'gunpose2_clip',
-    Dictionary = 'gunpose@2@from94',
-    Options = { Flags = { Loop = true } },
-},
-{
     Label = 'Gun Pose 4 (from94)',
     Command = 'gunpose4_from94',
     Animation = 'gunpose4_clip',
@@ -7566,6 +7559,415 @@ return {
 { Label='Toosie Slide',     Command='ztoosieslide',    Animation='toosieslide',   Dictionary='divined@drillb2@new', Options={ Flags={ Loop=true } } },
 { Label='Crip Walk',  Command='zsturdy996', Animation='cripwalk3', Dictionary='divined@drpack@new', Options={ Flags={ Loop=true } } },
 { Label='Blood Walk', Command='zsturdy997', Animation='bloodwalk', Dictionary='divined@drpack@new', Options={ Flags={ Loop=true } } },
-{ Label='Woo Walk',   Command='zsturdy998', Animation='woowalkinx',Dictionary='divined@drpack@new', Options={ Flags={ Loop=true } } }
+{ Label='Woo Walk',   Command='zsturdy998', Animation='woowalkinx',Dictionary='divined@drpack@new', Options={ Flags={ Loop=true } } },
+{
+    Label = 'Squid Game Round and Round',
+    Command = 'psquidgameround',
+    Animation = 'psquidgameroundclip',
+    Dictionary = 'psquidgameround@animations',
+    Options = {
+        Flags = { Loop = true, Move = false, },
+    },
+},
+{
+    Label = 'Veh Sit-Up Left',
+    Command = 'pavehcar1l',
+    Animation = 'pavehcar1lclip',
+    Dictionary = 'pavehcar1l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit-Up Right',
+    Command = 'pavehcar1r',
+    Animation = 'pavehcar1rclip',
+    Dictionary = 'pavehcar1r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Hold On Tight Right',
+    Command = 'pavehcar2r',
+    Animation = 'pavehcar2rclip',
+    Dictionary = 'pavehcar2r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Hold On Tight Left',
+    Command = 'pavehcar2l',
+    Animation = 'pavehcar2lclip',
+    Dictionary = 'pavehcar2l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Relaxs Right',
+    Command = 'pavehcar3r',
+    Animation = 'pavehcar3rclip',
+    Dictionary = 'pavehcar3r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+
+{
+    Label = 'Veh Sit Relaxs Left',
+    Command = 'pavehcar3l',
+    Animation = 'pavehcar3lclip',
+    Dictionary = 'pavehcar3l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+
+{
+    Label = 'Veh Sit and Wave Right',
+    Command = 'pavehcar4r',
+    Animation = 'pavehcar4rclip',
+    Dictionary = 'pavehcar4r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+
+{
+    Label = 'Veh Take Video Right',
+    Command = 'pavehcar9r',
+    Animation = 'pavehcar9rclip',
+    Dictionary = 'pavehcar9r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+        Props = {
+            {
+                Bone = 28422,
+                Name = 'prop_phone_ing',
+                Placement = { vec3(0.05, 0.0100, 0.060), vec3(-174.961, 149.618, 8.649) },
+            },
+        },
+    },
+},
+{
+    Label = 'Veh Take Video Left',
+    Command = 'pavehcar9l',
+    Animation = 'pavehcar9lclip',
+    Dictionary = 'pavehcar9l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+        Props = {
+            {
+                Bone = 58866,
+                Name = 'prop_phone_ing',
+                Placement = { vec3(0.07, -0.0500, 0.010), vec3(-105.33, -168.30, 48.97) },
+            },
+        },
+    },
+},
+{
+    Label = 'Veh Motorcycle Two Gun',
+    Command = 'pcvehcar8',
+    Animation = 'pcvehcar8clip',
+    Dictionary = 'pcvehcar8@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+        Props = {
+            {
+                Bone = 26611,
+                Name = 'w_pi_pistol',
+                Placement = { vec3(0.07, -0.01, 0.01), vec3(-29.999, 0.0, 10.000) },
+            },
+            {
+                Bone = 58867,
+                Name = 'w_pi_pistol',
+                Placement = { vec3(0.07, 0.01, 0.01), vec3(29.999, 0.0, -10.000) },
+            },
+        },
+    },
+},
+{
+    Label = 'Veh Sit Cool Left',
+    Command = 'pavehcar4l',
+    Animation = 'pavehcar4lclip',
+    Dictionary = 'pavehcar4l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Rock And Roll Right',
+    Command = 'pavehcar5r',
+    Animation = 'pavehcar5rclip',
+    Dictionary = 'pavehcar5r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Rock And Roll Left',
+    Command = 'pavehcar5l',
+    Animation = 'pavehcar5lclip',
+    Dictionary = 'pavehcar5l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Relaxs Roof Right',
+    Command = 'pavehcar6r',
+    Animation = 'pavehcar6rclip',
+    Dictionary = 'pavehcar6r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Relaxs Roof Left',
+    Command = 'pavehcar6l',
+    Animation = 'pavehcar6lclip',
+    Dictionary = 'pavehcar6l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Happy Right',
+    Command = 'pavehcar7r',
+    Animation = 'pavehcar7rclip',
+    Dictionary = 'pavehcar7r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Happy Left',
+    Command = 'pavehcar7l',
+    Animation = 'pavehcar7lclip',
+    Dictionary = 'pavehcar7l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sleep Right',
+    Command = 'pavehcar8r',
+    Animation = 'pavehcar8rclip',
+    Dictionary = 'pavehcar8r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sleep Left',
+    Command = 'pavehcar8l',
+    Animation = 'pavehcar8lclip',
+    Dictionary = 'pavehcar8l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Enjoy Lucia',
+    Command = 'pavehcar10',
+    Animation = 'pavehcar10clip',
+    Dictionary = 'pavehcar10@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Here I Am',
+    Command = 'pbvehcar1',
+    Animation = 'pbvehcar1clip',
+    Dictionary = 'pbvehcar1@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Enjoy The Wind',
+    Command = 'pbvehcar2',
+    Animation = 'pbvehcar2clip',
+    Dictionary = 'pbvehcar2@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Enjoy The Ride Right',
+    Command = 'pbvehcar3r',
+    Animation = 'pbvehcar3rclip',
+    Dictionary = 'pbvehcar3r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Enjoy The Ride Left',
+    Command = 'pbvehcar3l',
+    Animation = 'pbvehcar3lclip',
+    Dictionary = 'pbvehcar3l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Enjoy The Ride 2 Right',
+    Command = 'pbvehcar4r',
+    Animation = 'pbvehcar4rclip',
+    Dictionary = 'pbvehcar4r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Enjoy The Ride 2 Left',
+    Command = 'pbvehcar4l',
+    Animation = 'pbvehcar4lclip',
+    Dictionary = 'pbvehcar4l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Looking The View Right',
+    Command = 'pbvehcar5r',
+    Animation = 'pbvehcar5rclip',
+    Dictionary = 'pbvehcar5r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Looking The View Left',
+    Command = 'pbvehcar5l',
+    Animation = 'pbvehcar5lclip',
+    Dictionary = 'pbvehcar5l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Twerk Right',
+    Command = 'pbvehcar6r',
+    Animation = 'pbvehcar6rclip',
+    Dictionary = 'pbvehcar6r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Twerk Left',
+    Command = 'pbvehcar6l',
+    Animation = 'pbvehcar6lclip',
+    Dictionary = 'pbvehcar6l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Standing At Driver',
+    Command = 'pbvehcar7l',
+    Animation = 'pbvehcar7lclip',
+    Dictionary = 'pbvehcar7l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sleep On The Roof',
+    Command = 'pbvehcar8',
+    Animation = 'pbvehcar8clip',
+    Dictionary = 'pbvehcar8@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Relaxs On The Roof',
+    Command = 'pbvehcar9',
+    Animation = 'pbvehcar9clip',
+    Dictionary = 'pbvehcar9@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Relaxs On The Roof',
+    Command = 'pbvehcar10',
+    Animation = 'pbvehcar10clip',
+    Dictionary = 'pbvehcar10@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Enjoy On The Roof',
+    Command = 'pcvehcar1',
+    Animation = 'pcvehcar1clip',
+    Dictionary = 'pcvehcar1@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Trunk Right',
+    Command = 'pcvehcar2r',
+    Animation = 'pcvehcar2rclip',
+    Dictionary = 'pcvehcar2r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Trunk Left',
+    Command = 'pcvehcar2l',
+    Animation = 'pcvehcar2lclip',
+    Dictionary = 'pcvehcar2l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Trunk Lower Right',
+    Command = 'pcvehcar3r',
+    Animation = 'pcvehcar3rclip',
+    Dictionary = 'pcvehcar3r@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Sit Trunk Lower Left',
+    Command = 'pcvehcar3l',
+    Animation = 'pcvehcar3lclip',
+    Dictionary = 'pcvehcar3l@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+},
+{
+    Label = 'Veh Motorcycle Hold On Tight',
+    Command = 'pcvehcar7',
+    Animation = 'pcvehcar7clip',
+    Dictionary = 'pcvehcar7@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, }
+    },
+},
+{
+    Label = 'Veh Motorcycle Sit Back',
+    Command = 'pcvehcar9',
+    Animation = 'pcvehcar9clip',
+    Dictionary = 'pcvehcar9@animations',
+    Options = {
+        Flags = { Loop = true, Move = true, },
+    },
+}
+
+
     }
 }

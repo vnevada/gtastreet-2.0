@@ -11,10 +11,11 @@ Emotes = {
     lib.load('shared.data.emotes.prop_emotes'),
     lib.load('shared.data.emotes.consumable_emotes'),
     lib.load('shared.data.emotes.dance_emotes'),
-    lib.load('shared.data.emotes.synchronized_emotes'),
+    lib.load('shared.data.emotes.synchronized_emotes'), 
     lib.load('shared.data.emotes.synchronized_dance_emotes'),
     lib.load('shared.data.emotes.animal_emotes')
 }
+
 ExitEmotes = lib.load('shared.data.emotes.exit_emotes')
 
 EmoteBinds = KVP.getTable('keybinds')
@@ -135,7 +136,7 @@ function PlayEmote(data, variation)
         end)
     end
 
-    local duration, movementFlag = nil, cache.vehicle and 51 or 0
+    local duration, movementFlag = nil, cache.vehicle and 1 or 0
 
     if not Config.enableEmotesInVehicles and cache.vehicle then
         Utils.notify('error', locale('not_in_vehicle'))
