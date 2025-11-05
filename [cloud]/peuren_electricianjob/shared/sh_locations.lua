@@ -9,7 +9,7 @@ Config.RepairProgress = 5000--Progress bar time when trying to repair the proble
 
 Config.Job = {
     rewards = {--Payout after doing the jobs
-        account = 'money',
+        account = 'cash',
         groupMultiplier = true, --Multiply this reward by the group count
         amount = { min = 5 , max = 25 } --Per fixed electrical problem
     },

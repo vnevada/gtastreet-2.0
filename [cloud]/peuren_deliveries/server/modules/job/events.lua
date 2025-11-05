@@ -122,7 +122,7 @@ lib.Framework.RegisterCallback('peuren_deliveries:server:EndJob', function(sourc
     local job = lib.Groups.Get(source, id)
     if not job then return cb(false) end
 
-    if Queue.Active[id] and not Queue.Active[id].vehicleSpawned then
+    if not job.args.veh or job.args.veh == 0 then
         TriggerClientEvent("peuren_lib:notify", source, lib.Locale('job_loading_wait'), nil, "error")
         return cb(false)
     end

@@ -1,0 +1,22 @@
+{
+    "medium": {
+        "amount": 70,
+        "label": "Medium package stock",
+        "limit": 70
+    },
+    "small": {
+        "amount": 80,
+        "label": "Small package stock",
+        "limit": 80
+    },
+    "mail": {
+        "amount": 91,
+        "label": "Mail stock",
+        "limit": 100
+    },
+    "large": {
+        "amount": 60,
+        "label": "Large package stock",
+        "limit": 60
+    }
+}

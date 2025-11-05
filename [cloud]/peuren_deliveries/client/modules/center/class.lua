@@ -52,8 +52,11 @@ JobCenter = {
 
                         Cache.Remove(id, 'return-vehicle')
                         Tasks.AddProgress(id, 'finished', 1)
+
+                        local result = lib.Framework.Callbacks.Trigger("peuren_deliveries:server:EndJob", { id = id, finished = true })
+                        if not result then return end
+                        
                         lib.Notify(lib.Locale('vehicle_returned'), nil, "success")
-                        lib.Framework.Callbacks.Trigger("peuren_deliveries:server:EndJob", { id = id, finished = true })
                     end,
                 },
                 {
