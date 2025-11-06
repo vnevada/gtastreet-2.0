@@ -2,7 +2,8 @@ fx_version  'cerulean'
 game        'gta5'
 lua54       'yes'
 
-author      'v.cartier'
+author      'v.cartier - lavie'
+description "Crosshair system"
 version     '1.0.0'
 
 client_scripts {
@@ -27,3 +28,5 @@ files {
 	'web/*',
     'web/**/*'
 }
+
+

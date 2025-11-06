@@ -40,7 +40,7 @@ end
 ---@return string
 Until.Function.Debug = function(string, toServer)
     if toServer then
-        TriggerServerEvent('vInvestment:server:SendServerDebug', string)
+        TriggerServerEvent('vCrosshair:server:SendServerDebug', string)
     end
     print(string)
 end
