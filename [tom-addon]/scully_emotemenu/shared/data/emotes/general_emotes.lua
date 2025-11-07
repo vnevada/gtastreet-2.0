@@ -7966,8 +7966,187 @@ return {
     Options = {
         Flags = { Loop = true, Move = true, },
     },
-}
-
+},
+    {
+        Label = 'Angels 1 Snow',
+        Command = 'snow1',
+        Animation = 'psnow1clip',
+        Dictionary = 'psnow1@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Angels 2 Snow',
+        Command = 'snow2',
+        Animation = 'psnow2clip',
+        Dictionary = 'psnow2@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Angels 3 Snow',
+        Command = 'snow3',
+        Animation = 'psnow3clip',
+        Dictionary = 'psnow3@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Crawl 1 Snow',
+        Command = 'snow4',
+        Animation = 'psnow4clip',
+        Dictionary = 'psnow4@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Crawl 2 Snow',
+        Command = 'snow5',
+        Animation = 'psnow5clip',
+        Dictionary = 'psnow5@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Feel Snow',
+        Command = 'snow6',
+        Animation = 'psnow6clip',
+        Dictionary = 'psnow6@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Buried 1 Snow',
+        Command = 'snow7',
+        Animation = 'psnow7clip',
+        Dictionary = 'psnow7@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Buried 2 Snow',
+        Command = 'snow8',
+        Animation = 'psnow8clip',
+        Dictionary = 'psnow8@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Buried 3 Snow',
+        Command = 'snow9',
+        Animation = 'psnow9clip',
+        Dictionary = 'psnow9@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Buried 4 Snow',
+        Command = 'snow10',
+        Animation = 'psnow10clip',
+        Dictionary = 'psnow10@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Sliding 1 Snow',
+        Command = 'snow11',
+        Animation = 'psnow11clip',
+        Dictionary = 'psnow11@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Sliding 2 Snow',
+        Command = 'snow12',
+        Animation = 'psnow12clip',
+        Dictionary = 'psnow12@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Sliding 3 Snow',
+        Command = 'snow13',
+        Animation = 'psnow13clip',
+        Dictionary = 'psnow13@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Sliding 4 Snow',
+        Command = 'snow14',
+        Animation = 'psnow14clip',
+        Dictionary = 'psnow14@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Sliding 5 Snow',
+        Command = 'snow15',
+        Animation = 'psnow15clip',
+        Dictionary = 'psnow15@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
 
     }
 }

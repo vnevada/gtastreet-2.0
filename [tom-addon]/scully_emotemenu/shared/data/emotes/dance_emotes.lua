@@ -18501,8 +18501,1668 @@ return {
             Options = {
                 Flags = {
                     Loop = true,
+                    Move = false,
                 },
             },
         },
+
+    {
+        Label = 'Fly To Tokyo',
+        Command = 'pfflytotokyo',
+        Animation = 'pfflytotokyoclip',
+        Dictionary = 'pfflytotokyo@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Attraction',
+        Command = 'pfattraction',
+        Animation = 'pfattractionclip',
+        Dictionary = 'pfattraction@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Lucid Dreams',
+        Command = 'pfluciddreams',
+        Animation = 'pfluciddreamsclip',
+        Dictionary = 'pfluciddreams@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Skele Dance',
+        Command = 'pfskeledance',
+        Animation = 'pfskeledanceclip',
+        Dictionary = 'pfskeledance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'The Viper',
+        Command = 'pftheviper',
+        Animation = 'pftheviperclip',
+        Dictionary = 'pftheviper@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Get Hot',
+        Command = 'pfgethot',
+        Animation = 'pfgethotclip',
+        Dictionary = 'pfgethot@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Empty Out Your',
+        Command = 'pfemptyoutyourpockets',
+        Animation = 'pfemptyoutyourpocketsclip',
+        Dictionary = 'pfemptyoutyourpockets@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Rap Monster',
+        Command = 'pfrapmonster',
+        Animation = 'pfrapmonsterclip',
+        Dictionary = 'pfrapmonster@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Mask Off',
+        Command = 'pfmaskoff',
+        Animation = 'pfmaskoffclip',
+        Dictionary = 'pfmaskoff@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = "Nuthin' But A G Thang",
+        Command = 'pfnuthinbutagthang',
+        Animation = 'pfnuthinbutagthangclip',
+        Dictionary = 'pfnuthinbutagthang@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Coffin',
+        Command = 'pfcoffin',
+        Animation = 'pfcoffinclip',
+        Dictionary = 'pfcoffin@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Coffin Move',
+        Command = 'pfcoffinmove',
+        Animation = 'pfcoffinmoveclip',
+        Dictionary = 'pfcoffinmove@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'California Love',
+        Command = 'pfcalifornialove',
+        Animation = 'pfcalifornialoveclip',
+        Dictionary = 'pfcalifornialove@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Bye Bye Bye',
+        Command = 'pfbyebyebye',
+        Animation = 'pfbyebyebyeclip',
+        Dictionary = 'pfbyebyebye@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Soar Above',
+        Command = 'pfsoarabove',
+        Animation = 'pfsoaraboveclip',
+        Dictionary = 'pfsoarabove@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'All I Want For Christmas',
+        Command = 'pfalliwantforchristmas',
+        Animation = 'pfalliwantforchristmasclip',
+        Dictionary = 'pfalliwantforchristmas@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Riches',
+        Command = 'pfriches',
+        Animation = 'pfrichesclip',
+        Dictionary = 'pfriches@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Desirable',
+        Command = 'pfdesirable',
+        Animation = 'pfdesirableclip',
+        Dictionary = 'pfdesirable@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Take It Slow NEW',
+        Command = 'pftakeitslow',
+        Animation = 'pftakeitslowclip',
+        Dictionary = 'pftakeitslow@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'The Dog NEW',
+        Command = 'pfthedog',
+        Animation = 'pfthedogclip',
+        Dictionary = 'pfthedog@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = "Snoop's Walk NEW",
+        Command = 'pfsnoopswalk',
+        Animation = 'pfsnoopswalkclip',
+        Dictionary = 'pfsnoopswalk@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Rhythm of Chaos NEW',
+        Command = 'pfrhythmofchaos',
+        Animation = 'pfrhythmofchaosclip',
+        Dictionary = 'pfrhythmofchaos@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Moongazer NEW',
+        Command = 'pfmoongazer',
+        Animation = 'pfmoongazerclip',
+        Dictionary = 'pfmoongazer@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Caffeinated NEW',
+        Command = 'pfcaffeinated',
+        Animation = 'pfcaffeinatedclip',
+        Dictionary = 'pfcaffeinated@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Caffeinated Old NEW',
+        Command = 'pfcaffeinatedold',
+        Animation = 'pfcaffeinatedoldclip',
+        Dictionary = 'pfcaffeinatedold@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Committed NEW',
+        Command = 'pfcommitted',
+        Animation = 'pfcommittedclip',
+        Dictionary = 'pfcommitted@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Dimensional NEW',
+        Command = 'pfdimensional',
+        Animation = 'pfdimensionalclip',
+        Dictionary = 'pfdimensional@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Miku Live',
+        Command = 'pfmikulive',
+        Animation = 'pfmikuliveclip',
+        Dictionary = 'pfmikulive@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Feel It',
+        Command = 'pffeelit',
+        Animation = 'pffeelitclip',
+        Dictionary = 'pffeelit@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Starting Prance',
+        Command = 'pfstartingprance',
+        Animation = 'pfstartingpranceclip',
+        Dictionary = 'pfstartingprance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Skyward',
+        Command = 'pfskyward',
+        Animation = 'pfskywardclip',
+        Dictionary = 'pfskyward@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Smooth Operator',
+        Command = 'pfsmoothoperator',
+        Animation = 'pfsmoothoperatorclip',
+        Dictionary = 'pfsmoothoperator@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Bratty',
+        Command = 'pfbratty',
+        Animation = 'pfbrattyclip',
+        Dictionary = 'pfbratty@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'In Ha Mood',
+        Command = 'pfinhamood',
+        Animation = 'pfinhamoodclip',
+        Dictionary = 'pfinhamood@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Spicy Start',
+        Command = 'pfspicystart',
+        Animation = 'pfspicystartclip',
+        Dictionary = 'pfspicystart@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Deep Explorer',
+        Command = 'pfdeepexplorer',
+        Animation = 'pfdeepexplorerclip',
+        Dictionary = 'pfdeepexplorer@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'What You Want',
+        Command = 'pfwhatyouwant',
+        Animation = 'pfwhatyouwantclip',
+        Dictionary = 'pfwhatyouwant@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Line Dancin',
+        Command = 'pflinedancin',
+        Animation = 'pflinedancinclip',
+        Dictionary = 'pflinedancin@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Independence',
+        Command = 'pfindependence',
+        Animation = 'pfindependenceclip',
+        Dictionary = 'pfindependence@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Cairo',
+        Command = 'pfcairo',
+        Animation = 'pfcairoclip',
+        Dictionary = 'pfcairo@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Oki Doki',
+        Command = 'pfokidoki',
+        Animation = 'pfokidokiclip',
+        Dictionary = 'pfokidoki@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Outlaw',
+        Command = 'pfoutlaw',
+        Animation = 'pfoutlawclip',
+        Dictionary = 'pfoutlaw@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'No Tears',
+        Command = 'pfnotears',
+        Animation = 'pfnotearsclip',
+        Dictionary = 'pfnotears@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Victory Dance',
+        Command = 'victorydance',
+        Animation = 'victorydance_clip',
+        Dictionary = 'victorydance@animation',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Fortnite Mine',
+        Command = 'pfmine',
+        Animation = 'pfmineclip',
+        Dictionary = 'pfmine@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Fortnite Looking Good',
+        Command = 'pflookinggood',
+        Animation = 'pflookinggoodclip',
+        Dictionary = 'pflookinggood@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Fortnite Heel Click Breakdown',
+        Command = 'pfheelclickbreakdown',
+        Animation = 'pfheelclickbreakdownclip',
+        Dictionary = 'pfheelclickbreakdown@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Fortnite Entranced',
+        Command = 'pfentranced',
+        Animation = 'pfentrancedclip',
+        Dictionary = 'pfentranced@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Fortnite Feel It Fly',
+        Command = 'pffeelitfly',
+        Animation = 'pffeelitflyclip',
+        Dictionary = 'pffeelitfly@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Starlit',
+        Command = 'pfstarlit',
+        Animation = 'pazeeefortnitestarlitclip',
+        Dictionary = 'pazeeefortnitestarlit@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Boney Bounce',
+        Command = 'pfboneybounce',
+        Animation = 'pazeeefortniteboneybounceclip',
+        Dictionary = 'pazeeefortniteboneybounce@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Evil Plan',
+        Command = 'pfevilplan',
+        Animation = 'pazeeefortniteevilplanclip',
+        Dictionary = 'pazeeefortniteevilplan@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = "Dancin' Domino",
+        Command = 'pfdancindomino',
+        Animation = 'pazeeefortnitedancindominoclip',
+        Dictionary = 'pazeeefortnitedancindomino@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Point And Strut',
+        Command = 'pfpointandstrut',
+        Animation = 'pazeeefortnitepointandstrutclip',
+        Dictionary = 'pazeeefortnitepointandstrut@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'The Dance Laroi',
+        Command = 'pfthedancelaroi',
+        Animation = 'pazeeefortnitethedancelaroiclip',
+        Dictionary = 'pazeeefortnitethedancelaroi@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Copines',
+        Command = 'pfcopines',
+        Animation = 'pazeeefortnitecopinesclip',
+        Dictionary = 'pazeeefortnitecopines@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Miku Miku Beam',
+        Command = 'pfmikubeam',
+        Animation = 'pazeeefortnitemikubeamclip',
+        Dictionary = 'pazeeefortnitemikubeam@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = "It's True",
+        Command = 'pfitstrue',
+        Animation = 'pazeeefortniteitstrueclip',
+        Dictionary = 'pazeeefortniteitstrue@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = "I'm Out",
+        Command = 'pfimout',
+        Animation = 'pazeeefortniteimoutclip',
+        Dictionary = 'pazeeefortniteimout@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Scenario',
+        Command = 'pfscenario',
+        Animation = 'pazeeefortnitescenarioclip',
+        Dictionary = 'pazeeefortnitescenario@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Jabba Switchway',
+        Command = 'pfjabbaswitchway',
+        Animation = 'pazeeefortnitejabbaswitchwayclip',
+        Dictionary = 'pazeeefortnitejabbaswitchway@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Go Mufasa',
+        Command = 'pfgomufasa',
+        Animation = 'pazeeefortnitegomufasaclip',
+        Dictionary = 'pazeeefortnitegomufasa@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Go Mufasa Move',
+        Command = 'pfgomufasamove',
+        Animation = 'pazeeefortnitegomufasamoveclip',
+        Dictionary = 'pazeeefortnitegomufasamove@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Everybody Loves Me',
+        Command = 'pfeverybodylovesme',
+        Animation = 'pazeeefortniteeverybodylovesmeclip',
+        Dictionary = 'pazeeefortniteeverybodylovesme@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Get Griddy',
+        Command = 'pfgetgriddy',
+        Animation = 'pazeeefortnitegetgriddyclip',
+        Dictionary = 'pazeeefortnitegetgriddy@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Get Griddy Move',
+        Command = 'pfgetgriddymove',
+        Animation = 'pazeeefortnitegetgriddymoveclip',
+        Dictionary = 'pazeeefortnitegetgriddymove@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Lo-Fi Headbang',
+        Command = 'pflofiheadbang',
+        Animation = 'pazeeefortnitelofiheadbangclip',
+        Dictionary = 'pazeeefortnitelofiheadbang@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Rebellious',
+        Command = 'pfrebellious',
+        Animation = 'pazeeefortniterebelliousclip',
+        Dictionary = 'pazeeefortniterebellious@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Back On 74',
+        Command = 'pfbackon74',
+        Animation = 'pazeeefortnitebackon74clip',
+        Dictionary = 'pazeeefortnitebackon74@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Back On 74 Move',
+        Command = 'pfbackon74move',
+        Animation = 'pazeeefortnitebackon74moveclip',
+        Dictionary = 'pazeeefortnitebackon74move@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+ {
+        Label = 'Outwest',
+        Command = 'pfoutwest',
+        Animation = 'pazeee@fournite@outwest@clip',
+        Dictionary = 'pazeee@fournite@outwest@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Rollie',
+        Command = 'pfrollie',
+        Animation = 'pazeee@fournite@rollie@clip',
+        Dictionary = 'pazeee@fournite@rollie@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Thesquabble',
+        Command = 'pfthesquabble',
+        Animation = 'pazeee@fournite@thesquabble@clip',
+        Dictionary = 'pazeee@fournite@thesquabble@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Billybounce',
+        Command = 'pfbillybounce',
+        Animation = 'pazeee@fournite@billybounce@clip',
+        Dictionary = 'pazeee@fournite@billybounce@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Maximumbounce',
+        Command = 'pfmaximumbounce',
+        Animation = 'pazeee@fournite@maximumbounce@clip',
+        Dictionary = 'pazeee@fournite@maximumbounce@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Stuck',
+        Command = 'pfstuck',
+        Animation = 'pazeee@fournite@stuck@clip',
+        Dictionary = 'pazeee@fournite@stuck@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Socks',
+        Command = 'pfsocks',
+        Animation = 'pazeee@fournite@socks@clip',
+        Dictionary = 'pazeee@fournite@socks@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Pullup',
+        Command = 'pfpullup',
+        Animation = 'pazeee@fournite@pullup@clip',
+        Dictionary = 'pazeee@fournite@pullup@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Chickenwingit',
+        Command = 'pfchickenwingit',
+        Animation = 'pazeee@fournite@chickenwingit@clip',
+        Dictionary = 'pazeee@fournite@chickenwingit@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Savage',
+        Command = 'pfsavage',
+        Animation = 'pazeee@fournite@savage@clip',
+        Dictionary = 'pazeee@fournite@savage@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Imdiamond',
+        Command = 'pfimdiamond',
+        Animation = 'pazeee@fournite@imdiamond@clip',
+        Dictionary = 'pazeee@fournite@imdiamond@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Itsdynamite',
+        Command = 'pfitsdynamite',
+        Animation = 'pazeee@fournite@itsdynamite@clip',
+        Dictionary = 'pazeee@fournite@itsdynamite@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Toosieslide',
+        Command = 'pftoosieslide',
+        Animation = 'pazeee@fournite@toosieslide@clip',
+        Dictionary = 'pazeee@fournite@toosieslide@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Therenegade',
+        Command = 'pftherenegade',
+        Animation = 'pazeee@fournite@therenegade@clip',
+        Dictionary = 'pazeee@fournite@therenegade@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Dontstartnow',
+        Command = 'pfdontstartnow',
+        Animation = 'pazeee@fournite@dontstartnow@clip',
+        Dictionary = 'pazeee@fournite@dontstartnow@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Ambitious',
+        Command = 'pfambitious',
+        Animation = 'pazeee@fournite@ambitious@clip',
+        Dictionary = 'pazeee@fournite@ambitious@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Lunarparty',
+        Command = 'pflunarparty',
+        Animation = 'pazeee@fournite@lunarparty@clip',
+        Dictionary = 'pazeee@fournite@lunarparty@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Hitit',
+        Command = 'pfhitit',
+        Animation = 'pazeee@fournite@hitit@clip',
+        Dictionary = 'pazeee@fournite@hitit@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Nocure',
+        Command = 'pfnocure',
+        Animation = 'pazeee@fournite@nocure@clip',
+        Dictionary = 'pazeee@fournite@nocure@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Clickclickflash',
+        Command = 'pfclickclickflash',
+        Animation = 'pazeee@fournite@clickclickflash@clip',
+        Dictionary = 'pazeee@fournite@clickclickflash@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Wannaseeme',
+        Command = 'pfwannaseeme',
+        Animation = 'pazeee@fournite@wannaseeme@clip',
+        Dictionary = 'pazeee@fournite@wannaseeme@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Bigdawgs',
+        Command = 'pfbigdawgs',
+        Animation = 'pazeee@fournite@bigdawgs@clip',
+        Dictionary = 'pazeee@fournite@bigdawgs@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    
+{
+        Label = 'No Money',
+        Command = 'pfnomoney',
+        Animation = 'pazeee@4nite@nomoney@clip',
+        Dictionary = 'pazeee@4nite@nomoney@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'The Largest',
+        Command = 'pfthelargest',
+        Animation = 'pazeee@4nite@thelargest@clip',
+        Dictionary = 'pazeee@4nite@thelargest@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'JT Coming',
+        Command = 'pfjtcoming',
+        Animation = 'pazeee@4nite@jtcoming@clip',
+        Dictionary = 'pazeee@4nite@jtcoming@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Smeeze',
+        Command = 'pfsmeeze',
+        Animation = 'pazeee@4nite@smeeze@clip',
+        Dictionary = 'pazeee@4nite@smeeze@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Touch',
+        Command = 'pftouch',
+        Animation = 'pazeee@4nite@touch@clip',
+        Dictionary = 'pazeee@4nite@touch@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Whiplash',
+        Command = 'pfwhiplash',
+        Animation = 'pazeee@4nite@whiplash@clip',
+        Dictionary = 'pazeee@4nite@whiplash@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Like Jennie',
+        Command = 'pflikejennie',
+        Animation = 'pazeee@4nite@likejennie@clip',
+        Dictionary = 'pazeee@4nite@likejennie@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Tik Tok',
+        Command = 'pftiktok',
+        Animation = 'pazeee@4nite@tiktok@clip',
+        Dictionary = 'pazeee@4nite@tiktok@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'All About That Bass',
+        Command = 'pfallaboutthatbass',
+        Animation = 'pazeee@4nite@allaboutthatbass@clip',
+        Dictionary = 'pazeee@4nite@allaboutthatbass@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Dare',
+        Command = 'pfdare',
+        Animation = 'pazeee@4nite@dare@clip',
+        Dictionary = 'pazeee@4nite@dare@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Song 2',
+        Command = 'pfsong2',
+        Animation = 'pazeee@4nite@song2@clip',
+        Dictionary = 'pazeee@4nite@song2@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Look At Me',
+        Command = 'pflookatme',
+        Animation = 'pazeee@4nite@lookatme@clip',
+        Dictionary = 'pazeee@4nite@lookatme@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'The Spark',
+        Command = 'pfthespark',
+        Animation = 'pazeee@4nite@thespark@clip',
+        Dictionary = 'pazeee@4nite@thespark@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Bed Cherm',
+        Command = 'pfbedcherm',
+        Animation = 'pazeee@4nite@bedcherm@clip',
+        Dictionary = 'pazeee@4nite@bedcherm@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Image',
+        Command = 'pfimage',
+        Animation = 'pazeee@4nite@image@clip',
+        Dictionary = 'pazeee@4nite@image@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Dreamy Keys',
+        Command = 'pfdreamykeys',
+        Animation = 'pazeee@4nite@dreamykeys@clip',
+        Dictionary = 'pazeee@4nite@dreamykeys@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Mingle Game Dance',
+        Command = 'pfminglegamedance',
+        Animation = 'pazeee@4nite@minglegamedance@clip',
+        Dictionary = 'pazeee@4nite@minglegamedance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Oblivion',
+        Command = 'pfoblivion',
+        Animation = 'pazeee@4nite@oblivion@clip',
+        Dictionary = 'pazeee@4nite@oblivion@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Take On Me',
+        Command = 'pftakeonme',
+        Animation = 'pazeee@4nite@takeonme@clip',
+        Dictionary = 'pazeee@4nite@takeonme@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Wake Me Up',
+        Command = 'pfwakemeup',
+        Animation = 'pazeee@4nite@wakemeup@clip',
+        Dictionary = 'pazeee@4nite@wakemeup@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Side Step',
+        Command = 'pfsidestep',
+        Animation = 'pazeee@4nite@sidestep@clip',
+        Dictionary = 'pazeee@4nite@sidestep@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Child Like Things',
+        Command = 'pfchildlikethings',
+        Animation = 'pazeee@4nite@childlikethings@clip',
+        Dictionary = 'pazeee@4nite@childlikethings@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Swing My Way',
+        Command = 'pfswingmyway',
+        Animation = 'pazeee@4nite@swingmyway@clip',
+        Dictionary = 'pazeee@4nite@swingmyway@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Two',
+        Command = 'pftwo',
+        Animation = 'pazeee@4nite@two@clip',
+        Dictionary = 'pazeee@4nite@two@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'The Tylil Dance',
+        Command = 'pfthetylildance',
+        Animation = 'pazeee@4nite@thetylildance@clip',
+        Dictionary = 'pazeee@4nite@thetylildance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+{
+        Label = 'Kend Dance',
+        Command = 'kendrick1',
+        Animation = 'pazeeekendrick1clip',
+        Dictionary = 'pazeeekendrick1@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Kend Dance Move',
+        Command = 'kendrick2',
+        Animation = 'pazeeekendrick2clip',
+        Dictionary = 'pazeeekendrick2@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Menina Do Job Dance',
+        Command = 'pmeninadojob',
+        Animation = 'pmeninadojobclip',
+        Dictionary = 'pmeninadojob@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Let Me See Dance',
+        Command = 'letmeseedance',
+        Animation = 'letmeseedanceclip',
+        Dictionary = 'letmeseedance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Squid Game Round and Round',
+        Command = 'psquidgameround',
+        Animation = 'psquidgameroundclip',
+        Dictionary = 'psquidgameround@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Rat Dance',
+        Command = 'ratdance',
+        Animation = 'pratdanceclip',
+        Dictionary = 'pratdance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Wait Dance',
+        Command = 'wait_dance',
+        Animation = 'waitdanceclip',
+        Dictionary = 'waitdance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Kawaikute Gomen Dance',
+        Command = 'pkawaikutegomen',
+        Animation = 'pkawaikutegomenclip',
+        Dictionary = 'pkawaikutegomen@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Donald Trump Dance 2',
+        Command = 'Donald_Trump_Dance_2',
+        Animation = 'ptrumpsupclip',
+        Dictionary = 'ptrumpsup@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Donald Trump Dance',
+        Command = 'Donald_Trump_Dance',
+        Animation = 'ptrumpclip',
+        Dictionary = 'ptrump@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Big Dawgs',
+        Command = 'bigdawgs',
+        Animation = 'bigdawgsclip',
+        Dictionary = 'bigdawgs@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = "It's My Life",
+        Command = 'pubgitsmylife',
+        Animation = 'danceitsmylife_clip',
+        Dictionary = 'danceitsmylife@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Nasty Girl',
+        Command = 'pubgnastygirl',
+        Animation = 'nastygirlclip',
+        Dictionary = 'nastygirl@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Jurus Rahasia JKT',
+        Command = 'jkt1',
+        Animation = 'jktdance_clip',
+        Dictionary = 'jktdance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Heavy Rotation JKT',
+        Command = 'jkt2',
+        Animation = 'jktdance2_clip',
+        Dictionary = 'jktdance2@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Fortune Cookies JKT',
+        Command = 'jkt3',
+        Animation = 'jktdance3_clip',
+        Dictionary = 'jktdance3@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Haidilao Dance',
+        Command = 'pubghaidilao',
+        Animation = 'pubghaidilaodance_clip',
+        Dictionary = 'pubghaidilaodance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'If You Dance 1',
+        Command = 'if_you_dance_1',
+        Animation = 'ifyoudancep1_clip',
+        Dictionary = 'ifyoudancep1@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'If You Dance 2',
+        Command = 'if_you_dance_2',
+        Animation = 'ifyoudancep2_clip',
+        Dictionary = 'ifyoudancep2@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'CR7 SIU',
+        Command = 'cr7siu',
+        Animation = 'cr7siu_clip',
+        Dictionary = 'cr7siu@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+    {
+        Label = 'Speed Spray Dance',
+        Command = 'ishowspeedcrispeyspraydance',
+        Animation = 'ishowspeedcrispeyspraydanceclip',
+        Dictionary = 'ishowspeedcrispeyspraydance@animations',
+        Options = {
+            Flags = {
+                Loop = true,
+                Move = false,
+            },
+        },
+    },
+
     }
 }
