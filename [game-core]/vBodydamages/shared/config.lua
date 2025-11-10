@@ -1,6 +1,6 @@
 Config = {}
 
-Config.Framework = 'esx' -- [[ Available: esx, standalone ]
+Config.Framework = 'esx' -- [[ Available: esx, standalone ]]
 Config.Lib = 'ox_lib'    -- [[ Available: ox_lib, esx ]]
 
 Config.Option = {
@@ -97,7 +97,7 @@ Config.ExtendedBodypart = {
     ['ngón tay phải (#22)']      = 64113,
     ['ngón tay phải (#30)']      = 58869,
     ['ngón tay phải (#31)']      = 64064,
-    ['ngón tay phải (#032)']     = 64065,
+    ['ngón tay phải (#32)']     = 64065,
     ['ngón tay phải (#40)']      = 58870,
     ['ngón tay phải (#41)']      = 64080,
     ['ngón tay phải (#42)']      = 64081,
@@ -194,18 +194,32 @@ Config.WeaponAddon = {
     ['WEAPON_GLOCK18C'] = 0.01,
     ['WEAPON_GLOCK19'] = 0.01,
     ['WEAPON_HK416A'] = 0.01,
+    ['WEAPON_AK74'] = 0.01,
     ['WEAPON_M16A2'] = 0.01,
     ['WEAPON_GLOCK20'] = 0.01,
     ['WEAPON_G2CTX'] = 0.01,
     ['WEAPON_SNUBNOSED'] = 0.01,
     ['WEAPON_GLOCK45'] = 0.01,
     ['WEAPON_PFS9P80'] = 0.01,
+    ['WEAPON_G26'] = 0.01,
+    ['WEAPON_GLOCK19PATRIOT'] = 0.01,
+    ['WEAPON_GLOCK19SWITCH'] = 0.01,
+    ['WEAPON_GLOCK19TAN'] = 0.01,
+    ['WEAPON_GLOCK19X'] = 0.01,
+    ['WEAPON_GLOCK29AUTO'] = 0.01,
+    ['WEAPON_GLOCK40S'] = 0.01,
+    ['WEAPON_LONGARP'] = 0.01,
+    ['WEAPON_RMT590'] = 0.01,
+    ['WEAPON_TEC9'] = 0.01,
+    ['WEAPON_AR15FULL'] = 0.01,
+    ['WEAPON_AR15PRINTED'] = 0.01,
+
 
     ['WEAPON_GLOCK19G1'] = 0.01,
     ['WEAPON_FN509'] = 0.01,
     ['WEAPON_CLEAVER'] = 0.01,
     ['WEAPON_KITCHENKNIFE'] = 0.01,
-    ['WEAPON_MACHETTE2'] = 0.01,
+    ['WEAPON_MACHETE'] = 0.01,
     ['WEAPON_BATON'] = 0.01,
     ['WEAPON_KATANA2'] = 0.01,
 
@@ -228,7 +242,7 @@ Config.WeaponAddon = {
 }
 
 Config.WeaponDamages = {
-    [`WEAPON_RAMMED_BY_CAR`]        = { ['name'] = 'xe tông'},
+    ['WEAPON_RAMMED_BY_CAR']        = { ['name'] = 'xe tông'},
     [`WEAPON_FALL`]                 = { ['name'] = 'té/ngã'},
     [`WEAPON_ELECTRIC_FENCE`]       = { ['name'] = 'giật điện'},
     [`WEAPON_DROWNING_IN_VEHICLE`]  = { ['name'] = 'chết đuối'},
@@ -252,7 +266,6 @@ Config.WeaponDamages = {
     [`WEAPON_DAGGER`]       = { ['name'] = 'cận chiến', ['head'] = 45, ['torso'] = 35, ['hand'] = 20, ['leg'] = 20 },
     [`WEAPON_SWITCHBLADE`]  = { ['name'] = 'cận chiến', ['head'] = 45, ['torso'] = 40, ['hand'] = 40, ['leg'] = 10 },
     [`WEAPON_MACHETE`]     = { ['name'] = 'cận chiến', ['head'] = 55, ['torso'] = 40, ['hand'] = 20, ['leg'] = 20 },
-    [`WEAPON_MACHETTE2`]    = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
     [`WEAPON_KITCHENKNIFE`] = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
     [`WEAPON_BATON`]        = { ['name'] = 'cận chiến', ['head'] = 18, ['torso'] = 12, ['hand'] = 8, ['leg'] = 8 },
     [`WEAPON_KATANA2`]      = { ['name'] = 'cận chiến', ['head'] = 25, ['torso'] = 15, ['hand'] = 10, ['leg'] = 10 },
@@ -265,15 +278,28 @@ Config.WeaponDamages = {
     [`WEAPON_SNUBNOSED`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 34, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_GLOCK45`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
     [`WEAPON_PFS9P80`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    [`WEAPON_FN509`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
-    
+    [`WEAPON_G26`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK17`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK18C`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK19PATRIOT`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK19SWITCH`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK19TAN`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK19X`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_GLOCK29AUTO`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_TEC9`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },
+    [`WEAPON_FN509`]       = { ['name'] = 'Ammo Pistol', ['head'] = 51, ['torso'] = 25, ['hand'] = 21, ['leg'] = 21 },   
     [`WEAPON_HKMP5K`]        = { ['name'] = 'Ammo SMG', ['head'] = 28, ['torso'] = 18, ['hand'] = 18, ['leg'] = 18 },
     ---------------------------------------------------- Rifles ----------------------------------------------------
     [`WEAPON_ASSAULTRIFLE`]       = { ['name'] = 'Ammo Rifle', ['head'] = 60, ['torso'] = 35, ['hand'] = 25, ['leg'] = 25 },
     [`WEAPON_ASSAULTRIFLE_MK2`]   = { ['name'] = 'Ammo Rifle', ['head'] = 84, ['torso'] = 49, ['hand'] = 35, ['leg'] = 35 },
 
     [`WEAPON_M16A2`]              = { ['name'] = 'Ammo Rifle', ['head'] = 40, ['torso'] = 25, ['hand'] = 25, ['leg'] = 25 },
-    [`WEAPON_HK416A`]             = { ['name'] = 'Ammo Rifle', ['head'] = 40, ['torso'] = 25, ['hand'] = 25, ['leg'] = 25 },
+    [`WEAPON_HK416A`]             = { ['name'] = 'Ammo Rifle', ['head'] = 66, ['torso'] = 40, ['hand'] = 25, ['leg'] = 25 },
+    [`WEAPON_AK74`]             = { ['name'] = 'Ammo Rifle', ['head'] = 66, ['torso'] = 40, ['hand'] = 25, ['leg'] = 25 },
+    [`WEAPON_AR15FULL`]              = { ['name'] = 'Ammo Rifle', ['head'] = 66, ['torso'] = 40, ['hand'] = 25, ['leg'] = 25 },
+    [`WEAPON_AR15PRINTED`]             = { ['name'] = 'Ammo Rifle', ['head'] = 66, ['torso'] = 40, ['hand'] = 25, ['leg'] = 25 },
+    [`WEAPON_LONGARP`]              = { ['name'] = 'Ammo Rifle', ['head'] = 66, ['torso'] = 40, ['hand'] = 25, ['leg'] = 25 },
+
 
     [`WEAPON_CARBINERIFLE`]       = { ['name'] = 'Ammo Rifle', ['head'] = 66, ['torso'] = 39, ['hand'] = 28, ['leg'] = 28 },
     [`WEAPON_CARBINERIFLE_MK2`]   = { ['name'] = 'Ammo Rifle', ['head'] = 68, ['torso'] = 40, ['hand'] = 29, ['leg'] = 29 },
@@ -292,6 +318,7 @@ Config.WeaponDamages = {
     ---------------------------------------------------- Shotguns ----------------------------------------------------
     [`WEAPON_MB500`]            = { ['name'] = 'Ammo Shotgun', ['head'] = 60, ['torso'] = 45, ['hand'] = 30, ['leg'] = 30 },
     [`WEAPON_MB590`]            = { ['name'] = 'Ammo Shotgun', ['head'] = 60, ['torso'] = 45, ['hand'] = 30, ['leg'] = 30 },
+    [`WEAPON_RMT590`]            = { ['name'] = 'Ammo Shotgun', ['head'] = 60, ['torso'] = 45, ['hand'] = 30, ['leg'] = 30 },
 
     [`WEAPON_PUMPSHOTGUN`]      = { ['name'] = 'Ammo Shotgun', ['head'] = 40, ['torso'] = 30, ['hand'] = 30, ['leg'] = 30 },
 

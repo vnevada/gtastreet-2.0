@@ -97,8 +97,8 @@ Config.Whitelist = {
     },
     ['scarfAndChains'] = {
         ['m'] = {
-                [248] = {Premium = true, Group = nil, Users = { 'Maycol Martin' }}, 
-                [249] = {Premium = true, Group = nil, Users = { 'Martin Maycol' }}, 
+                [248] = {Premium = true, Group = nil, Users = nil}, 
+                [249] = {Premium = true, Group = nil, Users = nil}, 
                 [250] = {Premium = true, Group = nil, Users = nil}, 
                 [251] = {Premium = true, Group = nil, Users = nil}, 
                 [252] = {Premium = true, Group = nil, Users = nil}, 
@@ -128,7 +128,6 @@ Config.Whitelist = {
 
         },
         ['f'] = {
-            [212] = {Premium = false, Group = nil, Users = {"Lusi Miller", "Hashi Amane"}},
             [221] = {Premium = true, Group = nil, Users = nil},
             [222] = {Premium = true, Group = nil, Users = nil},
             [223] = {Premium = true, Group = nil, Users = nil},

@@ -52,15 +52,15 @@ Citizen.CreateThread(function()
     
     
 
-    -- GarbageBlip4 = AddBlipForCoord(vector3(-705.130, 268.773, 83.107))
-    -- SetBlipSprite(GarbageBlip4, 375)
-    -- SetBlipDisplay(GarbageBlip4, 4)
-    -- SetBlipScale(GarbageBlip4, 0.8)
-    -- SetBlipColour(GarbageBlip4, 0)
-    -- SetBlipAsShortRange(GarbageBlip4, true)
-    -- BeginTextCommandSetBlipName("STRING")
-    -- AddTextComponentString("V:Realestate")
-    -- EndTextCommandSetBlipName(GarbageBlip4)
+    GarbageBlip4 = AddBlipForCoord(vector3(-588.37, -716.39, 36.28))
+    SetBlipSprite(GarbageBlip4, 280)
+    SetBlipDisplay(GarbageBlip4, 4)
+    SetBlipScale(GarbageBlip4, 0.8)
+    SetBlipColour(GarbageBlip4, 0)
+    SetBlipAsShortRange(GarbageBlip4, true)
+    BeginTextCommandSetBlipName("STRING")
+    AddTextComponentString("Job Center")
+    EndTextCommandSetBlipName(GarbageBlip4)
 
 
     -- GarbageBlip2 = AddBlipForCoord(vector3(144.741, -3031.105, 7.720))
