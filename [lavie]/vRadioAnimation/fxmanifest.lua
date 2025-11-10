@@ -11,8 +11,13 @@ shared_scripts {
 }
 
 client_script 'client.lua'
+server_scripts {
+    '@oxmysql/lib/MySQL.lua',
+    'server.lua'
+}
 
 dependencies {
    'pma-voice',
-   'ox_lib'
+   'ox_lib',
+   'oxmysql'
 }

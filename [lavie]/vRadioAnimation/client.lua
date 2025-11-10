@@ -1,10 +1,22 @@
 local isTalking = false
 local prop = 0
-local isAnimating = false -- Local state to prevent re-triggering threads
+local isAnimating = false
 
--- Configuration defaults
 Config.DisableInVehicle = Config.DisableInVehicle == nil and true or Config.DisableInVehicle
 Config.DisableWhenDead = Config.DisableWhenDead == nil and true or Config.DisableWhenDead
+
+Citizen.CreateThread(function()
+    Citizen.Wait(2000)
+    local savedAnimStyle = lib.callback.await('vRadioAnimation:getAnimChoice', false)
+    if savedAnimStyle and Config.Anims[savedAnimStyle] then
+        Config.CurrentAnim = Config.Anims[savedAnimStyle]
+        lib.notify({
+            title = '[vRadioAnimation]',
+            description = 'Đã load anim radio: ' .. Config.CurrentAnim.name,
+            type = 'inform'
+        })
+    end
+end)
 
 AddEventHandler('pma-voice:radioActive', function(state)
     isTalking = state
@@ -31,7 +43,6 @@ CreateThread(function()
             stopAnimation()
         end
 
-        -- Dynamic wait time
         if isAnimating or isTalking then
             Wait(100)
         else
@@ -55,7 +66,7 @@ function startAnimation()
             Wait(50)
             waited = waited + 50
             if waited > 3000 then
-                isAnimating = false -- Reset state on timeout
+                isAnimating = false
                 return
             end
         end
@@ -112,11 +123,15 @@ function openAnimMenu()
             description = key,
             onSelect = function()
                 Config.CurrentAnim = Config.Anims[key]
+                
+                TriggerServerEvent('vRadioAnimation:saveAnimChoice', key)
+
                 lib.notify({
                     title = '[vRadioAnimation]',
-                    description = 'Bạn đã chọn anim: ' .. Config.CurrentAnim.name,
+                    description = 'Bạn đã chọn và lưu anim: ' .. Config.CurrentAnim.name,
                     type = 'success'
                 })
+
                 if isAnimating then
                     stopAnimation()
                     Wait(100)

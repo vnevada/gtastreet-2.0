@@ -33,6 +33,11 @@ return {
 		-- 	durability = 0.2,
 		-- 	ammoname = 'ammo-paint',
 		-- },
+		['WEAPON_RADARGUN'] = {
+			label = 'Radar Gun',
+			weight = 600,
+			throwable = false,
+		},
 		['WEAPON_MINIUZI'] = {
 			label = 'Mini Uzi',
 			weight = 2000,

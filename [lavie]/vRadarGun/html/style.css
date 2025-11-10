@@ -1,0 +1,56 @@
+
+@font-face {
+    font-family: 'Digital';
+    src: url('./fonts/digital_counter_7_italic.ttf');
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+}
+
+#lasergun {
+    position: relative;
+    display: none;
+    height: 490px;
+    width: 600px;
+    margin-left: 70%;
+    margin-top: 38%;
+    background: url("Radargun.png") no-repeat;
+}
+
+#speed {
+    position: absolute;
+    top: 193px;
+    left: 193px;
+    font-family: "Digital";
+    font-size: 42px;
+    color: #282828;
+    width: 150px;
+    text-align: center;
+}
+
+#range {
+    position: absolute;
+    top: 193px;
+    left: 355px;
+    font-family: "Digital";
+    font-size: 42px;
+    color: #282828;
+    width: 150px;
+    text-align: center;
+}
+
+.alarm {
+    color: #ff0000;
+    animation: blinker 0.5s linear infinite;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0.5;
+    }
+}
