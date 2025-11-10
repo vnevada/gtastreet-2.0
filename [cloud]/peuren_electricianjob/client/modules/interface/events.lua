@@ -1,5 +1,11 @@
 RegisterNUICallback("close", function(_, cb)
     Interface.Close('center')
+
+    if Calls.LaptopActive then
+        Config.LaptopClosed()
+        Calls.LaptopActive = false
+    end
+
     cb("ok")
 end)
 

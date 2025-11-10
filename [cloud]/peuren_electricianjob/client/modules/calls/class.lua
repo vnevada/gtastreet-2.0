@@ -1,5 +1,6 @@
 Calls = {
     Data = {},
+    LaptopActive = false,
 
     Init = function()
         for id, loc in pairs(Config.Locations) do
@@ -86,5 +87,8 @@ Calls = {
         })
 
         Utils.TabletAnimation()
+        Config.LaptopOpened()
+
+        Calls.LaptopActive = true
     end,
 }
