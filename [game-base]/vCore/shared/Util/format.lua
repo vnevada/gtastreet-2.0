@@ -71,22 +71,29 @@ function Util.getRemainingTime(timeString)
 end
 
 
-function Util.dumpTable(table, nb)
+function Util.dumpTable(tbl, nb)
     nb = nb or 0
 
-    if type(table) == 'table' then
-        local s = string.rep("    ", nb) .. "{\n"
-        for k, v in pairs(table) do
-            local key = type(k) == "number" and k or '"' .. k .. '"'
-            s = s .. string.rep("    ", nb + 1)
-            s = s .. "[" .. key .. "] = " .. Util.dumpTable(v, nb + 1) .. ",\n"
-        end
-        s = s .. string.rep("    ", nb) .. "}"
-        return s
-    else
-        return tostring(table)
+    if type(tbl) ~= 'table' then
+        print(tostring(tbl))
+        return tostring(tbl)
     end
+
+    local s = string.rep("    ", nb) .. "{\n"
+    for k, v in pairs(tbl) do
+        local key = type(k) == "number" and k or '"' .. k .. '"'
+        s = s .. string.rep("    ", nb + 1)
+        s = s .. "[" .. key .. "] = " .. Util.dumpTable(v, nb + 1) .. ",\n"
+    end
+    s = s .. string.rep("    ", nb) .. "}"
+
+    if nb == 0 then
+        print(s)
+    end
+
+    return s
 end
+
 
 
 CreateThread(function()
