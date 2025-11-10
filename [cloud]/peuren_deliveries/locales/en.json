@@ -1,208 +1,209 @@
 {
-    "interact_with_job_npc": "Talk with the job manager",
-    "job_menu_header": "Post op",
+    "interact_with_job_npc": "Nói chuyện với quản lý công việc",
+    "job_menu_header": "Post Op",
 
-    "delivery_job_blip_name": "Post op warehouse",
+    "delivery_job_blip_name": "Kho hàng Post Op",
 
-    "left_group_job": "You successfully left the group",
-    "entered_group_job": "You have successfully joined the group",
+    "left_group_job": "Bạn đã rời nhóm thành công",
+    "entered_group_job": "Bạn đã tham gia nhóm thành công",
 
-    "you_have_job": "You can't join or start a new job, because you already have a delivery job",
-    "max_players_reached_for_this_job": "You can't do this job right now, because there are too many players doing it!",
-    "successfully_started_job": "You have started a new job!",
+    "you_have_job": "Bạn không thể tham gia hoặc bắt đầu công việc mới vì bạn đã có một công việc giao hàng đang hoạt động",
+    "max_players_reached_for_this_job": "Không thể làm công việc này ngay bây giờ vì đã có quá nhiều người đang thực hiện!",
+    "successfully_started_job": "Bạn đã bắt đầu công việc mới!",
 
-    "interaction_take_package": "Take package",
-    "interaction_place_package": "Place package",
+    "interaction_take_package": "Lấy kiện hàng",
+    "interaction_place_package": "Đặt kiện hàng",
 
-    "unable_start_job_spawn_point": "Unable to start the job, there is no clear spawnpoints!",
+    "unable_start_job_spawn_point": "Không thể bắt đầu công việc, không có vị trí spawn phù hợp!",
 
-    "interact_with_warehouse_npc_return": "Return pallet",
+    "interact_with_warehouse_npc_return": "Trả pallet",
 
-    "interaction_pickup": "Pickup",
-    "interaction_move_pallet": "Move pallet",
+    "interaction_pickup": "Nhặt lên",
+    "interaction_move_pallet": "Di chuyển pallet",
 
-    "textui_carry_place": "[X] - Place",
-    "textui_carry_bag": "[U] - Take out mail",
-    "textui_carry_bag_return": "[U] - Return mail",
+    "textui_carry_place": "[X] - Đặt xuống",
+    "textui_carry_bag": "[U] - Lấy túi thư",
+    "textui_carry_bag_return": "[U] - Trả túi thư",
 
-    "interact_deliver_npc": "Deliver the goods",
-    "interact_with_warehouse_npc_vehicle": "Return job vehicle",
-    "interact_with_warehouse_npc_return_bag": "Return bag",
-    "interact_with_warehouse_delivery": "Deliver packages",
+    "interact_deliver_npc": "Giao hàng",
+    "interact_with_warehouse_npc_vehicle": "Trả phương tiện công việc",
+    "interact_with_warehouse_npc_return_bag": "Trả túi",
+    "interact_with_warehouse_delivery": "Giao kiện hàng",
 
-    "task_pickup_mail": "Collect mail",
-    "task_deliver_mail": "Deliver mail",
+    "task_pickup_mail": "Thu thập thư",
+    "task_deliver_mail": "Giao thư",
 
-    "task_load_veh": "Load the vehicle with packages",
-    "task_return_pallet": "Return the pallet to the warehouse manager",
-    "task_return_to_hq": "Return to the warehouse",
+    "task_load_veh": "Chất hàng lên xe",
+    "task_return_pallet": "Trả pallet cho quản lý kho",
+    "task_return_to_hq": "Quay lại kho hàng",
 
-    "load-veh": "Collect the packages and place them in the vehicle",
-    "delivery": "Deliver the packages",
+    "load-veh": "Thu thập kiện hàng và đặt chúng lên xe",
+    "delivery": "Giao kiện hàng",
 
-    "interact_collect_mail": "Collect mail",
-    "interact_collect_packages": "Collect packages",
+    "interact_collect_mail": "Thu thập thư",
+    "interact_collect_packages": "Thu thập kiện hàng",
 
-    "progress_collecting_mail": "Collecting mail...",
+    "progress_collecting_mail": "Đang thu thập thư...",
 
-    "stock-limit": "The packages inside of the facility needs to be delivered out to collect new packages!",
-    "stock-empty": "There is not enough packages inside of the facility to start a delivery job!",
+    "stock-limit": "Kho hiện đang đầy hàng, cần giao hết để có thể thu thêm kiện hàng mới!",
+    "stock-empty": "Không đủ hàng trong kho để bắt đầu công việc giao hàng!",
 
-    "vehicle_returned": "The job vehicle was successfully returned",
-    "bag_returned": "The job mail bag was successfully returned",
+    "vehicle_returned": "Phương tiện công việc đã được trả thành công",
+    "bag_returned": "Túi thư công việc đã được trả thành công",
 
-    "job_finished_go_back": "Job has been finished, go back to the warehouse and talk to the warehouse manager",
+    "job_finished_go_back": "Công việc đã hoàn thành, quay lại kho và nói chuyện với quản lý kho",
 
-    "finished_next_location": "Finished, go to the next location!",
+    "finished_next_location": "Hoàn thành, đến điểm tiếp theo!",
 
-    "delivered_warehouse_package": "Delivered!",
-    "offloaded_all_packages": "Packages have been successfully delivered, return the vehicle!",
+    "delivered_warehouse_package": "Đã giao!",
+    "offloaded_all_packages": "Tất cả kiện hàng đã được giao, hãy trả lại xe!",
 
-    "return_pallet_to_npc": "Return the pallet to warehouse manager!",
-    "deliver_packages": "Go to the marked location and deliver the mail!",
+    "return_pallet_to_npc": "Trả pallet cho quản lý kho!",
+    "deliver_packages": "Đến vị trí được đánh dấu và giao thư!",
 
-    "job_type_not_supported": "Mail boy job was meant to be done alone, not in a group!",
-    "incorrect_group_pass" : "Incorrect group password!",
+    "job_type_not_supported": "Công việc phát thư này chỉ dành cho cá nhân, không dành cho nhóm!",
+    "incorrect_group_pass": "Mật khẩu nhóm không chính xác!",
 
-    "job_loading_wait": "Job is still loading, please wait before ending",
-    "need_to_have_bag_on_you": "You need to have the bag on you to be able to return it",
+    "job_loading_wait": "Công việc vẫn đang tải, vui lòng chờ trước khi kết thúc",
+    "need_to_have_bag_on_you": "Bạn cần mang theo túi để có thể trả nó",
 
     "ui": {
         "header": {
-            "job_tab_title": "Job",
-            "job_stock_title": "Warehouse",
-            "job_rank_title": "Rank"
-        },        "warehouse": {
-            "stock_header": "Warehouse Stock",
-            "stock_description": "Here you can view current inventory stock amount of each package type category. Different package categories are needed for different job types. If there is no stock or too much stock for that package type, you will not be able to start that job.",
+            "job_tab_title": "Công việc",
+            "job_stock_title": "Kho hàng",
+            "job_rank_title": "Cấp bậc"
+        },
+        "warehouse": {
+            "stock_header": "Tồn kho",
+            "stock_description": "Tại đây bạn có thể xem số lượng tồn kho hiện tại của từng loại kiện hàng. Các loại hàng khác nhau sẽ được dùng cho các loại công việc khác nhau. Nếu không đủ hoặc tồn quá nhiều, bạn sẽ không thể bắt đầu công việc đó.",
             "features": {
                 "stock_management": {
-                    "title": "Stock Management",
-                    "description": "Monitor and track your inventory levels in real-time"
+                    "title": "Quản lý hàng tồn",
+                    "description": "Theo dõi mức tồn kho theo thời gian thực"
                 },
                 "inventory_tracking": {
-                    "title": "Inventory Tracking",
-                    "description": "Track stock levels and get alerts for low inventory"
+                    "title": "Theo dõi kho hàng",
+                    "description": "Giám sát số lượng hàng và nhận cảnh báo khi tồn kho thấp"
                 },
                 "stock_rotation": {
-                    "title": "Stock Rotation",
-                    "description": "Efficiently manage stock rotation and inventory flow"
+                    "title": "Luân chuyển hàng hóa",
+                    "description": "Quản lý hiệu quả việc luân chuyển và lưu thông hàng hóa"
                 }
             }
         },
 
         "home": {
-            "groups_header_title": "Groups",
-            "group_job_description": "Start a new job and invite others to work together",
-            "groups_description": "Join existing groups and work as a team",
-            "job_header_title": "Delivery job",
-            "job_header_descriptions": "Looking for a stable, rewarding job? Join the Los Santos Postal Service! As a delivery driver, you'll play a crucial role in safely delivering packages and mail to people throughout the city. Enjoy competitive pay, excellent benefits, and the satisfaction of providing an essential service every day. Work with a dedicated team, operate modern vehicles, and experience the dynamic streets of Los Santos from a unique perspective. No prior experience required; we provide all necessary training.",
-            "start_job": "Start a new job",
-            "join_group": "Join a group",
-            "start_solo_job": "Create new group",
-            "join_group_title": "Join a Group",
+            "groups_header_title": "Nhóm",
+            "group_job_description": "Bắt đầu công việc mới và mời người khác cùng tham gia",
+            "groups_description": "Tham gia các nhóm có sẵn và làm việc theo đội",
+            "job_header_title": "Công việc giao hàng",
+            "job_header_descriptions": "Đang tìm kiếm một công việc ổn định và hấp dẫn? Hãy gia nhập Dịch vụ Bưu chính Los Santos! Là tài xế giao hàng, bạn sẽ đóng vai trò quan trọng trong việc giao thư và kiện hàng an toàn đến mọi người trong thành phố. Hưởng lương cạnh tranh, phúc lợi hấp dẫn và cảm giác thỏa mãn khi cung cấp dịch vụ thiết yếu mỗi ngày. Làm việc với đội ngũ tận tâm, lái xe hiện đại và trải nghiệm các con phố năng động của Los Santos. Không yêu cầu kinh nghiệm, chúng tôi sẽ đào tạo toàn bộ!",
+            "start_job": "Bắt đầu công việc mới",
+            "join_group": "Tham gia nhóm",
+            "start_solo_job": "Tạo nhóm mới",
+            "join_group_title": "Tham gia nhóm",
             "features": {
                 "competitive_pay": {
-                    "title": "Competitive Pay",
-                    "description": "Earn great wages with performance bonuses"
+                    "title": "Mức lương hấp dẫn",
+                    "description": "Kiếm thu nhập tốt cùng tiền thưởng theo hiệu suất"
                 },
                 "flexible_hours": {
-                    "title": "Flexible Hours",
-                    "description": "Work when it suits you best"
+                    "title": "Giờ làm linh hoạt",
+                    "description": "Làm việc vào thời gian phù hợp nhất với bạn"
                 },
                 "career_growth": {
-                    "title": "Career Growth",
-                    "description": "Advance through skill levels and unlock new abilities"
+                    "title": "Phát triển sự nghiệp",
+                    "description": "Thăng tiến qua các cấp độ kỹ năng và mở khóa khả năng mới"
                 },
                 "team_environment": {
-                    "title": "Team Environment",
-                    "description": "Work solo or join forces with other operators"
+                    "title": "Môi trường đồng đội",
+                    "description": "Làm việc một mình hoặc hợp tác cùng các đồng nghiệp khác"
                 }
             }
         },
 
         "jobStart": {
-            "group_information": "INFORMATION",
-            "group_members_title": "GROUP MEMBERS",
-            "prompt_not": "No",
-            "prompt_yes": "Yes",
-            "group_owner_tag": "OWNER",
-            "group_member_tag": "MEMBER",
-            "group_id": "Group ID: ",
-            "group_password": "Password: ",
-            "group_kick_player_confirm": "Are you sure you want to kick this member?",
-            "group_kick_player_confirm_yes": "Yes",
-            "group_kick_player_confirm_no": "No",
-            "want_to_start_job": "Would you like to start this job?",
-            "group_your_profile": "YOUR PROFILE",
-            "group_start_job": "Start job",
-            "group_leave_job": "Leave job",
-            "job_controls": "Job Controls",
-            "job_statistics": "Job Statistics",
-            "group_end_job": "End Job",
-            "completed_jobs": "Completed orders",
-            "total_earnings": "Total Earnings",
-            "vehicle_warning_title": "Vehicle Not Returned",
-            "vehicle_warning_message": "Do you want to end the job without returning the vehicle? You won't get paid without returning the vehicle.",
-            "end_without_return": "End Without Return",
-            "return_to_job": "Return to Job"
+            "group_information": "THÔNG TIN",
+            "group_members_title": "THÀNH VIÊN NHÓM",
+            "prompt_not": "Không",
+            "prompt_yes": "Có",
+            "group_owner_tag": "CHỦ NHÓM",
+            "group_member_tag": "THÀNH VIÊN",
+            "group_id": "ID Nhóm: ",
+            "group_password": "Mật khẩu: ",
+            "group_kick_player_confirm": "Bạn có chắc muốn loại thành viên này?",
+            "group_kick_player_confirm_yes": "Có",
+            "group_kick_player_confirm_no": "Không",
+            "want_to_start_job": "Bạn có muốn bắt đầu công việc này?",
+            "group_your_profile": "HỒ SƠ CỦA BẠN",
+            "group_start_job": "Bắt đầu công việc",
+            "group_leave_job": "Rời công việc",
+            "job_controls": "Điều khiển công việc",
+            "job_statistics": "Thống kê công việc",
+            "group_end_job": "Kết thúc công việc",
+            "completed_jobs": "Đơn hàng đã hoàn thành",
+            "total_earnings": "Tổng thu nhập",
+            "vehicle_warning_title": "Xe chưa được trả",
+            "vehicle_warning_message": "Bạn có muốn kết thúc công việc mà không trả xe không? Bạn sẽ không được trả tiền nếu chưa trả xe.",
+            "end_without_return": "Kết thúc mà không trả xe",
+            "return_to_job": "Quay lại công việc"
         },
         
         "groups": {
-            "groups_header_title": "Available Groups",
-            "group_title": "Group",
-            "group_password": "Password",
-            "search_groups": "Search groups by ID...",
-            "join_group": "Join Group",
-            "active_status": "Active",
-            "members_count": "Members",
-            "enter_password": "Enter Group Password",
-            "cancel": "Cancel",
-            "join": "Join Group",
-            "subtitle": "Find and join available job groups",
-            "no_groups_title": "No Groups Available",
-            "no_groups_description": "There are currently no groups available to join. Try creating a new group instead."
+            "groups_header_title": "Nhóm khả dụng",
+            "group_title": "Nhóm",
+            "group_password": "Mật khẩu",
+            "search_groups": "Tìm nhóm theo ID...",
+            "join_group": "Tham gia nhóm",
+            "active_status": "Đang hoạt động",
+            "members_count": "Thành viên",
+            "enter_password": "Nhập mật khẩu nhóm",
+            "cancel": "Hủy",
+            "join": "Tham gia",
+            "subtitle": "Tìm và tham gia các nhóm công việc có sẵn",
+            "no_groups_title": "Không có nhóm nào khả dụng",
+            "no_groups_description": "Hiện không có nhóm nào để tham gia. Hãy thử tạo nhóm mới."
         },
 
         "rank": {
-            "level": "Level",
-            "unlockables": "Unlockable jobs",
-            "required_level": "Required Level:",
-            "rank_unlockable_jobs_header": "Unlockable Jobs",
-            "want_to_start_job": "Would you like to start this job?",
-            "profile_level": "Current Level",
-            "profile_xp": "Experience",
-            "profile_next_level": "Next Level",
-            "job_locked": "Job Locked",
-            "job_unlocked": "Job Unlocked"
+            "level": "Cấp độ",
+            "unlockables": "Công việc có thể mở khóa",
+            "required_level": "Yêu cầu cấp:",
+            "rank_unlockable_jobs_header": "Công việc mở khóa",
+            "want_to_start_job": "Bạn có muốn bắt đầu công việc này?",
+            "profile_level": "Cấp hiện tại",
+            "profile_xp": "Kinh nghiệm",
+            "profile_next_level": "Cấp tiếp theo",
+            "job_locked": "Công việc bị khóa",
+            "job_unlocked": "Công việc đã mở khóa"
         },
 
         "selectJobs": {
-            "header": "Select Job Type",
-            "subtitle": "Choose the type of delivery work you want to do",
+            "header": "Chọn loại công việc",
+            "subtitle": "Chọn loại công việc giao hàng bạn muốn làm",
             "pickup": {
-                "title": "Pick Up Jobs",
-                "description": "Collect packages from various locations and deliver them back to the warehouse"
+                "title": "Công việc thu gom",
+                "description": "Thu thập kiện hàng từ nhiều nơi và mang về kho"
             },
             "delivery": {
-                "title": "Delivery Jobs",
-                "description": "Deliver packages from the warehouse to various locations around the city"
+                "title": "Công việc giao hàng",
+                "description": "Giao kiện hàng từ kho đến các địa điểm trong thành phố"
             },
-            "select_job": "Select",
-            "stock_status": "Stock Status",
-            "stock_full": "Stock Full",
-            "no_stock": "No Stock",
-            "multiplayer": "Multiplayer",
-            "not_multiplayer": "Not Multiplayer",
-            "want_to_start_job": "Would you like to start this delivery job?",
-            "loading": "Loading available jobs...",
-            "no_jobs": "No jobs available at this time"
+            "select_job": "Chọn",
+            "stock_status": "Tình trạng kho",
+            "stock_full": "Kho đầy",
+            "no_stock": "Hết hàng",
+            "multiplayer": "Nhiều người",
+            "not_multiplayer": "Cá nhân",
+            "want_to_start_job": "Bạn có muốn bắt đầu công việc giao hàng này?",
+            "loading": "Đang tải danh sách công việc...",
+            "no_jobs": "Hiện không có công việc nào khả dụng"
         },
 
         "task": {
-            "header": "Current Task",
-            "subtitle": "Complete the task to proceed",
-            "progress": "Progress"
+            "header": "Nhiệm vụ hiện tại",
+            "subtitle": "Hoàn thành nhiệm vụ để tiếp tục",
+            "progress": "Tiến trình"
         }
     }
 }

@@ -1,6 +1,6 @@
 Config = {}--Don't touch this
 
-Config.ApplyOutfit = true
+Config.ApplyOutfit = false
 Config.RequiredJob = false--Required job to access the delivery job, Config.RequiredJob = "you job name here"
 Config.MailCollectingProgress = 5000--Progress bar when collecting mail
 Config.RemovePenaltyXP = 100 --Remove rank XP from a player if he cancels a job
