@@ -64,7 +64,6 @@ function GetPlayerRagdoll()
 end
 
 function SetPlayerStatus(status, boolen, deathCoords)
-    print('vDebug:', status, boolen, deathCoords)
     if deathCoords then
         LocalPlayer.state:set('DeadthCoords', {X = deathCoords.x, Y = deathCoords.y, Z = deathCoords.z})
     end
@@ -98,7 +97,9 @@ function SetPlayerStatus(status, boolen, deathCoords)
         if State then
             if State.Status then return end
         end
-        ClearPedTasksImmediately(PlayerPedId())
+        if not IsPedInAnyVehicle(PlayerPedId(), false) then
+            ClearPedTasksImmediately(PlayerPedId())
+        end
         SetEntityHealth(PlayerPedId(), GetEntityMaxHealth(PlayerPedId())-50)
         LocalPlayer.state:set('Helpup', { Status = boolen, LeftTime = Config.Cooldown.Injury}, true)
         if boolen then
@@ -112,7 +113,9 @@ function SetPlayerStatus(status, boolen, deathCoords)
         if State then
             if State.Status then return end
         end
-        ClearPedTasksImmediately(PlayerPedId())
+        if not IsPedInAnyVehicle(PlayerPedId(), false) then
+            ClearPedTasksImmediately(PlayerPedId())
+        end
         SetEntityHealth(PlayerPedId(), GetEntityMaxHealth(PlayerPedId())-50)
         LocalPlayer.state:set('Helpup', nil, true)
         LocalPlayer.state:set('Injured', { Status = boolen, LeftTime = Config.Cooldown.Injury}, true)
@@ -130,9 +133,12 @@ function SetPlayerStatus(status, boolen, deathCoords)
         if State then
             if State.Status then return end
         end
-        ClearPedTasksImmediately(PlayerPedId())
+        if not IsPedInAnyVehicle(PlayerPedId(), false) then
+            ClearPedTasksImmediately(PlayerPedId())
+        end
+        local diedInVehicle = IsPedInAnyVehicle(PlayerPedId(), false)
         SetEntityHealth(PlayerPedId(), GetEntityMaxHealth(PlayerPedId()))
-        LocalPlayer.state:set('Dead', { Status = boolen, LeftTime = Config.Cooldown.Dead}, true)
+        LocalPlayer.state:set('Dead', { Status = boolen, LeftTime = Config.Cooldown.Dead, DiedInVeh = diedInVehicle}, true)
         if status then
             LocalPlayer.state:set('Helpup', nil, true)
             LocalPlayer.state:set('Injured', nil, true)
@@ -164,7 +170,8 @@ function EffectUpdate()
     local Coords = LocalPlayer.state.DeadthCoords
 
     Coords = vec3(Coords.X, Coords.Y, Coords.Z) or GetEntityCoords(PlayerPedId())
-    if #(Coords - GetEntityCoords(PlayerPedId())) > 10.0 then
+    local DeadState = LocalPlayer.state.Dead
+    if DeadState and not DeadState.DiedInVeh and #(Coords - GetEntityCoords(PlayerPedId())) > 10.0 then
         if exports.carry_player:IsPlayerCarried() then
             local coords = GetEntityCoords(PlayerPedId())
             local found, ground = GetGroundZFor_3dCoord(coords.x, coords.y, coords.z, false)
@@ -174,7 +181,9 @@ function EffectUpdate()
                 LocalPlayer.state:set('DeadthCoords', {X = coords.x, Y = coords.y, Z = coords.z})
             end
         else
-            SetEntityCoords(PlayerPedId(), Coords.x, Coords.y, Coords.z-1.0)
+            if GetVehiclePedIsIn(PlayerPedId(), false) == 0 then
+                SetEntityCoords(PlayerPedId(), Coords.x, Coords.y, Coords.z-1.0)
+            end
         end
     end
 
@@ -182,8 +191,9 @@ function EffectUpdate()
     RequestAnimDict(dict)
     while not HasAnimDictLoaded(dict) do Citizen.Wait(1) end
     if not IsEntityPlayingAnim(PlayerPedId(), dict, anim, 1) and not LocalPlayer.state.AttachEntity and not Ragdoll and GetVehiclePedIsIn(PlayerPedId(), false) == 0 then
-        ClearPedTasksImmediately(PlayerPedId())
-        print('vDebug: Update Effect Injury & Clear Ped Tasks Immediately')
+        if not IsPedInAnyVehicle(PlayerPedId(), false) then
+            ClearPedTasksImmediately(PlayerPedId())
+        end
         TaskPlayAnim(PlayerPedId(), dict, anim, 8.0, 8.0, -1, 0, 1, false, false, false)
     end
 
