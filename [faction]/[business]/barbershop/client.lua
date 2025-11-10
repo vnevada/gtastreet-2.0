@@ -29,7 +29,7 @@ Citizen.CreateThread(function()
     EndTextCommandSetBlipName(GarbageBlip)
 
 
-    GarbageBlip = AddBlipForCoord(vector3(15.10, -1600.86, 29.39))
+    GarbageBlip = AddBlipForCoord(vector3(148.53, -1054.52, 22.96))
     SetBlipSprite(GarbageBlip, 293)
     SetBlipDisplay(GarbageBlip, 4)
     SetBlipScale(GarbageBlip, 0.8)
@@ -40,15 +40,15 @@ Citizen.CreateThread(function()
     EndTextCommandSetBlipName(GarbageBlip)
 
 
-    GarbageBlip = AddBlipForCoord(vector3(-212.21, -318.26, 29.51))
-    SetBlipSprite(GarbageBlip, 121)
-    SetBlipDisplay(GarbageBlip, 27)
-    SetBlipScale(GarbageBlip, 0.8)
-    SetBlipColour(GarbageBlip, 0)
-    SetBlipAsShortRange(GarbageBlip, true)
-    BeginTextCommandSetBlipName("STRING")
-    AddTextComponentString("MOREO CLUB")
-    EndTextCommandSetBlipName(GarbageBlip)
+    -- GarbageBlip = AddBlipForCoord(vector3(-212.21, -318.26, 29.51))
+    -- SetBlipSprite(GarbageBlip, 121)
+    -- SetBlipDisplay(GarbageBlip, 27)
+    -- SetBlipScale(GarbageBlip, 0.8)
+    -- SetBlipColour(GarbageBlip, 0)
+    -- SetBlipAsShortRange(GarbageBlip, true)
+    -- BeginTextCommandSetBlipName("STRING")
+    -- AddTextComponentString("MOREO CLUB")
+    -- EndTextCommandSetBlipName(GarbageBlip)
     
     
 

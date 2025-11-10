@@ -3,9 +3,9 @@ Config = {}--Don't touch this
 Config.ApplyOutfit = true
 Config.RequiredJob = false--Required job to access the delivery job, Config.RequiredJob = "you job name here"
 Config.MailCollectingProgress = 5000--Progress bar when collecting mail
-Config.RemovePenaltyXP = 100 --Remove rank XP from a player if he cancels a job
+Config.RemovePenaltyXP = 150 --Remove rank XP from a player if he cancels a job
 Config.MaxConcurrentStarts = 1 -- Maximum number of groups that can be starting jobs simultaneously
-Config.GroupMemberLimit = 10 --How many players can be in a single group, to disable this option set it to false
+Config.GroupMemberLimit = 4 --How many players can be in a single group, to disable this option set it to false
 Config.PedRenderDistance = 25--The distance required to be to a gruppe 6 ped to be able to see it
 Config.DeletionTimeout = 20000--Time in milliseconds it takes to delete all tow job call entities like peds, mail boxes and etc.
 
@@ -27,7 +27,7 @@ Config.Blips = {
         sprite = 280,--Blip icon id
         color = 21,--Blip color id
         scale = 1.0,--Blip scale
-        label = "Package delivery location",--Blip label
+        label = "Khu vực giao hàng",--Blip label
         route = true,
         radius = {
             enabled = false,
@@ -41,7 +41,7 @@ Config.Blips = {
         sprite = 568,--Blip icon id
         color = 21,--Blip color id
         scale = 1.0,--Blip scale
-        label = "Package pickup location",--Blip label
+        label = "Khu vực nhận hàng",--Blip label
         route = true,
         radius = {
             enabled = false,
@@ -58,7 +58,7 @@ Config.Blips = {
         color = 1,--Blip color id
         scale = 1.0,--Blip scale
         route = true,
-        label = "Return location to warehouse",--Blip label
+        label = "Trả xe về kho",--Blip label
         radius = {
             enabled = false,
             sprite = 9,--Radius id
@@ -74,7 +74,7 @@ Config.Blips = {
         color = 2,--Blip color id
         scale = 1.0,--Blip scale
         route = false,
-        label = "Job vehicle",--Blip label
+        label = "Xe giao hàng công ty",--Blip label
         radius = {
             enabled = false,
             sprite = 9,--Radius id
@@ -201,18 +201,18 @@ Config.Jobs = {--Don't touch this
     ['mailboy'] = {--job rank name
         name = 'mailboy',
         icon = "mailboy",
-        label = 'Mail boy',--job rank type label name 
-        description = 'You\'ll be driving a bicycle and collecting or delivering mail',
+        label = 'Nhân viên phát thư',--job rank type label name 
+        description = 'Giao thư và hóa đơn quanh khu dân cư. Phù hợp cho người mới vào công ty',
         stock = 'mail', --what type of stock inventory to use        
-        multiplayer = false, --Mail boy is always singleplayer
+        multiplayer = true, --Mail boy is always singleplayer
         packages = {min = 3, max = 5 },--Packages amount
         stops = {min = 4, max = 5},--Delivery location amount
         level = 1,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 500, --How much is paid for one single successful pickup/delivery job
-            groupMultiplier = true, --Multiply this number by the group count
-            rankXp = 100 --Add rank xp after finished delivery
+            perStop = 100, --How much is paid for one single successful pickup/delivery job
+            groupMultiplier = false, --Multiply this number by the group count
+            rankXp = 50 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -242,17 +242,17 @@ Config.Jobs = {--Don't touch this
     ['small_value'] = {--job rank name
         name = 'small_value',
         icon = "packagedelivery",
-        label = 'Small value packages',--job rank type label name 
-        description = 'You\'ll be driving and collecting or delivering small value packages',
+        label = 'Nhân viên giao hàng nhỏ',--job rank type label name 
+        description = 'Bạn sẽ lái xe và thu thập hoặc giao các gói hàng có giá trị nhỏ',
         stock = 'small', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 10, max = 21 },--Packages amount
-        stops = {min = 4, max = 5},--Delivery location amount
+        packages = {min = 6, max = 10 },--Packages amount
+        stops = {min = 3, max = 4},--Delivery location amount
         level = 2,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 1500, --How much is paid for one single successful pickup/delivery job
-            groupMultiplier = true, --Multiply this number by the group count
+            perStop = 150, --How much is paid for one single successful pickup/delivery job
+            groupMultiplier = false, --Multiply this number by the group count
             rankXp = 100 --Add rank xp after finished delivery
         },
 
@@ -298,18 +298,18 @@ Config.Jobs = {--Don't touch this
     ['medium_value'] = {--job rank name
         name = "medium_value",
         icon = "mediumvalue",
-        label = 'Medium value packages',--job rank type label name 
-        description = 'You\'ll be driving and collecting or delivering medium value packages',
+        label = 'Nhân viên giao hàng trung bình',--job rank type label name 
+        description = 'Bạn sẽ lái xe và nhận hoặc giao các gói hàng có giá trị trung bình',
         stock = 'medium', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 5, max = 16 },--Packages amount
-        stops = {min = 4, max = 5},
+        packages = {min = 4, max = 8 },--Packages amount
+        stops = {min = 3, max = 4},
         level = 3,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 1500, --How much is paid for one single successful pickup/delivery job
+            perStop = 210, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = true, --Multiply this number by the group count
-            rankXp = 500 --Add rank xp after finished delivery
+            rankXp = 200 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -354,18 +354,18 @@ Config.Jobs = {--Don't touch this
     ['high_value'] = {--job rank name
         name = "high_value",
         icon = "businessdeliveries",
-        label = 'High value packages',--job rank type label name 
-        description = 'You\'ll be driving and collecting or delivering high value packages',
+        label = 'Nhân viên vận chuyển cao cấp',--job rank type label name 
+        description = 'Bạn sẽ lái xe và nhận hoặc giao các gói hàng có giá trị cao',
         stock = 'large', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 10, max = 21 },--Packages amount
-        stops = {min = 4, max = 5},
+        packages = {min = 5, max = 10 },--Packages amount
+        stops = {min = 2, max = 3},
         level = 4,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 1500, --How much is paid for one single successful pickup/delivery job
+            perStop = 250, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = true, --Multiply this number by the group count
-            rankXp = 500 --Add rank xp after finished delivery
+            rankXp = 300 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -416,15 +416,15 @@ Config.Ranks = {--Don't touch this
             job = 'mailboy'--When a player reaches this rank level he unlocks this job type
         },
         [2] = {--Rank level id
-            minXP = 1500,--minimum needed xp to unlock this level
+            minXP = 5000,--minimum needed xp to unlock this level
             job = 'small_value'--When a player reaches this rank level he unlocks this job type
         },
         [3] = {--Rank level id
-            minXP = 3500,--minimum needed xp to unlock this level
+            minXP = 12000,--minimum needed xp to unlock this level
             job = 'medium_value'--When a player reaches this rank level he unlocks this job type
         },
         [4] = {--Rank level id
-            minXP = 5000,--minimum needed xp to unlock this level
+            minXP = 25000,--minimum needed xp to unlock this level
             job = 'high_value'--When a player reaches this rank level he unlocks this job type
         },
     }

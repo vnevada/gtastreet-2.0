@@ -3,7 +3,7 @@ Config = {}
 -- Toạ độ quầy hàng
 Config.DiscordWebhook =
 	"https://discord.com/api/webhooks/1412961190333911153/BLyXHxQ147-SpUywG6QkGFCJ-48Ps0orkwINp5YQCzHiVTF3Y-FotdH7UFuzwE4mn9Dq"
-Config.StallCoords = vector3(11.07, -1600.03, 29.39)
+Config.StallCoords = vector3(148.53, -1054.52, 22.96)
 Config.StallRadius = 2.0
 Config.TextPrompt = "Mua đồ ăn & nước"
 
