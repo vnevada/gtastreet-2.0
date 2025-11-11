@@ -67,7 +67,8 @@ local weaponList = {
     {name = 'Heavy Revolver MK-2',      label = 'WEAPON_REVOLVER_MK2',          object = 'w_pi_combatpistol'},
     {name = 'Double Action Revolver',   label = 'WEAPON_DOUBLEACTION',          object = 'w_pi_combatpistol'},
     {name = 'Ceramic Pistol',           label = 'WEAPON_CERAMICPISTOL',         object = 'w_pi_combatpistol'},
-    {name = 'Flare Gun',                label = 'WEAPON_FLAREGUN',              object = 'w_pi_flaregun'}, 
+    {name = 'Flare Gun',                label = 'WEAPON_FLAREGUN',              object = 'w_pi_flaregun'},
+
 
     {name = 'Micro SMG',                label = 'WEAPON_MICROSMG',              object = 'w_sb_microsmg'},
     {name = 'Mini SMG',                 label = 'WEAPON_MINISMG',               object = 'w_sb_microsmg'},
@@ -115,6 +116,7 @@ local weaponList = {
     {name = 'Mossberg 590A1',           label = 'WEAPON_MB590',                 object = 'w_sg_mb590'},
     {name = 'FN509',                    label = 'WEAPON_FN509',                 object = 'w_pi_fn509'},
     {name = 'MP5',                    label = 'WEAPON_HKMP5K',                 object = 'w_sb_hkmp5k'},
+    {name = 'PFS9P80',                 label = 'WEAPON_PFS9P80',               object = 'w_pi_pfs9p80'},
 
 }
 
