@@ -6,6 +6,24 @@ Config.LaptopScript = 'default'
     fd_laptop
 ]]
 
+if not IsDuplicityVersion() then
+    Config.SendAppMessage = function(event, data)
+        local id = GetCurrentResourceName()
+
+        if Config.LaptopScript == 'lb-tablet' then
+            exports["lb-tablet"]:SendCustomAppMessage(id, event, {
+                type = event, data = data
+            })
+        elseif Config.LaptopScript == 'fd_laptop' then
+            exports.fd_laptop:sendAppMessage(id, {
+                type = event,
+                action = event,
+                data = data
+            })
+        end
+    end
+end
+
 Config.LaptopOpened = function()
     --Client-side code to run when laptop is opened
 end
@@ -28,6 +46,12 @@ CreateThread(function()
             icon = "web/dist/app_logo.webp",
             ui = url,
             defaultApp = true,
+            onOpen = function()
+                Config.LaptopOpened()
+            end,
+            onClose = function()
+                Config.LaptopClosed()
+            end,
         })
     elseif Config.LaptopScript == 'fd_laptop' and IsDuplicityVersion() then
         local added, errorMessage = exports.fd_laptop:addCustomApp({

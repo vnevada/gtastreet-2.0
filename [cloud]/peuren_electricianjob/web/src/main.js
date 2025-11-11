@@ -5,7 +5,7 @@ import PrimeVue from 'primevue/config';
 import "primevue/resources/themes/aura-dark-green/theme.css";
 import 'primeicons/primeicons.css';
 
- const {
+const {
    getSettings,
    getNetworkSettings,
    getDevices,
@@ -13,7 +13,7 @@ import 'primeicons/primeicons.css';
    sendNotification,
    onSettingsChange,
    onNetworkChange,
- } = window;
+} = window;
 
 const app = createApp(App);
 app.use(PrimeVue, { ripple: true });

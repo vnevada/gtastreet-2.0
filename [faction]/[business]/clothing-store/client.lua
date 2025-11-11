@@ -588,6 +588,7 @@ function ComponentValid(required, component, id)
         if premium then
             if Config.Debug then  print('Premium OK') end
             
+            Notify(5000, 'yellow', ('Premium Account %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Premium Account sử dụng.'):format(Config.Translation[component], id))
             result = true
         else
             Notify(5000, 'yellow', ('Không thể thay %s'):format(Config.Translation[component]), ('Bộ phận %s (#%s) chỉ dành cho Premium Account sử dụng.'):format(Config.Translation[component], id))

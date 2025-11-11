@@ -21,8 +21,10 @@ function FirstToUpper(str)
 end
 
 function StringTrim(value)
-	return (string.gsub(value, "^%s*(.-)%s*$", "%1"))
+    value = value or ""
+    return (string.gsub(value, "^%s*(.-)%s*$", "%1"))
 end
+
 
 -- -- /createvehicle [playerid] [vehicleName] [colour] [secondsColour]
 -- RegisterCommand('createvehicle', function(source, args)

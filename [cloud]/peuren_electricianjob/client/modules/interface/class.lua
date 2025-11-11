@@ -83,13 +83,7 @@ Interface = {
             data = data
         })
 
-        if Config.LaptopScript == 'lb-tablet' then
-            local id = GetCurrentResourceName()
-            print("Sending event to lb-tablet:", id, event)
-            exports["lb-tablet"]:SendCustomAppMessage(id, event, {
-                type = event, data = data
-            })
-        end
+        Config.SendAppMessage(event, data)
     end,
 
     Close = function(type, data)

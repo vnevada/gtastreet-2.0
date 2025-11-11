@@ -18,7 +18,7 @@ RegisterNetEvent('peuren_electricianjob:Electrician:FinishTask', function(groupI
     local pData = Players.Get(source)
     if not pData then return end
 
-    local skillData = Config.Skills[pData.skills[skill]?.Level or 1].GainPerAction
+    local skillData = Config.Skills[skill].GainPerAction
     Players.AddSkillXP(source, skill, math.random(skillData.min, skillData.max))
 
     busyStates[groupId][task] = nil

@@ -1,3 +1,19 @@
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
+
 ---@param source number
 ---@param cb function
 ---@param data table
@@ -60,14 +76,32 @@ function GiveRewards(source, groupId)
     local payout = result.args.earnings
     
     if Config.Job.rewards.groupMultiplier then
-        -- payout *= result.pCount
         local multiplier = 1.0 + (result.pCount - 1) * 0.2
         payout = math.floor(payout * multiplier)
     end
 
-    lib.Print("GROUP PAYOUT: "..payout)
+    -- collect player names, each on new line
+    local playerNames = {}
+    for _, v in pairs(result.players) do
+        local name = GetPlayerName(v.source) or ('Player %s'):format(v.source)
+        table.insert(playerNames, ('`%s`'):format(name))
+    end
 
-    for _,v in pairs(result.players) do
+    -- join with newline instead of commas
+    local nameList = table.concat(playerNames, '\n')
+
+    lib.Print(("GROUP PAYOUT: %s | Players:\n%s"):format(payout, nameList))
+    
+    vCore.Discord.Log({
+        webhook = 'https://discord.com/api/webhooks/1437034830104625224/TZvK9ThiJ9vnmQ7VUrCTs0pNR1FXoJ1kcFYW3VnI9SS-ba_w62vJUNWwmgRMzKr4KhLF',
+        name = "Cloudy",
+        color = "yellow",
+        title = "Group Electrician Job Payout",
+        content = ("A group of **%s people** has completed the job.\n\n**Players:**\n%s\n\nTotal payout per player: **$%s**")
+            :format(result.pCount, nameList, vCore.Util.format_number(payout)),
+    })
+
+    for _, v in pairs(result.players) do
         if payout > 0 then
             lib.Framework.Money.Give(v.source, math.floor(payout), Config.Job.rewards.account)
             lib.Logs.Send('paid_job', 'Paid', ('Electrician worker got paid $%s'):format(math.floor(payout)), v.source, nil, true)
@@ -77,6 +111,7 @@ function GiveRewards(source, groupId)
 
     return true
 end
+
 
 ---@param source number
 ---@param cb function
