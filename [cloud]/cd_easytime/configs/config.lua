@@ -95,14 +95,14 @@ Config.Weather = {
     METHOD = 'game', --Choose between 'game' (GTA weather) or 'real' (real-world weather).
 
     GameWeather = { --If you chose 'game', you have the following configurable options:
-        dynamic_weather_time = 10, --How often (in minutes) should the weather change?
-        rain_chance = 20, --Chance of rain (0-100%) if the rain WeatherGroup is randomly selected.
-        thunder_chance = 20, --Chance of thunder during rain (0-100%).
-        fog_chance = 20, --Chance of fog (0-100%) if the fog WeatherGroup is randomly selected.
-        snow_chance = 5, --Chance of snow (0-100%) if the rain WeatherGroup is randomly selected.
+        dynamic_weather_time = 60, --How often (in minutes) should the weather change?
+        rain_chance = 5, --Chance of rain (0-100%) if the rain WeatherGroup is randomly selected.
+        thunder_chance = 5, --Chance of thunder during rain (0-100%).
+        fog_chance = 5, --Chance of fog (0-100%) if the fog WeatherGroup is randomly selected.
+        snow_chance = 0, --Chance of snow (0-100%) if the rain WeatherGroup is randomly selected.
         WeatherGroups = { --Different weather groups to cycle through.
             [1] = {'CLEAR', 'CLOUDS','EXTRASUNNY', 'OVERCAST'},--Clear weather
-            [2] = {'CLEARING', 'RAIN', 'THUNDER'},--Rainy weather
+            [2] = {'CLEARING', 'RAIN', 'NEUTRAL', 'THUNDER'},--Rainy weather
             [3] = {'SMOG', 'FOGGY'},--Foggy weather
             [4] = {'SNOWLIGHT', 'SNOW', 'BLIZZARD', 'XMAS'}--Snowy weather
         }
