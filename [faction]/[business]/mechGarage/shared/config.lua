@@ -13,8 +13,8 @@ Config.Mechanic = {
         GarageCoords = vec4(864.74, -2022.31, 30.28, 261.87),
         SpawnCoords = vec4(859.92, -2016.20, 30.13, 350.63),
     },
-    ['Hayes'] = {
-        Name = 'Hayes Auto Garage',
+    ['hayes'] = {
+        Name = 'Hayes Auto',
         GarageCoords = vec4(1131.60, -792.03, 57.60, 267.70),
         SpawnCoords = vec4(1121.25, -791.36, 57.74, 352.82),
     },
