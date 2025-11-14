@@ -37,8 +37,8 @@ Config = {
     Xmas = false,
 
     -- Target
-    UseTarget = false, -- whether to use target zones or not
-    TargetZoneType = 1, -- 1: q_target, 2: bt_target, 3: qb-target, 4: ox_target
+    UseTarget = true, -- whether to use target zones or not
+    TargetZoneType = 4, -- 1: q_target, 2: bt_target, 3: qb-target, 4: ox_target
 
     -- Chips, Inventory Settings
     UseVirtualChips = true, -- false: use inventory for chips, true: use virtual chips which are saved in the casino_players table
@@ -58,7 +58,7 @@ Config = {
     ExchangeRate = 1, -- set value of one casino chip, for example, set to 5, if 1 chip equals to 5$ (minimum: 0.1, rounded by 0.1, 0.5 or 1)
     ChipsInventoryItem = "casino_chips",
     UseBankMoney = false, -- cash or bank?
-    DailyWidthdrawLimit = 0, -- how much money can player withdraw from the cashier per day (24 hours), set to 0 to disable
+    DailyWidthdrawLimit = 5000, -- how much money can player withdraw from the cashier per day (24 hours), set to 0 to disable
 
     -- Behave in casino?
     RestrictControls = true, -- don't jump, don't attack inside the Casino
@@ -73,17 +73,17 @@ Config = {
     IT_MAIN_EVENT_BETTING_TIME = 60 * 5, -- time for players to place bets for main event, shows horses on screen; def: 60 * 5 (5 minutes)
     IT_MAIN_EVENT_RACE_DURATION = 33, -- length of the main event race; def: 33
     IT_MAIN_EVENT_HORSE_ODDS = {2, 5, 6, 15, 16, 30}, -- limit max horse odds for local game (1 to 30), def: {1, 5, 6, 15, 16, 30}  (2 horses of odds from 1 to 5, 2 horses of odds from 6 to 15, 2 horses of odds from 16 to 30)
-    IT_MAIN_EVENT_RACE_MAX_BET = 10000, -- max. bet for the main event race
+    IT_MAIN_EVENT_RACE_MAX_BET = 2500, -- max. bet for the main event race
     IT_MAIN_EVENT_RACE_MIN_BET = 10, -- min. bet for the main event race
     IT_LOCAL_RACE_DURATION = 30, -- length of the local race (orange screen) def: 30
     IT_LOCAL_RACE_HORSE_ODDS = {2, 5, 6, 15, 16, 30}, -- limit max horse odds for local game (1 to 30), def: {1, 5, 6, 15, 16, 30}  (2 horses of odds from 1 to 5, 2 horses of odds from 6 to 15, 2 horses of odds from 16 to 30)
-    IT_LOCAL_RACE_MAX_BET = 10000, -- max. bet for the local race
+    IT_LOCAL_RACE_MAX_BET = 1500, -- max. bet for the local race
     IT_LOCAL_RACE_MIN_BET = 10, -- min. bet for the local race
-    IT_LOCAL_RACE_COOLDOWN = 0, -- how long until they can play another local game, in seconds, (def: 60 * 10)
-    IT_MAIN_EVENT_COOLDOWN = 0, -- how long until they can play another main event game, in seconds, (def: 60 * 10)
+    IT_LOCAL_RACE_COOLDOWN = 60, -- how long until they can play another local game, in seconds, (def: 60 * 10)
+    IT_MAIN_EVENT_COOLDOWN = 180, -- how long until they can play another main event game, in seconds, (def: 60 * 10)
     -- Win chance of horses are based on their odds, however, if you want to make the game more unlucky, lower the win chance:
-    IT_LOCAL_RACE_WIN_CHANCE = 50, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
-    IT_MAIN_EVENT_RACE_WIN_CHANCE = 50, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
+    IT_LOCAL_RACE_WIN_CHANCE = 20, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
+    IT_MAIN_EVENT_RACE_WIN_CHANCE = 20, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
 
     -- Roulette
     ROULETTE_JUNIOR_ENABLED = true, -- set if you want to have Roulette Junior (blue) table for newbies (low stakes)
@@ -97,9 +97,9 @@ Config = {
     LUCKY_WHEEL_FREE_DRINKS_FOR = (60 * 60 * 24), -- when someone spins "Free Drinks" at the Lucky Wheel, how long they get free drinks for. def: 24 hours (60 * 60 * 24)
     LUCKY_WHEEL_COOLDOWN = (60 * 60 * 24), -- how long players have to wait for their next spin. def: 24 hours (60 * 60 * 24)
     LUCKY_WHEEL_VEHICLE_ALTERNATIVE = "Money9", -- if player spins Vehicle, but there is no avaiable podium vehicle at the moment, spin to this item. Def: "Money50K" (the second biggest price)
-    LUCKY_WHEEL_CAR_WINABLE = true, -- true: players can win the car, false: car is just a decoration
-    LUCKY_WHEEL_PAY_TO_SPIN = 0, -- set price for the spin (chips), set 0 for free spins, or set to existing inventory name, for example LUCKY_WHEEL_PAY_TO_SPIN = "wheel_ticket" to pay with an inventory item
-    LUCKY_WHEEL_CAR_ONE_WINNER = true, -- set to true, if only one player can win the podium vehicle. the vehicle will disapear from the podium after someone wins it.
+    LUCKY_WHEEL_CAR_WINABLE = false, -- true: players can win the car, false: car is just a decoration
+    LUCKY_WHEEL_PAY_TO_SPIN = 50, -- set price for the spin (chips), set 0 for free spins, or set to existing inventory name, for example LUCKY_WHEEL_PAY_TO_SPIN = "wheel_ticket" to pay with an inventory item
+    LUCKY_WHEEL_CAR_ONE_WINNER = false, -- set to true, if only one player can win the podium vehicle. the vehicle will disapear from the podium after someone wins it.
 
     -- Blackjack
     BLACKJACK_JUNIOR_ENABLED = true, -- set if you want to have Blackjack Junior (blue) table for newbies (low stakes)
@@ -110,8 +110,8 @@ Config = {
     POKER_JUNIOR_COORDS = {998.439, 61.031, 68.432},
 
     -- Cashier
-    CASHIER_DAILY_BONUS = 1000, -- daily visitor bonus that players can request at the Cashier, set to 0 if you don't want any daily bonuses. def: 1000
-    CASHIER_VIP_PRICE = 50000, -- price of the VIP casino membership, def: 50000
+    CASHIER_DAILY_BONUS = 10, -- daily visitor bonus that players can request at the Cashier, set to 0 if you don't want any daily bonuses. def: 1000
+    CASHIER_VIP_PRICE = 10000, -- price of the VIP casino membership, def: 50000
     CASHIER_VIP_DURATION = (60 * 60 * 24) * 7, -- VIP for player resets after this time, def: 7 days
     CASHIER_SHOW_SOCIETY_BALANCE = false, -- whether to show avaiable society balance in cashier UI
 
@@ -122,7 +122,7 @@ Config = {
     CASINO_ENABLE_AMBIENT_PEDS_POKER = false, -- peds playing poker
     CASINO_ENABLE_AMBIENT_PEDS_BLACKJACK = false, -- peds playing blackjack
     CASINO_ENABLE_AMBIENT_PEDS_ROULETTE = false, -- peds playing roulette
-    CASINO_AMBIENT_PEDS_DENSITY = 3, -- 1: a few, 2: medium, 3: all peds
+    CASINO_AMBIENT_PEDS_DENSITY = 2, -- 1: a few, 2: medium, 3: all peds
     CASINO_SAVE_TIMER = 30000, -- database update interval
     DISABLE_IDLE_CAM = true, -- disable idle cam animations (looking around)
     CASINO_ANIM_TIMEOUT = 750, -- pause between animations (in milliseconds), decrease this number to make interaction animations faster, be careful, smaller number can cause desync in animations if players have high ping. def: 750
@@ -250,7 +250,7 @@ Framework = {
     QB_CORE_RESOURCE_NAME = "qb-core",
     QBCORE_SHARED_OBJECT = "QBCore:GetObject",
     -- standalone settings
-    STANDALONE_INITIAL_CHIPS = 100000 -- chips that everyone gets after first enter
+    STANDALONE_INITIAL_CHIPS = 1000 -- chips that everyone gets after first enter
 }
 
 if Framework.Active == 2 then
