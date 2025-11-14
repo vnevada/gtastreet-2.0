@@ -167,7 +167,7 @@ Config = {
 
     -- Society
     -- ⚠️ In order to make society work, please follow these instructions: https://documentation.rcore.cz/paid-resources/rcore_casino/society
-    EnableSociety = false, -- whether to enable society account
+    EnableSociety = true, -- whether to enable society account
     SocietyAutoInstall = true, -- auto install society account if it doesn't exist
     SocietyName = "society_casino",
     SocietyLimitFromBalance = 10000, -- if society account has less money than this, it will start paying out reduced money, (SocietyLimitPayoutPercentage)
