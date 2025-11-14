@@ -124,7 +124,10 @@ Config.Whitelist = {
                 [272] = {Premium = true, Group = nil, Users = nil}, 
                 [273] = {Premium = true, Group = nil, Users = nil}, 
                 [274] = {Premium = true, Group = nil, Users = nil}, 
-                [275] = {Premium = true, Group = nil, Users = nil},
+                [275] = {Premium = nil, Group = nil, Users = { 'Tanner Driftwood' }},
+                [276] = {Premium = nil, Group = nil, Users = { 'Izaak Johnson' }},
+                [277] = {Premium = nil, Group = nil, Users = { 'Izaak Johnson' }},
+
 
         },
         ['f'] = {
@@ -134,15 +137,7 @@ Config.Whitelist = {
             [224] = {Premium = true, Group = nil, Users = nil},
             [225] = {Premium = true, Group = nil, Users = nil},
             [226] = {Premium = true, Group = nil, Users = nil},
-            [227] = {Premium = true, Group = nil, Users = nil},
-            [228] = {Premium = true, Group = nil, Users = nil},
-            [229] = {Premium = true, Group = nil, Users = nil},
-            [230] = {Premium = true, Group = nil, Users = nil},
-            [231] = {Premium = true, Group = nil, Users = nil},
-            [232] = {Premium = true, Group = nil, Users = nil},
-            [233] = {Premium = true, Group = nil, Users = nil},
-            [234] = {Premium = true, Group = nil, Users = nil},
-            [235] = {Premium = true, Group = nil, Users = nil},
+            [227] = {Premium = nil, Group = nil, Users = { 'Lusi Miller', 'Hashi Amane' }},
         }
     },
     ['hands'] = {

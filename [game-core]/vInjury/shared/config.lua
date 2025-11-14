@@ -14,5 +14,5 @@ Config.Developer = {
 
 Config.Cooldown = {
     Injury = 200,
-    Dead   = 600,
+    Dead   = 200,
 }

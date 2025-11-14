@@ -2200,6 +2200,63 @@ return {
 		weight = 360,
 		description = 'Blank poster for you to put your artwork on'
 	},
+
+	-----------------------------------------------------
+	["chickensalad"]                  = {
+		label = "Salad gà",
+		weight = 420,
+		degrade = 1440, -- Food
+		client = {
+			export = "player-status.chickensalad",
+		},
+		close = true,
+	},
+	["orange_chicken"]                  = {
+		label = "Gà nướng sốt cam",
+		weight = 420,
+		degrade = 1440, -- Food
+		client = {
+			export = "player-status.orange_chicken",
+		},
+		close = true,
+	},
+	["steak"]                  = {
+		label = "Beef steak",
+		weight = 420,
+		degrade = 1440, -- Food
+		client = {
+			export = "player-status.steak",
+		},
+		close = true,
+	},
+	["sweet_beef"]                  = {
+		label = "Thịt bò xào bông cải",
+		weight = 420,
+		degrade = 1440, -- Food
+		client = {
+			export = "player-status.sweet_beef",
+		},
+		close = true,
+	},
+	["grilledsalmon"]                  = {
+		label = "Cá hồi nướng",
+		weight = 420,
+		degrade = 1440, -- Food
+		client = {
+			export = "player-status.grilledsalmon",
+		},
+		close = true,
+	},
+	["spaghettimeat"]                  = {
+		label = "Mì ý thịt bò viên",
+		weight = 420,
+		degrade = 1440, -- Food
+		client = {
+			export = "player-status.spaghettimeat",
+		},
+		close = true,
+	},
+	-----------------------------
 	---ND_AMBULANCE
 	["stretcher"]                = {
 		label = "Stretcher",
