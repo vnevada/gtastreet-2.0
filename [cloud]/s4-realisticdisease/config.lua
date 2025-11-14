@@ -135,6 +135,7 @@ Revive = function(playerId)
         local resource_name = GetResourceByFindIndex(i)
         if resource_name == "esx_ambulancejob" and GetResourceState(resource_name) == "started" then
             TriggerServerEvent('esx_ambulancejob:revive', playerId)
+            TriggerClientEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = playerId })
             n = true
             break
         end

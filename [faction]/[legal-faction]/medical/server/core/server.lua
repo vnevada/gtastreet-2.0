@@ -115,6 +115,7 @@ RegisterServerEvent('Medical:server:HealingPlayer', function(data)
     if xTarget then
         TriggerClientEvent('esx_ambulancejob:revive', data[1])
         TriggerClientEvent('Medical:client:HealingPlayer', data[1])
+        TriggerClientEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = data[1] })
 
         local cost = data[2] or 100
         local targetMoney = exports.ox_inventory:GetItemCount(xTarget.source, 'money')
@@ -180,6 +181,7 @@ RegisterServerEvent('Medical:server:PlayerHospital', function()
     local xPlayer = ESX.GetPlayerFromId(source)
     if xPlayer then
         TriggerClientEvent('esx_ambulancejob:revive', source)
+        TriggerClientEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = source })
     end
 end)
 

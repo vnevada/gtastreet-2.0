@@ -51,6 +51,15 @@ return {
 		},
 		consume = 0.3,
 	},
+	['patrolbag'] = {
+		label = 'Patrol Bag',
+		weight = 2500,
+		stack = false,
+		close = true,
+		consume = 0,
+		allowArmed = true,
+		client = { event = 'cmd_patrolbag:clientUse' }
+	},
 	['electrician_tablet'] = {
     		label = 'Electrician Tablet',
 	    weight = 500,

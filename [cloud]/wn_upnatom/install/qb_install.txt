@@ -1,0 +1,71 @@
+qb-core -> shared -> items.lua
+baked_bacon = { name = 'baked_bacon', label = 'Grilled bacon', weight = 10, type = 'item', image = 'baked_bacon.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+baked_meet = { name = 'baked_meet', label = 'Grilled meet', weight = 10, type = 'item', image = 'baked_meet.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+bacon = { name = 'bacon', label = 'Bacon', weight = 10, type = 'item', image = 'bacon.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+bfries = { name = 'bfries', label = 'Big Fries', weight = 10, type = 'item', image = 'bfries.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+blend_classic = { name = 'blend_classic', label = 'Blend classic', weight = 10, type = 'item', image = 'blend_classic.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+buns = { name = 'buns', label = 'Patty', weight = 10, type = 'item', image = 'buns.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+fish_fillet = { name = 'fish_fillet', label = 'Fish fillet', weight = 10, type = 'item', image = 'fish_fillet.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+fishermans_catch = { name = 'fishermans_catch', label = 'Fisherman´s catch', weight = 10, type = 'item', image = 'fishermans_catch.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+fried_fillet = { name = 'fried_fillet', label = 'Fried fillet', weight = 10, type = 'item', image = 'fried_fillet.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+fried_fries = { name = 'fried_fries', label = 'Fried fries', weight = 10, type = 'item', image = 'fried_fries.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+fried_nugets = { name = 'fried_nugets', label = 'Fried nuggets', weight = 10, type = 'item', image = 'fried_nugets.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+fried_onion = { name = 'fried_onion', label = 'Fried onion', weight = 10, type = 'item', image = 'fried_onion.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+fries_pack = { name = 'fries_pack', label = 'Fries pack', weight = 10, type = 'item', image = 'fries_pack.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+galactic_crusher_deluxe = { name = 'galactic_crusher_deluxe', label = 'Galactic Crusher Deluxe', weight = 10, type = 'item', image = 'galactic_crusher_deluxe.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+cheese = { name = 'cheese', label = 'Cheese', weight = 10, type = 'item', image = 'cheese.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+lettuce = { name = 'lettuce', label = 'Lettuce', weight = 10, type = 'item', image = 'lettuce.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+meet = { name = 'meet', label = 'Meet', weight = 10, type = 'item', image = 'meet.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+mega_atom_stack = { name = 'mega_atom_stack', label = 'Mega Atom Stack', weight = 10, type = 'item', image = 'mega_atom_stack.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+nugets_pack = { name = 'nugets_pack', label = 'Nuggets pack', weight = 10, type = 'item', image = 'nugets_pack.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+nuggets_box = { name = 'nuggets_box', label = 'Nuggets box', weight = 10, type = 'item', image = 'nuggets_box.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+onion = { name = 'onion', label = 'Onion', weight = 10, type = 'item', image = 'onion.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+onion_rings = { name = 'onion_rings', label = 'Onion rings', weight = 10, type = 'item', image = 'onion_rings.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+pickle = { name = 'pickle', label = 'Pickle', weight = 10, type = 'item', image = 'pickle.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+quantum_swine_supreme = { name = 'quantum_swine_supreme', label = 'Quantum Swine Supreme', weight = 10, type = 'item', image = 'quantum_swine_supreme.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+sfries = { name = 'sfries', label = 'Small fries', weight = 10, type = 'item', image = 'sfries.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+slice_lettuse = { name = 'slice_lettuse', label = 'Slice lettuse', weight = 10, type = 'item', image = 'slice_lettuse.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+slice_onion = { name = 'slice_onion', label = 'Slice onion', weight = 10, type = 'item', image = 'slice_onion.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+slice_pickle = { name = 'slice_pickle', label = 'Slice pickle', weight = 10, type = 'item', image = 'slice_pickle.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+slice_tomato = { name = 'slice_tomato', label = 'Slice tomato', weight = 10, type = 'item', image = 'slice_tomato.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+water_cup = { name = 'water_cup', label = 'Water cup', weight = 10, type = 'item', image = 'water_cup.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+cola_cup = { name = 'cola_cup', label = 'Cola cup', weight = 10, type = 'item', image = 'cola_cup.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+sprunk_cup = { name = 'yellowslush', label = 'Yellow Splash', weight = 10, type = 'item', image = 'yellowslush.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+blueslush = { name = 'blueslush', label = 'Blue Burst', weight = 10, type = 'item', image = 'blueslush.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+greenlush = { name = 'greenlush', label = 'Green Fizz', weight = 10, type = 'item', image = 'greenlush.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+upnatom_cup = { name = 'upnatom_cup', label = 'Empty cup', weight = 10, type = 'item', image = 'upnatom_cup.png', unique = false, useable = false, shouldClose = true, combinable = true, description = '' },
+
+
+qb-core -> shared -> jobs.lua
+    ['upnatom'] = {
+        label = 'Up-N-Atom',
+        defaultDuty = true,
+        offDutyPay = false,
+        grades = {
+            ['0'] = {
+                name = 'Recruit',
+                payment = 50
+            },
+            ['1'] = {
+                name = 'Novice',
+                payment = 75
+            },
+            ['2'] = {
+                name = 'Experienced',
+                payment = 100
+            },
+            ['3'] = {
+                name = 'Advanced',
+                payment = 125
+            },
+            ['4'] = {
+                name = 'Manager',
+                payment = 150
+            },
+            ['5'] = {
+                name = 'Boss',
+                isboss = true,
+                payment = 150
+            },
+        },
+    },

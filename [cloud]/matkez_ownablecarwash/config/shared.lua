@@ -27,15 +27,15 @@ return {
         WashingDuration = 10000
     },
     Creator = {
-        allowed = {'char1:317994044a7982da341c2188ad611e28490d4651', 'ASDWFJAD', 'R9BVIRHZ'}, -- identifer
+        allowed = {'char67:7114cf2ceb24a0c02a71ce6768f92a727914ad58', 'ASDWFJAD', 'R9BVIRHZ'}, -- identifer
         props = {
             ped = 'cs_fbisuit_01',
             wash_coords = 'sultan',
             truck = 'phantom'
         },
         raycastDistance = 10.0,
-        minPrice = 5000,
-        maxPrice = 500000,
+        minPrice = 1,
+        maxPrice = 1000,
         Command = 'createcarwash'
     },
     Blip = {

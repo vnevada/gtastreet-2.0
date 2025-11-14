@@ -591,18 +591,22 @@ RegisterCommand("fixcar", function(source, args)
 end)
 
 RegisterCommand("hoisinh", function(source, args)
-	local targetId = tonumber(args[1])
+    local targetId = tonumber(args[1]) or source
 
-	if v:GetPlayerAdmin() < 5 then
-		return v:noAccess(5)
-	end
+    if v:GetPlayerAdmin() < 5 then
+        return v:noAccess(5)
+    end
 
-	if GetConvar("fiveguard_enable", "true") == "true" then
-		exports["fiveguard"]:ExecuteServerEvent("AdminCore:server:RevivePlayer", targetId)
-	else
-		TriggerServerEvent("AdminCore:server:RevivePlayer", targetId)
-	end
+    if GetConvar("fiveguard_enable", "true") == "true" then
+        exports["fiveguard"]:ExecuteServerEvent("AdminCore:server:RevivePlayer", targetId)
+    else
+        TriggerServerEvent("AdminCore:server:RevivePlayer", targetId)
+		
+		local dataToSend = { revive = true, targetServerId = targetId }
+        TriggerEvent('ars_ambulancejob:healPlayer', dataToSend)
+    end
 end)
+
 
 RegisterCommand("vfix", function(source, args)
 	local playerId = GetPlayerServerId(PlayerId())

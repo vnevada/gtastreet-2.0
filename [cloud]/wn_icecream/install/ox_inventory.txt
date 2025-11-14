@@ -1,0 +1,362 @@
+ox_inventory -> data -> items.lua
+
+['sugar'] = {
+	label = 'Sugar',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['icecream_cone'] = {
+	label = 'Icecream cone',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['icecream_scoop'] = {
+	label = 'Icecream scoop',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['dirty_icecream_scoop'] = {
+	label = 'Dirty icecream scoop',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['milk'] = {
+	label = 'Milk',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['wstick'] = {
+	label = 'Wooden stick',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['whipping_cream'] = {
+	label = 'Heavy whipping cream',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['vanilla_flavor'] = {
+	label = 'Vanilla Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['vanilla_icecream_bucket'] = {
+	label = 'Vanilla icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['vanilla_icecream'] = {
+	label = 'Vanilla Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_walnut`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},
+
+['vanilla_popsicle'] = {
+	label = 'Vanilla Popsicle',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `baspel_popsicle_vanilla`, pos = vec3(-0.3, -0.37, -0.04), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+			
+	}
+},
+
+['cherry_flavor'] = {
+	label = 'Cherry Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['cherry_icecream_bucket'] = {
+	label = 'Cherry icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['cherry_icecream'] = {
+	label = 'Cherry Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_cherry`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},
+
+['chocolate_flavor'] = {
+	label = 'Chocolate Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['chocolate_icecream_bucket'] = {
+	label = 'Chocolate icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['chocolate_icecream'] = {
+	label = 'Chocolate Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_chocolate`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+			
+	}
+},
+
+['chocolate_popsicle'] = {
+	label = 'Chocolate Popsicle',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `baspel_popsicle_choco`, pos = vec3(-0.3, -0.37, -0.04), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+			
+	}
+},
+
+['lemon_flavor'] = {
+	label = 'Lemon Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['lemon_icecream_bucket'] = {
+	label = 'Lemon icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['lemon_icecream'] = {
+	label = 'Lemon Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_lemon`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},
+
+['pistachio_flavor'] = {
+	label = 'Pistachio Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['pistachio_icecream_bucket'] = {
+	label = 'Pistachio icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['pistachio_icecream'] = {
+	label = 'Pistachio Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_pistachio`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},
+
+['pistachio_popsicle'] = {
+	label = 'Pistachio Popsicle',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `baspel_popsicle_pistachio`, pos = vec3(-0.3, -0.37, -0.04), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+			
+	}
+},
+
+['raspberry_flavor'] = {
+	label = 'Raspberry Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['raspberry_icecream_bucket'] = {
+	label = 'Raspberry icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['raspberry_icecream'] = {
+	label = 'Raspberry Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_raspberry`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},
+
+['stracciatella_flavor'] = {
+	label = 'Stracciatella Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['stracciatella_icecream_bucket'] = {
+	label = 'Stracciatella icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['stracciatella_icecream'] = {
+	label = 'Stracciatella Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_stracciatella`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},
+
+['strawberry_flavor'] = {
+	label = 'Strawberry Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['strawberry_icecream_bucket'] = {
+	label = 'Strawberry icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['strawberry_icecream'] = {
+	label = 'Strawberry Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_strawberry`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},
+
+['strawberry_popsicle'] = {
+	label = 'Strawberry Popsicle',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `baspel_popsicle_strawberry`, pos = vec3(-0.3, -0.37, -0.04), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+			
+	}
+},
+
+['walnut_flavor'] = {
+	label = 'Walnut Flavor',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['walnut_icecream_bucket'] = {
+	label = 'Walnut icecream bucket',
+	weight = 5,
+	stack = true,
+	close = false
+},
+
+['walnut_icecream'] = {
+	label = 'Walnut Icecream',
+	weight = 5,
+	stack = true,
+	close = false,
+	client = {
+		status = { hunger = 20000, thirst = 200000 },
+		anim = { dict = 'mp_player_inteat@burger', clip = 'mp_player_int_eat_burger', flag = 49 },
+		prop = { model = `bzzz_icecream_walnut`, pos = vec3(0.02, 0.02, -0.02), rot = vec3(0.0, 100.0, -203.0) },
+		disable = { move = true, car = true, combat = true },
+		usetime = 2500,
+	}
+},

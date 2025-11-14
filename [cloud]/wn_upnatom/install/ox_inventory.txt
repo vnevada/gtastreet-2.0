@@ -1,0 +1,223 @@
+ox_inventory -> data -> items.lua
+
+['baked_bacon'] = {
+        label = 'Grilled bacon',
+        weight = 10,
+        stack = true,
+    },
+
+	['baked_meet'] = {
+        label = 'Grilled meet',
+        weight = 10,
+        stack = true,
+    },
+
+	['bacon'] = {
+        label = 'Bacon',
+        weight = 10,
+        stack = true,
+    },
+
+	['bfries'] = {
+        label = 'Big fries',
+        weight = 10,
+        stack = true,
+    },
+
+	['blend_classic'] = {
+        label = 'Blend Classic',
+        weight = 10,
+        stack = true,
+    },
+
+	['buns'] = {
+        label = 'Patty',
+        weight = 10,
+        stack = true,
+    },
+
+	['fish_fillet'] = {
+        label = 'Fish fillet',
+        weight = 10,
+        stack = true,
+    },
+
+	['fishermans_catch'] = {
+        label = 'Fisherman´s catch',
+        weight = 10,
+        stack = true,
+    },
+
+	['fried_fillet'] = {
+        label = 'Fried fillet',
+        weight = 10,
+        stack = true,
+    },
+
+	['fried_fries'] = {
+        label = 'Fried fries',
+        weight = 10,
+        stack = true,
+    },
+
+	['fried_nugets'] = {
+        label = 'Fried nuggets',
+        weight = 10,
+        stack = true,
+    },
+
+	['fried_onion'] = {
+        label = 'Fried onion',
+        weight = 10,
+        stack = true,
+    },
+
+	['fries_pack'] = {
+        label = 'Fries pack',
+        weight = 10,
+        stack = true,
+    },
+
+	['galactic_crusher_deluxe'] = {
+        label = 'Galactic Crusher Deluxe',
+        weight = 10,
+        stack = true,
+    },
+
+	['cheese'] = {
+        label = 'Cheese',
+        weight = 10,
+        stack = true,
+    },
+
+	['lettuce'] = {
+        label = 'Lettuce',
+        weight = 10,
+        stack = true,
+    },
+
+	['meet'] = {
+        label = 'Meet',
+        weight = 10,
+        stack = true,
+    },
+
+	['mega_atom_stack'] = {
+        label = 'Mega Atom Stack',
+        weight = 10,
+        stack = true,
+    },
+
+	['nugets_pack'] = {
+        label = 'Nuggets pack',
+        weight = 10,
+        stack = true,
+    },
+
+	['nuggets_box'] = {
+        label = 'Nuggets box',
+        weight = 10,
+        stack = true,
+    },
+
+	['onion'] = {
+        label = 'Onion',
+        weight = 10,
+        stack = true,
+    },
+
+    ['tomato'] = {
+        label = 'Tomato',
+        weight = 10,
+        stack = true,
+    },
+
+	['onion_rings'] = {
+        label = 'Onion rings',
+        weight = 10,
+        stack = true,
+    },
+
+	['pickle'] = {
+        label = 'Pickle',
+        weight = 10,
+        stack = true,
+    },
+
+	['quantum_swine_supreme'] = {
+        label = 'Quantum Swine Supreme',
+        weight = 10,
+        stack = true,
+    },
+
+	['sfries'] = {
+        label = 'Small fries',
+        weight = 10,
+        stack = true,
+    },
+
+	['slice_lettuse'] = {
+        label = 'Slice of lettuse',
+        weight = 10,
+        stack = true,
+    },
+
+	['slice_onion'] = {
+        label = 'Slice of onion',
+        weight = 10,
+        stack = true,
+    },
+
+	['slice_pickle'] = {
+        label = 'Slice of pickle',
+        weight = 10,
+        stack = true,
+    },
+
+	['slice_tomato'] = {
+        label = 'Slice of tomato',
+        weight = 10,
+        stack = true,
+    },
+
+	['water_cup'] = {
+        label = 'Water cup',
+        weight = 10,
+        stack = true,
+    },
+
+	['cola_cup'] = {
+        label = 'Cola cup',
+        weight = 10,
+        stack = true,
+    },
+
+	['sprunk_cup'] = {
+        label = 'Sprunk cup',
+        weight = 10,
+        stack = true,
+    },
+
+	['yellowslush'] = {
+        label = 'Yellow Splash',
+        weight = 10,
+        stack = true,
+    },
+
+	['blueslush'] = {
+        label = 'Blue Burst',
+        weight = 10,
+        stack = true,
+    },
+
+	['greenslush'] = {
+        label = 'Green Fizz',
+        weight = 10,
+        stack = true,
+    },
+
+	['upnatom_cup'] = {
+        label = 'Empty cup',
+        weight = 10,
+        stack = true,
+    },

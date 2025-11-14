@@ -139,6 +139,8 @@ function SetPlayerStatus(status, boolen, deathCoords)
         local diedInVehicle = IsPedInAnyVehicle(PlayerPedId(), false)
         SetEntityHealth(PlayerPedId(), GetEntityMaxHealth(PlayerPedId()))
         LocalPlayer.state:set('Dead', { Status = boolen, LeftTime = Config.Cooldown.Dead, DiedInVeh = diedInVehicle}, true)
+        TriggerEvent('ars_ambulancejob:ForceDeathStatus', { Status = boolen, LeftTime = Config.Cooldown.Dead, DiedInVeh = diedInVehicle})
+
         if status then
             LocalPlayer.state:set('Helpup', nil, true)
             LocalPlayer.state:set('Injured', nil, true)

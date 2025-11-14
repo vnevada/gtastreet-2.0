@@ -61,6 +61,10 @@ AddEventHandler('baseevents:onPlayerDied', function(killedBy, pos)
     print(victim, killedBy, pos)
 end)
 
+
+
+
+
 AddEventHandler('baseevents:onPlayerKilled', function(killerId, deathData)
     local xPlayer = ESX.GetPlayerFromId(source)
     if xPlayer then

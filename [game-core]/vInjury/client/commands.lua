@@ -47,6 +47,8 @@ RegisterCommand('respawnme', function(source)
         SetEnableHandcuffs(PlayerPedId(), false)
         LocalPlayer.state.invBusy = true
         TriggerEvent('esx_ambulancejob:revive')
+    
+        TriggerEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = GetPlayerServerId(PlayerId()) })
     end
 end)
 
@@ -97,6 +99,8 @@ RegisterCommand('skipems', function(source, args)
     LocalPlayer.state:set('handCuff', false, true)
     SetEnableHandcuffs(PlayerPedId(), false)
     TriggerEvent('esx_ambulancejob:revive')
+    
+    TriggerEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = GetPlayerServerId(PlayerId()) })
 end)
 
 RegisterCommand('helpup', function(source, args)
