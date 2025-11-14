@@ -166,3 +166,55 @@ AddEventHandler('gameEventTriggered', function (name, args)
         end
     end
 end)
+
+
+-- AddEventHandler('gameEventTriggered', function(name, args)
+--     if name ~= 'CEventNetworkEntityDamage' then return end
+
+--     local victimPed = args[1]
+--     local attackerPed = args[2]
+
+--     if not DoesEntityExist(attackerPed) or not DoesEntityExist(victimPed) then return end
+
+--     local victimId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(victimPed))
+--     local attackerId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(attackerPed))
+
+--     if victimId ~= GetPlayerServerId(PlayerId()) then return end
+
+--     local bone = GetPedLastDamageBone(victimPed) or 0
+--     local weaponHash = 0
+--     if attackerPed and attackerPed ~= 0 then
+--         weaponHash = GetSelectedPedWeapon(attackerPed)
+--     end
+
+--     local victimCoords = GetEntityCoords(victimPed)
+--     local attackerCoords = GetEntityCoords(attackerPed)
+--     local dist = #(victimCoords - attackerCoords)
+
+
+--     TriggerServerEvent('vBodydamages:server:applyDamage', victimId, attackerId, weaponHash, bone, dist)
+-- end)
+
+RegisterNetEvent('vBodydamages:receiveDamage')
+AddEventHandler('vBodydamages:receiveDamage', function(damage, bodyPart, attackerId, weaponHash)
+    local ped = PlayerPedId()
+    local health = GetEntityHealth(ped)
+
+    -- Armor reduction for torso
+    if bodyPart == 'torso' then
+        local armor = GetPedArmour(ped)
+        if armor > 0 then
+            local reducedDamage = damage / 3
+            if armor > 60 then
+                reducedDamage = damage / 5
+            end
+            SetPedArmour(ped, math.max(armor - damage, 0))
+            damage = reducedDamage
+        end
+    end
+
+    SetEntityHealth(ped, math.floor(health - damage))
+
+    print(('[Damage Applied] %s dmg to %s on %s from weapon %s')
+        :format(damage, GetPlayerServerId(PlayerId()), bodyPart, weaponHash))
+end)

@@ -6,34 +6,34 @@ Config.Framework = "ESX" -- ESX or qbcore
 Config.JobName = "upnatom" -- Name of the job for script
 Config.EnableDebug = false -- Enable/Disable prints and showing box of ox_target 
 Config.MoneyToPlayer = true -- Money to player or to society
-Config.MoneyType = "money" -- Type of that player gets (money,bank)
+Config.MoneyType = "cash" -- Type of that player gets (money,bank)
 Config.Inventory = "ox_inventory" -- ox_inventory, qb-inventory
 Config.Target = "ox_target" -- ox_target, qb-target
 Config.Notify = "ox_lib" -- ox_lib, qbcore or ESX
 
 
 Config.EnableBossMenu = true
-Config.BossMenu = vector3(81.2303, 297.5403, 110.0000)
+Config.BossMenu = vector3(141.07, -1062.27, 22.96)
 
 Config.CashRegisters = {
     registerone = {
         name = "Register one",
-        coords = vector3(89.1013, 288.7926, 110.209),
+        coords = vector3(131.76, -1055.22, 22.96),
         radius = 0.3
     },
     registertwo = {
         name = "Register two",
-        coords = vector3(89.6977, 287.5588, 110.209),
+        coords = vector3(124.97, -1037.31, 29.28),
         radius = 0.3
     },
     registerthree = {
         name = "Register three",
-        coords = vector3(90.2006, 286.4326, 110.209),
+        coords = vector3(0.0, 0.0, 0.0),
         radius = 0.3
     },
     registerfour = {
         name = "Register four",
-        coords = vector3(94.4032, 284.4569, 109.6094),
+        coords = vector3(0.0, 0.0, 0.0),
         radius = 2
     },
 }
@@ -42,16 +42,16 @@ Config.RestaurantMenu = {
 
     Base = {
         prop = "bzzz_prop_restaurant_menu_c",
-        image = "https://cdn.discordapp.com/attachments/1096842238199341176/1198411261302558751/upnatom_menu.png?ex=65bece76&is=65ac5976&hm=53aa8797566f6e7bec4e7874ce72ae7a283e12716308cbfcd76cc5be7368e882&" -- Image in WEB folder if you want to change prices or smth
+        image = "https://cdn.discordapp.com/attachments/1407765115494989845/1413544720306540594/MENU.png?ex=6917f1db&is=6916a05b&hm=6c5de07a38bc5aae807ddcbc38f8c0d5268888bd178a54174268d5962c8192ce&" -- Image in WEB folder if you want to change prices or smth
     },
 
     Menu = {
         menuone = {
-            coords = vector4(88.803, 289.110, 110.127, -36.205),
+            coords = vector4(124.58, -1033.72, 29.28, 243.30),
             radius = 0.3,
         },
         menutwo = {
-            coords = vector4(90.549, 285.349, 110.124, -96.867),
+            coords = vector4(133.43, -1054.30, 22.96, 127.67),
             radius = 0.3,
         },
     }
@@ -59,11 +59,11 @@ Config.RestaurantMenu = {
 
 Config.EmployeeShop = {
     Ped = {
-        { model = "mp_m_shopkeep_01", coords = vector4(-1320.9181, -594.8862, 27.5936, 315.3703), scenario = "WORLD_HUMAN_SMOKING" },
+        { model = "mp_m_shopkeep_01", coords = vector4(134.98, -1056.18, 22.96, 332.83), scenario = "WORLD_HUMAN_SMOKING" },
     },
 }
 
-Config.CloakroomCoords = vector3(84.1585, 293.7143, 110.2095)
+Config.CloakroomCoords = vector3(121.74, -1030.54, 23.87)
 Config.SkinMenu = "illenium-appearance" --  illeium for illenium-appearance, fivem-appearance for fivem-appearance and esx_skin for esx_skin
 Config.Outfits = {
     [`mp_m_freemode_01`] = { -- Skin model
@@ -130,18 +130,18 @@ Config.Outfits = {
 
 Config.Blips = {
     ShopBlip = { -- Need to be diffrent value every time !
-        BlipCoords = vector3(81.0704, 297.2901, 110.2495), -- Blip coords
-        Sprite = 76, -- Blip Icon
+        BlipCoords = vector3(114.45, -1037.68, 29.31), -- Blip coords
+        Sprite = 52, -- Blip Icon
         Display = 4, -- Need to be 4 !
         Scale = 1.0, -- Size of blip
         Color = 1, -- Color
-        Name = "Up-N-Atom" -- Blip name
+        Name = "SOUTHSIDE BAKERY" -- Blip name
     },
 }
 
 Config.JobBlips = {
     EmployeeShop = { -- Need to be diffrent value every time !
-        BlipCoords = vector3(-1320.9181, -594.8862, 27.5936), -- Blip coords
+        BlipCoords = vector3(121.75, -1031.03, 23.87), -- Blip coords
         Sprite = 59, -- Blip Icon
         Display = 4, -- Need to be 4 !
         Scale = 1.0, -- Size of blip
@@ -263,7 +263,7 @@ Config.ShopItems = {
 Config.Grill = {
 
     Base = {
-        coords = vector3(93.8590, 291.8387, 110.2094),
+        coords = vector3(144.40, -1053.21, 22.96),
         radius = 0.2,
         targetIcon = "fas fa-box",
         scenario = 'PROP_HUMAN_BBQ',
@@ -305,7 +305,7 @@ Config.Grill = {
 Config.Slicing = {
 
     Base = {
-        coords = vector3(96.9690, 293.3385, 110.2094),
+        coords = vector3(147.55, -1054.21, 22.96),
         radius = 0.2,
         targetIcon = "fas fa-box",
         scenario = nil,
@@ -373,7 +373,7 @@ Config.Slicing = {
 Config.Frying = {
 
     Base = {
-        coords = vector3(93.1635, 292.1926, 110.2094),
+        coords = vector3(145.90, -1054.80, 22.96),
         radius = 0.5,
         targetIcon = "fas fa-box",
         scenario = nil,
@@ -441,7 +441,7 @@ Config.Frying = {
 Config.Packing = {
     
     Base = {
-        coords = vector3(93.1406, 291.0171, 110.2094),
+        coords = vector3(146.42, -1057.74, 22.96),
         radius = 0.5,
         targetIcon = "fas fa-box",
         scenario = nil,
@@ -600,7 +600,7 @@ Config.Packing = {
 Config.SlushMachine = {
     
     Base = {
-        coords = vector3(92.3338, 287.7467, 110.7094),
+        coords = vector3(147.64, -1057.84, 22.96),
         radius = 0.5,
         targetIcon = "fas fa-box",
         scenario = nil,
@@ -655,7 +655,7 @@ Config.SlushMachine = {
 Config.Drinks = {
     
     Base = {
-        coords = vector3(93.4792, 287.2223, 110.7094),
+        coords = vector3(142.94, -1060.66, 22.96),
         radius = 0.5,
         targetIcon = "fas fa-box",
         scenario = nil,
@@ -716,8 +716,8 @@ Config.Stashes = {
         TargetIcon = "fas fa-box",
         TargetLabel = "Stash",
         Slots = 20,
-        Weight = 50000, -- 50 KG
-        coords = vector3(88.6816, 291.9182, 110.2095),
+        Weight = 50000, -- 500 KG
+        coords = vector3(135.37, -1062.92, 22.96),
         radius = 0.5,
         job = "upnatom"
     },
@@ -728,8 +728,8 @@ Config.Stashes = {
         TargetIcon = "fas fa-box",
         TargetLabel = "Stash",
         Slots = 20,
-        Weight = 50000, -- 50 KG
-        coords = vector3(89.5695, 294.3047, 110.2095),
+        Weight = 50000, -- 500 KG
+        coords = vector3(134.54, -1060.49, 22.96),
         radius = 0.5,
         job = "upnatom"
     },
@@ -740,8 +740,8 @@ Config.Stashes = {
         TargetIcon = "fas fa-box",
         TargetLabel = "Stash",
         Slots = 20,
-        Weight = 50000, -- 50 KG
-        coords = vector3(91.5795, 288.7015, 110.5095),
+        Weight = 50000, -- 500 KG
+        coords = vector3(138.14, -1063.54, 22.96),
         radius = 0.5,
         job = "upnatom"
     },
@@ -753,7 +753,7 @@ Config.Stashes = {
         TargetLabel = "Table",
         Slots = 20,
         Weight = 50000, -- 50 KG
-        coords = vector3(86.4516, 285.9545, 109.6994),
+        coords = vector3(131.01, -1048.96, 24.00),
         radius = 0.3,
         job = nil
     },
@@ -897,7 +897,7 @@ Config.Stashes = {
         TargetLabel = "Tray",
         Slots = 20,
         Weight = 50000, -- 50 KG
-        coords = vector3(89.1917, 288.1156, 110.1300),
+        coords = vector3(128.86, -1053.62, 23.98),
         radius = 0.3,
         job = nil
     },

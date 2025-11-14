@@ -33,6 +33,13 @@ return {
 		-- 	durability = 0.2,
 		-- 	ammoname = 'ammo-paint',
 		-- },
+		
+		['WEAPON_GLOCKSEMI'] = {
+			label = 'GLOCKSEMI',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
 		['WEAPON_RADARGUN'] = {
 			label = 'Radar Gun',
 			weight = 600,

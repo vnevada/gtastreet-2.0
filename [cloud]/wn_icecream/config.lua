@@ -4,7 +4,7 @@ Config.Locale = 'en'
 Config.JobName = "polarice" -- Name of the job for script
 Config.EnableDebug = false -- Enable/Disable prints and showing box of ox_target 
 Config.MoneyToPlayer = true -- Money to player or to society
-Config.MoneyType = "money" -- Type of that player gets (money,bank)
+Config.MoneyType = "cash" -- Type of that player gets (money,bank)
 
 Config.EnableBossMenu = true
 Config.IceCreamBossmenu = vector3(271.1127, 126.3248, 104.4438)

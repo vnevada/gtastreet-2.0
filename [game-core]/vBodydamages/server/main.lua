@@ -53,3 +53,53 @@ end)
 RegisterServerEvent('vBodydamages:server:SetPlayerHelpUp', function(victim)
     TriggerClientEvent('vBodydamages:client:SetPlayerHelpUp', victim)
 end)
+
+
+
+
+
+RegisterNetEvent('vBodydamages:applyDamage')
+AddEventHandler('vBodydamages:applyDamage', function(victimId, attackerId, weaponHash, bone, dist)
+    local victimPlayer = ESX.GetPlayerFromId(victimId)
+    if not victimPlayer then return end
+
+    -- Base damage from config
+    local weaponData = Config.WeaponDamages[weaponHash] or { head = 10, torso = 5, hand = 5, leg = 5 }
+
+    -- Determine body part
+    local bodyPart
+    for partName, bones in pairs(Config.Bodypart) do
+        for _, boneId in pairs(bones) do
+            if boneId == bone then
+                bodyPart = partName
+                break
+            end
+        end
+        if bodyPart then break end
+    end
+    if not bodyPart then bodyPart = 'torso' end
+
+    local damage = weaponData[bodyPart] or 5
+
+    -- Distance scaling
+    local startDist, maxDist, minDamage = 5.0, 50.0, 5
+    if dist > startDist then
+        if dist >= maxDist then
+            damage = minDamage
+        else
+            local factor = 1 - ((dist - startDist) / (maxDist - startDist))
+            damage = math.max(damage * factor, minDamage)
+        end
+    end
+
+    -- Reduce damage if victim has reduceDamage
+    local reduce = victimPlayer.get('reduceDamage') or 0
+    if reduce > 0 then
+        damage = damage * (1 - reduce / 100)
+    end
+
+    local formattedDamage = string.format("%.2f", damage)
+    TriggerEvent('vBodydamages:server:SetPlayerDamages', GetPlayerServerId(NetworkGetPlayerIndexFromPed(args[2])), tonumber(weaponHash), bone, formattedDamage)
+
+    TriggerClientEvent('vBodydamages:receiveDamage', victimId, damage, bodyPart, attackerId, weaponHash)
+end)
