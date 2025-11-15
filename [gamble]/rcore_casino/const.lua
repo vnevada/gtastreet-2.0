@@ -180,7 +180,7 @@ machineModels[-1932041857] = {
     messageId = 1,
     maxBet = 500,
     jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    unluckyFactor = 7, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
@@ -1142,7 +1142,7 @@ LuckyWheelItems["Money1"] = {
     posibility = 100,
     soundName = "Win_Cash",
     animName = "win",
-    moneyReward = 2500
+    moneyReward = 250
 }
 
 LuckyWheelItems["Money2"] = {
@@ -1150,7 +1150,7 @@ LuckyWheelItems["Money2"] = {
     posibility = 90,
     soundName = "Win_Cash",
     animName = "win",
-    moneyReward = 5000
+    moneyReward = 500
 }
 
 LuckyWheelItems["Money3"] = {
@@ -1158,7 +1158,7 @@ LuckyWheelItems["Money3"] = {
     posibility = 80,
     soundName = "Win_Cash",
     animName = "win",
-    moneyReward = 7500
+    moneyReward = 750
 }
 
 LuckyWheelItems["Money4"] = {
@@ -1166,7 +1166,7 @@ LuckyWheelItems["Money4"] = {
     posibility = 70,
     soundName = "Win_Cash",
     animName = "win",
-    moneyReward = 10000
+    moneyReward = 1000
 }
 
 LuckyWheelItems["Money5"] = {
@@ -1174,39 +1174,39 @@ LuckyWheelItems["Money5"] = {
     posibility = 60,
     soundName = "Win_Cash",
     animName = "win",
-    moneyReward = 15000
+    moneyReward = 1500
 }
 
 LuckyWheelItems["Money6"] = {
     rotation = 325.0,
-    posibility = 50,
+    posibility = 20,
     soundName = "Win_Cash",
     animName = "win_big",
-    moneyReward = 20000
+    moneyReward = 2000
 }
 
 LuckyWheelItems["Money7"] = {
     rotation = 253.0,
-    posibility = 40,
+    posibility = 10,
     soundName = "Win_Cash",
     animName = "win_big",
-    moneyReward = 30000
+    moneyReward = 3000
 }
 
 LuckyWheelItems["Money8"] = {
     rotation = 109.0,
-    posibility = 30,
+    posibility = 6,
     soundName = "Win_Cash",
     animName = "win_big",
-    moneyReward = 40000
+    moneyReward = 4000
 }
 
 LuckyWheelItems["Money9"] = {
     rotation = 19.0,
-    posibility = 20,
+    posibility = 8,
     soundName = "Win_Cash",
     animName = "win_big",
-    moneyReward = 50000
+    moneyReward = 5000
 }
 
 LuckyWheelItems["Chips1"] = {
@@ -1214,7 +1214,7 @@ LuckyWheelItems["Chips1"] = {
     posibility = 100,
     soundName = "Win_Chips",
     animName = "win",
-    chipsReward = 10000
+    chipsReward = 1000
 }
 
 LuckyWheelItems["Chips2"] = {
@@ -1222,7 +1222,7 @@ LuckyWheelItems["Chips2"] = {
     posibility = 90,
     soundName = "Win_Chips",
     animName = "win",
-    chipsReward = 15000
+    chipsReward = 1500
 }
 
 LuckyWheelItems["Chips3"] = {
@@ -1230,7 +1230,7 @@ LuckyWheelItems["Chips3"] = {
     posibility = 80,
     soundName = "Win_Chips",
     animName = "win",
-    chipsReward = 20000
+    chipsReward = 2000
 }
 
 LuckyWheelItems["Chips4"] = {
@@ -1238,7 +1238,7 @@ LuckyWheelItems["Chips4"] = {
     posibility = 70,
     soundName = "Win_Chips",
     animName = "win_big",
-    chipsReward = 25000
+    chipsReward = 2500
 }
 
 LuckyWheelItems["Vehicle"] = {
@@ -1418,8 +1418,8 @@ CasinoInventoryItems = {
 PokerTableDatas = {}
 
 PokerHandBonus = {
-    StraightFlush = 500,
-    ThreeOfAKind = 400,
+    StraightFlush = 400,
+    ThreeOfAKind = 300,
     Straight = 300,
     Flush = 200,
     Pair = 100
@@ -1451,8 +1451,8 @@ PokerTableDatas[3] = {
     Banner = "casinoui_cards_three_high",
     Title = "Poker High Stakes",
     PlaceBetsTime = 40,
-    MinBetValueAntePlay = 1000,
-    MaxBetValueAntePlay = 50000,
+    MinBetValueAntePlay = 200,
+    MaxBetValueAntePlay = 5000,
     MinBetValuePairPlus = 1000,
     MaxBetValuePairPlus = 5000,
     VIP = true,
