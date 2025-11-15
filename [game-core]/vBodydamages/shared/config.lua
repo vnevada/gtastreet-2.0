@@ -32,8 +32,8 @@ Config.ReduceDamage = {
 	minDamage = 5, -- [[ Minimum damage after reduction ]]
 	HealthRateOnHitArmouur 		= 0.33, -- [[ Percentage of damage that will be applied to health when armor is present ]]
 	
-	FreshArmourRateOnHit 		= 1.4, -- [[ Percentage of damage that will be applied to armor when armor is above 60 ]]
-	ArmourRateOnHit 			= 1.2, -- [[ Percentage of damage that will be applied to armor when armor is lower than 60 ]]
+	FreshArmourRateOnHit 		= 1.2, -- [[ Percentage of damage that will be applied to armor when armor is above 60 ]]
+	ArmourRateOnHit 			= 1.0, -- [[ Percentage of damage that will be applied to armor when armor is lower than 60 ]]
 	
 	FreshHelmetRateOnHit 		= 1.5, -- [[ Percentage of damage that will be applied to helmet when armor is above 60 ]]
 	HelmetRateOnHit 			= 2, -- [[ Percentage of damage that will be applied to helmet when armor is lower than 60 ]]
@@ -42,7 +42,7 @@ Config.ReduceDamage = {
 Config.Fallback = { -- [[ closer to 1 is reducing damage faster ]]
 	['Ammo Pistol']  = 0.005,
 	['Ammo Shotgun'] = 0.03,
-	['Ammo SMG']     = 0.01,
+	['Ammo SMG']     = 0.005,
 	['Ammo Rifle']   = 0.002,
 	['Ammo Sniper']  = 0.0,
 }
@@ -311,7 +311,7 @@ Config.WeaponDamages = {
 		name  = 'Ammo Pistol', head  = 51, torso = 34, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK45`] = {
-		name  = 'Ammo Pistol', head  = 51, torso  = 25, hand   = 21, leg    = 21,
+		name  = 'Ammo Pistol', head  = 51, torso  = 26, hand   = 21, leg    = 21,
 	},
 	[`WEAPON_PFS9P80`] = {
 		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,

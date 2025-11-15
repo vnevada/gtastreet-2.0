@@ -1,5 +1,5 @@
 
-RegisterNetEvent('vBodydamages:server:SetPlayerDamages', function(victimId, attackerId, hash, bone, damage)
+RegisterNetEvent('vBodydamages:server:SetPlayerDamages', function(victimId, attackerId, hash, bone, damage, dist)
     local xPlayer = ESX.GetPlayerFromId(victimId)
     local xAttacker = 'Không xác định đối tượng'
 
@@ -23,13 +23,16 @@ RegisterNetEvent('vBodydamages:server:SetPlayerDamages', function(victimId, atta
             warning = true
         end
 
-        local content = ('**%s** đã bị tấn công bằng **%s** vào vị trí **%s** bởi **%s**'):format(xPlayer.getName(), caused, bone, xAttacker)
+        local formattedDamage = string.format("%.2f", damage)
+        local formattedDist = string.format("%.2f", dist)
+
+        local content = ('**%s** đã bị tấn công bằng **%s** vào vị trí **%s** sát thương: **%s** ở khoảng cách **%sm** bởi **%s**'):format(xPlayer.getName(), caused, bone, formattedDamage, formattedDist, xAttacker)
         TriggerEvent('AdminLog:server:DamageLogs', 10889513, 'Damage Log', content)
 
         response = json.decode(response[1].bodydamages)
         if not response then response = {} end
         
-        local formattedDamage = string.format("%.2f", damage)
+        
         
         table.insert(response, { timestamp = os.time(os.date("!*t")), warning = warning, bone = bone, damage = formattedDamage, caused = caused})
 
@@ -75,7 +78,7 @@ AddEventHandler('vBodydamages:applyDamage', function(victimId, attackerId, weapo
     end
     if not bodyPart then bodyPart = 'torso' end
 
-    local damage = weaponData[bodyPart] or 5
+    local damage = weaponData[bodyPart] or 10
 
     -- Distance scaling
     local minDis, maxDis, minDamage = Config.ReduceDamage.minRange, Config.ReduceDamage.maxRange, Config.ReduceDamage.minDamage

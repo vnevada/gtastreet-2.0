@@ -285,7 +285,7 @@ AddEventHandler('vBodydamages:receiveDamage', function(damage, bone, attackerId,
     end
 
     SetEntityHealth(ped, math.floor(health - dmgApply))
-	TriggerServerEvent('vBodydamages:server:SetPlayerDamages', GetPlayerServerId(PlayerId()), attackerId, weaponHash, bone, dmgApply)
+	TriggerServerEvent('vBodydamages:server:SetPlayerDamages', GetPlayerServerId(PlayerId()), attackerId, weaponHash, bone, dmgApply, dist)
 
     
 
@@ -298,9 +298,9 @@ AddEventHandler('vBodydamages:receiveDamage', function(damage, bone, attackerId,
 end)
 
 
-local ped = PlayerPedId()
-SetPedArmour(ped, 100)
-print('Armor set to:', GetPedArmour(ped))
+-- local ped = PlayerPedId()
+-- SetPedArmour(ped, 0)
+-- print('Armor set to:', GetPedArmour(ped))
 
 function isTorsoBone(bone)
     for _, b in ipairs(Config.Bodypart['torso']) do
