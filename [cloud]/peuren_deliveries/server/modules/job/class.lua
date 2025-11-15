@@ -1,3 +1,17 @@
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 Jobs = {
     ---Gets available packages to deliver
     ---@param job string
@@ -148,6 +162,23 @@ Jobs = {
             job.args.earnings *= job.pCount
             rewards.rankXp *= job.pCount
         end
+
+        local playerNames = {}
+        for _, v in pairs(job.players) do
+            local name = GetPlayerName(v.source) or ('Player %s'):format(v.source)
+            table.insert(playerNames, ('`%s`'):format(name))
+        end
+        
+        local playerNamesStr = table.concat(playerNames, "\n")
+
+        vCore.Discord.Log({
+            webhook = 'https://discord.com/api/webhooks/1438820980406353970/876rjRofhvwfwT7m15JVXUeucJVz8kWOa0LiWa2qGVSmY_DsduuGp5V8iR_4pNYv64B4',
+            name = "Cloudy",
+            color = "yellow",
+            title = "Delivery Job Payout",
+            content = ("A group of **%s people** has completed the job.\n\n**Players:**\n%s\n\nTotal payout per player: **$%s** | Total XP per player: **%s XP**")
+                :format(job.pCount, playerNamesStr, vCore.Util.format_number(math.ceil(job.args.earnings / job.pCount)), math.ceil(rewards.rankXp * stops / job.pCount)),
+        })
 
         for _,v in pairs(job.players) do
             local payout = math.ceil(job.args.earnings / job.pCount)

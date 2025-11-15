@@ -139,6 +139,72 @@ end, false, {
     }
 })
 
+
+local MakeJobAccess = {
+    ["char1:5f9b37aa8a9379e3829f5f16169ef712a656fbed"] = { "polarice", "upnatom" },
+    ["char1936:888ca9850cdbf60df15cdf91607dd856e20a0c91"] = { "polarice" },
+	["char1631:888ca9850cdbf60df15cdf91607dd856e20a0c91"] = { "polarice" },
+	
+}
+
+local function CanMakeJob(identifier, jobname)
+    local list = MakeJobAccess[identifier]
+    if not list then return false end
+    for i = 1, #list do
+        if list[i] == jobname then
+            return true
+        end
+    end
+    return false
+end
+
+local function GetHighestJobGrade(jobname)
+    local job = ESX.Jobs[jobname]
+    if not job then return nil end
+
+    local highest = nil
+    for grade, data in pairs(job.grades) do
+        if not highest or grade > highest then
+            highest = grade
+        end
+    end
+
+    return highest
+end
+
+
+ESX.RegisterCommand('user:makejob', 'user', function(xPlayer, args, showError)
+    local target = args.playerId
+    local jobname = args.jobname
+    if not target or not jobname then
+        return showError('Usage: /user:makejob [playerId] [jobname]')
+    end
+
+    local identifier = xPlayer.identifier
+    if not CanMakeJob(identifier, jobname) then
+        return showError('Not allowed.')
+    end
+
+    if not ESX.DoesJobExist(jobname, 0) then
+        return showError('Job does not exist with grade 0.')
+    end
+
+    target.setJob(jobname, GetHighestJobGrade(jobname))
+
+    xPlayer.showNotification(('Assigned %s to %s.'):format(target.name, jobname))
+    target.showNotification(('You have been assigned to %s.'):format(jobname))
+end, false, {
+    help = 'Assign allowed job (whitelisted per identifier)',
+    validate = true,
+    arguments = {
+        { name = 'playerId', help = 'ID', type = 'player' },
+        { name = 'jobname', help = 'Job', type = 'string' },
+    }
+})
+
+
+
+
 local upgrades = Config.SpawnVehMaxUpgrades and
 	{
 		--plate = "ADMINCAR",
