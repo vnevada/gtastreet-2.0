@@ -1271,7 +1271,7 @@ function ShowPlayerLocker(playerId, tag, category, id)
 
                 {name = 'WEAPON_MB590', ammo = 'ammo-shotgun'},
                 {name = 'WEAPON_CARBINERIFLE', ammo = 'ammo-rifle'},
-                {name = 'WEAPON_HK416A', ammo = 'ammo-rifle2'},
+                {name = 'WEAPON_HK416A5', ammo = 'ammo-rifle2'},
                 {name = 'WEAPON_HEAVYSNIPER', ammo = 'ammo-heavysniper'},
                 {name = 'WEAPON_XMR', ammo = 'ammo-heavysniper'},
             }
@@ -1288,7 +1288,7 @@ function ShowPlayerLocker(playerId, tag, category, id)
 
                         { value = 'WEAPON_MB590',  label = 'Mossberg-590 (3kg4)'},
                         { value = 'WEAPON_CARBINERIFLE', label = 'Carbine Rifle (7kg2)'},
-                        { value = 'WEAPON_HK416A', label = 'HK416A (7kg2)'},
+                        { value = 'WEAPON_HK416A5', label = 'HK416A (7kg2)'},
                         { value = 'WEAPON_HK416A', label = 'Carbine Rifle (7kg2)'},
                         { value = 'WEAPON_HEAVYSNIPER',  label = 'Heavy Sniper (12kg7)'},
                         { value = 'WEAPON_XMR',  label = 'Victus XMR (12kg7)'},
