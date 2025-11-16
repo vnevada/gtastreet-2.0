@@ -219,6 +219,7 @@ Config.WeaponAddon = {
 	['WEAPON_GLOCK18C'] = 0.01,
 	['WEAPON_GLOCK19'] = 0.01,
 	['WEAPON_HK416A'] = 0.01,
+	['WEAPON_HK416A5'] = 0.01,
 	['WEAPON_AK74'] = 0.01,
 	['WEAPON_M16A2'] = 0.01,
 	['WEAPON_GLOCK20'] = 0.01,
@@ -337,6 +338,9 @@ Config.WeaponDamages = {
 	[`WEAPON_GLOCK19X`] = {
 		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
 	},
+	[`WEAPON_GLOCK19`] = {
+		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+	},
 	[`WEAPON_GLOCK29AUTO`] = {
 		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
 	},
@@ -365,6 +369,10 @@ Config.WeaponDamages = {
 	},
 
 	[`WEAPON_HK416A`] = {
+		name  = 'Ammo Rifle', head  = 66, torso = 40, hand  = 25, leg   = 25
+	},
+
+	[`WEAPON_HK416A5`] = {
 		name  = 'Ammo Rifle', head  = 66, torso = 40, hand  = 25, leg   = 25
 	},
 

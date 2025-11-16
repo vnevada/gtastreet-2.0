@@ -1,5 +1,22 @@
 local v = exports.core_function
 
+local ESX = exports['es_extended']:getSharedObject()
+
+local vCore
+
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 Citizen.CreateThread(function()
     GlobalState.OOCChanel = false
 
@@ -121,13 +138,48 @@ end)
 RegisterCommand('bads', function(source, args)
     local playerId = GetPlayerServerId(PlayerId())
 
-    if LocalPlayer.state.Moderator < 1 then return end
+    local allowedJobs = {
+        dwcardealer = true,
+        tuner = true,
+        electricity = true,
+        upnatom = true,
+        bennymechanic = true,
+        casino = true,
 
-    if string.len(tostring(table.concat(args, " "))) == 0 then return v:SendClientMessage(playerId, 255, 255, 255, "Sử dụng: ~r~/bads [nội dung]~w~ - Để quảng cáo cho doanh nghiệp toàn thành phố.") end
+    }
 
-    TriggerServerEvent('vRoleplayCommands:server:SendDiscordLogs', Config.Commands['bads'].hook, ('**[/bads]** %s (%s): %s'):format(LocalPlayer.state.playerName, playerId, table.concat(args, " ")))
-    TriggerServerEvent('RoleplayCommands:server:Advertisement', playerId, 'bads', table.concat(args, " "))
+    local xPlayer = ESX.GetPlayerData()
+    local job = ESX.GetPlayerData().job
+    local isJobAllowed = false
+
+    -- vCore.Util.dumpTable(job)
+
+    -- print('Is Job allow ' .. job.name .. ' with grade ' .. job.grade)
+    if job and allowedJobs[job.name] and job.grade >= 2 then
+        isJobAllowed = true
+        
+    end
+
+    if LocalPlayer.state.Moderator < 1 and not isJobAllowed then
+        -- print('Player is not a moderator and does not have an allowed job for /bads command')
+        return
+    end
+
+    if string.len(tostring(table.concat(args, " "))) == 0 then
+        return v:SendClientMessage(playerId, 255, 255, 255,
+            "Sử dụng: ~r~/bads [nội dung]~w~ - Để quảng cáo cho doanh nghiệp toàn thành phố.")
+    end
+
+    TriggerServerEvent('vRoleplayCommands:server:SendDiscordLogs',
+        Config.Commands['bads'].hook,
+        ('**[/bads]** %s (%s): %s'):format(LocalPlayer.state.playerName, playerId, table.concat(args, " "))
+    )
+
+    TriggerServerEvent('RoleplayCommands:server:Advertisement',
+        playerId, 'bads', table.concat(args, " ")
+    )
 end)
+
 
 
 RegisterCommand('me', function(source, args)
