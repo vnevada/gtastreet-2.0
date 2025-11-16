@@ -235,7 +235,7 @@ WeaponsByHash = {
 		Name = "GLOCK18C",
 		NameSec = 'WEAPON_GLOCK18C',
 		ModelHashKey = "w_pi_glock18c",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.5, yaw = 2.5, force = 2.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.5, yaw = 2.3, force = 2.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 	[GetHashKey('WEAPON_TEC9')] =
@@ -297,8 +297,44 @@ WeaponsByHash = {
 		PickupName = 'PICKUP_WEAPON_GLOCKSEMI',
 		Name = "GLOCKSEMI",
 		NameSec = 'WEAPON_GLOCKSEMI',
-		ModelHashKey = "w_pi_glock20",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.2, yaw = 2.3, force = 2.0 },
+		ModelHashKey = "w_pi_glocksemi",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_GLOCKSEMIG')] =
+	{
+		PickupName = 'PICKUP_WEAPON_GLOCKSEMIG',
+		Name = "GLOCKSEMI Green",
+		NameSec = 'WEAPON_GLOCKSEMIG',
+		ModelHashKey = "w_pi_glocksemig",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_GLOCKSEMIP')] =
+	{
+		PickupName = 'PICKUP_WEAPON_GLOCKSEMIP',
+		Name = "GLOCKSEMI Purple",
+		NameSec = 'WEAPON_GLOCKSEMIP',
+		ModelHashKey = "w_pi_glocksemip",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_GLOCKSEMIB')] =
+	{
+		PickupName = 'PICKUP_WEAPON_GLOCKSEMIB',
+		Name = "GLOCKSEMI Blue",
+		NameSec = 'WEAPON_GLOCKSEMIB',
+		ModelHashKey = "w_pi_glocksemib",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
+		components = { suppressor = nil, grip = nil }
+	},
+	[GetHashKey('WEAPON_GLOCKSEMIGR')] =
+	{
+		PickupName = 'PICKUP_WEAPON_GLOCKSEMIGR',
+		Name = "GLOCKSEMI Grey",
+		NameSec = 'WEAPON_GLOCKSEMIGR',
+		ModelHashKey = "w_pi_glocksemigr",
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.3, force = 2.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 	[GetHashKey('WEAPON_J941PSL')] =

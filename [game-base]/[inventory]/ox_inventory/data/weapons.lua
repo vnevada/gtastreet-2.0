@@ -33,13 +33,18 @@ return {
 		-- 	durability = 0.2,
 		-- 	ammoname = 'ammo-paint',
 		-- },
-		
-		['WEAPON_GLOCKSEMI'] = {
-			label = 'GLOCKSEMI',
-			weight = 3000,
-			durability = 0.4,
-			ammoname = 'ammo-9',
-		},
+		['WEAPON_HK416G'] = {
+            label = 'HK416G',
+            weight = 4400,
+            durability = 0.03,
+            ammoname = 'ammo-rifle',
+        },
+        ['WEAPON_AR15'] = {
+            label = 'AR-15',
+            weight = 4100,
+            durability = 0.03,
+            ammoname = 'ammo-rifle',
+        },
 		['WEAPON_RADARGUN'] = {
 			label = 'Radar Gun',
 			weight = 600,
@@ -969,7 +974,37 @@ return {
 			weight = 3000,	
 			durability = 0.4,	
 			ammoname = 'ammo-9',
-    	},  
+    	},
+		['WEAPON_GLOCKSEMI'] = { 
+			label = 'GLOCKSEMI-Laser Red', 		    
+			weight = 3000,	
+			durability = 0.4,	
+			ammoname = 'ammo-9',
+    	},
+		['WEAPON_GLOCKSEMIG'] = { 
+			label = 'GLOCKSEMI-Laser Green', 		    
+			weight = 3000,	
+			durability = 0.4,	
+			ammoname = 'ammo-9',
+    	},    
+		['WEAPON_GLOCKSEMIB'] = { 
+			label = 'GLOCKSEMI-Laser Blue', 		    
+			weight = 3000,	
+			durability = 0.4,	
+			ammoname = 'ammo-9',
+    	},
+		['WEAPON_GLOCKSEMIGR'] = { 
+			label = 'GLOCKSEMI-Laser Gray', 		    
+			weight = 3000,	
+			durability = 0.4,	
+			ammoname = 'ammo-9',
+    	},
+		['WEAPON_GLOCKSEMIP'] = { 
+			label = 'GLOCKSEMI-Laser Purple', 		    
+			weight = 3000,	
+			durability = 0.4,	
+			ammoname = 'ammo-9',
+    	}   
 
 	},
 

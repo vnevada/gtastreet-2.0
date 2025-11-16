@@ -3,7 +3,7 @@ Config = {}--Don't touch this
 Config.ApplyOutfit = false
 Config.RequiredJob = false--Required job to access the delivery job, Config.RequiredJob = "you job name here"
 Config.MailCollectingProgress = 5000--Progress bar when collecting mail
-Config.RemovePenaltyXP = 150 --Remove rank XP from a player if he cancels a job
+Config.RemovePenaltyXP = 200 --Remove rank XP from a player if he cancels a job
 Config.MaxConcurrentStarts = 1 -- Maximum number of groups that can be starting jobs simultaneously
 Config.GroupMemberLimit = 4 --How many players can be in a single group, to disable this option set it to false
 Config.PedRenderDistance = 25--The distance required to be to a gruppe 6 ped to be able to see it
@@ -205,8 +205,8 @@ Config.Jobs = {--Don't touch this
         description = 'Giao thư và hóa đơn quanh khu dân cư. Phù hợp cho người mới vào công ty',
         stock = 'mail', --what type of stock inventory to use        
         multiplayer = true, --Mail boy is always singleplayer
-        packages = {min = 3, max = 5 },--Packages amount
-        stops = {min = 4, max = 5},--Delivery location amount
+        packages = {min = 6, max = 8 },--Packages amount
+        stops = {min = 6, max = 8},--Delivery location amount
         level = 1,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
@@ -246,14 +246,14 @@ Config.Jobs = {--Don't touch this
         description = 'Bạn sẽ lái xe và thu thập hoặc giao các gói hàng có giá trị nhỏ',
         stock = 'small', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 6, max = 10 },--Packages amount
-        stops = {min = 3, max = 4},--Delivery location amount
+        packages = {min = 12, max = 20 },--Packages amount
+        stops = {min = 12, max = 20},--Delivery location amount
         level = 2,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 100, --How much is paid for one single successful pickup/delivery job
+            perStop = 80, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = false, --Multiply this number by the group count
-            rankXp = 100 --Add rank xp after finished delivery
+            rankXp = 70 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -302,14 +302,14 @@ Config.Jobs = {--Don't touch this
         description = 'Bạn sẽ lái xe và nhận hoặc giao các gói hàng có giá trị trung bình',
         stock = 'medium', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 4, max = 8 },--Packages amount
-        stops = {min = 3, max = 4},
+        packages = {min = 15, max = 20 },--Packages amount
+        stops = {min = 15, max = 20},
         level = 3,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 150, --How much is paid for one single successful pickup/delivery job
-            groupMultiplier = true, --Multiply this number by the group count
-            rankXp = 200 --Add rank xp after finished delivery
+            perStop = 100, --How much is paid for one single successful pickup/delivery job
+            groupMultiplier = false, --Multiply this number by the group count
+            rankXp = 80 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -358,14 +358,14 @@ Config.Jobs = {--Don't touch this
         description = 'Bạn sẽ lái xe và nhận hoặc giao các gói hàng có giá trị cao',
         stock = 'large', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 5, max = 10 },--Packages amount
-        stops = {min = 2, max = 3},
+        packages = {min = 15, max = 20 },--Packages amount
+        stops = {min = 15, max = 20},
         level = 4,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 200, --How much is paid for one single successful pickup/delivery job
-            groupMultiplier = true, --Multiply this number by the group count
-            rankXp = 300 --Add rank xp after finished delivery
+            perStop = 150, --How much is paid for one single successful pickup/delivery job
+            groupMultiplier = false, --Multiply this number by the group count
+            rankXp = 120 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -420,11 +420,11 @@ Config.Ranks = {--Don't touch this
             job = 'small_value'--When a player reaches this rank level he unlocks this job type
         },
         [3] = {--Rank level id
-            minXP = 12000,--minimum needed xp to unlock this level
+            minXP = 20000,--minimum needed xp to unlock this level
             job = 'medium_value'--When a player reaches this rank level he unlocks this job type
         },
         [4] = {--Rank level id
-            minXP = 25000,--minimum needed xp to unlock this level
+            minXP = 40000,--minimum needed xp to unlock this level
             job = 'high_value'--When a player reaches this rank level he unlocks this job type
         },
     }
