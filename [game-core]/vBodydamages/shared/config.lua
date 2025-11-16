@@ -25,7 +25,7 @@ Config.Bodydamages = {
 Config.ReduceDamage = {
 	Enable = true,
 	Clothes = {
-		HelmetIndex = { 257, 258} -- [[ Helmet Prop Index to reduce head damage ]]
+		HelmetIndex = { 256, 257} -- [[ index /clothing trong idnex server - 1 = index trong cfg vi du non 257 thi add vao cfg 256 Helmet Prop Index to reduce head damage ]]
 	},
 	minRange = 5.0,  -- [[ Minimum range to apply damage reduction ]]
 	maxRange = 150.0, -- [[ Maximum range to apply damage reduction ]]
@@ -35,8 +35,8 @@ Config.ReduceDamage = {
 	FreshArmourRateOnHit 		= 1.2, -- [[ Percentage of damage that will be applied to armor when armor is above 60 ]]
 	ArmourRateOnHit 			= 1.0, -- [[ Percentage of damage that will be applied to armor when armor is lower than 60 ]]
 	
-	FreshHelmetRateOnHit 		= 1.5, -- [[ Percentage of damage that will be applied to helmet when armor is above 60 ]]
-	HelmetRateOnHit 			= 2, -- [[ Percentage of damage that will be applied to helmet when armor is lower than 60 ]]
+	FreshHelmetRateOnHit 		= 1.3, -- [[ Percentage of damage that will be applied to helmet when armor is above 60 ]]
+	HelmetRateOnHit 			= 1.0, -- [[ Percentage of damage that will be applied to helmet when armor is lower than 60 ]]
 }
 
 Config.Fallback = { -- [[ closer to 1 is reducing damage faster ]]
@@ -219,6 +219,7 @@ Config.WeaponAddon = {
 	['WEAPON_GLOCK18C'] = 0.01,
 	['WEAPON_GLOCK19'] = 0.01,
 	['WEAPON_HK416A'] = 0.01,
+	['WEAPON_HK416A5'] = 0.01,
 	['WEAPON_AK74'] = 0.01,
 	['WEAPON_M16A2'] = 0.01,
 	['WEAPON_GLOCK20'] = 0.01,
@@ -341,6 +342,9 @@ Config.WeaponDamages = {
 	[`WEAPON_GLOCK19X`] = {
 		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
+	[`WEAPON_GLOCK19`] = {
+		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+	},
 	[`WEAPON_GLOCK29AUTO`] = {
 		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
@@ -386,6 +390,10 @@ Config.WeaponDamages = {
 	},
 
 	[`WEAPON_HK416A`] = {
+		name  = 'Ammo Rifle', head  = 66, torso = 40, hand  = 25, leg   = 25
+	},
+
+	[`WEAPON_HK416A5`] = {
 		name  = 'Ammo Rifle', head  = 66, torso = 40, hand  = 25, leg   = 25
 	},
 

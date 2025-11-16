@@ -188,6 +188,12 @@ return {
 			durability = 0.4,
 			ammoname = 'ammo-9',
 		},
+		['WEAPON_GLOCK19'] = {
+			label = 'Glock-20',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
 		['WEAPON_FN509'] = {
 			label = 'FN509',
 			weight = 3000,
@@ -221,7 +227,13 @@ return {
 			durability = 0.03,
 			ammoname = 'ammo-rifle2',
 		},
-
+		['WEAPON_HK416A5'] = {
+			label = 'HK416A',
+			weight = 8000,
+			durability = 0.03,
+			ammoname = 'ammo-rifle2',
+		},
+		
 		['WEAPON_ADVANCEDRIFLE'] = {
 			label = 'Advanced Rifle',
 			weight = 3100,
