@@ -32,8 +32,8 @@ Config.ReduceDamage = {
 	minDamage = 5, -- [[ Minimum damage after reduction ]]
 	HealthRateOnHitArmouur 		= 0.33, -- [[ Percentage of damage that will be applied to health when armor is present ]]
 	
-	FreshArmourRateOnHit 		= 1.4, -- [[ Percentage of damage that will be applied to armor when armor is above 60 ]]
-	ArmourRateOnHit 			= 1.2, -- [[ Percentage of damage that will be applied to armor when armor is lower than 60 ]]
+	FreshArmourRateOnHit 		= 1.2, -- [[ Percentage of damage that will be applied to armor when armor is above 60 ]]
+	ArmourRateOnHit 			= 1.0, -- [[ Percentage of damage that will be applied to armor when armor is lower than 60 ]]
 	
 	FreshHelmetRateOnHit 		= 1.5, -- [[ Percentage of damage that will be applied to helmet when armor is above 60 ]]
 	HelmetRateOnHit 			= 2, -- [[ Percentage of damage that will be applied to helmet when armor is lower than 60 ]]
@@ -42,7 +42,7 @@ Config.ReduceDamage = {
 Config.Fallback = { -- [[ closer to 1 is reducing damage faster ]]
 	['Ammo Pistol']  = 0.005,
 	['Ammo Shotgun'] = 0.03,
-	['Ammo SMG']     = 0.01,
+	['Ammo SMG']     = 0.005,
 	['Ammo Rifle']   = 0.002,
 	['Ammo Sniper']  = 0.0,
 }
@@ -250,6 +250,10 @@ Config.WeaponAddon = {
 
 	['WEAPON_GLOCK17G4T'] = 0.01,
 	['WEAPON_GLOCKSEMI'] = 0.01,
+	['WEAPON_GLOCKSEMIB'] = 0.01,
+	['WEAPON_GLOCKSEMIG'] = 0.01,
+	['WEAPON_GLOCKSEMIGR'] = 0.01,
+	['WEAPON_GLOCKSEMIP'] = 0.01,
 	['WEAPON_J941PSL'] = 0.01,
 	['WEAPON_RENETTI'] = 0.01,
 	['WEAPON_B1911'] = 0.01,
@@ -301,54 +305,71 @@ Config.WeaponDamages = {
 		name  = 'Ammo Paint', head  = 30, torso = 15, hand  = 15, leg   = 15,
 	},
 	[`WEAPON_GLOCK20`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 		decay = 0.010,
 	},
 	[`WEAPON_G2CTX`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_SNUBNOSED`] = {
 		name  = 'Ammo Pistol', head  = 51, torso = 34, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK45`] = {
-		name  = 'Ammo Pistol', head  = 51, torso  = 25, hand   = 21, leg    = 21,
+		name  = 'Ammo Pistol', head  = 51, torso  = 26, hand   = 21, leg    = 21,
 	},
 	[`WEAPON_PFS9P80`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_G26`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK17`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK18C`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK19PATRIOT`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK19SWITCH`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK19TAN`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK19X`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_GLOCK29AUTO`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_TEC9`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_FN509`] = {
-		name  = 'Ammo Pistol', head  = 51, torso = 25, hand  = 21, leg   = 21,
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
 	},
 	[`WEAPON_HKMP5K`] = {
 		name  = 'Ammo SMG', head  = 28, torso = 18, hand  = 18, leg   = 18,
 	},
+	[`WEAPON_GLOCKSEMI`] = {
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
+	},
+	[`WEAPON_GLOCKSEMIB`] = {
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
+	},
+	[`WEAPON_GLOCKSEMIG`] = {
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
+	},
+	[`WEAPON_GLOCKSEMIGR`] = {
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
+	},
+	[`WEAPON_GLOCKSEMIP`] = {
+		name  = 'Ammo Pistol', head  = 51, torso = 26, hand  = 21, leg   = 21,
+	},
+	
+	
 	
 
 	---------------------------------------------------- Rifles ----------------------------------------------------

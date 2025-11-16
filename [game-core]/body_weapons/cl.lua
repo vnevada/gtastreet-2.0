@@ -117,6 +117,11 @@ local weaponList = {
     {name = 'FN509',                    label = 'WEAPON_FN509',                 object = 'w_pi_fn509'},
     {name = 'MP5',                    label = 'WEAPON_HKMP5K',                 object = 'w_sb_hkmp5k'},
     {name = 'PFS9P80',                 label = 'WEAPON_PFS9P80',               object = 'w_pi_pfs9p80'},
+    {name = 'GLOCKSEMI',                 label = 'WEAPON_GLOCKSEMI',               object = 'w_pi_glocksemi'},
+    {name = 'GLOCKSEMIB',                 label = 'WEAPON_GLOCKSEMIB',               object = 'w_pi_glocksemib'},
+    {name = 'GLOCKSEMIG',                 label = 'WEAPON_GLOCKSEMIG',               object = 'w_pi_glocksemig'},  
+    {name = 'GLOCKSEMIGR',                 label = 'WEAPON_GLOCKSEMIGR',               object = 'w_pi_glocksemigr'},
+    {name = 'GLOCKSEMIP',                 label = 'WEAPON_GLOCKSEMIP',               object = 'w_pi_glocksemip'},  
 
 }
 
