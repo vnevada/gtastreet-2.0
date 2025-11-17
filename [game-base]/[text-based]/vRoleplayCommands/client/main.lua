@@ -143,9 +143,13 @@ RegisterCommand('bads', function(source, args)
         tuner = true,
         electricity = true,
         upnatom = true,
+        hayesmechanic = true,
         bennymechanic = true,
         casino = true,
-
+        police = true,
+        ambulance = true,
+        ems = true,
+        carwash = true,
     }
 
     local xPlayer = ESX.GetPlayerData()
