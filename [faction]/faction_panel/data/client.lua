@@ -1266,6 +1266,7 @@ function ShowPlayerLocker(playerId, tag, category, id)
                 {name = 'WEAPON_GLOCK17', ammo = 'ammo-9'},
 
                 {name = 'WEAPON_GLOCK20', ammo = 'ammo-9'},
+                {name = 'WEAPON_GLOCK19', ammo = 'ammo-9'},
                 {name = 'WEAPON_FN509', ammo = 'ammo-9'},
                 {name = 'WEAPON_HKMP5K', ammo = 'ammo-9'},
 
@@ -1283,6 +1284,7 @@ function ShowPlayerLocker(playerId, tag, category, id)
                         { value = 'WEAPON_GLOCK17', label = 'Glock-17 (785g)'},
 
                         { value = 'WEAPON_GLOCK20', label = 'Glock-20 (785g)'},
+                        { value = 'WEAPON_GLOCK19', label = 'Glock-19 (785g)'},
                         { value = 'WEAPON_FN509', label = 'FN-509'},
                         { value = 'WEAPON_HKMP5K', label = 'H&K MP5K'},
 
