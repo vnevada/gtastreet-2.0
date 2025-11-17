@@ -192,8 +192,8 @@ Config.Center = {--Don't touch this
 
         mail = { label = 'Mail stock', limit = 100 },
         small = { label = 'Small package stock', limit = 80 },
-        medium = { label = 'Medium package stock', limit = 70 },
-        large = { label = 'Large package stock', limit = 60 },
+        medium = { label = 'Medium package stock', limit = 50 },
+        large = { label = 'Large package stock', limit = 40 },
     },
 }
 
@@ -210,7 +210,7 @@ Config.Jobs = {--Don't touch this
         level = 1,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 20, --How much is paid for one single successful pickup/delivery job
+            perStop = 50, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = false, --Multiply this number by the group count
             rankXp = 50 --Add rank xp after finished delivery
         },
@@ -246,14 +246,14 @@ Config.Jobs = {--Don't touch this
         description = 'Bạn sẽ lái xe và thu thập hoặc giao các gói hàng có giá trị nhỏ',
         stock = 'small', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 12, max = 20 },--Packages amount
-        stops = {min = 12, max = 20},--Delivery location amount
+        packages = {min = 10, max = 12 },--Packages amount
+        stops = {min = 10, max = 12},--Delivery location amount
         level = 2,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 80, --How much is paid for one single successful pickup/delivery job
+            perStop = 60, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = false, --Multiply this number by the group count
-            rankXp = 70 --Add rank xp after finished delivery
+            rankXp = 60 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -302,14 +302,14 @@ Config.Jobs = {--Don't touch this
         description = 'Bạn sẽ lái xe và nhận hoặc giao các gói hàng có giá trị trung bình',
         stock = 'medium', --what type of stock inventory to use
         multiplayer = true, --Is this job multiplayer? (true/false)
-        packages = {min = 15, max = 20 },--Packages amount
-        stops = {min = 15, max = 20},
+        packages = {min = 10, max = 15 },--Packages amount
+        stops = {min = 10, max = 15},
         level = 3,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 100, --How much is paid for one single successful pickup/delivery job
+            perStop = 70, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = false, --Multiply this number by the group count
-            rankXp = 80 --Add rank xp after finished delivery
+            rankXp = 70 --Add rank xp after finished delivery
         },
 
         cargo = {
@@ -363,9 +363,9 @@ Config.Jobs = {--Don't touch this
         level = 4,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 150, --How much is paid for one single successful pickup/delivery job
+            perStop = 80, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = false, --Multiply this number by the group count
-            rankXp = 120 --Add rank xp after finished delivery
+            rankXp = 50 --Add rank xp after finished delivery
         },
 
         cargo = {

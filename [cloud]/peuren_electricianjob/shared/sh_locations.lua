@@ -11,7 +11,7 @@ Config.Job = {
     rewards = {--Payout after doing the jobs
         account = 'cash',
         groupMultiplier = true, --Multiply this reward by the group count
-        amount = { min = 5 , max = 25 } --Per fixed electrical problem
+        amount = { min = 10 , max = 30 } --Per fixed electrical problem
     },
 
     timeBetweenNewCalls = { min = 15, sec = 0 },--Time in seconds between new calls popping up
