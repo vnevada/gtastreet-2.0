@@ -18,13 +18,13 @@ Config.Contracts = {
         rewards = {
             Rank = {
                 groupMultiplier = true, --Multiply this reward by the group count
-                amount = { min = 100 , max = 200 } --Per bags
+                amount = { min = 10 , max = 20 } --Per bags
             },
 
             Money = {
                 account = 'bank',
                 groupMultiplier = true, --Multiply this reward by the group count
-                amount = { min = 100 , max = 200 } --Per bags
+                amount = { min = 10 , max = 20 } --Per bags
             }
         },
         stops = {
@@ -105,7 +105,7 @@ Config.Contracts = {
             Money = {
                 account = 'bank',
                 groupMultiplier = true, --Multiply this reward by the group count
-                amount = { min = 100 , max = 200 } --Per bags
+                amount = { min = 10 , max = 20 } --Per bags
             }
         },
         stops = {
@@ -207,7 +207,7 @@ Config.Contracts = {
             Money = {
                 account = 'bank',
                 groupMultiplier = true, --Multiply this reward by the group count
-                amount = { min = 100 , max = 200 } --Per bags
+                amount = { min = 10 , max = 20 } --Per bags
             }
         },
         stops = {

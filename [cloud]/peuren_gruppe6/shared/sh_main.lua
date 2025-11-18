@@ -6,11 +6,11 @@ Config.Keybinds = {
 
 Config.PedRenderDistance = 20--The distance required to be to a gruppe 6 ped to be able to see it
 Config.BagRenderDistance = 20--The distance required to be to a gruppe 6 vehicle to be able to see the bags inside of the vehicle
-Config.JobXPQuitPenalty = 100--How much to remove rank XP points from group leader for not finishing the job, to disable this option set it to false
+Config.JobXPQuitPenalty = 500--How much to remove rank XP points from group leader for not finishing the job, to disable this option set it to false
 Config.GroupMemberLimit = 10 --How many players can be in a single group, to disable this option set it to false
 Config.ApplyOutfit = true--Apply configured job uniform to player when he starts the work?
 Config.TabletCommand = false--Tablet open command or just set it to false, example: Config.TabletCommand = 'tablet'
-Config.RequiredJob = false--Required job to access the gruppe6 job, Config.RequiredJob = "your job name here"
+Config.RequiredJob = true--Required job to access the gruppe6 job, Config.RequiredJob = "your job name here"
 Config.TabletItem = 'gruppe6_tablet'--If you want to disable this set it to Config.TabletItem = false
 
 Config.JobTextUI = {
@@ -33,12 +33,12 @@ Config.Dispatch = {
 
 Config.Robbery = {
     enabled = true,--Enable bank vehicle robbery?
-    requiredWeapon = false,--Should the player have a weapon to start the robbery?
+    requiredWeapon = true,--Should the player have a weapon to start the robbery?
     robberyTime = 5000,--How long does the robbery take in ms?
     callPoliceChance = 50,--Chance to call police during robbery, 0-100%
     rewards = {
         type = 'item', --item, money,
-        name  = 'black_money',--item or account name
+        name  = 'dirty_money',--item or account name
         amount = { min = 5, max = 10 }--Amount you get per bag/crate in the vehicle
     }
 }
@@ -149,11 +149,11 @@ Config.Ranks = {--Don't touch this
             job = 'atm'--When a player reaches this rank level he unlocks this job type
         },
         [2] = {--Rank level id
-            minXP = 5000,--minimum needed xp to unlock this level
+            minXP = 500000,--minimum needed xp to unlock this level
             job = 'bank'--When a player reaches this rank level he unlocks this job type
         },
         [8] = {--Rank level id
-            minXP = 10000,--minimum needed xp to unlock this level
+            minXP = 1000000,--minimum needed xp to unlock this level
             job = 'vault'--When a player reaches this rank level he unlocks this job type
         }
     }
