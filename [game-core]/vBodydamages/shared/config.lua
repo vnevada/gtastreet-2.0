@@ -25,7 +25,7 @@ Config.Bodydamages = {
 Config.ReduceDamage = {
 	Enable = true,
 	Clothes = {
-		HelmetIndex = { 256, 257} -- [[ index /clothing trong idnex server - 1 = index trong cfg vi du non 257 thi add vao cfg 256 Helmet Prop Index to reduce head damage ]]
+		HelmetIndex = { 256, 257, 260, 261, 265, 266} -- [[ index /clothing trong idnex server - 1 = index trong cfg vi du non 257 thi add vao cfg 256 Helmet Prop Index to reduce head damage ]]
 	},
 	minRange = 5.0,  -- [[ Minimum range to apply damage reduction ]]
 	maxRange = 150.0, -- [[ Maximum range to apply damage reduction ]]
