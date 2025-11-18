@@ -308,7 +308,7 @@ Config.Jobs = {--Don't touch this
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
             perStop = 70, --How much is paid for one single successful pickup/delivery job
-            groupMultiplier = false, --Multiply this number by the group count
+            groupMultiplier = true, --Multiply this number by the group count
             rankXp = 70 --Add rank xp after finished delivery
         },
 
@@ -363,8 +363,8 @@ Config.Jobs = {--Don't touch this
         level = 4,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 80, --How much is paid for one single successful pickup/delivery job
-            groupMultiplier = false, --Multiply this number by the group count
+            perStop = 70, --How much is paid for one single successful pickup/delivery job
+            groupMultiplier = true, --Multiply this number by the group count
             rankXp = 50 --Add rank xp after finished delivery
         },
 
@@ -420,11 +420,11 @@ Config.Ranks = {--Don't touch this
             job = 'small_value'--When a player reaches this rank level he unlocks this job type
         },
         [3] = {--Rank level id
-            minXP = 20000,--minimum needed xp to unlock this level
+            minXP = 200000,--minimum needed xp to unlock this level
             job = 'medium_value'--When a player reaches this rank level he unlocks this job type
         },
         [4] = {--Rank level id
-            minXP = 40000,--minimum needed xp to unlock this level
+            minXP = 400000,--minimum needed xp to unlock this level
             job = 'high_value'--When a player reaches this rank level he unlocks this job type
         },
     }

@@ -70,6 +70,21 @@ Config.BlacklistModel = {
     `a_m_y_eastsa_02`,
     `u_m_y_fibmugger_01`,
     `u_m_y_ushi`,
+    `s_m_m_ups_01`,
+    `a_f_m_eastsa_01`,
+    `a_m_y_golfer_01`,
+    `a_m_y_stwhi_02`,
+    `a_m_y_vindouche_01`,
+    `cs_janet`,
+    `cs_joeminuteman`,
+    `cs_casey`,
+    `mp_m_securoguard_01`,
+    `s_m_m_security_01`,
+    `s_m_y_airworker`,
+    `s_m_y_hwaycop_01`,
+    `ig_casey`,
+    `a_m_m_business_01`,
+    
 
     `g_m_y_famfor_01`,
 
