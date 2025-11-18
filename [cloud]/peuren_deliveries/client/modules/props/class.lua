@@ -173,7 +173,7 @@ Props = {
         packages[#packages] = nil
         Entity(pallet).state:set('packages', packages, true)
 
-        TriggerServerEvent('peuren_deliveries:updatePalletState', netId, packages)
+        TriggerServerEvent('peuren_deliveries:updatePalletState', netId, packages, 'pallet')
     end,
 
     CreateJobEntities = function(groupId, data)
@@ -238,13 +238,12 @@ Props = {
                         packages = newOffsets
                     end
 
-                    Entity(entity).state:set('packages', packages, true)       
+                    Entity(entity).state:set('packages', packages, true)   
                 end
                 
                 Entity(entity).state:set('args', data, true)
-                TriggerServerEvent('peuren_deliveries:updatePalletState', result.netId, true)
-                Interactions.Register(groupId, data.cargo.pallet and 'pallet' or 'package', result.netId)
-                
+                TriggerServerEvent('peuren_deliveries:updatePalletState', result.netId, true, data.cargo.pallet and 'pallet' or 'package')
+                              
                 :: continue ::
             end
         end

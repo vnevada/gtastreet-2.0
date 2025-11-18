@@ -46,11 +46,11 @@ RegisterNetEvent('peuren_deliveries:updateTrunkState', function(veh, cargo)
     Entity(vehicle).state:set('deliveryJobTruck', cargo, true)
 end)
 
-RegisterNetEvent('peuren_deliveries:updatePalletState', function(pallet, packages)
+RegisterNetEvent('peuren_deliveries:updatePalletState', function(pallet, packages, type)
     if pallet == 0 then return end
 
     local palletEntity = NetworkGetEntityFromNetworkId(pallet)
     if not DoesEntityExist(palletEntity) then return end
 
-    Entity(palletEntity).state:set('pallet', packages, true)
+    Entity(palletEntity).state:set(type, packages, true)
 end)

@@ -90,12 +90,23 @@ Interactions = {
                         local result = Cache.Get(id, 'carrying')
                         if not result then return end
 
+                        Wait(50 + math.random(100, 300))
+
+                        local isBusy = lib.Framework.Callbacks.Trigger("peuren_deliveries:getBusyState", {
+                            id = id, task = 'deliver'
+                        })
+
+                        if isBusy then
+                            return
+                        end
+
                         lib.Notify(lib.Locale('delivered_warehouse_package'), nil, "success")
                         Cache.Set(id, 'carrying', { state = false, type = nil, netId = nil })
                         Cache.Set(id, 'holding', { state = false })
 
                         lib.TextUI.Stop()
                         Tasks.AddProgress(id, 'deliver', 1, {})
+                        TriggerServerEvent('peuren_deliveries:resetBusyState', id, 'deliver')
                     end,
                 }
             }, 2)
@@ -117,8 +128,19 @@ Interactions = {
                         local cargo = Config.Jobs[data.args.job].cargo
                         if not cargo then return end
 
+                        Wait(50 + math.random(100, 300))
+
+                        local isBusy = lib.Framework.Callbacks.Trigger("peuren_deliveries:getBusyState", {
+                            id = id, task = 'pickup'
+                        })
+
+                        if isBusy then
+                            return
+                        end
+
                         Tasks.AddProgress(id, 'pickup', 1)
                         Props.CarryingThread('package')
+                        TriggerServerEvent('peuren_deliveries:resetBusyState', id, 'pickup')
                     end,
                 }
             }, 2)
@@ -134,6 +156,16 @@ Interactions = {
                         return not IsPedInAnyVehicle(PlayerPedId(), true)
                     end,
                     onSelect = function()
+                        Wait(50 + math.random(100, 300))
+
+                        local isBusy = lib.Framework.Callbacks.Trigger("peuren_deliveries:getBusyState", {
+                            id = id, task = 'pickup-box'
+                        })
+
+                        if isBusy then
+                            return
+                        end
+
                         Utils.LoadAnimDict("amb@prop_human_bum_bin@base")
                         TaskPlayAnim(PlayerPedId(), "amb@prop_human_bum_bin@base", "base", 8.0, 8.0, Config.MailCollectingProgress, 1, 1, false, false, false)
                         Interactions.Remove['pickup-box'](id, object)
@@ -155,6 +187,7 @@ Interactions = {
                         end
 
                         Tasks.AddProgress(id, 'pickup', data.amount)
+                        TriggerServerEvent('peuren_deliveries:resetBusyState', id, 'pickup-box')
                     end,
                 }
             }, 2)
