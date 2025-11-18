@@ -237,6 +237,7 @@ Config.WeaponAddon = {
 	['WEAPON_LONGARP'] = 0.01,
 	['WEAPON_RMT590'] = 0.01,
 	['WEAPON_TEC9'] = 0.01,
+	['WEAPON_AR15'] = 0.01,
 	['WEAPON_AR15FULL'] = 0.01,
 	['WEAPON_AR15PRINTED'] = 0.01,
 
@@ -396,6 +397,11 @@ Config.WeaponDamages = {
 	[`WEAPON_HK416A5`] = {
 		name  = 'Ammo Rifle', head  = 66, torso = 40, hand  = 25, leg   = 25
 	},
+
+	[`WEAPON_AR15`] = {
+		name  = 'Ammo Rifle', head  = 49, torso = 35, hand  = 21, leg   = 21
+	},
+	
 
 	[`WEAPON_AK74`] = {
 		name  = 'Ammo Rifle', head  = 66, torso = 40, hand  = 25, leg   = 25
