@@ -1,4 +1,5 @@
 local ending = {}
+local busyStates = {}
 
 lib.Framework.RegisterCallback('peuren_deliveries:job:CreateGroup', function(source, cb, data)
     local inGroup = lib.Groups.IsPlayerInGroup(source)
@@ -20,6 +21,8 @@ lib.Framework.RegisterCallback('peuren_deliveries:job:CreateGroup', function(sou
     if ending[result.groupId] then
         ending[result.groupId] = nil
     end
+
+    busyStates[result.groupId] = {}
 
     cb(result)
 end)
@@ -209,4 +212,29 @@ RegisterNetEvent('peuren_deliveries:server:EntitiesSpawned', function(groupId, e
 
     job.args.props = entities
     lib.Groups.Update(source, groupId, job)
+end)
+
+RegisterNetEvent('peuren_deliveries:resetBusyState', function(id, task)
+    if not busyStates[id] then
+        return
+    end
+
+    busyStates[id][task] = nil
+end)
+
+---@param source number
+---@param cb function
+---@param data table
+lib.Framework.RegisterCallback('peuren_deliveries:getBusyState', function(source, cb, data)
+    if not busyStates[data.id] then
+        busyStates[data.id] = {}
+    end
+
+    if not busyStates[data.id][data.task] then
+        cb(false)
+        busyStates[data.id][data.task] = source
+        return
+    end
+
+    cb(true)
 end)
