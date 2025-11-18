@@ -70,10 +70,10 @@ Config = {
     IT_STARTING_SOON_TIME = 0, -- *starting soon screen* duration; def: 0
     IT_MAIN_EVENT_MIN_PLAYERS = 1, -- min. players needed for the main event to start; def: 2
     IT_MAIN_EVENT_ENABLED = true, -- when false, the main event will be disabled, big screen will show only purple idle screen; def: true
-    IT_MAIN_EVENT_BETTING_TIME = 60 * 5, -- time for players to place bets for main event, shows horses on screen; def: 60 * 5 (5 minutes)
+    IT_MAIN_EVENT_BETTING_TIME = 60 * 3, -- time for players to place bets for main event, shows horses on screen; def: 60 * 5 (5 minutes)
     IT_MAIN_EVENT_RACE_DURATION = 33, -- length of the main event race; def: 33
     IT_MAIN_EVENT_HORSE_ODDS = {2, 5, 6, 15, 16, 30}, -- limit max horse odds for local game (1 to 30), def: {1, 5, 6, 15, 16, 30}  (2 horses of odds from 1 to 5, 2 horses of odds from 6 to 15, 2 horses of odds from 16 to 30)
-    IT_MAIN_EVENT_RACE_MAX_BET = 2500, -- max. bet for the main event race
+    IT_MAIN_EVENT_RACE_MAX_BET = 2000, -- max. bet for the main event race
     IT_MAIN_EVENT_RACE_MIN_BET = 10, -- min. bet for the main event race
     IT_LOCAL_RACE_DURATION = 30, -- length of the local race (orange screen) def: 30
     IT_LOCAL_RACE_HORSE_ODDS = {2, 5, 6, 15, 16, 30}, -- limit max horse odds for local game (1 to 30), def: {1, 5, 6, 15, 16, 30}  (2 horses of odds from 1 to 5, 2 horses of odds from 6 to 15, 2 horses of odds from 16 to 30)
@@ -82,8 +82,8 @@ Config = {
     IT_LOCAL_RACE_COOLDOWN = 60, -- how long until they can play another local game, in seconds, (def: 60 * 10)
     IT_MAIN_EVENT_COOLDOWN = 180, -- how long until they can play another main event game, in seconds, (def: 60 * 10)
     -- Win chance of horses are based on their odds, however, if you want to make the game more unlucky, lower the win chance:
-    IT_LOCAL_RACE_WIN_CHANCE = 20, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
-    IT_MAIN_EVENT_RACE_WIN_CHANCE = 20, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
+    IT_LOCAL_RACE_WIN_CHANCE = 30, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
+    IT_MAIN_EVENT_RACE_WIN_CHANCE = 35, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
 
     -- Roulette
     ROULETTE_JUNIOR_ENABLED = true, -- set if you want to have Roulette Junior (blue) table for newbies (low stakes)
