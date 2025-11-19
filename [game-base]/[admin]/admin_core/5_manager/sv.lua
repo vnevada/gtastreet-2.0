@@ -162,6 +162,31 @@ RegisterNetEvent('AdminCore:server:RandomName', function()
     -- exports.core_function:SendClientMessage(-1, 255, 255, 255, ('~o~(( Người chơi %s là người may mắn được chọn trong %s người chơi sẽ nhận được phần quà từ Admin ))'):format(results, #players))
 end)
 
+RegisterServerEvent('AdminCore:server:CreateSociety', function(playerId, job ,society)
+    local source = source
+    
+    exports['esx_addonaccount']:AddSharedAccount(('society_%s'):format(mData.job), mName, 0)
+    TriggerEvent('esx_society:registerSociety', job, job, society, society, society, {
+        type = 'private'
+    })
+end)
+
+
+RegisterServerEvent('AdminCore:server:Society:addMoney', function(playerId, job, amount)
+    if not job or not amount then return end
+
+    local society = "society_" .. job
+
+    TriggerEvent('esx_addonaccount:getSharedAccount', society, function(account)
+        print('Adding money to society account:', society, amount)
+        if account then
+            print('Before adding money, account balance:', account.money)
+            account.addMoney(amount)
+        end
+    end)
+end)
+
+
 RegisterNetEvent('AdminCore:server:GiveTax', function(targetId, amount, reason)
     local source = source
     exports["ic3d_tax_billing"]:TaxBillPlayer(targetId, "Tax System", "society_tax_system", reason, amount)
