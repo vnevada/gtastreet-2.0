@@ -92,18 +92,34 @@ function GiveRewards(source, groupId)
 
     lib.Print(("GROUP PAYOUT: %s | Players:\n%s"):format(payout, nameList))
     
+    local content = ("A group of **%s people** has completed the job.\n\n**Players:**\n%s\n\nTotal payout per player: **$%s**")
+        :format(result.pCount, nameList, vCore.Util.format_number(payout))
+
     vCore.Discord.Log({
         webhook = 'https://discord.com/api/webhooks/1437034830104625224/TZvK9ThiJ9vnmQ7VUrCTs0pNR1FXoJ1kcFYW3VnI9SS-ba_w62vJUNWwmgRMzKr4KhLF',
         name = "Cloudy",
         color = "yellow",
         title = "Group Electrician Job Payout",
-        content = ("A group of **%s people** has completed the job.\n\n**Players:**\n%s\n\nTotal payout per player: **$%s**")
-            :format(result.pCount, nameList, vCore.Util.format_number(payout)),
+        content = content,
     })
+
+    -- vCore.Discord.Log({
+    --     webhook = 'https://discord.com/api/webhooks/1437034830104625224/TZvK9ThiJ9vnmQ7VUrCTs0pNR1FXoJ1kcFYW3VnI9SS-ba_w62vJUNWwmgRMzKr4KhLF',
+    --     name = "Cloudy",
+    --     color = "yellow",
+    --     title = "Group Electrician Job Payout",
+    --     content = content,
+    -- })
 
     for _, v in pairs(result.players) do
         if payout > 0 then
-            lib.Framework.Money.Give(v.source, math.floor(payout), Config.Job.rewards.account)
+            -- lib.Framework.Money.Give(v.source, math.floor(payout), Config.Job.rewards.account)
+
+            local society = 'electricity'
+            local amount  = math.floor(payout)
+            
+            TriggerEvent('esx_society:depositMoney', society, amount)
+
             lib.Logs.Send('paid_job', 'Paid', ('Electrician worker got paid $%s'):format(math.floor(payout)), v.source, nil, true)
         end
         Wait(100)
