@@ -115,6 +115,7 @@ local weaponList = {
     {name = 'GLOCK45',                  label = 'WEAPON_GLOCK45',               object = 'w_pi_glock45'},
     {name = 'HK416A',                   label = 'WEAPON_HK416A',                object = 'w_ar_hk416a'},
     {name = 'HK416A5',                  label = 'WEAPON_HK416A5',               object = 'w_ar_hk416a5'},
+    {name = 'AR15',                     label = 'WEAPON_AR15',                  object = 'dd11_b_ar15'},
     {name = 'Mossberg 590A1',           label = 'WEAPON_MB590',                 object = 'w_sg_mb590'},
     {name = 'FN509',                    label = 'WEAPON_FN509',                 object = 'w_pi_fn509'},
     {name = 'MP5',                    label = 'WEAPON_HKMP5K',                 object = 'w_sb_hkmp5k'},

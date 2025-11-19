@@ -257,7 +257,7 @@ AddEventHandler('vBodydamages:receiveDamage', function(damage, bone, attackerId,
     if Config.ReduceDamage.Enable and bodyPart == 'head' then
         local helmet = GetPedPropIndex(ped, 0)
         
-		print('Helmet index: ' ..helmet)
+		if Config.Option.Debug then print('Helmet index: ' ..helmet) end
 
         for _, idx in ipairs(Config.ReduceDamage.Clothes.HelmetIndex) do
             if helmet == idx then
