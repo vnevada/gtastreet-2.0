@@ -111,8 +111,8 @@ Config.Blips = {
 Config.Center = {
     Ped = {
         model = 'cs_casey',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
-        pos = vector3(-7.08, -653.9, 33.45),--Dealers positions
-        heading = 182.86,--Dealers heading
+        pos = vector3(-602.19, -723.97, 36.29),--Dealers positions
+        heading = 352.48,--Dealers heading
         animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
             --Supported anim data format:
                 -- anim = ''
@@ -126,20 +126,20 @@ Config.Center = {
     },
 
     Territory = {
-        pos = vector3(-16.91, -688.31, 32.34),
+        pos = vector3(-589.68, -717.28, 36.28),
         radius = 50
     },
 
     Spawns = {
-        { pos = vector3(-5.41, -670.47, 32.34),  heading = 185.04 },
-        { pos = vector3(-19.58, -671.1, 32.34),  heading = 185.69 },
-        { pos = vector3(-34.23, -673.33, 32.34), heading = 184.78 },
-        { pos = vector3(-35.75, -700.61, 32.34), heading = 349.22 },
-        { pos = vector3(-19.62, -705.79, 32.34), heading = 348.81 },
-        { pos = vector3(-4.01, -711.43, 32.34),  heading = 347.5  },
+        { pos = vector3(-578.70, -723.76, 26.73),  heading = 89.52 },
+        { pos = vector3(-584.90, -723.92, 26.73),  heading = 79.60 },
+        { pos = vector3(-591.47, -723.90, 26.73), heading = 84.76 },
+        { pos = vector3(-590.03, -713.93, 26.73), heading = 172.85 },
+        { pos = vector3(-586.41, -714.13, 26.73), heading = 177.08 },
+        { pos = vector3(-581.66, -713.90, 26.73),  heading = 176.16  },
     },
 
-    Return = vector3(-35.25, -698.88, 32.34)
+    Return = vector3(-588.62, -728.28, 26.73)
 }
 
 Config.Ranks = {--Don't touch this

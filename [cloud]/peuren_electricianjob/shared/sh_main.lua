@@ -19,7 +19,7 @@ Config.Blips = {
         sprite = 354,--Blip icon id
         color = 5,--Blip color id
         scale = 1.0,--Blip scale
-        label = "Electrician job",--Blip label
+        label = "Job Dien",--Blip label
     },
 
     workZone = {
@@ -58,8 +58,8 @@ Config.Blips = {
 Config.Center = {
     Ped = {
         model = 's_m_y_construct_01',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
-        pos = vector3(-717.88, -2469.93, 13.95),--Dealers positions
-        heading = 334.04,--Dealers heading
+        pos = vector3(-577.81, -716.06, 36.28),--Dealers positions
+        heading = 94.27,--Dealers heading
         animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
             --Supported anim data format:
                 -- anim = ''
@@ -86,16 +86,16 @@ Config.Center = {
     },
 
     Spawns = {
-        { pos = vector3(-717.22, -2464.12, 13.88),  heading = 65.75 },
-        { pos = vector3(-708.81, -2468.71, 13.83),   heading = 58.24 },
-        { pos = vector3(-702.17, -2473.42, 13.83),  heading = 56.13 },
-        { pos = vector3(-693.66, -2478.45, 13.83),  heading = 51.97  },
-        { pos = vector3(-686.66, -2482.17, 13.83),  heading = 60.92 },
-        { pos = vector3(-681.57, -2477.0, 13.83),  heading = 59.35 },
+        { pos = vector3(-578.68, -726.61, 26.73),  heading = 354.55 },
+        { pos = vector3(-581.51, -726.82, 26.73),   heading = 2.72 },
+        { pos = vector3(-586.83, -726.45, 26.73),  heading = 352.56 },
+        { pos = vector3(-589.63, -726.50, 26.73),  heading = 1.42 },
+        { pos = vector3(-594.92, -726.49, 26.73),  heading = 353.82 },
+        { pos = vector3(-582.84, -720.21, 26.73),  heading = 84.98 },
     },
 
     Return = {--Vehicle return point
-        pos = vector3(-710.31, -2459.82, 13.82)
+        pos = vector3(-586.22, -720.28, 26.73)
     },
 }
 
