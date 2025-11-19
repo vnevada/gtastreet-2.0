@@ -526,6 +526,55 @@ RegisterCommand("bringcar", function(source, args)
 	end
 end)
 
+RegisterCommand('registersociety', function(source, args)
+    local src = source
+	local playerId = GetPlayerServerId(PlayerId())
+
+	if v:GetPlayerAdmin() < 5 then
+		return v:noAccess(5)
+	end
+
+    local j = args[1]
+    local s = args[2]
+
+    if not j or not s then
+        return v:SendClientMessage(
+			playerId,
+			255,
+			255,
+			255,
+			'Sử dụng: ~r~/registersociety ~w~<job> <society>')
+    end
+
+	TriggerServerEvent('AdminCore:server:CreateSociety', playerId, j, s)
+end)
+
+RegisterCommand('admin:society:addmoney', function(source, args)
+	local src = source
+	local playerId = GetPlayerServerId(PlayerId())
+
+	if v:GetPlayerAdmin() < 5 then
+		return v:noAccess(5)
+	end
+
+    local society = args[1]
+    local amount = args[2]
+
+    if not amount or not society then
+        return v:SendClientMessage(
+			playerId,
+			255,
+			255,
+			255,
+			'Sử dụng: ~r~/admin:society:addmoney ~w~<society> <amount>')
+    end
+
+	
+
+	-- TriggerServerEvent('esx_society:depositMoney', society, amount)
+	TriggerServerEvent('AdminCore:server:Society:addMoney', playerId, society ,amount)
+end)
+
 RegisterCommand("gotocar", function(source, args)
 	local playerId = GetPlayerServerId(PlayerId())
 	if v:GetPlayerAdmin() < 5 then
