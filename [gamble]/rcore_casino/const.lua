@@ -1604,7 +1604,7 @@ BlackjackTableDatas[2] = {
     PlaceBetsTime = 15,
     MinimumBet = 2,
     MaximumBet = 200,
-    DealerBlackjackPossibility = 25, -- 25% chance that dealer gets blackjack
+    DealerBlackjackPossibility = 10, -- 25% chance that dealer gets blackjack
     Dealer21Possibility = 25 -- 25% chance that dealer gets 21
 }
 
@@ -1665,7 +1665,7 @@ RouletteTableDatas[0] = {
     PlaceBetsTime = 40,
     SpinDelayMin = 5,
     SpinDelayMax = 12,
-    UnluckyRound = 4, -- each 4th round spins to the unluckiest number and costs casino the least
+    UnluckyRound = 0, -- each 4th round spins to the unluckiest number and costs casino the least
     TriggerUnluckyRoundFrom = 10000 -- always switch to unluckiest number if the spun number costs casino more than this
 }
 
@@ -1680,7 +1680,7 @@ RouletteTableDatas[2] = {
     PlaceBetsTime = 15,
     SpinDelayMin = 1,
     SpinDelayMax = 1,
-    UnluckyRound = 6, -- each 6th round spins to the unluckiest number and costs casino the least
+    UnluckyRound = 0, -- each 6th round spins to the unluckiest number and costs casino the least
     TriggerUnluckyRoundFrom = 5000 -- always switch to unluckiest number if the spun number costs casino more than this
 }
 

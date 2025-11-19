@@ -958,7 +958,93 @@ return {
 		},
 ---------------------------------------------------- súng mới -------------------------------
 		['WEAPON_G2CTX'] = {
-			label = 'WEAPON G2CTX',
+			label = 'G2CTX',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_G26'] = {
+			label = 'G26',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK17'] = {
+			label = 'GLOCK17',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK18C'] = {
+			label = 'GLOCK18C',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK19PATRIOT'] = {
+			label = 'GLOCK19PATRIOT',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK19SWITCH'] = {
+			label = 'GLOCK19SWITCH',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK19TAN'] = {
+			label = 'GLOCK19TAN',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+
+		['WEAPON_GLOCK19X'] = {
+			label = 'GLOCK19X',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK29AUTO'] = {
+			label = 'GLOCK29AUTO',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_GLOCK40S'] = {
+			label = 'GLOCK40S',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_LONGARP'] = {
+			label = 'LONGARP',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_RMT590'] = {
+			label = 'RMT590',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+
+		['WEAPON_TEC9'] = {
+			label = 'TEC9',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_AR15FULL'] = {
+			label = 'AR15FULL',
+			weight = 3000,
+			durability = 0.4,
+			ammoname = 'ammo-9',
+		},
+		['WEAPON_AR15PRINTED'] = {
+			label = 'AR15PRINTED',
 			weight = 3000,
 			durability = 0.4,
 			ammoname = 'ammo-9',
@@ -970,7 +1056,7 @@ return {
 			ammoname = 'ammo-44',
     	},   
 		['WEAPON_GLOCK20S'] = { 
-			label = 'WEAPON GLOCK20S', 		    
+			label = 'GLOCK20S', 		    
 			weight = 3000,	
 			durability = 0.4,	
 			ammoname = 'ammo-9',

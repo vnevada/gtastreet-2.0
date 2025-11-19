@@ -167,6 +167,16 @@ Config.Graffiti = {
         hash    = `graffiti_gang_22001`,
         folder  = 'gang',
     },
+    ['graffiti_gang_badass1'] = {
+        name    = 'Graffiti Badass 1',
+        hash    = `graffiti_gang_badass1`,
+        folder  = 'gang',
+    },
+    ['graffiti_gang_badass2'] = {
+        name    = 'Graffiti Badass 2',
+        hash    = `graffiti_gang_badass2`,
+        folder  = 'gang',
+    },
 
 
 }
