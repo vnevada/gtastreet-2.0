@@ -363,7 +363,7 @@ Config.Jobs = {--Don't touch this
         level = 4,
         rewards = {
             account = 'bank', --Account to send money to, cash or bank
-            perStop = 70, --How much is paid for one single successful pickup/delivery job
+            perStop = 75, --How much is paid for one single successful pickup/delivery job
             groupMultiplier = true, --Multiply this number by the group count
             rankXp = 50 --Add rank xp after finished delivery
         },
