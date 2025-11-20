@@ -1,3 +1,7 @@
+local ESX = exports['es_extended']:getSharedObject()
+
+
+
 ESX.RegisterServerCallback('AdminCore:server:MakeAdmin', function(source, callback, targetId, AdminLevel)
     local xTarget = ESX.GetPlayerFromId(targetId)
     local xPlayer = ESX.GetPlayerFromId(source)
@@ -185,6 +189,37 @@ RegisterServerEvent('AdminCore:server:Society:addMoney', function(playerId, job,
         end
     end)
 end)
+
+
+RegisterNetEvent('admin_core:checkBossMenuPermission')
+AddEventHandler('admin_core:checkBossMenuPermission', function()
+    local xPlayer = ESX.GetPlayerFromId(source)
+    if not xPlayer then
+        TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
+        return
+    end
+
+    local job = xPlayer.getJob()
+    if not job or not job.name then
+        TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
+        return
+    end
+
+    local society = job.name
+    local highest = tonumber(GetHighestJobGrade(society))
+    if not highest then
+        TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
+        return
+    end
+
+    if job.grade < highest then
+        TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
+        return
+    end
+
+    TriggerClientEvent('admin_core:openBossMenuCallback', source, true, society)
+end)
+
 
 
 RegisterNetEvent('AdminCore:server:GiveTax', function(targetId, amount, reason)
@@ -594,3 +629,16 @@ end)
 
 
 
+function GetHighestJobGrade(jobname)
+    local job = ESX.Jobs[jobname]
+    if not job then return nil end
+
+    local highest = nil
+    for grade, data in pairs(job.grades) do
+        if not highest or grade > highest then
+            highest = grade
+        end
+    end
+
+    return highest
+end

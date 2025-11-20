@@ -159,7 +159,7 @@ RegisterCommand('bads', function(source, args)
     -- vCore.Util.dumpTable(job)
 
     -- print('Is Job allow ' .. job.name .. ' with grade ' .. job.grade)
-    if job and allowedJobs[job.name] and job.grade >= 2 then
+    if job and allowedJobs[job.name] and job.grade >= 1 then
         isJobAllowed = true
         
     end

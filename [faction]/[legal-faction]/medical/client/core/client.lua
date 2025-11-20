@@ -489,7 +489,7 @@ function Draw3DText(coords, text)
 end
 
 local HospitalPoint = {
-	{ id = 1, coords = vector3(312.18, -1379.50, 31.93) },
+	{ id = 1, coords = vector3(358.68, -1411.32, 31.43) },
 }
 
 local HospitalRandom = {

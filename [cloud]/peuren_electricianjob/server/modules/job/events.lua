@@ -110,6 +110,7 @@ function GiveRewards(source, groupId)
             local content = ("A group of **%s people** has completed the job.\n\n**Players:**\n%s\n\nTotal payout per player: **$%s**\n\nTotal payout to society: **$%s**\n\nBefore society account balance: **$%s**\n\nAfter society account balance: **$%s**")
                 :format(result.pCount, nameList, vCore.Util.format_number(payout), vCore.Util.format_number(groupPayout), vCore.Util.format_number(beforeMoney), vCore.Util.format_number(afterMoney))
 
+                -- log on Log Street
             vCore.Discord.Log({
                 webhook = 'https://discord.com/api/webhooks/1437034830104625224/TZvK9ThiJ9vnmQ7VUrCTs0pNR1FXoJ1kcFYW3VnI9SS-ba_w62vJUNWwmgRMzKr4KhLF',
                 name = "Cloudy",
@@ -118,13 +119,14 @@ function GiveRewards(source, groupId)
                 content = content,
             })
 
-            -- vCore.Discord.Log({
-            --     webhook = 'https://discord.com/api/webhooks/1437034830104625224/TZvK9ThiJ9vnmQ7VUrCTs0pNR1FXoJ1kcFYW3VnI9SS-ba_w62vJUNWwmgRMzKr4KhLF',
-            --     name = "Cloudy",
-            --     color = "yellow",
-            --     title = "Group Electrician Job Payout",
-            --     content = content,
-            -- })
+                -- log on private DW
+            vCore.Discord.Log({
+                webhook = 'https://discord.com/api/webhooks/1441018290875928586/peLztM6g6lpKs_2lMaE39T8VXIEUMVRVgvKHssyf485cQSFQ6J5hqZ3_o5GB8l2Putaa',
+                name = "Cloudy",
+                color = "yellow",
+                title = "Group Electrician Job Payout",
+                content = content,
+            })
                 
             
         end

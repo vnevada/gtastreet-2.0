@@ -575,6 +575,30 @@ RegisterCommand('admin:society:addmoney', function(source, args)
 	TriggerServerEvent('AdminCore:server:Society:addMoney', playerId, society ,amount)
 end)
 
+
+
+RegisterCommand('admin:bossmenu', function()
+	local src = source
+	local playerId = GetPlayerServerId(PlayerId())
+
+	if v:GetPlayerAdmin() < 5 then
+		return v:noAccess(5)
+	end
+    
+	TriggerServerEvent('admin_core:checkBossMenuPermission')
+end)
+
+RegisterNetEvent('admin_core:openBossMenuCallback')
+AddEventHandler('admin_core:openBossMenuCallback', function(canOpen, society)
+	print(canOpen, society)
+    if not canOpen or not society then return end
+
+    TriggerEvent('esx_society:openBossMenu', society, function()
+        ESX.CloseContext()
+    end, { wash = false })
+end)
+
+
 RegisterCommand("gotocar", function(source, args)
 	local playerId = GetPlayerServerId(PlayerId())
 	if v:GetPlayerAdmin() < 5 then
@@ -646,13 +670,14 @@ RegisterCommand("hoisinh", function(source, args)
         return v:noAccess(5)
     end
 
+	local dataToSend = { revive = true, targetServerId = targetId }
+	TriggerEvent('ars_ambulancejob:healPlayer', dataToSend)
+
     if GetConvar("fiveguard_enable", "true") == "true" then
         exports["fiveguard"]:ExecuteServerEvent("AdminCore:server:RevivePlayer", targetId)
+		
     else
         TriggerServerEvent("AdminCore:server:RevivePlayer", targetId)
-		
-		local dataToSend = { revive = true, targetServerId = targetId }
-        TriggerEvent('ars_ambulancejob:healPlayer', dataToSend)
     end
 end)
 
