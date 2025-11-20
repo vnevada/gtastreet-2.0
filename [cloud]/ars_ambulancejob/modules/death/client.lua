@@ -1,3 +1,20 @@
+
+local vCore
+
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
+
 local NetworkResurrectLocalPlayer  = NetworkResurrectLocalPlayer
 local ShakeGameplayCam             = ShakeGameplayCam
 local AnimpostfxPlay               = AnimpostfxPlay
@@ -79,6 +96,8 @@ function healPlayer()
 end
 
 RegisterNetEvent("ars_ambulancejob:healPlayer", function(data)
+    vCore.Util.dumpTable(data)
+
     if data.revive then
         stopPlayerDeath()
     elseif data.injury then

@@ -2941,117 +2941,181 @@ return {
 		close = true,
 	},
 	-----------------------------
+	-- Start of ars_ambulancejob
+	['medicalbag'] = {
+		label = 'Medical Bag',
+		weight = 220,
+		stack = true,
+		description = "A comprehensive medical kit for treating injuries and ailments.",
+	},
+
+	['bandage'] = {
+		label = 'Bandage',
+		weight = 100,
+		stack = true,
+		description = "A simple bandage used to cover and protect wounds.",
+	},
+
+	['defibrillator'] = {
+		label = 'Defibrillator',
+		weight = 100,
+		stack = true,
+		description = "Used for reviving patients.",
+	},
+
+	['tweezers'] = {
+		label = 'Tweezers',
+		weight = 100,
+		stack = true,
+		description = "Precision tweezers for safely removing foreign objects, such as bullets, from wounds.",
+	},
+
+	['burncream'] = {
+		label = 'Burn Cream',
+		weight = 100,
+		stack = true,
+		description = "Specialized cream for treating and soothing minor burns and skin irritations.",
+	},
+
+	['suturekit'] = {
+		label = 'Suture Kit',
+		weight = 100,
+		stack = true,
+		description = "A kit containing surgical tools and materials for stitching and closing wounds.",
+	},
+
+	['icepack'] = {
+		label = 'Ice Pack',
+		weight = 200,
+		stack = true,
+		description = "An ice pack used to reduce swelling and provide relief from pain and inflammation.",
+	},
+
+	['stretcher'] = {
+		label = 'Stretcher',
+		weight = 200,
+		stack = true,
+		description = "A stretcher used to moving patients who require medical care.",
+	},
+
+	['emstablet'] = {
+		label = 'Ems tablet',
+		weight = 200,
+		stack = true,
+	},
+	-- End of ars_ambulancejob
+
 	---ND_AMBULANCE
-	["stretcher"]                = {
-		label = "Stretcher",
-		weight = 15000,
-		stack = false,
-		consume = 1,
-		server = {
-			export = "ND_Ambulance.createStretcher"
-		}
-	},
-	["defib"]                    = {
-		label = "Monitor/defibrillator",
-		weight = 8000,
-		stack = false,
-		consume = 1,
-		client = {
-			export = "ND_Ambulance.useDefib",
-			add = function(total)
-				if total > 0 then
-					pcall(function()
-						return exports["ND_Ambulance"]:hasDefib(true)
-					end)
-				end
-			end,
-			remove = function(total)
-				if total < 1 then
-					pcall(function()
-						return exports["ND_Ambulance"]:hasDefib(false)
-					end)
-				end
-			end
-		}
-	},
-	["medbag"]                   = {
-		label = "Trauma bag",
-		weight = 1000,
-		stack = false,
-		consume = 1,
-		server = {
-			export = "ND_Ambulance.useBag"
-		},
-		client = {
-			export = "ND_Ambulance.useBag",
-			add = function(total)
-				if total > 0 then
-					pcall(function()
-						return exports["ND_Ambulance"]:bag(true)
-					end)
-				end
-			end,
-			remove = function(total)
-				if total < 1 then
-					pcall(function()
-						return exports["ND_Ambulance"]:bag(false)
-					end)
-				end
-			end
-		}
-	},
-	["burndressing"]             = {
-		label = "Burn Dressing",
-		weight = 50,
-		server = {
-			export = "ND_Ambulance.treatment"
-		},
-		client = {
-			anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
-			prop = { model = `prop_toilet_roll_01`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
-			disable = { move = true, car = true, combat = true },
-			usetime = 2500
-		}
-	},
-	["splint"]                   = {
-		label = "Splint",
-		weight = 500,
-		server = {
-			export = "ND_Ambulance.treatment"
-		},
-		client = {
-			anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
-			prop = { model = `prop_toilet_roll_01`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
-			disable = { move = true, car = true, combat = true },
-			usetime = 2500
-		}
-	},
-	["gauze"]                    = {
-		label = "Gauze",
-		weight = 80,
-		server = {
-			export = "ND_Ambulance.treatment"
-		},
-		client = {
-			anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
-			prop = { model = `prop_toilet_roll_01`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
-			disable = { move = true, car = true, combat = true },
-			usetime = 2500
-		}
-	},
-	["tourniquet"]               = {
-		label = "Tourniquet",
-		weight = 85,
-		server = {
-			export = "ND_Ambulance.treatment"
-		},
-		client = {
-			anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
-			prop = { model = `prop_rolled_sock_02`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
-			disable = { move = true, car = true, combat = true },
-			usetime = 2500
-		}
-	},
+	-- ["stretcher"]                = {
+	-- 	label = "Stretcher",
+	-- 	weight = 15000,
+	-- 	stack = false,
+	-- 	consume = 1,
+	-- 	server = {
+	-- 		export = "ND_Ambulance.createStretcher"
+	-- 	}
+	-- },
+	-- ["defib"]                    = {
+	-- 	label = "Monitor/defibrillator",
+	-- 	weight = 8000,
+	-- 	stack = false,
+	-- 	consume = 1,
+	-- 	client = {
+	-- 		export = "ND_Ambulance.useDefib",
+	-- 		add = function(total)
+	-- 			if total > 0 then
+	-- 				pcall(function()
+	-- 					return exports["ND_Ambulance"]:hasDefib(true)
+	-- 				end)
+	-- 			end
+	-- 		end,
+	-- 		remove = function(total)
+	-- 			if total < 1 then
+	-- 				pcall(function()
+	-- 					return exports["ND_Ambulance"]:hasDefib(false)
+	-- 				end)
+	-- 			end
+	-- 		end
+	-- 	}
+	-- },
+	-- ["medbag"]                   = {
+	-- 	label = "Trauma bag",
+	-- 	weight = 1000,
+	-- 	stack = false,
+	-- 	consume = 1,
+	-- 	server = {
+	-- 		export = "ND_Ambulance.useBag"
+	-- 	},
+	-- 	client = {
+	-- 		export = "ND_Ambulance.useBag",
+	-- 		add = function(total)
+	-- 			if total > 0 then
+	-- 				pcall(function()
+	-- 					return exports["ND_Ambulance"]:bag(true)
+	-- 				end)
+	-- 			end
+	-- 		end,
+	-- 		remove = function(total)
+	-- 			if total < 1 then
+	-- 				pcall(function()
+	-- 					return exports["ND_Ambulance"]:bag(false)
+	-- 				end)
+	-- 			end
+	-- 		end
+	-- 	}
+	-- },
+	-- ["burndressing"]             = {
+	-- 	label = "Burn Dressing",
+	-- 	weight = 50,
+	-- 	server = {
+	-- 		export = "ND_Ambulance.treatment"
+	-- 	},
+	-- 	client = {
+	-- 		anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
+	-- 		prop = { model = `prop_toilet_roll_01`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
+	-- 		disable = { move = true, car = true, combat = true },
+	-- 		usetime = 2500
+	-- 	}
+	-- },
+	-- ["splint"]                   = {
+	-- 	label = "Splint",
+	-- 	weight = 500,
+	-- 	server = {
+	-- 		export = "ND_Ambulance.treatment"
+	-- 	},
+	-- 	client = {
+	-- 		anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
+	-- 		prop = { model = `prop_toilet_roll_01`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
+	-- 		disable = { move = true, car = true, combat = true },
+	-- 		usetime = 2500
+	-- 	}
+	-- },
+	-- ["gauze"]                    = {
+	-- 	label = "Gauze",
+	-- 	weight = 80,
+	-- 	server = {
+	-- 		export = "ND_Ambulance.treatment"
+	-- 	},
+	-- 	client = {
+	-- 		anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
+	-- 		prop = { model = `prop_toilet_roll_01`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
+	-- 		disable = { move = true, car = true, combat = true },
+	-- 		usetime = 2500
+	-- 	}
+	-- },
+	-- ["tourniquet"]               = {
+	-- 	label = "Tourniquet",
+	-- 	weight = 85,
+	-- 	server = {
+	-- 		export = "ND_Ambulance.treatment"
+	-- 	},
+	-- 	client = {
+	-- 		anim = { dict = "missheistdockssetup1clipboard@idle_a", clip = "idle_a", flag = 49 },
+	-- 		prop = { model = `prop_rolled_sock_02`, pos = vec3(-0.14, -0.14, -0.08), rot = vec3(-50.0, -50.0, 0.0) },
+	-- 		disable = { move = true, car = true, combat = true },
+	-- 		usetime = 2500
+	-- 	}
+	-- },
 ---------------------------------------------- test đồ ăn mới --------------
 	['doritos_coolranch'] = {
 		label = 'Doritos Snack',

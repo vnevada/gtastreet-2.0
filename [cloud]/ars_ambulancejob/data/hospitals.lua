@@ -1,29 +1,29 @@
 return {
-    ["pillbox"] = {
+    ["center"] = {
         paramedic = {
             model = "s_m_m_scientist_01",
             pos = vector4(312.0927, -596.1016, 42.2918, 338.7213),
         },
         bossmenu = {
-            pos = vector3(284.84, -615.6, 44.24),
+            pos = vector3(360.16, -1412.33, 32.43),
             min_grade = 2
         },
         zone = {
-            pos = vec3(299.0, -585.28, 43.28),
+            pos = vector3(343.46, -1398.61, 72.50),
             size = vec3(200.0, 200.0, 200.0),
         },
         blip = {
             enable = true,
-            name = 'Pillbox Hospital',
+            name = 'Center Hospital',
             type = 61,
             scale = 1.0,
             color = 2,
-            pos = vector3(308.96, -591.52, 43.28),
+            pos = vector3(343.46, -1398.61, 72.50),
         },
         respawn = {
             {
-                bedPoint = vector4(349.76, -583.44, 43.0, 150.04),
-                spawnPoint = vector4(348.84, -583.36, 42.32, 68.24)
+                bedPoint = vector4(319.24, -1440.70, 30.42, 311.24),
+                spawnPoint = vector4(325.11, -1436.76, 29.89, 60.95)
             },
             -- {
             -- 	bedPoint = vector4(346.96, -590.64, 44.12, 338.0),
@@ -46,23 +46,23 @@ return {
                 job = true,
                 label = "Pharmacy",
                 grade = 0, -- works only if job true
-                pos = vector3(315.5516, -598.6013, 43.2918),
+                pos = vector3(328.95, -1405.59, 32.43),
                 blip = {
-                    enable = false,
+                    enable = true,
                     name = 'Pharmacy',
                     type = 61,
                     scale = 0.7,
                     color = 2,
-                    pos = vector3(315.5516, -598.6013, 43.2918),
+                    pos = vector3(328.95, -1405.59, 32.43),
                 },
                 items = {
-                    { name = 'medicalbag',    label = "Medical Bag",   icon = "fas fa-briefcase-medical", price = 10 },
-                    { name = 'bandage',       label = "Bandage",       icon = "fas fa-bandage",           price = 10 },
-                    { name = 'defibrillator', label = "Defibrillator", icon = "fas fa-heartbeat",         price = 10 },
-                    { name = 'tweezers',      label = "Tweezers",      icon = "fas fa-tools",             price = 10 },
-                    { name = 'burncream',     label = "Burncream",     icon = "fas fa-fire-extinguisher", price = 10 },
-                    { name = 'suturekit',     label = "Suturekit",     icon = "fas fa-scissors",          price = 10 },
-                    { name = 'icepack',       label = "Ice Pack",      icon = "fas fa-snowflake",         price = 10 },
+                    { name = 'medicalbag',    label = "Medical Bag",   icon = "fas fa-briefcase-medical", price = 50 },
+                    { name = 'bandage',       label = "Bandage",       icon = "fas fa-bandage",           price = 50 },
+                    { name = 'defibrillator', label = "Defibrillator", icon = "fas fa-heartbeat",         price = 50 },
+                    { name = 'tweezers',      label = "Tweezers",      icon = "fas fa-tools",             price = 50 },
+                    { name = 'burncream',     label = "Burncream",     icon = "fas fa-fire-extinguisher", price = 50 },
+                    { name = 'suturekit',     label = "Suturekit",     icon = "fas fa-scissors",          price = 50 },
+                    { name = 'icepack',       label = "Ice Pack",      icon = "fas fa-snowflake",         price = 50 },
                 }
 
             },
@@ -72,7 +72,7 @@ return {
                 grade = 0, -- works only if job true
                 pos = vector3(303.84, -597.6, 43.28),
                 blip = {
-                    enable = true,
+                    enable = false,
                     name = 'Pharmacy',
                     type = 61,
                     scale = 0.7,

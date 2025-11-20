@@ -176,19 +176,23 @@ ESX.RegisterCommand('user:bossmenu', 'user', function(xPlayer, args, showError)
 
 	local playerJob = xPlayer.getJob()
 	local society = playerJob.name
+	local highestGrade = GetHighestJobGrade(society)
 
-	if GetHighestJobGrade(society) ~= nil then
-		local grade = GetHighestJobGrade(society)
-		if playerJob.grade < grade then
+	print('Highest grade for job ' .. society .. ' is ' .. tostring(highestGrade))
+
+	if highestGrade ~= nil then
+		local grade = highestGrade
+		if playerJob.grade < tonumber(grade) then
 			return showError('You must be the highest job grade to access the boss menu.')
 		end
 	else
 		return showError('Your job does not have a boss menu.')
 	end
 
-	TriggerEvent('esx_society:openBossMenu', society, function (menu)
-		ESX.CloseContext() 
-	end, {wash = false})
+	TriggerClientEvent('esx_society:openBossMenu', xPlayer.source, society, function(menu)
+		ESX.CloseContext()
+	end, { wash = false })
+
 end, false, {
 	help = 'Open the job boss menu for your current job (requires Boss grade)',
 	validate = true,

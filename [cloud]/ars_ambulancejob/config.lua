@@ -6,8 +6,8 @@ Config.useOxInventory = GetResourceState('ox_inventory'):find('start')
 
 Config.clothingScript = 'illenium-appearance' -- 'illenium-appearance', 'fivem-appearance', 'core' or false -- to disable
 Config.emsJobs = { "ambulance", "ems" }
-Config.respawnTime = 1                        -- in minutes
-Config.waitTimeForNewCall = 5                 -- minutes
+Config.respawnTime = 3                        -- in minutes
+Config.waitTimeForNewCall = 1                 -- minutes
 
 Config.reviveCommand = "hs"
 Config.reviveAreaCommand = "hsarea"
@@ -27,9 +27,9 @@ Config.removeItemsOnRespawn = false
 Config.keepItemsOnRespawn = { "money", "WEAPON_PISTOL" } -- items that will not be removed when respawed (works only when Config.RemoveItemsOnRespawn is true)
 
 Config.baseInjuryReward = 150
-Config.reviveReward = 700
+Config.reviveReward = 300
 
-Config.paramedicTreatmentPrice = 4000
+Config.paramedicTreatmentPrice = 500
 Config.shouldRevive = false
 Config.allowAlways = true             -- false if you want it to work only when there are only medics online
 

@@ -178,6 +178,9 @@ RegisterServerEvent('Medical:server:PlayerHospital', function()
         if not exports[fiveguard_resource]:VerifyToken(source) then return end
     end
 
+    print('Reviving player via ::PlayerHospital')
+    TriggerClientEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = source })
+
     local xPlayer = ESX.GetPlayerFromId(source)
     if xPlayer then
         TriggerClientEvent('esx_ambulancejob:revive', source)
