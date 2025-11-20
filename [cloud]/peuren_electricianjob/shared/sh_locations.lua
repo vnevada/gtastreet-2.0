@@ -11,10 +11,10 @@ Config.Job = {
     rewards = {--Payout after doing the jobs
         account = 'cash',
         groupMultiplier = true, --Multiply this reward by the group count
-        amount = { min = 13 , max = 15 } --Per fixed electrical problem
+        amount = { min = 15 , max = 15 } --Per fixed electrical problem
     },
 
-    timeBetweenNewCalls = { min = 8, sec = 0 },--Time in seconds between new calls popping up
+    timeBetweenNewCalls = { min = 15, sec = 0 },--Time in seconds between new calls popping up
     blackout = {
         enabled = true,--Enable or disable blackouts when there is too many power outages
         minReportedPowerOutages = 10,--Minimum amount of reported power outages to trigger a blackout
