@@ -65,6 +65,8 @@ local function checkPatient(target)
         }
     }
 
+    ExecuteCommand('me cúi người và tiến hành kiểm tra người gần đó cùng với các bộ phận khắp cơ thể.')
+
     if isDead then
         options[#options + 1] = {
             title = locale("revive_patient"),

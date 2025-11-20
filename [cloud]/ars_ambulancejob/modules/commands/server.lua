@@ -21,43 +21,43 @@ RegisterCommand("getstate", function(source, args)
     end
 end, true)
 
-RegisterCommand("setstate", function(source, args)
-    local targetId = tonumber(args[1]) or source
-    local key = args[2]
-    local rawValue = args[3]
-    local replicate = args[4] == "true"
+-- RegisterCommand("setstate", function(source, args)
+--     local targetId = tonumber(args[1]) or source
+--     local key = args[2]
+--     local rawValue = args[3]
+--     local replicate = args[4] == "true"
 
-    if not key or not rawValue then
-        return print("^1Usage:^7 /setstate [playerId] [key] [value or JSON] [replicate(true/false)]")
-    end
+--     if not key or not rawValue then
+--         return print("^1Usage:^7 /setstate [playerId] [key] [value or JSON] [replicate(true/false)]")
+--     end
 
-    if not Player(targetId) then
-        return print(("^1[ERROR]^7 Player %s not found."):format(targetId))
-    end
+--     if not Player(targetId) then
+--         return print(("^1[ERROR]^7 Player %s not found."):format(targetId))
+--     end
 
-    local parsedValue = nil
+--     local parsedValue = nil
 
-    local ok, jsonValue = pcall(json.decode, rawValue)
-    if ok and jsonValue ~= nil then
-        parsedValue = jsonValue
-    else
-        if rawValue == "true" then
-            parsedValue = true
-        elseif rawValue == "false" then
-            parsedValue = false
-        elseif tonumber(rawValue) then
-            parsedValue = tonumber(rawValue)
-        else
-            parsedValue = rawValue
-        end
-    end
+--     local ok, jsonValue = pcall(json.decode, rawValue)
+--     if ok and jsonValue ~= nil then
+--         parsedValue = jsonValue
+--     else
+--         if rawValue == "true" then
+--             parsedValue = true
+--         elseif rawValue == "false" then
+--             parsedValue = false
+--         elseif tonumber(rawValue) then
+--             parsedValue = tonumber(rawValue)
+--         else
+--             parsedValue = rawValue
+--         end
+--     end
 
-    Player(targetId).state:set(key, parsedValue, replicate)
+--     Player(targetId).state:set(key, parsedValue, replicate)
 
-    print(("^2[STATE]^7 Set %s[%s] = %s (replicate: %s)"):format(
-        targetId, key, json.encode(parsedValue), tostring(replicate)
-    ))
-end, true)
+--     print(("^2[STATE]^7 Set %s[%s] = %s (replicate: %s)"):format(
+--         targetId, key, json.encode(parsedValue), tostring(replicate)
+--     ))
+-- end, true)
 
 
 lib.addCommand(reviveCommand, {
