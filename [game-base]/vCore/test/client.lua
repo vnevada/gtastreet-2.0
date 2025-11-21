@@ -15,6 +15,11 @@ CreateThread(function()
 	print(vCore.Util.format_number(1000))
 	
 	vCore.Util.dumpTable({test = "test client"})
+	
+	-- vCore.esx.GetData(4, function(data)
+	-- 	vCore.Util.dumpTable(data)
+	-- end)
+
 
 	-- vCore.Discord.Log({
 	-- 	webhook = "https://discord.com/api/webhooks/1437034830104625224/TZvK9ThiJ9vnmQ7VUrCTs0pNR1FXoJ1kcFYW3VnI9SS-ba_w62vJUNWwmgRMzKr4KhLF",
