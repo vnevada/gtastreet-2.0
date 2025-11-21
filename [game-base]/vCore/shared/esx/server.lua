@@ -1,0 +1,575 @@
+
+
+local ESX = exports["es_extended"]:getSharedObject()
+
+ESX.RegisterServerCallback('vCore:getPlayerData', function(source, cb, targetId)
+    local xPlayer = ESX.GetPlayerFromId(targetId)
+    local data = xPlayer and {
+        name = xPlayer.name,
+        identifier = xPlayer.identifier,
+        job = xPlayer.job,
+        accounts = xPlayer.accounts,
+        inventory = xPlayer.inventory
+    } or nil
+    cb(data)
+end)
+
+
+-- {
+-- ["maxWeight"] = 24000,
+-- ["addWeapon"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48875,
+-- },
+-- ["removeAccountMoney"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48865,
+-- },
+-- ["getWeaponTint"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48846,
+-- },
+-- ["updateWeaponAmmo"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48869,
+-- },
+-- ["getJob"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48849,
+-- },
+-- ["hasItem"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48883,
+-- },
+-- ["showAdvancedNotification"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48878,
+-- },
+-- ["setAccountMoney"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48843,
+-- },
+-- ["canSwapItem"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48850,
+-- },
+-- ["getInventoryItem"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48830,
+-- },
+-- ["addWeaponAmmo"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48879,
+-- },
+-- ["source"] = 4,
+-- ["playerId"] = 4,
+-- ["loadout"] =     {
+-- },
+-- ["metadata"] =     {
+--     ["armor"] = 0,
+--     ["addictions"] =         {
+--         ["cigarettes"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["vicodin"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["steroids"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["gambling"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["crime"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["percocet"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["weed"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["cocaine"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["lean"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["xanax"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["alcohol"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["meth"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["morphine"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["valium"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["adrenaline"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--         ["oxy"] =             {
+--             ["cravingIgnored"] = false,
+--             ["lastUsed"] = 0,
+--             ["lastCraving"] = 0,
+--             ["points"] = 0,
+--             ["nextCravingTime"] = 0,
+--         },
+--     },
+--     ["health"] = 156,
+-- },
+-- ["setJob"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48862,
+-- },
+-- ["setGroup"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48867,
+-- },
+-- ["triggerEvent"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48848,
+-- },
+-- ["getName"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48876,
+-- },
+-- ["setMoney"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48841,
+-- },
+-- ["set"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48874,
+-- },
+-- ["getAccounts"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48852,
+-- },
+-- ["name"] = Martin Maycol,
+-- ["variables"] =     {
+--     ["status"] =         {
+--         [1] =             {
+--             ["val"] = 0,
+--             ["percent"] = 0.0,
+--             ["name"] = drunk,
+--         },
+--         [2] =             {
+--             ["val"] = 1000000,
+--             ["percent"] = 100.0,
+--             ["name"] = hunger,
+--         },
+--         [3] =             {
+--             ["val"] = 1000000,
+--             ["percent"] = 100.0,
+--             ["name"] = thirst,
+--         },
+--     },
+--     ["firstName"] = Martin,
+--     ["addonAccounts"] =         {
+--         [1] =             {
+--             ["owner"] = char1631:888ca9850cdbf60df15cdf91607dd856e20a0c91,
+--             ["removeMoney"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48854,
+--             },
+--             ["name"] = bank_savings,
+--             ["setMoney"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48857,
+--             },
+--             ["addMoney"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48855,
+--             },
+--             ["money"] = 0,
+--             ["save"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48856,
+--             },
+--         },
+--         [2] =             {
+--             ["owner"] = char1631:888ca9850cdbf60df15cdf91607dd856e20a0c91,
+--             ["removeMoney"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48858,
+--             },
+--             ["name"] = caution,
+--             ["setMoney"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48861,
+--             },
+--             ["addMoney"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48859,
+--             },
+--             ["money"] = 0,
+--             ["save"] =                 {
+--                 ["__cfx_functionReference"] = es_extended:482388084:48860,
+--             },
+--         },
+--     },
+--     ["lastName"] = Maycol,
+-- },
+-- ["getInventory"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48851,
+-- },
+-- ["removeWeapon"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48882,
+-- },
+-- ["setName"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48835,
+-- },
+-- ["getMoney"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48847,
+-- },
+-- ["get"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48877,
+-- },
+-- ["identifier"] = char1631:888ca9850cdbf60df15cdf91607dd856e20a0c91,
+-- ["addInventoryItem"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48880,
+-- },
+-- ["addMoney"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48831,
+-- },
+-- ["weight"] = 8471,
+-- ["syncInventory"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48836,
+-- },
+-- ["removeMoney"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48827,
+-- },
+-- ["getAccount"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48824,
+-- },
+-- ["showNotification"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48832,
+-- },
+-- ["hasWeaponComponent"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48881,
+-- },
+-- ["coords"] =     {
+--     ["y"] = -1196.294555664,
+--     ["x"] = -1851.8637695312,
+--     ["z"] = 13.9296875,
+-- },
+-- ["removeInventoryItem"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48864,
+-- },
+-- ["inventory"] =     {
+--     [1] =         {
+--         ["label"] = Pistol,
+--         ["close"] = false,
+--         ["stack"] = false,
+--         ["name"] = WEAPON_PISTOL,
+--         ["weight"] = 1214,
+--         ["slot"] = 1,
+--         ["count"] = 1,
+--         ["metadata"] =             {
+--             ["ammo"] = 12,
+--             ["components"] =                 {
+--             },
+--             ["registered"] = Martin Maycol,
+--             ["serial"] = 212752RUR769847,
+--             ["durability"] = 92.6,
+--         },
+--     },
+--     [2] =         {
+--         ["label"] = 9mm,
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["name"] = ammo-9,
+--         ["weight"] = 6398,
+--         ["slot"] = 2,
+--         ["count"] = 914,
+--         ["metadata"] =             {
+--         },
+--     },
+--     [3] =         {
+--         ["label"] = Túi Y Tế,
+--         ["description"] = Bộ dụng cụ y tế tổng hợp để điều trị vết thương và bệnh tật.,
+--         ["name"] = medicalbag,
+--         ["slot"] = 3,
+--         ["weight"] = 220,
+--         ["metadata"] =             {
+--         },
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["count"] = 1,
+--     },
+--     [4] =         {
+--         ["label"] = Máy Khử Rung Tim,
+--         ["description"] = Dụng cụ được sử dụng để hồi sinh bệnh nhân.,
+--         ["name"] = defibrillator,
+--         ["slot"] = 4,
+--         ["weight"] = 100,
+--         ["metadata"] =             {
+--         },
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["count"] = 1,
+--     },
+--     [5] =         {
+--         ["label"] = Nhíp Y Tế,
+--         ["description"] = Nhíp chuyên dụng để lấy dị vật như đạn ra khỏi vết thương một cách an toàn.,
+--         ["name"] = tweezers,
+--         ["slot"] = 5,
+--         ["weight"] = 100,
+--         ["metadata"] =             {
+--             ["durability"] = 60,
+--         },
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["count"] = 1,
+--     },
+--     [6] =         {
+--         ["label"] = Túi Chườm Lạnh,
+--         ["description"] = Túi chườm lạnh giúp giảm sưng và làm dịu cơn đau, viêm.,
+--         ["name"] = icepack,
+--         ["slot"] = 6,
+--         ["weight"] = 200,
+--         ["metadata"] =             {
+--         },
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["count"] = 1,
+--     },
+--     [7] =         {
+--         ["label"] = Bộ Khâu Vết Thương,
+--         ["description"] = Bộ dụng cụ chứa chỉ và kim khâu để khâu và đóng vết thương.,
+--         ["name"] = suturekit,
+--         ["slot"] = 7,
+--         ["weight"] = 100,
+--         ["metadata"] =             {
+--         },
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["count"] = 1,
+--     },
+--     [8] =         {
+--         ["label"] = Kem Trị Bỏng,
+--         ["description"] = Kem đặc trị giúp làm dịu và chữa lành các vết bỏng nhẹ hoặc kích ứng da.,
+--         ["name"] = burncream,
+--         ["slot"] = 8,
+--         ["weight"] = 100,
+--         ["metadata"] =             {
+--         },
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["count"] = 1,
+--     },
+--     [9] =         {
+--         ["label"] = Bandage,
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["name"] = bandage,
+--         ["weight"] = 2,
+--         ["slot"] = 9,
+--         ["count"] = 1,
+--         ["metadata"] =             {
+--         },
+--     },
+--     [10] =         {
+--         ["label"] = Money,
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["name"] = money,
+--         ["weight"] = 0,
+--         ["slot"] = 10,
+--         ["count"] = 29049,
+--         ["metadata"] =             {
+--         },
+--     },
+--     [11] =         {
+--         ["label"] = Vehicle Keys,
+--         ["close"] = true,
+--         ["stack"] = false,
+--         ["name"] = vehiclekey,
+--         ["weight"] = 10,
+--         ["slot"] = 11,
+--         ["count"] = 1,
+--         ["metadata"] =             {
+--             ["description"] = Chìa khóa xe LSFL007G,
+--             ["plate"] = LSFL007G,
+--         },
+--     },
+--     [12] =         {
+--         ["label"] = Icecream cone,
+--         ["close"] = false,
+--         ["stack"] = true,
+--         ["name"] = icecream_cone,
+--         ["weight"] = 5,
+--         ["slot"] = 12,
+--         ["count"] = 1,
+--         ["metadata"] =             {
+--         },
+--     },
+--     [13] =         {
+--         ["label"] = Fried nuggets,
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["name"] = fried_nugets,
+--         ["weight"] = 20,
+--         ["slot"] = 13,
+--         ["count"] = 2,
+--         ["metadata"] =             {
+--         },
+--     },
+--     [14] =         {
+--         ["label"] = Bandage,
+--         ["close"] = true,
+--         ["stack"] = true,
+--         ["name"] = bandage,
+--         ["weight"] = 2,
+--         ["slot"] = 14,
+--         ["count"] = 1,
+--         ["metadata"] =             {
+--         },
+--     },
+-- },
+-- ["accounts"] =     {
+--     [1] =         {
+--         ["label"] = Cash,
+--         ["round"] = true,
+--         ["name"] = money,
+--         ["index"] = 1,
+--         ["money"] = 29049,
+--     },
+--     [2] =         {
+--         ["label"] = Bank,
+--         ["round"] = true,
+--         ["name"] = bank,
+--         ["index"] = 2,
+--         ["money"] = 5965667,
+--     },
+--     [3] =         {
+--         ["label"] = Dirty Money,
+--         ["round"] = true,
+--         ["name"] = black_money,
+--         ["index"] = 3,
+--         ["money"] = 0,
+--     },
+-- },
+-- ["removeWeaponComponent"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48866,
+-- },
+-- ["license"] = license:888ca9850cdbf60df15cdf91607dd856e20a0c91,
+-- ["getGroup"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48872,
+-- },
+-- ["canCarryItem"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48840,
+-- },
+-- ["setCoords"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48845,
+-- },
+-- ["setMaxWeight"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48871,
+-- },
+-- ["kick"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48834,
+-- },
+-- ["getCoords"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48873,
+-- },
+-- ["job"] =     {
+--     ["name"] = ambulance,
+--     ["label"] = EMS,
+--     ["grade"] = 2,
+--     ["grade_label"] = ambulance,
+--     ["grade_name"] = ambulance,
+--     ["grade_salary"] = 0,
+--     ["skin_male"] =         {
+--     },
+--     ["skin_female"] =         {
+--     },
+-- },
+-- ["clearMeta"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48825,
+-- },
+-- ["setWeaponTint"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48839,
+-- },
+-- ["getIdentifier"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48842,
+-- },
+-- ["addWeaponComponent"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48833,
+-- },
+-- ["getMaxWeight"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48863,
+-- },
+-- ["hasWeapon"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48823,
+-- },
+-- ["getLoadout"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48844,
+-- },
+-- ["admin"] = true,
+-- ["getMeta"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48837,
+-- },
+-- ["removeWeaponAmmo"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48868,
+-- },
+-- ["group"] = admin,
+-- ["setInventoryItem"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48828,
+-- },
+-- ["getWeapon"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48829,
+-- },
+-- ["showHelpNotification"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48838,
+-- },
+-- ["getWeight"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48853,
+-- },
+-- ["addAccountMoney"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48826,
+-- },
+-- ["setMeta"] =     {
+--     ["__cfx_functionReference"] = es_extended:482388084:48870,
+-- },
+-- [         }

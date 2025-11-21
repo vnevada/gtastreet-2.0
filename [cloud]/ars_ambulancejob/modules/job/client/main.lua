@@ -25,6 +25,22 @@ local weapons                      = lib.load("data.weapons")
 local useOxInventory               = lib.load("config").useOxInventory
 local consumeItemPerUse            = lib.load("config").consumeItemPerUse
 
+local ESX = exports['es_extended']:getSharedObject()
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 local function checkPatient(target)
     local targetServerId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(target))
     local data = lib.callback.await('ars_ambulancejob:getData', false, targetServerId)
@@ -65,7 +81,17 @@ local function checkPatient(target)
         }
     }
 
-    ExecuteCommand('me cúi người và tiến hành kiểm tra người gần đó cùng với các bộ phận khắp cơ thể.')
+    local targetData
+    vCore.esx.GetData(targetServerId, function(data)
+        
+        vCore.Util.dumpTable(data)
+        
+        ExecuteCommand(string.format(
+            'me cúi người và tiến hành kiểm tra các bộ phận khắp cơ thể %s.', data.name))
+	end)
+
+    
+
 
     if isDead then
         options[#options + 1] = {

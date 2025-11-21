@@ -56,13 +56,16 @@ function checkInjuries(data)
 
                 arrow = true,
                 onSelect = function()
-                    ExecuteCommand(string.format('do %s %s',v.label, v.desc))
+                    ExecuteCommand(string.format('do %s %s %s',v.label, v.desc, v.cause))
 
                     lib.registerContext({
                         id = 'ars_ambulancejob:patient_injury',
                         title = v.label,
                         menu = "patient_injuries",
-                        parent = 'ars_ambulancejob:check_patient',
+                        parent = 'ars_ambulancejob:patient_injuries',
+                        onBack = function()
+                            lib.showContext('ars_ambulancejob:patient_injuries')
+                        end,
                         options = {
                             {
                                 title = locale("injury_value"),
@@ -122,7 +125,11 @@ function checkInjuries(data)
         id = 'ars_ambulancejob:patient_injuries',
         title = locale("injury_menu_title"),
         menu = "check_patient",
-        options = injuries
+        options = injuries,
+        parent = 'ars_ambulancejob:check_patient',
+        onBack = function()
+            lib.showContext('ars_ambulancejob:check_patient')
+        end,
     })
 
     lib.showContext('ars_ambulancejob:patient_injuries')

@@ -75,7 +75,7 @@ function Util.dumpTable(tbl, nb)
     nb = nb or 0
 
     if type(tbl) ~= 'table' then
-        print(tostring(tbl))
+        -- print(tostring(tbl))
         return tostring(tbl)
     end
 
