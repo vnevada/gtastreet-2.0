@@ -18,4 +18,9 @@ Config.Mechanic = {
         GarageCoords = vec4(1131.60, -792.03, 57.60, 267.70),
         SpawnCoords = vec4(1121.25, -791.36, 57.74, 352.82),
     },
+    ['gruppe6'] = {
+        Name = 'Gruppe Sechs',
+        GarageCoords = vec4(-670.21, -732.35, 27.51, 28.95),
+        SpawnCoords = vec4(-671.99, -738.29, 27.68, 87.83),
+    },
 }
