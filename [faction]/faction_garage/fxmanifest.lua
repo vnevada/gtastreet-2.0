@@ -25,7 +25,6 @@ files {
 	'NUI/style.css',
     'NUI/font/JosefinSans-Bold.ttf',
 	'NUI/JS/**.js',
-	'NUI/imgs/**.png'
 }
 
 dependency 'vCore'

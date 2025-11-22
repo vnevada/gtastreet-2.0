@@ -169,7 +169,7 @@ end)
 RegisterServerEvent('AdminCore:server:CreateSociety', function(playerId, job ,society)
     local source = source
     
-    exports['esx_addonaccount']:AddSharedAccount(('society_%s'):format(mData.job), mName, 0)
+    -- exports['esx_addonaccount']:AddSharedAccount(('society_%s'):format(mData.job), mName, 0)
     TriggerEvent('esx_society:registerSociety', job, job, society, society, society, {
         type = 'private'
     })
@@ -201,21 +201,24 @@ AddEventHandler('admin_core:checkBossMenuPermission', function()
 
     local job = xPlayer.getJob()
     if not job or not job.name then
+        print('No job found for player:', xPlayer.getName())
         TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
         return
     end
 
     local society = job.name
-    local highest = tonumber(GetHighestJobGrade(society))
-    if not highest then
-        TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
-        return
-    end
+    -- local highest = tonumber(GetHighestJobGrade(society))
+    -- if not highest then
+    --     print('No highest grade found for job:', society, highest)
+    --     TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
+    --     return
+    -- end
 
-    if job.grade < highest then
-        TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
-        return
-    end
+    -- if job.grade < highest then
+    --     print(('Player %s does not have boss grade for job %s (grade: %d, highest: %d)'):format(xPlayer.getName(), society, job.grade, highest))
+    --     TriggerClientEvent('admin_core:openBossMenuCallback', source, false, nil)
+    --     return
+    -- end
 
     TriggerClientEvent('admin_core:openBossMenuCallback', source, true, society)
 end)
