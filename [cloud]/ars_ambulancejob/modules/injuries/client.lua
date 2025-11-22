@@ -3,6 +3,22 @@ local GetPedLastDamageBone = GetPedLastDamageBone
 
 local useOxInventory       = lib.load("config").useOxInventory
 local consumeItemPerUse    = lib.load("config").consumeItemPerUse
+
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 local function checkInjuryCause(cause)
     local item = "bandage"
 
@@ -89,9 +105,9 @@ function checkInjuries(data)
                                                     car = true,
                                                     move = true
                                                 },
-                                                anim = {
-                                                    scenario = "CODE_HUMAN_MEDIC_TEND_TO_DEAD"
-                                                }
+                                                -- anim = {
+                                                --     scenario = "CODE_HUMAN_MEDIC_TEND_TO_DEAD"
+                                                -- }
 
                                             })
                                         then
@@ -106,6 +122,23 @@ function checkInjuries(data)
                                             utils.showNotification(locale("injury_treated"))
                                             utils.debug("Injury treated " .. dataToSend.bone)
                                             lib.showContext("ars_ambulancejob:patient_injuries")
+
+                                            local cause = locale(v.cause)
+                                            local target = data.target
+
+                                            if cause == "Shot" then
+                                                content = 'tiêm thuốc tê rồi dùng nhíp gắp đạn ra khỏi vết thương của'
+                                            elseif cause == "Beaten" then
+                                                content = 'bôi thuốc và băng bó vết thương cho'
+                                            elseif cause == "Stabbed" then
+                                                content = 'tiêm thuốc tê rồi dùng kim y tế khâu lại vết đâm chém của'
+                                            elseif cause == "Burnt" then
+                                                content = 'bôi thuốc trị bỏng rồi băng bó vết bỏng cho'
+                                            end
+
+                                            vCore.esx.GetData(target, function(data)
+                                                ExecuteCommand(string.format('me %s %s',content, data.name))
+                                            end)
                                         else
                                             utils.showNotification(locale("operation_canceled"))
                                         end

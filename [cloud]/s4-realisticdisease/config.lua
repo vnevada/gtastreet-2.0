@@ -8,7 +8,7 @@ Config.UseTarget = true -- if true will use target else will use closest player
 
 Config.OnlyWithAim = true -- if true player will need to aim to damage player else will damage player without aim
 
-Config.Jobs = { "gov", "ambulance", "police" } -- job name that can heal players
+Config.Jobs = { "gov", "ambulance"} -- job name that can heal players
 
 Config.ItemSelfTreatment = "bandageg" -- item name for self treatment
 
@@ -34,10 +34,10 @@ Config.BleedingMultiplier = 1 -- how many times player will bleed
 
 Config.DisableSetPlayerHealthRecharge = false -- if true will disable recharge player health
 
-Config.EnableRevive = true -- if true will enable revive you need to change revive function urs ambulancejob  (config.lua line 132.)
+Config.EnableRevive = false -- if true will enable revive you need to change revive function urs ambulancejob  (config.lua line 132.)
 -- for adaptation we not give support for this
 
-Config.ExperimentalFeatures = false -- activating fall damage and traffic accident damage
+Config.ExperimentalFeatures = true -- activating fall damage and traffic accident damage
 
 Config.Theme = 'cyan' -- cyan, red
  
@@ -465,7 +465,44 @@ Config.WeaponsExtra = {
 	[`weapon_stone_hatchet`]         = { name = 'weapon_stone_hatchet', label = 'Stone Hatchet', weapontype = 'Melee', ammotype = nil, damagereason = 'Knifed / Stabbed / Eviscerated' },
 	[`weapon_candycane`]             = { name = 'weapon_candycane', label = 'Candy Cane', weapontype = 'Melee', ammotype = nil, damagereason = 'Melee Killed / Whacked / Executed / Beat down / Musrdered / Battered / Candy Caned' },
 
-	-- Handguns
+	
+    -- begin of addon server weapon
+    [`WEAPON_PBGUN`]                 = { name = 'WEAPON_PBGUN', label = 'PBGUN', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK20`]               = { name = 'WEAPON_GLOCK20', label = 'GLOCK20', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_G2CTX`]                 = { name = 'WEAPON_G2CTX', label = 'G2CTX', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_SNUBNOSED`]             = { name = 'WEAPON_SNUBNOSED', label = 'SNUBNOSED', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK45`]               = { name = 'WEAPON_GLOCK45', label = 'GLOCK45', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_PFS9P80`]               = { name = 'WEAPON_PFS9P80', label = 'PFS9P80', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_G26`]                   = { name = 'WEAPON_G26', label = 'G26', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK17`]               = { name = 'WEAPON_GLOCK17', label = 'GLOCK17', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK18C`]              = { name = 'WEAPON_GLOCK18C', label = 'GLOCK18C', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK19PATRIOT`]        = { name = 'WEAPON_GLOCK19PATRIOT', label = 'GLOCK19PATRIOT', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK19SWITCH`]         = { name = 'WEAPON_GLOCK19SWITCH', label = 'GLOCK19SWITCH', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK19TAN`]            = { name = 'WEAPON_GLOCK19TAN', label = 'GLOCK19TAN', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK19X`]              = { name = 'WEAPON_GLOCK19X', label = 'GLOCK19X', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK19`]               = { name = 'WEAPON_GLOCK19', label = 'GLOCK19', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCK29AUTO`]           = { name = 'WEAPON_GLOCK29AUTO', label = 'GLOCK29AUTO', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_TEC9`]                  = { name = 'WEAPON_TEC9', label = 'TEC9', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_FN509`]                 = { name = 'WEAPON_FN509', label = 'FN509', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCKSEMI`]             = { name = 'WEAPON_GLOCKSEMI', label = 'GLOCKSEMI', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCKSEMIB`]            = { name = 'WEAPON_GLOCKSEMIB', label = 'GLOCKSEMIB', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCKSEMIG`]            = { name = 'WEAPON_GLOCKSEMIG', label = 'GLOCKSEMIG', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCKSEMIGR`]           = { name = 'WEAPON_GLOCKSEMIGR', label = 'GLOCKSEMIGR', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	[`WEAPON_GLOCKSEMIP`]            = { name = 'WEAPON_GLOCKSEMIP', label = 'GLOCKSEMIP', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
+	
+	[`WEAPON_HKMP5K`]                = { name = 'WEAPON_HKMP5K', label = 'HKMP5K', weapontype = 'Submachine Gun', ammotype = 'AMMO_SMG', damagereason = 'Riddled / Drilled / Finished / Submachine Gunned' },
+	---------------------------------------------------- Rifles ----------------------------------------------------
+	[`WEAPON_M16A2`]                 = { name = 'WEAPON_M16A2', label = 'M16A2', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+	[`WEAPON_HK416A`]                = { name = 'WEAPON_HK416A', label = 'HK416A', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+	[`WEAPON_HK416A5`]               = { name = 'WEAPON_HK416A5', label = 'HK416A5', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+	[`WEAPON_AR15`]                  = { name = 'WEAPON_AR15', label = 'AR15', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+	[`WEAPON_AK74`]                  = { name = 'WEAPON_AK74', label = 'AK74', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+	[`WEAPON_AR15FULL`]              = { name = 'WEAPON_AR15FULL', label = 'AR15FULL', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+	[`WEAPON_AR15PRINTED`]           = { name = 'WEAPON_AR15PRINTED', label = 'AR15PRINTED', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+	[`WEAPON_LONGARP`]               = { name = 'WEAPON_LONGARP', label = 'LONGARP', weapontype = 'Assault Rifle', ammotype = 'AMMO_RIFLE', damagereason = 'Ended / Rifled / Shot down / Floored' },
+
+    -- end of addon server weapon
+    -- Handguns
 	[`weapon_pistol`]                = { name = 'weapon_pistol', label = 'Pistol', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
 	[`weapon_pistol_mk2`]            = { name = 'weapon_pistol_mk2', label = 'Pistol Mk2', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
 	[`weapon_combatpistol`]          = { name = 'weapon_combatpistol', label = 'Combat Pistol', weapontype = 'Pistol', ammotype = 'AMMO_PISTOL', damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in' },
@@ -642,41 +679,43 @@ Config.GetAlternativeBone = function(bone)
             end
         end
    end
+   
+    --    this block was commented
+   if bone == 18905 then return 61163 end
+   if bone == 57005 then return 28252 end
+   if bone == 39317 then return 24818 end
+   if bone == 11816 then return 24818 end
+   if bone == 40269 then return 28252 end
+   if bone == 45509 then return 61163 end
+   if bone == 28422 then return 28252 end
+   if bone == 60309 then return 61163 end
 
---    if bone == 18905 then return 61163 end
---    if bone == 57005 then return 28252 end
---    if bone == 39317 then return 24818 end
---    if bone == 11816 then return 24818 end
---    if bone == 40269 then return 28252 end
---    if bone == 45509 then return 61163 end
---    if bone == 28422 then return 28252 end
---    if bone == 60309 then return 61163 end
+   if bone == 51826 or bone == 52301 then -- right foot
+         return 52301
+    end
 
---    if bone == 51826 or bone == 52301 then -- right foot
---          return 52301
---     end
+    if bone == 64113 or bone == 64112 or bone == 64097 or bone == 64096 or bone == 64081 or bone == 64080 or bone == 64065 or bone == 64064 or bone == 64017 or bone == 64016 then  -- right hand then 
+        return 61163
+    end
 
---     if bone == 64113 or bone == 64112 or bone == 64097 or bone == 64096 or bone == 64081 or bone == 64080 or bone == 64065 or bone == 64064 or bone == 64017 or bone == 64016 then  -- right hand then 
---         return 61163
---     end
+   -- SPINE
+    if bone == 24816 then 
+        return 24818
+    end 
 
---    -- SPINE
---     if bone == 24816 then 
---         return 24818
---     end 
+    if bone == 23553 then 
+        return 24818
+    end 
 
---     if bone == 23553 then 
---         return 24818
---     end 
+    if bone == 24817 then 
+        return 24818
+    end 
 
---     if bone == 24817 then 
---         return 24818
---     end 
+    if bone == 57597 then 
+        return 24818
+    end 
+    --    this block was commented
 
---     if bone == 57597 then 
---         return 24818
---     end 
- 
    return false
 end
 

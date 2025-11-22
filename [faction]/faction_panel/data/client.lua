@@ -1197,13 +1197,14 @@ function ShowPlayerLocker(playerId, tag, category, id)
             table.insert(elements.rows, {
                 data = {tag = tag},
                 cols = {
-                '{{Extended Rifle Comp|button_extendedriflecomp}} {{Extended Shotgun Comp|button_extendedshotguncomp}} {{Grip Comp|button_gripcomp}}',
+                '{{Light Armour|button_armour_light}} {{Medium Armour|button_armour_medium}} {{Heavy Armour|button_armour_heavy}}',
                 }
             })
             table.insert(elements.rows, {
                 data = {tag = tag},
                 cols = {
-                '{{Flashlight Comp|button_flashcomp}} {{6x Scope Comp|button_6xscope}} {{Parachute|button_parachute}} {{Binoculars|button_binoculars}}',
+                -- '{{Flashlight Comp|button_flashcomp}} {{6x Scope Comp|button_6xscope}} {{Parachute|button_parachute}} {{Binoculars|button_binoculars}}',
+                '{{Parachute|button_parachute}} {{Binoculars|button_binoculars}}',
                 }
             })
 
@@ -1367,6 +1368,15 @@ function ShowPlayerLocker(playerId, tag, category, id)
         elseif data.value == 'button_flashlight' then
             TriggerServerEvent('FactionLocker:server:GivePlayerFlashlight', playerId, category)
       
+        elseif data.value == 'button_armour_light' then
+            TriggerServerEvent('FactionLocker:server:GivePlayerArmourEx', playerId, category, 'light_armour')
+        
+        elseif data.value == 'button_armour_medium' then
+            TriggerServerEvent('FactionLocker:server:GivePlayerArmourEx', playerId, category, 'medium_armour')
+        
+        elseif data.value == 'button_armour_heavy' then
+            TriggerServerEvent('FactionLocker:server:GivePlayerArmourEx', playerId, category, 'heavy_armour')
+
         elseif data.value == 'button_extendedriflecomp' then
             TriggerServerEvent('FactionLocker:server:GivePlayerComponent', playerId, category, 'at_clip_extended_rifle')
 

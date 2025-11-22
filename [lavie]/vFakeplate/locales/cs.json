@@ -1,0 +1,20 @@
+{
+    "notify_title": "Výměna SPZ",
+    "progress_label": "Vyměňuješ poznávací značku.",
+
+    "vehicle_too_far": "Vozidlo se vzdálilo.",
+    "vehicle_no_plate": "Vozidlu nelze změnit poznávací značku.", 
+    "vehicle_not_found": "Vozidlo nenalezeno.",
+
+    "plate_missing": "Nemáš u sebe poznávací značku.",
+    "plate_too_far": "Jsi moc daleko od poznávací značky.",
+    "plate_changed": "Poznávací značka vyměněna.",
+
+    "screwdriver_missing": "Nemáš u sebe šroubovák.",
+    "screwdriver_destroyed": "Nemáš u sebe nerozbitý šroubovák.",
+
+    "add_failed": "Nastala chyba při přidávání itemu.",
+    "remove_failed": "Nastala chyba při odebírání itemu.",
+
+    "player_in_vehicle": "Nesmíš sedět ve vozidle."
+}

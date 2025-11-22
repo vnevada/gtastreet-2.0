@@ -144,6 +144,7 @@ local MakeJobAccess = {
     ["char1:5f9b37aa8a9379e3829f5f16169ef712a656fbed"] = { "polarice", "upnatom" },
     ["char1936:888ca9850cdbf60df15cdf91607dd856e20a0c91"] = { "polarice" },
 	["char1631:888ca9850cdbf60df15cdf91607dd856e20a0c91"] = { "polarice" },
+	["char1652:5c5b73d41ebee22f697b3b356918343ee6d2309e"] = { "gruppe6" },
 	
 }
 
@@ -172,31 +173,31 @@ local function GetHighestJobGrade(jobname)
     return highest
 end
 
-ESX.RegisterCommand('user:bossmenu', 'user', function(xPlayer, args, showError)
+-- ESX.RegisterCommand('user:bossmenu', 'user', function(xPlayer, args, showError)
 
-	local playerJob = xPlayer.getJob()
-	local society = playerJob.name
-	local highestGrade = GetHighestJobGrade(society)
+-- 	local playerJob = xPlayer.getJob()
+-- 	local society = playerJob.name
+-- 	local highestGrade = GetHighestJobGrade(society)
 
-	print('Highest grade for job ' .. society .. ' is ' .. tostring(highestGrade))
+-- 	print('Highest grade for job ' .. society .. ' is ' .. tostring(highestGrade))
 
-	if highestGrade ~= nil then
-		local grade = highestGrade
-		if playerJob.grade < tonumber(grade) then
-			return showError('You must be the highest job grade to access the boss menu.')
-		end
-	else
-		return showError('Your job does not have a boss menu.')
-	end
+-- 	if highestGrade ~= nil then
+-- 		local grade = highestGrade
+-- 		if playerJob.grade < tonumber(grade) then
+-- 			return showError('You must be the highest job grade to access the boss menu.')
+-- 		end
+-- 	else
+-- 		return showError('Your job does not have a boss menu.')
+-- 	end
 
-	TriggerClientEvent('esx_society:openBossMenu', xPlayer.source, society, function(menu)
-		ESX.CloseContext()
-	end, { wash = false })
+-- 	TriggerClientEvent('esx_society:openBossMenu', xPlayer.source, society, function(menu)
+-- 		ESX.CloseContext()
+-- 	end, { wash = false })
 
-end, false, {
-	help = 'Open the job boss menu for your current job (requires Boss grade)',
-	validate = true,
-})
+-- end, false, {
+-- 	help = 'Open the job boss menu for your current job (requires Boss grade)',
+-- 	validate = true,
+-- })
 
 ESX.RegisterCommand('user:makejob', 'user', function(xPlayer, args, showError)
     local target = args.playerId

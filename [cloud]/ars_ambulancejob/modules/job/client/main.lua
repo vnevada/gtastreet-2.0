@@ -84,7 +84,7 @@ local function checkPatient(target)
     local targetData
     vCore.esx.GetData(targetServerId, function(data)
         
-        vCore.Util.dumpTable(data)
+        -- vCore.Util.dumpTable(data)
         
         ExecuteCommand(string.format(
             'me cúi người và tiến hành kiểm tra các bộ phận khắp cơ thể %s.', data.name))

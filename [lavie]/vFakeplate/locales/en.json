@@ -1,0 +1,20 @@
+{
+    "notify_title": "Đổi biển số",
+    "progress_label": "Đang thay biển số xe...",
+
+    "vehicle_too_far": "Xe quá xa.",
+    "vehicle_no_plate": "Không thể đổi biển số của xe này.",
+    "vehicle_not_found": "Không tìm thấy xe gần đó.",
+
+    "plate_missing": "Bạn không có biển số xe.",
+    "plate_too_far": "Bạn quá xa biển số.",
+    "plate_changed": "Đã thay biển số thành công.",
+
+    "screwdriver_missing": "Bạn cần một cái tua vít.",
+    "screwdriver_destroyed": "Tua vít của bạn đã bị hỏng.",
+
+    "add_failed": "Không thể thêm vật phẩm.",
+    "remove_failed": "Không thể xóa vật phẩm.",
+
+    "player_in_vehicle": "Bạn phải ra khỏi xe trước."
+}

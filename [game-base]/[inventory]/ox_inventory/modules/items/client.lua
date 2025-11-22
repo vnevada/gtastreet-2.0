@@ -88,6 +88,56 @@ local ox_inventory = exports[shared.resource]
 -- Clientside item use functions
 -----------------------------------------------------------------------------------------------
 
+Item('light_armour', function(data, slot)
+    if GetPedArmour(PlayerPedId()) < 25 then
+        exports.ox_inventory:useItem(data, function(success)
+            if success then
+                SetPedArmour(PlayerPedId(), 25)
+            end
+        end)
+    else
+        lib.notify({
+            title = 'Thao Tác Thất Bại',
+            description = 'Giáp của bạn đã mạnh hơn hoặc bằng loại giáp này.',
+            type = 'error'
+        })
+    end
+end)
+
+Item('medium_armour', function(data, slot)
+    if GetPedArmour(PlayerPedId()) < 50 then
+        exports.ox_inventory:useItem(data, function(success)
+            if success then
+                SetPedArmour(PlayerPedId(), 50)
+            end
+        end)
+    else
+        lib.notify({
+            title = 'Thao Tác Thất Bại',
+            description = 'Giáp của bạn đã mạnh hơn hoặc bằng loại giáp này.',
+            type = 'error'
+        })
+    end
+end)
+
+Item('heavy_armour', function(data, slot)
+    if GetPedArmour(PlayerPedId()) < 100 then
+        exports.ox_inventory:useItem(data, function(success)
+            if success then
+                SetPedArmour(PlayerPedId(), 100)
+            end
+        end)
+    else
+        lib.notify({
+            title = 'Thao Tác Thất Bại',
+            description = 'Giáp của bạn đã đầy hoặc mạnh hơn.',
+            type = 'error'
+        })
+    end
+end)
+
+
+
 Item('bandage', function(data, slot)
 	local maxHealth = GetEntityMaxHealth(cache.ped)
 	local health = GetEntityHealth(cache.ped)
