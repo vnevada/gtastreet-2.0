@@ -43,7 +43,7 @@ Config.PickupLocations = {
     { job = 'small_value', pos = vector3(-44.71, 6448.17, 31.48),   heading = 132.67    },
     { job = 'small_value', pos = vector3(-65.69, 6506.45, 31.54),  heading = 182.42   },
     { job = 'small_value', pos = vector3(-26.34, 6474.12, 31.49),  heading = 145.64   },
-    { job = 'small_value', pos = vector3(0.14, 499.48, 31.50),  heading = 321.20   },
+    { job = 'small_value', pos = vector3(0.14, 6499.48, 31.50),  heading = 321.20   },
     { job = 'small_value', pos = vector3(18.02, 6512.44, 31.64),  heading = 218.12   },
     { job = 'small_value', pos = vector3(51.34, 6485.86, 31.43),  heading = 326.69   },
     { job = 'small_value', pos = vector3(125.73, 6644.11, 31.80),  heading = 46.38   },

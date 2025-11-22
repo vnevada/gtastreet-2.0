@@ -86,29 +86,30 @@ Config.Center = {
     },
 
     Spawns = {
-        { pos = vector3(-578.68, -726.61, 26.73),  heading = 354.55 },
-        { pos = vector3(-581.51, -726.82, 26.73),   heading = 2.72 },
-        { pos = vector3(-586.83, -726.45, 26.73),  heading = 352.56 },
-        { pos = vector3(-589.63, -726.50, 26.73),  heading = 1.42 },
-        { pos = vector3(-594.92, -726.49, 26.73),  heading = 353.82 },
-        { pos = vector3(-582.84, -720.21, 26.73),  heading = 84.98 },
+            { coords = vector3(-670.98, -763.01, 26.45), heading = 352.35 },
+            { coords = vector3(-667.02, -763.00, 26.75), heading = 344.25 },
+            { coords = vector3(-683.60, -762.95, 25.48), heading = 349.46 },
+            { coords = vector3(-683.14, -752.96, 25.52), heading = 174.37 },
+            { coords = vector3(-670.78, -752.94, 26.48), heading = 174.56 },
+            { coords = vector3(-666.77, -752.71, 26.78), heading = 177.81 },
+
     },
 
     Return = {--Vehicle return point
-        pos = vector3(-586.22, -720.28, 26.73)
+        pos = vector3(-681.59, -757.78, 25.64)
     },
 }
 
 Config.Outfits = {--Job outfits
     [`mp_m_freemode_01`] = {--Male
-        tshirt_1 = 15,
-        tshirt_2 = 0,
-        arms     = 19,
-        torso_1  = 22,
+        tshirt_1 = 225,
+        tshirt_2 = 3,
+        arms     = 176,
+        torso_1  = 317,
         torso_2  = 0,
-        pants_1  = 90,
+        pants_1  = 200,
         pants_2  = 0,
-        shoes_1 = 1,
+        shoes_1 = 25,
         shoes_2 = 0,
         chain_1 = 0,
         chain_2 = 0,
@@ -116,16 +117,17 @@ Config.Outfits = {--Job outfits
         glasses_2 = 0,
         ears_1 = 0,
         ears_2 = 0,
+        
     },
     [`mp_f_freemode_01`] = {--Female
-        tshirt_1 = 14,
-        tshirt_2 = 0,
-        arms     = 15,
-        torso_1  = 173,
+        tshirt_1 = 256,
+        tshirt_2 = 3,
+        arms     = 231,
+        torso_1  = 328,
         torso_2  = 0,
-        pants_1  = 78,
-        pants_2  = 2,
-        shoes_1 = 77,
+        pants_1  = 208,
+        pants_2  = 0,
+        shoes_1 = 29,
         shoes_2 = 0,
         chain_1 = 0,
         chain_2 = 0,

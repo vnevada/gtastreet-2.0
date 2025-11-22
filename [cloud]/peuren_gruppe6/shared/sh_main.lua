@@ -10,7 +10,7 @@ Config.JobXPQuitPenalty = 500--How much to remove rank XP points from group lead
 Config.GroupMemberLimit = 10 --How many players can be in a single group, to disable this option set it to false
 Config.ApplyOutfit = true--Apply configured job uniform to player when he starts the work?
 Config.TabletCommand = false--Tablet open command or just set it to false, example: Config.TabletCommand = 'tablet'
-Config.RequiredJob = 'gruppesechs'--Required job to access the gruppe6 job, Config.RequiredJob = "your job name here"
+Config.RequiredJob = 'gruppe6'--Required job to access the gruppe6 job, Config.RequiredJob = "your job name here"
 Config.TabletItem = 'gruppe6_tablet'--If you want to disable this set it to Config.TabletItem = false
 
 Config.JobTextUI = {
@@ -131,15 +131,16 @@ Config.Center = {
     },
 
     Spawns = {
-        { pos = vector3(-578.70, -723.76, 26.73),  heading = 89.52 },
-        { pos = vector3(-584.90, -723.92, 26.73),  heading = 79.60 },
-        { pos = vector3(-591.47, -723.90, 26.73), heading = 84.76 },
-        { pos = vector3(-590.03, -713.93, 26.73), heading = 172.85 },
-        { pos = vector3(-586.41, -714.13, 26.73), heading = 177.08 },
-        { pos = vector3(-581.66, -713.90, 26.73),  heading = 176.16  },
+            { coords = vector3(-666.66, -743.44, 27.16), heading = 356.71 },
+            { coords = vector3(-671.05, -743.02, 27.59), heading = 358.48 },
+            { coords = vector3(-683.11, -742.98, 28.75), heading = 3.24 },
+            { coords = vector3(-683.33, -733.79, 28.77), heading = 176.27 },
+            { coords = vector3(-704.36, -743.62, 28.75), heading = 356.29 },
+            { coords = vector3(-704.12, -733.72, 28.77), heading = 173.19 },
+
     },
 
-    Return = vector3(-588.62, -728.28, 26.73)
+    Return = vector3(-681.56, -738.87, 28.61)
 }
 
 Config.Ranks = {--Don't touch this
