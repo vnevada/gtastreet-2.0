@@ -58,10 +58,10 @@ Config = {
     ExchangeRate = 1, -- set value of one casino chip, for example, set to 5, if 1 chip equals to 5$ (minimum: 0.1, rounded by 0.1, 0.5 or 1)
     ChipsInventoryItem = "casino_chips",
     UseBankMoney = false, -- cash or bank?
-    DailyWidthdrawLimit = 5000, -- how much money can player withdraw from the cashier per day (24 hours), set to 0 to disable
+    DailyWidthdrawLimit = 50000, -- how much money can player withdraw from the cashier per day (24 hours), set to 0 to disable
 
     -- Behave in casino?
-    RestrictControls = true, -- don't jump, don't attack inside the Casino
+    RestrictControls = nil, -- don't jump, don't attack inside the Casino
 
     -- Bar
     BarShowSnacks = true, -- disable, if you want to see only drinks in the bartender menu
@@ -82,8 +82,8 @@ Config = {
     IT_LOCAL_RACE_COOLDOWN = 60, -- how long until they can play another local game, in seconds, (def: 60 * 10)
     IT_MAIN_EVENT_COOLDOWN = 180, -- how long until they can play another main event game, in seconds, (def: 60 * 10)
     -- Win chance of horses are based on their odds, however, if you want to make the game more unlucky, lower the win chance:
-    IT_LOCAL_RACE_WIN_CHANCE = 30, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
-    IT_MAIN_EVENT_RACE_WIN_CHANCE = 35, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
+    IT_LOCAL_RACE_WIN_CHANCE = 20, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
+    IT_MAIN_EVENT_RACE_WIN_CHANCE = 25, -- win chance (from 0 to 100), def: 100, 100 means that it's not *unlucky* at all
 
     -- Roulette
     ROULETTE_JUNIOR_ENABLED = true, -- set if you want to have Roulette Junior (blue) table for newbies (low stakes)
@@ -110,7 +110,7 @@ Config = {
     POKER_JUNIOR_COORDS = {998.439, 61.031, 68.432},
 
     -- Cashier
-    CASHIER_DAILY_BONUS = 10, -- daily visitor bonus that players can request at the Cashier, set to 0 if you don't want any daily bonuses. def: 1000
+    CASHIER_DAILY_BONUS = 100, -- daily visitor bonus that players can request at the Cashier, set to 0 if you don't want any daily bonuses. def: 1000
     CASHIER_VIP_PRICE = 10000, -- price of the VIP casino membership, def: 50000
     CASHIER_VIP_DURATION = (60 * 60 * 24) * 7, -- VIP for player resets after this time, def: 7 days
     CASHIER_SHOW_SOCIETY_BALANCE = false, -- whether to show avaiable society balance in cashier UI
@@ -170,8 +170,8 @@ Config = {
     EnableSociety = true, -- whether to enable society account
     SocietyAutoInstall = true, -- auto install society account if it doesn't exist
     SocietyName = "society_casino",
-    SocietyLimitFromBalance = 10000, -- if society account has less money than this, it will start paying out reduced money, (SocietyLimitPayoutPercentage)
-    SocietyLimitPayoutPercentage = 35, -- example: if SocietyLimitPayoutPercentage is 35%, and SocietyLimitFromBalance is 10000 => 1000 payout at the Cashier will be limited to 350, if the society bank account balance is less than 10 000
+    SocietyLimitFromBalance = 100000, -- if society account has less money than this, it will start paying out reduced money, (SocietyLimitPayoutPercentage)
+    SocietyLimitPayoutPercentage = 90, -- example: if SocietyLimitPayoutPercentage is 35%, and SocietyLimitFromBalance is 10000 => 1000 payout at the Cashier will be limited to 350, if the society bank account balance is less than 10 000
     -- when enabled, all casino payments (Cashier, Bar, Lucky Wheel) go through the society account, players don't get paid if there's not enough money in the 
     SocietyFramework = Society.AutoChoose,
     --[[

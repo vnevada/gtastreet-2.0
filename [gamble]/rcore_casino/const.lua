@@ -179,28 +179,28 @@ machineModels[-1932041857] = {
     announcer = "CAPA_ANAB",
     messageId = 1,
     maxBet = 500,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 7, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
             value = 25000,
-            ShowUpReducer = 70 -- Seven will have 100% (same) chance to hit for first time, then (-70%), 30% chance to hit second time, then (-70%), 9% chance to hit third time
+            ShowUpReducer = 60 -- Seven will have 100% (same) chance to hit for first time, then (-70%), 30% chance to hit second time, then (-70%), 9% chance to hit third time
         },
         {
             name = "Plum",
             value = 5000,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "Melon",
             value = 7500,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "Star", -- fourth item of each machine is the first one on the scores display (the one thats enough if you hit once to get some chips)
             value = 500,
-            ShowUpReducer = 80
+            ShowUpReducer = 70
         },
         {
             name = "Piano", -- fifth item of each machine is the jackpot one
@@ -210,12 +210,12 @@ machineModels[-1932041857] = {
         {
             name = "Cherry",
             value = 2500,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "Bell",
             value = 10000,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "-",
@@ -236,8 +236,8 @@ machineModels[-1519644200] = {
     announcer = "CAPA_AOAB",
     messageId = 2,
     maxBet = 125,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
@@ -293,23 +293,23 @@ machineModels[-430989390] = {
     announcer = "CAPA_APAB",
     messageId = 3,
     maxBet = 125,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
             value = 6250,
-            ShowUpReducer = 70 -- Seven will have 100% (same) chance to hit for first time, then (-70%), 30% chance to hit second time, then (-70%), 9% chance to hit third time
+            ShowUpReducer = 60 -- Seven will have 100% (same) chance to hit for first time, then (-70%), 30% chance to hit second time, then (-70%), 9% chance to hit third time
         },
         {
             name = "Plum",
             value = 1250,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "Melon",
             value = 1675,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "Bottle", -- fourth item of each machine is the first one on the scores display (the one thats enough if you hit once to get some chips)
@@ -324,12 +324,12 @@ machineModels[-430989390] = {
         {
             name = "Cherry",
             value = 625,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "Bell",
             value = 2500,
-            ShowUpReducer = 70
+            ShowUpReducer = 60
         },
         {
             name = "-",
@@ -350,8 +350,8 @@ machineModels[654385216] = {
     announcer = "CAPA_AQAB",
     messageId = 4,
     maxBet = 25,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
@@ -407,8 +407,8 @@ machineModels[161343630] = {
     announcer = "CAPA_AMAB",
     messageId = 5,
     maxBet = 2500,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
@@ -464,8 +464,8 @@ machineModels[1096374064] = {
     announcer = "CAPA_ARAB",
     messageId = 6,
     maxBet = 500,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
@@ -521,8 +521,8 @@ machineModels[207578973] = {
     announcer = "CAPA_ALAB",
     messageId = 7,
     maxBet = 2500,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
@@ -578,8 +578,8 @@ machineModels[-487222358] = {
     announcer = "CAPA_ASAB",
     messageId = 8,
     maxBet = 25,
-    jackpotLimiter = 100, -- jackpot can be hit max. once per 100 spins
-    unluckyFactor = 5, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
+    jackpotLimiter = 50, -- jackpot can be hit max. once per 100 spins
+    unluckyFactor = 8, -- each 5th spin will hit 0 chips no matter what, set unluckyFactor = 2 for each second spin, set to 0 to disable
     items = {
         {
             name = "Seven",
@@ -1433,7 +1433,7 @@ PokerTableDatas[0] = {
     MaxBetValueAntePlay = 5000,
     MinBetValuePairPlus = 10,
     MaxBetValuePairPlus = 500,
-    UnluckyRound = 3 -- each 3rd round will be unlucky (high possibility that players get useless cards)
+    UnluckyRound = 0 -- each 3rd round will be unlucky (high possibility that players get useless cards)
 }
 
 PokerTableDatas[2] = {
@@ -1444,7 +1444,7 @@ PokerTableDatas[2] = {
     MaxBetValueAntePlay = 500,
     MinBetValuePairPlus = 10,
     MaxBetValuePairPlus = 50,
-    UnluckyRound = 3 -- each 3rd round will be unlucky (high possibility that players get useless cards)
+    UnluckyRound = 0 -- each 3rd round will be unlucky (high possibility that players get useless cards)
 }
 
 PokerTableDatas[3] = {
@@ -1456,7 +1456,7 @@ PokerTableDatas[3] = {
     MinBetValuePairPlus = 1000,
     MaxBetValuePairPlus = 5000,
     VIP = true,
-    UnluckyRound = 3 -- each 3rd round will be unlucky (high possibility that players get useless cards)
+    UnluckyRound = 5 -- each 3rd round will be unlucky (high possibility that players get useless cards)
 }
 
 -- Poker
@@ -1583,8 +1583,8 @@ BlackjackTableDatas[0] = {
     PlaceBetsTime = 40,
     MinimumBet = 10,
     MaximumBet = 5000,
-    DealerBlackjackPossibility = 12, -- 25% chance that dealer gets blackjack
-    Dealer21Possibility = 18 -- 25% chance that dealer gets 21
+    DealerBlackjackPossibility = 6, -- 25% chance that dealer gets blackjack
+    Dealer21Possibility = 10 -- 25% chance that dealer gets 21
 }
 
 BlackjackTableDatas[3] = {
@@ -1604,8 +1604,8 @@ BlackjackTableDatas[2] = {
     PlaceBetsTime = 15,
     MinimumBet = 2,
     MaximumBet = 200,
-    DealerBlackjackPossibility = 12, -- 25% chance that dealer gets blackjack
-    Dealer21Possibility = 18 -- 25% chance that dealer gets 21
+    DealerBlackjackPossibility = 6, -- 25% chance that dealer gets blackjack
+    Dealer21Possibility = 10 -- 25% chance that dealer gets 21
 }
 
 --------------------------------------------------
@@ -1666,7 +1666,7 @@ RouletteTableDatas[0] = {
     SpinDelayMin = 5,
     SpinDelayMax = 12,
     UnluckyRound = 0, -- each 4th round spins to the unluckiest number and costs casino the least
-    TriggerUnluckyRoundFrom = 10000 -- always switch to unluckiest number if the spun number costs casino more than this
+    TriggerUnluckyRoundFrom = 25000 -- always switch to unluckiest number if the spun number costs casino more than this
 }
 
 RouletteTableDatas[2] = {
@@ -1681,7 +1681,7 @@ RouletteTableDatas[2] = {
     SpinDelayMin = 1,
     SpinDelayMax = 1,
     UnluckyRound = 0, -- each 6th round spins to the unluckiest number and costs casino the least
-    TriggerUnluckyRoundFrom = 5000 -- always switch to unluckiest number if the spun number costs casino more than this
+    TriggerUnluckyRoundFrom = 15000 -- always switch to unluckiest number if the spun number costs casino more than this
 }
 
 RouletteTableDatas[3] = {
@@ -1697,7 +1697,7 @@ RouletteTableDatas[3] = {
     SpinDelayMax = 12,
     VIP = true,
     UnluckyRound = 0, -- each 3rd round spins to the unluckiest number and costs casino the least
-    TriggerUnluckyRoundFrom = 50000 -- always switch to unluckiest number if the spun number costs casino more than this
+    TriggerUnluckyRoundFrom = 75000 -- always switch to unluckiest number if the spun number costs casino more than this
 }
 
 RouletteMaleVoices = {

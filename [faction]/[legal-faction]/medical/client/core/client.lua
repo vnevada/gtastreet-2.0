@@ -489,17 +489,17 @@ function Draw3DText(coords, text)
 end
 
 local HospitalPoint = {
-	{ id = 1, coords = vector3(358.68, -1411.32, 31.43) },
+	{ id = 1, coords = vector3(358.49, -1411.30, 31.43) },
 }
 
 local HospitalRandom = {
 	{
-		{ coords = vector3(325.11, -1428.78, 30.42), heading = 160.94 },
-		{ coords = vector3(331.52, -1430.92, 30.42), heading = 147.41 },
-		{ coords = vector3(337.35, -1434.21, 30.42), heading = 141.50 },
-		{ coords = vector3(330.48, -1447.95, 30.42), heading = 339.41 },
-		{ coords = vector3(324.39, -1445.04, 30.42), heading = 323.25 },
-		{ coords = vector3(319.07, -1440.95, 30.43), heading = 310.36 },
+		{ coords = vector3(325.11, -1428.78, 29.42), heading = 160.94 },
+		{ coords = vector3(331.52, -1430.92, 29.42), heading = 147.41 },
+		{ coords = vector3(337.35, -1434.21, 29.42), heading = 141.50 },
+		{ coords = vector3(330.48, -1447.95, 29.42), heading = 339.41 },
+		{ coords = vector3(324.39, -1445.04, 29.42), heading = 323.25 },
+		{ coords = vector3(319.07, -1440.95, 29.43), heading = 310.36 },
 	},
 }
 
