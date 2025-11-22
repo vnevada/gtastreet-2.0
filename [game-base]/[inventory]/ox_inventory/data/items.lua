@@ -52,6 +52,59 @@ return {
 		consume = 0.3,
 	},
 	
+	['light_armour'] = {
+        label = 'Light Armour',
+        description = 'Áo giáp nhẹ, linh hoạt, phù hợp cho trinh sát và di chuyển nhanh.',
+        weight = 1000,
+        stack = true,
+        close = true,
+        client = {
+            anim = { dict = 'clothingshirt', clip = 'try_shirt_positive_d' },
+            disable = { sprint = true },
+            usetime = 3000,
+        }
+    },
+    ['medium_armour'] = {
+        label = 'Medium Armour',
+        description = 'Áo giáp tiêu chuẩn, cân bằng giữa khả năng bảo vệ và sự cơ động.',
+        weight = 3000,
+        stack = true,
+        close = true,
+        client = {
+            anim = { dict = 'clothingshirt', clip = 'try_shirt_positive_d' },
+            disable = { sprint = true },
+            usetime = 4000,
+        }
+    },
+    ['heavy_armour'] = {
+        label = 'Heavy Armour',
+        description = 'Áo giáp hạng nặng, bảo vệ tối đa nhưng hạn chế đáng kể tốc độ di chuyển.',
+        weight = 5000,
+        stack = true,
+        close = true,
+        client = {
+            anim = { dict = 'clothingshirt', clip = 'try_shirt_positive_d' },
+            disable = { sprint = true },
+            usetime = 5000,
+        }
+    },
+
+	["vehicleplate"] = {
+		label = "Vehicle plate",
+		weight = 100,
+		stack = false,
+		close = true,
+		consume = 0,
+	},
+
+	["screwdriver"] = {
+		label = "Screwdriver",
+		weight = 500,
+		stack = false,
+		durability = 100,
+		consume = 0,
+	},
+
 	-- start of sf_pearls
 	--[[ Pearls Restaurant Job ]]
 	-- Dishs

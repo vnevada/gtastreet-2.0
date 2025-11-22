@@ -8,3 +8,22 @@ RegisterNetEvent('esx:playerLoaded', function(player, xPlayer, isNew)
     end)
 end)
 
+local jobs = {
+    {job = "electricity"},
+    {job = "gruppe6"},
+    -- {job = "mechanic", society = "society_mechanic"},
+}
+
+for _, v in ipairs(jobs) do
+    local j = v.job
+    local s = v.society
+
+    if not s then
+        s = 'society_' .. j
+    end
+
+    TriggerEvent('esx_society:registerSociety', j, j, s, s, s, {
+        type = 'private'
+    })
+    print(('[AdminCore] Registered society for job: %s'):format(j))
+end

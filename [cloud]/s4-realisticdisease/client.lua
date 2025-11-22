@@ -700,10 +700,15 @@ AddEventHandler('gameEventTriggered', function(event, data)
             victimid = NetworkGetPlayerIndexFromPed(victim)
             victimid = GetPlayerServerId(victimid)
       
+            
+
             local weaponLabel = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].label) or 'Unknown'
             local weaponName = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].name) or 'Unknown'
             local weaponType = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].weapontype) or 'Unknown'
- 
+            local ammoType = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].ammotype) or 'Unknown ammo'
+
+            print(weaponName, weaponLabel, weaponType)
+
             if weaponName == "weapon_run_over_by_car" or  weaponName == "weapon_rammed_by_car" then 
                 damage = { name = weaponName, label = weaponLabel }
             end
@@ -719,12 +724,17 @@ AddEventHandler('gameEventTriggered', function(event, data)
             if weaponType == "Melee" and weaponName == "weapon_unarmed" then 
                   damage = { name = "weapon_unarmed", label = "Punch attack" }
             end
- 
-            if damage.name == "nd" then return end
+
+            if ammoType == 'AMMO_PISTOL' or ammoType == 'AMMO_SMG' or ammoType == 'AMMO_SHOTGUN' or ammoType == 'AMMO_RIFLE' or ammoType == 'AMMO_HEAVY' then 
+                damage = { name = weaponName, label = "weaponLabel" }
+            end
+
+            -- if damage.name == "nd" then return end
 
             local FoundLastDamagedBone, LastDamagedBone = GetPedLastDamageBone(victim)
  
             TriggerEvent("s4-realisticdisease:dmg", victimid, damage, victim, LastDamagedBone)
+            print("Detected damage event on player with weapon: "..weaponName.." ("..weaponLabel..")")
         end
     end
 end)

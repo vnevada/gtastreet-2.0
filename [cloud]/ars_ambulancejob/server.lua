@@ -54,6 +54,10 @@ RegisterNetEvent("ars_ambulancejob:revivePlayer", function(data)
     end
 end)
 
+RegisterNetEvent("ars_ambulancejob:admin:healPlayer", function(data)
+    TriggerClientEvent('ars_ambulancejob:healPlayer', tonumber(data.targetServerId), data)
+end)
+
 RegisterNetEvent("ars_ambulancejob:healPlayer", function(data)
     local source = source
     if not Framework.hasJob(source, emsJobs) or not source or source < 1 then return end
@@ -62,9 +66,9 @@ RegisterNetEvent("ars_ambulancejob:healPlayer", function(data)
     local sourcePed = GetPlayerPed(source)
     local targetPed = GetPlayerPed(data.targetServerId)
 
-    if data.targetServerId < 1 or #(GetEntityCoords(sourcePed) - GetEntityCoords(targetPed)) > 4.0 then
-        return print(source .. ' probile modder')
-    end
+    -- if data.targetServerId < 1 or #(GetEntityCoords(sourcePed) - GetEntityCoords(targetPed)) > 4.0 then
+    --     return print(source .. ' probile modder')
+    -- end
 
 
     if data.injury then

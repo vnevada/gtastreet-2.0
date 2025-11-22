@@ -98,6 +98,20 @@ RegisterServerEvent('FactionLocker:server:GivePlayerArmour', function(playerId, 
     TriggerEvent('Faction:server:LockerLogs', category, 10236197, 'Locker - Take Armour', content)
 end)
 
+RegisterServerEvent('FactionLocker:server:GivePlayerArmourEx', function(playerId, category, type)
+    exports.ox_inventory:AddItem(playerId, type, 1)
+
+    local name = {
+        ['armour_light'] = 'Light Armour',
+        ['armour_medium'] = 'Medium Armour',
+        ['armour_heavy'] = 'Heavy Armour',
+    }
+
+    local xPlayer = ESX.GetPlayerFromId(playerId)
+    local content = ('%s **%s** (#%s) đã lấy **1 %s** từ trong tủ đồ.'):format(Player(playerId).state.factionRank, xPlayer.getName(), Player(playerId).state.factionBadgeNum, name[type])
+    TriggerEvent('Faction:server:LockerLogs', category, 10236197, 'Locker - Take Armour', content)
+end)
+
 RegisterServerEvent('FactionLocker:server:GivePlayerComponent', function(playerId, category, component)
     exports.ox_inventory:AddItem(playerId, component, 1)
 
