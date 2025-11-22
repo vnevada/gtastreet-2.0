@@ -86,13 +86,12 @@ Config.Center = {
     },
 
     Spawns = {
-            { coords = vector3(-670.98, -763.01, 26.45), heading = 352.35 },
-            { coords = vector3(-667.02, -763.00, 26.75), heading = 344.25 },
-            { coords = vector3(-683.60, -762.95, 25.48), heading = 349.46 },
-            { coords = vector3(-683.14, -752.96, 25.52), heading = 174.37 },
-            { coords = vector3(-670.78, -752.94, 26.48), heading = 174.56 },
-            { coords = vector3(-666.77, -752.71, 26.78), heading = 177.81 },
-
+        { pos = vector3(-670.98, -763.01, 26.45), heading = 352.35 },
+        { pos = vector3(-667.02, -763.00, 26.75), heading = 344.25 },
+        { pos = vector3(-683.60, -762.95, 25.48), heading = 349.46 },
+        { pos = vector3(-683.14, -752.96, 25.52), heading = 174.37 },
+        { pos = vector3(-670.78, -752.94, 26.48), heading = 174.56 },
+        { pos = vector3(-666.77, -752.71, 26.78), heading = 177.81 },
     },
 
     Return = {--Vehicle return point

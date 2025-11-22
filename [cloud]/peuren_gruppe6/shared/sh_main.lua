@@ -131,13 +131,12 @@ Config.Center = {
     },
 
     Spawns = {
-            { coords = vector3(-666.66, -743.44, 27.16), heading = 356.71 },
-            { coords = vector3(-671.05, -743.02, 27.59), heading = 358.48 },
-            { coords = vector3(-683.11, -742.98, 28.75), heading = 3.24 },
-            { coords = vector3(-683.33, -733.79, 28.77), heading = 176.27 },
-            { coords = vector3(-704.36, -743.62, 28.75), heading = 356.29 },
-            { coords = vector3(-704.12, -733.72, 28.77), heading = 173.19 },
-
+            { pos = vector3(-666.66, -743.44, 27.16), heading = 356.71 },
+            { pos = vector3(-671.05, -743.02, 27.59), heading = 358.48 },
+            { pos = vector3(-683.11, -742.98, 28.75), heading = 3.24 },
+            { pos = vector3(-683.33, -733.79, 28.77), heading = 176.27 },
+            { pos = vector3(-704.36, -743.62, 28.75), heading = 356.29 },
+            { pos = vector3(-704.12, -733.72, 28.77), heading = 173.19 },
     },
 
     Return = vector3(-681.56, -738.87, 28.61)
