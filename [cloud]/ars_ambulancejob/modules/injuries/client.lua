@@ -105,6 +105,7 @@ function checkInjuries(data)
 
                                             utils.showNotification(locale("injury_treated"))
                                             utils.debug("Injury treated " .. dataToSend.bone)
+                                            lib.showContext("ars_ambulancejob:patient_injuries")
                                         else
                                             utils.showNotification(locale("operation_canceled"))
                                         end

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.1.1/howler.min.js" type="text/javascript"></script>
+        <link rel="stylesheet" href="style.css">
+        <title>Pearls Job</title>
+    </head>
+    <body>
+        <!-- Delivery --> 
+        <div class="delivery-container">
+            <div class="timer-circle">
+                <div class="timer-content">
+                    <div id="timer">10:00</div>          
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+            <div class="order-title">Order List</div>
+            <div class="order-list">
+                <!--  -->
+            </div>
+        </div>
+
+        <!-- Main Shop -->
+        <div class="shop-container"> 
+            <div class="shop-container-loading"><div class="loader"></div></div>
+            <div class="shop-container-up">
+                <div class="shop-container-title-logo"> 
+                    <img class="shop-container-logo" src="img/pearls_logo.webp" alt="">
+                    <div class="shop-container-title">Pearls Shop</div>
+                </div>              
+                <div class="shop-container-exit">
+                    <div class="shop-container-buttons-exit">Exit</div>
+                    <div class="shop-container-buttons-escape">Escape</div>
+                </div>
+                <div class="shop-container-cash-bank">
+                    <div class="shop-container-cash">
+                        <i class="fa-solid fa-wallet shop-container-cash-bank-icon"></i>
+                        <span id="shop-cash">5500$</span>                    
+                    </div>
+                    <div class="shop-container-society">
+                        <i class="fa-solid fa-landmark" style="color: rgb(69, 113, 170);"></i>
+                        <span id="shop-society">20000000$</span>   
+                    </div>
+                    <div class="shop-container-bank">
+                        <i class="fa-solid fa-building-columns shop-container-cash-bank-icon"></i>
+                        <span id="shop-bank">20500$</span>   
+                    </div>                   
+                </div>
+            </div>
+            <div class="shop-container-bottom">
+                <div class="shop-container-bottom-items-list">
+                    <!--  -->
+                </div>
+                <div class="shop-container-bottom-basket-payment">
+                    <div class="title-basket">Shopping Cart</div>
+                    <div class="amount-basket">
+                        <div class="amount-basket-title">Total Product</div>
+                        <div class="amount-basket-amount">X7</div>
+                    </div>
+                    <div class="basket-list">
+                       <!--  -->
+                    </div>
+                    <div class="total-price"> 
+                        <div class="total-price-text">Total Price</div>
+                        <div class="total-price-amount">2250$</div>
+                    </div>
+                    <div class="payment-methods">
+                        <!--  -->
+                    </div>
+                </div>     
+            </div>
+        </div>
+
+        <!-- Shop Select -->
+        <div class="container-openshop-editshop">
+            <i id="close-select-menu" class="fa-solid fa-xmark"></i>
+            <div class="container-app">
+                <i id="open-shop" class="fa-solid fa-basket-shopping icon-app-openshop"></i>
+                <div id="open-shop-label-icon" class="shop-title-app">Open Shop</div>
+            </div>
+            <div class="container-app">
+                <i id="open-management" class="fa-solid fa-tags icon-app-editshop"></i>
+                <div id="manage-shop-label-icon" class="shop-title-app">Manage Shop</div>
+            </div>
+        </div>
+
+        <!-- Boss Menu -->
+        <div class="bossmenu-container">
+            <div class="bossmenu-tablet"></div>
+            <div class="bossmenu-shadow"></div>
+            <div class="bossmenu-shadowhold"></div>
+            <div class="bossmenu-closebutton"></div>
+            <div class="bossmenu-main">
+                <div class="b-r-m-bosstitle">
+                    <img class="b-r-m-p-image" src="img/pearls_logo.webp" alt="">
+                    <div>
+                        <div class="b-r-m-p-title">Pearls</div>
+                        <div class="b-r-m-p-description">Boss Menu</div>
+                    </div>
+                </div>
+                <div class="b-r-m-profile">
+                    <img class="b-r-m-p-image2" src="img/store_logo.webp" alt="">
+                    <div>
+                        <div id="bossmenu-username" class="b-r-m-p-title2">Soufiane Dev</div>
+                        <div id="bossmenu-gradename" class="b-r-m-p-description2">Manager</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bossmenu-actionblock">
+                <div class="bossmenu-actionblock-finance">
+                    <div class="bossmenu-actionblock-finance-title">
+                        <i class="fa-solid fa-landmark bossmenu-actionblock-finance-title-icon"></i>
+                        <div class="bossmenu-actionblock-finance-title-text">Finance</div>
+                    </div>
+
+                    <div class="bossmenu-actionblock-finance-balance">
+                        <div class="bossmenu-actionblock-finance-balance-title">Balance</div>
+                        <div id="society-balance" class="bossmenu-actionblock-finance-balance-amount">3.500$</div>
+                    </div>
+
+                    <div class="bossmenu-actionblock-finance-buttons">
+                        <div id="society-withdraw" class="bossmenu-actionblock-finance-buttons-withdraw">Withdraw</div>
+                        <div id="society-deposit" class="bossmenu-actionblock-finance-buttons-deposit">Deposit</div>
+                    </div>
+                </div>
+
+                <div class="bossmenu-actionblock-employees">
+                    <div class="bossmenu-actionblock-finance-title">
+                        <i class="fa-solid fa-user bossmenu-actionblock-finance-title-icon"></i>
+                        <div class="bossmenu-actionblock-finance-title-text">Employees</div>
+                    </div>
+
+                    <div style="display: flex; gap: 1vw; margin-top: 1vw;">
+                        <div id="total-members" class="bossmenu-actionblock-miniblocks">
+                            <div class="bossmenu-actionblock-miniblocks-title">
+                                <i class="fa-solid fa-user-group bossmenu-actionblock-miniblocks-title-icon"></i>
+                                <div class="bossmenu-actionblock-miniblocks-title-text">Total Members</div>
+                            </div>
+                            <div style="display: flex;">
+                                <div id="total-employees" class="result-number">22</div>
+                                <i class="fa-solid fa-chevron-right right-arrow"></i>
+                            </div>               
+                        </div>
+
+                        <div id="open-leaderborad" class="bossmenu-actionblock-miniblocks">
+                            <div class="bossmenu-actionblock-miniblocks-title">
+                                <i class="fa-solid fa-ranking-star bossmenu-actionblock-miniblocks-title-icon"></i>
+                                <div class="bossmenu-actionblock-miniblocks-title-text">Leaderboard</div>
+                            </div>
+                            <div style="display: flex;">
+                                <!-- <div class="result-number">5</div> -->
+                                <i class="fa-solid fa-ranking-star square-icon"></i>
+                                <i class="fa-solid fa-chevron-right right-arrow"></i>
+                            </div>               
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bossmenu-actionblock-bottons">
+                    <div id="open-outfits" class="bossmenu-actionblock-miniblocks">
+                        <div class="bossmenu-actionblock-miniblocks-title">
+                            <i class="fa-solid fa-shirt bossmenu-actionblock-miniblocks-title-icon"></i>
+                            <div class="bossmenu-actionblock-miniblocks-title-text">Outfit</div>
+                        </div>
+                        <div style="display: flex;">
+                            <i class="fa-solid fa-shirt square-icon"></i>
+                            <i class="fa-solid fa-chevron-right right-arrow"></i>
+                        </div>               
+                    </div>
+                    <div id="open-storage" class="bossmenu-actionblock-miniblocks">
+                        <div class="bossmenu-actionblock-miniblocks-title">
+                            <i class="fa-solid fa-box-archive bossmenu-actionblock-miniblocks-title-icon"></i>
+                            <div class="bossmenu-actionblock-miniblocks-title-text">Storage</div>
+                        </div>
+                        <div style="display: flex;">
+                            <i class="fa-solid fa-box-archive square-icon"></i>
+                            <i class="fa-solid fa-chevron-right right-arrow"></i>
+                        </div>               
+                    </div>
+                </div>
+
+                <div class="bossmenu-actionblock-invite">
+                    <div class="b-r-a-i-left">
+                        <div class="bossmenu-actionblock-miniblocks-title">
+                            <i class="fa-solid fa-circle-plus bossmenu-actionblock-miniblocks-title-icon"></i>
+                            <div class="bossmenu-actionblock-miniblocks-title-text">Invite Employees</div>
+                        </div>
+                        <div class="b-r-a-i-description">
+                            Quickly invite team members to join your workspace by sending them a personalized email or sharing an invite link. Keep your team connected and organized with ease.
+                        </div>
+                    </div>   
+                    
+                    <div id="invite-player-by-id" class="b-r-a-i-right">
+                        <input class="b-r-a-i-r-idinput" type="number" min="0" max="10000" placeholder="player id...">
+                        <div class="b-r-a-i-r-invitebutton">Invite</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bossmenu-withdraw">
+                <i id="close-withdraw" class="fa-solid fa-xmark money-close-icon"></i>
+                <div class="b-w-title">
+                    <i class="fa-solid fa-money-bills money-action-icon"></i>
+                    <div class="b-w-t-hold-title">
+                        <div class="b-w-t-title">WITHDRAW</div>
+                        <div class="b-w-t-description">Withdraw your money</div>
+                    </div>          
+                </div>
+                <input id="withdraw-value" class="b-w-input" type="number">
+                <div id="withdraw-action" class="b-w-confirm">Withdraw</div>
+            </div>
+
+            <div class="bossmenu-deposit">
+                <i id="close-deposit" class="fa-solid fa-xmark money-close-icon2"></i>
+                <div class="b-d-title">
+                    <i class="fa-solid fa-money-bills money-action-icon2"></i>
+                    <div class="b-d-t-hold-title">
+                        <div class="b-d-t-title">DEPOSIT</div>
+                        <div class="b-d-t-description">Deposit your money</div>
+                    </div>          
+                </div>
+                <input id="deposit-value" class="b-d-input" type="number">
+                <div id="deposit-action" class="b-d-confirm">Deposit</div>
+            </div>
+
+            <div class="bossmenu-memberslist">
+                <div class="bossmenu-memberslist-shadowhold"></div>
+                <div class="bossmenu-memberslist-title">
+                    <i class="fa-solid fa-user-group"></i>
+                    Employees List
+                </div>
+                <div class="bossmenu-memberslist-topblock">
+                    <i id="close-employees-list" class="fa-solid fa-xmark b-m-t-close-icon"></i>
+                    <!-- <i class="fa-solid fa-xmark bossmenu-memberslist-top-close"></i> -->
+                    <i class="fa-solid fa-magnifying-glass bossmenu-memberslist-top-icon"></i>
+                    <input class="bossmenu-memberslist-top-input" type="text" placeholder="Search">
+                </div>
+                <div id="cancel-search-employees" class="cancel-search-employees">No Employees with this name</div>
+                <div class="bossmenu-memberslist-bottomblock">
+                    <div class="bossmenu-member-bosshold">
+                        <div class="bossmenu-member-off">.</div>
+                        <div class="bossmenu-memberinfo">
+                            <img class="bossmenu-memberinfo-logo" src="img/store_logo.webp" alt="Profile Image">
+                            <div class="bossmenu-member-namerank">
+                                <div class="bossmenu-member-nm-name">Soufiane GN</div>
+                                <div class="bossmenu-member-nm-rank">Boss</div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-rank-salary">
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Rank</div>
+                                <div class="bossmenu-member-r-description">Shift Supervisor</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Salary</div>
+                                <div class="bossmenu-member-s-description">$ 2000</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Experience</div>
+                                <div class="bossmenu-member-r-description">50 <span class="bossmenu-xpcolor">(XP)</span></div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-buttons-incative">
+                            <div class="bossmenu-member-b-edit">
+                                <i class="fa-solid fa-square-pen bossmenu-member-b-e-icon"></i>
+                                Edit
+                            </div>
+                            <i class="fa-solid fa-right-to-bracket bossmenu-member-b-icon"></i>
+                            <div class="bossmenu-member-buttons-hodlign">BOSS</div>
+                        </div>
+                    </div>
+                    <div class="bossmenu-member">
+                        <div class="bossmenu-member-on">.</div>
+                        <div class="bossmenu-memberinfo">
+                            <img class="bossmenu-memberinfo-logo" src="img/store_logo.webp" alt="Profile Image">
+                            <div class="bossmenu-member-namerank">
+                                <div class="bossmenu-member-nm-name">Soufiane GN</div>
+                                <div class="bossmenu-member-nm-rank">Boss</div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-rank-salary">
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Rank</div>
+                                <div class="bossmenu-member-r-description">Manager</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Salary</div>
+                                <div class="bossmenu-member-s-description">$ 2000</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Experience</div>
+                                <div class="bossmenu-member-r-description">50 <span class="bossmenu-xpcolor">(XP)</span></div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-buttons">
+                            <div class="bossmenu-member-b-edit">
+                                <i class="fa-solid fa-square-pen bossmenu-member-b-e-icon"></i>
+                                Edit
+                            </div>
+                            <i class="fa-solid fa-right-to-bracket bossmenu-member-b-icon"></i>
+                        </div>
+                    </div>
+                    <div class="bossmenu-member">
+                        <div class="bossmenu-member-on">.</div>
+                        <div class="bossmenu-memberinfo">
+                            <img class="bossmenu-memberinfo-logo" src="img/store_logo.webp" alt="Profile Image">
+                            <div class="bossmenu-member-namerank">
+                                <div class="bossmenu-member-nm-name">Soufiane GN</div>
+                                <div class="bossmenu-member-nm-rank">Boss</div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-rank-salary">
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Rank</div>
+                                <div class="bossmenu-member-r-description">Manager</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Salary</div>
+                                <div class="bossmenu-member-s-description">$ 2000</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Experience</div>
+                                <div class="bossmenu-member-r-description">50 <span class="bossmenu-xpcolor">(XP)</span></div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-buttons">
+                            <div class="bossmenu-member-b-edit">
+                                <i class="fa-solid fa-square-pen bossmenu-member-b-e-icon"></i>
+                                Edit
+                            </div>
+                            <i class="fa-solid fa-right-to-bracket bossmenu-member-b-icon"></i>
+                        </div>
+                    </div>
+                    <div class="bossmenu-member">
+                        <div class="bossmenu-member-on">.</div>
+                        <div class="bossmenu-memberinfo">
+                            <img class="bossmenu-memberinfo-logo" src="img/store_logo.webp" alt="Profile Image">
+                            <div class="bossmenu-member-namerank">
+                                <div class="bossmenu-member-nm-name">Khaled MSN</div>
+                                <div class="bossmenu-member-nm-rank">Boss</div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-rank-salary">
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Rank</div>
+                                <div class="bossmenu-member-r-description">Manager</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Salary</div>
+                                <div class="bossmenu-member-s-description">$ 2000</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Experience</div>
+                                <div class="bossmenu-member-r-description">50 <span class="bossmenu-xpcolor">(XP)</span></div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-buttons">
+                            <div class="bossmenu-member-b-edit">
+                                <i class="fa-solid fa-square-pen bossmenu-member-b-e-icon"></i>
+                                Edit
+                            </div>
+                            <i class="fa-solid fa-right-to-bracket bossmenu-member-b-icon"></i>
+                        </div>
+                    </div>
+                    <div class="bossmenu-member">
+                        <div class="bossmenu-member-on">.</div>
+                        <div class="bossmenu-memberinfo">
+                            <img class="bossmenu-memberinfo-logo" src="img/store_logo.webp" alt="Profile Image">
+                            <div class="bossmenu-member-namerank">
+                                <div class="bossmenu-member-nm-name">Soufiane GN</div>
+                                <div class="bossmenu-member-nm-rank">Boss</div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-rank-salary">
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Rank</div>
+                                <div class="bossmenu-member-r-description">Manager</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Salary</div>
+                                <div class="bossmenu-member-s-description">$ 2000</div>
+                            </div>
+                            <div class="bossmenu-member-rs">
+                                <div class="bossmenu-member-r-title">Experience</div>
+                                <div class="bossmenu-member-r-description">15550 <span class="bossmenu-xpcolor">(XP)</span></div>
+                            </div>
+                        </div>
+                        <div class="bossmenu-member-buttons">
+                            <div class="bossmenu-member-b-edit">
+                                <i class="fa-solid fa-square-pen bossmenu-member-b-e-icon"></i>
+                                Edit
+                            </div>
+                            <i class="fa-solid fa-right-to-bracket bossmenu-member-b-icon"></i>
+                        </div>
+                    </div>
+                </div>             
+            </div>
+
+            <div class="bossmenu-rank-modify">
+                <div style="right: 0.7vw; top: -1.5vw;" class="bossmenu-member-off">.</div>
+                <div class="bossmenu-rank-modify-memberinfo">
+                    <img class="bossmenu-rank-modify-logo" src="img/store_logo.webp" alt="Profile Image">
+                    <div class="bossmenu-rank-modify-namerank">
+                        <div class="bossmenu-rank-modify-nm-name">Soufiane GN</div>
+                        <div class="bossmenu-rank-modify-nm-rank">Boss</div>
+                    </div>
+                </div>
+                <div class="bossmenu-r-m-minititle">Ranks Edit:</div>
+                <div class="dropdown-container">
+                    <button class="dropdown-button">
+                        <div class="dropdown-select-text">Select</div>      
+                        <i class="fa-solid fa-caret-up dropdown-arrow"></i>                        
+                    </button>
+                    <div id="dropdown-rank-list" class="dropdown-list">
+                        <div class="dropdown-text">Recruit</div>
+                        <div class="dropdown-text">Novice</div>
+                        <div class="dropdown-text">Experienced</div>
+                        <div class="dropdown-text">Advanced</div>
+                    </div>
+                </div>
+                <div class="bossmenu-r-m-buttons">
+                    <div class="bossmenu-r-m-save">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save
+                    </div>
+                    <div class="bossmenu-r-m-close">
+                        Cancel
+                    </div>
+                </div>             
+            </div>
+
+            <div class="bossmenu-fire">
+                <div class="bossmenu-fire-title">Fire Employee</div>
+                <div class="bossmenu-fire-description">Are you sure you want fire <br><span id="username-fire-employe" style="color: rgb(33, 87, 206);">(Soufiane Gnioui)</span></div>
+                <div class="bossmenu-fire-buttons">
+                    <div class="bossmenu-fire-buttons-cancel">Cancel</div>
+                    <div class="bossmenu-fire-buttons-fire">Fire</div>              
+                </div>
+            </div>
+
+            <div class="bossmenu-leaderboard">
+                <i id="close-leaderboard" class="fa-solid fa-xmark bossmenu-leaderboard-leave"></i>
+                <div class="bossmenu-leaderboard-title">Employees Leaderboard</div>
+                <div id="cancel-search-leaderboard" class="cancel-search-employees">No has experience</div>
+                <div class="bossmenu-leaderboard-holding">
+                    <table class="bossmenu-leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th class="bossmenu-l-t-minititles">RANK</th>
+                                <th class="bossmenu-l-t-minititles">MEMBER</th>
+                                <th class="bossmenu-l-t-minititles">EXPERIENCE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="color: gold;" class="bossmenu-l-t-rank">1</td>
+                                <td class="bossmenu-l-t-membername">Soufiane Developer</td>
+                                <td class="bossmenu-l-t-xp">10035000</td>
+                            </tr>
+                            <tr>
+                                <td style="color: rgb(133, 133, 133);" class="bossmenu-l-t-rank">2</td>
+                                <td class="bossmenu-l-t-membername">Team Woods</td>
+                                <td class="bossmenu-l-t-xp">-28</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #533e2d;" class="bossmenu-l-t-rank">3</td>
+                                <td class="bossmenu-l-t-membername">Team Duval</td>
+                                <td class="bossmenu-l-t-xp">12</td>
+                            </tr>
+                            <tr>
+                                <td class="bossmenu-l-t-rank">4</td>
+                                <td class="bossmenu-l-t-membername">Team Harrington</td>
+                                <td class="bossmenu-l-t-xp">-23</td>
+                            </tr>
+                            <tr>
+                                <td class="bossmenu-l-t-rank">5</td>
+                                <td class="bossmenu-l-t-membername">Team Singh</td>
+                                <td class="bossmenu-l-t-xp">2322</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>   
+            </div>            
+        </div>
+        
+        <script src="app.js"></script>
+        <script src="bossmenu.js"></script>
+    </body>
+</html> 
