@@ -1,0 +1,210 @@
+{
+  "you_do_not_have_permission": "You do not have permission to access this menu.",
+  "not_near_employer": "You are not near an employer.",
+  "employer_name": "Construction Co.",
+  "blips": {
+    "employer": "Employer",
+    "vehicle": "Vehicle",
+    "point": "Point"
+  },
+  "lobby": {
+    "you_are_not_leader": "You are not the leader of this party.",
+    "invited_player": "Invited the player.",
+    "player_not_available": "Player not available.",
+    "lobby_not_found": "Lobby not found.",
+    "lobby_is_full": "Lobby is full.",
+    "joined_lobby": "You joined the lobby.",
+    "on_mission": "This lobby is on a mission.",
+    "member_is_cooldown": "Member %s is on cooldown and cannot start this task.",
+    "member_returned": "%s returned to the session.",
+    "member_self_removed": "%s temporarily left the session."
+  },
+  "tasks": {
+    "start_failed": "Task start failed, an error occurred.",
+    "party_already_in_task": "Party is already in a task.",
+    "not_enough_players": "Not enough players in the party to start this task, at least %s players are required.",
+    "too_many_players": "Too many players in the party, maximum %s players are allowed.",
+    "started": "Task started!",
+    "stopped": "Task stopped!",
+    "no_active_task": "No active task found.",
+    "task_started": "The task has started.",
+    "no_scenarios_available": "There are no scenarios available at the moment.",
+    "task_completed": "Task completed!",
+    "step_completed": "Step completed!",
+    "all_steps_completed": "All steps completed!",
+    "return_to_employer": "Return to the employer to receive your reward.",
+    "leader_can_end_task": "The leader can complete the task at the employer.",
+    "all_steps_completed_notify": "All steps completed! Return to the employer to get your reward.",
+    "only_leader_can_complete": "Only the party leader can complete the task.",
+    "task_not_completed": "Task is not completed yet.",
+    "task_completed_successfully": "Task completed successfully! Rewards received.",
+    "completion_failed": "Task completion failed.",
+    "reward_received": "Rewards Received:",
+    "money_reward": "💰 Money: $%s",
+    "experience_reward": "⭐ Experience: %s XP",
+    "item_reward": "📦 %sx %s",
+    "task_restored_reconnected": "Your previous task has been restored. Continue where you left off!",
+    "task_restored": "Task restored successfully!",
+    "easy_task_name": "Easy Task",
+    "medium_task_name": "Medium Task",
+    "hard_task_name": "Hard Task"
+  },
+  "object_placement": {
+    "collect_object": "Collect Object",
+    "place_object": "[E] Place Object",
+    "object_placing": "Placing Object...",
+    "no_available_object_point": "No available object point to place. (All points are being placed by other players or are too far away.)"
+  },
+  "pour_concrete": {
+    "press_to_pour_concrete": "Press [E] to pour concrete.",
+    "already_poured": "Concrete already poured here.",
+    "zone_completed": "Zone completed successfully!",
+    "all_zones_completed": "All zones completed! Step completed.",
+    "info_texts": {
+      "1": "Go to the locations marked on the map with your mixer vehicle.",
+      "2": "Position the back of the mixer close to the points and start pouring concrete.",
+      "3": "Use LSHIFT and LCTRL keys to steer the mixer's nozzle, keep it pointed at the marked area.",
+      "4": "Fill all areas and proceed to the next steps."
+    }
+  },
+  "repair_hydrants": {
+    "repair_hydrant": "Repair Fire Hydrant",
+    "repairing_hydrant": "Repairing fire hydrant...",
+    "hydrant_repaired": "Fire hydrant repaired successfully!",
+    "repair_cancelled": "Repair cancelled.",
+    "already_repairing": "You are already repairing a hydrant.",
+    "info_texts": {
+      "1": "Go to the marked broken fire hydrants.",
+      "2": "Use your target to repair the leaking hydrants.",
+      "3": "Fix all damaged hydrants to complete this step."
+    }
+  },
+  "repair_electric_box": {
+    "repair_electric_box": "Repair Electric Box",
+    "repairing_electric_box": "Repairing electric box wiring...",
+    "electric_box_repaired": "Electric box repaired successfully!",
+    "info_texts": {
+      "1": "Go to the marked electric box with the truck.",
+      "2": "Use target to open the box and access the wiring inside.",
+      "3": "Fix the wiring inside the box to complete this step."
+    }
+  },
+  "building_wall": {
+    "pickup_panel": "Pickup Wall Panel",
+    "place_panel": "[E] Place Wall Panel",
+    "panel_placing": "Placing wall panel...",
+    "nailing_failed": "Nailing failed! Try again.",
+    "panel_already_being_placed": "This wall panel is currently being placed by another player.",
+    "info_texts": {
+      "1": "Go to the marked construction site with your vehicle.",
+      "2": "Use target to pick up wall panels from the marked stacked area.",
+      "3": "Place the wall panels at the marked locations.",
+      "4": "After placing all the panels, proceed to the next step."
+    }
+  },
+  "pipe_valve_opening": {
+    "open_valve": "Open Pipe Valve",
+    "opening_valve": "Opening pipe valve...",
+    "valve_opened": "Pipe valve opened successfully!",
+    "opening_cancelled": "Valve opening cancelled.",
+    "valve_already_opened": "This valve is already opened.",
+    "opening_in_progress": "Valve opening in progress...",
+    "info_texts": {
+      "1": "Go to the marked pipe valve.",
+      "2": "Use your target to open the valve.",
+      "3": "Open the valve to complete this step."
+    }
+  },
+  "broken_bridge_repair": {
+    "place_object": "Place Bridge Part",
+    "hammering": "Hammering bridge part...",
+    "placement_cancelled": "Placement cancelled.",
+    "object_point_already_placed": "This bridge part has already been placed.",
+    "object_point_being_placed": "This bridge part is currently being placed by another player.",
+    "info_texts": {
+      "1": "Go to the marked damaged roadside and fix the walls.",
+      "2": "Fix broken, missing walls with Target.",
+      "3": "After fixing the walls, proceed to the next step."
+    }
+  },
+  "welding": {
+    "press_to_weld": "[E] Start Welding",
+    "welding_in_progress": "Welding in progress...",
+    "welding_failed": "Welding failed! Try again.",
+    "point_welded": "Welding point completed successfully!",
+    "info_texts": {
+      "1": "Go to the marked points and perform welding.",
+      "2": "After welding all points, proceed to the next step.",
+      "3": "Once the welding process is complete, you can continue with your work."
+    }
+  },
+  "employer": {
+    "open_menu": "Open Menu",
+    "complete_task": "Complete Task & Receive Reward"
+  },
+  "ui": {
+    "no_license_title": "You do not have a license to access this script!",
+    "no_license_desc": "If you have updated the 0r_lib script and still think there is a problem, please contact us.",
+    "builder_text": "Builder",
+    "job_text": "Job",
+    "header_subtext": "Builder Company - Construction Co.",
+    "profile_text": "Profile",
+    "profile_name": "Name",
+    "profile_level": "Level",
+    "profile_exp": "Exp",
+    "region_text": "Region",
+    "users_count_text_1_2": "1 - 2 Players",
+    "users_count_text_2_4": "2 - 4 Players",
+    "users_count_text_3_4": "3 - 4 Players",
+    "awards_title": "Awards:",
+    "money_type": "$",
+    "exp_text": "Exp",
+    "difficulty_easy": "Easy",
+    "difficulty_medium": "Medium",
+    "difficulty_hard": "Hard",
+    "players_text": "Player List",
+    "invite_player": "Invite Player",
+    "player_level": "Lvl",
+    "start_job": "Start Job",
+    "job_details_title": "Job Details",
+    "job_details_description": "Complete the construction tasks with your team to earn money and experience. Choose a region and difficulty level to start. Good luck!",
+    "invite_request": "Invite Request",
+    "desc_invite_request": "You have been invited to join lobby.",
+    "accept_invite": "Accept",
+    "decline_invite": "Decline",
+    "invited_by": "Invited by",
+    "builder_job_title": "Builder Job",
+    "empty_slot": "Empty Slot",
+    "player_source_id": "Player Source ID",
+    "stop_job": "Stop Job",
+    "region_title": "Region #1 - Grove Street",
+    "region_description": "Grove Street Truck - Los Santos",
+    "press": "Press",
+    "to_expand_info_box": "to expand info box",
+    "progress": "Progress",
+    "progressbar": "Progressbar",
+    "workbench": "Workbench",
+    "bench": "Bench",
+    "valve_skillbar_title": "Valve",
+    "valve_skillbar_instructions": "Rotate using scroll wheel.",
+    "valve_skillbar_description": "Control the valve firmly and safely by carefully turning it step by step using the handle.",
+    "valve_skillbar_description_long": "Control the valve firmly and safely by carefully turning the handle step by step with precision, making sure that each rotation is properly measured and fully completed, so the entire system remains stable, durable, and resistant to any external pressure or movement.",
+    "time_remaining": "Time Remaining",
+    "weld_skillbar_title": "Weld",
+    "weld_skillbar_instructions": "Hold and release with mouse.",
+    "weld_skillbar_description": "Secure the metal firmly and safely by carefully welding the seams in place one by one using the torch.",
+    "weld_skillbar_description_long": "Secure the metal firmly and safely by carefully welding the seams into place one by one using the torch, making sure that each joint is properly aligned and fully fused, so the entire structure remains stable, durable, and resistant to any external pressure or movement.",
+    "nails_skillbar_title": "Nails",
+    "nails_skillbar_instructions": "Tap the nail with the hammer.",
+    "nails_skillbar_description": "Secure the wall firmly and safely by carefully driving the nails into place one by one using the hammer.",
+    "nails_skillbar_description_long": "Secure the wall firmly and safely by carefully driving the nails into place one by one using the hammer, making sure that each nail is properly aligned and tightly fixed, so the entire structure remains stable, durable, and resistant to any external pressure or movement.",
+    "voltage_skillbar_title": "Voltage",
+    "voltage_skillbar_instructions": "Maintain balance by moving the cursor.",
+    "voltage_skillbar_description": "Maintain the electrical current firmly and safely by carefully balancing the voltage levels one by one using the controls.",
+    "voltage_skillbar_description_long": "Press [SPACE] to stabilize the voltage. Maintain the electrical current firmly and safely by carefully balancing the voltage levels one by one using the controls, making sure that each adjustment is properly calibrated and fully stabilized, so the entire system remains stable, durable, and resistant to any external fluctuations or disturbances.",
+    "plaster_skillbar_title": "Plaster",
+    "plaster_skillbar_instructions": "Hold and release with mouse.",
+    "plaster_skillbar_description": "Smooth the surface firmly and safely by carefully applying the plaster in place one by one using the trowel.",
+    "plaster_skillbar_description_long": "Smooth the surface firmly and safely by carefully applying the plaster in place one by one using the trowel, making sure that each layer is properly spread and fully covered, so the entire wall remains stable, durable, and resistant to any external pressure or movement."
+  }
+}

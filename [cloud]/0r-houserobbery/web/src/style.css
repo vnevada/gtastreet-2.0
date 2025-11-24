@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-blue: oklch(0.92 0.1152 172.8);
+  --color-secondary-blue: oklch(0.9 0.1589 184.32);
+  --color-secondary-black: oklch(0.18 0.0038 164.58);
+  --color-primary-black: oklch(0.16 0.0039 164.5);
+  --color-primary-red: oklch(0.68 0.2115 24.81);
+  --color-primary-green: oklch(0.89 0.1907 128.95);
+  --color-primary-white: oklch(1 0 0);
+  --color-secondary-white: oklch(0.42 0.0031 164.95);
+  --color-primary-gray: oklch(0.21 0.0036 164.68);
+  --color-primary-gray-hover: oklch(0.22 0.0036 164.7);
+  --color-input-gray: oklch(0.89 0 0 / 3.14%);
+  --color-input-unhovered-white: oklch(1 0 0 / 3.14%);
+  --color-input-hovered-white: oklch(1 0 0 / 8%);
+
+  --drop-shadow-primary: 0vw 0.0521vw 0.625vw oklch(0.92 0.1152 172.8 / 25.1%);
+  --drop-shadow-secondary: 0vw 0vw .2083vw rgba(141, 255, 222, 0.20);
+}
+
+* {
+  user-select: none;
+  text-decoration: none;
+  list-style: none;
+}
+
+body {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "Gilroy-Bold";
+    src: url("/Gilroy-Bold.ttf") format("truetype");
+  }
+  @font-face {
+    font-family: "Gilroy-Regular";
+    src: url("/Gilroy-Regular.ttf") format("truetype");
+  }
+  @font-face {
+    font-family: "Gilroy-Medium";
+    src: url("/Gilroy-Medium.ttf") format("truetype");
+  }
+  @font-face {
+    font-family: "Gilroy-SemiBold";
+    src: url("/Gilroy-SemiBold.ttf") format("truetype");
+  }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+::-webkit-scrollbar {
+  width: .3125vw;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFFFFFBF;
+  transition: all 0.2s ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFFFFF;
+}
+
+::-webkit-scrollbar-track {
+  background: #D9D9D90A;
+}
