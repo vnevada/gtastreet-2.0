@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@font-face {
+  font-family: 'GothamPro-Regular';
+  src: url('../assets/fonts/GothamPro-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GothamPro-Medium';
+  src: url('../assets/fonts/GothamPro-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GothamPro-Bold';
+  src: url('../assets/fonts/GothamPro-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-display: swap;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.custom-range {
+  -webkit-appearance: none;
+  width: 3.625rem;
+  height: .125rem;
+  border-radius: 9999px;
+  background: linear-gradient(#FFFFFF 0 0) no-repeat #FFFFFF1A;
+  background-size: 50% 100%;
+  outline: none;
+  cursor: pointer;
+}
+
+.custom-range::-webkit-slider-runnable-track {
+  height: .125rem;
+  border-radius: 9999px;
+}
+
+.custom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+  margin-top: -0.1875rem;
+}
+
+.custom-range::-moz-range-track {
+  height: .125rem;
+  background: #FFFFFF1A;
+  border-radius: 9999px;
+}
+
+.custom-range::-moz-range-progress {
+  height: .125rem;
+  background: #FFFFFF;
+}
+
+.custom-range::-moz-range-thumb {
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+.hover-white-text:hover {
+  color: #FFFFFF !important;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

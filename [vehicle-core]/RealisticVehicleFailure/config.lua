@@ -153,8 +153,8 @@ cfg = {
 
 repairCfg = {
 	mechanics = {
-		{name="Repair Vehicle", id=446, r=25.0, x=1146.17,  y=-783.77,  z=56.61},	-- LSC Burton
-		{name="Repair Vehicle", id= 446, r= 25.0, x=-211.750, y=-1324.084,  z=30.890},	-- Benny
+		{name="Repair Vehicle", id=446, r=25.0, x=-315.15,  y=-1395.35,  z=30.32},	-- LSC Burton
+		-- {name="Repair Vehicle", id= 446, r= 25.0, x=-211.750, y=-1324.084,  z=30.890},	-- Benny
 		-- -211.750, -1324.084, 30.890, 188.921
 	},
 
