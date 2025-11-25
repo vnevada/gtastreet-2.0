@@ -1,13 +1,12 @@
 const config = {
    background: {
       isVideo: true,
-      video: 'https://r2.fivemanage.com/ATZ00IXjgOwoZjH5kxuUl/loadingscreen.mp4',
+      video: 'https://r2.fivemanage.com/UK3dySIQzwpDMQ4ttb48I/GTASTREETHEAVYROLEPLAY-LOADINGSCREEN.webm',
       images: [
          'assets/images/background.jpg',
          'assets/images/background-2.jpg',
          'assets/images/background-3.jpg',
          'assets/images/background-4.jpg',
-         'assets/images/background-5.jpg',
       ],
    },
    header: {

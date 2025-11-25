@@ -84,6 +84,7 @@ Config.BlacklistModel = {
     `s_m_y_hwaycop_01`,
     `ig_casey`,
     `a_m_m_business_01`,
+    `cs_fbisuit_01`,
     
 
     `g_m_y_famfor_01`,
