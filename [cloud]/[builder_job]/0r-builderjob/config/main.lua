@@ -39,7 +39,7 @@ Config.BuilderMenu = {
 
 -- Experience points required for each level.
 Config.Levels = {
-    0, 500, 1500, 3000, 5000, 7500, 10500, 14000, 18000, 22500,
+    0, 5000, 15000, 30000, 50000, 100000, 140000, 180000, 230000, 300000,
 }
 
 -- Info Box Configuration
@@ -55,7 +55,7 @@ Config.ScoreBox = {
 
 -- Money Configuration
 Config.CleanMoney = {
-    isItem = true,        -- Set to true if money is represented as an item, false if it is an account.
+    isItem = false,        -- Set to true if money is represented as an item, false if it is an account.
     itemName = "cash",    -- Name of the money item if isItem is true.
     accountName = "bank", -- Name of the money account if isItem is false.
 }

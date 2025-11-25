@@ -28,7 +28,7 @@ Config.ProcessTimes = { -- Time in minute for each process
 }
 
 Config.PoliceAlert = 20 -- Percentage chance to alert police when robbery is started
-Config.PoliceOnDutyRequired = 0 -- Minimum number of police on duty required to start a robbery
+Config.PoliceOnDutyRequired = 1 -- Minimum number of police on duty required to start a robbery
 Config.PoliceJobName = "police" -- Job name for police, used for alerts and checks
 
 Config.MoneySettings = { -- Settings for money rewards
@@ -37,7 +37,7 @@ Config.MoneySettings = { -- Settings for money rewards
     max = 500, -- Maximum amount of money to get
     item = { -- Item settings for money
         cashItem = true, -- If true, money will be given as an item
-        name = "money", -- Item name for money
+        name = "dirty_money", -- Item name for money
         label = "Cash", -- Item label for money
     }
 }
@@ -95,7 +95,7 @@ Config.BlipSettings = { -- Settings for blips on the map
 Config.HeistCar = { -- Settings for the heist car
     hash = `bison`, -- Vehicle hash for the heist car
     name = 'Bison', -- Vehicle name for the heist car
-    price = 1000, -- Price for the heist car
+    price = 300, -- Price for the heist car
 }
 
 Config.HeistCarPeds = { -- Settings for the car dealer peds

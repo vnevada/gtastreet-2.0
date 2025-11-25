@@ -51,12 +51,12 @@ return {
                 name = locale("easy_task_name"),
 
                 teamSize = { min = 1, max = 2 },
-                cooldown = 120,
+                cooldown = 60,
 
                 vehicles = { { model = "edwmixer" } },
 
                 rewards = {
-                    money = { min = 2500, max = 5000 },
+                    money = { min = 120, max = 160 },
                     experience = { min = 100, max = 200 },
                 },
 
@@ -471,12 +471,12 @@ return {
                 name = locale("medium_task_name"),
 
                 teamSize = { min = 2, max = 4 },
-                cooldown = 120,
+                cooldown = 90,
 
                 vehicles = { { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 4000, max = 7000 },
+                    money = { min = 200, max = 260 },
                     experience = { min = 200, max = 400 },
                 },
 
@@ -1081,8 +1081,8 @@ return {
                 vehicles = { { model = "edwmixer" }, { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 4000, max = 7000 },
-                    experience = { min = 200, max = 400 },
+                    money = { min = 300, max = 350 },
+                    experience = { min = 30, max = 50 },
                 },
 
                 steps = {
