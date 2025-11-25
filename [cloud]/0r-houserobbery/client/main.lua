@@ -1208,7 +1208,10 @@ AddEventHandler('0r-houserobbery:client:syncRobberyData', function(action, data)
         ScriptCache['peds']['car_dealer'] = ped
         ScriptCache['blips']['car_dealer'] = blip
     elseif (action == 'buyHeistCar') then
-        VehicleKey.GiveKeys(nil, GetVehicleNumberPlateText(data.plate))
+        -- VehicleKey.GiveKeys(nil, GetVehicleNumberPlateText(data.plate))
+        
+        TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), GetVehicleNumberPlateText(data.plate))
+        
 
         if DoesEntityExist(ScriptCache['peds']['car_dealer']) then
             DeleteEntity(ScriptCache['peds']['car_dealer'])
@@ -1570,7 +1573,10 @@ AddEventHandler('0r-houserobbery:client:buyHeistCar', function()
         lib.requestModel(vehicle.hash)
 
         local car = CreateVehicle(vehicle.hash, spawnCoords.x, spawnCoords.y, spawnCoords.z, spawnCoords.w, true, false)
-        VehicleKey.GiveKeys(car, GetVehicleNumberPlateText(car))
+        
+        -- VehicleKey.GiveKeys(car, GetVehicleNumberPlateText(car))
+        TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), GetVehicleNumberPlateText(car))
+
         SetVehicleOnGroundProperly(car)
         SetEntityAsMissionEntity(car, true, true)
         SetVehicleDoorsLocked(car, 1)

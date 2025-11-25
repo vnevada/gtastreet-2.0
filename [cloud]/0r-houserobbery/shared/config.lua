@@ -5,7 +5,7 @@ Config.Locale = 'en' -- en
 Config.Fuel = "auto" -- auto, default, cdn-fuel, esx-sna-fuel, okokGasStation, ox_fuel, ps-fuel, qs-fuelstations, Renewed-Fuel, ti-fuel, x-fuel
 Config.VehicleKey = "auto" -- auto, cd-garage, mk_vehiclekeys, okokGarage, qb-vehiclekeys, qbx_vehiclekeys, qs-vehiclekeys, Renewed-Vehiclekeys, wasabi_carlock
 Config.NotifySystem = "ox" -- qb, mythic, pNotify, esx, ox, okok, t-notify, wasabi, r_notify, custom
-Config.ProgressBarSystem = "progressbar" -- ox_lib, progressbar
+Config.ProgressBarSystem = "ox_lib" -- ox_lib, progressbar
 Config.ShowHelpText = "ox" -- ox, jg, qb, okok, cd, lab, custom
 
 Config.DefaultProfilePhoto = 'https://r2.fivemanage.com/PRMGg8LOew8Wiszjkbwm3/example-profile-photo.png'
@@ -36,7 +36,7 @@ Config.MoneySettings = { -- Settings for money rewards
     min = 100, -- Minimum amount of money to get
     max = 500, -- Maximum amount of money to get
     item = { -- Item settings for money
-        cashItem = false, -- If true, money will be given as an item
+        cashItem = true, -- If true, money will be given as an item
         name = "money", -- Item name for money
         label = "Cash", -- Item label for money
     }
@@ -134,8 +134,8 @@ Config.MarketPlace = { -- Settings for the market place
         min = 1, -- Minimum amount of plastic to sell
         max = 50, -- Maximum amount of plastic to sell
     },
-    ['diamond_ring'] = {
-        item = 'diamond_ring', -- Item name for diamond ring
+    ['0r_diamond_ring'] = {
+        item = '0r_diamond_ring', -- Item name for diamond ring
         price = 500, -- Price for diamond ring in the market
         label = 'Diamond Ring', -- Item label for diamond ring
         description = 'A beautiful diamond ring.', -- Item description for diamond ring
@@ -166,24 +166,24 @@ Config.MarketPlace = { -- Settings for the market place
         min = 1, -- Minimum amount of cryptostick to sell
         max = 50, -- Maximum amount of cryptostick to sell
     },
-    ['phone'] = {
-        item = 'phone', -- Item name for phone
+    ['iphone'] = {
+        item = 'iphone', -- Item name for phone
         price = 150, -- Price for phone in the market
-        label = 'Phone', -- Item label for phone
+        label = 'iPhone', -- Item label for phone
         description = 'A smartphone with various features.', -- Item description for phone
         min = 1, -- Minimum amount of phone to sell
         max = 50, -- Maximum amount of phone to sell
     },
-    ['tablet'] = {
-        item = 'tablet', -- Item name for tablet
+    ['0r_tablet'] = {
+        item = '0r_tablet', -- Item name for tablet
         price = 250, -- Price for tablet in the market
         label = 'Tablet', -- Item label for tablet
         description = 'A portable tablet with a large screen.', -- Item description for tablet
         min = 1, -- Minimum amount of tablet to sell
         max = 50, -- Maximum amount of tablet to sell
     },
-    ['rolex'] = {
-        item = 'rolex', -- Item name for rolex
+    ['0r_rolex'] = {
+        item = '0r_rolex', -- Item name for rolex
         price = 1000, -- Price for rolex in the market
         label = 'Rolex', -- Item label for rolex
         description = 'A luxury Rolex watch.', -- Item description for rolex
@@ -234,7 +234,7 @@ Config.ChestRewards = {
     [1] = {
         ['cabin'] = {
             { item = 'plastic',         min = 1, max = 3 },
-            { item = 'diamond_ring',    min = 1, max = 1 },
+            { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
             { item = 'weed_skunk',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
@@ -246,26 +246,26 @@ Config.ChestRewards = {
         },
         ['chest'] = {
             { item = 'plastic',         min = 1, max = 3 },
-            { item = 'diamond_ring',    min = 1, max = 1 },
+            { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
             { item = 'weed_skunk',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
-            { item = 'phone',           min = 1, max = 1 },
-            { item = 'tablet',          min = 1, max = 1 },
+            { item = 'iphone',           min = 1, max = 1 },
+            { item = '0r_tablet',          min = 1, max = 1 },
         },
         ['livingroom'] = {
-            { item = 'phone',        min = 1, max = 1 },
-            { item = 'tablet',       min = 1, max = 1 },
+            { item = 'iphone',        min = 1, max = 1 },
+            { item = '0r_tablet',       min = 1, max = 1 },
             { item = 'plastic',      min = 1, max = 4 },
-            { item = 'rolex',        min = 1, max = 1 },
-            { item = 'diamond_ring', min = 1, max = 1 },
+            { item = '0r_rolex',        min = 1, max = 1 },
+            { item = '0r_diamond_ring', min = 1, max = 1 },
             { item = 'goldchain',    min = 1, max = 1 },
             { item = 'cryptostick',  min = 1, max = 1 },
             { item = 'pistol_ammo',  min = 1, max = 3 }
         },
         ['safe'] = {
-            { item = 'rolex',        min = 1, max = 3 },
-            { item = 'diamond_ring', min = 1, max = 3 },
+            { item = '0r_rolex',        min = 1, max = 3 },
+            { item = '0r_diamond_ring', min = 1, max = 3 },
             { item = 'goldchain',    min = 1, max = 3 },
             { item = 'pistol_ammo',  min = 1, max = 6 }
         }
@@ -273,7 +273,7 @@ Config.ChestRewards = {
     [2] = {
         ['cabin'] = {
             { item = 'plastic',         min = 1, max = 3 },
-            { item = 'diamond_ring',    min = 1, max = 1 },
+            { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
             { item = 'weed_skunk',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
@@ -285,26 +285,26 @@ Config.ChestRewards = {
         },
         ['chest'] = {
             { item = 'plastic',         min = 1, max = 3 },
-            { item = 'diamond_ring',    min = 1, max = 1 },
+            { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
             { item = 'weed_skunk',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
-            { item = 'phone',           min = 1, max = 1 },
-            { item = 'tablet',          min = 1, max = 1 },
+            { item = 'iphone',           min = 1, max = 1 },
+            { item = '0r_tablet',          min = 1, max = 1 },
         },
         ['livingroom'] = {
-            { item = 'phone',        min = 1, max = 1 },
-            { item = 'tablet',       min = 1, max = 1 },
+            { item = 'iphone',        min = 1, max = 1 },
+            { item = '0r_tablet',       min = 1, max = 1 },
             { item = 'plastic',      min = 1, max = 4 },
-            { item = 'rolex',        min = 1, max = 1 },
-            { item = 'diamond_ring', min = 1, max = 1 },
+            { item = '0r_rolex',        min = 1, max = 1 },
+            { item = '0r_diamond_ring', min = 1, max = 1 },
             { item = 'goldchain',    min = 1, max = 1 },
             { item = 'cryptostick',  min = 1, max = 1 },
             { item = 'pistol_ammo',  min = 1, max = 3 }
         },
         ['safe'] = {
-            { item = 'rolex',        min = 1, max = 3 },
-            { item = 'diamond_ring', min = 1, max = 3 },
+            { item = '0r_rolex',        min = 1, max = 3 },
+            { item = '0r_diamond_ring', min = 1, max = 3 },
             { item = 'goldchain',    min = 1, max = 3 },
             { item = 'pistol_ammo',  min = 1, max = 6 }
         }
@@ -312,7 +312,7 @@ Config.ChestRewards = {
     [3] = {
         ['cabin'] = {
             { item = 'plastic',         min = 1, max = 3 },
-            { item = 'diamond_ring',    min = 1, max = 1 },
+            { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
             { item = 'weed_skunk',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
@@ -324,26 +324,26 @@ Config.ChestRewards = {
         },
         ['chest'] = {
             { item = 'plastic',         min = 1, max = 3 },
-            { item = 'diamond_ring',    min = 1, max = 1 },
+            { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
             { item = 'weed_skunk',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
-            { item = 'phone',           min = 1, max = 1 },
-            { item = 'tablet',          min = 1, max = 1 },
+            { item = 'iphone',           min = 1, max = 1 },
+            { item = '0r_tablet',          min = 1, max = 1 },
         },
         ['livingroom'] = {
-            { item = 'phone',        min = 1, max = 1 },
-            { item = 'tablet',       min = 1, max = 1 },
+            { item = 'iphone',        min = 1, max = 1 },
+            { item = '0r_tablet',       min = 1, max = 1 },
             { item = 'plastic',      min = 1, max = 4 },
-            { item = 'rolex',        min = 1, max = 1 },
-            { item = 'diamond_ring', min = 1, max = 1 },
+            { item = '0r_rolex',        min = 1, max = 1 },
+            { item = '0r_diamond_ring', min = 1, max = 1 },
             { item = 'goldchain',    min = 1, max = 1 },
             { item = 'cryptostick',  min = 1, max = 1 },
             { item = 'pistol_ammo',  min = 1, max = 3 }
         },
         ['safe'] = {
-            { item = 'rolex',        min = 1, max = 3 },
-            { item = 'diamond_ring', min = 1, max = 3 },
+            { item = '0r_rolex',        min = 1, max = 3 },
+            { item = '0r_diamond_ring', min = 1, max = 3 },
             { item = 'goldchain',    min = 1, max = 3 },
             { item = 'pistol_ammo',  min = 1, max = 6 }
         }

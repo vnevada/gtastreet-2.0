@@ -1,5 +1,12 @@
 return {
 	Weapons = {
+		
+		['WEAPON_HACKINGDEVICE'] = {
+			label = 'Hacking Device',
+			weight = 1000,
+			durability = 0.0,
+		},
+		
 		--WEAPON_DIGISCANNER
 		['WEAPON_DIGISCANNER'] = {
 			label = 'Máy dò từ trường',

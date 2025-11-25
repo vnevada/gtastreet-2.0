@@ -1,7 +1,7 @@
 
 local ESX = exports['es_extended']:getSharedObject()
 
-RegisterCommand('user:bossmenuu', function()
+RegisterCommand('user:bossmenu', function()
     local playerPed = PlayerPedId()
     if IsPedInAnyVehicle(playerPed, false) then
         ESX.ShowNotification('You cannot open the boss menu in a vehicle.')
@@ -17,3 +17,5 @@ RegisterCommand('user:bossmenuu', function()
         ESX.ShowNotification('You are not the boss of this society.')
     end
 end)
+
+

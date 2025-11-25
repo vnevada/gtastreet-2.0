@@ -52,6 +52,129 @@ return {
 		consume = 0.3,
 	},
 	
+
+	-- start of houserobbery
+	["houserobbery_bag"] = {
+		label = "Heist Bag",
+		weight = 500,
+		stack = false,
+		close = true,
+	},
+
+	["houserobbery_tablet"] = {
+		label = "House Robbery Tablet",
+		weight = 500,
+		stack = false,
+		close = true,
+	},
+
+	["wine"] = {
+		label = "Wine",
+		weight = 300,
+		stack = true,
+		close = false,
+	},
+
+	["whiskey"] = {
+		label = "Whiskey",
+		weight = 500,
+		stack = true,
+		close = true,
+	},
+
+	["weed_ak47"] = {
+		label = "AK47 2g",
+		weight = 200,
+		stack = true,
+		close = false,
+	},
+
+	["cokebaggy"] = {
+		label = "Bag of Coke",
+		weight = 0,
+		stack = true,
+		close = true,
+	},
+
+	["meth"] = {
+		label = "Meth",
+		weight = 100,
+		stack = true,
+		close = true,
+	},
+
+	["0r_rolex"] = {
+		label = "Golden Watch",
+		weight = 1500,
+		stack = true,
+		close = true,
+	},
+
+	["0r_diamond_ring"] = {
+		label = "Diamond Ring",
+		weight = 1500,
+		stack = true,
+		close = true,
+	},
+
+	["goldchain"] = {
+		label = "Golden Chain",
+		weight = 1500,
+		stack = true,
+		close = true,
+	},
+
+	["tenkgoldchain"] = {
+		label = "10k Gold Chain",
+		weight = 2000,
+		stack = true,
+		close = true,
+	},
+
+	["goldbar"] = {
+		label = "Gold Bar",
+		weight = 7000,
+		stack = true,
+		close = true,
+	},
+
+	["iphone"] = {
+		label = "iPhone",
+		weight = 1000,
+		stack = true,
+		close = true,
+	},
+
+	["samsungphone"] = {
+		label = "Samsung S10",
+		weight = 1000,
+		stack = true,
+		close = true,
+	},
+
+	["laptop"] = {
+		label = "Laptop",
+		weight = 4000,
+		stack = true,
+		close = true,
+	},
+
+	["new_tablet"] = {
+		label = "Tablet",
+		weight = 2000,
+		stack = true,
+		close = true,
+	},
+
+	["smartwatch"] = {
+		label = "Smart Watch",
+		weight = 2000,
+		stack = true,
+		close = true,
+	},
+
+	-- end of houserobbery
+
 	['light_armour'] = {
         label = 'Light Armour',
         description = 'Áo giáp nhẹ, linh hoạt, phù hợp cho trinh sát và di chuyển nhanh.',

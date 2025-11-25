@@ -1,5 +1,20 @@
 local ox = exports.ox_inventory
 
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
+
 function StringTrim(value)
     return (string.gsub(value, "^%s*(.-)%s*$", "%1"))
 end
@@ -20,6 +35,22 @@ RegisterNetEvent('VehicleControl:server:SetPlayerKeys', function(playerId, plate
     ox:AddItem(playerId, 'vehiclekey', 1, {
         description = 'Chìa khóa xe '.. plate,
         plate = plate})
+end)
+
+RegisterServerEvent('VehicleControl:server:RemoveKeyByPlate')
+AddEventHandler('VehicleControl:server:RemoveKeyByPlate', function(plate)
+    local playerId = source
+    local playerInventory = exports.ox_inventory:GetInventory(playerId)
+    if playerInventory then
+        for _, item in ipairs(playerInventory.items) do
+            -- vCore.Util.dumpTable(item.metadata)
+            if item.name == 'vehiclekey' and item.metadata and item.metadata.plate == plate then
+                ox:RemoveItem(playerId, item.name, 1, item.metadata, item.slot)
+                return
+            end
+        end
+    end
+    print(string.format('Vehicle key for plate %s not found in player %s inventory.', plate, playerId))
 end)
 
 RegisterServerEvent('VehicleControl:server:RemovePlayerKeys', function(playerId, slot)

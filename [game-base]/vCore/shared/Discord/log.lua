@@ -25,6 +25,7 @@ function Discord.Log(data)
         color = hex[data.color],
         title = data.title,
         description = data.content,
+        fields = data.fields,
         footer = { text = timestamp },
     }}
 

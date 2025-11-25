@@ -1,67 +1,19 @@
-
-
-
-
-RegisterServerEvent('heli:forward.spotlight')
-AddEventHandler('heli:forward.spotlight', function(state)
-	local serverID = source
-	TriggerClientEvent('heli:forward.spotlight', -1, serverID, state)
-end)
-
-RegisterServerEvent('heli:tracking.spotlight')
-AddEventHandler('heli:tracking.spotlight', function(target_netID, target_plate, targetposx, targetposy, targetposz)
-	local serverID = source
-	TriggerClientEvent('heli:Tspotlight', -1, serverID, target_netID, target_plate, targetposx, targetposy, targetposz)
-end)
-
-RegisterServerEvent('heli:tracking.spotlight.toggle')
-AddEventHandler('heli:tracking.spotlight.toggle', function()
-	local serverID = source
-	TriggerClientEvent('heli:Tspotlight.toggle', -1, serverID)
-end)
-
-RegisterServerEvent('heli:pause.tracking.spotlight')
-AddEventHandler('heli:pause.tracking.spotlight', function(pause_Tspotlight)
-	local serverID = source
-	TriggerClientEvent('heli:pause.Tspotlight', -1, serverID, pause_Tspotlight)
-end)
-
-RegisterServerEvent('heli:manual.spotlight')
-AddEventHandler('heli:manual.spotlight', function()
-	local serverID = source
-	TriggerClientEvent('heli:Mspotlight', -1, serverID)
-end)
-
-RegisterServerEvent('heli:manual.spotlight.toggle')
-AddEventHandler('heli:manual.spotlight.toggle', function()
-	local serverID = source
-	TriggerClientEvent('heli:Mspotlight.toggle', -1, serverID)
-end)
+-- Server side is now minimal because State Bags handle the heavy lifting automatically via OneSync.
 
 RegisterServerEvent('heli:light.up')
 AddEventHandler('heli:light.up', function()
-	local serverID = source
-	TriggerClientEvent('heli:light.up', -1, serverID)
+    -- Optional: Sound sync logic could go here if needed
 end)
 
 RegisterServerEvent('heli:light.down')
 AddEventHandler('heli:light.down', function()
-	local serverID = source
-	TriggerClientEvent('heli:light.down', -1, serverID)
 end)
 
-RegisterServerEvent('heli:radius.up')
-AddEventHandler('heli:radius.up', function()
-	local serverID = source
-	TriggerClientEvent('heli:radius.up', -1, serverID)
-end)
-
-RegisterServerEvent('heli:radius.down')
-AddEventHandler('heli:radius.down', function()
-	local serverID = source
-	TriggerClientEvent('heli:radius.down', -1, serverID)
-end)
-RegisterServerEvent('heli:sync.spotlight')
-AddEventHandler('heli:sync.spotlight', function(direction)
-    TriggerClientEvent('heli:update.spotlight', -1, source, direction)
+-- Ensure State Bags are allowed (standard FiveM setting usually allows this)
+RegisterNetEvent('heli:updateSpotlight')
+AddEventHandler('heli:updateSpotlight', function(netId, data)
+    local vehicle = NetworkGetEntityFromNetworkId(netId)
+    if DoesEntityExist(vehicle) then
+        Entity(vehicle).state:set('heliSpotlight', data, true)
+    end
 end)

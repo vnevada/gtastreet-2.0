@@ -3,7 +3,6 @@ game                "gta5"
 author              "0Resmon"
 discord             "discord.gg/0resmon"
 description         "Created for 0Resmon Resources"
-version             "1.0.1"
 
 creator "Kibra"
 

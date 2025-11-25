@@ -46,13 +46,13 @@ function Utils.giveVehicleKey(plate, entity)
     if shared.framework ~= "esx" then --[[Qb or Qbox]]
         TriggerServerEvent("qb-vehiclekeys:server:AcquireVehicleKeys", plate)
     else
-        -- ? Use your vehicle key script export
+        TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), plate)
     end
 end
 
 -- Remove vehicle key from player
 function Utils.removeVehicleKey(plate, entity)
-    -- ? Use your vehicle key script export
+    TriggerServerEvent('VehicleControl:server:RemoveKeyByPlate',plate)
 end
 
 -- Set vehicle fuel level

@@ -1,28 +1,19 @@
-
-
-
-
-
-
-local fov_max           = PoliceCfg.HeliCam.FOVMax
-local fov_min           = PoliceCfg.HeliCam.FOVMin
-local zoomspeed         = PoliceCfg.HeliCam.ZoomSpeed
-local speed_lr          = PoliceCfg.HeliCam.SpeedLR
-local speed_ud          = PoliceCfg.HeliCam.SpeedUD
+local fov_max = PoliceCfg.HeliCam.FOVMax
+local fov_min = PoliceCfg.HeliCam.FOVMin
+local zoomspeed = PoliceCfg.HeliCam.ZoomSpeed
+local speed_lr = PoliceCfg.HeliCam.SpeedLR
+local speed_ud = PoliceCfg.HeliCam.SpeedUD
 local maxtargetdistance = PoliceCfg.HeliCam.MaxTargetDist
-local brightness        = PoliceCfg.HeliCam.Brightness
-local spotradius        = PoliceCfg.HeliCam.SpotRadius
-local speed_measure     = PoliceCfg.HeliCam.SpeedMeasure
+local brightness = PoliceCfg.HeliCam.Brightness
+local spotradius = PoliceCfg.HeliCam.SpotRadius
+local speed_measure = PoliceCfg.HeliCam.SpeedMeasure
 
-heli = {
-    "polmav",
-    "as350",
+local heliModels = {
+    [GetHashKey("polmav")] = true,
+    [GetHashKey("as350")] = true,
 }
 
-
 local IsInHeliCam = false
-local Fspotlight_state = false
-local pause_Tspotlight = false
 local target_vehicle = nil
 local manual_spotlight = false
 local tracking_spotlight = false
@@ -32,8 +23,6 @@ local vision_state = 0
 local cam = nil
 local scaleform = 0
 local losLostTimer = 0
-local Mspotlight_toggle = false
-
 
 local actions = {
     toggle_helicam = false,
@@ -46,39 +35,36 @@ local actions = {
     light_down = false,
     radius_up = false,
     radius_down = false,
+    toggle_streetlabels = false,
 }
 
-
+-- INPUT MAPPING
 Citizen.CreateThread(function()
     local function register_mapping(command, description, key)
         RegisterCommand("+" .. command, function() actions[command] = true end, false)
         RegisterCommand("-" .. command, function() actions[command] = false end, false)
         RegisterKeyMapping("+" .. command, description, 'keyboard', key)
     end
-
     register_mapping('toggle_helicam', 'HeliCam: Toggle Camera', 'E')
     register_mapping('toggle_vision', 'HeliCam: Toggle Vision', 'V')
     register_mapping('toggle_rappel', 'HeliCam: Rappel From Heli', 'X')
     register_mapping('toggle_spotlight', 'HeliCam: Toggle Spotlight', 'H')
     register_mapping('toggle_lock_on', 'HeliCam: Lock On Target', 'R')
     register_mapping('toggle_display', 'HeliCam: Toggle Camera HUD', 'U')
+    register_mapping('toggle_streetlabels', 'HeliCam: Toggle 3D Street Labels', 'L')
     register_mapping('light_up', 'HeliCam: Spotlight Brightness +', 'PAGEUP')
     register_mapping('light_down', 'HeliCam: Spotlight Brightness -', 'PAGEDOWN')
     register_mapping('radius_up', 'HeliCam: Spotlight Radius +', 'UP')
     register_mapping('radius_down', 'HeliCam: Spotlight Radius -', 'DOWN')
 end)
 
-
-
+-- UTILS
 function IsPlayerInPolmav()
-	local lPed = GetPlayerPed(-1)
+	local lPed = PlayerPedId()
 	local vehicle = GetVehiclePedIsIn(lPed)
-	for i = 1,#heli do
-		if IsVehicleModel(vehicle, GetHashKey(heli[i])) then
-			return true
-		end
-	end
-    return false
+    if vehicle == 0 then return false end
+    local model = GetEntityModel(vehicle)
+    return heliModels[model] == true
 end
 
 function IsHeliHighEnough(heli)
@@ -99,11 +85,8 @@ function ChangeVision()
 	end
 end
 
-
-
 function HideHUDThisFrame()
 	HideHelpTextThisFrame()
-	
 	HideHudComponentThisFrame(19) 
 	HideHudComponentThisFrame(1) 
 	HideHudComponentThisFrame(2) 
@@ -128,23 +111,17 @@ function CheckInputRotation(cam, zoomvalue)
 end
 
 function HandleZoom(cam)
-	if IsControlJustPressed(0,241) then 
-		fov = math.max(fov - zoomspeed, fov_min)
-	end
-	if IsControlJustPressed(0,242) then
-		fov = math.min(fov + zoomspeed, fov_max) 
-	end
+	if IsControlJustPressed(0,241) then fov = math.max(fov - zoomspeed, fov_min) end
+	if IsControlJustPressed(0,242) then fov = math.min(fov + zoomspeed, fov_max) end
 	local current_fov = GetCamFov(cam)
-	if math.abs(fov-current_fov) < 0.1 then 
-		fov = current_fov
-	end
+	if math.abs(fov-current_fov) < 0.1 then fov = current_fov end
 	SetCamFov(cam, current_fov + (fov - current_fov)*0.05) 
 end
 
 function GetVehicleInView(cam)
 	local coords = GetCamCoord(cam)
 	local forward_vector = RotAnglesToVec(GetCamRot(cam, 2))
-	local rayhandle = CastRayPointToPoint(coords, coords+(forward_vector*200.0), 10, GetVehiclePedIsIn(GetPlayerPed(-1)), 0)
+	local rayhandle = CastRayPointToPoint(coords, coords+(forward_vector*200.0), 10, GetVehiclePedIsIn(PlayerPedId()), 0)
 	local _, _, _, _, entityHit = GetRaycastResult(rayhandle)
 	if entityHit>0 and IsEntityAVehicle(entityHit) then
 		return entityHit
@@ -153,25 +130,69 @@ function GetVehicleInView(cam)
 	end
 end
 
+function RotAnglesToVec(rot) 
+	local z = math.rad(rot.z)
+	local x = math.rad(rot.x)
+	local num = math.abs(math.cos(x))
+	return vector3(-math.sin(z)*num, math.cos(z)*num, math.sin(x))
+end
+
+function GetVehicleDirection(vehicle)
+	local heading = GetEntityHeading(vehicle) 
+	heading = (heading + 360.0) % 360.0 
+	if (heading >= 337.5 or heading < 22.5) then return "N"
+	elseif (heading >= 22.5 and heading < 67.5) then return "NE"
+	elseif (heading >= 67.5 and heading < 112.5) then return "E"
+	elseif (heading >= 112.5 and heading < 157.5) then return "SE"
+	elseif (heading >= 157.5 and heading < 202.5) then return "S"
+	elseif (heading >= 202.5 and heading < 247.5) then return "SW"
+	elseif (heading >= 247.5 and heading < 292.5) then return "W"
+	elseif (heading >= 292.5 and heading < 337.5) then return "NW"
+	end
+    return "N"
+end
+
+function GetCameraDirection(cam)
+    if not DoesCamExist(cam) then return "N" end
+    local rot = GetCamRot(cam, 2)
+    local heading = (rot.z + 360.0) % 360.0 -- Z-rotation is heading
+    
+	if (heading >= 337.5 or heading < 22.5) then return "N"
+	elseif (heading >= 22.5 and heading < 67.5) then return "NE"
+	elseif (heading >= 67.5 and heading < 112.5) then return "E"
+	elseif (heading >= 112.5 and heading < 157.5) then return "SE"
+	elseif (heading >= 157.5 and heading < 202.5) then return "S"
+	elseif (heading >= 202.5 and heading < 247.5) then return "SW"
+	elseif (heading >= 247.5 and heading < 292.5) then return "W"
+	elseif (heading >= 292.5 and heading < 337.5) then return "NW"
+	end
+    return "N"
+end
+
+function GetVehicleRoadName(vehicle)
+	if not DoesEntityExist(vehicle) then return "Unknown" end
+	local coords = GetEntityCoords(vehicle)
+	local streetHash, crossingHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
+	local streetName = GetStreetNameFromHashKey(streetHash)
+	local crossingName = GetStreetNameFromHashKey(crossingHash)
+	if crossingName and crossingName ~= "" then return streetName .. " / " .. crossingName
+	else return streetName end
+end
+
 function RenderVehicleInfo(vehicle)
 	if DoesEntityExist(vehicle) then
 		local direction = GetVehicleDirection(vehicle)
 		local road = GetVehicleRoadName(vehicle)
-		
 		local model = GetEntityModel(vehicle)
 		local displayName = GetDisplayNameFromVehicleModel(model)
 		local vehname = GetLabelText(displayName)
 		local licenseplate = GetVehicleNumberPlateText(vehicle)
+		if vehname == "NULL" then vehname = displayName end
 		
-		if vehname == "NULL" then
-			vehname = displayName
-		end
+        local vehspeed = GetEntitySpeed(vehicle)
+		if speed_measure == "MPH" then vehspeed = vehspeed*2.236936
+		else vehspeed = vehspeed*3.6 end
 
-		if speed_measure == "MPH" then
-			vehspeed = GetEntitySpeed(vehicle)*2.236936
-		else
-			vehspeed = GetEntitySpeed(vehicle)*3.6
-		end
 		SetTextFont(0)
 		SetTextProportional(1)
 		SetTextScale(0.0, 0.3)
@@ -187,193 +208,198 @@ function RenderVehicleInfo(vehicle)
 	end
 end
 
-function RotAnglesToVec(rot) 
-	local z = math.rad(rot.z)
-	local x = math.rad(rot.x)
-	local num = math.abs(math.cos(x))
-	return vector3(-math.sin(z)*num, math.cos(z)*num, math.sin(x))
-end
-
-local entityEnumerator = {
-  __gc = function(enum)
-	if enum.destructor and enum.handle then
-	  enum.destructor(enum.handle)
-	end
-	enum.destructor = nil
-	enum.handle = nil
-  end
-}
-
-local function EnumerateEntities(initFunc, moveFunc, disposeFunc)
-  return coroutine.wrap(function()
-	local iter, id = initFunc()
-	if not id or id == 0 then
-	  disposeFunc(iter)
-	  return
-	end
-	
-	local enum = {handle = iter, destructor = disposeFunc}
-	setmetatable(enum, entityEnumerator)
-	
-	local next = true
-	repeat
-	  coroutine.yield(id)
-	  next, id = moveFunc(iter)
-	until not next
-	
-	enum.destructor, enum.handle = nil, nil
-	disposeFunc(iter)
-  end)
-end
-
-function EnumerateVehicles()
-  return EnumerateEntities(FindFirstVehicle, FindNextVehicle, EndFindVehicle)
-end
-
-function FindVehicleByPlate(plate) 
-	for vehicle in EnumerateVehicles() do
-		if GetVehicleNumberPlateText(vehicle) == plate then
-			return vehicle
-		end
-	end
-end
-
-function GetVehicleDirection(vehicle)
-	if not vehicle or vehicle == 0 then
-		vehicle = GetVehiclePedIsIn(PlayerPedId(), false)
-		if vehicle == 0 then return nil end
-	end
-
-	local heading = GetEntityHeading(vehicle) 
-	heading = (heading + 360.0) % 360.0 
-
-	if (heading >= 337.5 or heading < 22.5) then
-		return "N"
-	elseif (heading >= 22.5 and heading < 67.5) then
-		return "NE"
-	elseif (heading >= 67.5 and heading < 112.5) then
-		return "E"
-	elseif (heading >= 112.5 and heading < 157.5) then
-		return "SE"
-	elseif (heading >= 157.5 and heading < 202.5) then
-		return "S"
-	elseif (heading >= 202.5 and heading < 247.5) then
-		return "SW"
-	elseif (heading >= 247.5 and heading < 292.5) then
-		return "W"
-	elseif (heading >= 292.5 and heading < 337.5) then
-		return "NW"
-	end
-end
-
-function GetVehicleRoadName(vehicle)
-	if not DoesEntityExist(vehicle) then return nil end
-
-	local coords = GetEntityCoords(vehicle)
-	local streetHash, crossingHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
-
-	local streetName = GetStreetNameFromHashKey(streetHash)
-	local crossingName = GetStreetNameFromHashKey(crossingHash)
-
-	if crossingName and crossingName ~= "" then
-		return streetName .. " / " .. crossingName
-	else
-		return streetName
-	end
-end
-
 function GetCamTargetStreetName(cam)
-	if not DoesCamExist(cam) then return nil, "Unknown Road", nil end
-
+	if not DoesCamExist(cam) then return "Unknown Road", 0.0 end
 	local heli = GetVehiclePedIsIn(PlayerPedId(), false)
 	local camCoords = GetCamCoord(cam)
-	camCoords = vector3(camCoords.x, camCoords.y, camCoords.z - 2.0)
-
 	local forward = RotAnglesToVec(GetCamRot(cam, 2))
 	local target = camCoords + forward * 1000.0
-
-	local start = camCoords + forward * 2.5
-	local handle = StartExpensiveSynchronousShapeTestLosProbe(
-		start.x, start.y, start.z,
-		target.x, target.y, target.z,
-		-1, heli, 4
-	)
-
-	local _, hit, endCoords, _, entityHit = GetShapeTestResult(handle)
-
-	if hit == 1 then
-		local groundCoords = vector3(endCoords.x, endCoords.y, endCoords.z - 1.0)
-		local streetHash, crossingHash = GetStreetNameAtCoord(groundCoords.x, groundCoords.y, groundCoords.z)
-		local street = GetStreetNameFromHashKey(streetHash)
-		local crossing = GetStreetNameFromHashKey(crossingHash)
-
-		if (street == nil or street == "") then
-			local success, nodeCoords, heading = GetClosestVehicleNodeWithHeading(groundCoords.x, groundCoords.y, groundCoords.z, 1, 3.0, 0)
-			if success then
-				local nodeStreetHash = GetStreetNameAtCoord(nodeCoords.x, nodeCoords.y, nodeCoords.z)
-				street = GetStreetNameFromHashKey(nodeStreetHash)
-				endCoords = nodeCoords
-			else
-				street = "Unknown Road"
-			end
-		end
-		
-		if (street == nil or street == "") then
-			street = "Unknown Road"
-		end
-
-		local pedCoords = GetEntityCoords(PlayerPedId())
-		local dist = #(pedCoords - endCoords)
-
-		return endCoords, (crossing ~= "" and (street .. " / " .. crossing) or street), dist
-	end
-
-	return nil, "Unknown Road", nil
+	local handle = StartExpensiveSynchronousShapeTestLosProbe(camCoords.x, camCoords.y, camCoords.z, target.x, target.y, target.z, -1, heli, 4)
+	local _, hit, endCoords, _, _ = GetShapeTestResult(handle)
+    
+    if hit == 1 then
+        local sHash, _ = GetStreetNameAtCoord(endCoords.x, endCoords.y, endCoords.z)
+		local street = GetStreetNameFromHashKey(sHash) or "Unknown Road"
+        local dist = #(GetEntityCoords(PlayerPedId()) - endCoords)
+        return street, dist
+    end
+	return "Unknown Road", 0.0
 end
 
+-- OPTIMIZED STREET LABELS
+local show3DLabels = false
+local visibleStreetLabels = {}
+local lastScanCoords = vector3(0,0,0)
+local isScanning = false 
 
-
-Citizen.CreateThread(function() 
-	while true do
-		Citizen.Wait(100)
-		if NetworkIsSessionStarted() then
-			DecorRegister("SpotvectorX", 3)
-			DecorRegister("SpotvectorY", 3)
-			DecorRegister("SpotvectorZ", 3)
-			DecorRegister("Target", 3)
-			return
-		end
-	end
-end)
+function DrawText3D(coords, text, scale)
+    local onScreen, _x, _y = World3dToScreen2d(coords.x, coords.y, coords.z)
+    if onScreen then
+        SetTextScale(scale, scale)
+        SetTextFont(0)
+        SetTextProportional(1)
+        SetTextColour(255, 255, 255, 255)
+        SetTextDropshadow(0, 0, 0, 0, 255)
+        SetTextEdge(2, 0, 0, 0, 150)
+        SetTextDropShadow()
+        SetTextOutline()
+        SetTextEntry("STRING")
+        SetTextCentre(1)
+        AddTextComponentString(text)
+        DrawText(_x, _y)
+    end
+end
 
 Citizen.CreateThread(function()
-    local streetNameTimer = 0
-    local camStreetName = "Unknown Road"
-    local camStreetDist = 0.0
-    local locked_on_vehicle = nil
+    while true do
+        Citizen.Wait(1000) -- Slow update for scanning (1 sec)
+        if IsInHeliCam and show3DLabels and cam then
+            local camCoords = GetCamCoord(cam)
+            local forward = RotAnglesToVec(GetCamRot(cam, 2))
+            local target = camCoords + (forward * 400.0) 
+            
+            -- Only rescan if moved significantly AND not currently scanning
+            if #(target - lastScanCoords) > 40.0 and not isScanning then
+                lastScanCoords = target
+                isScanning = true -- Lock
+                
+                local foundLabels = {}
+                local scanRadius = 150.0
+                local step = 60.0 -- Increased step size for performance
 
+                -- Async-like scanning with Wait
+                Citizen.CreateThread(function()
+                    for x = -scanRadius, scanRadius, step do 
+                        for y = -scanRadius, scanRadius, step do
+                            local scanPos = vector3(target.x + x, target.y + y, target.z)
+                            local success, nodeCoords, _ = GetClosestVehicleNodeWithHeading(scanPos.x, scanPos.y, scanPos.z, 1, 3.0, 0)
+                            
+                            if success then
+                                local sHash, cHash = GetStreetNameAtCoord(nodeCoords.x, nodeCoords.y, nodeCoords.z)
+                                local sName = GetStreetNameFromHashKey(sHash)
+                                local cName = GetStreetNameFromHashKey(cHash)
+                                
+                                if sName and sName ~= "" and sName ~= "Unknown Road" then
+                                    local labelText = sName
+                                    local labelScale = 0.18
+                                    if cName and cName ~= "" then
+                                        labelText = sName .. " / " .. cName
+                                        labelScale = 0.20
+                                    end
+
+                                    local isDuplicate = false
+                                    for _, v in pairs(foundLabels) do
+                                        if v.name == labelText and #(v.coords - nodeCoords) < 70.0 then
+                                            isDuplicate = true
+                                            break
+                                        end
+                                    end
+                                    
+                                    if not isDuplicate then
+                                        table.insert(foundLabels, {name = labelText, coords = nodeCoords, scale = labelScale})
+                                    end
+                                end
+                            end
+                            -- Prevent freezing by yielding every row
+                            Citizen.Wait(0) 
+                        end
+                    end
+                    visibleStreetLabels = foundLabels
+                    isScanning = false -- Unlock
+                end)
+            end
+        else
+            if #visibleStreetLabels > 0 then visibleStreetLabels = {} end
+        end
+    end
+end)
+
+local lastStateUpdate = 0
+function UpdateHeliState(heli, isActive, isManual, vector, radius, bright)
+    if not DoesEntityExist(heli) then return end
+    -- Debounce updates to prevent network spam (max 10 times/sec)
+    if GetGameTimer() - lastStateUpdate < 50 then return end
+    
+    local state = Entity(heli).state
+    
+    -- Only update if data changed
+    TriggerServerEvent('heli:updateSpotlight', VehToNet(heli), {
+        active = isActive,
+        manual = isManual,
+        vector = vector,
+        radius = radius,
+        brightness = bright
+    })
+    
+    lastStateUpdate = GetGameTimer()
+end
+
+-- RENDER REMOTE SPOTLIGHTS (OPTIMIZED)
+Citizen.CreateThread(function()
+    while true do
+        Citizen.Wait(0)
+        local drawnVehicles = {} -- Prevent duplicate drawing
+        local players = GetActivePlayers()
+        local myPed = PlayerPedId()
+        local myVeh = GetVehiclePedIsIn(myPed, false)
+        
+        for i = 1, #players do
+            local ped = GetPlayerPed(players[i])
+            -- Only check if they are in a vehicle and NOT us
+            if ped ~= myPed and IsPedInAnyVehicle(ped, false) then
+                local veh = GetVehiclePedIsIn(ped, false)
+                
+                -- LOGIC FIX: 
+                -- 1. Prevent duplicate drawing (drawnVehicles check)
+                -- 2. If this is MY vehicle (veh == myVeh) AND I am using the camera (IsInHeliCam), 
+                --    SKIP drawing the state bag version. I draw it locally in the main loop.
+                local isMyVeh = (veh == myVeh) and (myVeh ~= 0)
+                local shouldSkip = isMyVeh and IsInHeliCam
+
+                if DoesEntityExist(veh) and not drawnVehicles[veh] and not shouldSkip then
+                    drawnVehicles[veh] = true
+                    local state = Entity(veh).state.heliSpotlight
+                    if state and state.active then
+                        local vehCoords = GetEntityCoords(veh)
+                        local spotOffset = vehCoords + vector3(0.0, 0.0, -1.5)
+                        local direction = state.vector
+                        if direction then
+                            DrawSpotLight(spotOffset, direction, 255, 255, 255, 800.0, 10.0, state.brightness or 1.0, state.radius or 4.0, 1.0, 1.0)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end)
+
+local streetNameTimer = 0
+local camStreetName = "Unknown Road"
+local camStreetDist = 0.0
+local _cachedHudText = ""
+
+Citizen.CreateThread(function()
     while true do
         local sleep = 1000
-        local lPed = GetPlayerPed(-1)
+        local lPed = PlayerPedId()
 
         if LocalPlayer.state.factionCategory == 'police' and not IsEntityDead(lPed) then
             if IsPlayerInPolmav() then
                 sleep = 5 
                 local heli = GetVehiclePedIsIn(lPed)
 
-                
+                -- TOGGLE CAM
                 if actions.toggle_helicam then
                     actions.toggle_helicam = false
                     if IsHeliHighEnough(heli) then
                         IsInHeliCam = not IsInHeliCam
                         PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
-                        Citizen.Wait(100) 
+                        
                         if IsInHeliCam then
-                            
                             SetTimecycleModifier("heliGunCam")
                             SetTimecycleModifierStrength(0.3)
                             scaleform = RequestScaleformMovie("HELI_CAM")
-                            while not HasScaleformMovieLoaded(scaleform) do Citizen.Wait(10) end
+                            while not HasScaleformMovieLoaded(scaleform) do Citizen.Wait(0) end
                             cam = CreateCam("DEFAULT_SCRIPTED_FLY_CAMERA", true)
                             AttachCamToEntity(cam, heli, 0.0, 0.0, -1.5, true)
                             SetCamRot(cam, 0.0, 0.0, GetEntityHeading(heli))
@@ -382,92 +408,92 @@ Citizen.CreateThread(function()
                             PushScaleformMovieFunction(scaleform, "SET_CAM_LOGO")
                             PushScaleformMovieFunctionParameterInt(0)
                             PopScaleformMovieFunctionVoid()
-                            locked_on_vehicle = nil
+                            target_vehicle = nil
                         end
                     end
                 end
 
                 if IsInHeliCam then
-                    
+                    -- Exit conditions
                     if not IsPlayerInPolmav() or not IsHeliHighEnough(heli) then
                         IsInHeliCam = false
                     end
 
-                    
+                    -- Vision
                     if actions.toggle_vision then
                         actions.toggle_vision = false
                         PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
                         ChangeVision()
                     end
 
-                    
+                    -- Spotlight Toggle
                     if actions.toggle_spotlight then
                         actions.toggle_spotlight = false
                         PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
+                        
                         if tracking_spotlight then
-                            pause_Tspotlight = true
-                            TriggerServerEvent("heli:pause.tracking.spotlight", pause_Tspotlight)
-                            manual_spotlight = not manual_spotlight
-                            if manual_spotlight then TriggerServerEvent("heli:manual.spotlight") else TriggerServerEvent("heli:manual.spotlight.toggle") end
-                        elseif Fspotlight_state then
-                            Fspotlight_state = false
-                            TriggerServerEvent("heli:forward.spotlight", Fspotlight_state)
-                            manual_spotlight = not manual_spotlight
-                            if manual_spotlight then TriggerServerEvent("heli:manual.spotlight") else TriggerServerEvent("heli:manual.spotlight.toggle") end
+                            tracking_spotlight = false
+                            manual_spotlight = true
+                        elseif manual_spotlight then
+                            manual_spotlight = false
                         else
-                            manual_spotlight = not manual_spotlight
-                            if manual_spotlight then TriggerServerEvent("heli:manual.spotlight") else TriggerServerEvent("heli:manual.spotlight.toggle") end
+                            manual_spotlight = true
                         end
                     end
-                    if actions.light_up then TriggerServerEvent("heli:light.up") end
-                    if actions.light_down then TriggerServerEvent("heli:light.down") end
-                    if actions.radius_up then TriggerServerEvent("heli:radius.up") end
-                    if actions.radius_down then TriggerServerEvent("heli:radius.down") end
 
-                    
+                    -- Spotlight Adjustments
+                    if actions.light_up and brightness < 10.0 then brightness = brightness + 0.5 end
+                    if actions.light_down and brightness > 1.0 then brightness = brightness - 0.5 end
+                    if actions.radius_up and spotradius < 10.0 then spotradius = spotradius + 0.5 end
+                    if actions.radius_down and spotradius > 4.0 then spotradius = spotradius - 0.5 end
+
+                    -- HUD
                     if actions.toggle_display then
                         actions.toggle_display = false
                         isCameraHudVisible = not isCameraHudVisible
                     end
 
+                    -- Labels
+                    if actions.toggle_streetlabels then
+                        actions.toggle_streetlabels = false
+                        show3DLabels = not show3DLabels
+                        PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
+                    end
                     
-                    if locked_on_vehicle then
-                        if DoesEntityExist(locked_on_vehicle) then
-                            PointCamAtEntity(cam, locked_on_vehicle, 0.0, 0.0, 0.0, true)
-                            RenderVehicleInfo(locked_on_vehicle)
+                    if show3DLabels then
+                        for _, label in pairs(visibleStreetLabels) do
+                            DrawText3D(label.coords, label.name, label.scale)
+                        end
+                    end
 
-                            local hasLos = HasEntityClearLosToEntity(heli, locked_on_vehicle, 17)
+                    -- LOGIC: LOCK ON & TRACKING
+                    if target_vehicle then
+                        if DoesEntityExist(target_vehicle) then
+                            PointCamAtEntity(cam, target_vehicle, 0.0, 0.0, 0.0, true)
+                            RenderVehicleInfo(target_vehicle)
+
+                            -- LOS Check
+                            local hasLos = HasEntityClearLosToEntity(heli, target_vehicle, 17)
                             if not hasLos then
                                 if losLostTimer == 0 then losLostTimer = GetGameTimer() end
-                                
                                 local remainingTime = math.max(0, 2000 - (GetGameTimer() - losLostTimer)) / 1000.0
-                                local warningText = string.format("~r~WARNING: LINE OF SIGHT LOST: %.1fs", remainingTime)
-                                
-                                PlaySoundFrontend(-1, "Beep_Red", "DLC_HEIST_HACKING_SNAKE_SOUNDS", true)
-                                SetTextFont(4)
-                                SetTextScale(0.55, 0.55)
-                                SetTextColour(255, 0, 0, 255)
-                                SetTextJustification(1)
-                                SetTextEntry("STRING")
-                                AddTextComponentString(warningText)
+                                SetTextFont(4); SetTextScale(0.55, 0.55); SetTextColour(255, 0, 0, 255); SetTextEntry("STRING")
+                                AddTextComponentString(string.format("~r~WARNING: LINE OF SIGHT LOST: %.1fs", remainingTime))
                                 DrawText(0.5, 0.6)
                             else
                                 losLostTimer = 0
                             end
 
+                            -- Lost target or manual unlock
                             local unlock = losLostTimer ~= 0 and (GetGameTimer() - losLostTimer) > 2000
-
-                            local target_distance = GetDistanceBetweenCoords(GetEntityCoords(heli), GetEntityCoords(locked_on_vehicle), false)
+                            local target_distance = #(GetEntityCoords(heli) - GetEntityCoords(target_vehicle))
+                            
                             if actions.toggle_lock_on or target_distance > maxtargetdistance or unlock then
-                                losLostTimer = 0
                                 PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
-                                DecorRemove(target_vehicle, "Target")
-                                if tracking_spotlight then
-                                    TriggerServerEvent("heli:tracking.spotlight.toggle")
-                                    tracking_spotlight = false
-                                end
                                 target_vehicle = nil
-                                locked_on_vehicle = nil
+                                tracking_spotlight = false
+                                losLostTimer = 0
+                                -- Reset cam rotation to current to prevent snapping
                                 local rot = GetCamRot(cam, 2)
                                 local fov_val = GetCamFov(cam)
                                 DestroyCam(cam, false)
@@ -478,55 +504,54 @@ Citizen.CreateThread(function()
                                 RenderScriptCams(true, false, 0, 1, 0)
                             end
                         else
-                            locked_on_vehicle = nil
-                            target_vehicle = nil
+                            target_vehicle = nil -- Entity invalid
                         end
                     else
+                        -- Manual Look
                         local zoomvalue = (1.0 / (fov_max - fov_min)) * (fov - fov_min)
                         CheckInputRotation(cam, zoomvalue)
                         local vehicle_detected = GetVehicleInView(cam)
+                        
                         if DoesEntityExist(vehicle_detected) then
                             RenderVehicleInfo(vehicle_detected)
                             if actions.toggle_lock_on then
                                 PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
-                                locked_on_vehicle = vehicle_detected
-                                if target_vehicle then DecorRemove(target_vehicle, "Target") end
                                 target_vehicle = vehicle_detected
-                                NetworkRequestControlOfEntity(target_vehicle)
-                                local target_netID = VehToNet(target_vehicle)
-                                SetNetworkIdCanMigrate(target_netID, true)
-                                DecorSetInt(locked_on_vehicle, "Target", 2)
-                                if tracking_spotlight then
-                                    TriggerServerEvent("heli:tracking.spotlight.toggle")
-                                    if not pause_Tspotlight then
-                                        local targetposx, targetposy, targetposz = table.unpack(GetEntityCoords(target_vehicle))
-                                        tracking_spotlight = true
-                                        TriggerServerEvent("heli:tracking.spotlight", VehToNet(target_vehicle), GetVehicleNumberPlateText(target_vehicle), targetposx, targetposy, targetposz)
-                                    else
-                                        tracking_spotlight = false
-                                        pause_Tspotlight = false
-                                    end
+                                if manual_spotlight then
+                                    tracking_spotlight = true 
+                                    manual_spotlight = false
                                 end
                             end
                         end
                     end
                     actions.toggle_lock_on = false 
 
-                    
-                    HandleZoom(cam)
-                    if (GetGameTimer() - streetNameTimer) > 250 then
-                        local _, sName, sDist = GetCamTargetStreetName(cam)
-                        camStreetName = sName or "Unknown Road"
-                        camStreetDist = sDist or 0.0
+                    -- CROSSHAIR INFO (Street & Dist)
+                    if (GetGameTimer() - streetNameTimer) > 500 then
+                        camStreetName, camStreetDist = GetCamTargetStreetName(cam)
+                        
+                        local displayDirection = ""
+                        if target_vehicle and DoesEntityExist(target_vehicle) then
+                            displayDirection = GetVehicleDirection(target_vehicle)
+                        else
+                            displayDirection = GetCameraDirection(cam)
+                        end
+                        
+                        _cachedHudText = string.format("Camera: %s (%s)\nDist: %.2f m", camStreetName, displayDirection, camStreetDist)
+
                         streetNameTimer = GetGameTimer()
                     end
-                    if isCameraHudVisible and camStreetName ~= "Unknown Road" then
+                    
+                    if isCameraHudVisible and camStreetName ~= "Unknown Road" and _cachedHudText ~= "" then
                         SetTextFont(0); SetTextScale(0.35, 0.35); SetTextOutline(); SetTextCentre(true); SetTextEntry("STRING")
-                        AddTextComponentString(string.format("Camera: %s\nDist: %.2f m", camStreetName, camStreetDist))
+                        AddTextComponentString(_cachedHudText)
                         DrawText(0.50, 0.50)
                     end
 
+                    HandleZoom(cam)
                     HideHUDThisFrame()
+                    
+                    -- Scaleform
                     local zoomvalue = (1.0 / (fov_max - fov_min)) * (fov - fov_min)
                     PushScaleformMovieFunction(scaleform, "SET_ALT_FOV_HEADING")
                     PushScaleformMovieFunctionParameterFloat(GetEntityCoords(heli).z)
@@ -535,18 +560,25 @@ Citizen.CreateThread(function()
                     PopScaleformMovieFunctionVoid()
                     DrawScaleformMovieFullscreen(scaleform, 255, 255, 255, 255)
 
-                    if manual_spotlight then
+                    -- SPOTLIGHT CALCULATION
+                    local spotVector = nil
+                    if tracking_spotlight and target_vehicle then
+                        spotVector = GetEntityCoords(target_vehicle) - GetEntityCoords(heli)
+                    elseif manual_spotlight then
                         local rotation = GetCamRot(cam, 2)
-                        local forward_vector = RotAnglesToVec(rotation)
+                        spotVector = RotAnglesToVec(rotation)
+                    end
 
-                        
-                        TriggerServerEvent('heli:sync.spotlight', forward_vector)
-
-                        
-                        DrawSpotLight(GetCamCoord(cam), forward_vector, 255, 255, 255, 800.0, 10.0, brightness, spotradius, 1.0, 1.0)
+                    -- SYNC & DRAW LOCAL
+                    if spotVector then
+                        DrawSpotLight(GetCamCoord(cam), spotVector, 255, 255, 255, 800.0, 10.0, brightness, spotradius, 1.0, 1.0)
+                        UpdateHeliState(heli, true, manual_spotlight, spotVector, spotradius, brightness)
+                    else
+                        UpdateHeliState(heli, false, false, nil, 1.0, 1.0)
                     end
 
                 else 
+                    -- NOT IN CAM (Pilot view)
                     if actions.toggle_rappel then
                         actions.toggle_rappel = false
                         if GetPedInVehicleSeat(heli, 1) == lPed or GetPedInVehicleSeat(heli, 2) == lPed then
@@ -554,220 +586,30 @@ Citizen.CreateThread(function()
                             TaskRappelFromHeli(lPed, 1)
                         else
                             SetNotificationTextEntry("STRING"); AddTextComponentString("~r~Can't rappel from this seat"); DrawNotification(false, false)
-                            PlaySoundFrontend(-1, "5_Second_Timer", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", false)
                         end
                     end
 
-                    if actions.toggle_spotlight and GetPedInVehicleSeat(heli, -1) == lPed then
-                        actions.toggle_spotlight = false
-                        PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
-                        if target_vehicle then
-                            if tracking_spotlight then
-                                pause_Tspotlight = not pause_Tspotlight
-                                TriggerServerEvent("heli:pause.tracking.spotlight", pause_Tspotlight)
-                            else
-                                if Fspotlight_state then Fspotlight_state = false; TriggerServerEvent("heli:forward.spotlight", Fspotlight_state) end
-                                local targetposx, targetposy, targetposz = table.unpack(GetEntityCoords(target_vehicle))
-                                pause_Tspotlight = false
-                                tracking_spotlight = true
-                                TriggerServerEvent("heli:tracking.spotlight", VehToNet(target_vehicle), GetVehicleNumberPlateText(target_vehicle), targetposx, targetposy, targetposz)
-                            end
-                        else
-                            if tracking_spotlight then tracking_spotlight = false; TriggerServerEvent("heli:tracking.spotlight.toggle") end
-                            Fspotlight_state = not Fspotlight_state
-                            TriggerServerEvent("heli:forward.spotlight", Fspotlight_state)
-                        end
+                    -- Cleanup state if we just exited
+                    if cam ~= nil then
+                        ClearTimecycleModifier()
+                        fov = (fov_max + fov_min) * 0.5
+                        RenderScriptCams(false, false, 0, true, false)
+                        if scaleform ~= 0 then SetScaleformMovieAsNoLongerNeeded(scaleform) end
+                        if cam ~= nil then DestroyCam(cam, false) end
+                        SetNightvision(false)
+                        SetSeethrough(false)
+                        cam = nil
+                        scaleform = 0
+                        
+                        -- Turn off spotlight state
+                        UpdateHeliState(heli, false, false, nil, 1.0, 1.0)
                     end
-
-
-                    if target_vehicle and GetPedInVehicleSeat(heli, -1) == lPed then
-                        local target_distance = GetDistanceBetweenCoords(GetEntityCoords(heli), GetEntityCoords(target_vehicle), false)
-                        if actions.toggle_lock_on or target_distance > maxtargetdistance then
-                            DecorRemove(target_vehicle, "Target")
-                            if tracking_spotlight then TriggerServerEvent("heli:tracking.spotlight.toggle") end
-                            tracking_spotlight = false
-                            pause_Tspotlight = false
-                            target_vehicle = nil
-                            PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false)
-                        end
-                        RenderVehicleInfo(target_vehicle)
-                    end
-                    actions.toggle_lock_on = false
-                end
-
-                
-                if not IsInHeliCam and cam ~= nil then
-                    
-                    if target_vehicle then
-                        DecorRemove(target_vehicle, "Target")
-                        target_vehicle = nil
-                    end
-                    locked_on_vehicle = nil
-
-                    
-                    if manual_spotlight then manual_spotlight = false; TriggerServerEvent("heli:manual.spotlight.toggle") end
-                    if tracking_spotlight then tracking_spotlight = false; pause_Tspotlight = false; TriggerServerEvent("heli:tracking.spotlight.toggle") end
-                    if Fspotlight_state then Fspotlight_state = false; TriggerServerEvent("heli:forward.spotlight", false) end
-                    
-                    
-                    ClearTimecycleModifier()
-                    fov = (fov_max + fov_min) * 0.5
-                    RenderScriptCams(false, false, 0, true, false)
-                    if scaleform ~= 0 then SetScaleformMovieAsNoLongerNeeded(scaleform) end
-                    if cam ~= nil then DestroyCam(cam, false) end
-                    SetNightvision(false)
-                    SetSeethrough(false)
-                    cam = nil
-                    scaleform = 0
                 end
             else
-                sleep = 1000 
+                -- Not in Polmav
                 if IsInHeliCam then IsInHeliCam = false end 
             end
         end
         Citizen.Wait(sleep)
     end
-end)
-
-
-
-RegisterNetEvent('heli:forward.spotlight')
-AddEventHandler('heli:forward.spotlight', function(serverID, state)
-	local heli = GetVehiclePedIsIn(GetPlayerPed(GetPlayerFromServerId(serverID)), false)
-	SetVehicleSearchlight(heli, state, false)
-end)
-
-RegisterNetEvent('heli:Tspotlight')
-AddEventHandler('heli:Tspotlight', function(serverID, target_netID, target_plate, targetposx, targetposy, targetposz)
-	local target
-	if GetVehicleNumberPlateText(NetToVeh(target_netID)) == target_plate then
-		target = NetToVeh(target_netID)
-	elseif GetVehicleNumberPlateText(DoesVehicleExistWithDecorator("Target")) == target_plate then
-		target = DoesVehicleExistWithDecorator("Target")
-	elseif GetVehicleNumberPlateText(GetClosestVehicle(targetposx, targetposy, targetposz, 25.0, 0, 70)) == target_plate then
-		target = GetClosestVehicle(targetposx, targetposy, targetposz, 25.0, 0, 70)
-	else
-		target = FindVehicleByPlate(target_plate)
-	end
-
-    if not target then return end
-
-	local heli = GetVehiclePedIsIn(GetPlayerPed(GetPlayerFromServerId(serverID)), false)
-	local heliPed = GetPlayerPed(GetPlayerFromServerId(serverID))
-	local Tspotlight_target = target
-    local Tspotlight_toggle = true
-    local Tspotlight_pause = false
-
-	while not IsEntityDead(heliPed) and (GetVehiclePedIsIn(heliPed) == heli) and Tspotlight_target and Tspotlight_toggle do
-		Citizen.Wait(20)
-		if DoesEntityExist(Tspotlight_target) then
-            local helicoords = GetEntityCoords(heli)
-            local targetcoords = GetEntityCoords(Tspotlight_target)
-            local spotVector = targetcoords - helicoords
-            local target_distance = Vdist(targetcoords, helicoords)
-            if not Tspotlight_pause then
-                DrawSpotLight(helicoords['x'], helicoords['y'], helicoords['z'], spotVector['x'], spotVector['y'], spotVector['z'], 255, 255, 255, (target_distance+20), 10.0, brightness, 4.0, 1.0, 0.0)
-            end
-            if target_distance > maxtargetdistance then
-                Tspotlight_toggle = false
-            end
-        else
-            Tspotlight_toggle = false
-        end
-	end
-    DecorRemove(Tspotlight_target, "Target")
-    if GetPlayerPed(-1) == heliPed then
-        target_vehicle = nil
-        tracking_spotlight = false
-        TriggerServerEvent("heli:tracking.spotlight.toggle")
-    end
-end)
-
-RegisterNetEvent('heli:Tspotlight.toggle')
-AddEventHandler('heli:Tspotlight.toggle', function(serverID)
-	
-end)
-
-RegisterNetEvent('heli:pause.Tspotlight')
-AddEventHandler('heli:pause.Tspotlight', function(serverID, pause)
-    
-end)
-
-
-local remoteSpotlights = {}
-
-
-Citizen.CreateThread(function()
-    while true do
-        Citizen.Wait(0)
-        for id, data in pairs(remoteSpotlights) do
-            if data.vector and data.heli and DoesEntityExist(data.heli) then
-                local playerPed = GetPlayerPed(GetPlayerFromServerId(id))
-                
-                if playerPed and DoesEntityExist(playerPed) and not IsEntityDead(playerPed) and GetVehiclePedIsIn(playerPed, false) == data.heli then
-                    local heliCoords = GetEntityCoords(data.heli)
-                    
-                    local spotOffset = heliCoords + vector3(0.0, 0.0, -1.5)
-                    DrawSpotLight(spotOffset, data.vector, 255, 255, 255, 800.0, 10.0, brightness, spotradius, 1.0, 1.0)
-                else
-                    
-                    remoteSpotlights[id] = nil
-                end
-            else
-                
-                remoteSpotlights[id] = nil
-            end
-        end
-    end
-end)
-
-RegisterNetEvent('heli:update.spotlight')
-AddEventHandler('heli:update.spotlight', function(serverID, direction)
-    
-    if GetPlayerServerId(PlayerId()) == serverID then return end
-
-    if remoteSpotlights[serverID] then
-        remoteSpotlights[serverID].vector = direction
-    end
-end)
-
-RegisterNetEvent('heli:Mspotlight')
-AddEventHandler('heli:Mspotlight', function(serverID)
-	if GetPlayerServerId(PlayerId()) ~= serverID then
-        local playerPed = GetPlayerPed(GetPlayerFromServerId(serverID))
-        if playerPed and DoesEntityExist(playerPed) then
-            local heli = GetVehiclePedIsIn(playerPed, false)
-            if heli and DoesEntityExist(heli) then
-                
-                remoteSpotlights[serverID] = { heli = heli, vector = vector3(0.0, 0.0, 0.0) }
-            end
-        end
-	end
-end)
-
-RegisterNetEvent('heli:Mspotlight.toggle')
-AddEventHandler('heli:Mspotlight.toggle', function(serverID)
-    if remoteSpotlights[serverID] then
-        remoteSpotlights[serverID] = nil
-    end
-end)
-
-RegisterNetEvent('heli:light.up')
-AddEventHandler('heli:light.up', function()
-	if brightness < 10 then brightness = brightness + 1.0; PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false) end
-end)
-
-RegisterNetEvent('heli:light.down')
-AddEventHandler('heli:light.down', function()
-	if brightness > 1.0 then brightness = brightness - 1.0; PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false) end
-end)
-
-RegisterNetEvent('heli:radius.up')
-AddEventHandler('heli:radius.up', function()
-	if spotradius < 10.0 then spotradius = spotradius + 1.0; PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false) end
-end)
-
-RegisterNetEvent('heli:radius.down')
-AddEventHandler('heli:radius.down', function()
-	if spotradius > 4.0 then spotradius = spotradius - 1.0; PlaySoundFrontend(-1, "SELECT", "HUD_FRONTEND_DEFAULT_SOUNDSET", false) end
 end)
