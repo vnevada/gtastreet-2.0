@@ -173,6 +173,8 @@ local function GetHighestJobGrade(jobname)
     return highest
 end
 
+
+
 -- ESX.RegisterCommand('user:bossmenu', 'user', function(xPlayer, args, showError)
 
 -- 	local playerJob = xPlayer.getJob()
@@ -198,6 +200,8 @@ end
 -- 	help = 'Open the job boss menu for your current job (requires Boss grade)',
 -- 	validate = true,
 -- })
+
+
 
 ESX.RegisterCommand('user:makejob', 'user', function(xPlayer, args, showError)
     local target = args.playerId

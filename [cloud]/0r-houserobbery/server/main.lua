@@ -4,6 +4,21 @@ local inLobby = {}
 local cooldown = {}
 local busyTiers = {}
 
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
+
 CreateThread(function()
     local file = json.decode(LoadResourceFile(GetCurrentResourceName(), "database/index.json"))
     if file then
@@ -947,6 +962,18 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
         return
     end
 
+    -- vCore.Util.dumpTable(house)
+
+    local logLoot = {
+        identifier = xPlayer.identifier,
+        name = xPlayer.name,
+        house = house.name,
+        type = loot.type,
+        cash = nil,
+        allItems = {},
+        itemAmount = nil,
+    }
+
     if loot.type == 'chest' then
         local cashChance = math.random(1, 100)
         local cashAmount = math.random(Config.MoneySettings.min, Config.MoneySettings.max)
@@ -963,6 +990,12 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                     Framework.AddAccountBalance(src, 'money', cashAmount)
                 end
 
+                table.insert(logLoot.allItems, {
+                    name   = Config.MoneySettings.item.name,
+                    label  = Config.MoneySettings.item.label or Config.MoneySettings.item.name,
+                    amount = cashAmount
+                })
+
                 Notify.SendNotify(src, string.format(Locales[Config.Locale]['Lua']['found_dolar_in_chest'], cashAmount), "success", 5000)
             end
 
@@ -971,6 +1004,13 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                 local amount = math.random(selectedItem.min, selectedItem.max)
 
                 Inventory.AddItem(src, selectedItem.item, amount)
+                
+                table.insert(logLoot.allItems, {
+                    name   = selectedItem.item,
+                    label  = selectedItem.label or selectedItem.item,
+                    amount = amount
+                })
+                
                 Wait(500)
             end
         else
@@ -987,6 +1027,11 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                 end
 
                 Inventory.AddItem(src, item.name, amount)
+                table.insert(logLoot.allItems, {
+                    name   = item.name,
+                    label  = item.label or item.name,
+                    amount = amount
+                })
             end
         else
             local amount = loot.item.amount or 1
@@ -996,6 +1041,11 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
             end
 
             Inventory.AddItem(src, loot.item.name, amount)
+            table.insert(logLoot.allItems, {
+                name   = loot.item.name,
+                label  = loot.item.label or loot.item.name,
+                amount = amount
+            })
         end
     elseif loot.type == 'money' then
         local cash = NetworkGetEntityFromNetworkId(currentRoomData.settings.cash)
@@ -1018,6 +1068,12 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
             Framework.AddAccountBalance(src, 'money', cashAmount)
         end
 
+        table.insert(logLoot.allItems, {
+            name   = Config.MoneySettings.item.name,
+            label  = Config.MoneySettings.item.label or Config.MoneySettings.item.name,
+            amount = cashAmount
+        })
+
         Notify.SendNotify(source, string.format(Locales[Config.Locale]['Lua']['fount_dolar'], cashAmount), "success", 5000)
     elseif loot.type == 'cabinet' then
         if loot.item then
@@ -1030,6 +1086,11 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                     end
 
                     Inventory.AddItem(src, item.name, amount)
+                    table.insert(logLoot.allItems, {
+                        name   = item.name,
+                        label  = item.label or item.name,
+                        amount = amount
+                    })
                 end
             else
                 local amount = loot.item.amount or 1
@@ -1039,6 +1100,11 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                 end
 
                 Inventory.AddItem(src, loot.item.name, amount)
+                table.insert(logLoot.allItems, {
+                    name   = loot.item.name,
+                    label  = loot.item.label or loot.item.name,
+                    amount = amount
+                })
             end
         else
             local cashChance = math.random(1, 100)
@@ -1056,6 +1122,12 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                         Framework.AddAccountBalance(src, 'money', cashAmount)
                     end
 
+                    table.insert(logLoot.allItems, {
+                        name   = Config.MoneySettings.item.name,
+                        label  = Config.MoneySettings.item.label or Config.MoneySettings.item.name,
+                        amount = cashAmount
+                    })
+
                     Notify.SendNotify(src, string.format(Locales[Config.Locale]['Lua']['found_dolar_in_chest'], cashAmount), "success", 5000)
                 end
 
@@ -1064,6 +1136,11 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                     local amount = math.random(selectedItem.min, selectedItem.max)
 
                     Inventory.AddItem(src, selectedItem.item, amount)
+                    table.insert(logLoot.allItems, {
+                        name   = selectedItem.item,
+                        label  = selectedItem.label or selectedItem.item,
+                        amount = amount
+                    })
                     Wait(500)
                 end
             else
@@ -1083,11 +1160,24 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
                 if selectedItem.item == Config.MoneySettings.item.name then
                     if Config.MoneySettings.item.cashItem then
                         Inventory.AddItem(src, Config.MoneySettings.item.name, amount)
+                        
                     else
                         Framework.AddAccountBalance(src, selectedItem.item, amount)
                     end
+
+                    table.insert(logLoot.allItems, {
+                        name   = Config.MoneySettings.item.name,
+                        label  = Config.MoneySettings.item.label or Config.MoneySettings.item.name,
+                        amount = amount
+                    })
+
                 else
                     Inventory.AddItem(src, selectedItem.item, amount)
+                    table.insert(logLoot.allItems, {
+                        name   = selectedItem.item,
+                        label  = selectedItem.label or selectedItem.item,
+                        amount = amount
+                    })
                 end
                 Wait(500)
             end
@@ -1099,19 +1189,65 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
 
             if selectedItem.item == Config.MoneySettings.item.name then
                 if Config.MoneySettings.item.cashItem then
-                    Inventory.AddItem(src, Config.MoneySettings.item.name, amount)
+                    Inventory.AddItem(src, Config.MoneySettings.item.name, amount)        
                 else
                     Framework.AddAccountBalance(src, selectedItem.item, amount)
                 end
+
+                table.insert(logLoot.allItems, {
+                    name   = Config.MoneySettings.item.name,
+                    label  = Config.MoneySettings.item.label or Config.MoneySettings.item.name,
+                    amount = amount
+                })
 
                 Notify.SendNotify(src, string.format(Locales[Config.Locale]['Lua']['found_dolar_in_safe'], amount), "success", 5000)
             else
                 Inventory.AddItem(src, selectedItem.item, amount)
 
+                table.insert(logLoot.allItems, {
+                    name   = selectedItem.item,
+                    label  = selectedItem.label or selectedItem.item,
+                    amount = amount
+                })
+
                 Notify.SendNotify(src, string.format(Locales[Config.Locale]['Lua']['found_item_in_safe'], amount, selectedItem.item), "success", 5000)
             end
         end
     end
+
+
+    local fields = {}
+
+    for _, item in ipairs(logLoot.allItems) do
+        local value = ("**Amount:** %dx\n**Item:** `%s`"):format(item.amount, item.name)
+        
+        table.insert(fields, {
+            name   = item.label or item.name,
+            value  = value,
+            inline = true
+        })
+    end
+
+    if #fields == 0 then
+        table.insert(fields, {
+            name   = "Items",
+            value  = "No items received",
+            inline = false
+        })
+    end
+
+    -- vCore.Util.dumpTable(fields)
+
+    vCore.Discord.Log({
+        webhook     = "https://discord.com/api/webhooks/1442427256717705276/SpVGvFzyI2DpMFKmMrBoY77XheWQxQXrqTS0sq7kzAge1dQl0baq-Z8A9eMvLkbFQfC1",
+        name        = "Cloudy - House Robbery",
+        color       = "red",
+        title       = "Collected Loot",
+        content = ("**Player:** %s\n**Identifier:** `%s`\n**House:** %s\n**Total Items Received:** %d")
+                    :format(logLoot.name, logLoot.identifier, logLoot.house, logLoot.itemAmount or #logLoot.allItems),
+        fields      = fields,
+    })
+
 end)
 
 RegisterNetEvent('0r-houserobbery:server:finishRobbery')
@@ -1174,6 +1310,15 @@ AddEventHandler('0r-houserobbery:server:finishRobbery', function(objectAmount, c
                 else
                     Framework.AddAccountBalance(player.source, 'money', rewards.money)
                 end
+
+                vCore.Discord.Log({
+                    webhook     = "https://discord.com/api/webhooks/1442427256717705276/SpVGvFzyI2DpMFKmMrBoY77XheWQxQXrqTS0sq7kzAge1dQl0baq-Z8A9eMvLkbFQfC1",
+                    name        = "Cloudy - House Robbery",
+                    color       = "green",
+                    title       = "Robbery Finished",
+                    content = ("**Player:** %s\n**Identifier:** `%s`\n**House:** %s\n**Money Reward:** $%d\n**XP Reward:** %d")
+                                :format(player.name, playerIdentifier, house.name, rewards.money, rewards.xp),
+                })
 
                 Notify.SendNotify(player.source, string.format(Locales[Config.Locale]['Lua']['finish_message'], rewards.money, rewards.xp), "success", 5000)
             end
@@ -1311,6 +1456,16 @@ AddEventHandler('0r-houserobbery:server:sellItem', function(data)
             Framework.AddAccountBalance(source, 'money', price)
             Notify.SendNotify(source, string.format(Locales[Config.Locale]['Lua']['sold_item'], itemCount, itemData.item, price), "success", 5000)
         end
+
+        vCore.Discord.Log({
+            webhook     = "https://discord.com/api/webhooks/1442427256717705276/SpVGvFzyI2DpMFKmMrBoY77XheWQxQXrqTS0sq7kzAge1dQl0baq-Z8A9eMvLkbFQfC1",
+            name        = "Cloudy - House Robbery",
+            color       = "green",
+            title       = "Marketplace sell Item",
+            content = ("**Player:** %s\n**Identifier:** `%s`\n**Sell Item:** %s x%s\n**Total Cash Received:** %d")
+                        :format(xPlayer.name, xPlayer.identifier, itemData.item, itemCount, price),
+        })
+
     else
         Notify.SendNotify(source, Locales[Config.Locale]['Lua']['not_enough_item'], "error", 5000)
         return

@@ -24,13 +24,13 @@ Config.ReverseHud = true -- if true will reverse hud else will not reverse hud
 
 Config.GetNameFromSQL = true -- if true will get name from sql else will get name from server (ESX)
  
-Config.EnableBleeding = false -- if true will enable bleeding
+Config.EnableBleeding = true -- if true will enable bleeding
 
 Config.BleedingHitDamage = 1 -- how many times player can bleed 
 
-Config.BleedingPerMillisecond = 2500 -- how many seconds player will bleed
+Config.BleedingPerMillisecond = 5000 -- how many seconds player will bleed
 
-Config.BleedingMultiplier = 1 -- how many times player will bleed
+Config.BleedingMultiplier = 2 -- how many times player will bleed
 
 Config.DisableSetPlayerHealthRecharge = false -- if true will disable recharge player health
 

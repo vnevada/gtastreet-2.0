@@ -17,7 +17,7 @@ Config.BuilderMenu = {
     },
     -- Keybind to open the menu.
     openWithKey = {
-        active = true, -- Set to true to enable keybind-based menu opening.
+        active = false, -- Set to true to enable keybind-based menu opening.
         key = "F8",    -- The key used to open the menu.
     },
     -- Item to open the menu.

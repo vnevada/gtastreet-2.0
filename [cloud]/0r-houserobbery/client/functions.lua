@@ -505,6 +505,14 @@ function CheckDispatch()
                 color = 1,
             },
         })
+
+        local substreet = GetStreetNameAtCoord(enterCoords.x, enterCoords.y, enterCoords.z)
+        local streetname = GetStreetNameFromHashKey(substreet)
+        local id = GetPlayerServerId(PlayerId())
+        local text = ('Ngôi nhà ở %s đang bị đột nhập.'):format(streetname)
+        local panic = true
+        TriggerServerEvent('Opto_dispatch:Server:SendAlert', 'police', 'House Robbery In Progress', text, enterCoords, panic, id)
+
     end
 end
 

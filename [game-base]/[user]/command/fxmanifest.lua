@@ -1,9 +1,10 @@
-fx_version  'cerulean'
-game        'gta5'
-lua54       'yes'
+fx_version 'cerulean'
+game 'gta5'
+lua54 'yes'
 
-author      'Cloud'
-
+author 'Cloud'
+description 'Modular ESX Resource'
+version '1.0.0'
 
 shared_scripts {
     '@ox_lib/init.lua',
@@ -13,12 +14,17 @@ shared_scripts {
 }
 
 client_scripts {
-    
-    'cl.lua',
+    '**/cl.lua',
 }
 
 server_scripts {
-    'sv.lua',
+    '**/sv.lua',
+}
+
+dependencies {
+    'es_extended',
+    'ox_lib',
+    'xsound',
 }
 
 exports {
