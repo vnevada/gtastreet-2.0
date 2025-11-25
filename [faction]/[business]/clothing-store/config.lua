@@ -291,7 +291,6 @@ Config.Whitelist = {
             [352] = {Premium = true, Group = nil, Users = nil}, 
             [353] = {Premium = true, Group = nil, Users = nil}, 
             [354] = {Premium = true, Group = nil, Users = nil}, 
-            [355] = {Premium = true, Group = nil, Users = nil},
         },
         ['f'] = {
             [242] = {Premium = true, Group = nil, Users = nil},
@@ -549,7 +548,6 @@ Config.Whitelist = {
             [817] = {Premium = true, Group = nil, Users = nil}, 
             [818] = {Premium = true, Group = nil, Users = nil}, 
             [819] = {Premium = true, Group = nil, Users = nil}, 
-            [820] = {Premium = true, Group = nil, Users = nil},
     },
         ['f'] = {
         }
