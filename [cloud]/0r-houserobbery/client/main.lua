@@ -30,27 +30,7 @@ function NuiMessage(action, payload)
     })
 end
 
---- FillBridgeTables()
---- @return nil
---- @description This function fills the bridge tables with player data. It retrieves the player's identifier, job information, and name, and stores them in the PlayerData table.
-local function FillBridgeTables()
-    PlayerLoaded = true
-    local identifier = Framework.GetPlayerIdentifier()
-    local playerJobName, playerJobLabel, playerJobGradeName, playerJobGradeLevel = Framework.GetPlayerJob()
-    local firstname, lastname = Framework.GetPlayerName()
-
-    PlayerData = {
-        identifier = identifier,
-        firstname = firstname,
-        lastname = lastname,
-        job = {
-            name = playerJobName,
-            label = playerJobLabel,
-            grade_label = playerJobGradeName,
-            grade = playerJobGradeLevel,
-        },
-    }
-
+CreateThread(function()
     lib.requestModel(Config.MarketPed.model, 10000)
 
     MarketPed = CreatePed(0, Config.MarketPed.model, Config.MarketPed.coords.x, Config.MarketPed.coords.y, Config.MarketPed.coords.z-1.0, Config.MarketPed.coords.w, false, true)
@@ -116,6 +96,28 @@ local function FillBridgeTables()
             Wait(sleep)
         end
     end)
+end)
+
+--- FillBridgeTables()
+--- @return nil
+--- @description This function fills the bridge tables with player data. It retrieves the player's identifier, job information, and name, and stores them in the PlayerData table.
+local function FillBridgeTables()
+    PlayerLoaded = true
+    local identifier = Framework.GetPlayerIdentifier()
+    local playerJobName, playerJobLabel, playerJobGradeName, playerJobGradeLevel = Framework.GetPlayerJob()
+    local firstname, lastname = Framework.GetPlayerName()
+
+    PlayerData = {
+        identifier = identifier,
+        firstname = firstname,
+        lastname = lastname,
+        job = {
+            name = playerJobName,
+            label = playerJobLabel,
+            grade_label = playerJobGradeName,
+            grade = playerJobGradeLevel,
+        },
+    }
 end
 
 --- ClearClientSideVariables()
@@ -327,14 +329,17 @@ function EnterHouse(homeIndex)
                                 if not HandIsBusy then
                                     if not SecondHandIsBusy then
                                         local ped = PlayerPedId()
-                                        local drawable = GetPedDrawableVariation(ped, 5)
-                                        if drawable ~= Config.HeistBag.male and drawable ~= Config.HeistBag.female then
-                                            Notify.SendNotify(Locales[Config.Locale]['Lua']['need_wear_heist_bag'], 'error', 5000)
-                                        else
-                                            SecondHandIsBusy = true
-                                            Notify.SendNotify(Locales[Config.Locale]['Lua']['searching_chest'], 'inform', 3000)
-                                            CollectLoot(homeIndex, closestChest.id, closestChest.loot, nil, function() end)
+                                        if Config.HeistBag.status then
+                                            local drawable = GetPedDrawableVariation(ped, 5)
+                                            if drawable ~= Config.HeistBag.male and drawable ~= Config.HeistBag.female then
+                                                Notify.SendNotify(Locales[Config.Locale]['Lua']['need_wear_heist_bag'], 'error', 5000)
+                                                goto continue
+                                            end
                                         end
+                                        SecondHandIsBusy = true
+                                        Notify.SendNotify(Locales[Config.Locale]['Lua']['searching_chest'], 'inform', 3000)
+                                        CollectLoot(homeIndex, closestChest.id, closestChest.loot, nil, function() end)
+                                        ::continue::
                                     end
                                 end
                             end
@@ -354,24 +359,28 @@ function EnterHouse(homeIndex)
                                 if not HandIsBusy then
                                     if not SecondHandIsBusy then
                                         local ped = PlayerPedId()
-                                        local drawable = GetPedDrawableVariation(ped, 5)
-                                        if drawable ~= Config.HeistBag.male and drawable ~= Config.HeistBag.female then
-                                            Notify.SendNotify(Locales[Config.Locale]['Lua']['need_wear_heist_bag'], 'error', 5000)
-                                        else
-                                            SecondHandIsBusy = true
-                                            local data = closestObject.loot
-                                            SetEntityDrawOutline(closestObject.object, false)
-                                            closestObject.outlined = false
-                                            if data then
-                                                Notify.SendNotify(Locales[Config.Locale]['Lua']['taking_loot'], 'inform', 3000)
-                                                CollectLoot(homeIndex, closestObject.id, data, closestObject.object,
-                                                    function(bool)
-                                                        if not bool then
-                                                            closestObject.outlined = true
-                                                        end
-                                                    end)
+                                        if Config.HeistBag.status then
+                                            local drawable = GetPedDrawableVariation(ped, 5)
+                                            if drawable ~= Config.HeistBag.male and drawable ~= Config.HeistBag.female then
+                                                Notify.SendNotify(Locales[Config.Locale]['Lua']['need_wear_heist_bag'], 'error', 5000)
+                                                goto sec_continue
                                             end
                                         end
+
+                                        SecondHandIsBusy = true
+                                        local data = closestObject.loot
+                                        SetEntityDrawOutline(closestObject.object, false)
+                                        closestObject.outlined = false
+                                        if data then
+                                            Notify.SendNotify(Locales[Config.Locale]['Lua']['taking_loot'], 'inform', 3000)
+                                            CollectLoot(homeIndex, closestObject.id, data, closestObject.object,
+                                            function(bool)
+                                                if not bool then
+                                                    closestObject.outlined = true
+                                                end
+                                            end)
+                                        end
+                                        ::sec_continue::
                                     end
                                 end
                             end
@@ -426,13 +435,15 @@ function EnterHouse(homeIndex)
 
                     if (currentAnim == crouchAnim) then
                         if IsPedJumping(playerPed) then
-                            alertCounter = alertCounter + 2
-                            NuiMessage('noiseProgress', 40)
+                            alertCounter = alertCounter + 10
+                            NuiMessage('noiseProgress', 60)
                         elseif IsPedRunning(playerPed) then
-                            alertCounter = alertCounter + 2
+                            alertCounter = alertCounter + 5
                             NuiMessage('noiseProgress', 20)
+                        elseif IsPedWalking(playerPed) then
+                            NuiMessage('noiseProgress', 0)
                         else
-                            NuiMessage('noiseProgress', 5)
+                            NuiMessage('noiseProgress', 0)
                         end
 
                         if alertCounter >= 30 then
@@ -449,13 +460,13 @@ function EnterHouse(homeIndex)
                         end
                     else
                         if IsPedJumping(playerPed) then
-                            alertCounter = alertCounter + 3
+                            alertCounter = alertCounter + 15
                             NuiMessage('noiseProgress', 80)
                         elseif IsPedRunning(playerPed) then
-                            alertCounter = alertCounter + 2
+                            alertCounter = alertCounter + 10
                             NuiMessage('noiseProgress', 60)
                         elseif IsPedWalking(playerPed) then
-                            alertCounter = alertCounter + 1
+                            alertCounter = alertCounter + 5
                             NuiMessage('noiseProgress', 30)
                         else
                             NuiMessage('noiseProgress', 0)
@@ -1030,6 +1041,10 @@ end)
 
 RegisterNetEvent('0r-houserobbery:client:openHeistBagMenu')
 AddEventHandler('0r-houserobbery:client:openHeistBagMenu', function()
+    if not Config.HeistBag.status then
+        return
+    end
+
     ProgressBar.Open({
         duration = 3500,
         label = bagBackup and Locales[Config.Locale]['Lua']['removing_bag'] or Locales[Config.Locale]['Lua']['wearing_bag'],
@@ -1208,10 +1223,11 @@ AddEventHandler('0r-houserobbery:client:syncRobberyData', function(action, data)
         ScriptCache['peds']['car_dealer'] = ped
         ScriptCache['blips']['car_dealer'] = blip
     elseif (action == 'buyHeistCar') then
-        -- VehicleKey.GiveKeys(nil, GetVehicleNumberPlateText(data.plate))
-        
+        if VehicleKey then
+            -- VehicleKey.GiveKeys(nil, GetVehicleNumberPlateText(data.plate))
+        end
+
         TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), GetVehicleNumberPlateText(data.plate))
-        
 
         if DoesEntityExist(ScriptCache['peds']['car_dealer']) then
             DeleteEntity(ScriptCache['peds']['car_dealer'])
@@ -1230,7 +1246,12 @@ AddEventHandler('0r-houserobbery:client:syncRobberyData', function(action, data)
     elseif (action == 'syncHouseObjects') then
         homeObjects = data.objects
     elseif (action == 'leaveVehicle') then
-        TaskLeaveAnyVehicle(PlayerPedId())
+        local ped = PlayerPedId()
+        local vehicle = GetVehiclePedIsIn(ped)
+        TaskLeaveAnyVehicle(ped)
+        if VehicleKey then
+            VehicleKey.RemoveKeys(vehicle, GetVehicleNumberPlateText(vehicle))
+        end
     elseif (action == 'deliveredVehicleFalse') then
         DeliveredVehicle = false
     elseif (action == 'createHouseBlip') then
@@ -1573,10 +1594,10 @@ AddEventHandler('0r-houserobbery:client:buyHeistCar', function()
         lib.requestModel(vehicle.hash)
 
         local car = CreateVehicle(vehicle.hash, spawnCoords.x, spawnCoords.y, spawnCoords.z, spawnCoords.w, true, false)
-        
-        -- VehicleKey.GiveKeys(car, GetVehicleNumberPlateText(car))
+        if VehicleKey then
+            -- VehicleKey.GiveKeys(car, GetVehicleNumberPlateText(car))
+        end
         TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), GetVehicleNumberPlateText(car))
-
         SetVehicleOnGroundProperly(car)
         SetEntityAsMissionEntity(car, true, true)
         SetVehicleDoorsLocked(car, 1)
@@ -1813,7 +1834,7 @@ AddEventHandler('0r-houserobbery:client:deliverRobberyVehicle', function()
                             goto skip
                         end
 
-                        local distance = #(GetEntityCoords(targetVehicle) - GetEntityCoords(PlayerPedId()))
+                        distance = #(GetEntityCoords(targetVehicle) - GetEntityCoords(PlayerPedId()))
 
                         if distance > 10.0 then
                             Notify.SendNotify(Locales[Config.Locale]['Lua']['far_away_from_vehicle'], 'error', 5000)
@@ -1836,6 +1857,10 @@ AddEventHandler('0r-houserobbery:client:deliverRobberyVehicle', function()
                         Wait(2000)
 
                         DeleteVehicle(targetVehicle)
+                        if VehicleKey then
+                            -- VehicleKey.RemoveKeys(targetVehicle, GetVehicleNumberPlateText(targetVehicle))
+                        end
+                        TriggerServerEvent('VehicleControl:server:RemoveKeyByPlate', GetVehicleNumberPlateText(targetVehicle))
 
                         Notify.SendNotify(Locales[Config.Locale]['Lua']['delivered_vehicle'], 'success', 5000)
 

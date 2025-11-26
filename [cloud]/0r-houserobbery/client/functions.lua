@@ -310,11 +310,13 @@ function CollectLoot(homeIndex, propId, loot, object, cb)
 
             DeleteObject(bag)
 
-            local hash = GetEntityModel(ped)
-            if hash == `mp_m_freemode_01` then
-                SetPedComponentVariation(ped, 5, Config.HeistBag.male, 0, 0)
-            else
-                SetPedComponentVariation(ped, 5, Config.HeistBag.female, 0, 0)
+            if Config.HeistBag.status then
+                local hash = GetEntityModel(ped)
+                if hash == `mp_m_freemode_01` then
+                    SetPedComponentVariation(ped, 5, Config.HeistBag.male, 0, 0)
+                else
+                    SetPedComponentVariation(ped, 5, Config.HeistBag.female, 0, 0)
+                end
             end
         else
             TaskPlayAnim(ped, animData.dict, animData.anim, 8.0, -8.0, -1, 49, 0, false, false, false)
@@ -511,8 +513,7 @@ function CheckDispatch()
         local id = GetPlayerServerId(PlayerId())
         local text = ('Ngôi nhà ở %s đang bị đột nhập.'):format(streetname)
         local panic = true
-        TriggerServerEvent('Opto_dispatch:Server:SendAlert', 'police', 'House Robbery In Progress', text, enterCoords, panic, id)
-
+        TriggerServerEvent('Opto_dispatch:Server:SendAlert', 'police', '10-12 House Robbery', text, enterCoords, panic, id)
     end
 end
 

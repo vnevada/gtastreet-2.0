@@ -18,7 +18,6 @@ CreateThread(function()
     print('[v] vCore loaded successfully!')
 end)
 
-
 CreateThread(function()
     local file = json.decode(LoadResourceFile(GetCurrentResourceName(), "database/index.json"))
     if file then
@@ -132,9 +131,11 @@ Framework.RegisterUsableItem(Config.RobberyTabletItem.name, function(source, ite
     })
 end)
 
-Framework.RegisterUsableItem(Config.HeistBag.item, function(source, itemData)
-    TriggerClientEvent("0r-houserobbery:client:openHeistBagMenu", source)
-end)
+if Config.HeistBag.status then
+    Framework.RegisterUsableItem(Config.HeistBag.item, function(source, itemData)
+        TriggerClientEvent("0r-houserobbery:client:openHeistBagMenu", source)
+    end)
+end
 
 AddEventHandler('onResourceStop', function(resourceName)
     if (GetCurrentResourceName() ~= resourceName) then return end
@@ -333,16 +334,24 @@ end)
 
 RegisterNetEvent('0r-houserobbery:server:sendInvite')
 AddEventHandler('0r-houserobbery:server:sendInvite', function(targetId)
-    local xPlayer = Framework.GetPlayer(source)
+    local src = source
+    local tSrc = targetId
+    
+    if not src or not tSrc then
+        return
+    end
+    
+    local xPlayer = Framework.GetPlayer(src)
     if not xPlayer then return end
 
-    local tPlayer = Framework.GetPlayer(targetId)
+    local tPlayer = Framework.GetPlayer(tSrc)
     if not tPlayer then return end
 
-    local identifier = Framework.GetPlayerIdentifier(source)
+    local identifier = Framework.GetPlayerIdentifier(src)
+    if not identifier then return end
 
-    if source == targetId then
-        Notify.SendNotify(source, Locales[Config.Locale]['Lua']['cannot_send_invite_yourself'], "error", 5000)
+    if src == tSrc then
+        Notify.SendNotify(src, Locales[Config.Locale]['Lua']['cannot_send_invite_yourself'], "error", 5000)
         return
     end
 
@@ -353,39 +362,45 @@ AddEventHandler('0r-houserobbery:server:sendInvite', function(targetId)
     local currentRoomData = roomData[identifier]
 
     for _, player in pairs(currentRoomData.players) do
-        if player.source == targetId then
-            Notify.SendNotify(source, Locales[Config.Locale]['Lua']['already_in_team'], "error", 5000)
+        if player.source == tSrc then
+            Notify.SendNotify(src, Locales[Config.Locale]['Lua']['already_in_team'], "error", 5000)
             return
         end
     end
 
     if currentRoomData.settings.ownerIdentifier ~= identifier then
-        Notify.SendNotify(source, Locales[Config.Locale]['Lua']['not_owner_room'], "error", 5000)
+        Notify.SendNotify(src, Locales[Config.Locale]['Lua']['not_owner_room'], "error", 5000)
         return
     end
 
     if currentRoomData.settings.startedRobbery then
-        Notify.SendNotify(source, Locales[Config.Locale]['Lua']['cannot_started_robbery'], "error", 5000)
+        Notify.SendNotify(src, Locales[Config.Locale]['Lua']['cannot_started_robbery'], "error", 5000)
         return
     end
 
-    local xPed = GetPlayerPed(source)
-    local tPed = GetPlayerPed(targetId)
+    local xPed = GetPlayerPed(src)
+    local tPed = GetPlayerPed(tSrc)
+    
+    if not xPed or not tPed or xPed == 0 or tPed == 0 then
+        Notify.SendNotify(src, "Player not found or invalid.", "error", 5000)
+        return
+    end
+    
     local xPlayerCoords = GetEntityCoords(xPed)
     local tPlayerCoords = GetEntityCoords(tPed)
 
     local distance = #(xPlayerCoords - tPlayerCoords)
 
     if distance > 5.0 then
-        Notify.SendNotify(source, Locales[Config.Locale]['Lua']['far_away_from_player'], "error", 5000)
+        Notify.SendNotify(src, Locales[Config.Locale]['Lua']['far_away_from_player'], "error", 5000)
         return
     end
 
-    local profilePhoto = GetDiscordAvatar(source)
-    local firstname, lastname = Framework.GetPlayerName(source)
-    TriggerClientEvent('0r-houserobbery:client:sendInvite', targetId, {
+    local profilePhoto = GetDiscordAvatar(src)
+    local firstname, lastname = Framework.GetPlayerName(src)
+    TriggerClientEvent('0r-houserobbery:client:sendInvite', tSrc, {
         identifier = identifier,
-        source = source,
+        source = src,
         name = database[identifier].fakename and database[identifier].fakename or firstname .. ' ' .. lastname,
         photo = profilePhoto and profilePhoto or Config.DefaultProfilePhoto,
     })
@@ -420,8 +435,18 @@ AddEventHandler('0r-houserobbery:server:removeTeamMember', function(data)
         return
     end
 
+    if not data or not data.source then
+        return
+    end
+
     local xPed = GetPlayerPed(source)
     local tPed = GetPlayerPed(data.source)
+    
+    if not xPed or not tPed or xPed == 0 or tPed == 0 then
+        Notify.SendNotify(source, "Player not found or invalid.", "error", 5000)
+        return
+    end
+    
     local xPlayerCoords = GetEntityCoords(xPed)
     local tPlayerCoords = GetEntityCoords(tPed)
 
@@ -468,8 +493,22 @@ AddEventHandler('0r-houserobbery:server:addTeamMember', function(data)
     local identifier = Framework.GetPlayerIdentifier(data.source)
     local tIdentifier = Framework.GetPlayerIdentifier(src)
 
+    if not identifier or not tIdentifier then
+        return
+    end
+
+    if not data or not data.source then
+        return
+    end
+
     local xPed = GetPlayerPed(data.source)
     local tPed = GetPlayerPed(src)
+    
+    if not xPed or not tPed or xPed == 0 or tPed == 0 then
+        Notify.SendNotify(data.source, "Player not found or invalid.", "error", 5000)
+        return
+    end
+    
     local xPlayerCoords = GetEntityCoords(xPed)
     local tPlayerCoords = GetEntityCoords(tPed)
 
@@ -540,7 +579,7 @@ AddEventHandler('0r-houserobbery:server:leaveTeam', function()
 
     local currentRoomData = roomData[inLobbyData.roomId]
 
-    if currentRoomData.settings.startedRobbery then
+    if currentRoomData and currentRoomData.settings and  currentRoomData.settings.startedRobbery then
         Notify.SendNotify(source, Locales[Config.Locale]['Lua']['cannot_started_robbery'], "error", 5000)
         return
     end
@@ -1189,7 +1228,7 @@ AddEventHandler('0r-houserobbery:server:collectLoot', function(index, k)
 
             if selectedItem.item == Config.MoneySettings.item.name then
                 if Config.MoneySettings.item.cashItem then
-                    Inventory.AddItem(src, Config.MoneySettings.item.name, amount)        
+                    Inventory.AddItem(src, Config.MoneySettings.item.name, amount)
                 else
                     Framework.AddAccountBalance(src, selectedItem.item, amount)
                 end

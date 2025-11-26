@@ -28,7 +28,7 @@ Config.ProcessTimes = { -- Time in minute for each process
 }
 
 Config.PoliceAlert = 20 -- Percentage chance to alert police when robbery is started
-Config.PoliceOnDutyRequired = 1 -- Minimum number of police on duty required to start a robbery
+Config.PoliceOnDutyRequired = 0 -- Minimum number of police on duty required to start a robbery
 Config.PoliceJobName = "police" -- Job name for police, used for alerts and checks
 
 Config.MoneySettings = { -- Settings for money rewards
@@ -64,10 +64,10 @@ Config.RobberyTabletItem = { -- Settings for the robbery tablet item
 
 Config.LootSettings = { -- Settings for loot in the robbery
     difficulty = { -- Difficulty levels for loot
-        'easy', 'easy', 'easy' -- Easy difficulty for all loot
+        'medium', 'medium', 'medium' -- Easy difficulty for all loot
     },
     keys = { -- Keys for loot interaction
-        'w', 'a', 's', 'd' -- Keys used for loot interaction
+        'q', 'w', 'a', 's', 'd', 'r' -- Keys used for loot interaction
     },
 }
 
@@ -104,11 +104,11 @@ Config.HeistCarPeds = { -- Settings for the car dealer peds
         name = 'Car Dealer', -- Ped name
         coords = { -- Ped coordinates
             car = {
-                vector4(250.95, -1794.15, 26.49, 232.25),
-                vector4(248.96, -1796.58, 26.49, 231.8),
-                vector4(247.12, -1799.4, 26.49, 231.24),
+                vector4(-1264.20, -821.66, 17.10, 117.87),
+                vector4(-1266.84, -818.22, 17.10, 131.77),
+                vector4(-1274.01, -811.06, 17.12, 122.01),
             },
-            ped = vector4(259.11, -1801.89, 27.11, 54.23),
+            ped = vector4(-1255.37, -820.96, 17.10, 120.56),
         },
     }
 }
@@ -569,13 +569,17 @@ Config.RobberyLocation = {
     },
     [2] = {
         id = 2,
-        name = 'Paleto Bay House 2',
+        -- name = 'Paleto Bay House 2',
+        name = 'Jamestown House 2',
         description = 'Small but beautiful house',
         image = 'house-2',
         coords = {
-            enter = vector3(-347.79, 6225.44, 31.88),
+            -- enter = vector3(-347.79, 6225.44, 31.88),
+            -- exit = vector4(266.05, -1007.41, -101.01, 345.28),
+            -- lock = vector4(-346.823, 6226.061, 32.199, -44.399),
+            enter = vector3(514.37, -1780.94, 28.91),
             exit = vector4(266.05, -1007.41, -101.01, 345.28),
-            lock = vector4(-346.823, 6226.061, 32.199, -44.399),
+            lock = vector4(514.37, -1780.94, 28.91, 264.19),
         },
         tier = 1,
         level = 1,
