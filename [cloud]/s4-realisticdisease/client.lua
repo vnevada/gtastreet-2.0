@@ -7,6 +7,22 @@ local bleeding = true
 local IsModelMpPlayer = true
 local LastAuditId = nil
 
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
+
 if GetResourceState('es_extended') ~= 'missing' then
     Config.Framework = 'ESX'
 end
@@ -241,22 +257,52 @@ DebugThread = function()
     end 
 end
  
+
+RegisterCommand('check:injury', function(source, args, rawCommand)
+
+    vCore.Util.dumpTable(CurrentInjure)
+    
+    lib.notify({
+        title = 'Success',
+        description = 'Checked injury data.',
+        type = 'success'
+    })
+
+end, false)
+
 Citizen.CreateThread(function()
     while Config.EnableBleeding do 
         if bleeding == true then
-            local inj = tl(CurrentInjure)
-            local ped = PlayerPedId()
-            inj = inj * Config.BleedingHitDamage
-            if not IsInjuresEmpty() then 
-              
-                inj = inj * Config.BleedingMultiplier
-                SetEntityHealth(ped,  GetEntityHealth(ped) - inj)
-            end
             
-            if Config.DisableSetPlayerHealthRecharge == true then 
-                SetPlayerHealthRechargeMultiplier(PlayerId(), 0.0)
-            else 
-                SetPlayerHealthRechargeMultiplier(PlayerId(), 1.0)
+            local HelpupState = LocalPlayer.state.Helpup
+            local InjuryState = LocalPlayer.state.Injured
+            local DeadState   = LocalPlayer.state.Dead
+            
+            if not HelpupState and not InjuryState and not DeadState then
+                local inj = tl(CurrentInjure)
+                local ped = PlayerPedId()
+                inj = inj * Config.BleedingHitDamage
+                if not IsInjuresEmpty() then 
+                
+                    inj = inj * Config.BleedingMultiplier
+                    SetEntityHealth(ped,  GetEntityHealth(ped) - 1)
+                    print('Bleeding Damage: ', inj)
+                    lib.notify({
+                        title = 'Chảy máu',
+                        description = 'Cơ thể bạn đang bị chảy máu do đang bị thương ở đâu đó.',
+                        type = 'warning',
+                        position = 'top',
+                        icon = 'fa fa-heart-o',
+                        iconColor = '#C53030',
+                        duration = 5000,
+                    })
+                end
+                
+                if Config.DisableSetPlayerHealthRecharge == true then 
+                    SetPlayerHealthRechargeMultiplier(PlayerId(), 0.0)
+                else 
+                    SetPlayerHealthRechargeMultiplier(PlayerId(), 1.0)
+                end
             end
         end
        Citizen.Wait(Config.BleedingPerMillisecond)

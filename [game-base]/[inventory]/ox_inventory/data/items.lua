@@ -75,6 +75,13 @@ return {
 		close = false,
 	},
 
+	['cryptostick'] = {
+		label = 'Crypto Stick',
+		weight = 100,
+		stack = false,
+		close = true,
+	},
+
 	["whiskey"] = {
 		label = "Whiskey",
 		weight = 500,

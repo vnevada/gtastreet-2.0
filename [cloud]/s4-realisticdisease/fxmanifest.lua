@@ -6,7 +6,9 @@ author "0Resmon"
 
 description "Created by 0Resmon discord.gg/0resmon"
 
-client_scripts { 'config.lua',  'client.lua'  }
+
+shared_script  {'@ox_lib/init.lua'}
+client_scripts { 'config.lua',  'client.lua' }
 server_scripts { '@mysql-async/lib/MySQL.lua', 'config.lua', 'server.lua'  }
 
 ui_page 'web/index.html'
