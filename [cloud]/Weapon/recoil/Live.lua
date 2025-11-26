@@ -1,6 +1,6 @@
 local applyRecoil = { Pitch, Yaw }
 local hashLast = nil
-
+local CurrentPedGunSkill = CurrentPedGunSkill or 0
 
 AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
 	if not currentWeapon or not currentWeapon.hash then
@@ -35,7 +35,7 @@ Citizen.CreateThread(function()
 		elseif weaponHash == `WEAPON_G2CTX` then
 			Citizen.Wait(3)
 		else
-			Citizen.Wait(7)
+			Citizen.Wait(1)
 		end
 
 		if IsPedDoingDriveby(ped) then
@@ -216,3 +216,12 @@ function calComponentRecoil(weaponHash, pitch, yaw)
 
 	return pitch, yaw
 end
+
+
+
+
+RegisterNetEvent("weapon:returnSkill")
+AddEventHandler("weapon:returnSkill", function(weapon, skill)
+	print(("Got skill for %s: %d"):format(weapon, skill))
+	CurrentPedGunSkill = skill
+end)

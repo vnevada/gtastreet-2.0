@@ -78,7 +78,7 @@ lib.addCommand(reviveCommand, {
     data.revive = true
 
     TriggerClientEvent('ars_ambulancejob:healPlayer', args.target, data)
-    
+    TriggerServerEvent('s4-realisticdisease:fastTreatPlayer', args.target)
     -- Sync with vInjury
 
 

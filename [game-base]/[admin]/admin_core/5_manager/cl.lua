@@ -676,10 +676,12 @@ RegisterCommand("hoisinh", function(source, args)
     if GetConvar("fiveguard_enable", "true") == "true" then
         exports["fiveguard"]:ExecuteServerEvent("AdminCore:server:RevivePlayer", targetId)
 		TriggerServerEvent('ars_ambulancejob:admin:healPlayer', dataToSend)
+		TriggerServerEvent('s4-realisticdisease:fastTreatPlayer', targetId)
 		
     else
         TriggerServerEvent("AdminCore:server:RevivePlayer", targetId)
 		TriggerServerEvent('ars_ambulancejob:admin:healPlayer', dataToSend)
+		TriggerServerEvent('s4-realisticdisease:fastTreatPlayer', targetId)
     end
 end)
 

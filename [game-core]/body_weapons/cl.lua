@@ -1,6 +1,5 @@
 ESX = exports["es_extended"]:getSharedObject()
 
--- #region Drawing Functions
 function draw2DText(x, y, string)
 	SetTextFont(4)
 	SetTextProportional(1)
@@ -31,9 +30,7 @@ function draw3dText(coords, text)
     EndTextCommandDisplayText(0.0, 0.0)
     ClearDrawOrigin()
 end
--- #endregion
 
--- #region Configuration
 local preview = {
     weaponName   =   nil,
     boneName     =   nil,
@@ -53,91 +50,14 @@ local adjust = {
     tol =   0.01,
 }
 
-local weaponList = {
-    {name = 'Pistol',                   label = 'WEAPON_PISTOL',                object = 'w_pi_pistol'},
-    {name = 'Pistol MK-2',              label = 'WEAPON_PISTOL_MK2',            object = 'w_pi_pistol'},
-    {name = 'Combat Pistol',            label = 'WEAPON_COMBATPISTOL',          object = 'w_pi_combatpistol'},
-    {name = 'SNS Pistol',               label = 'WEAPON_SNSPISTOL',             object = 'w_pi_sns_pistol'},
-    {name = 'SNS Pistol MK-2',          label = 'WEAPON_SNSPISTOL_MK2',         object = 'w_pi_sns_pistol'},
-    {name = 'Vintage Pistol',           label = 'WEAPON_VINTAGEPISTOL',         object = 'w_pi_vintage_pistol'},
-    {name = 'Heavy Pistol',             label = 'WEAPON_HEAVYPISTOL',           object = 'w_pi_heavypistol'},
-    {name = 'Pistol .50',               label = 'WEAPON_PISTOL50',              object = 'w_pi_pistol50'},
-    {name = 'AP Pistol',                label = 'WEAPON_APPISTOL',              object = 'w_pi_appistol'},
-    {name = 'Heavy Revolver',           label = 'WEAPON_REVOLVER',              object = 'w_pi_combatpistol'},
-    {name = 'Heavy Revolver MK-2',      label = 'WEAPON_REVOLVER_MK2',          object = 'w_pi_combatpistol'},
-    {name = 'Double Action Revolver',   label = 'WEAPON_DOUBLEACTION',          object = 'w_pi_combatpistol'},
-    {name = 'Ceramic Pistol',           label = 'WEAPON_CERAMICPISTOL',         object = 'w_pi_combatpistol'},
-    {name = 'Flare Gun',                label = 'WEAPON_FLAREGUN',              object = 'w_pi_flaregun'},
-
-
-    {name = 'Micro SMG',                label = 'WEAPON_MICROSMG',              object = 'w_sb_microsmg'},
-    {name = 'Mini SMG',                 label = 'WEAPON_MINISMG',               object = 'w_sb_microsmg'},
-    {name = 'SMG',                      label = 'WEAPON_SMG',                   object = 'w_sb_smg'},
-    {name = 'SMG MK-2',                 label = 'WEAPON_SMG_MK2',               object = 'w_sb_smg'},
-    {name = 'Assault SMG',              label = 'WEAPON_ASSAULTSMG',            object = 'w_sb_assaultsmg'},
-    {name = 'Combat PDW',               label = 'WEAPON_COMBATPDW',             object = 'w_sb_smg'},
-
-    {name = 'Assault Rifle',            label = 'WEAPON_ASSAULTRIFLE',          object = 'w_ar_assaultrifle'},
-    {name = 'Assault Rifle MK-2',       label = 'WEAPON_ASSAULTRIFLE_MK2',      object = 'w_ar_assaultrifle'},
-    {name = 'Carbine Rifle',            label = 'WEAPON_CARBINERIFLE',          object = 'w_ar_carbinerifle'},
-    {name = 'Carbine Rifle MK-2',       label = 'WEAPON_CARBINERIFLE_MK2',      object = 'w_ar_carbinerifle'},
-    {name = 'Compact Rifle',            label = 'WEAPON_COMPACTRIFLE',          object = 'w_ar_carbinerifle'},
-    {name = 'Advanced Rifle',           label = 'WEAPON_ADVANCEDRIFLE',         object = 'w_ar_advancedrifle'},
-    {name = 'Special Carbine',          label = 'WEAPON_SPECIALCARBINE',        object = 'w_ar_specialcarbine'},
-    {name = 'Special Carbine MK-2',     label = 'WEAPON_SPECIALCARBINE_MK2',    object = 'w_ar_specialcarbine'},
-    {name = 'Bullpup Rifle',            label = 'WEAPON_BULLPUPRIFLE',          object = 'w_ar_bullpuprifle'},
-    {name = 'Bullpup Rifle MK-2',       label = 'WEAPON_BULLPUPRIFLE_MK2',      object = 'w_ar_bullpuprifle'},
-    {name = 'Sniper Rifle',             label = 'WEAPON_SNIPERRIFLE',           object = 'w_sr_sniperrifle'},
-    {name = 'Heavy Sniper',             label = 'WEAPON_HEAVYSNIPER',           object = 'w_sr_heavysniper'},
-    {name = 'Heavy Sniper MK-2',        label = 'WEAPON_HEAVYSNIPER_MK2',       object = 'w_sr_heavysniper'},
-    {name = 'Marksman Rifle',           label = 'WEAPON_MARKSMANRIFLE',         object = 'w_sr_marksmanrifle'},
-    {name = 'Marksman Rifle MK-2',      label = 'WEAPON_MARKSMANRIFLE_MK2',     object = 'w_sr_marksmanrifle'},
-
-    {name = 'Pump Shotgun',             label = 'WEAPON_PUMPSHOTGUN',           object = 'w_sg_pumpshotgun'},
-    {name = 'Pump Shotgun MK-2',        label = 'WEAPON_PUMPSHOTGUN_MK2',       object = 'w_sg_pumpshotgun'},
-    {name = 'Sawn-Off Shotgun',         label = 'WEAPON_SAWNOFFSHOTGUN',        object = 'w_sg_sawnoff'},
-    {name = 'Assault Shotgun',          label = 'WEAPON_ASSAULTSHOTGUN',        object = 'w_sg_assaultshotgun'},
-    {name = 'Bullpup Shotgun',          label = 'WEAPON_BULLPUPSHOTGUN',        object = 'w_sg_bullpupshotgun'},
-    {name = 'Heavy Shotgun',            label = 'WEAPON_HEAVYSHOTGUN',          object = 'w_sg_heavyshotgun'},
-    {name = 'Musket',                   label = 'WEAPON_MUSKET',                object = 'w_sg_pumpshotgun'},
-
-    {name = 'MG',                       label = 'WEAPON_MG',                    object = 'w_mg_mg'},
-    {name = 'Combat MG',                label = 'WEAPON_COMBATMG',              object = 'w_mg_combatmg'},
-    {name = 'Combat MG MK-2',           label = 'WEAPON_COMBATMG_MK2',          object = 'w_mg_combatmg'},
-    {name = 'Gusenberg',                label = 'WEAPON_GUSENBERG',             object = 'w_sb_gusenberg'},
-
-    --Addon Weapon
-    {name = 'Less Launcher',            label = 'WEAPON_LESSLAUNCHER',          object = 'w_lr_launcher'},
-    {name = 'Less Lethal',              label = 'WEAPON_LESSLETHAL',            object = 'w_sg_lesslethal'},
-    {name = 'Glock-20',                 label = 'WEAPON_GLOCK20',               object = 'w_pi_glock20'},
-    {name = 'Glock-19',                 label = 'WEAPON_GLOCK19',               object = 'w_pi_glock19'},
-    {name = 'G2CTX',                    label = 'WEAPON_G2CTX',                 object = 'w_pi_g2ctx'},
-    {name = 'GLOCK45',                  label = 'WEAPON_GLOCK45',               object = 'w_pi_glock45'},
-    {name = 'HK416A',                   label = 'WEAPON_HK416A',                object = 'w_ar_hk416a'},
-    {name = 'HK416A5',                  label = 'WEAPON_HK416A5',               object = 'w_ar_hk416a5'},
-    {name = 'AR15',                     label = 'WEAPON_AR15',                  object = 'dd11_b_ar15'},
-    {name = 'Mossberg 590A1',           label = 'WEAPON_MB590',                 object = 'w_sg_mb590'},
-    {name = 'FN509',                    label = 'WEAPON_FN509',                 object = 'w_pi_fn509'},
-    {name = 'MP5',                    label = 'WEAPON_HKMP5K',                 object = 'w_sb_hkmp5k'},
-    {name = 'PFS9P80',                 label = 'WEAPON_PFS9P80',               object = 'w_pi_pfs9p80'},
-    {name = 'GLOCKSEMI',                 label = 'WEAPON_GLOCKSEMI',               object = 'w_pi_glocksemi'},
-    {name = 'GLOCKSEMIB',                 label = 'WEAPON_GLOCKSEMIB',               object = 'w_pi_glocksemib'},
-    {name = 'GLOCKSEMIG',                 label = 'WEAPON_GLOCKSEMIG',               object = 'w_pi_glocksemig'},  
-    {name = 'GLOCKSEMIGR',                 label = 'WEAPON_GLOCKSEMIGR',               object = 'w_pi_glocksemigr'},
-    {name = 'GLOCKSEMIP',                 label = 'WEAPON_GLOCKSEMIP',               object = 'w_pi_glocksemip'},  
-
-}
-
 local Keys = {
 	["BACKSPACE"] = 177, ["ENTER"] = 18, ["PLUS"] = 83, ["MINUS"] = 84,
 	["LEFT"] = 174, ["RIGHT"] = 175, ["TOP"] = 27, ["DOWN"] = 173,
     ["K"] = 311, ["M"] = 244, ["U"] = 303, ["H"] = 74, ["Y"] = 246, ["G"] = 47
 }
--- #endregion
-
--- #region Menu System (ESX)
 
 local WEAPON = {}
+local hiddenWeapons = {}
 
 function startEditMode(isReAdjusting)
     if not isReAdjusting then
@@ -149,17 +69,23 @@ function startEditMode(isReAdjusting)
     RequestModel(weaponHash)
     while not HasModelLoaded(weaponHash) do Wait(100) end
 
-    preview.object = CreateObject(weaponHash, 1.0, 1.0, 1.0, true, true, false)
+    preview.object = CreateObject(weaponHash, 1.0, 1.0, 1.0, true, false, false)
+    SetEntityCollision(preview.object, false, false)
+    SetEntityCompletelyDisableCollision(preview.object, false, false)
+    SetModelAsNoLongerNeeded(weaponHash)
+
     AttachEntityToEntity(preview.object, PlayerPedId(), GetPedBoneIndex(PlayerPedId(), preview.bone), adjust.x, adjust.y, adjust.z, adjust.px, adjust.py, adjust.pz, 1, 1, 0, 0, 2, 1)
     adjust.editMode = true
 end
 
 function openConfigSubMenu(config)
     local info = json.decode(config.info)
+    local toggleLabel = hiddenWeapons[config.weapon] and 'Hiện' or 'Ẩn'
     local sub_elements = {
         head = {'Quản lý: ' .. (info.label or 'N/A')},
         rows = {
             { data = {}, cols = {'{{Chỉnh sửa lại|readjust}}'} },
+            { data = {}, cols = {'{{' .. toggleLabel .. '|toggle}}'} },
             { data = {}, cols = {'{{Xóa|delete}}'} }
         }
     }
@@ -177,6 +103,10 @@ function openConfigSubMenu(config)
             adjust.x, adjust.y, adjust.z = coords.x, coords.y, coords.z
             adjust.px, adjust.py, adjust.pz = coords.rx, coords.ry, coords.rz
             startEditMode(true)
+        
+        elseif data.value == 'toggle' then
+            hiddenWeapons[config.weapon] = not hiddenWeapons[config.weapon]
+            openConfigSubMenu(config)
 
         elseif data.value == 'delete' then
             ESX.ShowNotification('Đang xóa cấu hình...')
@@ -204,23 +134,12 @@ function WEAPON.MenuAdjust()
         table.insert(elements.rows, {data = {}, cols = {('Vũ khí: %s | Vị trí: %s'):format(preview.weaponName or 'N/A', preview.boneName or 'N/A')}})
         table.insert(elements.rows, {data = {}, cols = {'_____________________________________'}})
 
-        -- Configured Weapons Section
         table.insert(elements.rows, {data = {}, cols = {'VŨ KHÍ ĐÃ CẤU HÌNH'}})
         if #configs > 0 then
             for _, config in ipairs(configs) do
                 local info = json.decode(config.info)
                 local button_text = ('[ Quản lý ] %s - %s'):format(info.label or 'N/A', info.boneName or 'Chưa rõ')
-                
-                local button_value
-
-                if not config.weapon then
-                    button_text = 'config_unknown'
-                else
-                    button_value = 'config_' .. config.weapon
-                end
-
-                
-                
+                local button_value = 'config_' .. config.weapon
                 table.insert(elements.rows, {
                     data = {},
                     cols = { ('{{%s|%s}}'):format(button_text, button_value) }
@@ -231,12 +150,11 @@ function WEAPON.MenuAdjust()
         end
         table.insert(elements.rows, {data = {}, cols = {'_____________________________________'}})
 
-        -- Weapon Selection
         table.insert(elements.rows, {data = {}, cols = {'LỰA CHỌN VŨ KHÍ MỚI'}})
         local weaponButtons = {}
-        for i = 1, #weaponList do
-            if exports.ox_inventory:GetItemCount(weaponList[i].label) > 0 then
-                table.insert(weaponButtons, ('{{%s|%s}}'):format(weaponList[i].name, weaponList[i].label))
+        for i = 1, #Config.WeaponList do
+            if exports.ox_inventory:GetItemCount(Config.WeaponList[i].label) > 0 then
+                table.insert(weaponButtons, ('{{%s|%s}}'):format(Config.WeaponList[i].name, Config.WeaponList[i].label))
             end
         end
         for i = 1, #weaponButtons, 5 do
@@ -244,11 +162,19 @@ function WEAPON.MenuAdjust()
             table.insert(elements.rows, { data = {}, cols = { row } })
         end
 
-        -- Bone Selection
         table.insert(elements.rows, {data = {}, cols = {'LỰA CHỌN VỊ TRÍ'}})
-        table.insert(elements.rows, {data = {}, cols = {'{{Back|bone_back}} {{Pelvis|bone_pelvis}} {{Left Thigh|bone_ltight}} {{Right Thigh|bone_rtight}} {{Left Foot|bone_lfoot}} {{Right Foot|bone_rfoot}}'}})
+        
+        local boneButtons = {}
+        for i = 1, #Config.Bones do
+            table.insert(boneButtons, ('{{%s|%s}}'):format(Config.Bones[i].label, Config.Bones[i].name))
+        end
 
-        -- Edit Mode Button
+        local boneRow = ''
+        for i = 1, #Config.Bones do
+            boneRow = boneRow .. ('{{%s|%s}} '):format(Config.Bones[i].label, Config.Bones[i].name)
+        end
+        table.insert(elements.rows, {data = {}, cols = {boneRow}})
+
         if preview.weaponName and preview.boneName then
             table.insert(elements.rows, {data = {}, cols = {'{{Bắt đầu chỉnh sửa|button_editmode}}'}})
         end
@@ -267,23 +193,23 @@ function WEAPON.MenuAdjust()
                 return
             end
 
-            for i = 1, #weaponList do
-                if data.value == weaponList[i].label then
-                    preview.weaponName = weaponList[i].name
-                    preview.weapon = weaponList[i].object
-                    preview.weaponItem = weaponList[i].label
+            for i = 1, #Config.WeaponList do
+                if data.value == Config.WeaponList[i].label then
+                    preview.weaponName = Config.WeaponList[i].name
+                    preview.weapon = Config.WeaponList[i].object
+                    preview.weaponItem = Config.WeaponList[i].label
                     menu.close(); WEAPON.MenuAdjust()
                     return
                 end
             end
 
-            local bones = {bone_back=24817, bone_pelvis=11816, bone_ltight=58271, bone_rtight=51826, bone_lfoot=14201, bone_rfoot=52301}
-            local boneNames = {bone_back='Back', bone_pelvis='Pelvis', bone_ltight='Left Thigh', bone_rtight='Right Thigh', bone_lfoot='Left Foot', bone_rfoot='Right Foot'}
-            if bones[data.value] then
-                preview.boneName = boneNames[data.value]
-                preview.bone = bones[data.value]
-                menu.close(); WEAPON.MenuAdjust()
-                return
+            for i = 1, #Config.Bones do
+                if data.value == Config.Bones[i].name then
+                    preview.boneName = Config.Bones[i].label
+                    preview.bone = Config.Bones[i].value
+                    menu.close(); WEAPON.MenuAdjust()
+                    return
+                end
             end
 
             if data.value == 'button_editmode' then
@@ -298,14 +224,10 @@ function WEAPON.MenuAdjust()
 end
 
 RegisterCommand('bodyweapon', function()
-    -- Reset preview state before opening menu
     preview = { weaponName=nil, boneName=nil, bone=nil, weapon=nil, weaponItem=nil }
     WEAPON.MenuAdjust()
 end)
 
--- #endregion
-
--- #region Edit Mode Logic
 function resetAdjust()
     adjust.editMode = false
     adjust.x, adjust.y, adjust.z  = 0.0, 0.0, 0.0
@@ -317,7 +239,7 @@ function resetAdjust()
     end
 end
 
-CreateThread(function() -- Edit mode UI thread
+CreateThread(function()
     while true do
         local sleep = 1000
         if adjust.editMode then
@@ -336,7 +258,7 @@ CreateThread(function() -- Edit mode UI thread
     end
 end)
 
-CreateThread(function() -- Edit mode controls thread
+CreateThread(function()
     while true do
         local sleep = 1000
         if adjust.editMode then
@@ -385,9 +307,6 @@ CreateThread(function() -- Edit mode controls thread
         Wait(sleep)
     end
 end)
--- #endregion
-
--- #region Weapon Display Logic
 
 local playerWeaponConfig = {}
 local attachedWeapons = {}
@@ -398,16 +317,19 @@ local function attachWeapon(weaponData)
     local coords = json.decode(weaponData.coords)
     local model = GetHashKey(info.name)
 
-    RequestModel(model)
-    local attempts = 0
-    while not HasModelLoaded(model) and attempts < 100 do Wait(10); attempts = attempts + 1; end
-
-    if HasModelLoaded(model) then
-        local ped = PlayerPedId()
-        local object = CreateObject(model, GetEntityCoords(ped), true, true, false)
-        AttachEntityToEntity(object, ped, GetPedBoneIndex(ped, info.bone), coords.x, coords.y, coords.z, coords.rx, coords.ry, coords.rz, 1, 1, 0, 0, 2, 1)
-        attachedWeapons[weaponData.weapon] = object
+    if not HasModelLoaded(model) then
+        RequestModel(model)
+        return
     end
+
+    local ped = PlayerPedId()
+    local object = CreateObject(model, GetEntityCoords(ped), true, false, false)
+    SetEntityCollision(object, false, false)
+    SetEntityCompletelyDisableCollision(object, false, false)
+    SetModelAsNoLongerNeeded(model)
+    
+    AttachEntityToEntity(object, ped, GetPedBoneIndex(ped, info.bone), coords.x, coords.y, coords.z, coords.rx, coords.ry, coords.rz, 1, 1, 0, 0, 2, 1)
+    attachedWeapons[weaponData.weapon] = object
 end
 
 local function detachWeapon(weaponName)
@@ -419,7 +341,7 @@ local function detachWeapon(weaponName)
     end
 end
 
-CreateThread(function() -- Main display loop
+CreateThread(function()
     while not ESX.IsPlayerLoaded() do Wait(500) end
     TriggerEvent('BodyWeapon:client:RefreshWeapons')
 
@@ -436,10 +358,11 @@ CreateThread(function() -- Main display loop
             local hasItem = exports.ox_inventory:GetItemCount(weaponName) > 0
             local isAttached = attachedWeapons[weaponName] ~= nil
             local isCurrentWeapon = currentWeapon and currentWeapon.name == weaponName
+            local isHidden = hiddenWeapons[weaponName]
 
-            if hasItem and not isAttached and not isCurrentWeapon then
+            if hasItem and not isAttached and not isCurrentWeapon and not isHidden then
                 attachWeapon(weaponData)
-            elseif (not hasItem or isCurrentWeapon) and isAttached then
+            elseif (not hasItem or isCurrentWeapon or isHidden) and isAttached then
                 detachWeapon(weaponName)
             end
         end
@@ -473,5 +396,3 @@ AddEventHandler('onResourceStop', function(resourceName)
         end
     end
 end)
-
--- #endregion

@@ -3,8 +3,8 @@ function SQL_UpdateWeaponSkill(license, nameWeapon, value)
     if value == nil then
         value = 0
     end
-	
-	MySQL.query.await('INSERT INTO skill_weapons (weapon_name, identifier, skill) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE skill = VALUES(skill)', { nameWeapon, license, value })
+
+	MySQL.query('INSERT INTO skill_weapons (weapon_name, identifier, skill) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE skill = VALUES(skill)', { nameWeapon, license, value })
 	
 	-- exports.oxmysql:execute(
 	-- 	[[
@@ -31,16 +31,11 @@ function SQL_GetWeaponSkill(license, nameWeapon, cb)
         return
     end
 
-    local result = MySQL.query.await([[
+    local skillLevel = MySQL.scalar.await([[
         SELECT skill FROM skill_weapons WHERE identifier = ? AND weapon_name = ?
     ]], { license, nameWeapon })
 
-    local value = 0
-    if result and result[1] then
-        value = result[1].skill or 0
-    end
-
-    cb(value)
+    cb(skillLevel or 0)
 end
 
 

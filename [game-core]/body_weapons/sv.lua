@@ -4,12 +4,11 @@ ESX.RegisterServerCallback('BodyWeapon:server:AddedBodyWeapon', function(playerI
         x = coords.x, y = coords.y, z = coords.z,
         rx = coords.px, ry = coords.py, rz = coords.pz,
     }
-    -- Added boneName to be stored in the database for easier UI display
     local objectInfo = {
         name = info.weapon, 
         label = info.weaponName, 
         bone = info.bone, 
-        boneName = info.boneName, -- Added this line
+        boneName = info.boneName,
         weaponName = info.weaponItem
     }
 
@@ -39,7 +38,6 @@ ESX.RegisterServerCallback('BodyWeapon:server:AddedBodyWeapon', function(playerI
     end)
 end)
 
--- New callback to get all weapon configurations for a player at once
 ESX.RegisterServerCallback('BodyWeapon:server:GetAllBodyWeapons', function(source, cb)
     local xPlayer = ESX.GetPlayerFromId(source)
     if xPlayer then
@@ -53,7 +51,6 @@ ESX.RegisterServerCallback('BodyWeapon:server:GetAllBodyWeapons', function(sourc
     end
 end)
 
--- New callback to delete a specific weapon configuration
 ESX.RegisterServerCallback('BodyWeapon:server:DeleteBodyWeapon', function(source, cb, weaponName)
     local xPlayer = ESX.GetPlayerFromId(source)
     if xPlayer then

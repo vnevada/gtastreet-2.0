@@ -506,7 +506,7 @@ local HospitalRandom = {
 local PlayerHospital = {
 	id = nil,
 	seconds = 45,
-	price = 300,
+	price = 500,
 }
 
 SetPlayerToHospital = function(id)

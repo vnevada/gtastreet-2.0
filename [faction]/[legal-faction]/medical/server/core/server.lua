@@ -199,7 +199,7 @@ RegisterServerEvent('Medical:server:PlayerHospital', function()
     TriggerClientEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = source })
 
     local society = 'society_ambulance'
-    local cost = 300
+    local cost = 500
 
     TriggerEvent('esx_addonaccount:getSharedAccount', society, function(account)
         print('Adding money to society account:', society, cost)

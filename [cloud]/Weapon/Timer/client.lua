@@ -1,5 +1,4 @@
 -- local hashLast = nil
-CurrentPedGunSkill = CurrentPedGunSkill or 0
 
 -- CreateThread(function()
 -- 	while true do
@@ -100,8 +99,4 @@ RegisterCommand("checkskill", function(src, args)
 end)
 
 
-RegisterNetEvent("weapon:returnSkill")
-AddEventHandler("weapon:returnSkill", function(weapon, skill)
-		-- print(("Got skill for %s: %d"):format(weapon, skill))
-	CurrentPedGunSkill = skill
-end)
+
