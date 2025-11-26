@@ -13,8 +13,10 @@ local Stash = {
     { hook =   'taco', stash = 'Taco',    password =     'Micheal1234',    coords = vector3(10.06, -1600.94, 29.39),   weight = 500000, slot = 30},
     { hook =   'YKN', stash = 'ykncasa',    password =     '2805',    coords = vector3(-1789.40, 446.17, 132.37),   weight = 100000, slot = 100},
     { hook =   'dimsum', stash = 'Dimsumketsat',    password =     'street>nova',    coords = vector3(-663.58, -881.15, 28.89),   weight = 100000, slot = 100},
-    { hook =   'LTD', stash = 'Davis LTD',    password =     'gasstation111',    coords = vector3(-43.48, -1748.48, 29.42),   weight = 100000, slot = 100},
-    { hook =   'LTD', stash = 'Mirror Park LTD',    password =     'gasstation111',    coords = vector3(1159.50, -314.08, 69.21),   weight = 100000, slot = 100},
+    { hook =   'LTD', stash = 'Davis LTD',    password =     'gasstation198',    coords = vector3(-43.48, -1748.48, 29.42),   weight = 100000, slot = 100},
+    { hook =   'LTD', stash = 'Mirror Park LTD',    password =     'gasstation198',    coords = vector3(1159.50, -314.08, 69.21),   weight = 100000, slot = 100},
+    
+
 
 
 
@@ -34,7 +36,8 @@ local Stash = {
     -- { hook =   'Moreo', stash = 'Moreo2',    password =     'MichealTCT',    coords = vector3(-218.80, -297.23, 30.08),   weight = 50000, slot = 30},
     { hook =   'Tuner', stash = 'Tuner01',    password =     '9111',    coords = vector3(812.30, -1995.10, 29.34),   weight = 1000000, slot = 100},
     { hook =   '220Blocc', stash = '220B01',    password =     '1812',    coords = vector3(227.83, -1762.92, 28.70),   weight = 500000, slot = 100},
-    -- { hook =   '666Flexing', stash = '666F01',    password =     'uvuwevwe',    coords = vector3(-187.23, -1563.30, 39.13),   weight = 500000, slot = 100},
+    { hook =   '666Flexing', stash = '666F01',    password =     'uvuwevwe',    coords = vector3(-187.23, -1563.30, 39.13),   weight = 500000, slot = 100},
+    { hook =   'Chingtown', stash = 'ChingT01',    password =     'missyumi',    coords = vector3(-784.24, -900.15, 21.61),   weight = 500000, slot = 100},
     -- { hook =   'Gumi', stash = 'Gumi01',    password =     'aibietchetlien1@',    coords = vector3(-601.59, -1030.45, 22.54),   weight = 500000, slot = 100},
     -- { hook =   '108Cribb', stash = '108th01',    password =     'bloxccrip037535212',    coords = vector3(308.59, -1936.88, 24.83),   weight = 500000, slot = 100},
     

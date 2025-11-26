@@ -65,11 +65,12 @@ Config.JobClothing = {
     outfit = {
         -- QB/QBOX
         male = {
-            ["t-shirt"] = { item = 0, texture = 0 },
+            ["t-shirt"] = { item = 22, texture = 0 },
             ["torso2"] = { item = 56, texture = 0 },
-            ["pants"] = { item = 9, texture = 0 },
-            ["shoes"] = { item = 25, texture = 0 },
-            ["arms"] = { item = 74, texture = 0 },
+            ["pants"] = { item = 9, texture = 4 },
+            ["shoes"] = { item = 27, texture = 0 },
+            ["arms"] = { item = 0, texture = 0 },
+            
         },
         female = {
             ["t-shirt"] = { item = 0, texture = 0 },

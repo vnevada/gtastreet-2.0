@@ -160,7 +160,7 @@ return {
                 vehicles = { { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 2500, max = 5000 },
+                    money = { min = 250, max = 500 },
                     experience = { min = 100, max = 200 },
                 },
 
@@ -275,7 +275,7 @@ return {
                 vehicles = { { model = "burrito" } },
 
                 rewards = {
-                    money = { min = 2500, max = 5000 },
+                    money = { min = 250, max = 500 },
                     experience = { min = 100, max = 200 },
                 },
 
@@ -397,7 +397,7 @@ return {
                 vehicles = { { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 2500, max = 5000 },
+                    money = { min = 250, max = 500 },
                     experience = { min = 100, max = 200 },
                 },
 
@@ -639,7 +639,7 @@ return {
                 vehicles = { { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 4000, max = 7000 },
+                    money = { min = 400, max = 700 },
                     experience = { min = 200, max = 400 },
                 },
 
@@ -789,7 +789,7 @@ return {
                 vehicles = { { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 4000, max = 7000 },
+                    money = { min = 400, max = 700 },
                     experience = { min = 200, max = 400 },
                 },
 
@@ -919,7 +919,7 @@ return {
                 vehicles = { { model = "edwmixer" } },
 
                 rewards = {
-                    money = { min = 2500, max = 5000 },
+                    money = { min = 250, max = 500 },
                     experience = { min = 100, max = 200 },
                 },
 
@@ -984,7 +984,7 @@ return {
                 vehicles = { { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 4000, max = 7000 },
+                    money = { min = 400, max = 700 },
                     experience = { min = 200, max = 400 },
                 },
 
@@ -1315,7 +1315,7 @@ return {
                 vehicles = { { model = "bison3" } },
 
                 rewards = {
-                    money = { min = 6000, max = 10000 },
+                    money = { min = 600, max = 1000 },
                     experience = { min = 300, max = 600 },
                 },
 

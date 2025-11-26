@@ -1,7 +1,7 @@
 Config = {}
 
 Config.DumpsterRenderDistance = 30 --The render distance in which the dumpsters are visible to players
-Config.GroupMemberLimit = 4 --How many players can be in a single group, to disable this option set it to false
+Config.GroupMemberLimit = 10 --How many players can be in a single group, to disable this option set it to false
 Config.ApplyOutfit = true --When starting a job apply job clothes to players
 Config.RequiredJob = 'electricity' --Required job to access the electrician job, Config.RequiredJob = "you job name here"
 Config.JobTaskMarkers = true--Enable/disable job task markers, if you want to disable this, set it to false
