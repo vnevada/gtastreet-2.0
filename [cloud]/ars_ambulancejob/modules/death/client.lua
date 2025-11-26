@@ -48,8 +48,8 @@ function stopPlayerDeath()
     utils.doScreenFadeOut(800, true)
 
 
-    local coords = cache.coords or GetEntityCoords(playerPed)
-    NetworkResurrectLocalPlayer(coords.x, coords.y, coords.z, coords.w, false, false)
+    -- local coords = cache.coords or GetEntityCoords(playerPed)
+    -- NetworkResurrectLocalPlayer(coords.x, coords.y, coords.z, coords.w, false, false)
 
     local deathStatus = { isDead = false }
     -- TriggerServerEvent('ars_ambulancejob:updateDeathStatus', deathStatus)
@@ -194,7 +194,7 @@ local function initPlayerDeath(logged_dead)
     end)
 
     local coords = cache.coords or GetEntityCoords(playerPed)
-    NetworkResurrectLocalPlayer(coords.x, coords.y, coords.z, GetEntityHeading(playerPed), false, false)
+    -- NetworkResurrectLocalPlayer(coords.x, coords.y, coords.z, GetEntityHeading(playerPed), false, false)
     playerPed = PlayerPedId()
 
     if cache.vehicle then

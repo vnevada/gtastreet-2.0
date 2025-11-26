@@ -28,9 +28,9 @@ Config.EnableBleeding = true -- if true will enable bleeding
 
 Config.BleedingHitDamage = 1 -- how many times player can bleed 
 
-Config.BleedingPerMillisecond = 5000 -- how many seconds player will bleed
+Config.BleedingPerMillisecond = 60000 -- how many seconds player will bleed
 
-Config.BleedingMultiplier = 2 -- how many times player will bleed
+Config.BleedingMultiplier = 1 -- how many times player will bleed
 
 Config.DisableSetPlayerHealthRecharge = false -- if true will disable recharge player health
 

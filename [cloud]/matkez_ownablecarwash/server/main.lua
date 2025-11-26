@@ -236,7 +236,7 @@ lib.callback.register('matkez_ownablecarwash:startDelivery', function(source, wa
     local plate = GetVehicleNumberPlateText(tanker)
 
     GiveKeys(source, GetVehicleNumberPlateText(truck))
-    TriggerEvent('VehicleControl:server:SetPlayerKeys', source, plate)
+    TriggerEvent('VehicleControl:server:SetPlayerKeys', source, GetVehicleNumberPlateText(truck))
     
     table.insert(deliveries, {
         truck = truck,

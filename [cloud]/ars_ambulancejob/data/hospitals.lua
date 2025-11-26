@@ -63,6 +63,11 @@ return {
                     { name = 'burncream',     label = "Burncream",     icon = "fas fa-fire-extinguisher", price = 50 },
                     { name = 'suturekit',     label = "Suturekit",     icon = "fas fa-scissors",          price = 50 },
                     { name = 'icepack',       label = "Ice Pack",      icon = "fas fa-snowflake",         price = 50 },
+                    
+                    { name = 'gauze',           label = "Ice Pack",      icon = "fas fa-snowflake",         price = 50 },
+                    { name = 'pill',            label = "Ice Pack",      icon = "fas fa-snowflake",         price = 50 },
+                    { name = 'syringe',         label = "Ice Pack",      icon = "fas fa-snowflake",         price = 50 },
+                    { name = 'iodine',          label = "Ice Pack",      icon = "fas fa-snowflake",         price = 50 },
                 }
 
             },

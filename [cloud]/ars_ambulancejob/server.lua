@@ -146,12 +146,12 @@ RegisterNetEvent("ars_ambulancejob:removeInventory", function()
 end)
 
 RegisterNetEvent("ars_ambulancejob:putOnStretcher", function(data)
-    if not player[data.target].isDead then return end
+    -- if not player[data.target].isDead then return end
     TriggerClientEvent("ars_ambulancejob:putOnStretcher", data.target, data.toggle)
 end)
 
 RegisterNetEvent("ars_ambulancejob:togglePatientFromVehicle", function(data)
-    if not player[data.target].isDead then return end
+    -- if not player[data.target].isDead then return end
 
     TriggerClientEvent("ars_ambulancejob:togglePatientFromVehicle", data.target, data.vehicle)
 end)
