@@ -566,6 +566,8 @@ SetPlayerToHospital = function(id)
 		TriggerServerEvent("Medical:server:RemoveCash", PlayerHospital.price)
 	end
 
+	TriggerServerEvent('s4-realisticdisease:fastTreatPlayer', GetPlayerServerId(PlayerId()))
+
 	PlayerHospital.id = true
 	PlayerHospital.seconds = 45
 	while PlayerHospital.id do

@@ -1,4 +1,18 @@
 
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 
 local emsList = {}
 
@@ -178,10 +192,43 @@ RegisterServerEvent('Medical:server:PlayerHospital', function()
         if not exports[fiveguard_resource]:VerifyToken(source) then return end
     end
 
+    local xPlayer = ESX.GetPlayerFromId(source)
+    if not xPlayer then print('xPlayer not found') return end
+
     print('Reviving player via ::PlayerHospital')
     TriggerClientEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = source })
 
-    local xPlayer = ESX.GetPlayerFromId(source)
+    local society = 'society_ambulance'
+    local cost = 300
+
+    TriggerEvent('esx_addonaccount:getSharedAccount', society, function(account)
+        print('Adding money to society account:', society, cost)
+        if account then
+            account.addMoney(cost)
+
+            local content = ("Bệnh nhân **%s** đã trả $%s để chăm sóc đặc biệt")
+                :format(xPlayer.name, vCore.Util.format_number(cost))
+
+                -- log on Log Street
+            vCore.Discord.Log({
+                webhook = 'https://discord.com/api/webhooks/1443123295229710356/DUVvsaJ_VZkzgD2vbx-tIYD3LdorTyAhs8w_jTsiabYgB2ohbJ6B0WcKfPEQqqU-Egw7',
+                name = "Cloudy",
+                color = "yellow",
+                title = "chăm sóc đặc biệt",
+                content = content,
+            })
+
+                -- log on private medical log
+            vCore.Discord.Log({
+                webhook = 'https://discord.com/api/webhooks/1443123573945274431/LMk8u80V6gbRAQwI92bRx-nm58QDdzMzkNyxVSb5yrQw5DcWnQkVmHcnNaaaIrtS7DBx',
+                name = "Cloudy",
+                color = "yellow",
+                title = "chăm sóc đặc biệt",
+                content = content,
+            })
+        end
+    end)
+    
     if xPlayer then
         TriggerClientEvent('esx_ambulancejob:revive', source)
         TriggerClientEvent('ars_ambulancejob:healPlayer', { revive = true, targetServerId = source })
