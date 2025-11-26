@@ -150,6 +150,7 @@ RegisterCommand('bads', function(source, args)
         ambulance = true,
         ems = true,
         carwash = true,
+        ['953mechanic'] = true,
     }
 
     local xPlayer = ESX.GetPlayerData()
