@@ -26,3 +26,4 @@ files {
 loadscreen 'web/index.html'
 loadscreen_cursor 'yes'
 dependency '/assetpacks'
+loadscreen_manual_shutdown 'yes'
