@@ -235,7 +235,7 @@ WeaponsByHash = {
 		Name = "GLOCK18C",
 		NameSec = 'WEAPON_GLOCK18C',
 		ModelHashKey = "w_pi_glock18c",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.0, yaw = 2.0, force = 2.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.4, yaw = 2.0, force = 2.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 	[GetHashKey('WEAPON_TEC9')] =
