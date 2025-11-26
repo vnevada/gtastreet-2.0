@@ -8,7 +8,7 @@ Config.PedRenderDistance = 20--The distance required to be to a gruppe 6 ped to 
 Config.BagRenderDistance = 20--The distance required to be to a gruppe 6 vehicle to be able to see the bags inside of the vehicle
 Config.JobXPQuitPenalty = 500--How much to remove rank XP points from group leader for not finishing the job, to disable this option set it to false
 Config.GroupMemberLimit = 10 --How many players can be in a single group, to disable this option set it to false
-Config.ApplyOutfit = true--Apply configured job uniform to player when he starts the work?
+Config.ApplyOutfit = false--Apply configured job uniform to player when he starts the work?
 Config.TabletCommand = false--Tablet open command or just set it to false, example: Config.TabletCommand = 'tablet'
 Config.RequiredJob = 'gruppe6'--Required job to access the gruppe6 job, Config.RequiredJob = "your job name here"
 Config.TabletItem = 'gruppe6_tablet'--If you want to disable this set it to Config.TabletItem = false
