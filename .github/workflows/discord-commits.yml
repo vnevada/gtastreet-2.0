@@ -25,7 +25,12 @@ jobs:
 
           const rawMsg = (head.message || '').trim();
           const lines = rawMsg.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-          const title = lines.shift() || '(no message)';
+          let title = lines.shift() || '(no message)';
+          
+          // Handle merge commits - clean up the title
+          if (title.startsWith('Merge branch ') || title.startsWith('Merge pull request ')) {
+            title = 'Merged changes from remote branch';
+          }
 
           const bullets = lines.map(l => `- ${l.replace(/^[-•\u2022]\s*/, '')}`);
           const commitCount = (ev.commits || []).length;
