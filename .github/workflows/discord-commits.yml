@@ -54,7 +54,6 @@ jobs:
           };
 
           const payload = {
-            username: "Captain Hook",
             content: `Successful commit to **${repo} (${branch})**`,
             embeds: [embedCommit, embedView]
           };
