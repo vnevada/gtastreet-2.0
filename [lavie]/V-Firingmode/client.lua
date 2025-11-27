@@ -1,8 +1,6 @@
 local firemode = 0
 local rifleGroupHash = GetHashKey("GROUP_RIFLE")
 local smgGroupHash = GetHashKey("GROUP_SMG")
-
--- Biến để theo dõi trạng thái của luồng chế độ bắn
 local isFiringModeThreadActive = false
 
 local firemode_options = {
@@ -40,23 +38,16 @@ function IsAutomaticWeapon(weaponHash)
     return weaponGroup == rifleGroupHash or weaponGroup == smgGroupHash
 end
 
-function draw2DText(x, y, string)
-    SetTextFont(4)
-    SetTextProportional(1)
-    SetTextScale(0.4, 0.4)
-    SetTextColour(136, 175, 128, 255)
-    SetTextDropShadow(0, 0, 0, 0, 255)
-    SetTextEdge(1, 0, 0, 0, 255)
-    SetTextDropShadow()
-    SetTextOutline()
-    SetTextJustification(1)
-    BeginTextCommandDisplayText("STRING")
-    AddTextComponentSubstringPlayerName(string)
-    EndTextCommandDisplayText(x, y)
+function updateHUD()
+    local current_mode = firemode_options[firemode + 1]
+    SendNUIMessage({
+        action = "update",
+        text = current_mode.text
+    })
 end
 
--- Hàm chứa logic của luồng chế độ bắn
 function firingModeThread()
+    updateHUD()
     while isFiringModeThreadActive do
         Wait(0)
         local ped = PlayerPedId()
@@ -65,11 +56,11 @@ function firingModeThread()
         if IsAutomaticWeapon(weaponHash) then
             local current_mode = firemode_options[firemode + 1]
             current_mode.logic(ped, weaponHash)
-            draw2DText(0.92, 0.05, current_mode.text)
         else
             isFiringModeThreadActive = false
         end
     end
+    SendNUIMessage({ action = "hide" })
 end
 
 RegisterKeyMapping("+firingmode_toggle", "Thay đổi chế độ bắn", "keyboard", "O")
@@ -78,6 +69,7 @@ RegisterCommand("+firingmode_toggle", function()
     if IsAutomaticWeapon(GetSelectedPedWeapon(PlayerPedId())) then
         firemode = (firemode + 1) % #firemode_options
         PlaySoundFrontend(-1, "Place_Prop_Success", "DLC_Dmod_Prop_Editor_Sounds", false)
+        updateHUD()
     end
 end, false)
 
@@ -92,13 +84,9 @@ AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
                 CreateThread(firingModeThread)
             end
         else
-            if isFiringModeThreadActive then
-                isFiringModeThreadActive = false
-            end
-        end
-    else
-        if isFiringModeThreadActive then
             isFiringModeThreadActive = false
         end
+    else
+        isFiringModeThreadActive = false
     end
 end)
