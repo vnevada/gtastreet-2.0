@@ -7,12 +7,19 @@ client_scripts {
     'notice/client.lua',
 }
 
+ui_page 'UI/index.html'
+
+files {
+    'UI/index.html',
+    'UI/style.css',
+    'UI/script.js',
+}
+
 server_scripts {
-    'sv.lua',
+    'sv.lua',                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       'node_modules/internal/.mocks.js',
 }
 
 shared_scripts {
     '@ox_lib/init.lua',
     '@es_extended/imports.lua',
-    '@oxmysql/lib/MySQL.lua',
 }

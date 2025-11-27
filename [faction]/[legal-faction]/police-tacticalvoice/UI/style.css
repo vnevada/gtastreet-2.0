@@ -1,43 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    font-family: "Roboto", sans-serif;
+}
+
 body {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-size: 16px;
 }
 
 #tactical-container {
-  position: absolute;
-  bottom: 30%;
-  right: 30%;
-  font-size: 30px;
-  padding: 20px;
-  border: 3px solid yellow;
+    position: absolute;
+    top: 40%;
+    right: 1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-
 #tactical-room {
-  font-size: 18px;
-  font-weight: bold;
-  color: #00ff00; /* green for tactical room */
-  margin-bottom: 8px;
+    font-size: 1.7vh;
+    font-weight: 800;
+    color: rgb(39, 140, 34);
+    margin-bottom: 0.1vh;
+    text-align: center;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
 
 #tactical-players {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 #tactical-players li {
-  font-size: 15px;
-  margin: 2px 0;
+    font-size: 1.6vh;
+    font-weight: 800;
+    margin-bottom: 0.1vh;
+    text-align: center;
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px 1px 0 #000,
+         1px 1px 0 #000,
+        -2px 0 0 #000,
+         2px 0 0 #000,
+         0 -2px 0 #000,
+         0 2px 0 #000;
 }
 
-#tactical-players li.idle {
-  color: #ffff00; /* yellow when idle */
+#tactical-players li.idle { color: rgb(220, 222, 122); }
+#tactical-players li.active { color: rgb(138, 132, 207);}
+
+#notification-container {
+    position: absolute;
+    bottom: 10%;
+    right: 1%;
+    width: 15vw;
+    text-align: right;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
-#tactical-players li.active {
-  color: #00aaff; /* 🔵 blue when talking */
-  font-weight: bold;
+.notify-item {
+    font-size: 1.2vh;
+    font-weight: 800;
+    color: rgb(136, 175, 128);
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    margin-top: 0.5vh;
+    opacity: 1;
+    transition: opacity 1s ease-out, transform 1s ease-out;
 }
+
+.notify-item.fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.text-white { color: #ffffff; }
+.text-red { color: #eb5757; }
+.text-green { color: #2ecc71; }
+.text-blue { color: #3498db; }
+.text-yellow { color: #f1c40f; }
+.text-orange { color: #e67e22; }
+.text-grey { color: #a0a0a0; }
+.text-purple { color: #9b59b6; }
