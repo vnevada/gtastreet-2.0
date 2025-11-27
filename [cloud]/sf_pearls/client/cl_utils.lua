@@ -205,11 +205,14 @@ end
 ---@param dificulty number
 function startMinigame(dificulty)
     if dificulty == 1 then      -- easy
-        return lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'w', 'a', 's', 'd'})
+        -- return lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'w', 'a', 's', 'd'})
+        lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'e'})
     elseif dificulty == 2 then  -- medium
-        return lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'w', 'a', 's', 'd'})
+        -- return lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'w', 'a', 's', 'd'})
+        lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'e'})
     elseif dificulty == 3 then  -- hard
-        return lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'w', 'a', 's', 'd'})
+        -- return lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'w', 'a', 's', 'd'})
+        lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'e'})
     end
 end
 

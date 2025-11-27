@@ -22,5 +22,10 @@ end
 
 function GetPlayerData()
     local data = LocalPlayer.state.Business
-    return { name = data.name, tag = data.tag, rank = data.rank, division = data.division, colour = data.colour }
+    if LocalPlayer.state.Business then
+        return { inputType = 'Business', name = data.name, tag = data.tag, rank = data.rank, division = data.division, colour = data.colour }
+    else
+        return { inputType = 'Job' }
+    end
+    
 end

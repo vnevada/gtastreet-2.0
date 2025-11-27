@@ -1,4 +1,4 @@
-RegisterNetEvent('item-removeLivery:updateLivery', function(netId, livery)
+RegisterNetEvent('item-RegisterForUsed:updateLivery', function(netId, livery)
     local entity = NetworkGetEntityFromNetworkId(netId)
     if not DoesEntityExist(entity) then return end
 
@@ -12,5 +12,5 @@ RegisterNetEvent('item-removeLivery:updateLivery', function(netId, livery)
         WHERE plate = ?
     ]], { livery, plate })
 
-    TriggerClientEvent('item-removeLivery:sync', -1, netId, livery)
+    TriggerClientEvent('item-RegisterForUsed:sync', -1, netId, livery)
 end)

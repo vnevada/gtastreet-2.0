@@ -14,7 +14,16 @@ ESX.RegisterServerCallback('FactionPanel:server:GetPlayerData', function(src, cb
 end)
 
 ESX.RegisterServerCallback('FactionPanel:server:EditMembers', function(src, cb, data)
-    playerData = MySQL.query.await('SELECT * FROM users')
+    -- playerData = MySQL.query.await('SELECT * FROM users')
+    playerData = MySQL.query.await([[
+        SELECT identifier, firstname, lastname, faction, gang, business 
+        FROM users 
+        WHERE 
+            faction LIKE '%"name":"Không có"%' = 0 OR 
+            gang LIKE '%"name":"Không có"%' = 0 OR 
+            business LIKE '%"name":"Không có"%' = 0
+    ]])
+
     for i = 1, #playerData do
         local playerName = ('%s %s'):format(playerData[i].firstname, playerData[i].lastname)
         if playerName == data.playerName then

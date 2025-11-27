@@ -2,16 +2,18 @@ fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
 
-description 'Remove Vehicle Livery Item'
+description 'A Controller for all Items used'
 version '1.0.0'
 
 client_scripts {
-    'cl.lua'
+    'cl.lua',
+    'lockpick/cl.lua'
 }
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'sv.lua'
+    'sv.lua',
+    'lockpick/sv.lua',
 }
 
 shared_scripts {
@@ -19,8 +21,8 @@ shared_scripts {
     '@es_extended/imports.lua'
 }
 
-dependency 'ox_inventory'
-
-exports {
-    'useItem'
+dependencies {
+    'ox_inventory',
+    'ox_doorlock',
 }
+

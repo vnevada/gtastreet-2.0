@@ -2432,7 +2432,7 @@ return {
 		close = true,
 		description = 'Removes the custom livery from your vehicle.',
 		client = {
-			export = 'item-removeLivery.useItem',
+			export = 'item-RegisterForUsed.useItem',
 			usetime = 1500,
 		}
 	},
@@ -2677,16 +2677,17 @@ return {
 		},
 	},
 
-	-- ['lockpick'] = {
-	-- 	label = 'Lockpick',
-	-- 	weight = 160,
-	-- 	durability = 100,
-	-- 	client = {
-	-- 		export = 'vContainerRobbery.lockpick'
-	-- 	},
-	-- 	consume = 0.1,
-	-- 	close = true,
-	-- },
+	['lockpick'] = {
+		label = 'Lockpick',
+		weight = 160,
+		durability = 100,
+		client = {
+			-- export = 'vContainerRobbery.lockpick'
+			export = 'item-RegisterForUsed.useLockpick'
+		},
+		consume = 5,
+		close = true,
+	},
 
 	["money"]                    = {
 		label = "Money",

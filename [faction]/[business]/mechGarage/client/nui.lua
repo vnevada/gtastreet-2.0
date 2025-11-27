@@ -1,15 +1,40 @@
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
 local vlib      = exports.core_function
 local playerId  = GetPlayerServerId(PlayerId())
+local ESX = exports['es_extended']:getSharedObject()
+local job = ESX.GetPlayerData().job
+
+vCore.Util.dumpTable(job)
 
 local garage = nil
 
 ShowMechGarage = function(mechGarage)
     local PlayerData = GetPlayerData()
+    local response
     
-    if not PlayerData.tag or PlayerData.tag ~= mechGarage then return vlib:Notify(playerId, 6000, 'error', ('Bạn không có trong doanh nghiệp %s.'):format(Until.Function.FirstToUpper(mechGarage))) end
+    if PlayerData.inputType == 'Business' then 
+        response = lib.callback.await('MechGarage:callback:GetAllVehicleFromMechGarage', source, mechGarage, true)
+    elseif PlayerData.inputType == 'Job' then
+        response = lib.callback.await('MechGarage:callback:GetAllVehicleFromMechGarage', source, job.name, false)
+    end
+
+    -- if not PlayerData.tag or PlayerData.tag ~= mechGarage then return vlib:Notify(playerId, 6000, 'error', ('Bạn không có trong doanh nghiệp %s.'):format(Until.Function.FirstToUpper(mechGarage))) end
 
     garage = mechGarage
-    local response = lib.callback.await('MechGarage:callback:GetAllVehicleFromMechGarage', source, mechGarage, true)
+    -- local response = lib.callback.await('MechGarage:callback:GetAllVehicleFromMechGarage', source, mechGarage, true)
     SetNuiFocus(true, true)
     SendNUIMessage({
         display = true,

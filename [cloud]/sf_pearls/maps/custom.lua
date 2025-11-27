@@ -3,13 +3,18 @@
 return {
     PolyZone = {
         PolyZone = {
-            vector2(-1800.6497802734, -1183.0856933594),
-            vector2(-1833.7961425782, -1223.3018798828),
-            vector2(-1865.5653076172, -1196.6588134766),
-            vector2(-1832.2235107422, -1156.3699951172)
+            -- vector2(-1800.6497802734, -1183.0856933594),
+            -- vector2(-1833.7961425782, -1223.3018798828),
+            -- vector2(-1865.5653076172, -1196.6588134766),
+            -- vector2(-1832.2235107422, -1156.3699951172)
+
+            vector2(-32.36, -208.52),
+            vector2(-32.36, -157.19),
+            vector2(16.18, -157.19),
+            vector2(16.18, -208.52)
         },
-        MinZ = 10.0,
-        MaxZ = 30.0
+        MinZ = 0.0,
+        MaxZ = 60.0
     },
     
     ObjectSpawn = {
@@ -23,33 +28,39 @@ return {
         -- Boss Menu
         {
             Prop = 'pearls_office_computer',
-            Coords = vec3(-1840.1105957031, -1184.0792236328, 14.209943771362),
+            
+            Coords = vec3(10.22, -193.67, 55.83),
             Rotation = vec3(0.0, -0.0, 151.79524230957),
         },
 
         -- Alarms
         {
             Prop = 'hei_prop_bank_alarm_01',
-            Coords = vec3(-1834.5679931641, -1190.1729736328, 14.204936981201),
-            Rotation = vec3(0.0, -0.0, -120.84156036377),
+            
+            Coords = vec3(9.81, -168.68, 55.83),
+            Rotation = vec3(0.0, -0.0, -0.0),
         },
         {
             Prop = 'hei_prop_bank_alarm_01',
+            
             Coords = vec3(-1840.1881103516, -1194.8981933594, 14.405963897705),
             Rotation = vec3(0.0, -0.0, -119.79376983643),
         },
         {
             Prop = 'hei_prop_bank_alarm_01',
+            
             Coords = vec3(-1844.2864990234, -1192.0711669922, 14.516330718994),
             Rotation = vec3(0.0, -0.0, 150.86845397949),
         },
         {
             Prop = 'hei_prop_bank_alarm_01',
+            
             Coords = vec3(-1843.1187744141, -1186.0119628906, 14.50318813324),
             Rotation = vec3(0.0, -0.0, 148.65187072754),
         },
         {
             Prop = 'hei_prop_bank_alarm_01',
+            
             Coords = vec3(-1840.6995849609, -1187.6480712891, 14.508658409119),
             Rotation = vec3(0.0, 0.0, 58.903999328613),
         },
@@ -57,35 +68,47 @@ return {
         -- Billing Cashier
         {
             Prop = 'v_ret_gc_cashreg',
-            Coords = vec3(-1818.8327636719, -1198.6759033203, 14.522873878479),
+            
+            Coords = vector3(12.62, -178.76, 55.83),
+            Rotation = vec3(0.0, 0.0, -30.35064125061),
+        },
+        {
+            Prop = 'v_ret_gc_cashreg',
+            
+            Coords = vector3(10.48, -178.04, 55.83),
             Rotation = vec3(0.0, 0.0, -30.35064125061),
         },
 
         -- Trashes
         {
             Prop = 'prop_food_bin_02',
-            Coords = vec3(-1823.5606689453, -1196.5346679688, 13.309233665466),
+            
+            Coords = vector3(6.08, -178.39, 55.83),
             Rotation = vec3(0.0, 0.0, 59.772766113281),
         },
         {
             Prop = 'prop_food_bin_02',
-            Coords = vec3(-1832.1640625, -1191.6186523438, 13.309233665466),
+            
+            Coords = vector3(6.76, -186.69, 55.83),
             Rotation = vec3(0.0, -0.0, -119.1039276123),
         },
 
         -- Juice Machines
         {
             Prop = 'prop_juice_dispenser',
-            Coords = vec3(-1846.1547851562, -1196.9456787109, 14.190453529358),
-            Rotation = vec3(0.0, -0.0, -120.01656341553),
+            
+            Coords = vector3(8.76, -181.48, 56.81),
+            Rotation = vec3(0.0, -0.0, -120.0),
         },
         {
             Prop = 'prop_juice_dispenser',
-            Coords = vec3(-1840.0303955078, -1191.0463867188, 14.15666103363),
-            Rotation = vec3(0.0, 0.0, -30.003391265869),
+            
+            Coords = vec3(-1840.0, -1191.0, 14.0),
+            Rotation = vec3(0.0, 0.0, -30.0),
         },
         {
             Prop = 'prop_juice_dispenser',
+            
             Coords = vec3(-1848.7294921875, -1196.4631347656, 14.190453529358),
             Rotation = vec3(0.0, 0.0, 60.357482910156),
         },
@@ -101,7 +124,7 @@ return {
         -- Chairs
         {
             Object = 'prop_table_01_chr_a',
-            Coords = vector3(-1832.74, -1210.2, 13.81),
+            Coords = vector3(14.60, -184.28, 55.83),
         },
     },
     
@@ -322,10 +345,10 @@ return {
         },
     },
 
-    Blip = vector3(-1806.26, -1183.53, 13.02),
+    Blip = vector3(14.34, -170.61, 55.83),
     
     Duty = {
-        Coords = vector4(-1845.37, -1186.43, 14.31, 330.0),
+        Coords = vector4(4.16, -188.44, 55.83, 162.43),
     
         -- only for target eye
         Length = 1.55, Width = 0.2, MinZ = 14.26, MaxZ = 15.51
@@ -339,7 +362,7 @@ return {
     },
     
     BusinessShop = {
-        vector4(-1834.01, -1188.64, 14.31, 238.86),
+        vector4(9.63, -177.81, 55.83, 334.81),
     },
     
     Outfits = {
@@ -350,7 +373,7 @@ return {
     },
     
     Bossmenu = {
-        vector3(-1839.95, -1183.76, 14.21),
+        vector3(10.22, -193.67, 55.83),
     },
     
     DJBooth = { 
@@ -373,14 +396,14 @@ return {
         ]]
   
         {
-            DJCoords = vec3(-1836.2419433594, -1192.0297851562, 14.555155754089),
-            SoundLocation = vector3(-1832.76, -1190.4, 10.51),
+            DJCoords = vector3(19.42, -170.82, 55.83),
+            SoundLocation = vector3(19.42, -170.82, 55.83),
             Radius = 23, 
             DefaultVolume = 50,   -- 50% | Max 100%
             Prop = {
                 Enable = true,
                 Object = 'prop_boombox_01',
-                Offset = vec3(-1836.2419433594, -1192.0297851562, 14.555155754089),
+                Offset = vector3(19.42, -170.82, 55.83),
                 Rot = vec3(0.0, -0.0, 171.35336303711),
             }
         },
@@ -388,9 +411,9 @@ return {
     
     Laptops = {
         [1] = {
-            Coords = vector4(-1849.0484619141, -1197.4104003906, 14.219194412231, 60.124641418457),
+            Coords = vector4(4.82, -183.78, 55.83, 71.09),
             ForcePosition = {
-                Enable = true,
+                Enable = false,
                 Coords = vector4(-1848.58, -1197.64, 14.31, 63.96)
             }
         },
@@ -425,17 +448,17 @@ return {
     },
     
     EmergencyButton = {
-        vector3(-1834.6, -1190.15, 14.21),
+        vector3(9.81, -168.68, 55.83),
         vector3(-1840.23, -1194.88, 14.41),
         vector3(-1844.27, -1192.03, 14.52),
         vector3(-1840.66, -1187.67, 14.51),
         vector3(-1843.1, -1185.98, 14.5),
     },
     
-    Garage = vector4(-1855.09, -1195.37, 13.02, 63.86),
+    Garage = vector4(6.20, -207.72, 52.86, 72.15),
     GarageSpawnVehicle = {
-        vector4(-1859.56, -1196.2, 12.92, 150.49),
-        vector4(-1855.39, -1205.14, 12.92, 242.38),
+        vector4(8.55, -216.16, 52.13, 250.11),
+        vector4(-32.55, -195.21, 51.83, 339.20),
     },
     
     Delivery = {
@@ -596,10 +619,10 @@ return {
     KitchenCutting = {
         Locations = {
             {
-                Coords = vector3(-1837.19, -1188.94, 14.31),
+                Coords = vector3(10.18, -186.76, 55.83),
                 Distance = 1.5,
                 ForcePosition = {
-                    Enable = true,
+                    Enable = false,
                     Coords = vector4(-1836.55, -1189.29, 14.31-1, 66.08)
                 },
                 Target = {  -- only for eye target
@@ -689,10 +712,10 @@ return {
     KitchenDishsPreparing = {
         Locations = {
             {
-                Coords = vector3(-1847.49, -1194.46, 14.31),
+                Coords = vector3(13.19, -185.98, 55.83),
                 Distance = 1.5,
                 ForcePosition = {
-                    Enable = true,
+                    Enable = false,
                     Coords = vector4(-1846.88, -1194.78, 14.31-1, 62.39)
                 },
                 Target = { -- only for eye target
@@ -738,10 +761,10 @@ return {
     KitchenSandwichPreparing = {
         Locations = {
             {
-                Coords = vector3(-1843.93, -1192.77, 14.31),
+                Coords = vector3(11.73, -184.89, 55.83),
                 Distance = 1.5,
                 ForcePosition = {
-                    Enable = true,
+                    Enable = false,
                     Coords = vector4(-1844.09, -1193.14, 14.31-1, 331.04)
                 },
                 Target = { -- only for eye target
@@ -853,10 +876,10 @@ return {
     KitchenLemonadeMachine = {
         Locations = {
             [1] = {
-                Coords = vector3(809.43, -761.84, 26.78),
+                Coords = vector3(12.72, -187.01, 55.83),
                 Distance = 1.5,
                 ForcePosition = {
-                    Enable = true,
+                    Enable = false,
                     Coords = vector4(809.89, -761.82, 26.78-1, 90.24)
                 },
                 Target = { -- only for eye target
@@ -881,10 +904,10 @@ return {
         Locations = {
             -- Please if you want to add a new location add it in below this table, so as not to lose the old beverage machines data, the data depends on the table number like ([1], [2]...)
             [1] = {
-                Coords = vector3(-1840.09, -1191.16, 14.32),
+                Coords = vector3(11.16, -182.96, 55.83),
                 Distance = 1.5,
                 ForcePosition = {
-                    Enable = true,
+                    Enable = false,
                     Coords = vector4(-1840.32, -1191.57, 14.31-1, 329.52)
                 },
                 Target = { -- only for eye target
@@ -951,10 +974,10 @@ return {
     
     KitchenIceMachine = {
         [1] = {
-            Coords = vector3(-1837.07, -1188.99, 14.31),
+            Coords = vector3(8.98, -182.47, 55.83),
             Distance = 1.5,
             ForcePosition = {
-                Enable = true,
+                Enable = false,
                 Coords = vector4(-1836.52, -1189.21, 14.31-1, 62.47)
             },
             Target = { -- only for eye target
@@ -988,21 +1011,21 @@ return {
         } ]]
     
         [1] = {
-            PlayerCoords = vector4(-1835.64, -1191.47, 14.31, 236.36),
-            Coords = vector3(-1835.12, -1191.74, 14.31),
+            PlayerCoords = vector4(12.65, -178.75, 55.83, 341.37),
+            Coords = vector3(12.65, -178.75, 55.83),
             Length = 0.55, 
             Width = 0.35,
-            Heading = 328,
+            Heading = 341,
             MinZ = 14.26,
             MaxZ = 14.56,
             Distance = 1.5
         },
         [2] = {
-            PlayerCoords = vector4(-1834.65, -1189.75, 14.31, 240.3),
-            Coords = vector3(-1834.11, -1190.0, 14.31),
+            PlayerCoords = vector4(10.42, -178.04, 55.83, 336.23),
+            Coords = vector3(10.42, -178.04, 55.83),
             Length = 0.55, 
             Width = 0.35,
-            Heading = 331,
+            Heading = 336.23,
             MinZ = 14.26,
             MaxZ = 14.56,
             Distance = 1.5
@@ -1054,8 +1077,8 @@ return {
             [1] = {
                 Type = 'stash',
                 Slots = 50, -- slot
-                Weight = 300, -- KG
-                Coords = vector3(-1836.5, -1188.27, 14.31),
+                Weight = 1000, -- KG
+                Coords = vector3(3.68, -186.32, 55.83),
                 Distance = 1.5,
                 TargetEye = {
                     Length = 0.15, 

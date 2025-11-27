@@ -34,7 +34,7 @@ Config.Debug = false
 -- 'gabz'           --[[ Link Purchase: https://fivem.gabzv.com/package/5665527          | Coords: vector3(-1805.26, -1182.55, 13.02)    | Showcase: https://youtu.be/UaOZ0nFBqPQ ]]
 -- 'tstudio'        --[[ Link Purchase: https://shop.tstudio3d.com/package/6961109       | Coords: vector3(-1731.44, -1103.63, 13.14)    | Showcase: https://youtu.be/F7FOkTu-5pA ]]
 -- 'aura'           --[[ Link Purchase: https://aurastudio.tebex.io/package/6680535      | Coords: vector3(-1756.88, -1134.03, 12.97)    | Showcase: https://youtu.be/VePVDBSCOkI ]]
-Config.PreConfigMap = 'auto-detect'
+Config.PreConfigMap = 'custom'
 
 -- dont touch this if you not know what you do
 local function getStatResource(resourceName) 
@@ -66,9 +66,9 @@ Config.Setting = {
     -- Is automaticly detect started resource are you using, but if not detect any resource will set to custom and that need to add your custom code in 
     -- [sf_pearls/server/sv_utils.lua] or [sf_pearls/client/cl_utils.lua], 
     -- and if you have a resource name changed important to change him in [Config.NameResource] bellow
-    TargetEye = 'auto-detect',                  -- auto-detect / ox_target / qb-target  (if not using target let him default dont worry)
+    TargetEye = 'ox_target',                  -- auto-detect / ox_target / qb-target  (if not using target let him default dont worry)
     Dispatch = 'auto-detect',                   -- auto-detect / ps-dispatch / pearls-alert / custom
-    Notification = 'auto-detect',               -- auto-detect / lib / qb / esx / custom
+    Notification = 'esx',               -- auto-detect / lib / qb / esx / custom
     ProgressBar = 'auto-detect',                -- auto-detect / lib / qb / esx / custom (make sure you progressbar not cancel animation in finish)
     Clothing = {
         -- script are you using, if your script not supported and have command reload skin you can enable (EnableCommand = true) and put your command in (Command = 'yourcommand')
@@ -213,7 +213,7 @@ Config.Doorlock = {
 }
 
 Config.Duty = {
-    Enable = true,   -- if false, before any action in pearls, while not check if player on duty
+    Enable = false,   -- if false, before any action in pearls, while not check if player on duty
     Scenario = 'WORLD_HUMAN_CLIPBOARD_FACILITY',  -- animation sign duty
     ProgressBarDuration = 2000, -- milisecond 
     TypeUse = 'target',     -- target, drawtext, textui
@@ -260,14 +260,14 @@ Config.BossMenu = {
 
         -- [true]: pay employees from bossmenu money
         -- [false]: just pay, without remove money from bossmenu
-        SocietyPay = false,
+        SocietyPay = true,
 
         -- [true]: Salaries are distributed only to on-duty players.
         -- [false]: Salaries are distributed to any online player with the job.
         -- NOTE: If set to true, ensure the duty system is also enabled (see line 78 in this file).
         OnlyOnDuty = true,  
     
-        Time = 10, -- Time interval in minutes. Salaries are distributed every 10 minutes.
+        Time = 60, -- Time interval in minutes. Salaries are distributed every 10 minutes.
     },    
     Grades = {
         ['0'] = {
@@ -729,7 +729,7 @@ Config.IngredientShop = {
 
         -- Miscellaneous
         {Item = 'prl_empty_bag', Price = {Min = 5, Max = 10}, Quantity = 1000},
-        {Item = 'prl_fishing_bait', Price = {Min = 15, Max = 22}, Quantity = 1000},
+        {Item = 'prl_fishing_bait', Price = {Min = 5, Max = 22}, Quantity = 1000},
         {Item = 'prl_fishing_rod', Price = {Min = 150, Max = 250}, Quantity = 1000},
         {Item = 'prl_knife', Price = {Min = 80, Max = 120}, Quantity = 1000},
         {Item = 'prl_plate', Price = {Min = 10, Max = 15}, Quantity = 1000},

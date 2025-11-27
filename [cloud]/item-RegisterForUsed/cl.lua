@@ -47,13 +47,13 @@ exports('useItem', function(item, slot, data)
         type = 'success'
     })
 
-    TriggerServerEvent('item-removeLivery:updateLivery', netId, -1)
+    TriggerServerEvent('item-RegisterForUsed:updateLivery', netId, -1)
     TriggerServerEvent('ox_inventory:removeItem', item.name, 1)
 end)
 
 
 
-RegisterNetEvent('item-removeLivery:sync', function(netId, livery)
+RegisterNetEvent('item-RegisterForUsed:sync', function(netId, livery)
     local veh = NetworkGetEntityFromNetworkId(netId)
     if DoesEntityExist(veh) then
         RemoveVehicleLivery(veh)
