@@ -24,9 +24,3 @@ Config.Mechanic = {
         SpawnCoords = vec4(-671.99, -738.29, 27.68, 87.83),
     },
 }
-
-Config.AllowedJob = {
-    ['gruppe6'] = {
-        gruppe6 = true,
-    }
-}
