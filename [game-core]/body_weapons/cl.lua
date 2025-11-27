@@ -330,6 +330,11 @@ local function attachWeapon(weaponData)
     
     AttachEntityToEntity(object, ped, GetPedBoneIndex(ped, info.bone), coords.x, coords.y, coords.z, coords.rx, coords.ry, coords.rz, 1, 1, 0, 0, 2, 1)
     attachedWeapons[weaponData.weapon] = object
+
+    local netId = ObjToNet(object)
+    if netId then
+        TriggerServerEvent('BodyWeapon:server:RegisterOpenWeapon', netId)
+    end
 end
 
 local function detachWeapon(weaponName)

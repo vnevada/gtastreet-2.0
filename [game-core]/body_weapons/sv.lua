@@ -64,3 +64,24 @@ ESX.RegisterServerCallback('BodyWeapon:server:DeleteBodyWeapon', function(source
         cb(false)
     end
 end)
+
+local ActiveBodyWeapons = {}
+
+RegisterNetEvent('BodyWeapon:server:RegisterOpenWeapon', function(netId)
+    local src = source
+    if not ActiveBodyWeapons[src] then ActiveBodyWeapons[src] = {} end
+    table.insert(ActiveBodyWeapons[src], netId)
+end)
+
+AddEventHandler('playerDropped', function()
+    local src = source
+    if ActiveBodyWeapons[src] then
+        for _, netId in ipairs(ActiveBodyWeapons[src]) do
+            local entity = NetworkGetEntityFromNetworkId(netId)
+            if DoesEntityExist(entity) then
+                DeleteEntity(entity)
+            end
+        end
+        ActiveBodyWeapons[src] = nil
+    end
+end)
