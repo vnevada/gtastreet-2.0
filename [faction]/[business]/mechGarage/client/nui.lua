@@ -23,6 +23,7 @@ local garage = nil
 
 ShowMechGarage = function(mechGarage)
     local PlayerData = GetPlayerData()
+    vCore.Util.dumpTable(PlayerData)
     local response
     
     if PlayerData.inputType == 'Business' then 

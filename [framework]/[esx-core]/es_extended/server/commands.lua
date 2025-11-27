@@ -145,6 +145,7 @@ local MakeJobAccess = {
     ["char1936:888ca9850cdbf60df15cdf91607dd856e20a0c91"] = { "polarice" },
 	["char1631:888ca9850cdbf60df15cdf91607dd856e20a0c91"] = { "polarice" },
 	["char1652:5c5b73d41ebee22f697b3b356918343ee6d2309e"] = { "gruppe6" },
+	['char1881:5b52f38bf24cfdc71a95842ee99845ce1796221d'] = { "electricity", 'dwcardealer', 'pearls' },
 	
 }
 
