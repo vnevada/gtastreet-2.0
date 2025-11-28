@@ -1,7 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 * {
-    font-family: "Roboto", sans-serif;
+    font-family: "Oswald", "Roboto", sans-serif;
 }
 
 body {
@@ -13,7 +14,7 @@ body {
 
 #tactical-container {
     position: absolute;
-    top: 40%;
+    top: 42%;
     right: 1%;
     display: flex;
     flex-direction: column;
@@ -21,10 +22,10 @@ body {
 }
 
 #tactical-room {
-    font-size: 1.7vh;
-    font-weight: 800;
+    font-size: 1.8vh;
+    font-weight: 400;
     color: rgb(39, 140, 34);
-    margin-bottom: 0.1vh;
+    margin-bottom: 0.04vh;
     text-align: center;
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
@@ -37,8 +38,8 @@ body {
 
 #tactical-players li {
     font-size: 1.6vh;
-    font-weight: 800;
-    margin-bottom: 0.1vh;
+    font-weight: 400;
+    margin-bottom: 0.04vh;
     text-align: center;
     text-shadow:
         -1px -1px 0 #000,
@@ -67,13 +68,21 @@ body {
 }
 
 .notify-item {
-    font-size: 1.2vh;
-    font-weight: 800;
+    font-size: 1.5vh;
+    font-weight: 400;
     color: rgb(136, 175, 128);
-    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px 1px 0 #000,
+         1px 1px 0 #000,
+        -2px 0 0 #000,
+         2px 0 0 #000,
+         0 -2px 0 #000,
+         0 2px 0 #000;
     margin-top: 0.5vh;
     opacity: 1;
-    transition: opacity 1s ease-out, transform 1s ease-out;
+    transition: opacity 2s ease-out, transform 2s ease-out;
 }
 
 .notify-item.fade-out {
