@@ -17,7 +17,7 @@ client_scripts {
     -- 'spikes/client.lua',
     'handcuff/client.lua',
     'tasergun/client.lua',
-    'helicam/client.lua',
+    -- 'helicam/client.lua',
     'megaphone/client.lua',
     'tackles/client.lua',
     'client.lua'
@@ -31,7 +31,7 @@ server_scripts {
 
     'handcuff/server.lua',
     'tasergun/server.lua',
-    'helicam/server.lua',
+    -- 'helicam/server.lua',
     'megaphone/server.lua',
     'tackles/server.lua',
     'server.lua',

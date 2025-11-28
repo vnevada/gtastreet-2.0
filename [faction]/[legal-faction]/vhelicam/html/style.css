@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Share Tech Mono', monospace; 
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+    font-size: 18px; 
+    letter-spacing: 0.5px;
+}
+
+#hud-container {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+}
+
+.scanlines {
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(0,0,0,0) 50%, rgba(0, 0, 0, 0.15) 50%);
+    z-index: -1;
+    background-size: 100% 4px;
+}
+
+/* --- TOP CENTER: TARGET PANEL --- */
+.target-panel {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px; /* Smaller width */
+    background: rgba(10, 15, 20, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 0;
+    z-index: 10;
+}
+
+.target-panel.locked {
+    border: 1px solid #ff3333;
+    box-shadow: 0 0 10px rgba(255,0,0,0.2);
+}
+
+.panel-header {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+    padding: 4px 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.target-panel.locked .panel-header {
+    background: rgba(255, 50, 50, 0.6);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 5px 10px;
+    padding: 10px;
+}
+
+.info-grid .label {
+    color: #aaa;
+    font-size: 14px;
+    text-align: right;
+    align-self: center;
+}
+
+.info-grid .value {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info-grid .road-val {
+    font-size: 14px;
+    color: #ddd;
+    white-space: normal;
+    line-height: 1.1;
+}
+
+/* --- BOTTOM LEFT: STATUS (Moved Here) --- */
+.bottom-left-status {
+    position: absolute;
+    bottom: 300px;
+    left: 30px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-row {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 12px;
+    border-left: 3px solid rgba(255, 255, 255, 0.5); /* Left Border now */
+    border-right: none;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    min-width: 150px;
+}
+
+.status-label { font-size: 14px; color: #ccc; width: 60px;}
+#vision-mode, #spotlight-status, #labels-status { font-weight: bold; color: #fff; font-size: 18px; }
+
+/* --- BOTTOM CENTER: CONTROLS (Moved Here) --- */
+.bottom-center-controls {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px; /* Wide container */
+    display: flex;
+    gap: 40px; /* Space between LUX and ZOOM */
+}
+
+.control-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.control-label {
+    width: 50px;
+    font-size: 14px;
+    color: #eee;
+    font-weight: bold;
+}
+
+.bar-container {
+    flex-grow: 1;
+    height: 4px; 
+    background: rgba(255,255,255,0.2);
+    margin: 0 10px;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #fff;
+    position: relative;
+}
+
+.bar-fill::after {
+    content: '';
+    position: absolute;
+    right: -3px; top: -3px;
+    width: 10px; height: 10px;
+    background: #fff; border-radius: 50%;
+}
+
+.control-value {
+    width: 45px; text-align: right;
+    font-size: 14px; font-weight: bold;
+}
+
+/* --- BOTTOM RIGHT TELEMETRY (Far Right) --- */
+.bottom-right-telemetry {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    display: flex;
+    flex-direction: row;
+    align-items: center; /* Center vertically */
+    gap: 20px;
+}
+
+.telemetry-data {
+    display: flex;
+    flex-direction: column;
+    gap: 2px; 
+}
+
+/* ... (tele-row, tele-val, tele-label kept as is) ... */
+
+/* Compass */
+.compass-container {
+    margin-bottom: 0; /* Remove margin as we align center */
+}
+
+.compass-circle {
+    width: 80px; 
+    height: 80px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    position: relative;
+    background: rgba(0,0,0,0.2);
+}
+
+.compass-tick {
+    position: absolute;
+    font-size: 12px;
+    color: #ccc;
+    font-weight: bold;
+}
+.compass-tick.north { top: 4px; left: 50%; transform: translateX(-50%); color: #fff; }
+.compass-tick.east { top: 50%; right: 6px; transform: translateY(-50%); }
+.compass-tick.south { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.compass-tick.west { top: 50%; left: 6px; transform: translateY(-50%); }
+
+.compass-arrow {
+    position: absolute;
+    top: 0; left: 0; /* Reset to top-left */
+    width: 100%; height: 100%;
+    background: transparent;
+    transform-origin: center;
+    transition: transform 0.1s linear;
+}
+.heli-arrow::after {
+    content: '▲'; 
+    position: absolute; left: 50%; top: 8px; 
+    transform: translateX(-50%);
+    color: #ff3333; font-size: 14px; text-shadow: 0 0 3px #000;
+}
+
+.cam-arrow::after {
+    content: '▲'; 
+    position: absolute; left: 50%; top: 8px; 
+    transform: translateX(-50%);
+    color: #00ff00; font-size: 14px; text-shadow: 0 0 3px #000;
+}
+
+/* --- CENTER RETICLE --- */
+.center-reticle {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.crosshair {
+    width: 60px; height: 60px;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.crosshair::before { 
+    content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 100%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, #fff 0%, #fff 35%, transparent 35%, transparent 65%, #fff 65%, #fff 100%);
+}
+.crosshair::after { 
+    content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 2px;
+    transform: translateY(-50%);
+    background: linear-gradient(to right, #fff 0%, #fff 35%, transparent 35%, transparent 65%, #fff 65%, #fff 100%);
+}
+
+.lock-bracket {
+    position: absolute;
+    top: -10%; bottom: -10%;
+    width: 8px;
+    border-top: 2px solid #ff3333;
+    border-bottom: 2px solid #ff3333;
+    display: none;
+    box-shadow: 0 0 5px rgba(255,0,0,0.5);
+}
+.lock-bracket.left { left: -15px; border-left: 2px solid #ff3333; }
+.lock-bracket.right { right: -15px; border-right: 2px solid #ff3333; }
+
+.crosshair.detected .lock-bracket { display: block; }
+.crosshair.locked .lock-bracket { background: rgba(255, 0, 0, 0.1); }
+
+/* Scanning Info */
+.scanning-info {
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.scan-label { font-size: 10px; color: #aaa; letter-spacing: 1px; }
+#cam-street-name { font-size: 16px; color: #fff; font-weight: bold; text-transform: uppercase; }
+
+#lost-sight-warning {
+    position: absolute;
+    top: -50px;
+    color: #ff3333;
+    font-weight: bold;
+    font-size: 20px;
+    border: 2px solid #ff3333;
+    padding: 5px 15px;
+    background: rgba(0,0,0,0.8);
+    white-space: nowrap;
+}

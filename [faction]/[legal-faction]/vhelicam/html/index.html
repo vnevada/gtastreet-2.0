@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helicam HUD</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="hud-container" style="display: none;">
+        <div class="scanlines"></div>
+        
+        <!-- TOP CENTER: Target Info -->
+        <div id="target-info-panel" class="target-panel" style="display: none;">
+            <div class="panel-header">TARGET ACQUIRED</div>
+            <div class="info-grid">
+                <div class="label">MODEL</div> <div class="value" id="v-model">--</div>
+                <div class="label">PLATE</div> <div class="value" id="v-plate">--</div>
+                <div class="label">SPEED</div> <div class="value" id="v-speed">--</div>
+                <div class="label">HDG</div>   <div class="value" id="v-heading">--</div>
+                <div class="label">LOC</div>   <div class="value road-val" id="v-road">--</div>
+            </div>
+        </div>
+
+        <!-- BOTTOM LEFT: Vision & Light Status (Moved here) -->
+        <div class="bottom-left-status">
+            <div class="status-row">
+                <span class="status-label">VISION</span>
+                <span id="vision-mode">VISUAL</span>
+            </div>
+            <div class="status-row" id="spotlight-row">
+                <span class="status-label">LIGHT</span>
+                <span id="spotlight-status">ON</span>
+            </div>
+            <div class="status-row" id="labels-row">
+                <span class="status-label">LBL</span>
+                <span id="labels-status">3D</span>
+            </div>
+        </div>
+
+        <!-- BOTTOM CENTER: Controls/Bars (Moved here) -->
+        <div class="bottom-center-controls">
+            <div class="control-row">
+                <div class="control-label">LUX</div>
+                <div class="bar-container">
+                    <div class="bar-fill" id="bar-lux" style="width: 0%;"></div>
+                </div>
+                <div class="control-value" id="val-lux">0%</div>
+            </div>
+            <div class="control-row">
+                <div class="control-label">ZOOM</div>
+                <div class="bar-container">
+                    <div class="bar-fill" id="bar-zoom" style="width: 0%;"></div>
+                </div>
+                <div class="control-value" id="val-zoom">0%</div>
+            </div>
+        </div>
+
+        <!-- BOTTOM RIGHT: Telemetry & Compass -->
+        <div class="bottom-right-telemetry">
+            <div class="compass-container">
+                <div class="compass-circle">
+                    <div class="compass-tick north">N</div>
+                    <div class="compass-tick east">E</div>
+                    <div class="compass-tick south">S</div>
+                    <div class="compass-tick west">W</div>
+                    <div class="compass-arrow heli-arrow" id="heli-arrow"></div>
+                    <div class="compass-arrow cam-arrow" id="cam-arrow"></div>
+                </div>
+            </div>
+
+            <div class="telemetry-data">
+                <div class="tele-row"><span class="tele-val" id="tele-speed">000</span> <span class="tele-label">KTS</span></div>
+                <div class="tele-row"><span class="tele-val" id="tele-alt">0000</span> <span class="tele-label">FT</span></div>
+                <div class="tele-row"><span class="tele-val" id="tele-hdg">000</span> <span class="tele-label">HDG</span></div>
+                <div class="tele-row"><span class="tele-val" id="tele-cam-hdg">000</span> <span class="tele-label">CAM HDG</span></div>
+            </div>
+        </div>
+
+        <!-- CENTER: Crosshair & Scanning Info -->
+        <div class="center-reticle">
+            <div class="crosshair">
+                <div class="lock-bracket left"></div>
+                <div class="lock-bracket right"></div>
+            </div>
+            
+            <div id="scanning-info" class="scanning-info">
+                <div class="scan-label">SCANNING...</div>
+                <div id="cam-street-name">UNKNOWN ROAD</div>
+            </div>
+
+            <div id="lost-sight-warning" style="display: none;">LOST SIGNAL</div>
+        </div>
+    </div>
+
+    <!-- PILOT HUD (New) -->
+    <div id="pilot-hud" style="display: none;">
+        <div class="bottom-right-telemetry">
+            <div class="compass-container">
+                <div class="compass-circle">
+                    <div class="compass-tick north">N</div>
+                    <div class="compass-tick east">E</div>
+                    <div class="compass-tick south">S</div>
+                    <div class="compass-tick west">W</div>
+                    <div class="compass-arrow heli-arrow" id="pilot-heli-arrow"></div>
+                </div>
+            </div>
+
+            <div class="telemetry-data">
+                <div class="tele-row"><span class="tele-val" id="pilot-speed">000</span> <span class="tele-label">KTS</span></div>
+                <div class="tele-row"><span class="tele-val" id="pilot-alt">0000</span> <span class="tele-label">FT</span></div>
+                <div class="tele-row"><span class="tele-val" id="pilot-hdg">000</span> <span class="tele-label">HDG</span></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
