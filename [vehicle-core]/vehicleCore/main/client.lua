@@ -821,7 +821,7 @@ function RemoveVehicle(vehiclePlate, vehicleName, garage)
 
 		if not fuel then
 			Entity(vehicleId).state:set('Fuel', 100, true)
-			fuel = Entity(vehicleId).state.fuel
+			fuel = 100
 		end
 		
 		ESX.TriggerServerCallback('vehiclePersonal:server:UpdateStatusDespawn', function(callback)
@@ -840,7 +840,7 @@ function RemoveVehicle(vehiclePlate, vehicleName, garage)
 				}
 				TriggerServerEvent('AdminLog:server:AddLog', 'vehicles', LogData.color, LogData.title, LogData.content)
 			end
-		end, vehiclePlate, vehicleCoords, vehicleColour, vehicleColour2, vehicleTire, vehicleBody, vehicleWindows, vehicleHealth, fuel, exports.vehicleGarage.GetPlayerInGarage() or garage)
+		end, vehiclePlate, vehicleCoords, vehicleColour, vehicleColour2, vehicleTire, vehicleBody, vehicleWindows, vehicleHealth, fuel, garage or exports.vehicleGarage.GetPlayerInGarage())
 	else
 		ESX.TriggerServerCallback('vehiclePersonal:server:UpdateOnlyStatusDespawn', function(cb)
 		end, vehiclePlate)

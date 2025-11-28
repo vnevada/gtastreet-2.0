@@ -12,6 +12,10 @@ Config.PolyZone = {
 }
 
 Config.GarageInfo = {
+    ['gruppe6'] = {
+        Status = false,
+        Name = 'Garage: Gruppe Sechs',
+    },
     ['benny'] = {
         Status = false,
         Name = 'Garage: Benny\'s Repair',

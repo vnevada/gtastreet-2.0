@@ -2,6 +2,9 @@ Config = {}
 
 Config.TriggerSecurity = 'fiveguard'
 
+-- reminder: update this config file if you add new mechanic garages or allowed jobs
+-- gtastreet-2.0\[vehicle-core]\vehicleGarage\config.lua
+
 Config.Mechanic = {
     ['benny'] = {
         Name = 'Benny\'s Garage',
@@ -23,4 +26,10 @@ Config.Mechanic = {
         GarageCoords = vec4(-670.21, -732.35, 27.51, 28.95),
         SpawnCoords = vec4(-671.99, -738.29, 27.68, 87.83),
     },
+}
+
+Config.AllowedJob = {
+    ['gruppe6'] = {
+        gruppe6 = true,
+    }
 }
