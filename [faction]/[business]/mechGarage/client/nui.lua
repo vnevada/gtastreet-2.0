@@ -1,10 +1,22 @@
-local vCore = exports['vCore']:getCore()
+local vCore
 local vlib      = exports.core_function
 local playerId  = GetPlayerServerId(PlayerId())
 local ESX = exports['es_extended']:getSharedObject()
 local job = ESX.GetPlayerData().job
 
 
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
 
 local garage = nil
 

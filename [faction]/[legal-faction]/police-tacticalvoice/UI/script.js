@@ -24,7 +24,7 @@ window.addEventListener("message", (event) => {
         }
 
         container.style.display = "block";
-        document.getElementById("tactical-room").innerText = data.room;
+        document.getElementById("tactical-room").innerText = `${data.room} (${data.count})`;
 
         const list = document.getElementById("tactical-players");
         list.innerHTML = "";
