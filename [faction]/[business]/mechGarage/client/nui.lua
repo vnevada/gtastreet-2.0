@@ -2,7 +2,7 @@ local vCore
 local vlib      = exports.core_function
 local playerId  = GetPlayerServerId(PlayerId())
 local ESX = exports['es_extended']:getSharedObject()
-local job = ESX.GetPlayerData().job
+
 
 
 CreateThread(function()
@@ -22,6 +22,7 @@ local garage = nil
 
 ShowMechGarage = function(mechGarage)
     local PlayerData = GetPlayerData()
+    local job = ESX.GetPlayerData().job
     vCore.Util.dumpTable(PlayerData)
     local response
     

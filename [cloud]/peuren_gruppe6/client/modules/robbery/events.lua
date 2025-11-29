@@ -62,7 +62,7 @@ RegisterNetEvent('peuren_gruppe6:client:startRobbery', function(id, netId, state
 
                 ClearPedTasks(ped)
 
-                local result = lib.Framework.Callbacks.Trigger("peuren_gruppe6:robbery:TakeMoney", id, netId, state.cargo)
+                local result = lib.Framework.Callbacks.Trigger("peuren_gruppe6:robbery:TakeMoney", id, netId)
                 if not result then
                     Entity(entity).state:set('isRobbed', false, true)
                     return

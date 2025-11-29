@@ -1,7 +1,8 @@
-RegisterServerEvent('tasergun:server:RemoveAmmo', function(playerId)
-    exports.ox_inventory:RemoveItem(playerId, 'ammo-taser', 1)
+RegisterServerEvent('tasergun:server:RemoveAmmo', function()
+    local src = source
+    exports.ox_inventory:RemoveItem(src, 'ammo-taser', 1)
 end)
 
-RegisterServerEvent('tasergun:server:SetPlayerBeanbagEffect', function(playerId)
-    TriggerClientEvent('tasergun:client:SetPlayerBeanbagEffect', playerId)
+RegisterServerEvent('tasergun:server:SetPlayerBeanbagEffect', function(targetId)
+    TriggerClientEvent('tasergun:client:SetPlayerBeanbagEffect', targetId)
 end)

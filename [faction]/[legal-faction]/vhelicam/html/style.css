@@ -167,8 +167,17 @@ body {
 /* --- BOTTOM RIGHT TELEMETRY (Far Right) --- */
 .bottom-right-telemetry {
     position: absolute;
-    bottom: 50px;
-    right: 50px;
+    bottom: 60px;
+    right: 1380px;
+    display: flex;
+    flex-direction: row;
+    align-items: center; /* Center vertically */
+    gap: 20px;
+}
+.bottom-right-telemetry1 {
+    position: absolute;
+    bottom: 60px;
+    right: 1330px;
     display: flex;
     flex-direction: row;
     align-items: center; /* Center vertically */

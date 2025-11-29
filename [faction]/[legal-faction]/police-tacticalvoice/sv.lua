@@ -10,30 +10,53 @@ local Tactical = {
 
 local PlayerCallsigns = {}
 
-RegisterCommand('callsign', function(source, args)
-    local xPlayer = ESX.GetPlayerFromId(source)
+RegisterNetEvent('TacticalRoom:server:UpdateCallsign', function(callsign, streetName)
+    local src = source
+    local xPlayer = ESX.GetPlayerFromId(src)
     if not xPlayer then return end
     
-    local callsign = table.concat(args, " ")
+    local pState = Player(src).state
+    if pState.factionType ~= 'gov' then
+        return TriggerClientEvent('ox_lib:notify', src, {type = 'error', description = 'Bạn không ở trong tổ chức thuộc ~r~Government~w~.'}) 
+    end
+
     if callsign and callsign ~= "" then
-        PlayerCallsigns[source] = callsign
-        TriggerClientEvent('ox_lib:notify', source, {type = 'success', description = 'Đã cập nhật callsign: ' .. callsign})
+        PlayerCallsigns[src] = callsign
+        TriggerClientEvent('ox_lib:notify', src, {type = 'success', description = 'Đã cập nhật callsign: ' .. callsign})
+        local playerRank = pState.factionRank or xPlayer.job.grade_label
+        local name = xPlayer.getName()
+        local colour  = { 74, 140, 191 }
+        
+        local msg = string.format("** HQ: %s %s is now under %s from %s**", playerRank, name, callsign, streetName or "Unknown")
+
+        local xPlayers = ESX.GetPlayers()
+        for i=1, #xPlayers, 1 do
+            local targetSrc = xPlayers[i]
+            local targetState = Player(targetSrc).state
+            if targetState.factionType == 'gov' then
+                TriggerClientEvent('chat:addMessage', targetSrc, {
+                    color = colour,
+                    multiline = true,
+                    args = {msg}
+                })
+            end
+        end
     else
-        PlayerCallsigns[source] = nil
-        TriggerClientEvent('ox_lib:notify', source, {type = 'inform', description = 'Đã xóa callsign'})
+        PlayerCallsigns[src] = nil
+        TriggerClientEvent('ox_lib:notify', src, {type = 'inform', description = 'Đã xóa callsign'})
     end
     
     -- If player is in a room, update their name
-    local tacNum = Player(source).state.TacticalRoom
+    local tacNum = Player(src).state.TacticalRoom
     if tacNum then
         local sRoom = tostring(tacNum)
         local tacticaldata = Tactical[sRoom]
         if tacticaldata then
             for i = 1, #tacticaldata do
-                if tacticaldata[i].src == source then
+                if tacticaldata[i].src == src then
                     local name = xPlayer.getName()
-                    if PlayerCallsigns[source] then
-                        name = ("[%s] %s"):format(PlayerCallsigns[source], name)
+                    if PlayerCallsigns[src] then
+                        name = ("[%s] %s"):format(PlayerCallsigns[src], name)
                     end
                     tacticaldata[i].playerName = name
                     break

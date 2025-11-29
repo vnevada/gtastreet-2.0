@@ -97,11 +97,17 @@ local function UpdateUI()
 end
 
 RegisterCommand('tac', function(source, args)
+    if LocalPlayer.state.factionType ~= 'gov' then
+        return TriggerClientEvent('ox_lib:notify', src, {type = 'error', description = 'Bạn không ở trong tổ chức thuộc ~r~Government~w~.'}) 
+    end
     local tacNum = tonumber(args[1])
     JoinTactical(tacNum)
 end)
 
 RegisterCommand('tacvol', function(source, args)
+    if LocalPlayer.state.factionType ~= 'gov' then
+        return TriggerClientEvent('ox_lib:notify', src, {type = 'error', description = 'Bạn không ở trong tổ chức thuộc ~r~Government~w~.'}) 
+    end
     local vol = tonumber(args[1])
     local playerId = GetPlayerServerId(PlayerId())
     
@@ -170,4 +176,14 @@ AddEventHandler("pma-voice:radioActive", function(radioTalking)
             end
         end
     end
+end)
+
+RegisterCommand('callsign', function(source, args)
+    local callsign = table.concat(args, " ")
+    local ped = PlayerPedId()
+    local coords = GetEntityCoords(ped)
+    local streetHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
+    local streetName = GetStreetNameFromHashKey(streetHash)
+    
+    TriggerServerEvent('TacticalRoom:server:UpdateCallsign', callsign, streetName)
 end)

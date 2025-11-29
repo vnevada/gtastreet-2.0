@@ -59,3 +59,23 @@ RegisterCommand("aspray", function(source, args)
 
      exports['mechanic-business']:applySpray()
 end)
+
+RegisterNetEvent('AdminCore:client:StartCountdown', function(count, msg)
+    Citizen.CreateThread(function()
+        while count > 0 do
+            PlaySoundFrontend(-1, "CHECKPOINT_NORMAL", "HUD_MINI_GAME_SOUNDSET", true)
+            TriggerEvent('chat:addMessage', {
+                color = {255, 215, 0},
+                args = {'[Countdown] ', tostring(count) .. '...'}
+            })
+            Citizen.Wait(1000)
+            count = count - 1
+        end
+        
+        PlaySoundFrontend(-1, "CHECKPOINT_UNDER_THE_BRIDGE", "HUD_MINI_GAME_SOUNDSET", true)
+        TriggerEvent('chat:addMessage', {
+            color = {50, 205, 50},
+            args = {'[Countdown] ', msg}
+        })
+    end)
+end)
