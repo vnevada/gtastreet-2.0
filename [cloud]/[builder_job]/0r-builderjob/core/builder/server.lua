@@ -3,6 +3,24 @@ local config = lib.load("config.builder")
 local Inventory = require "modules.inventory.server"
 local Utils = require "modules.utils.server"
 
+local ESX = exports['es_extended']:getSharedObject()
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
+
+
 BuilderJobServer = {}
 
 local cooldownPlayers = {}
@@ -355,10 +373,14 @@ lib.callback.register(_e("server:builder:completeTask"), function(source, data)
     end
 
     local teamSize = #sortedMembers
+    local memberLogs = {}
+
 
     for rank, member in ipairs(sortedMembers) do
         local memberSource = member.source
         local bonusPercentage = getBonusPercentage(teamSize, rank)
+        local xPlayer = ESX.GetPlayerFromId(memberSource)
+        
 
         -- Calculate final amounts with bonus
         local finalMoneyAmount = math.floor(baseMoneyAmount * (1 + bonusPercentage / 100))
@@ -396,6 +418,22 @@ lib.callback.register(_e("server:builder:completeTask"), function(source, data)
             items = rewards.items or {},
             bonusPercentage = bonusPercentage,
             rank = rank
+        })
+
+        local entry = ("%d. - %s (%s)\nMoney: $%s, EXP: %s (Bonus: %s%%)\n"):format(rank, xPlayer.getName() or "Unknown", xPlayer.identifier or "Unknown", finalMoneyAmount, finalExpAmount, bonusPercentage)
+        table.insert(memberLogs, entry)
+    end
+
+    if #memberLogs > 0 then
+        vCore.Discord.Log({
+            webhook = "https://discord.com/api/webhooks/1444287912366706702/NhcSpCHWZXnIpLj99u3AhU_PBzLYux1ZH4uf3JXLxSczj4sP0vSMGJ6Ddt__An0VPmtg",
+            name = "Builder Job Logs",
+            color = "green",
+            title = ('🏗️ Team Reward: %d Player(s) Completed Task'):format(teamSize),
+            content = table.concat(memberLogs, "\n\n"),
+            fields = {
+                { name = "Session Info", value = ("Lobby ID: `%s`\nScenario: `%s`"):format(lobbyId, lobby.currentTask.scenarioKey or "Unknown"), inline = false }
+            }
         })
     end
 

@@ -184,7 +184,7 @@ Config.Dispatch = {
     }
 }
 
-Config.DispatchAlertsNotify = true -- // If you have turn on dispatch_notify (if you don't it wouldnt work), and you add alert to mdt, player would be notifited abt it on top right corner
+Config.DispatchAlertsNotify = false -- // If you have turn on dispatch_notify (if you don't it wouldnt work), and you add alert to mdt, player would be notifited abt it on top right corner
 
 -- // Only works if you are using qf_dispatch then make sure the value in Config.Dispatch -> qf_dispatch is true
 Config.DefaultAlertsDelay = 6
