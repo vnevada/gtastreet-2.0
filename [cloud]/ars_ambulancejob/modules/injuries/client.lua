@@ -121,7 +121,7 @@ function checkInjuries(data)
 
                                             utils.showNotification(locale("injury_treated"))
                                             utils.debug("Injury treated " .. dataToSend.bone)
-                                            lib.showContext("ars_ambulancejob:patient_injuries")
+                                            -- lib.showContext("ars_ambulancejob:patient_injuries")
 
                                             local cause = locale(v.cause)
                                             local target = data.target

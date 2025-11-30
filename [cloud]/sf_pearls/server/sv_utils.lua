@@ -453,17 +453,28 @@ function addHungerThirst(source, hunger, thirst, stress)
             end
         end      
     elseif framework == 'ESX' then
-        if hunger and hunger > 0 then
-            TriggerClientEvent("esx_status:add", source, 'hunger', hunger*10000)
+        if hunger then
+            local curr = Player(source).state.Hunger
+            local sum = hunger + curr
+            if sum > 100 then
+                sum = 100
+            end
+            Player(source).state:set('Hunger', sum, true)
+        end
+        
+        
+        if thirst then
+            local curr = Player(source).state.Thirst
+            local sum = thirst + curr
+            if sum > 100 then
+                sum = 100
+            end
+            Player(source).state:set('Thirst', sum, true)
         end
 
-        if thirst and thirst > 0 then
-            TriggerClientEvent("esx_status:add", source, 'thirst', thirst*10000)
-        end
-
-        if stress and stress > 0 then
-            TriggerClientEvent("esx_status:remove", source, 'stress', stress*10000)
-        end
+        -- if stress and stress > 0 then
+        --     TriggerClientEvent("esx_status:remove", source, 'stress', stress*10000)
+        -- end
     elseif framework == 'Qbox' then
         local player = exports.qbx_core:GetPlayer(source)
         if player then 

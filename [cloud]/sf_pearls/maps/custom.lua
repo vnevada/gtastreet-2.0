@@ -26,92 +26,92 @@ return {
         }, ]]
     
         -- Boss Menu
-        {
-            Prop = 'pearls_office_computer',
+        -- {
+        --     Prop = 'pearls_office_computer',
             
-            Coords = vec3(10.22, -193.67, 55.83),
-            Rotation = vec3(0.0, -0.0, 151.79524230957),
-        },
+        --     Coords = vec3(10.22, -193.67, 55.83),
+        --     Rotation = vec3(0.0, -0.0, 151.79524230957),
+        -- },
 
         -- Alarms
-        {
-            Prop = 'hei_prop_bank_alarm_01',
+        -- {
+        --     Prop = 'hei_prop_bank_alarm_01',
             
-            Coords = vec3(9.81, -168.68, 55.83),
-            Rotation = vec3(0.0, -0.0, -0.0),
-        },
-        {
-            Prop = 'hei_prop_bank_alarm_01',
+        --     Coords = vec3(9.81, -168.68, 55.83),
+        --     Rotation = vec3(0.0, -0.0, -0.0),
+        -- },
+        -- {
+        --     Prop = 'hei_prop_bank_alarm_01',
             
-            Coords = vec3(-1840.1881103516, -1194.8981933594, 14.405963897705),
-            Rotation = vec3(0.0, -0.0, -119.79376983643),
-        },
-        {
-            Prop = 'hei_prop_bank_alarm_01',
+        --     Coords = vec3(-1840.1881103516, -1194.8981933594, 14.405963897705),
+        --     Rotation = vec3(0.0, -0.0, -119.79376983643),
+        -- },
+        -- {
+        --     Prop = 'hei_prop_bank_alarm_01',
             
-            Coords = vec3(-1844.2864990234, -1192.0711669922, 14.516330718994),
-            Rotation = vec3(0.0, -0.0, 150.86845397949),
-        },
-        {
-            Prop = 'hei_prop_bank_alarm_01',
+        --     Coords = vec3(-1844.2864990234, -1192.0711669922, 14.516330718994),
+        --     Rotation = vec3(0.0, -0.0, 150.86845397949),
+        -- },
+        -- {
+        --     Prop = 'hei_prop_bank_alarm_01',
             
-            Coords = vec3(-1843.1187744141, -1186.0119628906, 14.50318813324),
-            Rotation = vec3(0.0, -0.0, 148.65187072754),
-        },
-        {
-            Prop = 'hei_prop_bank_alarm_01',
+        --     Coords = vec3(-1843.1187744141, -1186.0119628906, 14.50318813324),
+        --     Rotation = vec3(0.0, -0.0, 148.65187072754),
+        -- },
+        -- {
+        --     Prop = 'hei_prop_bank_alarm_01',
             
-            Coords = vec3(-1840.6995849609, -1187.6480712891, 14.508658409119),
-            Rotation = vec3(0.0, 0.0, 58.903999328613),
-        },
+        --     Coords = vec3(-1840.6995849609, -1187.6480712891, 14.508658409119),
+        --     Rotation = vec3(0.0, 0.0, 58.903999328613),
+        -- },
 
         -- Billing Cashier
-        {
-            Prop = 'v_ret_gc_cashreg',
+        -- {
+        --     Prop = 'v_ret_gc_cashreg',
             
-            Coords = vector3(12.62, -178.76, 55.83),
-            Rotation = vec3(0.0, 0.0, -30.35064125061),
-        },
-        {
-            Prop = 'v_ret_gc_cashreg',
+        --     Coords = vector3(12.62, -178.76, 55.83),
+        --     Rotation = vec3(0.0, 0.0, -30.35064125061),
+        -- },
+        -- {
+        --     Prop = 'v_ret_gc_cashreg',
             
-            Coords = vector3(10.48, -178.04, 55.83),
-            Rotation = vec3(0.0, 0.0, -30.35064125061),
-        },
+        --     Coords = vector3(10.48, -178.04, 55.83),
+        --     Rotation = vec3(0.0, 0.0, -30.35064125061),
+        -- },
 
         -- Trashes
-        {
-            Prop = 'prop_food_bin_02',
+        -- {
+        --     Prop = 'prop_food_bin_02',
             
-            Coords = vector3(6.08, -178.39, 55.83),
-            Rotation = vec3(0.0, 0.0, 59.772766113281),
-        },
-        {
-            Prop = 'prop_food_bin_02',
+        --     Coords = vector3(6.08, -178.39, 55.83),
+        --     Rotation = vec3(0.0, 0.0, 59.772766113281),
+        -- },
+        -- {
+        --     Prop = 'prop_food_bin_02',
             
-            Coords = vector3(6.76, -186.69, 55.83),
-            Rotation = vec3(0.0, -0.0, -119.1039276123),
-        },
+        --     Coords = vector3(6.76, -186.69, 55.83),
+        --     Rotation = vec3(0.0, -0.0, -119.1039276123),
+        -- },
 
         -- Juice Machines
-        {
-            Prop = 'prop_juice_dispenser',
+        -- {
+        --     Prop = 'prop_juice_dispenser',
             
-            Coords = vector3(8.76, -181.48, 56.81),
-            Rotation = vec3(0.0, -0.0, -120.0),
-        },
-        {
-            Prop = 'prop_juice_dispenser',
+        --     Coords = vector3(8.76, -181.48, 56.81),
+        --     Rotation = vec3(0.0, -0.0, -120.0),
+        -- },
+        -- {
+        --     Prop = 'prop_juice_dispenser',
             
-            Coords = vec3(-1840.0, -1191.0, 14.0),
-            Rotation = vec3(0.0, 0.0, -30.0),
-        },
-        {
-            Prop = 'prop_juice_dispenser',
+        --     Coords = vec3(-1840.0, -1191.0, 14.0),
+        --     Rotation = vec3(0.0, 0.0, -30.0),
+        -- },
+        -- {
+        --     Prop = 'prop_juice_dispenser',
             
-            Coords = vec3(-1848.7294921875, -1196.4631347656, 14.190453529358),
-            Rotation = vec3(0.0, 0.0, 60.357482910156),
-        },
+        --     Coords = vec3(-1848.7294921875, -1196.4631347656, 14.190453529358),
+        --     Rotation = vec3(0.0, 0.0, 60.357482910156),
+        -- },
     },
     
     ObjectFrezzer = {
@@ -179,170 +179,170 @@ return {
         },
         ]]
         
-        [1] = {
-            doors = {
-                {
-                    model = -1427501726,
-                    coords = vector3(-1816.01, -1194.86, 14.46),
-                },
-                {
-                    model = -689707675,
-                    coords = vector3(-1818.03, -1193.69, 14.46),
-                }
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1817.03, -1194.3, 14.47),
-            holdOpen = false,
-            locked = false,
-            job = {
-                enable = true,
-                grades = {0, 1, 2, 3, 4, 5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
-        [2] = {
-            doors = {
-                {
-                    model = -1427501726,
-                    coords = vector3(-1823.29, -1185.81, 14.46),
-                },
-                {
-                    model = -689707675,
-                    coords = vector3(-1825.31, -1184.65, 14.46),
-                }
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1824.28, -1185.21, 14.48),
-            holdOpen = false,
-            locked = false,
-            job = {
-                enable = true,
-                grades = {0, 1, 2, 3, 4, 5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
-        [3] = {
-            doors = {
-                {
-                    model = -1427501726,
-                    coords = vector3(-1834.73, -1200.96, 14.46),
-                },
-                {
-                    model = -689707675,
-                    coords = vector3(-1832.71, -1202.13, 14.46),
-                }
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1833.7, -1201.52, 14.47),
-            holdOpen = false,
-            locked = false,
-            job = {
-                enable = true,
-                grades = {0, 1, 2, 3, 4, 5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
-        [4] = {
-            doors = {
-                {
-                    model = -1262354275,
-                    coords = vector3(-1840.9, -1196.28, 14.45),
-                },
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1840.57, -1195.73, 14.48),
-            holdOpen = false,
-            locked = true,
-            job = {
-                enable = true,
-                grades = {0, 1, 2, 3, 4, 5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
-        [5] = {
-            doors = {
-                {
-                    model = 2009869895,
-                    coords = vector3(-1845.7, -1191.35, 14.45),
-                },
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1845.14, -1191.66, 14.53),
-            holdOpen = false,
-            locked = true,
-            job = {
-                enable = true,
-                grades = {0, 1, 2, 3, 4, 5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
-        [6] = {
-            doors = {
-                {
-                    model = 2009869895,
-                    coords = vector3(-1841.6, -1189.04, 14.45),
-                },
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1841.27, -1188.47, 14.53),
-            holdOpen = false,
-            locked = true,
-            job = {
-                enable = true,
-                grades = {0, 1, 2, 3, 4, 5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
-        [7] = {
-            doors = {
-                {
-                    model = -147325430,
-                    coords = vector3(-1847.24, -1190.09, 14.46),
-                },
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1846.69, -1190.37, 14.43),
-            holdOpen = false,
-            locked = true,
-            job = {
-                enable = true,
-                grades = {0, 1, 2, 3, 4, 5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
-        [8] = {   -- boss office
-            doors = {
-                {
-                    model = 1045259123,
-                    coords = vector3(-1844.5, -1185.31, 14.45),
-                },
-            },
-            distance = 1.5,
-            nuiCoords = vector3(-1843.95, -1185.64, 14.5),
-            holdOpen = false,
-            locked = true,
-            job = {
-                enable = true,
-                grades = {5}
-            },
-            lockSound = 'door-bolt',
-            unlockSound = 'door-bolt',
-            hideUi = false,
-        },
+        -- [1] = {
+        --     doors = {
+        --         {
+        --             model = -1427501726,
+        --             coords = vector3(-1816.01, -1194.86, 14.46),
+        --         },
+        --         {
+        --             model = -689707675,
+        --             coords = vector3(-1818.03, -1193.69, 14.46),
+        --         }
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1817.03, -1194.3, 14.47),
+        --     holdOpen = false,
+        --     locked = false,
+        --     job = {
+        --         enable = true,
+        --         grades = {0, 1, 2, 3, 4, 5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
+        -- [2] = {
+        --     doors = {
+        --         {
+        --             model = -1427501726,
+        --             coords = vector3(-1823.29, -1185.81, 14.46),
+        --         },
+        --         {
+        --             model = -689707675,
+        --             coords = vector3(-1825.31, -1184.65, 14.46),
+        --         }
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1824.28, -1185.21, 14.48),
+        --     holdOpen = false,
+        --     locked = false,
+        --     job = {
+        --         enable = true,
+        --         grades = {0, 1, 2, 3, 4, 5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
+        -- [3] = {
+        --     doors = {
+        --         {
+        --             model = -1427501726,
+        --             coords = vector3(-1834.73, -1200.96, 14.46),
+        --         },
+        --         {
+        --             model = -689707675,
+        --             coords = vector3(-1832.71, -1202.13, 14.46),
+        --         }
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1833.7, -1201.52, 14.47),
+        --     holdOpen = false,
+        --     locked = false,
+        --     job = {
+        --         enable = true,
+        --         grades = {0, 1, 2, 3, 4, 5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
+        -- [4] = {
+        --     doors = {
+        --         {
+        --             model = -1262354275,
+        --             coords = vector3(-1840.9, -1196.28, 14.45),
+        --         },
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1840.57, -1195.73, 14.48),
+        --     holdOpen = false,
+        --     locked = true,
+        --     job = {
+        --         enable = true,
+        --         grades = {0, 1, 2, 3, 4, 5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
+        -- [5] = {
+        --     doors = {
+        --         {
+        --             model = 2009869895,
+        --             coords = vector3(-1845.7, -1191.35, 14.45),
+        --         },
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1845.14, -1191.66, 14.53),
+        --     holdOpen = false,
+        --     locked = true,
+        --     job = {
+        --         enable = true,
+        --         grades = {0, 1, 2, 3, 4, 5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
+        -- [6] = {
+        --     doors = {
+        --         {
+        --             model = 2009869895,
+        --             coords = vector3(-1841.6, -1189.04, 14.45),
+        --         },
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1841.27, -1188.47, 14.53),
+        --     holdOpen = false,
+        --     locked = true,
+        --     job = {
+        --         enable = true,
+        --         grades = {0, 1, 2, 3, 4, 5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
+        -- [7] = {
+        --     doors = {
+        --         {
+        --             model = -147325430,
+        --             coords = vector3(-1847.24, -1190.09, 14.46),
+        --         },
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1846.69, -1190.37, 14.43),
+        --     holdOpen = false,
+        --     locked = true,
+        --     job = {
+        --         enable = true,
+        --         grades = {0, 1, 2, 3, 4, 5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
+        -- [8] = {   -- boss office
+        --     doors = {
+        --         {
+        --             model = 1045259123,
+        --             coords = vector3(-1844.5, -1185.31, 14.45),
+        --         },
+        --     },
+        --     distance = 1.5,
+        --     nuiCoords = vector3(-1843.95, -1185.64, 14.5),
+        --     holdOpen = false,
+        --     locked = true,
+        --     job = {
+        --         enable = true,
+        --         grades = {5}
+        --     },
+        --     lockSound = 'door-bolt',
+        --     unlockSound = 'door-bolt',
+        --     hideUi = false,
+        -- },
     },
 
     Blip = vector3(14.34, -170.61, 55.83),
@@ -626,11 +626,11 @@ return {
                     Coords = vector4(-1836.55, -1189.29, 14.31-1, 66.08)
                 },
                 Target = {  -- only for eye target
-                    Length = 0.55,
-                    Width = 0.4,
-                    Heading = 331,
-                    MinZ = 14.31,
-                    MaxZ = 14.46
+                    Length = 1.2,
+                    Width = 1.2,
+                    Heading = 329.98,
+                    MinZ = 54.83,
+                    MaxZ = 56.83
                 },
                 Particle = {
                     Enable = false,
@@ -648,8 +648,8 @@ return {
                     Coords = vector4(-1844.65, -1194.52, 14.31-1, 151.17)
                 },
                 Target = {  -- only for eye target
-                    Length = 0.4,
-                    Width = 0.55,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 330,
                     MinZ = 14.16,
                     MaxZ = 14.36
@@ -670,8 +670,8 @@ return {
                     Coords = vector4(-1846.91, -1199.1, 14.31-1, 148.52)
                 },
                 Target = {  -- only for eye target
-                    Length = 0.4,
-                    Width = 0.55,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 329,
                     MinZ = 14.16,
                     MaxZ = 14.36
@@ -692,8 +692,8 @@ return {
                     Coords = vector4(-1848.47, -1198.19, 14.31-1, 138.3)
                 },
                 Target = {  -- only for eye target
-                    Length = 0.4,
-                    Width = 0.55,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 321,
                     MinZ = 14.16,
                     MaxZ = 14.36
@@ -719,15 +719,15 @@ return {
                     Coords = vector4(-1846.88, -1194.78, 14.31-1, 62.39)
                 },
                 Target = { -- only for eye target
-                    Length = 0.95,
-                    Width = 0.7,
-                    Heading = 330,
-                    MinZ = 14.16,
-                    MaxZ = 14.41
+                    Length = 1.2,
+                    Width = 1.2,
+                    Heading = 240.62,
+                    MinZ = 54.83,
+                    MaxZ = 56.83
                 },
                 Particle = {
                     Enable = true,
-                    Coords = vector3(-1847.49, -1194.46, 14.20),
+                    Coords = vector3(13.19, -185.98, 55.83),
                     Assest = 'core',
                     Particle = 'ent_amb_torch_fire',
                     Rotation = {x = 0.0, y = 0.0, z = 0.0}
@@ -741,8 +741,8 @@ return {
                     Coords = vector4(-1846.35, -1193.91, 14.31-1, 60.93)
                 },
                 Target = { -- only for eye target
-                    Length = 0.95,
-                    Width = 0.7,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 330,
                     MinZ = 14.16,
                     MaxZ = 14.41
@@ -768,11 +768,11 @@ return {
                     Coords = vector4(-1844.09, -1193.14, 14.31-1, 331.04)
                 },
                 Target = { -- only for eye target
-                    Length = 0.25,
-                    Width = 0.55,
-                    Heading = 330,
-                    MinZ = 14.21,
-                    MaxZ = 14.56
+                    Length = 1.2,
+                    Width = 1.2,
+                    Heading = 156.3,
+                    MinZ = 54.83,
+                    MaxZ = 56.83
                 },
                 Particle = {
                     Enable = false,
@@ -790,8 +790,8 @@ return {
                     Coords = vector4(-1840.53, -1193.8, 14.32-1, 240.29)
                 },
                 Target = { -- only for eye target
-                    Length = 0.65,
-                    Width = 0.15,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 330,
                     MinZ = 14.22,
                     MaxZ = 14.72
@@ -812,8 +812,8 @@ return {
                     Coords = vector4(-1840.15, -1193.17, 14.32-1, 237.33)
                 },
                 Target = { -- only for eye target
-                    Length = 0.65,
-                    Width = 0.15,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 330,
                     MinZ = 14.22,
                     MaxZ = 14.72
@@ -834,8 +834,8 @@ return {
                     Coords = vector4(-1838.89, -1194.69, 14.31-1, 58.86)
                 },
                 Target = { -- only for eye target
-                    Length = 0.65,
-                    Width = 0.15,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 330,
                     MinZ = 14.22,
                     MaxZ = 14.72
@@ -856,8 +856,8 @@ return {
                     Coords = vector4(-1838.54, -1194.03, 14.31, 58.86)
                 },
                 Target = { -- only for eye target
-                    Length = 0.65,
-                    Width = 0.15,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 330,
                     MinZ = 14.22,
                     MaxZ = 14.72
@@ -883,11 +883,11 @@ return {
                     Coords = vector4(809.89, -761.82, 26.78-1, 90.24)
                 },
                 Target = { -- only for eye target
-                    Length = 0.55,
-                    Width = 0.3,
-                    Heading = 0,
-                    MinZ = 26.73,
-                    MaxZ = 27.48
+                    Length = 1.2,
+                    Width = 1.2,
+                    Heading = 243.6,
+                    MinZ = 54.83,
+                    MaxZ = 56.83
                 },
                 Particle = {
                     Enable = false,
@@ -911,11 +911,11 @@ return {
                     Coords = vector4(-1840.32, -1191.57, 14.31-1, 329.52)
                 },
                 Target = { -- only for eye target
-                    Length = 0.35,
-                    Width = 0.55,
-                    Heading = 330,
-                    MinZ = 14.22,
-                    MaxZ = 14.97
+                    Length = 1.2,
+                    Width = 1.2,
+                    Heading = 338.44,
+                    MinZ = 54.83,
+                    MaxZ = 56.83
                 },
                 Particle = {
                     Enable = false,
@@ -933,8 +933,8 @@ return {
                     Coords = vector4(-1846.76, -1196.62, 14.31-1, 241.63)
                 },
                 Target = { -- only for eye target
-                    Length = 0.35,
-                    Width = 0.55,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 60,
                     MinZ = 14.26,
                     MaxZ = 15.01
@@ -955,8 +955,8 @@ return {
                     Coords = vector4(-1848.08, -1196.8, 14.31-1, 61.9)
                 },
                 Target = { -- only for eye target
-                    Length = 0.35,
-                    Width = 0.55,
+                    Length = 1.2,
+                    Width = 1.2,
                     Heading = 60,
                     MinZ = 14.26,
                     MaxZ = 15.01
@@ -981,11 +981,11 @@ return {
                 Coords = vector4(-1836.52, -1189.21, 14.31-1, 62.47)
             },
             Target = { -- only for eye target
-                Length = 0.8,
-                Width = 0.75,
-                Heading = 330,
-                MinZ = 13.41,
-                MaxZ = 14.26
+                Length = 1.2,
+                Width = 1.2,
+                Heading = 56.6,
+                MinZ = 54.83,
+                MaxZ = 56.83
             }           
         }, 
     },
@@ -1013,28 +1013,28 @@ return {
         [1] = {
             PlayerCoords = vector4(12.65, -178.75, 55.83, 341.37),
             Coords = vector3(12.65, -178.75, 55.83),
-            Length = 0.55, 
-            Width = 0.35,
+            Length = 1.2, 
+            Width = 1.2,
             Heading = 341,
-            MinZ = 14.26,
-            MaxZ = 14.56,
+            MinZ = 54.83,
+            MaxZ = 56.83,
             Distance = 1.5
         },
         [2] = {
             PlayerCoords = vector4(10.42, -178.04, 55.83, 336.23),
             Coords = vector3(10.42, -178.04, 55.83),
-            Length = 0.55, 
-            Width = 0.35,
-            Heading = 336.23,
-            MinZ = 14.26,
-            MaxZ = 14.56,
+            Length = 1.2, 
+            Width = 1.2,
+            Heading = 341,
+            MinZ = 54.83,
+            MaxZ = 56.83,
             Distance = 1.5
         },
         [3] = {
             PlayerCoords = vector4(-1819.13, -1199.21, 14.31, 331.84),
             Coords = vector3(-1818.83, -1198.68, 14.31),
-            Length = 0.5, 
-            Width = 0.55,
+            Length = 1.2, 
+            Width = 1.2,
             Heading = 330,
             MinZ = 14.26,
             MaxZ = 14.76,
@@ -1064,8 +1064,8 @@ return {
                 Weight = 300, -- KG
                 Coords = vector3(0.0, 0.0, 0.0),
                 TargetEye = {
-                    Length = 0.0, 
-                    Width = 0.0,
+                    Length = 1.2, 
+                    Width = 1.2,
                     Heading = 0.0,
                     MinZ = 0.0,
                     MaxZ = 0.0,
@@ -1081,11 +1081,11 @@ return {
                 Coords = vector3(3.68, -186.32, 55.83),
                 Distance = 1.5,
                 TargetEye = {
-                    Length = 0.15, 
-                    Width = 0.95,
+                    Length = 1.2, 
+                    Width = 1.2,
                     Heading = 60,
-                    MinZ = 13.41,
-                    MaxZ = 14.26,
+                    MinZ = 54.83,
+                    MaxZ = 56.83,
                 }    
             },
             [2] = {

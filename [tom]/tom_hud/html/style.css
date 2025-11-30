@@ -369,6 +369,16 @@ body {
 
 
 
+/* Hide stats when specific class is added */
+#vehicle-ui.hide-stats .fuel-icon,
+#vehicle-ui.hide-stats .fuel-column,
+#vehicle-ui.hide-stats .speed-unit,
+#vehicle-ui.hide-stats .speed-display,
+#vehicle-ui.hide-stats .seatbelt-icon,
+#vehicle-ui.hide-stats .bar-group {
+    display: none !important;
+}
+
 /* HUD icon container */
 .status-icons {
     display: flex;

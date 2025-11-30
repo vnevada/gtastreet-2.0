@@ -3,6 +3,12 @@
 ESX = exports["es_extended"]:getSharedObject()
 local vCore
 
+local Config = {}
+Config.HiddenHudAircrafts = {
+    [GetHashKey("as350")] = true,
+    [GetHashKey("polmav")] = true,
+}
+
 CreateThread(function()
     while GetResourceState('vCore') ~= 'started' do
         Wait(1000)
@@ -273,66 +279,136 @@ CreateThread(function()
 end)
 
 
-local lastVeh = nil
+-- local lastVeh = nil
+
+-- CreateThread(function()
+--     while true do
+--         Wait(500)
+--         local ped = PlayerPedId()
+--         local veh = GetVehiclePedIsIn(ped, false)
+
+--         if veh ~= 0 then
+--             DisplayRadar(true)
+
+--             -- Chỉ thực hiện khi vừa vào xe hoặc đổi xe
+--             if veh ~= lastVeh then
+--                 lastVeh = veh
+--                 -- local fuel = Entity(veh).state.fuel or 0.0
+--                 -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(veh) or 0.0
+--                 local fuel = vCore.Vehicle.GetFuel(veh)
+
+--                 if GetPedInVehicleSeat(veh, -1) == ped and not IsElectricVehicle(veh) then
+--                     if fuel <= 0.1 then
+--                         SetVehicleEngineOn(veh, false, true, true)
+--                     end
+--                 end
+--             end
+--         else
+--             DisplayRadar(false)
+--             lastVeh = nil
+--         end
+--     end
+-- end)
+
 
 CreateThread(function()
+    local lastSpeed = -1
+    local lastVeh = 0
+    local wasInVehicle = false
+    local lastHiddenState = false
+
     while true do
-        Wait(500)
         local ped = PlayerPedId()
         local veh = GetVehiclePedIsIn(ped, false)
+        local inVehicle = (veh ~= 0)
 
-        if veh ~= 0 then
-            DisplayRadar(true)
-
-            -- Chỉ thực hiện khi vừa vào xe hoặc đổi xe
-            if veh ~= lastVeh then
+        if inVehicle then
+            local sleep = 150 -- Update rate for speed
+            
+            if not wasInVehicle or veh ~= lastVeh then
+                wasInVehicle = true
                 lastVeh = veh
-                -- local fuel = Entity(veh).state.fuel or 0.0
-                -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(veh) or 0.0
-                local fuel = vCore.Vehicle.GetFuel(veh)
-
+                DisplayRadar(true)
+                SendNUIMessage({ action = "toggleVehicleUI", show = true })
+                
+                
                 if GetPedInVehicleSeat(veh, -1) == ped and not IsElectricVehicle(veh) then
-                    if fuel <= 0.1 then
-                        SetVehicleEngineOn(veh, false, true, true)
-                    end
+                    local fuel = vCore and vCore.Vehicle.GetFuel(veh) or 65
+                    if fuel <= 0.1 then SetVehicleEngineOn(veh, false, true, true) end
                 end
             end
-        else
-            DisplayRadar(false)
-            lastVeh = nil
-        end
-    end
-end)
 
-
-
-CreateThread(function()
-    while true do
-        Wait(150)
-        local ped = PlayerPedId()
-        local veh = GetVehiclePedIsIn(ped, false)
-        if veh ~= 0 then
-            local speed = math.floor(GetEntitySpeed(veh) * 2.23694)
-            if speed ~= lastSpeed then
-                lastSpeed = speed
-                local percentSpeed = math.min(math.floor(speed), 100)
-                -- local fuel = Entity(veh).state.fuel or 0.0
-                -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(veh) or 0.0
-                local fuel = vCore.Vehicle.GetFuel(veh)
-
-                local showFuel = not IsElectricVehicle(veh)
-                local fuelValue = showFuel and fuel or -1
-                SendNUIMessage({
-                    action = "updateSpeed",
-                    speed = speed,
-                    speedBar = percentSpeed,
-                    fuel = fuelValue
-                })
-
+            -- Hidden HUD Check
+            local model = GetEntityModel(veh)
+            local isHidden = Config.HiddenHudAircrafts[model] == true
+            
+            if isHidden ~= lastHiddenState then
+                lastHiddenState = isHidden
+                SendNUIMessage({ action = "toggleVehicleStats", show = not isHidden })
             end
+
+            if not isHidden then
+                -- Only calc and send speed if visible
+                local speed = math.floor(GetEntitySpeed(veh) * 2.23694) -- MPH
+                if speed ~= lastSpeed then
+                    lastSpeed = speed
+                    local percentSpeed = math.min(math.floor(speed), 100)
+                    local fuel = vCore and vCore.Vehicle.GetFuel(veh) or 65
+                    local showFuel = not IsElectricVehicle(veh)
+                    local fuelValue = showFuel and fuel or -1
+                    
+                    SendNUIMessage({
+                        action = "updateSpeed",
+                        speed = speed,
+                        speedBar = percentSpeed,
+                        fuel = fuelValue
+                    })
+                end
+            end
+            
+            Wait(sleep)
+        else
+            if wasInVehicle then
+                wasInVehicle = false
+                lastVeh = 0
+                lastSpeed = -1
+                lastHiddenState = false -- Reset
+                DisplayRadar(false)
+                SendNUIMessage({ action = "toggleVehicleUI", show = false })
+                SendNUIMessage({ action = "toggleVehicleStats", show = true }) -- Ensure it resets
+            end
+            Wait(1000)
         end
     end
 end)
+
+-- CreateThread(function()
+--     while true do
+--         Wait(150)
+--         local ped = PlayerPedId()
+--         local veh = GetVehiclePedIsIn(ped, false)
+--         if veh ~= 0 then
+--             local speed = math.floor(GetEntitySpeed(veh) * 2.23694)
+--             if speed ~= lastSpeed then
+--                 lastSpeed = speed
+--                 local percentSpeed = math.min(math.floor(speed), 100)
+--                 -- local fuel = Entity(veh).state.fuel or 0.0
+--                 -- local fuel = exports["frkn-fuelstationv4"]:GetFuel(veh) or 0.0
+--                 local fuel = vCore.Vehicle.GetFuel(veh)
+
+--                 local showFuel = not IsElectricVehicle(veh)
+--                 local fuelValue = showFuel and fuel or -1
+--                 SendNUIMessage({
+--                     action = "updateSpeed",
+--                     speed = speed,
+--                     speedBar = percentSpeed,
+--                     fuel = fuelValue
+--                 })
+
+--             end
+--         end
+--     end
+-- end)
 
 CreateThread(function()
     local wasPaused = false
@@ -364,6 +440,14 @@ CreateThread(function()
         end
     end
 end)
+
+-- AddEventHandler('pma-voice:radioActive', function(isTalking)
+--     if isTalking then
+--         SendNUIMessage({ action = "micTalking", talking = isTalking })
+--     else
+--         SendNUIMessage({ action = "micTalking", talking = isTalking })
+--     end
+-- end)
 
 RegisterCommand("togglemic", function()
     voiceLevel = voiceLevel % 3 + 1

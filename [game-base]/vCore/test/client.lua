@@ -15,7 +15,7 @@ CreateThread(function()
 	print(vCore.Util.format_number(1000))
 	
 	vCore.Util.dumpTable({test = "test client"})
-	
+
 	-- vCore.esx.GetData(4, function(data)
 	-- 	vCore.Util.dumpTable(data)
 	-- end)
@@ -28,5 +28,11 @@ CreateThread(function()
 	-- 	title = "Send from client",
 	-- 	content = ("Player %s has joined the server."):format(GetPlayerName(PlayerId())),
 	-- })
-
+	print("[vCore Test] Client test script ended.")
 end)
+
+
+RegisterCommand("vcoretest:cl", function()
+	local n = vCore.UI.Notify
+	n({position = "top", description = "notification from cl!", icon = 'fas fa-thumbs-up'})
+end, false)

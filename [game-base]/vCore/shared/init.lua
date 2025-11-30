@@ -1,19 +1,16 @@
-if IsDuplicityVersion() then
-    -- Running on server
-    CreateThread(function()
-        while not _G.vCore or not vCore.RegisterModule do
-            Wait(100)
-        end
-        print("[vCore] Shared Init (Server) loaded.")
-        _G.vSharedSide = "server"
-    end)
-else
-    -- Running on client
-    CreateThread(function()
-        while not _G.vClientCore or not vClientCore.RegisterModule do
-            Wait(100)
-        end
-        print("[vCore] Shared Init (Client) loaded.")
-        _G.vSharedSide = "client"
-    end)
+
+
+
+
+
+
+
+
+local resource = GetCurrentResourceName()
+
+if resource == 'vCore' then return end
+if GetResourceState('vCore') ~= 'started' then
+    return print('^1Error: vCore is not started. Script: ' .. resource .. '^0')
 end
+
+vCore = exports['vCore']:getCore()

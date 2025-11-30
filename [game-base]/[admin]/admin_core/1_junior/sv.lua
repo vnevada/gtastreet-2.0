@@ -1,3 +1,21 @@
+local ESX = exports["es_extended"]:getSharedObject()
+
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
+
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
+
+    print('[v] vCore loaded successfully!')
+end)
+
+
+
 RegisterCommand('rcd', function(source, args)
     local pState = Player(source).state
     if (not pState.AdminRank or pState.AdminRank < 1) then
@@ -82,3 +100,44 @@ function GetOOCRank(playerId)
     
     return OOCRank
 end
+
+
+
+
+AddEventHandler('esx:removeAccountMoney', function(playerId, account, amount, reason)
+    if account == 'bank' or account == 'money' then
+        local xPlayer = ESX.GetPlayerFromId(playerId)
+        if not xPlayer then return end
+        
+        local message = string.format(
+            "**Player:** %s\nIdentifier:%s\n**Account:** %s\n**Added:** $%s\n**Reason:** %s", 
+            xPlayer.getName(), xPlayer.identifier, account, ESX.Math.GroupDigits(amount), reason or "Unknown"
+        )
+        vCore.Discord.Log({
+            webhook = 'https://discord.com/api/webhooks/1444633275636256888/cX7jtgwjZTuyCMNrLwGoTphla75rhIbfDdl-14RrFc3cL8xlVJNiEKE5qN0cfOrC-R-L',
+            name = "Cloudy",
+            color = "red",
+            title = "Money Removed",
+            content = message
+        })
+    end
+end)
+
+AddEventHandler('esx:addAccountMoney', function(playerId, account, amount, reason)
+    if account == 'bank' or account == 'money' then
+        local xPlayer = ESX.GetPlayerFromId(playerId)
+        if not xPlayer then return end
+
+        local message = string.format(
+            "**Player:** %s\nIdentifier:%s\n**Account:** %s\n**Added:** $%s\n**Reason:** %s", 
+            xPlayer.getName(), xPlayer.identifier, account, ESX.Math.GroupDigits(amount), reason or "Unknown"
+        )
+        vCore.Discord.Log({
+            webhook = 'https://discord.com/api/webhooks/1444633275636256888/cX7jtgwjZTuyCMNrLwGoTphla75rhIbfDdl-14RrFc3cL8xlVJNiEKE5qN0cfOrC-R-L',
+            name = "Cloudy",
+            color = "green",
+            title = "Money Added",
+            content = message
+        })
+    end
+end)

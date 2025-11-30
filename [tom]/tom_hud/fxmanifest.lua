@@ -15,6 +15,12 @@ files {
 
 client_script 'client.lua'
 
+shared_script '@vCore/init.lua'
+
 data_file 'MINIMAP_OVERRIDE' 'stream/minimap.gfx'
 data_file 'TEXTFILE_METAFILE' 'stream/minimap.ytd'
 data_file 'TEXTFILE_METAFILE' 'stream/squaremap.ytd'
+
+
+
+

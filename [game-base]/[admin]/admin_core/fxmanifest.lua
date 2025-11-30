@@ -8,7 +8,8 @@ author      'v.cartier'
 shared_scripts {
     '@ox_lib/init.lua',
     '@oxmysql/lib/MySQL.lua',
-    '@es_extended/imports.lua'
+    '@es_extended/imports.lua',
+    '@vCore/shared/init.lua',
 }
 
 client_scripts {

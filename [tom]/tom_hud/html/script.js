@@ -110,6 +110,17 @@ window.addEventListener("message", (event) => {
       if (ui) ui.style.display = data.show ? "block" : "none";
       break;
     }
+    case "toggleVehicleStats": {
+        const ui = document.getElementById("vehicle-ui");
+        if (ui) {
+            if (data.show) {
+                ui.classList.remove("hide-stats");
+            } else {
+                ui.classList.add("hide-stats");
+            }
+        }
+        break;
+    }
     case "updateStreet":
       updateStreetDisplay(data.direction, data.street);
       break;

@@ -6,10 +6,13 @@ description 'vCore Framework'
 
 shared_scripts {
     'shared/vCore.lua',
+    'shared/config.lua',
+    'shared/init.lua',
     'shared/Util/format.lua',
     'shared/Vehicle/fuel.lua',
     'shared/Discord/log.lua',
     'shared/esx/getData.lua',
+    'shared/UI/notify.lua',
 }
 
 server_scripts {
@@ -20,5 +23,10 @@ server_scripts {
 }
 
 client_scripts {
+    '@ox_lib/init.lua',
     'test/client.lua',
+}
+
+files {
+    'shared/init.lua',
 }

@@ -98,7 +98,7 @@ end
 
 CreateThread(function()
     while not _G.vCore or not vCore.RegisterModule do
-        Wait(1000)
+        Wait(100)
     end
 
     vCore.RegisterModule('Util', Util)

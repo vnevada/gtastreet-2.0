@@ -171,15 +171,6 @@ Jobs = {
         
         local playerNamesStr = table.concat(playerNames, "\n")
 
-        vCore.Discord.Log({
-            webhook = 'https://discord.com/api/webhooks/1438820980406353970/876rjRofhvwfwT7m15JVXUeucJVz8kWOa0LiWa2qGVSmY_DsduuGp5V8iR_4pNYv64B4',
-            name = "Cloudy",
-            color = "yellow",
-            title = "Delivery Job Payout",
-            content = ("A group of **%s people** has completed the job.\n\n**Players:**\n%s\n\nTotal payout per player: **$%s** | Total XP per player: **%s XP**")
-                :format(job.pCount, playerNamesStr, vCore.Util.format_number(math.ceil(job.args.earnings / job.pCount)), math.ceil(rewards.rankXp * stops / job.pCount)),
-        })
-
         for _,v in pairs(job.players) do
             local payout = math.ceil(job.args.earnings / job.pCount)
             local rankXp = math.ceil(rewards.rankXp * stops / job.pCount)
@@ -193,6 +184,15 @@ Jobs = {
             lib.Logs.Send('paid_job', 'Paid', ('Delivery job worker got paid $%s and gained %s XP!'):format(payout, rankXp), v.source, nil, true)
             Wait(100)
         end
+
+        vCore.Discord.Log({
+            webhook = 'https://discord.com/api/webhooks/1438820980406353970/876rjRofhvwfwT7m15JVXUeucJVz8kWOa0LiWa2qGVSmY_DsduuGp5V8iR_4pNYv64B4',
+            name = "Cloudy",
+            color = "yellow",
+            title = "Delivery Job Payout",
+            content = ("A group of **%s people** has completed the job.\n\n**Players:**\n%s\n\nTotal payout per player: **$%s** | Total XP per player: **%s XP**")
+                :format(job.pCount, playerNamesStr, vCore.Util.format_number(math.ceil(job.args.earnings / job.pCount)), math.ceil(rewards.rankXp * stops / job.pCount)),
+        })
 
         return true
     end,

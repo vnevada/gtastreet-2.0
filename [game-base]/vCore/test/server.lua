@@ -6,9 +6,6 @@
 
 
 
-
-
-
 CreateThread(function()
 	while not _G.vCore or not vCore.RegisterModule do
 		print("[vCore Test] Server Waiting for vCore...")
@@ -31,5 +28,16 @@ CreateThread(function()
 	-- 	content = ("Log has run %s"):format(os.date("%X")),
 	-- })
 
-
+	print("[vCore Test] Server test script ended.")
 end)
+
+RegisterCommand("vcoretest:sv", function(source, args, raw)
+	local hunger = tonumber(args[1]) or 0.0
+	-- TriggerClientEvent('PlayerStats:client:UpdatePlayerHunger', source, hunger)
+
+	Player(source).state:set('Hunger', hunger, true)
+	Player(source).state:set('Thirst', hunger, true)
+	vCore.UI.Notify(source,
+		{position = "bottom",
+		description = "notification from Server!... Added "..vCore.Util.format_number(hunger).." hunger."})
+end, false)
