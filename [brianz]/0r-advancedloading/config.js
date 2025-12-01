@@ -1,12 +1,12 @@
 const config = {
    background: {
       isVideo: true,
-      video: 'https://r2.fivemanage.com/UK3dySIQzwpDMQ4ttb48I/GTASTREETHEAVYROLEPLAY-LOADINGSCREEN.webm',
+      video: 'https://r2.fivemanage.com/UK3dySIQzwpDMQ4ttb48I/GTA-Street-NoelSeason.webm',
       images: [
-         'assets/images/background.jpg',
-         'assets/images/background-2.jpg',
-         'assets/images/background-3.jpg',
-         'assets/images/background-4.jpg',
+         'assets/images/background.png',
+         'assets/images/background-2.png',
+         'assets/images/background-3.png',
+         'assets/images/background-4.png',
       ],
    },
    header: {
@@ -17,17 +17,17 @@ const config = {
             color: '#FFFFFF',
          },
          subtitle: {
-            text: '',
+            text: 'Born in the chaos. Raised in the gang',
             color: '#DADADA',
          },
       }
    },
    musics: [
       {
-         name: 'Tom\'s Diner',
-         artist: 'AnnenMayKantereit, Giant Rooks',
-         url: 'assets/musics/tomsdiner/music.mp3',
-         image: 'assets/musics/tomsdiner/cover.jpg',
+         name: 'Christmas Time',
+         artist: '',
+         url: 'assets/musics/christmas/Christmas.mp3',
+         image: 'assets/musics/christmas/dognoel.png',
       },
    ],
    updates: [
@@ -72,7 +72,12 @@ const config = {
    ],
    keyboards: [
       { key: 'F1', text: 'Mở điện thoại' },
-      { key: 'F2', text: 'Mở túi đồ'   }
+      { key: 'F2', text: 'Mở túi đồ'   },
+      { key: 'F4', text: 'Bảng emote'   },
+      { key: 'F5', text: 'Bảng thao tác nhanh'},
+      { key: 'F9', text: 'Guidebook'},
+      { key: 'F11', text: 'Chỉnh khoảng cách của giọng nói'}
+
    ],
    // categories: [
    //    {
