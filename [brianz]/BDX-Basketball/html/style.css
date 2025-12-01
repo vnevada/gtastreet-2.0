@@ -19,58 +19,96 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
+    overflow: hidden;
 }
 
 
 .menu-container {
     width: 460px;
-    background-color: #555;
+    background: rgba(80, 80, 80, 0.4);
     color: white;
-    border-radius: 30px;
-    padding: 25px;
+    padding: 31px;
     display: none;
     position: relative;
     z-index: 10;
+    border-radius: 30px;
 }
 
+/* Black-gray glow BEHIND everything */
+.menu-container::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 38px;
+    pointer-events: none;
+    z-index: -2;
+    background: linear-gradient(90deg,
+        rgba(20, 20, 20, 0.6),
+        rgba(40, 40, 40, 0.6),
+        rgba(60, 60, 60, 0.6),
+        rgba(80, 80, 80, 0.6),
+        rgba(100, 100, 100, 0.6),
+        rgba(80, 80, 80, 0.6),
+        rgba(60, 60, 60, 0.6),
+        rgba(40, 40, 40, 0.6),
+        rgba(20, 20, 20, 0.6)
+    );
+    background-size: 300% 100%;
+    animation: rgbGlowOutline 4s linear infinite;
+    filter: blur(15px);
+}
+
+/* Black/gray border ON TOP of the glow */
 .menu-container::after {
     content: "";
     position: absolute;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    border: 2px solid white;
-    border-radius: 26px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 30px;
     pointer-events: none;
     z-index: -1;
-    box-shadow:
-        0 0 15px rgba(255, 128, 0, 0.4),
-        0 0 30px rgba(255, 102, 0, 0.6),
-        0 0 50px rgba(255, 64, 0, 0.8);
-    animation: glowLoop 2s infinite ease-in-out;
+    padding: 3px;
+    background: linear-gradient(90deg,
+        rgba(20, 20, 20, 1),
+        rgba(40, 40, 40, 1),
+        rgba(60, 60, 60, 1),
+        rgba(80, 80, 80, 1),
+        rgba(60, 60, 60, 1),
+        rgba(40, 40, 40, 1),
+        rgba(20, 20, 20, 1)
+    );
+    background-size: 300% 100%;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: grayBorder 4s linear infinite;
 }
 
-@keyframes glowLoop {
+@keyframes grayBorder {
     0% {
-        box-shadow:
-            0 0 15px rgba(255, 102, 0, 0.4),
-            0 0 30px rgba(255, 128, 0, 0.5),
-            0 0 50px rgba(255, 64, 0, 0.6);
-    }
-    50% {
-        box-shadow:
-            0 0 25px rgba(255, 160, 0, 0.6),
-            0 0 50px rgba(255, 128, 0, 0.8),
-            0 0 70px rgba(255, 90, 0, 1);
+        background-position: 0% 0%;
     }
     100% {
-        box-shadow:
-            0 0 15px rgba(255, 102, 0, 0.4),
-            0 0 30px rgba(255, 128, 0, 0.5),
-            0 0 50px rgba(255, 64, 0, 0.6);
+        background-position: 300% 0%;
     }
 }
+
+@keyframes rgbGlowOutline {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 300% 0%;
+    }
+}
+
 
 .section-title {
     font-size: 40px;
@@ -79,6 +117,19 @@ body {
     text-align: center;
     color: white;
     margin: 10px 0 20px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: titleSlideIn 0.5s ease-out;
+}
+
+@keyframes titleSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .logo {
@@ -107,6 +158,19 @@ body {
     font-size: 22px;
     cursor: pointer;
     z-index: 2;
+    transition: all 0.3s ease;
+    color: white;
+    text-shadow: none;
+}
+
+.close-button:hover {
+    transform: rotate(90deg) scale(1.2);
+    color: #ff4444;
+    text-shadow: none;
+}
+
+.close-button:active {
+    transform: rotate(90deg) scale(0.9);
 }
 
 .back-button {
@@ -117,11 +181,40 @@ body {
     cursor: pointer;
     z-index: 2;
     display: none;
+    transition: all 0.3s ease;
+    color: white;
+    text-shadow: none;
+}
+
+.back-button:hover {
+    transform: translateX(-5px) scale(1.2);
+    color: #4488ff;
+    text-shadow: none;
+}
+
+.back-button:active {
+    transform: translateX(-5px) scale(0.9);
+}
+
+/* Page transition animations */
+.main-menu, .solo-menu, .pvp-menu {
+    animation: pageSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes pageSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .mode-button {
     font-family: 'Kiwi-Fruit', sans-serif;
-    background: #ff4500;
+    background: linear-gradient(135deg, #ff6b00, #ff4500);
     color: white;
     border: none;
     border-radius: 20px;
@@ -131,6 +224,37 @@ body {
     display: block;
     font-size: 34px;
     cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 4px 15px rgba(255, 69, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.mode-button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.mode-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 69, 0, 0.6);
+}
+
+.mode-button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.mode-button:active {
+    transform: translateY(-2px) scale(0.98);
 }
 
 .input-row {
@@ -143,18 +267,37 @@ body {
 .input-label {
     font-size: 28px;
     font-family: 'Kiwi-Fruit', sans-serif;
-    background-color: #ff4500;
+    background: linear-gradient(135deg, #ff6b00, #ff4500);
     padding: 5px 10px;
     border-radius: 15px;
     margin-right: 10px;
+    box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3);
 }
 
 input[type="number"],
 input[type="text"] {
-    padding: 5px;
-    border: none;
-    border-radius: 5px;
+    padding: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
     width: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #ff4500;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+    transform: scale(1.05);
+}
+
+input[type="number"]::placeholder,
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .pvp-settings-row {
@@ -175,35 +318,78 @@ input[type="text"] {
     font-size: 24px;
     font-family: 'Kiwi-Fruit', sans-serif;
     color: white;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 .pvp-setting input {
     width: 70px;
-    padding: 6px;
+    padding: 8px;
     text-align: center;
-    border-radius: 6px;
-    border: none;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.pvp-setting input:focus {
+    outline: none;
+    border-color: #ff4500;
+    box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+    transform: scale(1.08);
 }
 
 .start-button {
     font-family: 'Kiwi-Fruit', sans-serif;
-    background-image: url('basketball-icon.png'); /* Optional image icon if needed */
+    background: linear-gradient(135deg, #ff8c00, #ff4500);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    padding: 30px;
+    padding: 0;
     width: 80px;
     height: 80px;
-    margin: 0 auto;
+    margin: 15px auto;
     border: none;
     border-radius: 50%;
     color: white;
     font-weight: bold;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 20px;
     cursor: pointer;
-    background-color: orange;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.start-button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.start-button:hover {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 10px 30px rgba(255, 140, 0, 0.7);
+}
+
+.start-button:active::before {
+    width: 200px;
+    height: 200px;
+}
+
+.start-button:active {
+    transform: scale(1.05);
 }
 
 .pvp-menu {
@@ -215,40 +401,89 @@ input[type="text"] {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     gap: 10px;
 }
 
 .team-box input {
     width: 120px;
-    padding: 6px;
-    border-radius: 5px;
-    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.team-box input:focus {
+    outline: none;
+    border-color: #4488ff;
+    box-shadow: 0 0 15px rgba(68, 136, 255, 0.5);
+    transform: scale(1.05);
 }
 
 .register-btn {
-    padding: 6px 12px;
+    padding: 8px 16px;
     font-weight: bold;
-    border-radius: 8px;
-    border: 2px solid black;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.3);
     cursor: pointer;
     font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.register-btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.register-btn:active::before {
+    width: 200px;
+    height: 200px;
 }
 
 .register-btn.blue {
-    background-color: blue;
+    background: linear-gradient(135deg, #3366ff, #0044cc);
     color: white;
+    box-shadow: 0 4px 15px rgba(51, 102, 255, 0.4);
+}
+
+.register-btn.blue:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(51, 102, 255, 0.6);
 }
 
 .register-btn.red {
-    background-color: red;
+    background: linear-gradient(135deg, #ff3333, #cc0000);
     color: white;
+    box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4);
+}
+
+.register-btn.red:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 51, 51, 0.6);
+}
+
+.register-btn:active {
+    transform: translateY(-1px) scale(0.98);
 }
 
 .register-btn.disabled {
-    background-color: gray !important;
+    background: linear-gradient(135deg, #555, #333) !important;
     cursor: not-allowed;
-    color: white !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: none !important;
+    transform: none !important;
 }
 
 .disabled {
@@ -261,6 +496,17 @@ input[type="text"] {
     height: auto;
     display: block;
     margin: 0 auto 10px auto;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 .team-box button {
@@ -291,7 +537,7 @@ input[type="text"] {
 }
 
 #basketballHud {
-    display: none; /* ✅ hidden by default */
+    display: none;
 }
 
 
@@ -301,7 +547,7 @@ input[type="text"] {
     left: 50%;
     transform: translateX(-50%);
     display: none;
-    background-color: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.6);
     border-radius: 20px;
     padding: 15px 30px;
     color: white;
@@ -311,8 +557,9 @@ input[type="text"] {
     justify-content: space-between;
     min-width: 500px;
     z-index: 9999;
-    box-shadow: 0 0 15px rgba(255, 128, 0, 0.4);
+    box-shadow: 0 0 25px rgba(255, 128, 0, 0.6);
     gap: 60px;
+    border: 2px solid rgba(255, 140, 0, 0.4);
 }
 
 .hud-left, .hud-right {
@@ -323,29 +570,44 @@ input[type="text"] {
 
 .hud-team.blue {
     color: #3399ff;
+    text-shadow: 0 0 10px rgba(51, 153, 255, 0.5);
 }
 
 .hud-team.red {
     color: #ff4d4d;
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
 }
 
 .lobby-container {
-    background-color: #111;
-    border: 2px solid #ffa500;
-    box-shadow: 0 0 20px #ffa500;
-    padding: 15px 30px;
-    border-radius: 10px;
+    background: rgba(17, 17, 17, 0.7);
+    border: 3px solid #ffa500;
+    box-shadow: 0 0 30px #ffa500;
+    padding: 20px 30px;
+    border-radius: 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 300px;
+    min-width: 350px;
+    max-width: 500px;
     position: absolute;
-    top: 5%; /* Move near the top of the screen */
-    bottom: unset; /* Remove any bottom anchor */
+    top: 5%;
+    bottom: unset;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Arial', sans-serif;
     z-index: 1000;
+    animation: lobbyFadeIn 0.5s ease-out;
+}
+
+@keyframes lobbyFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
 }
 
 .lobby-title {
@@ -356,6 +618,7 @@ input[type="text"] {
     display: flex;
     align-items: center;
     gap: 8px;
+    text-shadow: 0 0 15px rgba(255, 165, 0, 0.6);
 }
 
 .lobby-teams-row {
@@ -369,16 +632,59 @@ input[type="text"] {
 
 .lobby-team {
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    flex: 1;
+}
+
+.team-header {
+    display: flex;
     gap: 5px;
     align-items: center;
 }
 
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.player-name {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.player-name:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+.lobby-blue .player-name {
+    color: #1e5a8f;
+}
+
+.lobby-red .player-name {
+    color: #8b2a2a;
+}
+
 .lobby-blue {
     color: #3399ff;
+    text-shadow: 0 0 10px rgba(51, 153, 255, 0.5);
 }
 
 .lobby-red {
     color: #ff4d4d;
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
 }
 
 .lobby-count {
@@ -388,43 +694,89 @@ input[type="text"] {
 .lobby-button-wrapper {
     text-align: center;
     width: 100%;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 10px;
 }
 
 .lobby-start {
-    background-color: #444;
+    background: linear-gradient(135deg, #333, #222);
     color: white;
-    padding: 8px 18px;
+    padding: 12px 24px;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 14px;
+    font-weight: bold;
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: 0.5;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
 .lobby-start.enabled {
-    background-color: orange;
+    background: linear-gradient(135deg, #28a745, #20873a) !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4) !important;
+}
+
+.lobby-start.enabled:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+}
+
+.lobby-start.enabled:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.lobby-cancel {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    color: white;
+    padding: 12px 24px;
+    border: 2px solid rgba(204, 0, 0, 0.5);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    opacity: 1;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 4px 15px rgba(255, 68, 68, 0.4);
+}
+
+.lobby-cancel:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 68, 68, 0.6);
+}
+
+.lobby-cancel:active {
+    transform: translateY(-1px) scale(0.98);
 }
 
 #resultOverlay {
-    position: absolute;
-    top: 35%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 999;
     display: flex;
     justify-content: center;
     align-items: center;
     pointer-events: none;
+    background: radial-gradient(circle, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.9) 100%);
+    animation: fadeIn 0.5s ease-in-out;
 }
 
 #resultMessage {
-    font-size: 64px;
+    font-size: 72px;
     font-family: 'Orbitron', sans-serif;
-    animation: pulse 1.5s infinite, glow 1.5s ease-in-out infinite alternate;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.3;
+    animation: scaleIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), pulse 2s ease-in-out infinite;
     text-shadow: 0 0 20px rgba(0,0,0,0.8);
     transition: color 0.5s;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 .hidden {
@@ -432,10 +784,28 @@ input[type="text"] {
     opacity: 0;
 }
 
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.15) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
 @keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
 }
 
 @keyframes glow {
@@ -448,13 +818,14 @@ input[type="text"] {
     top: 10%;
     left: 3%;
     width: 300px;
-    background-color: rgba(10, 10, 10, 0.85);
+    background: rgba(10, 10, 10, 0.7);
     padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 0 10px #000;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
     align-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
 .store-logo {
@@ -465,42 +836,55 @@ input[type="text"] {
 .store-buttons button,
 .purchase-button {
     margin: 5px;
-    padding: 10px 15px;
+    padding: 12px 18px;
     width: 90%;
     font-size: 16px;
     border: none;
-    border-radius: 6px;
-    background-color: #444;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #555, #333);
     color: white;
-    transition: background-color 0.3s;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .store-buttons button:hover,
 .purchase-button:hover {
-    background-color: #666;
+    background: linear-gradient(135deg, #777, #555);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.store-buttons button:active,
+.purchase-button:active {
+    transform: translateY(-1px);
 }
 
 .ball-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 12px;
     margin-top: 10px;
 }
 
 .ball-grid img {
     width: 100%;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 2px solid transparent;
 }
 
 .ball-grid img:hover {
+    transform: scale(1.1) rotate(5deg);
+    border-color: #FFD700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.ball-grid img:active {
     transform: scale(1.05);
 }
 
-.hidden {
-    display: none;
-}
 .logo-wrapper {
     text-align: center;
     margin-bottom: 15px;
@@ -523,7 +907,7 @@ input[type="text"] {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: 110px;
-    gap: 10px;
+    gap: 12px;
     overflow-y: auto;
     max-height: 360px;
     padding: 10px;
@@ -536,23 +920,27 @@ input[type="text"] {
     object-fit: cover;
     cursor: pointer;
     border: 2px solid transparent;
-    border-radius: 8px;
-    transition: 0.2s ease;
+    border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
 .ball-grid img:hover {
     border-color: #FFD700;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
 }
 
 button.disabled {
-    background-color: gray;
+    background: linear-gradient(135deg, #444, #222) !important;
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: 0.5;
 }
+
 .hud-score {
     color: white;
     font-weight: bold;
 }
+
 .solo-hud {
     position: absolute;
     top: 10%;
@@ -613,7 +1001,95 @@ button.disabled {
 }
 
 .hud-round {
-    font-size: 24px; /* make it same size as .hud-timer */
+    font-size: 24px;
     font-weight: bold;
     color: white;
+}
+
+/* Keybinds HUD at bottom */
+.keybinds-hud {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(20, 20, 20, 0.6);
+    border-radius: 12px;
+    z-index: 9998;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+    animation: keybindsFadeIn 0.5s ease-out;
+}
+
+@keyframes keybindsFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.keybind-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.keybind-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+    border-color: rgba(255, 140, 0, 0.5);
+}
+
+.keybind-key {
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #ff8c00, #ff4500);
+    padding: 4px 10px;
+    border-radius: 5px;
+    min-width: 32px;
+    text-align: center;
+    box-shadow:
+        0 4px 10px rgba(255, 69, 0, 0.4),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: 'Arial', sans-serif;
+    animation: keyPulse 2s ease-in-out infinite;
+}
+
+@keyframes keyPulse {
+    0%, 100% {
+        box-shadow:
+            0 4px 10px rgba(255, 69, 0, 0.4),
+            inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow:
+            0 4px 15px rgba(255, 140, 0, 0.6),
+            inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.keybind-label {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
 }
