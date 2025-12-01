@@ -37,8 +37,8 @@ return {
 
     -- Define blip settings
     blips = {
-        employer = { name = locale("blips.employer"), color = 59, sprite = 801, scale = 0.7, },
-        vehicle = { name = locale("blips.vehicle"), color = 59, sprite = 853, scale = 0.7, },
+        employer = { name = locale("blips.employer"), color = 59, sprite = 176, scale = 0.7, },
+        vehicle = { name = locale("blips.vehicle"), color = 59, sprite = 67, scale = 0.7, },
         point = { name = locale("blips.point"), color = 59, sprite = 270, scale = 0.5, },
     },
 

@@ -157,8 +157,8 @@ Config.Dealers = {
         Dealer = {
             name = 'Gaffer',--Dealers name
             model = 's_m_m_gaffer_01',--Dealers ped model, model names can be found @ https://docs.fivem.net/docs/game-references/ped-models/
-            pos = vector3(1383.91, -2079.43, 51.00),--Dealers positions
-            heading = 42.37,--Dealers heading
+            pos = vector3(1492.04, -2108.33, 76.12),--Dealers positions
+            heading = 270.34,--Dealers heading
             animation = {--This controls dealer animation, if you don't want this, make it to: animation = false
                 --Supported anim data format:
                     -- anim = ''
