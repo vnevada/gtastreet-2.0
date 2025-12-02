@@ -83,20 +83,60 @@
                     id="hudTotalRounds">1</span></div>
         </div>
     </div>
+
+    <!-- Keybinds HUD at bottom -->
+    <div class="keybinds-hud" id="keybindsHud" style="display: none;">
+        <div class="keybind-item">
+            <span class="keybind-key">F</span>
+            <span class="keybind-label">Target</span>
+        </div>
+        <div class="keybind-item">
+            <span class="keybind-key">Wheel</span>
+            <span class="keybind-label">Distance</span>
+        </div>
+        <div class="keybind-item">
+            <span class="keybind-key">Space</span>
+            <span class="keybind-label">Shoot</span>
+        </div>
+        <div class="keybind-item">
+            <span class="keybind-key">L Click</span>
+            <span class="keybind-label">Dunk</span>
+        </div>
+        <div class="keybind-item">
+            <span class="keybind-key">R Click</span>
+            <span class="keybind-label">Pass</span>
+        </div>
+        <div class="keybind-item">
+            <span class="keybind-key">R</span>
+            <span class="keybind-label">Dodge</span>
+        </div>
+        <div class="keybind-item">
+            <span class="keybind-key">Q</span>
+            <span class="keybind-label">Steal</span>
+        </div>
+    </div>
+
     <div id="lobbyHud" class="lobby-container" style="display: none;">
         <div class="lobby-title">
             🏀 <span>Match Lobby</span>
         </div>
         <div class="lobby-teams-row">
             <div class="lobby-team lobby-blue">
-                <span id="lobbyBlueName">Blue Team</span> <span class="lobby-count" id="lobbyBlueCount">0</span>
+                <div class="team-header">
+                    <span id="lobbyBlueName">Blue Team</span> <span class="lobby-count" id="lobbyBlueCount">0</span>
+                </div>
+                <div class="player-list" id="lobbyBluePlayers"></div>
             </div>
             <div class="lobby-team lobby-red">
-                <span id="lobbyRedName">Red Team</span> <span class="lobby-count" id="lobbyRedCount">0</span>
+                <div class="team-header">
+                    <span id="lobbyRedName">Red Team</span> <span class="lobby-count" id="lobbyRedCount">0</span>
+                </div>
+                <div class="player-list" id="lobbyRedPlayers"></div>
             </div>
         </div>
         <div class="lobby-button-wrapper">
             <button id="startMatchBtn" class="lobby-start" disabled>Start Match</button>
+            <button id="cancelMatchBtn" class="lobby-cancel">Cancel</button>
         </div>
     </div>
     <div id="resultOverlay" class="hidden">
@@ -125,14 +165,18 @@
     </div>
 
     <script>
-        let blueTeam = null, redTeam = null;
-        let hasRegisteredTeam = null;
-        let globalRegisteredBy = { blue: null, red: null };
+        // Store team data per spot
+        let teamsPerSpot = {}; // { [spot]: { blue: string, red: string } }
+        let registeredByPerSpot = {}; // { [spot]: { blue: playerID, red: playerID } }
+        let myRegisteredTeamPerSpot = {}; // { [spot]: "blue" | "red" | null }
+
         let hudInterval = null;
         let currentHudSpot = null;
         let currentLobbySpot = null;
         let myClientID = null;
         let selectedBallIndex = null;
+        let blockedModesPerSpot = {}; // Store blocked modes per spot: { [spot]: { solo: bool, pvp: bool } }
+        let lobbyPlayers = { blue: [], red: [] }; // Store player names for lobby
 
         window.addEventListener('message', function (event) {
             const data = event.data;
@@ -147,45 +191,153 @@
                 currentHudSpot = data.spot;
 
                 if (data.myID !== undefined) myClientID = data.myID;
-                if (data.registeredBy) globalRegisteredBy = data.registeredBy;
-                if (data.registered) hasRegisteredTeam = data.registered;
+
+                // Initialize spot data if not exists
+                if (!teamsPerSpot[data.spot]) {
+                    teamsPerSpot[data.spot] = { blue: null, red: null };
+                }
+                if (!registeredByPerSpot[data.spot]) {
+                    registeredByPerSpot[data.spot] = { blue: null, red: null };
+                }
+                if (!blockedModesPerSpot[data.spot]) {
+                    blockedModesPerSpot[data.spot] = { solo: false, pvp: false };
+                }
+
+                // Update spot-specific data
+                if (data.registeredBy) registeredByPerSpot[data.spot] = data.registeredBy;
+                myRegisteredTeamPerSpot[data.spot] = data.registered !== undefined ? data.registered : null;
+
+                console.log("Menu opened - spot:", data.spot, "myRegisteredTeam:", myRegisteredTeamPerSpot[data.spot]);
+
+                // Update blocked modes for this spot
+                blockedModesPerSpot[data.spot].solo = data.soloBlocked || false;
+                blockedModesPerSpot[data.spot].pvp = data.pvpBlocked || false;
 
                 document.getElementById('basketballMenu').style.display = 'block';
 
-                updateTeamNames(data.teams || {});
+                updateTeamNames(data.spot, data.teams || {});
 
-                if (!hasRegisteredTeam) {
+                const myTeam = myRegisteredTeamPerSpot[data.spot];
+                if (!myTeam) {
                     document.getElementById('modeSelection').style.display = 'block';
                     document.getElementById('pvpSection').style.display = 'none';
                     document.getElementById('soloSection').style.display = 'none';
+                    // Main menu: Hide back button, show close button
+                    document.getElementById('backBtn').style.display = 'none';
+                    document.getElementById('closeBtn').style.display = 'block';
                 } else {
                     document.getElementById('modeSelection').style.display = 'none';
                     document.getElementById('pvpSection').style.display = 'block';
                     document.getElementById('soloSection').style.display = 'none';
+                    // PVP registered page: Hide both buttons (player is locked in)
+                    document.getElementById('backBtn').style.display = 'none';
+                    document.getElementById('closeBtn').style.display = 'block';
                 }
 
-                document.getElementById('backBtn').style.display = hasRegisteredTeam ? 'none' : 'block';
-                document.getElementById('closeBtn').style.display = 'block';
+                // Apply blocking after displaying sections
+                applyBlockedModes();
             }
             else if (data.type === "hide") {
                 closeMenu();
             }
             else if (data.type === "updateTeams") {
-                if (data.registeredBy) globalRegisteredBy = data.registeredBy;
-                updateTeamNames(data.teams);
+                // Only update if this is for the currently viewed spot
+                if (data.spot !== undefined && currentHudSpot === data.spot) {
+                    // Initialize spot data if not exists
+                    if (!registeredByPerSpot[data.spot]) {
+                        registeredByPerSpot[data.spot] = { blue: null, red: null };
+                    }
+                    if (!blockedModesPerSpot[data.spot]) {
+                        blockedModesPerSpot[data.spot] = { solo: false, pvp: false };
+                    }
+
+                    if (data.registeredBy) registeredByPerSpot[data.spot] = data.registeredBy;
+                    if (data.soloBlocked !== undefined) blockedModesPerSpot[data.spot].solo = data.soloBlocked;
+                    if (data.pvpBlocked !== undefined) blockedModesPerSpot[data.spot].pvp = data.pvpBlocked;
+
+                    updateTeamNames(data.spot, data.teams);
+                }
+            }
+            else if (data.type === "updateBlockedModes") {
+                // Initialize if not exists
+                if (!blockedModesPerSpot[data.spot]) {
+                    blockedModesPerSpot[data.spot] = { solo: false, pvp: false };
+                }
+
+                // Update blocked modes for this spot
+                blockedModesPerSpot[data.spot].solo = data.soloBlocked || false;
+                blockedModesPerSpot[data.spot].pvp = data.pvpBlocked || false;
+
+                // Only apply to UI if menu is currently open for this spot
+                if (data.spot === currentHudSpot) {
+                    applyBlockedModes();
+                }
             }
             else if (data.type === "resetUI") {
-                blueTeam = null;
-                redTeam = null;
-                hasRegisteredTeam = null;
-                globalRegisteredBy = { blue: null, red: null };
+                const spot = data.spot || currentHudSpot;
 
+                // Reset spot-specific data
+                if (spot !== null) {
+                    teamsPerSpot[spot] = { blue: null, red: null };
+                    registeredByPerSpot[spot] = { blue: null, red: null };
+                    myRegisteredTeamPerSpot[spot] = null;
+                    blockedModesPerSpot[spot] = { solo: false, pvp: false };
+                }
+
+                // Reset all input fields
                 document.getElementById('blueNameInput').value = "";
                 document.getElementById('redNameInput').value = "";
                 document.getElementById('pvpMinutes').value = "";
                 document.getElementById('pvpRounds').value = "";
+                document.getElementById('soloTimeInput').value = "";
 
-                updateTeamNames({});
+                // Unlock all inputs
+                document.getElementById('blueNameInput').disabled = false;
+                document.getElementById('redNameInput').disabled = false;
+                document.getElementById('pvpMinutes').disabled = false;
+                document.getElementById('pvpRounds').disabled = false;
+                document.getElementById('soloTimeInput').disabled = false;
+
+                // Unlock and reset all buttons
+                const blueRegisterBtn = document.querySelector('.register-btn.blue');
+                const redRegisterBtn = document.querySelector('.register-btn.red');
+                const soloStartBtn = document.querySelector('.start-button');
+
+                if (blueRegisterBtn) {
+                    blueRegisterBtn.disabled = false;
+                    blueRegisterBtn.classList.remove('disabled');
+                    blueRegisterBtn.style.opacity = '1';
+                    blueRegisterBtn.style.cursor = 'pointer';
+                }
+
+                if (redRegisterBtn) {
+                    redRegisterBtn.disabled = false;
+                    redRegisterBtn.classList.remove('disabled');
+                    redRegisterBtn.style.opacity = '1';
+                    redRegisterBtn.style.cursor = 'pointer';
+                }
+
+                if (soloStartBtn) {
+                    soloStartBtn.disabled = false;
+                    soloStartBtn.style.opacity = '1';
+                    soloStartBtn.style.cursor = 'pointer';
+                }
+
+                // Clear lobby player lists
+                lobbyPlayers = { blue: [], red: [] };
+                updateLobbyPlayerLists();
+
+                // Reset the start match button state
+                const startMatchBtn = document.getElementById('startMatchBtn');
+                if (startMatchBtn) {
+                    startMatchBtn.disabled = true;
+                    startMatchBtn.classList.remove('enabled');
+                }
+
+                // Reset teams display if menu is open for this spot
+                if (currentHudSpot !== null) {
+                    updateTeamNames(currentHudSpot, {});
+                }
             } else if (data.type === "showSoloHud") {
                 currentHudSpot = data.spot;
 
@@ -197,6 +349,7 @@
                 const roundContainer = document.getElementById('hudRoundContainer');
 
                 hud.style.display = 'flex';
+                document.getElementById('keybindsHud').style.display = 'flex';
                 soloContainer.style.display = 'block';
 
                 soloScore.textContent = data.soloScore || 0;
@@ -218,6 +371,7 @@
                 hudInterval = setInterval(updateTimer, 1000);
             } else if (data.type === "hideSoloHud" && data.spot === currentHudSpot) {
                 document.getElementById("basketballHud").style.display = "none";
+                document.getElementById('keybindsHud').style.display = 'none';
                 currentHudSpot = null;
             } else if (data.type === "updateScoreHud" && data.spot === currentHudSpot) {
                 document.getElementById("hudBlueScore").innerText = data.teamA;
@@ -233,16 +387,53 @@
                 document.getElementById('lobbyBlueCount').textContent = data.teamA || 0;
                 document.getElementById('lobbyRedCount').textContent = data.teamB || 0;
 
+                // Update player lists
+                if (data.bluePlayers) lobbyPlayers.blue = data.bluePlayers;
+                if (data.redPlayers) lobbyPlayers.red = data.redPlayers;
+                updateLobbyPlayerLists();
+
                 const btn = document.getElementById('startMatchBtn');
-                btn.disabled = !data.buttonEnabled;
-                btn.classList.toggle('enabled', data.buttonEnabled);
-            } else if (data.type === "hideLobby" && data.spot === currentLobbySpot) {
-                document.getElementById("lobbyHud").style.display = "none";
-                currentLobbySpot = null;
+                console.log('[LOBBY] Button state:', data.buttonEnabled, 'TeamA:', data.teamA, 'TeamB:', data.teamB);
+                console.log('[LOBBY] Current button disabled:', btn.disabled, 'has enabled class:', btn.classList.contains('enabled'));
+
+                // Force clear all states
+                btn.classList.remove('enabled');
+                btn.classList.remove('disabled');
+                btn.removeAttribute('disabled');
+
+                // Set the correct state
+                if (data.buttonEnabled) {
+                    btn.disabled = false;
+                    btn.classList.add('enabled');
+                    console.log('[LOBBY] Button ENABLED - classList:', btn.classList.value, 'disabled attr:', btn.disabled);
+                } else {
+                    btn.disabled = true;
+                    btn.classList.remove('enabled');
+                    console.log('[LOBBY] Button DISABLED - classList:', btn.classList.value, 'disabled attr:', btn.disabled);
+                }
+            } else if (data.type === "hideLobby") {
+                // Hide lobby if it matches the spot OR if no specific spot is needed (game end)
+                if (!data.spot || data.spot === currentLobbySpot) {
+                    document.getElementById("lobbyHud").style.display = "none";
+                    currentLobbySpot = null;
+
+                    // Clear lobby player lists and counts
+                    lobbyPlayers = { blue: [], red: [] };
+                    document.getElementById('lobbyBlueCount').textContent = 0;
+                    document.getElementById('lobbyRedCount').textContent = 0;
+                    updateLobbyPlayerLists();
+
+                    // Reset the start match button state
+                    const btn = document.getElementById('startMatchBtn');
+                    btn.disabled = true;
+                    btn.classList.remove('enabled');
+                }
             } else if (data.type === "showHud") {
                 currentHudSpot = data.spot;
+                console.log('[HUD] Showing HUD, freezeTimer:', data.freezeTimer, 'time:', data.time);
 
                 document.getElementById("basketballHud").style.display = "flex";
+                document.getElementById('keybindsHud').style.display = 'flex';
 
                 document.getElementById("soloScoreContainer").style.display = "none"; // Hide solo mode score
                 document.getElementById("teamBlueContainer").style.display = "block";
@@ -259,7 +450,10 @@
                 const timerElement = document.getElementById("hudTimer");
                 let remaining = data.time || 0;
 
-                if (hudInterval) clearInterval(hudInterval);
+                if (hudInterval) {
+                    clearInterval(hudInterval);
+                    hudInterval = null;
+                }
 
                 const updateTimer = () => {
                     const mins = Math.floor(remaining / 60);
@@ -268,10 +462,44 @@
                     if (remaining > 0) remaining--;
                 };
 
+                // Show the initial time
                 updateTimer();
-                hudInterval = setInterval(updateTimer, 1000);
+
+                // Only start the countdown if freezeTimer is NOT set
+                if (!data.freezeTimer) {
+                    console.log('[HUD] Starting countdown immediately (no freeze)');
+                    hudInterval = setInterval(updateTimer, 1000);
+                } else {
+                    console.log('[HUD] Timer frozen, waiting for startHudCountdown signal');
+                }
+            } else if (data.type === "startHudCountdown") {
+                // Start the countdown after the freeze period
+                if (data.spot === currentHudSpot) {
+                    console.log('[HUD] Starting countdown after freeze');
+                    const timerElement = document.getElementById("hudTimer");
+                    const currentTime = timerElement.textContent.split(':');
+                    let remaining = parseInt(currentTime[0]) * 60 + parseInt(currentTime[1]);
+
+                    console.log('[HUD] Current time:', currentTime, 'Remaining seconds:', remaining);
+
+                    // Clear any existing interval first
+                    if (hudInterval) {
+                        clearInterval(hudInterval);
+                    }
+
+                    const updateTimer = () => {
+                        const mins = Math.floor(remaining / 60);
+                        const secs = remaining % 60;
+                        timerElement.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                        if (remaining > 0) remaining--;
+                    };
+
+                    hudInterval = setInterval(updateTimer, 1000);
+                    console.log('[HUD] Countdown started, interval ID:', hudInterval);
+                }
             } else if (data.type === "hideHud" && data.spot === currentHudSpot) {
                 document.getElementById("basketballHud").style.display = "none";
+                document.getElementById('keybindsHud').style.display = 'none';
                 currentHudSpot = null;
             } else if (data.type === "showResult") {
                 showResultMessage(data.result);
@@ -279,8 +507,22 @@
                 document.getElementById("storeMenu").style.display = "block";
             } else if (data.type === "updateLobbyButton" && data.spot === currentLobbySpot) {
                 const btn = document.getElementById('startMatchBtn');
-                btn.disabled = !data.buttonEnabled;
-                btn.classList.toggle('enabled', data.buttonEnabled);
+                console.log('[UPDATE BUTTON] Button state:', data.buttonEnabled);
+
+                // Force clear all states
+                btn.classList.remove('enabled');
+                btn.classList.remove('disabled');
+                btn.removeAttribute('disabled');
+
+                // Set the correct state
+                if (data.buttonEnabled) {
+                    btn.disabled = false;
+                    btn.classList.add('enabled');
+                    console.log('[UPDATE BUTTON] Button ENABLED - classList:', btn.classList.value);
+                } else {
+                    btn.disabled = true;
+                    console.log('[UPDATE BUTTON] Button DISABLED - classList:', btn.classList.value);
+                }
             } 
         });
 
@@ -351,6 +593,9 @@
             }
         }
         function registerTeam(team) {
+            const spot = currentHudSpot;
+            if (spot === null) return;
+
             const inputId = team === 'blue' ? 'blueNameInput' : 'redNameInput';
             const nameField = document.getElementById(inputId);
             const name = nameField.value.trim();
@@ -358,10 +603,14 @@
             const minutes = parseInt(document.getElementById('pvpMinutes').value) || 0;
             const rounds = parseInt(document.getElementById('pvpRounds').value) || 0;
 
+            // Get spot-specific registration status
+            const myTeam = myRegisteredTeamPerSpot[spot];
+            const teams = teamsPerSpot[spot] || { blue: null, red: null };
+
             // Allow registration to existing teams (name already set) if player not registered yet
-            if (!hasRegisteredTeam) {
+            if (!myTeam) {
                 // Use team name from input if it's still enabled, otherwise fallback to existing
-                const finalName = nameField.disabled ? (team === "blue" ? blueTeam : redTeam) : name;
+                const finalName = nameField.disabled ? teams[team] : name;
 
                 if (finalName) {
                     fetch(`https://${GetParentResourceName()}/registerTeam`, {
@@ -369,7 +618,7 @@
                         body: JSON.stringify({ team, name: finalName, minutes, rounds })
                     });
 
-                    hasRegisteredTeam = team;
+                    myRegisteredTeamPerSpot[spot] = team;
                 }
             }
         }
@@ -454,26 +703,35 @@
             const message = document.getElementById("resultMessage");
 
             overlay.classList.remove("hidden");
+            overlay.style.display = "flex";
 
             if (result === "win") {
-                message.textContent = "🏆 Your Team Wins!";
+                message.innerHTML = "🏆<br>VICTORY!<br><span style='font-size: 32px;'>Your Team Dominates!</span>";
                 message.style.color = "#00FF99";
+                message.style.textShadow = "0 0 30px #00FF99, 0 0 60px #00FF99, 0 0 90px #00FF99";
             } else if (result === "lose") {
-                message.textContent = "💀 Your Team Loses!";
+                message.innerHTML = "💀<br>DEFEAT<br><span style='font-size: 32px;'>Better Luck Next Time!</span>";
                 message.style.color = "#FF4444";
+                message.style.textShadow = "0 0 30px #FF4444, 0 0 60px #FF4444, 0 0 90px #FF4444";
             } else if (result === "draw") {
-                message.textContent = "⚖️ It's a Draw!";
+                message.innerHTML = "⚖️<br>DRAW!<br><span style='font-size: 32px;'>Evenly Matched!</span>";
                 message.style.color = "#FFD700";
+                message.style.textShadow = "0 0 30px #FFD700, 0 0 60px #FFD700, 0 0 90px #FFD700";
             }
 
             setTimeout(() => {
                 overlay.classList.add("hidden");
+                overlay.style.display = "none";
             }, 7000);
         }
 
-        function updateTeamNames(teams) {
-            blueTeam = teams.blue || null;
-            redTeam = teams.red || null;
+        function updateTeamNames(spot, teams) {
+            // Update teams for this spot
+            if (!teamsPerSpot[spot]) {
+                teamsPerSpot[spot] = { blue: null, red: null };
+            }
+            teamsPerSpot[spot].blue = teams.blue || null;
+            teamsPerSpot[spot].red = teams.red || null;
 
             const blueInput = document.getElementById('blueNameInput');
             const redInput = document.getElementById('redNameInput');
@@ -484,22 +742,27 @@
             const redButton = document.querySelector('.register-btn.red');
             const soloStart = document.querySelector('.start-button');
 
-            const lockSettings = !!globalRegisteredBy.blue || !!globalRegisteredBy.red;
+            // Get spot-specific data
+            const registeredBy = registeredByPerSpot[spot] || { blue: null, red: null };
+            const myTeam = myRegisteredTeamPerSpot[spot];
+            const blueTeam = teamsPerSpot[spot].blue;
+            const redTeam = teamsPerSpot[spot].red;
 
-            const alreadyRegistered = hasRegisteredTeam !== null;
+            const lockSettings = !!registeredBy.blue || !!registeredBy.red;
+            const alreadyRegistered = myTeam !== null && myTeam !== undefined;
 
             // Lock team name inputs if names are already set
             blueInput.disabled = !!blueTeam;
             redInput.disabled = !!redTeam;
 
             // Logic to allow joining existing teams
-            blueButton.disabled = (hasRegisteredTeam && hasRegisteredTeam !== "blue") || false;
-            redButton.disabled = (hasRegisteredTeam && hasRegisteredTeam !== "red") || false;
+            blueButton.disabled = (myTeam && myTeam !== "blue") || false;
+            redButton.disabled = (myTeam && myTeam !== "red") || false;
 
             // If this player is already registered on a team, disable both buttons
-            if (hasRegisteredTeam === "blue") {
+            if (myTeam === "blue") {
                 blueButton.disabled = true;
-            } else if (hasRegisteredTeam === "red") {
+            } else if (myTeam === "red") {
                 redButton.disabled = true;
             }
 
@@ -511,6 +774,9 @@
             minutesInput.disabled = lockSettings;
             roundsInput.disabled = lockSettings;
             soloStart.disabled = lockSettings;
+
+            // Reapply blocked modes after updating team names
+            applyBlockedModes();
         }
 
         function closeMenu() {
@@ -531,6 +797,91 @@
                 body: JSON.stringify({ spot: currentLobbySpot })
             });
         });
+
+        document.getElementById('cancelMatchBtn').addEventListener('click', () => {
+            if (!currentLobbySpot) return;
+
+            fetch(`https://${GetParentResourceName()}/cancelMatch`, {
+                method: 'POST',
+                body: JSON.stringify({ spot: currentLobbySpot })
+            });
+        });
+
+        function updateLobbyPlayerLists() {
+            const blueList = document.getElementById('lobbyBluePlayers');
+            const redList = document.getElementById('lobbyRedPlayers');
+
+            // Clear existing lists
+            blueList.innerHTML = '';
+            redList.innerHTML = '';
+
+            // Add blue team players
+            lobbyPlayers.blue.forEach(playerName => {
+                const playerDiv = document.createElement('div');
+                playerDiv.className = 'player-name';
+                playerDiv.textContent = playerName;
+                blueList.appendChild(playerDiv);
+            });
+
+            // Add red team players
+            lobbyPlayers.red.forEach(playerName => {
+                const playerDiv = document.createElement('div');
+                playerDiv.className = 'player-name';
+                playerDiv.textContent = playerName;
+                redList.appendChild(playerDiv);
+            });
+        }
+
+        function applyBlockedModes() {
+            const soloStartBtn = document.querySelector('.start-button');
+            const blueRegisterBtn = document.querySelector('.register-btn.blue');
+            const redRegisterBtn = document.querySelector('.register-btn.red');
+
+            // Get blocked modes for the current spot
+            const currentBlockedModes = blockedModesPerSpot[currentHudSpot] || { solo: false, pvp: false };
+            const soloBlocked = currentBlockedModes.solo;
+            const pvpBlocked = currentBlockedModes.pvp;
+
+            // Block solo start button if PVP is active
+            if (soloStartBtn) {
+                soloStartBtn.disabled = soloBlocked;
+                soloStartBtn.style.opacity = soloBlocked ? '0.5' : '1';
+                soloStartBtn.style.cursor = soloBlocked ? 'not-allowed' : 'pointer';
+            }
+
+            // Block PVP register buttons if Solo is active
+            if (blueRegisterBtn) {
+                if (pvpBlocked) {
+                    blueRegisterBtn.disabled = true;
+                    blueRegisterBtn.style.opacity = '0.5';
+                    blueRegisterBtn.style.cursor = 'not-allowed';
+                } else {
+                    // Only re-enable if not already disabled by other logic
+                    const alreadyRegisteredBlue = hasRegisteredTeam && hasRegisteredTeam !== "blue";
+                    if (!alreadyRegisteredBlue && !blueRegisterBtn.classList.contains('disabled')) {
+                        blueRegisterBtn.disabled = false;
+                        blueRegisterBtn.style.opacity = '1';
+                        blueRegisterBtn.style.cursor = 'pointer';
+                    }
+                }
+            }
+
+            if (redRegisterBtn) {
+                if (pvpBlocked) {
+                    redRegisterBtn.disabled = true;
+                    redRegisterBtn.style.opacity = '0.5';
+                    redRegisterBtn.style.cursor = 'not-allowed';
+                } else {
+                    // Only re-enable if not already disabled by other logic
+                    const alreadyRegisteredRed = hasRegisteredTeam && hasRegisteredTeam !== "red";
+                    if (!alreadyRegisteredRed && !redRegisterBtn.classList.contains('disabled')) {
+                        redRegisterBtn.disabled = false;
+                        redRegisterBtn.style.opacity = '1';
+                        redRegisterBtn.style.cursor = 'pointer';
+                    }
+                }
+            }
+        }
 
     </script>
 </body>

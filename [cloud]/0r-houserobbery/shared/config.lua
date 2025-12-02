@@ -12,7 +12,7 @@ Config.DefaultProfilePhoto = 'https://r2.fivemanage.com/PRMGg8LOew8Wiszjkbwm3/ex
 
 Config.RobberyTimeRestriction = true -- If true, robbery can only be done between start and end time
 Config.RobberyEndTime = 6 -- 6 AM
-Config.RobberyStartTime = 22 -- 10 PM
+Config.RobberyStartTime = 17 -- 10 PM
 
 Config.TimeToResetItem = 25
 
@@ -27,12 +27,12 @@ Config.ProcessTimes = { -- Time in minute for each process
     ['deliver_items'] = 15,
 }
 
-Config.PoliceAlert = 20 -- Percentage chance to alert police when robbery is started
+Config.PoliceAlert = 30 -- Percentage chance to alert police when robbery is started
 Config.PoliceOnDutyRequired = 0 -- Minimum number of police on duty required to start a robbery
 Config.PoliceJobName = "police" -- Job name for police, used for alerts and checks
 
 Config.MoneySettings = { -- Settings for money rewards
-    chance = 20, -- Percentage chance to get money from a robbery
+    chance = 35, -- Percentage chance to get money from a robbery
     min = 100, -- Minimum amount of money to get
     max = 500, -- Maximum amount of money to get
     item = { -- Item settings for money
@@ -67,7 +67,7 @@ Config.LootSettings = { -- Settings for loot in the robbery
         'medium', 'medium', 'medium' -- Easy difficulty for all loot
     },
     keys = { -- Keys for loot interaction
-        'q', 'w', 'a', 's', 'd', 'r' -- Keys used for loot interaction
+    'q', 'm', 'e', 't', 'a', 'k', 'x', 's', 'r', 'c', 'p', 'j', 'u', 'v', 'h', 'w', 'l', 'n', 'y', 'g', 'f', 'b', 'i', 'o', 'd', 'z' -- Keys used for loot interaction
     },
 }
 
@@ -136,7 +136,7 @@ Config.MarketPlace = { -- Settings for the market place
     },
     ['0r_diamond_ring'] = {
         item = '0r_diamond_ring', -- Item name for diamond ring
-        price = 500, -- Price for diamond ring in the market
+        price = 200, -- Price for diamond ring in the market
         label = 'Diamond Ring', -- Item label for diamond ring
         description = 'A beautiful diamond ring.', -- Item description for diamond ring
         min = 1, -- Minimum amount of diamond ring to sell
@@ -144,7 +144,7 @@ Config.MarketPlace = { -- Settings for the market place
     },
     ['goldchain'] = {
         item = 'goldchain', -- Item name for gold chain
-        price = 300, -- Price for gold chain in the market
+        price = 200, -- Price for gold chain in the market
         label = 'Gold Chain', -- Item label for gold chain
         description = 'A shiny gold chain.', -- Item description for gold chain
         min = 1, -- Minimum amount of gold chain to sell
@@ -184,7 +184,7 @@ Config.MarketPlace = { -- Settings for the market place
     },
     ['0r_rolex'] = {
         item = '0r_rolex', -- Item name for rolex
-        price = 1000, -- Price for rolex in the market
+        price = 500, -- Price for rolex in the market
         label = 'Rolex', -- Item label for rolex
         description = 'A luxury Rolex watch.', -- Item description for rolex
         min = 1, -- Minimum amount of rolex to sell
@@ -198,9 +198,9 @@ Config.MarketPlace = { -- Settings for the market place
         min = 1, -- Minimum amount of pistol ammo to sell
         max = 50, -- Maximum amount of pistol ammo to sell
     },
-    ['meth'] = {
-        item = 'meth', -- Item name for meth
-        price = 300, -- Price for meth in the market
+    ['haze_weed'] = {
+        item = 'haze_weed', -- Item name for meth
+        price = 70, -- Price for meth in the market
         label = 'Meth', -- Item label for meth
         description = 'A bag of high-quality methamphetamine.', -- Item description for meth
         min = 1, -- Minimum amount of meth to sell

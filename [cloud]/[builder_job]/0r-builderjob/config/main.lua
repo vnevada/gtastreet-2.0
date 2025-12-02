@@ -63,22 +63,42 @@ Config.CleanMoney = {
 Config.JobClothing = {
     active = true, -- Enable or disable job-specific clothing.
     outfit = {
-        -- QB/QBOX
-        male = {
-            ["t-shirt"] = { item = 22, texture = 0 },
-            ["torso2"] = { item = 56, texture = 0 },
-            ["pants"] = { item = 9, texture = 4 },
-            ["shoes"] = { item = 27, texture = 0 },
-            ["arms"] = { item = 0, texture = 0 },
-            
-        },
-        female = {
-            ["t-shirt"] = { item = 0, texture = 0 },
-            ["torso2"] = { item = 56, texture = 0 },
-            ["pants"] = { item = 9, texture = 0 },
-            ["shoes"] = { item = 25, texture = 0 },
-            ["arms"] = { item = 74, texture = 0 },
-        },
+    [`mp_m_freemode_01`] = {--Male
+        tshirt_1 = 181,
+        tshirt_2 = 0,
+        arms     = 0,
+        torso_1  = 22,
+        torso_2  = 0,
+        pants_1  = 9,
+        pants_2  = 4,
+        shoes_1 = 27,
+        shoes_2 = 0,
+        chain_1 = 0,
+        chain_2 = 0,
+        glasses_1 = 0,
+        glasses_2 = 0,
+        ears_1 = 0,
+        ears_2 = 0,
+        helmet_1 = 146,
+        helmet_2 = 3,
+},
+    [`mp_f_freemode_01`] = {--Female
+        tshirt_1 = 256,
+        tshirt_2 = 3,
+        arms     = 231,
+        torso_1  = 328,
+        torso_2  = 0,
+        pants_1  = 208,
+        pants_2  = 0,
+        shoes_1 = 29,
+        shoes_2 = 0,
+        chain_1 = 0,
+        chain_2 = 0,
+        glasses_1 = 0,
+        glasses_2 = 0,
+        ears_1 = 0,
+        ears_2 = 0,
+}
     },
 }
 
