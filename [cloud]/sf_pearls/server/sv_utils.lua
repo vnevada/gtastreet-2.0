@@ -15,7 +15,7 @@ local framework = Lib.Framework.Functions.GetFrameworkName()
 
 -- inventory setting
 local invSetting = Config.Setting.Inventory
-
+ 
 -- inventory name folders 
 local qb_inventory = Config.NameResource.qb_inventory
 local ox_inventory = Config.NameResource.ox_inventory
@@ -25,18 +25,19 @@ local tgiann_inventory = Config.NameResource.tgiann_inventory
 local core_inventory = Config.NameResource.core_inventory
 local origen_inventory = Config.NameResource.origen_inventory
 local ak47_inventory = Config.NameResource.ak47_inventory
+local jpr_inventory = Config.NameResource.jpr_inventory
 
 -- Dont touch this if you dont know that you do
 -- this to get items list for inventorys not support get item label
 local itemsList = {}
 CreateThread(function()
-    -- waiting inventory detect any inventory are you using 
+    -- waiting inventory detect
     while invSetting == 'auto-detect' do Wait(500) end
 
-    if invSetting == 'qb-inventory' or invSetting == 'qb-inventory-old' then
-        itemsList = exports.sf_lib:getQBShared().Items
-    elseif invSetting ==  'core_inventory' then
+    if invSetting ==  'core_inventory' then
         itemsList = exports[core_inventory]:getItemsList()
+    elseif framework == 'QBCore' or framework == 'Qbox' then
+        itemsList = exports.sf_lib:getQBShared().Items
     end
 end)
 
@@ -65,9 +66,17 @@ function getItemLabel(item)
     elseif invSetting ==  'ak47_inventory' then
         local itemData = exports[ak47_inventory]:Items(item)
         return itemData.label or configItems[item]
+    elseif invSetting ==  'jpr-inventory' then
+        if framework == 'QBCore' or framework == 'Qbox' then
+            local itemData = itemsList[item]
+        
+            return itemData?.label or configItems[item]
+        elseif framework == 'ESX' then
+            return exports[jpr_inventory]:GetItemLabel(item) or configItems[item]
+        end
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [get item label] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [get item label] in [**/server/sv_utils]')
         return configItems[item]
 
     end 
@@ -120,9 +129,11 @@ function hasItem(source, item, amount)
         end
         
         return false
+    elseif invSetting ==  'jpr-inventory' then
+        return exports[jpr_inventory]:HasItem(source, item, amount)
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [has item] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [has item] in [**/server/sv_utils]')
         return false
 
     end 
@@ -163,9 +174,11 @@ function addItem(source, item, amount, metadata)
     elseif invSetting ==  'ak47_inventory' then
         exports[ak47_inventory]:AddItem(source, item, amount, nil, metadata)
         return true
+    elseif invSetting ==  'jpr-inventory' then
+        return exports[jpr_inventory]:AddItem(source, item, amount, nil, metadata, 'burgershot-restaurant')
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [add item] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [add item] in [**/server/sv_utils]')
         return false
 
     end   
@@ -207,9 +220,11 @@ function removeItem(source, item, amount, slot)
     elseif invSetting ==  'ak47_inventory' then
         exports[ak47_inventory]:RemoveItem(source, item, amount, slot)
         return true
+    elseif invSetting ==  'jpr-inventory' then
+        return exports[jpr_inventory]:RemoveItem(source, item, amount, slot, 'burgershot-restaurant')
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [remove item] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [remove item] in [**/server/sv_utils]')
         return false
 
     end 
@@ -241,9 +256,11 @@ function canAddItem(source, item, amount)
         return exports[origen_inventory]:canCarryItem(source, item, amount)
     elseif invSetting ==  'ak47_inventory' then
         return exports[ak47_inventory]:CanAddItem(source, item, amount)
+    elseif invSetting ==  'jpr-inventory' then
+        return exports[jpr_inventory]:CanAddItem(source, item, amount)
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [can add item] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [can add item] in [**/server/sv_utils]')
         return false
 
     end 
@@ -259,12 +276,12 @@ function openStash(source, id, label, slots, weight)
     if invSetting == 'qb-inventory' then
         exports[qb_inventory]:OpenInventory(source, id, { label = label, maxweight = weight, slots = slots })
     elseif invSetting == 'qb-inventory-old' then
-        -- you can find this event in [sf_pearls/client/cl_utils]
+        -- you can find this event in [**/client/cl_utils]
         TriggerClientEvent('sf_pearls:client:openStash-qb-inventory', source, id, slots, weight, label)
     elseif invSetting == 'ox_inventory' then
         exports[ox_inventory]:forceOpenInventory(source, 'stash', id)
     elseif invSetting == 'codem-inventory' then
-        -- you can find this event in [sf_pearls/client/cl_utils]
+        -- you can find this event in [**/client/cl_utils]
         TriggerClientEvent('sf_pearls:client:openStashByClient', source, id, slots, weight, label)
     elseif invSetting == 'qs-inventory' then
         exports[qs_inventory]:RegisterStash(source, id, slots, weight)
@@ -280,9 +297,15 @@ function openStash(source, id, label, slots, weight)
         exports[origen_inventory]:OpenInventory(source, 'stash', id)
     elseif invSetting ==  'ak47_inventory' then
         exports[ak47_inventory]:OpenInventory(source, id)
+    elseif invSetting ==  'jpr-inventory' then
+        exports[jpr_inventory]:OpenInventory(source, id, { 
+            label = label, 
+            maxweight = weight, 
+            slots = slots
+        })
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [open inventory stash] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [open inventory stash] in [**/server/sv_utils]')
         
     end 
 end
@@ -319,9 +342,11 @@ function clearInventoryStash(stashId)
         -- not supported by origen inventory to clear trashes
     elseif invSetting ==  'ak47_inventory' then
         exports[ak47_inventory]:ClearInventory(stashId)
+    elseif invSetting ==  'jpr-inventory' then
+        -- not supported in this script
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [clear inventory stash] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [clear inventory stash] in [**/server/sv_utils]')
         
     end
 end
@@ -350,15 +375,17 @@ function registerStash(stashId, label, slots, weight)
     elseif invSetting ==  'origen_inventory' then
         exports[origen_inventory]:registerStash(stashId, {label = label, slots = slots, weight = weight})
     elseif invSetting ==  'ak47_inventory' then
-        exports[ak47_inventory]:CreateInventory(stashId, {
+        exports[ak47_inventory]:LoadInventory(stashId, {
             label = label,
             maxWeight = weight,
             slots = slots,
             type = 'stash',
         })
+    elseif invSetting ==  'jpr-inventory' then
+        -- No register stash in qs-inventory
     else
         -- add your custom code there
-        lib.print.error('Setup your custom [register inventory stash] in [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom [register inventory stash] in [**/server/sv_utils]')
         
     end
 end
@@ -367,40 +394,20 @@ end
 ---@param itemName string | item name to useable
 ---@param onUse function | function run when use this item
 function createUsableItem(itemName, onUse)
-    if invSetting == 'qb-inventory' or invSetting == 'qb-inventory-old' then
-        if framework == 'QBCore' then
-            Core.Functions.CreateUseableItem(itemName, function(source, item)
-                onUse(source, item.slot, item.info)
-            end)
-        end       
-    elseif invSetting == 'codem-inventory' or invSetting == 'tgiann-inventory' or invSetting == 'core_inventory' or invSetting ==  'ak47_inventory' then
-        if framework == 'QBCore' then
-            Core.Functions.CreateUseableItem(itemName, function(source, item)
-                onUse(source, item.slot, item.metadata or item.info)
-            end)
-        elseif framework == 'ESX' then
-            Core.RegisterUsableItem(itemName, function(source, item)
-                onUse(source, item.slot, item.metadata or item.info)
-            end)
-        elseif framework == 'Qbox' then
-            exports.qbx_core:CreateUseableItem(itemName, function(source, item)
-                onUse(source, item.slot, item.metadata or item.info)
-            end)
-        end  
-    elseif invSetting == 'ox_inventory' then
+    if invSetting == 'ox_inventory' then
         if framework == 'QBCore' then
             Core.Functions.CreateUseableItem(itemName, function(source, nameItem, item)
-                local itemData if item then itemData = item else itemData = nameItem end
+                local itemData = (item and type(item) == 'string') and item or nameItem
                 onUse(source, itemData.slot, itemData.metadata)
             end)
         elseif framework == 'ESX' then
             Core.RegisterUsableItem(itemName, function(source, nameItem, item)
-                local itemData if item then itemData = item else itemData = nameItem end
+                local itemData = (item and type(item) == 'string') and item or nameItem
                 onUse(source, itemData.slot, itemData.metadata)
             end)
         elseif framework == 'Qbox' then
             exports.qbx_core:CreateUseableItem(itemName, function(source, nameItem, item)
-                local itemData if item then itemData = item else itemData = nameItem end
+                local itemData = (item and type(item) == 'string') and item or nameItem
                 onUse(source, itemData.slot, itemData.metadata)
             end)
         end 
@@ -413,9 +420,21 @@ function createUsableItem(itemName, onUse)
             onUse(source, item.slot, item.info or item.metadata)
         end)
     else
-        -- add your custom code there
-        lib.print.error('Setup your custom [create usable item] in [sf_pearls/server/sv_utils]')
-
+        -- 'qb-inventory' / 'qb-inventory-old' / 'jpr-inventory' / 
+        -- 'codem-inventory' / 'tgiann-inventory' / 'core_inventory' / 'ak47_inventory'
+        if framework == 'QBCore' then
+            Core.Functions.CreateUseableItem(itemName, function(source, item)
+                onUse(source, item.slot, item.metadata or item.info)
+            end)
+        elseif framework == 'ESX' then
+            Core.RegisterUsableItem(itemName, function(source, item)
+                onUse(source, item.slot, item.metadata or item.info)
+            end)
+        elseif framework == 'Qbox' then
+            exports.qbx_core:CreateUseableItem(itemName, function(source, item)
+                onUse(source, item.slot, item.metadata or item.info)
+            end)
+        end 
     end
 end
 
@@ -461,8 +480,7 @@ function addHungerThirst(source, hunger, thirst, stress)
             end
             Player(source).state:set('Hunger', sum, true)
         end
-        
-        
+
         if thirst then
             local curr = Player(source).state.Thirst
             local sum = thirst + curr
@@ -501,7 +519,7 @@ function addHungerThirst(source, hunger, thirst, stress)
         end      
     else
         -- add your custom code there
-        lib.print.error('Setup your custom framework [hunger && thirst && stress] in [sf_lib/Bridge/**] && [sf_pearls/server/sv_utils]')
+        lib.print.error('Setup your custom framework [hunger && thirst && stress] in [sf_lib/Bridge/**] && [**/server/sv_utils]')
 
     end
 end

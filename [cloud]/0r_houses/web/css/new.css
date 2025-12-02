@@ -1,0 +1,1757 @@
+body {
+    overflow: hidden;
+    margin: 0;
+}
+
+.newhouse-container {
+    width: 1155px;
+    height: 703px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    background: #121212;
+    position:absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    display: none;
+    bottom: 0;
+    margin: auto;
+    background-image: url('/web/assets/background.png');
+    background-size: cover; /* Resmi div'in boyutlarına sığdırır ve en-boy oranını korur */
+    background-position: center; /* Resmi ortalar */
+    background-repeat: no-repeat; /* Resmin tekrarlanmasını engeller */
+}
+
+.newhouse-cont-header {
+    width: 92%;
+    height: 5.5rem;
+    background: transparent;
+    position: relative;
+    top: 2rem;
+    margin: auto;
+}
+
+.newhouse-cont-header h3 {
+    flex-shrink: 0;
+    color: #5ECDA8;
+    text-shadow: 0px 0px 10px rgba(67, 255, 187, 0.42);
+    font-family: Poppins;
+    font-size: 20px;
+    margin: auto;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.newhouse-cont-header h5 {
+    color: #A0A0A0;
+    font-family: Poppins;
+    font-size: 13px;
+    margin: auto;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.newhouse-container-part {
+    width: 92%;
+    height: 1px;
+    flex-shrink: 0;
+    background: #5C5C5C;
+    margin: auto;
+}
+
+.newhouse-navbar {
+    background: transparent;
+    width: 8rem;
+    height: 36rem;
+    float: left;
+    position: relative;
+    left: 2.7rem;
+}
+
+.newhouse-vertical {
+    width: 1px;
+    height: 87%;
+    float: left;
+    flex-shrink: 0;
+    background: #585858;
+}
+
+.newhouse-navbar-item {
+    background: transparent;
+    width: 3rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-left: 1rem;
+    margin-top: .5rem;
+    justify-content: center;
+    height: 3rem;
+}
+
+.newhouse-navbar-item span {
+    font-size: 1.8rem;
+    color: #a0c2b6;
+    transition: .5s;
+    text-shadow: 0px 0px 30px #8AABA0;
+}
+
+.newhouse-openedmenu {
+    color: #41dca9 !important;
+    text-shadow: 0px 0px 30px #53FFC6 !important;
+}
+
+.newhouse-navbar-item:hover .material-symbols-outlined {
+    transition: .5s;
+    text-shadow: 0px 0px 50px #b6e7d6;
+}
+
+.newhouse-mainpage {
+    background-color: transparent;
+    float: left;
+    width: 60rem;
+    z-index: 100;
+    height: 38rem;
+}
+
+.newhouse-mainpage-50 {
+    width: 50%;
+    height: 38rem;
+    float: left;
+    background: transparent;
+}
+
+.newhouse-mainpage-50 h4 {
+    color: #687A73;
+    font-family: Poppins;
+    font-size: 16px;
+    text-transform: uppercase;
+    position: relative;
+    margin: 0;
+    top: 1.5rem;
+    left: 2rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-mainpage-searchbar {
+    width: 28rem;
+    height: 47px;
+    position: relative;
+    left: 2rem;
+    top: 2rem;
+    flex-shrink: 0;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.newhouse-mainpage-searchbar-left {
+    float: left;
+    width: 3.6rem;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background: transparent;
+    height: 100%;
+}
+
+.newhouse-mainpage-searchbar-left span {
+    font-size: 1.4rem;
+    color: #525B57;
+}
+
+.newhouse-mainpage-searchbar-right {
+    float: left;
+    display: flex;
+    width: 23rem;
+    align-items: center;
+    background: transparent;
+    height: 100%;
+}
+
+.newhouse-mainpage-searchbar-right input {
+    color: #8D9792;
+    font-family: Poppins;
+    font-size: 15px;
+    background: transparent;
+    border: 1px;
+    font-style: normal;
+    width: 22rem;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.newhouse-mainpage-list-item-right-button 
+
+input:focus, .newhouse-createThemeList-item input:focus, .newhouse-editscreen-houseinfo input:focus, .newhouse-mainpart-option-right input:focus, .newhouse-infopart-option input:focus, .permission-list-item-left input, .door-list-item-right-input:focus {
+    outline: 0;
+}
+
+.newhouse-mainpage-searchbar-right input {
+    outline: 0;
+}
+
+.newhouse-mainpage-list {
+    width: 93%;
+    height: 79%;
+    background-color: transparent;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    left: 2rem;
+    top: 2.5rem;
+}
+
+.newhouse-mainpage-list-item {
+    border-radius: 2px;
+    width: 100%;
+    height: 120px;
+    position: relative;
+    top: -0.5rem;
+    margin-top: .5rem;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.newhouse-mainpage-list-item-left {
+    background: transparent;
+    width: 11rem;
+    height: 100%;
+    float: left;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.newhouse-mainpage-list-item-left img {
+    width: 100%;
+    height: 100%;
+}
+
+.newhouse-mainpage-list-item-right {
+    background: transparent;
+    width: 16.8rem;
+    height: 100%;
+    float: left;
+}
+
+.newhouse-mainpage-list-item-right h5 {
+    color: #DBDBDB;
+    font-family: Poppins;
+    margin: auto;
+    font-size: 18px;
+    position: relative;
+    text-transform: uppercase;
+    left: 1.5rem;
+    top: .8rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.newhouse-mainpage-list-item-right h6 {
+    color: #AAB6B1;
+    font-family: Poppins;
+    font-size: 11px;
+    margin: auto;
+    position: relative;
+    left: 1.5rem;
+    top: .7rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.newhouse-mainpage-list-item-right-buttons {
+    width: fit-content;
+    height: 1rem;
+    flex-shrink: 0;
+    position: absolute;
+    border-radius: 1px;
+    display: flex;
+    right: 0;
+    top: 0;
+    background: transparent;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888; 
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: black;
+  }
+
+.newhouse-mainpage-list-item-right-button {
+    width: 1rem;
+    height: 1rem;
+    position: relative;
+    margin-right: .2rem;
+    top: .22rem;
+    cursor: pointer;
+    float: left;
+    border-radius: .1rem;
+    background: #55b987;
+}
+
+.newhouse-mainpage-list-item-right h3 {
+    color: #d1f1e6;
+    font-family: Poppins;
+    font-size: 20px;
+    font-style: normal;
+    position: relative;
+    margin: auto;
+    top: 1.5rem;
+    left: 1.4rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-mainpage-list-item-center {
+    background-color: transparent;
+    width: 100%;
+    height: 100%;
+}
+
+.newhouse-mainpage-list-item-center h5 {
+    color: #DBDBDB;
+    font-family: Poppins;
+    position: relative;
+    left: 1rem;
+    top: .5rem;
+    margin: 0;
+    font-size: 18px;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-mainpage-list-item-center h3 {
+    color: #AAB6B1;
+    font-family: Poppins;
+    font-size: 12px;
+    position: relative;
+    left: 1rem;
+    top: .3rem;
+    font-style: normal;
+    text-transform: uppercase;
+    margin: 0;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.newhouse-mainpage-arealist {
+    background-color: #232222;
+    width: 26rem;
+    position: relative;
+    left: 1rem;
+    border-radius: .1rem;
+    top: .5rem;
+    overflow: auto;
+    height: 3.6rem;
+}
+
+.newhouse-mainpage-arealist-item {
+    background-color: #343c3a;
+    width: fit-content;
+    cursor: pointer;
+    height: fit-content;
+    position: relative;
+    margin-left: .3rem;
+    margin-top: .3rem;
+}
+
+.newhouse-mainpage-arealist-item p {
+    color: #ccc;
+    font-size: .7rem;
+    padding: .2rem;
+    font-weight: 500;
+    margin: 0;
+    font-family: Poppins;
+}
+
+#mainPage {display: block;}
+#settingsPage {display: none;}
+
+.newhouse-settingspage-permission-list {
+    width: 21rem;
+    height: 13rem;
+    position: relative;
+    float: left;
+    left: 2rem;
+    top: 1.2rem;
+    background: transparent;
+}
+
+.newhouse-settingspage-permission-list h1 {
+    color: rgba(182, 227, 212, 0.55);
+    font-family: Poppins;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin: auto;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.permissions-list {
+    background-color: transparent;
+    width: 100%;
+    height: 11.3rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.permission-list-item {
+    background-color: transparent;
+    width: 100%;
+    border-radius: .1rem;
+    margin-top: .5rem;
+    height: 3rem;
+}
+
+.permission-list-item-left {
+    background-color: #c1e4d824;
+    width: 85%;
+    float: left;
+    height: 100%;
+    border-radius: 0.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.permission-list-item-right {
+    background-color: #c1e4d824;
+    width: 13%;
+    float: left;
+    height: 100%;
+    cursor: pointer;
+    margin-left: .3rem;
+    border-radius: 0.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.permission-list-item-left p {
+    color: #9fa5a4;
+    font-family: Poppins;
+}
+
+.permission-list-item-right span {
+    color: #9fa5a4;
+    font-size: 18px;
+}
+
+.permission-list-item-left input {
+    background-color: transparent;
+    width: 76%;
+    height: 1rem;
+    font-weight: 500;
+    color: #9fa5a4;
+    font-size: .9rem;
+    font-family: Poppins;
+    border: 1px;
+}
+
+.newhouse-theme-list {
+    background: transparent;
+    width: 38rem;
+    height: 15.3rem;
+    position: relative;
+    left: 4rem;
+    top: 1rem;
+    float: left;
+}
+
+.newhouse-theme-list h3 {
+    color: rgba(182, 227, 212, 0.55);
+    font-family: Poppins;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    margin: auto;
+    line-height: normal;
+}
+
+.newhouse-theme-list-part {
+    background: transparent;
+    width: 38rem;
+    height: 11rem;
+    left: .2rem;
+    border-radius: .1rem;
+    overflow: auto;
+    top: .7rem;
+    position: relative;
+} 
+
+.newhouse-theme-list-part-item {
+    width: 18rem;
+    height: 5.2rem;
+    margin-left: .5rem;
+    position: relative;
+    float: left;
+    left: -0.5rem;
+    top: -0.5rem;
+    margin-top: .5rem;
+    flex-shrink: 0;
+    border-radius: .1rem;
+    background: #27332C;
+}
+
+.newhouse-theme-list-part-item-left {
+    width: 7rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    float: left;
+    justify-content: center;
+    background: transparent;
+}
+
+.newhouse-theme-list-part-item-left img {
+    width: 94%;
+    height: 94%;
+    border-radius: .1rem;
+}
+
+.newhouse-theme-list-part-item-right {
+    width: 11rem;
+    height: 100%;
+    float: left;
+    background: transparent;
+}
+
+.newhouse-theme-list-part-item-right h3 {
+    color: #C4D6CB;
+    font-family: Poppins;
+    font-size: 15px;
+    position: relative;
+    left: 1rem;
+    top: 1.5rem;
+    margin: auto;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.newhouse-theme-list-part-item-right h4 {
+    color: #839089;
+    font-family: Poppins;
+    font-size: 11px;
+    margin: auto;
+    position: relative;
+    left: 1rem;
+    top: 1.3rem;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.newhouse-theme-add {
+    color: #5fcca8;
+    position: absolute;
+    right: 1.5rem;
+    font-size: 11px;
+    top: .5rem;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: Poppins;
+}
+
+.newhouse-theme-options {
+    width: 9rem;
+    height: 1.8rem;
+    background: transparent;
+    position: absolute;
+    left: 6rem;
+    top: .3rem;
+}
+
+.newhouse-theme-options-item {
+    color: #5ECDA8;
+    text-align: center;
+    font-family: Poppins;
+    cursor: pointer;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.general-settings {
+    background-color: transparent;
+    width: 59.7rem;
+    position: absolute;
+    top: 20rem;
+    left: 10rem;
+    height: 21rem;
+}
+
+.general-settings h1 {
+    color: rgba(182, 227, 212, 0.55);
+    font-family: Poppins;
+    font-size: 15px;
+    font-style: normal;
+    position: relative;
+    left: .2rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.general-settings-list {
+    background-color: transparent;
+    width: 100%;
+    overflow: auto;
+    height: 21rem;
+    left: -0.1rem;
+    position: relative;
+}
+
+.general-settings-option {
+    width: 312px;
+    margin-top: .4rem;
+    float: left;
+    margin-left: .4rem;
+    height: 51px;
+    border-radius: 1px;
+    background: rgba(192, 255, 230, 0.11);
+    flex-shrink: 0;
+}
+
+.general-settings-option-left {
+    background: transparent;
+    width: 13rem;
+    height: 100%;
+    float: left;
+}
+
+.general-settings-option-left h4 {
+    color: #C5C5C5;
+    font-family: Poppins;
+    font-size: 13px;
+    padding: 15px;
+    margin: 0;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.general-settings-option-right {
+    background: transparent;
+    width: 5.8rem;
+    height: 100%;
+    align-items: center;
+    float: right;
+    display: flex;
+    justify-content: center;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+  }
+  
+  .switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 20px;
+    left: 0px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  input:checked + .slider {
+    background-color: #63776e;
+  }
+  
+  input:focus + .slider {
+    box-shadow: 0 0 1px #63776e;
+  }
+  
+  input:checked + .slider:before {
+    -webkit-transform: translateX(21px);
+    -ms-transform: translateX(23px);
+    transform: translateX(23px);
+  }
+  
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }
+
+.language-selector {
+    background-color: transparent;
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+select {
+    padding: 4px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    right: .5rem;
+    position: relative;
+    color: #f0f0f0;
+    font-family: Poppins;
+    background: #6b867b;
+    cursor: pointer;
+}
+
+select:focus, .general-input:focus {
+    outline: 0;
+}
+
+.general-input {
+    background: #171b19;
+    width: 73%;
+    padding: 7px;
+    height: 1rem;
+    color: #a5b5ae;
+    font-family: Poppins;
+    border: 1px;
+}
+
+.newhouse-createhousescreen-container {
+    width: 743px;
+    height: 550px;
+    border-radius: 5px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    top: 0;
+    margin: auto;
+    border: 1px solid #393939;
+    background-image: url('/web/assets/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+.newhouse-createhousescreen-container h1 {
+    color: #A8BCB2;
+    font-family: Poppins;
+    font-size: 18px;
+    margin: auto;
+    font-style: normal;
+    position: relative;
+    left: 2rem;
+    top: 1rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.housecontparttext {
+    color: #959595;
+    text-align: center;
+    font-family: Poppins;
+    font-size: 13px;
+    position: relative;
+    cursor: pointer;
+    font-style: normal;
+    margin-left: 1.1rem;
+    left: 1rem;
+    top: 1.2rem;
+    font-weight: 400;
+    transition: .5s;
+    line-height: normal;
+}
+
+.housecontparttext:hover {
+    text-shadow: 0px 0px 10px rgba(67, 255, 187, 0.42);
+    transition: .5s;
+}
+
+.newhouse-createhousescreen-teleport {
+    background: transparent;
+    width: 44rem;
+    height: 26rem;
+    position: relative;
+    left: 2.2rem;
+    top: 1.5rem;
+}
+
+.newhouse-createhousescreen-doorspart {
+    background: transparent;
+    width: 20rem;
+    height: 10rem;
+    position: relative;
+    top: .2rem;
+    float: left;
+}
+
+.newhouse-createhousescreen-doorspart h2 {
+    color: #B1C2BA;
+    font-family: Poppins;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin: 0;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.door-list {
+    background: transparent;
+    width: 100%;
+    height: 85%;
+    position: relative;
+    overflow: auto;
+}
+
+.door-list-item {
+    border-radius: 2px;
+    border: 1px solid #3B413E;
+    background: #101815;
+    width: 99%;
+    height: 35px;
+    margin-top: .4rem;
+    flex-shrink: 0;
+}
+
+.door-list-item-left {
+    background-color: transparent;
+    float: left;
+    width: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%
+}
+
+.door-list-item-left span {
+    font-size: 1rem;
+    color: #b9b9b9;
+}
+
+.door-list-item-right {
+    background-color: transparent;
+    width: 17.3rem;
+    height: 100%;
+    float: left;
+}
+
+.door-list-item-right-input {
+    background-color: transparent;
+    width: 13rem;
+    float: left;
+    height: 1rem;
+    position: relative;
+    top: .6rem;
+    color: gray;
+    border: 1px;
+    font-family: Poppins;
+}
+
+.door-list-item-right-copyCoord {
+    background-color: rgb(49, 170, 114);
+    width: 1.9rem;
+    position:relative;
+    height: 1.8rem;
+    display: flex;
+    align-items: center;
+    border-radius: .1rem;
+    justify-content: center;
+    top: .2rem;
+    transition: .5s;
+    cursor: pointer;
+    right: .2rem;
+    float: right;
+}
+
+.door-list-item-right-copyCoord:hover, .NewHouseTakePhoto:hover, .newhouse-editscreen-save:hover, .newhouse-mainpart-edit-left:hover, .newhouse-changeAdm:hover, .newhouse-createhouse-screen:hover {
+    transition: .5s;
+    box-shadow: 0 0 15px 1px rgb(49, 170, 114);
+}
+
+.door-list-item-right-copyCoord span {
+    font-size: 1rem;
+    color: black;
+}
+
+.addDoor-text {
+    color: #3cffb4;
+    font-family: Poppins;
+    margin: 0;
+    cursor: pointer;
+    position:absolute;
+    top: .1rem;
+    right: .1rem;
+    transition: .5s;
+    font-size: .7rem;
+}
+
+.addDoor-text:hover {
+    transition: .5s;
+    color: #2ab17d;
+}
+
+.newhouse-createhousescreen-selectThemePart {
+    background-color: transparent;
+    width: 22rem;
+    height: 10.3rem;
+    float: left;
+    position:relative;
+    left: 1rem;
+}
+
+.newhouse-createhousescreen-selectThemePart h2 {
+    color: #B1C2BA;
+    font-family: Poppins;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: normal;
+    margin: 0;
+}
+
+.newhouse-createhousescreen-selectThemePart p {
+    color: #5B6561;
+    font-family: Poppins;
+    font-size: 10px;
+    margin: 0;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.newhouse-theme-lists {
+    background-color: transparent;
+    width: 100%;
+    display: -webkit-box;
+    height: 60%;
+    position: relative;
+    top: .2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+}
+
+.newhouse-theme-list-item {
+    width: 9rem;
+    height: 5.7rem;
+    position: relative;
+    left: -0.4rem;
+    margin-top: .2rem;
+    /* border: 1px solid transparent; */
+    border-radius: .1rem;
+    float: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: .5rem;
+}
+
+.newhouse-theme-list-item img {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    border-radius: .1rem; /* Köşeleri yuvarlatma */
+}
+
+.newhouse-theme-list-item .overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    transition: .5s ease;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: .1rem; /* Köşeleri yuvarlatma */
+}
+
+.newhouse-theme-list-item:hover .overlay {
+    opacity: 1;
+}
+
+.newhouse-theme-list-item .text {
+    color: white;
+    font-size: 11px;
+    font-family: 'Poppins', sans-serif;
+    position: absolute;
+    cursor: pointer;
+    font-weight: 600;
+    top: 50%;
+    text-transform: uppercase;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.newhouse-infopart {
+    background-color: transparent;
+    width: 20.1rem;
+    float: left;
+    height: 10rem;
+}
+
+.newhouse-infopart-option {
+    background-color: #131a19;
+    width: 20rem;
+    float: left;
+    cursor: pointer;
+    position: relative;
+    left: -0.5rem;
+    top: -0.5rem;
+    margin-top: .5rem;
+    margin-left: .5rem;
+    border: 1px solid #333333;
+    height: 2.3rem;
+    border-radius: .1rem;
+}
+
+.newhouse-infopart-option input {
+    font-family: Poppins;
+    color: #acacac;
+    border: 1px;
+    width: 78%;
+    padding-left: 1rem;
+    top: .5rem;
+    font-size: 11px;
+    position: relative;
+    font-weight: 500;
+    background: transparent;
+}
+
+.GarageCoordBox {
+    background-color: #131a19;
+    width: 99%;
+    height: 2.4rem;
+    top: .7rem;
+    border: 1px solid #333;
+    left: .2rem;
+    border-radius: .1rem;
+    position: relative;
+}
+
+.GarageCoordBox input {
+    background-color: transparent;
+    width: 10rem;
+    padding: 11px;
+    height: 1rem;
+    font-size: 11px;
+    color: #9e9e9e;
+    font-family: Poppins;
+    border: 1px;
+}
+
+.GarageCoordBox input:focus {
+    outline: 0;
+}
+
+.GarageCopy {
+    background-color: #31aa72;
+    width: 1.9rem;
+    height: 1.7rem;
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    top: .3rem;
+    border-radius: .1rem;
+    right: .3rem;
+    cursor: pointer;
+}
+
+.GarageCopy span {
+    font-size: 1rem;
+}
+
+.TheHouseOptions {
+    width: 44rem;
+    height: 2rem;
+    position: relative;
+    top: 1.5rem;
+    float: left;
+    background-color: transparent;
+}
+
+.optionsett {
+    background-color: transparent;
+    width: 11rem;
+    height: 2.2rem;
+    float: left;
+}
+
+.optionsett-left {
+    background-color: transparent;
+    width: fit-content;
+    display: flex;
+    float: left;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-checkbox {
+    float: left;
+    position: relative;
+    padding-right: .5rem;
+    left: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  
+  .custom-checkbox input {
+    display: none;
+  }
+  
+  .custom-checkbox span {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    background: #14241E;
+    color: black;
+    border-radius: .1rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+  
+  .custom-checkbox input:checked + span {
+    background: #31aa72;
+  }
+  
+  .custom-checkbox span::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    color: black;
+    border: 2px solid #31aa72;
+    border-top: none;
+    border-right: none;
+    border-radius: .1rem;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  .custom-checkbox input:checked + span::after {
+    opacity: 1;
+  }
+  
+
+.optionsett-right {
+    background: transparent;
+    width: fit-content;
+    height: 100%;
+    float: left;
+}
+
+.optionsett-right p {
+    color: #A3BEB4;
+    font-family: Poppins;
+    font-size: 10px;
+    top: .5rem;
+    position: relative;
+    font-style: normal;
+    font-weight: 400;
+    margin: 0;
+    line-height: normal;
+}
+
+.newhouse-createhouse-screen {
+    background-color: #31aa72;
+    width: 11rem;
+    height: 3rem;
+    position: relative;
+    right: 1rem;
+    display: flex;
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .5s;
+    justify-content: center;
+    align-items: center;
+    border-radius: .1rem;
+    top: 3rem;
+    float: right;
+}
+
+#houseTeleportPart {
+    display: block;
+}
+
+#houseMloPart {
+    display: none;
+}
+
+.newhouse-createhousescreen-huarrs {
+    background-color: transparent;
+    width: 1rem;
+    height: 1rem;
+}
+
+.newhouse-editscreen {
+    width: 800px;
+    height: 595px;
+    position: absolute;
+    top: 0;
+    display: none;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    border-radius: .2rem;
+    margin: auto;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+}
+
+.newhouse-editscreen h1 {
+    color: #B6DCCC;
+    font-family: Poppins;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    margin: 0;
+    position: relative;
+    top: 1.4rem;
+    left: 2.5rem;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.newhouse-editscreen p {
+    color: #606B67;
+    font-family: Poppins;
+    margin: 0;
+    font-size: 13px;
+    position:relative;
+    left: 2.5rem;
+    top: 1.2rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-editscreena-yi {
+    width: 89%;
+    height: 2px;
+    background: #393F3C;
+    position: relative;
+    top: 1.5rem;
+    margin: auto;
+    flex-shrink: 0;
+}
+
+.newhouse-mainpart {
+    background: transparent;
+    width: 96%;
+    position: relative;
+    top: 2rem;
+    height: 83%;
+}
+
+.newhouse-mainpart-item {
+    background: transparent;
+    width: 13.2rem;
+    height: 11rem;
+    margin-left: 2.8rem;
+    float: left;
+}
+
+.newhouse-mainpart-item h3 {
+    color: #606B67;
+    font-family: Poppins;
+    font-size: 13px;
+    margin: 0;
+    font-style: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.newhouse-mainpart-items {
+    width: 100%;
+    height: 10rem;
+    overflow: auto;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.newhouse-mainpart-option {
+    width: 100%;
+    height: 2.5rem;
+    cursor: pointer;
+    border: 1px solid #404f4a;
+    border-radius: .1rem;
+    margin-top: .3rem;
+    background-color: #baddd421;
+}
+
+.newhouse-mainpart-option-left {
+    width: 2.5rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    float: left;
+    justify-content: center;
+    background-color: transparent;
+}
+
+.newhouse-mainpart-option-left span {
+    font-size : 1.3rem;
+    color: #6c837e;
+}
+
+.newhouse-mainpart-option-right {
+    background-color: transparent;
+    width: 79%;
+    float: left;
+    height: 100%;
+}
+
+.newhouse-mainpart-option-right input {
+    background-color: transparent;
+    border: 1px;
+    font-family: Poppins;
+    color: #9badaa;
+    font-size: 13px;
+    padding: 9px;
+}
+
+
+.newhouse-editscreen-houseinfos {
+    background-color: transparent;
+    width: 100%;
+    height: 10rem;
+}
+
+.newhouse-editscreen-houseinfo {
+    background-color: #baddd421;
+    width: 100%;
+    border-radius: .1rem;
+    margin-top: .4rem;
+    border: 1px solid #404f4a;
+    height: 2.4rem;
+}
+
+.newhouse-editscreen-houseinfo input {
+    background-color: transparent;
+    border: 1px;
+    font-family: Poppins;
+    font-weight: 500;
+    position:relative;
+    color: #8D9792;
+    left: 1rem;
+    top:.5rem;
+    font-size: 12px;
+}
+
+.newhouse-editscreen-save {
+    background-color: #41b37a;
+    width: 13rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    position: relative;
+    transition: .5s;
+    top: 5rem;
+    font-size: 15px;
+    text-transform: uppercase;
+    border-radius: .1rem;
+    font-family: Poppins;
+    justify-content: center;
+    float: right;
+    cursor: pointer;
+}
+
+
+.newhouse-editscreen-houseinfo input ::-webkit-outer-spin-button,
+.newhouse-editscreen-houseinfo input ::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.newhouse-editscreen-houseinfo input [type=number] {
+  -moz-appearance: textfield;
+}
+
+.takken {
+    background-color: rgb(65, 179, 122);
+    width: 2rem;
+    height: 2rem;
+    position:relative;
+    right: .2rem;
+    border-radius: .1rem;
+    cursor: pointer;
+    top: .2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: right;
+}
+
+.takken2 {
+    background-color: rgb(65, 179, 122);
+    width: 2rem;
+    height: 2rem;
+    position: relative;
+    top: -2.15rem;
+    right: 0;
+    border-radius: .1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: right;
+}
+
+.takken span, .takken2 span {
+    font-size: 1.2rem;
+}
+
+.newhouse-main-owner {
+    background-color: #2a3531;
+    width: 100%;
+    height: 4rem;
+    border: 1px solid #404f4a;
+    position: relative;
+    margin-top: .5rem;
+    border-radius: .1rem;
+    top: 1.1rem;
+}
+
+.newhouse-main-owner-left {
+    background-color: transparent;
+    width: 3.5rem;
+    float: left;
+    height: 3.5rem;
+    border-radius: .1rem;
+    position: relative;
+    left: .3rem;
+    top: .3rem;
+}
+
+.newhouse-main-owner-left img {
+    width: 100%;
+    height: 100%;
+    border-radius: .1rem;
+}
+
+.newhouse-main-owner-right {
+    background-color: transparent;
+    width: 73%;
+    height: 100%;
+    float: left;
+}
+
+.newhouse-main-owner-right h4 {
+    width: 113px;
+    color: #CFEBE2;
+    font-family: Poppins;
+    font-size: 13px;
+    position: relative;
+    left: 1rem;
+    top: .8rem;
+    margin: 0;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-main-owner-right h5 {
+    color: #6FEFC4;
+    font-family: Poppins;
+    font-size: 10px;
+    position: relative;
+    left: 1rem;
+    top: .6rem;
+    margin: 0;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-changeAdm {
+    background-color: #41b37a;
+    width: 1rem;
+    height: 1rem;
+    border-radius: .1rem;
+    position: relative;
+    transition: .5s;
+    right: .2rem;
+    cursor: pointer;
+    display: flex;
+    top: .4rem;
+    justify-content: center;
+    align-items: center;
+    float: right;
+}
+
+.newhouse-mainpart-edit {
+    background-color: #2a3531;
+    width: 100%;
+    height: 2.5rem;
+    position:relative;
+    border: 1px solid #404f4a;
+    top: 1.2rem;
+    margin-left: .06rem;
+    margin-top:.4rem
+}
+
+.newhouse-mainpart-edit-left {
+    background-color: #41b37a;
+    width: 16%;
+    height: 85%;
+    position: relative;
+    border-radius: .1rem;
+    transition: .5s;
+    display: flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    left: .2rem;
+    top: .2rem;
+    float: left;
+}
+
+.newhouse-mainpart-edit-left span {
+    color: #000;
+    font-size: 20px;
+}
+
+.newhouse-mainpart-edit-right {
+    background-color: transparent;
+    width: 84%;
+    height: 100%;
+    float: left;
+}
+
+.newhouse-mainpart-edit-right h6 {
+    color: #41b37a;
+    font-family: Poppins;
+    text-transform: uppercase;
+    position:relative;
+    text-align: center;
+    top:.8rem;
+    margin: 0;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-editscreen-backkey {
+    background-color: rgb(68, 68, 68);
+    width: .8rem;
+    height: .8rem;
+    position:absolute;
+    transition: .5s;
+    right: 1.5rem;
+    cursor: pointer;
+    border-radius: 100%;
+    top: 1.5rem;
+}
+
+.newhouse-editscreen-backkey:hover {
+    transition: .5s;
+    background-color: rgb(248, 68, 68);
+}
+
+.newhouse-createtheme {
+    width: 648px;
+    height: 710px;
+    flex-shrink: 0;
+    border: 1px solid #5c5c5c;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    display: none;
+    border-radius: .2rem;
+    margin: auto;
+    background-image: url('/web/assets/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+}
+
+.newhouse-createtheme h1 {
+    color: #C6D7D2;
+    font-family: Poppins;
+    font-size: 20px;
+    text-transform: uppercase;
+    position: relative;
+    left: 3rem;
+    top: 1.5rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+
+.newhouse-createThemeList {
+    background-color: transparent;
+    width: 36.5rem;
+    position: relative;
+    height: 39rem;
+    left: 3rem;
+    top: 2rem;
+    float: left;
+}
+
+.newhouse-createThemeList-item {
+    background-color: transparent;
+    width: 17rem;
+    padding-bottom: 1rem;
+    height: fit-content;
+    position: relative;
+    left: -1rem;
+    float: inherit;
+    margin-left: 1rem;
+}
+
+.newhouse-createThemeList-copy {
+    background-color: rgb(47, 173, 121);
+    width: 2rem;
+    height:2.1rem;
+    float: right;
+    border-radius: .1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position:relative;
+    right:.3rem;
+    top: -2rem;
+}
+
+.newhouse-createThemeList-copy span {
+    font-size: 15px;
+}
+
+.newhouse-createThemeList-item h2 {
+    color: #B3DDCF;
+    font-family: Poppins;
+    font-size: 15px;
+    margin: 0;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newhouse-createThemeList-item h3 {
+    color: #80908A;
+    font-family: Poppins;
+    font-size: 10px;
+    margin: 0;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.newhouse-createThemeList-item input {
+    width: 93%;
+    position: relative;
+    height: 2.5rem;
+    top: .4rem;
+    font-family: Poppins;
+    font-weight: 500;
+    color: #96a39d;
+    padding-left: 1rem;
+    border: 1px;
+    background: #283730;
+    border-radius: .1rem;
+}
+
+.newhouse-createThemeList-item select {
+    width: 93%;
+    position: relative;
+    height: 2.5rem;
+    top: .4rem;
+    border: 1px;
+    font-family: Poppins;
+    font-weight: 500;
+    color: #96a39d;
+    padding-left: 1rem;
+    left: 0;
+    background: #283730;
+    border-radius: .1rem;
+}
+
+.NewHouseTakePhoto {
+    position: relative;
+    float: right;
+    top: 0.32rem;
+    width: 1.7rem;
+    background: #34a570;
+    display: flex;
+    cursor: pointer;
+    transition: .5s;
+    align-items: center;
+    justify-content: center;
+    border-radius: .1rem;
+    height: 1.6rem;
+    right: .3rem;
+}
+
+.NewHouseTakePhoto span {
+    font-size: 14px;
+}

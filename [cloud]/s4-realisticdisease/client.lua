@@ -282,8 +282,11 @@ Citizen.CreateThread(function()
                 local inj = tl(CurrentInjure)
                 local ped = PlayerPedId()
                 inj = inj * Config.BleedingHitDamage
-                if not IsInjuresEmpty() then 
+                local isStabbed, hasBullet = GetInjuryType(CurrentInjure)
+
+                if not IsInjuresEmpty() and isStabbed and hasBullet then 
                 
+
                     inj = inj * Config.BleedingMultiplier
                     SetEntityHealth(ped,  GetEntityHealth(ped) - 1)
                     print('Bleeding Damage: ', inj)
@@ -308,6 +311,28 @@ Citizen.CreateThread(function()
        Citizen.Wait(Config.BleedingPerMillisecond)
     end
 end)
+
+function GetInjuryType(injuryTable)
+    local isStabbed = false
+    local hasBulletWound = false
+
+    if injuryTable and injuryTable.info then
+        for _, injury in pairs(injuryTable.info) do
+            
+            if injury.label == 'Stabbed with knife' then
+                isStabbed = true
+            end
+
+            local weaponData = Config.WeaponsExtra[injury.name]
+            
+            if weaponData then
+                hasBulletWound = true
+            end
+        end
+    end
+
+    return isStabbed, hasBulletWound
+end
 
 function IsInjuresEmpty()
     return next(CurrentInjure) == nil
@@ -772,7 +797,7 @@ AddEventHandler('gameEventTriggered', function(event, data)
             end
 
             if ammoType == 'AMMO_PISTOL' or ammoType == 'AMMO_SMG' or ammoType == 'AMMO_SHOTGUN' or ammoType == 'AMMO_RIFLE' or ammoType == 'AMMO_HEAVY' then 
-                damage = { name = weaponName, label = "weaponLabel" }
+                damage = { name = weaponName, label = Config.WeaponsExtra[weapon].label or "weaponLabel" }
             end
 
             -- if damage.name == "nd" then return end
