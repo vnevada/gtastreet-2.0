@@ -4,11 +4,213 @@ local clothingSetting = Config.Setting.Clothing
 
 -- // Functions \\ --
 
+-- to create eye box target zones
+---@param id string | target id
+---@param coords table | vec3
+---@param length number | length box
+---@param width number | width box
+---@param heading number | heading coords
+---@param minz number | min z coords
+---@param maxz number | max z coords
+---@param options table | target options
+---@param dist number | distance can interact target
+---@param optionIsTable boolean | true: mean multiple options in one target | false: only one option
+function loadingBoxTargetEye(id, coords, length, width, heading, minz, maxz, options, dist, optionIsTable)
+    local opts = {}
+    if Config.Setting.TargetEye == 'qb-target' then        
+        if optionIsTable then
+            for k,v in pairs(options) do
+                opts[#opts +1] = {
+                    label = v.label, 
+                    icon = v.icon,                          
+                    action = v.action,
+                    canInteract = v.canInteract
+                }
+            end
+        else
+            opts[#opts +1] = {
+                label = options.label, 
+                icon = options.icon,                          
+                action = options.action,
+                canInteract = options.canInteract
+            }
+        end
+
+        exports[Config.NameResource.qb_target]:AddBoxZone(id, coords, length, width, { 
+            name = id, 
+            heading = heading, 
+            debugPoly = Config.Debug, 
+            minZ = minz,
+            maxZ = maxz,
+        }, {
+            options = opts,
+            distance = dist, 
+        })
+        targets[#targets +1] = id
+    elseif Config.Setting.TargetEye == 'ox_target' then
+        if optionIsTable then
+            for k,v in pairs(options) do
+                opts[#opts +1] = {
+                    label = v.label,
+                    icon = v.icon,
+                    onSelect = v.action,
+                    canInteract = v.canInteract,
+                    distance = dist,
+                }
+            end
+        else
+            opts[#opts +1] = {
+                label = options.label,
+                icon = options.icon,
+                onSelect = options.action,
+                canInteract = options.canInteract,
+                distance = dist,
+            }
+        end
+
+        local zCoords = maxz - ((maxz-minz)/2)
+        targets[#targets +1] = exports[Config.NameResource.ox_target]:addBoxZone({
+            name = id,
+            coords = vec3(coords.x, coords.y, zCoords),
+            rotation = heading,
+            debug = Config.Debug,
+            size = vec3(width, length, maxz-minz),
+            options = opts,
+        })
+    end
+
+    Wait(20)
+end
+
+-- to create eye circle target zones
+---@param id string | target id
+---@param coords table | vec3
+---@param radius number | radius size circle
+---@param options table | target options
+---@param dist number | distance can interact target
+---@param optionIsTable boolean | true: mean multiple options in one target | false: only one option
+function loadingCircleTargetEye(id, coords, radius, options, dist, optionIsTable)
+    local opts = {}
+    if Config.Setting.TargetEye == 'qb-target' then
+        if optionIsTable then
+            for k,v in pairs(options) do
+                opts[#opts +1] = {
+                    label = v.label,
+                    icon = v.icon,
+                    action = v.action,
+                    canInteract = v.canInteract,
+                }
+            end
+        else
+            opts[#opts +1] = {
+                label = options.label,
+                icon = options.icon,
+                action = options.action,
+                canInteract = options.canInteract,
+            }
+        end
+
+        exports[Config.NameResource.qb_target]:AddCircleZone(id, coords, radius, {
+            name = id, 
+            debugPoly = Config.Debug,
+            useZ = true,
+        }, {
+            options = opts,
+            distance = dist, 
+        })
+        targets[#targets +1] = id               
+    elseif Config.Setting.TargetEye == 'ox_target' then
+        if optionIsTable then
+            for k,v in pairs(options) do
+                opts[#opts +1] = {
+                    label = v.label,
+                    icon = v.icon,
+                    onSelect = v.action,
+                    canInteract = v.canInteract,
+                    distance = dist,
+                }
+            end
+        else
+            opts[#opts +1] = {
+                label = options.label,
+                icon = options.icon,
+                onSelect = options.action,
+                canInteract = options.canInteract,
+                distance = dist,
+            }
+        end
+
+        targets[#targets +1] = exports[Config.NameResource.ox_target]:addSphereZone({
+            name = id,
+            coords = coords,
+            radius = radius,
+            debug = Config.Debug,
+            options = opts,
+        })            
+    end
+
+    Wait(20)
+end
+
+-- to create eye entity target zones
+---@param entity number | entity id
+---@param options table | target options
+---@param dist number | distance can interact target
+---@param optionIsTable boolean | true: mean multiple options in one target | false: only one option
+function loadingEntityTargetEye(entity, options, dist, optionIsTable)
+    local opts = {}
+    if Config.Setting.TargetEye == 'qb-target' then 
+        if optionIsTable then
+            for k,v in pairs(options) do
+                opts[#opts +1] = {
+                    label = v.label,
+                    icon = v.icon,
+                    action = v.action,
+                    canInteract = v.canInteract,
+                }
+            end
+        else
+            opts[#opts +1] = {
+                label = options.label,
+                icon = options.icon,
+                action = options.action,
+                canInteract = options.canInteract,
+            }
+        end
+
+        exports[Config.NameResource.qb_target]:AddTargetEntity(entity, {options = opts, distance = dist})
+    elseif Config.Setting.TargetEye == 'ox_target' then 
+        if optionIsTable then
+            for k,v in pairs(options) do
+                opts[#opts +1] = {
+                    label = v.label,
+                    icon = v.icon,
+                    onSelect = v.action,
+                    canInteract = v.canInteract,
+                    distance = dist,
+                }
+            end
+        else
+            opts[#opts +1] = {
+                label = options.label,
+                icon = options.icon,
+                onSelect = options.action,
+                canInteract = options.canInteract,
+                distance = dist,
+            }
+        end
+
+        exports[Config.NameResource.ox_target]:addLocalEntity(entity, opts)
+    end
+
+    Wait(20)
+end
+
 -- notification for alerts, warning, info...
 ---@param msg string | notification message
 ---@param stat string | error . success . primary
 ---@param timer number | timer notification
-function notify(msg, stat, timer)
+function notify(msg, stat, timer) 
     timer = timer or 3500
 
     if Config.Setting.Notification == 'lib' then
@@ -86,7 +288,6 @@ function giveVehicleKey(veh, plate)
         -- add your custom code here
         TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), plate)
         -- lib.print.error('Setup your custom [give vehicle key] in [sf_pearls/client/cl_utils]')
-
     end  
 end
 
@@ -197,7 +398,7 @@ function emergencyCall(coords)
     elseif Config.Setting.Dispatch == "custom" then
         -- add your custom code here
         lib.print.error('Setup your custom [police alert] in [sf_pearls/client/cl_utils]')
-
+        
     end
 end
 
@@ -205,14 +406,11 @@ end
 ---@param dificulty number
 function startMinigame(dificulty)
     if dificulty == 1 then      -- easy
-        -- return lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'w', 'a', 's', 'd'})
-        lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'e'})
+        return lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'e'})
     elseif dificulty == 2 then  -- medium
-        -- return lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'w', 'a', 's', 'd'})
-        lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'e'})
+        return lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'e'})
     elseif dificulty == 3 then  -- hard
-        -- return lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'w', 'a', 's', 'd'})
-        lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'e'})
+        return lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'e'})
     end
 end
 

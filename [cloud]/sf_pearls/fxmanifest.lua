@@ -2,9 +2,9 @@ fx_version "cerulean"
 game "gta5"
 lua54 'yes'
 name 'sf_pearls'
-author 'SouF Store'
+author 'SouF Store' 
 description 'The Ultimate FiveM Pearls Restaurant Job'
-version '1.0.5'
+version '1.0.7'
 
 shared_scripts {
     '@ox_lib/init.lua',

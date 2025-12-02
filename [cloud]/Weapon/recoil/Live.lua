@@ -171,7 +171,7 @@ end
 
 function calSkillReduceRecoil(skill, pitch, yaw)
     local maxSkill = 10000
-    local maxReduction = 0.5 -- 50% reduction
+    local maxReduction = 0.25 -- 25% reduction
 
     -- clamp skill to 0..maxSkill
     skill = math.min(math.max(skill, 0), maxSkill)

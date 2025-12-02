@@ -1,0 +1,9386 @@
+body {
+    margin: 0;
+    /* background: url('../assets/back.png'), lightgray 50% / cover no-repeat;  */
+    overflow: hidden;
+    background-size: cover;
+}
+
+#BuyHouseScreen {
+    display: none;
+    box-shadow: 0px 0px 250px 180px rgba(0, 0, 0, 0.80) inset;
+    background: transparent;
+    width: 100%;
+    position: absolute;
+    height: 100%;
+}
+
+.TopBar {
+    background: transparent;
+    width: 93%;
+    margin: auto;
+    position: relative;
+    top: 2rem;
+    height: 5.5rem;
+}
+
+.place {
+    background: #0fefbb;
+    width: fit-content;
+    padding: 9px;
+    font-family: 'Poppins';
+    font-weight: 600;
+    height: 1rem;
+    z-index: 7000;
+    text-transform: uppercase;
+    margin-right: .7rem;
+    position: relative;
+    top: 1rem;
+    border-radius: .2rem;
+    float: right;
+}
+
+.TopBar-Draw {
+    width: 93%;
+    height: 0.125rem;
+    margin: auto;
+    position: relative;
+    top: 1.7rem;
+    background: #6f6f6f;
+}
+
+.butons {
+    background: transparent;
+    float: left;
+    width: 1rem;
+    position:absolute;
+    cursor: pointer;
+    right: 3rem;
+    top: 0.6rem;
+    display: none;
+    height: 1rem;
+}
+
+.TopBar h1 {
+    color: #00FFB2;
+    text-shadow: 0px 0px 5px #00FFA3;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    font-style: normal;
+    position: relative;
+    top: .8rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.TopBar h3 {
+    color: #acacac;
+    font-family: Montserrat;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    position: relative;
+    top: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.PricePart {
+    background-color: transparent;
+    width: 24rem;
+    position: absolute;
+    left: 4rem;
+    bottom: 0;
+    height: 12rem;
+}
+
+.PricePart h3 {
+    color: #999;
+    font-family: Montserrat;
+    font-size: 1.7rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-decoration-line: strikethrough;
+}
+
+.PricePart h1 {
+    color: #EAEAEA;
+    text-shadow: 0px 0px 10px #FFF;
+    font-family: Montserrat;
+    font-size: 3.5rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.BuyOrRent {
+    width: 34.625rem;
+    height: fit-content;
+    border-radius: 0.3125rem;
+    background: rgb(42 42 42 / 63%);
+    padding-bottom: 4.5rem;
+    flex-shrink: 0;
+    position: absolute;
+    left: 0;
+    margin: auto;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.PaymentTree {
+    width: 91%;
+    height: 0.0625rem;
+    margin: auto;
+    position: relative;
+    top: 1.3rem;
+    background: #858585;
+}
+
+.BuyOrRent h1 {
+    color: #00FFB2;
+    font-family: Montserrat;
+    font-size: 1.5rem;
+    position: relative;
+    left: 1.5rem;
+    top: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.BuyOrRent h3 {
+    color: #c0c0c0;
+    font-family: Poppins;
+    font-size: .8rem;
+    font-style: normal;
+    position: relative;
+    text-transform: uppercase;
+    left: 1.5rem;
+    top: 1rem;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.TypeChose {
+    width: 87%;
+    height: 2.575rem;
+    margin: auto;
+    position: relative;
+    cursor: pointer;
+    top: 2.6rem;
+    margin-top: .6rem;
+    border: 1px solid transparent;
+    flex-shrink: 0;
+    transition: .4s;
+    border-radius: 0.1875rem;
+    background: rgba(120, 120, 120, 0.11);
+}
+
+.TypeChose:hover {
+    transition: .4s;
+    border: 1px solid #00FFB2;
+    background: rgba(0, 0, 0, 0.14);
+}
+
+.selectedAday {
+    border: 1px solid #00FFB2 !important;
+}
+
+.selectedAdayRed {
+    border: 1px solid #be4343 !important;
+}
+
+.TypeChoseSelected {
+    border: 1px solid #00FFB2;
+    background: rgba(0, 0, 0, 0.14);
+}
+
+.TypeChoseLeft {
+    width: 50%;
+    float: left;
+    height: 100%;
+}
+
+.TypeChoseLeftH1 {
+    color: #FFF;
+    font-family: Montserrat;
+    font-size: 0.6875rem;
+    font-style: normal;
+    position: relative;
+    left: 1rem;
+    top: .8rem;
+    text-align: left;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.TypeChoseRightH1 {
+    color: #FFF;
+    font-family: Montserrat;
+    font-size: 0.6875rem;
+    font-style: normal;
+    text-align: right;
+    position: relative;
+    right: 1rem;
+    top: .8rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.TypeChoseRight {
+    width: 50%;
+    float: right;
+    height: 100%;
+}
+
+.BuyOrRent h4 {
+    color: #DDD;
+    font-family: Montserrat;
+    font-size: 0.6875rem;
+    position: relative;
+    left: 1.5rem;
+    top: 2.5rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.RentedPart {
+    width: 20.5rem;
+    height: 6rem;
+    margin: auto;
+    position: relative;
+    top: 3.5rem;
+    background: transparent;
+}
+
+.RentedPart h6 {
+    color: #DDD;
+    font-family: Montserrat;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    position: relative;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.OwnerInfo {
+    background: #1b1e1d99;
+    width: 20.5rem;
+    height: 3rem;
+    border: 1px solid #00ffb2;
+    border-radius: .2rem;
+    position: relative;
+    top: .5rem;
+}
+
+.OwnerInfo img {
+    width: 2.5rem;
+    height: 2.5rem;
+    position: relative;
+    left: .24rem;
+    top: .24rem;
+    border-radius: .2rem;
+}
+
+.PhotoFox {
+    background: transparent;
+    width: 8rem;
+    height: 3rem;
+    position: relative;
+    right: 9rem;
+    float: right;
+}
+
+.orospuCocuguNoPiksel {
+    font-family: Inter;
+    font-size: .9rem;
+    font-weight: 600;
+    position: relative;
+    color: lightgrey;
+    left: .4rem;
+    top: .6rem;
+}
+
+.orospuCocuguNoPiksel2 {
+    font-family: Inter;
+    font-weight: 700;
+    position: relative;
+    color: #00ffb2;
+    font-size: .6rem;
+    left: .4rem;
+    top: .4rem;
+}
+
+.YakisikliGuvenlik {
+    font-family: 'Inter';
+    font-size: .8rem;
+    position: relative;
+    top: 1rem;
+    color: #b9b9b9;
+}
+
+.PaymentBox {
+    background-color: transparent;
+    width: 14rem;
+    height: 5rem;
+    position: relative;
+    left: 1.5rem;
+    top: 4rem;
+}
+
+.PaymentAmountString {
+    color: #DDD;
+    font-family: Montserrat;
+    font-size: 0.6875rem;
+    left: .2rem;
+    position: relative;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.PaymentPrice {
+    color: #FFF;
+    text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.54);
+    font-family: Montserrat;
+    font-size: 1.8rem;
+    position: relative;
+    top: .4rem;
+    left: .2rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.PayButton {
+    width: 20.5rem;
+    height: 3rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    cursor: pointer;
+    border: 1px solid #00FFB2;
+    background: rgba(25, 25, 25, 0.30);
+    color: #00FFB2;
+    margin: auto;
+    font-family: Montserrat;
+    position: relative;
+    left: .15rem;
+    font-size: 0.875rem;
+    top: 3.3rem;
+    font-style: normal;
+    font-weight: 700;
+    transition: .4s;
+    line-height: normal;
+}
+
+.PayButton:hover {
+    transition: .4s;
+    background-color: #00FFB2;
+    color: black;
+}
+
+.PayButton p {
+    padding: 16px;
+    text-align: center;
+}
+
+.RightBarTop {
+    background-color: transparent;
+    width: 11rem;
+    height: 3.5rem;
+    position: relative;
+    top: -2.2rem;
+    float: right;
+}
+
+.CloseButton {
+    background-color: #ffffff14;
+    width: 8rem;
+    float: right;
+    position: relative;
+    border-radius: .2rem;
+    top: 0rem;
+    height: 3rem;
+}
+
+.jant {
+    background-color: transparent;
+    float: left;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    width: 3.4rem;
+}
+
+.jantLeft {
+    width: 88%;
+    height: 88%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff2b;
+}
+
+.jantLeft p {
+    color: white;
+    font-family: Poppins;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.ExitButton {
+    background-color: #1a2023;
+    width: 2.5rem;
+    height: 91%;
+    left: .05rem;
+    top: .1rem;
+    border-radius: .2rem;
+    position: relative;
+}
+
+.closeV {
+    background-color: transparent;
+    width: 4.4rem;
+    height: 2.6rem;
+    position: relative;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    top: .2rem;
+    float: left;
+}
+
+.closeV p {
+    color: #fff;
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-size: .8rem;
+}
+
+.ExitButton p {
+    color: #cfcfcf;
+    font-family: 'Inter';
+    text-align: center;
+    font-size: .7rem;
+    padding: 10px;
+}
+
+.CloseButtonP {
+    font-family: Montserrat;
+    position: relative;
+    margin: 0;
+    left: 3.5rem;
+    text-align: center;
+    font-size: .85rem;
+    top: -1.25rem;
+    float: left;
+    color: #b6b6b6;
+}
+
+.BPart {
+    background-color: transparent;
+    width: 16rem;
+    float: right;
+    height: 10rem;
+    position: absolute;
+    right: 3.5rem;
+    bottom: 5rem;
+}
+
+.RentOrBuyButton {
+    width: 15.4375rem;
+    height: 4.25rem;
+    flex-shrink: 0;
+    color: #00FFC2;
+    font-family: Montserrat;
+    font-size: 1.25rem;
+    font-style: normal;
+    cursor: pointer;
+    position: relative;
+    top: 5.2rem;
+    text-align: center;
+    font-weight: 700;
+    line-height: normal;
+    border-radius: 0.375rem;
+    border: 2px solid #00FFB2;
+    background: rgba(32, 34, 43, 0.41);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(2px);
+    moz-transition: all .4s ease-in-out;
+    -o-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+}
+
+.RentOrBuyButton:hover {
+    background-color: #00FFA3;
+    box-shadow: 0 4px 15px 0 rgba(49, 196, 190, 0.75);
+    background-position: 100% 0;
+    moz-transition: all .4s ease-in-out;
+    border-color: transparent;
+    color: black;
+    -o-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+}
+
+.RentOrBuyButton p {
+    padding: 22px;
+}
+
+.RentOrBuyButton:hover {
+    transition: .4s;
+}
+
+#HouseManagementPanel {
+    width: 78.8125rem;
+    height: 56.625rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 0;
+    display: none;
+    bottom: 0;
+    flex-shrink: 0;
+    border-radius: 0.425rem;
+    border: 1px solid #151515;
+    background: linear-gradient(180deg, #a3a3a3 0%, #070707 0.01%, #121212 60.82%, #000 100%);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.houseEditMenu {
+    font-family: 'Poppins';
+    color: #b4b4b4;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.3rem;
+    position: relative;
+    top: 1.2rem;
+    left: 1.2rem;
+}
+
+.installed {
+    cursor: pointer;
+    background-color: #0b1210;
+    width: 86%;
+    height: 4rem;
+    position: absolute;
+    top: 13rem;
+    border: 1px solid #13b77a;
+    border-radius: .2rem;
+    left: 1.5rem;
+}
+
+.rasimozan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222222;
+    float: left;
+    height: 88%;
+    border-radius: .2rem;
+    border: 1px solid #414141;
+    font-family: 'Poppins';
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #8b8b8b;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-top: .2rem;
+    margin-left: .2rem;
+    width: fit-content;
+}
+
+.ergenus {
+        background: #171717;
+    width: 87%;
+    height: 4rem;
+    position: relative;
+    display: -webkit-box;
+    border-radius: .2rem;
+    border: 1px solid #3a3a3a;
+    top: 2rem;
+    margin: auto;
+}
+
+.dahavar {
+    width: 92%;
+    height: 100%;
+    color: #11e395;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    float: left;
+    justify-content: center;
+}
+
+.ogz {
+    float: left;
+    background: transparent;
+    font-family: 'Poppins';
+    text-transform: uppercase;
+    font-weight: 600;
+    position: relative;
+    top: 1.5rem;
+    left: 1rem;
+    height: 100%;
+}
+
+.installed h1 {
+    color: #11e395;
+    font-family: 'Poppins';
+    font-weight: 600;
+}
+
+.HMPRight {
+    width: 1rem;
+    height: 1rem;
+    float: right;
+    right: 1rem;
+    top: 1.3rem;
+    position: relative;
+}
+
+.CloseIcon {
+    background: #fd4545;
+    width: .85rem;
+    height: .85rem;
+    border-radius: 100%;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    right: .5rem;
+    top: .4rem;
+    stroke-width: 1px;
+    stroke: #000;
+}
+
+.MainHeader {
+    margin: auto;
+    width: 23.75rem;
+    position: relative;
+    top: 1rem;
+    height: 3rem;
+    background-color: transparent;
+}
+
+.MainHeader h1 {
+    color: #BCBCBC;
+    font-family: Inter;
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: normal;
+    text-align: center;
+}
+
+.MainHeader h3 {
+    color: #4A4A4A;
+    font-family: 'Inter';
+    font-size: 1rem;
+    padding-top: .2rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-align: center;
+}
+
+.Draw1 {
+    width: 93%;
+    flex-shrink: 0;
+    margin: auto;
+    position: relative;
+    top: 2rem;
+    background-color: #333333;
+    height: 1px;
+}
+
+.InputType1 {
+    width: 27.5rem;
+    height: 4.5rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    position: relative;
+    top: 3rem;
+    left: 2.4rem;
+    border: 1px solid #202020;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.InputType1Span1 {
+    color: #4f4f4f;
+    font-family: 'Poppins';
+    font-size: .9rem;
+    font-style: normal;
+    position: relative;
+    left: 1rem;
+    text-transform: uppercase;
+    top: .7rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.InputHouseName {
+    color: #A1A1A1;
+    font-family: 'Inter';
+    font-size: 1.4rem;
+    background: transparent;
+    position: absolute;
+    left: .9rem;
+    top: 2rem;
+    font-style: normal;
+    border: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 118.75%;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888; 
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+  }
+
+.TheIcon {
+    float: right;
+    position: relative;
+    right: .5rem;
+    top: .4rem;
+    cursor: pointer;
+}
+
+.TheIcon span {
+    color: #ababab;
+    position: relative;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.8rem;
+}
+
+input:focus {
+    outline: 0;
+}
+
+.InputType2 {
+    background-color: transparent;
+    width: 22.3rem;
+    position: relative;
+    top: 4rem;
+    left: 2.5rem;
+    height: 6rem;
+}
+
+.TypeHeader {
+    color: #666666;
+    font-family: Inter;
+    font-size: .9rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.ColorBox {
+    width: 27.5rem;
+    height: 4.8rem;
+    position: relative;
+    top: .8rem;
+    flex-shrink: 0;
+    overflow-y: hidden;
+    overflow-x: auto;
+    border-radius: 0.1875rem;
+    border: 1px solid #222;
+    background: #080808;
+    display: flex;
+}
+
+.ColorBox-Int {
+    width: 4.3rem;
+    height: 4rem;
+    margin-left: .5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    left: 0rem;
+    cursor: pointer;
+    margin-top: .45rem;
+    position: relative;
+    top: 0rem;
+    border-radius: .2rem;
+    float: left;
+    overflow: auto;
+}
+
+.KeyListPart {
+    background-color: transparent;
+    width: 27.5rem;
+    height: 18rem;
+    position: relative;
+    left: 2.6rem;
+    top: 6rem;
+}
+
+.KeyListText {
+    color: #6c6c6c;
+    font-family: Inter;
+    font-size: .9rem;
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.KeyListGroup {
+    background-color: transparent;
+    width: 100%;
+    height: 14.5rem;
+    overflow-x: hidden;
+    position: relative;
+    overflow-y: auto;
+}
+
+.KeyListGroup-Item {
+    width: 99.6%;
+    height: 3.9375rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    border: 1px solid #202020;
+    margin-top: .5rem;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.KeyListGroup-ItemImage {
+    background: transparent;
+    width: 17%;
+    float: left;
+    height: 100%;
+}
+
+.KeyListGroup-Item-HouseOwner {
+    color: #A4A4A4;
+    font-family: Inter;
+    font-size: 1.3rem;
+    position: relative;
+    top: .8rem;
+    left: 1rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.KeyListGroup-Item-HouseOwnerRutbe {
+    color: #666;
+    font-family: 'Poppins';
+    font-size: .7rem;
+    font-style: normal;
+    font-weight: 700;
+    top: .6rem;
+    left: 1rem;
+    position: relative;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.KeyListGroup-ItemImage img {
+    border-radius: 0.1875rem;
+    width: 3.7rem;
+    position: relative;
+    left: .2rem;
+    height: 3.7125rem;
+    flex-shrink: 0;
+}
+
+.SoylenmediHic {
+    float: right;
+    position: relative;
+    bottom: 1rem;
+    left: .2rem;
+    fill: #EC4040;
+    cursor: pointer;
+}
+
+.StashPart {
+    background-color: transparent;
+    width: 26.9rem;
+    height: 21rem;
+    position: relative;
+    left: 2.6rem;
+    top: 5.6rem;
+}
+
+.StashBox {
+    width: 27.5rem;
+    height: 15.0125rem;
+    position: relative;
+    top: .8rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    border: 1px solid #2d2d2d;
+    background: #0c0c0c;
+}
+
+.StashBoxLabel {
+    color: #747474;
+    font-family: Inter;
+    font-size: 1.3rem;
+    position: relative;
+    top: 1rem;
+    left: 1.5rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.InputRahsan {
+    background-color: #0a0a0a;
+    width: 24.5rem;
+    height: 3.4rem;
+    position: relative;
+    margin-top: 1.6rem;
+    border-radius: .2rem;
+    border: 1px solid #393939;
+    left: 1.5rem;
+    top: 1.4rem;
+}
+
+.Inpuyt {
+    float: left;
+    width: 3.6rem;
+    height: 100%;
+    background: transparent;
+    color: #747474;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+.Inpayt {
+    background: transparent;
+    width: 20rem;
+    float: left;
+    height: 100%;
+}
+
+.Inpayt input {
+    background: transparent;
+    font-family: Poppins;
+    font-weight: 500;
+    border: 1px;
+    position: relative;
+    top: .8rem;
+    color: #848484;
+    font-size: 1rem;
+}
+
+.konfirm {
+    position: relative;
+    float: right;
+    right: .5rem;
+    font-size: 1rem;
+    color: #b4b4b4;
+    top: .9rem;
+    cursor: pointer;
+}
+
+.LineV {
+    width: 18.43769rem;
+    height: 0.0625rem;
+    background: #676767;
+    position: relative;
+    left: 1.6rem;
+    top: 1.5rem;
+}
+
+.StashBox p {
+    color: #363636;
+    font-family: Inter;
+    width: 19.5625rem;
+    height: 1.29956rem;
+    flex-shrink: 0;
+    position: relative;
+    left: 1rem;
+    top: 1.5rem;
+    font-size: 0.625rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.StashWeightBox {
+    width: 25.2rem;
+    height: 3rem;
+    border-radius: 0.1875rem;
+    border: 1px solid #313131;
+    background: #090909;
+    position: relative;
+    top: 2.3rem;
+    left: -0.1rem;
+    flex-shrink: 0;
+    margin: auto;
+}
+
+.TheSvgWeight {
+    width: 0.8125rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    position: relative;
+    left: 1rem;
+    top: .6rem;
+    fill: #292929;
+}
+
+.StashPut {
+    width: 1rem;
+    height: 1rem;
+    border: 1px;
+    background: transparent;
+    color: #292929;
+    position: relative;
+    top: -1.08rem;
+    left: 1.4rem;
+    font-family: SF Mono;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+@font-face {
+    font-family: 'SF Mono';
+    font-style: normal;
+    font-weight: 400;
+    src: url('SFMonoSemibold.otf');
+}
+
+.GreenButton {
+    width: 20.525rem;
+    cursor: pointer;
+    height: 2.25rem;
+    position: relative;
+    left: -1rem;
+    top: .2rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    border: 1px solid #23B88C;
+    background: #07241B;
+}
+  
+.GreenButton h6 {
+    color: #23B88C;
+    font-family: SF Mono;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-style: normal;
+    text-align: center;
+    padding: 10px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.MiddleLine {
+    width: 2px;
+    position: absolute;
+    top: 5rem;
+    left: 31rem;
+    height: 90.6%;
+    margin: auto;
+    background: #252525;
+}
+
+.ChangeHouseThemeBox {
+    background: transparent;
+    width: 47rem;
+    position: absolute;
+    top: 5rem;
+    left: 31rem;
+    float: left;
+    height: 50rem;
+}
+
+.PartX {
+    background: transparent;
+    width: 45rem;
+    height: 10rem;
+}
+
+.PartXLabel {
+    color: #434343;
+    font-family: Inter;
+    position: relative;
+    top: 1rem;
+    left: 1rem;
+    font-size: .9rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.HouseThemes {
+    width: 99%;
+    background-color: transparent;
+    height: 8rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    top: 1rem;
+    display: flex;
+    position: relative;
+    left: 1rem;
+}
+
+.Theme-Item {
+    width: 13rem;
+    height: 7.5625rem;
+    border-radius: .2rem;
+    margin-left: .5rem;
+    position: relative;
+    left: -0.5rem;
+    cursor: pointer;
+    margin-top: .5rem;
+    flex-shrink: 0;
+}
+
+.Theme-Item img {
+    width: 100%;
+    height: 100%;
+    border-radius: .2rem;
+    flex-shrink: 0;
+}
+
+.Selected {
+    /* background-color: #00000091; */
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+}
+
+.RentalPart {
+    width: 21.62263rem;
+    height: 18.5rem;
+    position: relative;
+    margin-left: 1rem;
+    margin-top: 1rem;
+    flex-shrink: 0;
+    float: left;
+    border-radius: 0.125rem;
+    border: 1px solid #202020;
+    background: #0C0C0C;
+}
+
+.startDecore {
+    background: #11e395;
+    margin: auto;
+    width: 88%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #272727;
+    font-family: 'Poppins';
+    text-transform: uppercase;
+    position: relative;
+    top: 9rem;
+    font-weight: 700;
+    height: 4rem;
+    border-radius: .3rem;
+}
+
+.RentalPart p {
+    font-family: 'Poppins';
+    font-weight: 500;
+    width: 84%;
+    text-align: left;
+    background: transparent;
+    position: relative;
+    left: 1.3rem;
+    font-size: .8rem;
+    height: 3rem;
+    top: 1.7rem;
+    color: #939393;
+}
+
+.RentalPartLabel {
+    text-transform: uppercase;
+    color: #A0A0A0;
+    font-family: Inter;
+    position: relative;
+    font-size: 1.25rem;
+    font-style: normal;
+    top: .7rem;
+    font-weight: 700;
+    line-height: normal;
+    left: 1rem;
+}
+
+.RentalLine {
+    width: 13.26688rem;
+    height: 0.0625rem;
+    left: 1rem;
+    position: relative;
+    top: 1rem;
+    background: #A0A0A0;
+}
+
+.RentalInfo {
+    color: #545454;
+    font-family: Inter;
+    width: 17.40119rem;
+    height: 2.625rem;
+    font-size: 0.75rem;
+    font-style: normal;
+    top: 1.5rem;
+    padding-right: 4rem;
+    left: 1rem;
+    font-weight: 510;
+    position: relative;
+    line-height: normal;
+}
+
+.RentalBoxV {
+    width: 19.51825rem;
+    height: 3.375rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    position: relative;
+    left: 1rem;
+    top: 2.2rem;
+    border: 1px solid #202020;
+    background: #0D0D0D;
+}
+
+.RentalPut {
+    color: #474747;
+    font-family: Inter;
+    font-size: 1rem;
+    width: 9rem;
+    position: relative;
+    left: 1rem;
+    top: 1rem;
+    height: 1rem;
+    background-color: transparent;
+    border: 1px;
+    font-style: normal;
+    font-weight: 590;
+    line-height: normal;
+}
+
+.LatestRent {
+    color: #C8C8C8;
+    font-family: 'Inter';
+    font-size: 1rem;
+    font-style: normal;
+    position: relative;
+    right: 1rem;
+    top: 1rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.SehzadeBayezid {
+    width: 19.51825rem;
+    height: 3.0375rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    position: relative;
+    cursor: pointer;
+    top: 7.3rem;
+    border: 1px solid #23B88C;
+    background: #07241B;
+}
+
+.SehzadeBayezid p {
+    color: #23B88C;
+    font-family: Inter;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 590;
+    padding: 15px;
+    text-align: center;
+    line-height: normal;
+}
+
+.RentalPerson {
+    width: 19.55619rem;
+    height: 12.75rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    border: 1px solid #202020;
+    background: #0C0C0C;
+}
+
+.LeaseDay {
+    width: 95%;
+    margin: auto;
+    height: 2.3125rem;
+    flex-shrink: 0;
+    position: relative;
+    top: .4rem;
+    border-radius: .2rem;
+    border: 1px solid #1C1A1A;
+    background: #0B0B0B;
+}
+
+.LeaseDay h4 {
+    color: #757474;
+    font-family: Inter;
+    font-size: .8rem;
+    font-style: normal;
+    position: relative;
+    left: 1.2rem;
+    top: .4rem;
+    font-weight: 590;
+    line-height: normal;
+}
+
+.timex {
+    position: relative;
+    left: -0.4rem;
+    top: 0.2rem;
+}
+
+.KalanDay {
+    color: #1CC373;
+    font-family: Inter;
+    font-size: 0.75rem;
+    font-style: normal;
+    position: relative;
+    right: .7rem;
+    bottom: .5rem;
+    font-weight: 590;
+    float: right;
+    line-height: normal;
+}
+
+.PlayerData {
+    width: 20.375rem;
+    height: 14.6rem;
+    flex-shrink: 0;
+    border-radius: 0.3125rem;
+    border: 1px solid #1D1D1D;
+    position: relative;
+    top: 1.6rem;
+    background: #0B0B0B;
+}
+
+.PlayerPhoto {
+    background: transparent;
+    width: 8rem;
+    position: relative;
+    left: .5rem;
+    top: .5rem;
+    float: left;
+    height: 8rem;
+}
+
+.PlayerPhoto img {
+    width: 80%;
+    height: 80%;
+    border-radius: 0.375rem;
+    border: 1px solid #1F1F1F;
+}
+
+.PlayerDataInfo {
+    background-color: transparent;
+    float: left;
+    width: 12rem;
+    position: relative;
+    top: 0rem;
+    height: 5rem;
+}
+
+.GrupText {
+    width: 111%;
+    height: 1.5rem;
+    background-color: transparent;
+}
+
+.GrayPart {
+    color: #5B5B5B;
+    font-family: Inter;
+    font-size: 0.625rem;
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.WhitePart {
+    color: #BFBFBF;
+    font-family: 'Inter';
+    font-size: 0.725rem;
+    font-style: normal;
+    font-weight: 700;
+    float: right;
+    right: 2rem;
+    top: .13545rem;
+    position: relative;
+    line-height: normal;
+}
+
+.GrupYorum {
+    background-color: transparent;
+    width: 93%;
+    height: 6.8rem;
+    margin: auto;
+    position: relative;
+    top: 7.5rem;
+}
+
+.GrupYorum p {
+    color: #7c7c7c;
+    font-family: Poppins;
+    position: absolute;
+    font-weight: 600;
+    font-size: .8rem;
+    width: fit-content;
+    left: 0;
+    right: 0;
+    top: 0.5rem;
+    margin: auto;
+}
+
+.descrease {
+    width: 100%;
+    height: 3rem;
+    background: #1f0606;
+    cursor: pointer;
+    border-radius: .2rem;
+    position: relative;
+    border: 1px solid #ae0000;
+    top: 3.3rem;
+    margin: auto;
+}
+
+.GrupPartPart {
+    width: 50%;
+    background-color: transparent;
+    height: 100%;
+    float: right;
+}
+
+.GrupPartPart p {
+    color: #3D3D3D;
+    font-family: Inter;
+    font-size: 0.4375rem;
+    font-style: normal;
+    width: 8.2rem;
+    position: relative;
+    top: -5.7rem;
+    margin: auto;
+    float: left;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.Redbull {
+    border: 1px solid #B82323;
+    background: #240707;
+    color: #B82323;
+}
+
+.MiniOhoho {
+    width: 7.9625rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    position: absolute;
+    top: 2.15rem;
+    margin-left: .1rem;
+    cursor: pointer;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.Greenbull {
+    background: #07241B;
+    border: 1px solid #23B88C;
+    color: #23B88C;
+}
+
+.MiniOhohoH5 {
+    font-family: Inter;
+    font-size: 0.4375rem;
+    left: 0;
+    right: 0;
+    top: .37rem;
+    bottom: 0;
+    margin: auto;
+    text-align: center;
+    position: absolute;
+}
+
+.UpSaleString {
+    color: #A0A0A0;
+    font-family: Inter;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    position: relative;
+    left: 1.3rem;
+    top: 1rem;
+}
+
+.s4V {
+    width: 55%;
+    height: 0.0625rem;
+    position: relative;
+    top: 1.5rem;
+    left: 1.4rem;
+    background: #A0A0A0;
+}
+
+.SellString {
+    color: #545454;
+    font-family: Inter;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 510;
+    position: relative;
+    left: 1rem;
+    top: 1.7rem;
+    line-height: normal;
+    width: 267px;
+    display: inline-block;
+    padding: 5px;
+}
+
+.UpSaleBox {
+    width: 86%;
+    height: 2.43319rem;
+    flex-shrink: 0;
+    margin: auto;
+    position: relative;
+    top: 4.5rem;
+    border-radius: 0.125rem;
+    border: 1px solid #202020;
+    background: #0D0D0D;
+}
+
+.AkParti {
+    width: 18.01825rem;
+    height: 2.43319rem;
+    color: #474747;
+    font-family: Inter;
+    font-size: 0.75rem;
+    font-style: normal;
+    border: 1px;
+    position: relative;
+    left: 1rem;
+    background: transparent;
+    font-weight: 590;
+    line-height: normal;
+    top: -0.1rem;
+}
+
+.Zorbalik {
+    color: #C8C8C8;
+    font-family: 'Inter';
+    font-size: 0.9375rem;
+    font-style: normal;
+    float: right;
+    position: relative;
+    top: -1.9rem;
+    right: .8rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.SaleButton {
+    border-radius: 0.1875rem;
+    width: 85%;
+    margin: auto;
+    height: 2.89725rem;
+    position: relative;
+    cursor: pointer;
+    top: 5.5rem;
+    flex-shrink: 0;
+    border: 1px solid #B82323;
+    background: #240707;
+}
+
+.SaleButton p {
+    color: #B82323;
+    font-family: Inter;
+    font-size: 0.75rem;
+    font-style: normal;
+    text-align: center;
+    padding: 16px;
+    margin-left: 3rem;
+    font-weight: 590;
+    line-height: normal;
+}
+
+.OwnershipString {
+    color: #A0A0A0;
+    font-family: Inter;
+    font-size: 1.1rem;
+    position: relative;
+    left: 1.5rem;
+    top: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.LineX {
+    width: 83%;
+    margin: auto;
+    height: 0.0625rem;
+    position: relative;
+    top: 1.5rem;
+    background: #4A4A4A;
+}
+
+.Kanka {
+    color: #6a6a6a;
+    font-family: 'Poppins';
+    font-size: .7rem;
+    font-style: normal;
+    position: absolute;
+    left: 1.6rem;
+    top: 3.5rem;
+    width: 20rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.NearestString {
+    text-transform: uppercase;
+    font-family: Inter;
+    font-size: 0.625rem;
+    font-style: normal;
+    position: absolute;
+    color: #676767;
+    left: 1.6rem;
+    top: 7rem;
+    width: 210px;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.PlayersBox {
+    background-color: #0d0d0d;
+    width: 16.5rem;
+    height: 3.4rem;
+    display: flex;
+    overflow-y: hidden;
+    overflow-x: auto;
+    margin: auto;
+    border: 1px solid #202020;
+    position: relative;
+    border-radius: 0.2rem;
+    top: 7rem;
+}
+
+.PlayerOne {
+    width: fit-content;
+    height: 2.4rem;
+    background: #181818;
+    margin-left: .5rem;
+    cursor: pointer;
+    transition: .4s;
+    border: 1px solid #333333;
+    margin-top: .5rem;
+    border-radius: .2rem;
+}
+
+.PlayerOne:hover {
+    transition: .4s;
+    border: 1px solid #23b88c;
+}
+
+.PlayerImg {
+    width: 2rem;
+    height: 2rem;
+    position: relative;
+    left: .21rem;
+    top: .21rem;
+    border-radius: .2rem;
+}
+
+.PlayerNameString {
+    color: #e4e4e4;
+    font-family: 'Inter';
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: .7rem;
+    position: relative;
+    top: -0.85rem;
+    padding-left: .5rem;
+    padding-right: 1rem;
+}
+
+.PlayerIdString {
+    color: #23b88c;
+    font-family: 'Inter';
+    text-transform: uppercase;
+    font-weight: 700;
+    float: inherit;
+    font-size: .6rem;
+    left: -5.9rem;
+    position: relative;
+    top: -0.1rem;
+    padding-left: .7rem;
+    padding-right: 1rem;
+}
+
+.AroundP {
+    width: 18.5rem;
+    height: 3rem;
+    position: relative;
+    top: 7rem;
+    left: 1.5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    overflow-y: hidden;
+    overflow-x: auto;
+    border-radius: 0.1875rem;
+    border: 1px solid #19d2a1;
+    background: #080808;
+    display: flex;
+    color: #ffffff;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.AroundP:hover {
+    background: #19d2a1;
+}
+
+.AroundP .Bukalemun {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.AroundP:hover .Bukalemun {
+    opacity: 1;
+    font-family: Inter;
+    font-weight: 700;
+    color: black;
+}
+
+.dd, .xx, .p1 {
+    display: block;
+    transition: display 0.3s ease; /* Display property transition */
+}
+
+.AroundP:hover .NameTransfered, .AroundP:hover .NameTransferedID, .AroundP:hover .p1 {
+    display: none;
+}
+
+
+.p1 {
+    width: 2.5rem;
+    height: 2.5rem;
+    position: relative;
+    left: -1.3rem;
+    top: 0;
+    border-radius: .2rem;
+}
+
+.NameTransfered {
+    color: #fff;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: .8rem;
+    position: relative;
+    left: 0.2rem;
+    top: -0.4rem;
+}
+
+.NameTransferedID {
+    color: #21e7a5;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: .6rem;
+    position: relative;
+    left: -7.2rem;
+    top: 0.5rem;
+}
+
+.TransferButton {
+    width: 85%;
+    height: 2.38088rem;
+    flex-shrink: 0;
+    position: relative;
+    top: 7.7rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    border: 1px solid #191919;
+    margin: auto;
+    background: #0A0A0A;
+}
+
+.TransferButton p {
+    color: #606060;
+    font-family: Inter;
+    font-size: 0.625rem;
+    font-style: normal;
+    padding: 12px;
+    font-weight: 600;
+    text-align: center;
+    line-height: normal;
+}
+
+#RealEstate {
+    width: 88.8125rem;
+    height: 59.625rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    display: none;
+    top: 0;
+    bottom: 0;
+    flex-shrink: 0;
+    border-radius: 3rem;
+    background: linear-gradient(180deg, #626262 0%, #040404 0.01%, #0f0f0f 60.82%, #000 100%);
+    backdrop-filter: blur(100px);
+}
+
+.HorizontalTop {
+    background-color: transparent;
+    width: 100%;
+    height: 6.2rem;
+}
+
+.The-Header {
+    color: #dfdfdf;
+    font-family: Inter;
+    font-size: 1.5rem;
+    position: relative;
+    text-transform: uppercase;
+    left: 2rem;
+    top: 1.6rem;
+    font-weight: 600;
+}
+
+.TheDesc {
+    color: #2dd78f;
+    font-family: Inter;
+    position: absolute;
+    font-weight: 700;
+    text-transform: uppercase;
+    left: 2rem;
+    font-size: .9rem;
+    top: 3.5rem;
+}
+
+.Kanuni {
+    width: 100%;
+    height: 0.125rem;
+    background: #181818;
+}
+
+.Dikkey {
+    background: transparent;
+    width: 18rem;
+    float: left;
+    height: 89%;
+}
+
+.PlayerDataBox {
+    background: transparent;
+    width: 100%;
+    height: 7rem;
+    margin: auto;
+}
+
+.PlayerDataBox img {
+    width: 5rem;
+    height: 5rem;
+    position: absolute;
+    left: 0.4rem;
+    top: 0.4rem;
+    margin: auto;
+    border-radius: 100%;
+}
+
+.PlayerNameV1 {
+    color: #dcdcdc;
+    text-align: center;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    position: relative;
+    top: 2.5rem;
+}
+
+.GulCemal {
+    background-color: transparent;
+    width: fit-content;
+    margin: auto;
+    position: relative;
+    top: 1.5rem;
+    height: 6rem;
+}
+
+.PlayerRank {
+    color: #2dd78f;
+    text-align: center;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    position: relative;
+    top: 2.9rem;
+}
+
+.RMenu {
+    background-color: transparent;
+    width: 100%;
+    height: 23rem;
+    position: relative;
+    top: 4rem;
+    cursor: pointer;
+}
+
+.RMenu-Item {
+    width: 15rem;
+    height: 3.3rem;
+    margin: auto;
+    margin-top: .5rem;
+    position: relative;
+    top: 0rem;
+    transition: .4s;
+    color: #a4a4a4;
+    border-radius: .5rem;
+}
+
+.RMenu-Item:hover .nereli-path {
+    transition: .4s;
+    fill: #24BE87;
+    color: #24BE87;
+    background: #051D15;
+}
+
+.RMenu-Selected {
+    fill: #24BE87;
+    color: #24BE87;
+    background: #051D15;
+}
+
+.RMenu-Item p {
+    text-align: left;
+    font-family: Poppins;
+    font-weight: 500;
+    position: relative;
+    font-size: 1.2rem;
+    top: 1rem;
+    left: 2.5rem;
+}
+
+.nereli {
+    position: relative;
+    top: -0.2rem;
+    float: left;
+    left: -1.3rem;
+}
+
+.RMenu-Selected .nereli-path {
+    fill: #24BE87;
+}
+
+.nereli path {
+    fill: #a4a4a4; /* ya da hex kodu: #FF0000 */
+}
+
+.Dikmeli {
+    background-color: #181818;
+    width: .16rem;
+    height: 53.3rem;
+    left: 18rem;
+    position: relative;
+}
+
+.RMain {
+    background-color: transparent;
+    width: 78%;
+    height: 51.4rem;
+    left: 19.1rem;
+    top: 7.2rem;
+    float: right;
+    position: absolute;
+    border-radius: .2rem;
+}
+
+.PartHeader {
+    color: #8b8b8b;
+    position: relative;
+    left: 2rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    float: left;
+    top: 1.5rem;
+    font-family: 'Inter';
+}
+
+.Case {
+    background-color: transparent;
+    width: fit-content;
+    height: 6.7rem;
+    padding-right: 9rem;
+    border: 2px solid #181818;
+    position: relative;
+    float: left;
+    margin-left: 1rem;
+    transition: .4s;
+    border-radius: 1rem;
+    left: -5.6rem;
+    top: 3.5rem;
+}
+
+.Case:hover, .RecentSaleX:hover, .RecentSaleXX:hover, .PlayerTwo:hover, .PlayerThree:hover  {
+    transition: .4s;
+    border: 2px solid #24BE87;
+}
+
+.CaseBox {
+    background-color: transparent;
+    width: fit-content;
+    height: 6.5rem;
+    position: relative;
+    border-radius: .1rem;
+    left: .5rem;
+    top: .5rem;
+}
+
+.CaseBoxSpan {
+    color: #2dd68e;
+    font-family: Inter;
+    font-size: .9rem;
+    position: absolute;
+    margin: auto;
+    left: 1rem;
+    font-weight: 700;
+    top: .7rem;
+    right: 0;
+    text-transform: uppercase;
+}
+
+.TotalFloat {
+    font-family: Inter;
+    color: #e0e0e0;
+    position: relative;
+    font-size: 2.5rem;
+    left: 1rem;
+    font-weight: 600;
+    top: 2.5rem;
+}
+
+.RecentSales {
+    background-color: transparent;
+    width: 87%;
+    height: 11.25rem;
+    position: relative;
+    left: 2.2rem;
+    top: 12.5rem;
+}
+
+.RecentSales2 {
+    background-color: transparent;
+    width: 87%;
+    height: 27.25rem;
+    position: relative;
+    left: 2.2rem;
+    top: 12.5rem;
+}
+
+.RecentSalesString {
+    text-transform: uppercase;
+    color: #b9b9b9;
+    position: absolute;
+    font-weight: 600;
+    font-size: 1rem;
+    left: 0;
+    font-family: Inter;
+}
+
+.RecentSalesString2 {
+    text-transform: uppercase;
+    color: #b9b9b9;
+    position: absolute;
+    font-weight: 600;
+    font-size: 1rem;
+    left: 0;
+    font-family: Inter;
+}
+
+.Radarci {
+    background-color: #131313;
+    width: 53rem;
+    height: 3.6rem;
+    position: relative;
+    border-radius: .3rem;
+    border: 1px solid #383838;
+    top: 2rem;
+}
+
+.Radarb {
+    height: 100%;
+    width: 4rem;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background-color: transparent;
+    float: left;
+}
+
+.RadarC {
+    background-color: transparent;
+    width: 22rem;
+    height: 100%;
+    float: left;
+}
+
+.Radarb span {
+    font-size: 1.5rem;
+    color: gray;
+}
+
+.RadarC input {
+    background: transparent;
+    border: 1px;
+    font-family: 'Poppins';
+    font-weight: 500;
+    color: gray;
+    font-size: 1rem;
+    position: relative;
+    top: .9rem;
+}
+
+.RecentSaleList {
+    background-color: transparent;
+    width: 100%;
+    height: 10rem;
+    display: -webkit-box;
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    overflow-y: hidden;
+    overflow-x: auto;
+}
+
+.RecentSaleList2 {
+    background-color: transparent;
+    width: 103%;
+    height: 21rem;
+    position: absolute;
+    left: -1rem;
+    top: 5.5rem;
+    margin-top: 1rem;
+    margin-left: 1rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.RecentSaleX {
+    background-color: #0e0e0e00;
+    width: 26rem;
+    height: 8.6rem;
+    border-radius: .6rem;
+    flex-shrink: 0;
+    border: 2px solid #181818;
+    position: relative;
+    left: -1rem;
+    cursor: pointer;
+    transition: .4s;
+    margin-left: 1rem;
+    float: left;
+}
+
+.RecentSaleXX {
+    background-color: #0e0e0e00;
+    width: 26rem;
+    height: 9.6rem;
+    border-radius: .6rem;
+    flex-shrink: 0;
+    border: 2px solid #494949;
+    margin-top: 1rem;
+    position: relative;
+    left: -1rem;
+    cursor: pointer;
+    top: -1rem;
+    transition: .4s;
+    margin-left: 1rem;
+    float: left;
+}
+
+.RecentSaleXX:hover {
+    background-color: #2dd68e;
+}
+
+.RecentSaleXX:hover img,
+.RecentSaleXX:hover span {
+    display: none;
+}
+
+.hizala {
+    background-color: transparent;
+    width: 14rem;
+    height: 6rem;
+    display: flex;
+    left: 1rem;
+    top: 1rem;
+    position: relative;
+}
+
+.fenerbahce {
+    display: flex;
+    float: left;
+    width: 8rem;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+}
+
+.bol {
+    float: left;
+    height: 100%;
+    width: 16rem;
+    background-color: transparent;
+}
+
+.bol h4 {
+    font-family: Poppins;
+    color: #26cf92;
+    font-size: larger;
+    position: relative;
+    text-transform: uppercase;
+    left: 1.5rem;
+    top: 2rem;
+    font-weight: 600;
+}
+
+.bol h5 {
+    font-family: Poppins;
+    color: #b2b2b2;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1rem;
+    position: relative;
+    left: 1.5rem;
+    top: 2.3rem;
+}
+
+.fenerbahce img {
+    width: 90%;
+    cursor: pointer;
+    height: 90%;
+    border-radius: .3rem;
+}
+
+.RecentSaleXX:hover::before {
+    content: "UPDATE";
+    font-family: Inter;
+    text-transform: uppercase;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: black;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+
+.RecentSaleXX img {
+    width: 10rem;
+    height: 8.5rem;
+    position: relative;
+    border-radius: .3rem;
+    float: left;
+    left: .5rem;
+    top: .5rem;
+}
+
+.RecentSaler {
+    color: #fff;
+    text-transform: uppercase;
+    font-family: Inter;
+    font-size: .8rem;
+    font-weight: 600;
+    float: left;
+    position: relative;
+    top: 1.1rem;
+    left: 1.4rem;
+}
+
+.Yavrular {
+    color: #2dd68e;
+    font-family: Inter;
+    text-transform: uppercase;
+    float: left;
+    left: -5.4rem;
+    font-weight: 600;
+    top: 2.2rem;
+    position: relative;
+}
+
+.TheHous {
+    color: #fff;
+    font-weight: 600;
+    position: relative;
+    font-size: 1.3rem;
+    left: 1.6rem;
+    text-transform: uppercase;
+    top: .8rem;
+    font-family: Inter;
+}
+
+.HouseLocation {
+    color: #31C992;
+    font-family: Inter;
+    font-weight: 600;
+    float: left;
+    position: relative;
+    left: 1.6rem;
+
+    text-transform: uppercase;
+    top: 1.2rem;
+    font-size: .8rem;
+}
+
+.TheInfo {
+    background-color: transparent;
+    width: 5rem;
+    height: 3rem;
+    position: relative;
+    left: 0.7rem;
+    top: 3rem;
+    float: left;
+}
+
+.BayHeader {
+    color: #9c9c9c;
+    font-family: Inter;
+    font-size: .7rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.BayText {
+    color: #31c992;
+    font-family: Inter;
+    font-size: .8rem;
+    font-weight: 600;
+    float: left;
+    text-transform: uppercase;
+    top: .3rem;
+    left: 0rem;
+    position: relative;
+}
+
+.Radput {
+    background-color: #2b2b2b00;
+    width: 21rem;
+    height: 1.7rem;
+    padding-left: 1rem;
+    font-family: 'Inter';
+    font-size: .7rem;
+    border: 2px solid #181818;
+    position: relative;
+    color: gray;
+    border-radius: .4rem;
+    top: 1.2rem;
+}
+
+#OverviewV {display: block; }
+#HousesV {display: none;}
+#Employees {display: none;}
+#Finance {display: none;}
+#Settings {display: none;}
+
+.HousesList {
+    width: 64.375rem;
+    height: 6.5875rem;
+    float: left;
+    position: relative;
+    margin-left: 1rem;
+    left: .8rem;
+    top: 2.2rem;
+    flex-shrink: 0;
+    border-radius: 0.3rem;
+    background: rgba(19, 22, 29, 0.00);
+}
+
+.Angara {
+    width: 63.8rem;
+    height: 4rem;
+    flex-shrink: 0;
+    background: #161616;
+    position: relative;
+    left: .3rem;
+    top: .3rem;
+    border-radius: 0.2rem;
+}
+
+.TheSolx {
+    width: .2rem;
+    height: 99%;
+    border-radius: .08rem;
+    background: #2ccd89;
+    float: left;
+}
+
+.TheVc {
+    float: left;
+    position: relative;
+    left: 1rem;
+    top: 1.2rem;
+}
+
+.roas path {
+    fill: #24a56f;
+}
+
+.roas2 {
+    position: relative;
+    left: .5rem;
+    top: .4rem;
+}
+
+.roas2 path {
+    fill: gray;
+}
+
+.SearchVar {
+    background-color: transparent;
+    width: 24rem;
+    height: 1rem;
+    font-family: Inter;
+    font-weight: 600;
+    border: 1px;
+    left: 2.2rem;
+    position: relative;
+    top: 1.05rem;
+    font-size: 1rem;
+    color: #acacac;
+}
+
+.HouserList {
+    background-color: transparent;
+    width: 94%;
+    height: 41.3rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: auto;
+    border-radius: .3rem;
+}
+
+
+.TheHouse {
+    width: 63.7rem;
+    height: 10rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    background: #1d1d1d;
+    margin-top: .7rem;
+}
+
+.TheColluk {
+    width: .2rem;
+    height: 99%;
+    border-radius: .08rem;
+    background: #2ccd89;
+    float: left;
+}
+
+.TheSourceHouse {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    left: .4rem;
+    border-radius: .2rem;
+    top: .1rem;
+}
+
+.rasmo {
+    width: 8.3125rem;
+    height: 6.8125rem;
+    float: left;
+}
+
+.textNah {
+    background-color: transparent;
+    width: fit-content;
+    height: 3rem;
+    position: relative;
+    left: 10.5rem;
+    top: -6rem;
+}
+
+.textNah h3 {
+    color: #31C992;
+    font-family: Inter;
+    font-size: 0.6rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.textNah h4 {
+    color: #D8D8D8;
+    font-family: Inter;
+    font-size: 0.9375rem;
+    font-style: normal;
+    left: .2rem;
+    top: .2rem;
+    position: relative;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.Rohensa {
+    background-color: #171717;
+    width: fit-content;
+    height: 1.8em;
+    padding-right: 4rem;
+    border-radius: .2rem;
+    border: 1px solid #4d4a4a;
+    position: relative;
+    top: .4rem;
+}
+
+.Rohensa img {
+    width: 1.6rem;
+    height: 1.55rem;
+    flex-shrink: 0;
+    position: relative;
+    top: .1rem;
+    border-radius: .1rem;
+    left: .12rem;
+}
+
+.RohensaX {
+    text-align: center;
+    position: relative;
+    left: 1.1rem;
+    font-weight: 600;
+    font-size: .8rem;
+    color: #c5c5c5;
+    font-family: 'Inter';
+    top: -1.4rem;
+}
+
+.EditButx {
+    border-radius: 0.325rem;
+    background: #31C992;
+    width: 2.5125rem;
+    position: relative;
+    right: 0;
+    top: -4.32rem;
+    text-align: center;
+    float: right;
+    align-items: center;
+    justify-content: center;
+    padding: 1px;
+    display: flex;
+    height: 2.5rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.LeftResim {
+    background-color: transparent;
+    width: 16.5rem;
+    height: 9.9rem;
+    position: relative;
+    left: .3rem;
+    float: left;
+}
+
+.LeftResim img {
+    width: 100%;
+    height: 100%;
+    border-radius: .2rem;
+}
+
+.DoluDolu {
+    background-color: transparent;
+    width: 46rem;
+    height: 100%;
+    float: left;
+    position: relative;
+    left: .5rem;
+}
+
+.spanTheName {
+    color: #D8D8D8;
+    font-family: Inter;
+    font-size: 1.2rem;
+    font-style: normal;
+    font-weight: 700;
+    position: relative;
+    left: 1rem;
+    top: 1rem;
+    line-height: normal;
+}
+
+.spanTheHaha {
+    color: #15f9b8;
+    font-family: Inter;
+    font-size: 0.9375rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    position: relative;
+    left: 1rem;
+    top: 1.2rem;
+    line-height: normal;
+}
+
+.RemoteHouse {
+    color: #909090;
+    font-family: Inter;
+    font-size: .6rem;
+    font-style: normal;
+    font-weight: 700;
+    position: absolute;
+    text-transform: uppercase;
+    border-left: hidden;
+    left: 1rem;
+    top: 6rem;
+    line-height: normal;
+}
+
+.Ramo {
+    border-radius: 0.125rem;
+    width: fit-content;
+    height: 2rem;
+    position: relative;
+    left: 1rem;
+    top: 4.6rem;
+    flex-shrink: 0;
+    border: 0.2px solid #484848;
+    background: #101010;
+}
+
+.Ramox {
+    width: 2rem;
+    height: 100%;
+    float: left;
+    background: transparent;
+}
+
+.Ramox img {
+    width: 90%;
+    height: 90.5%;
+    position: relative;
+    left: .1rem;
+    top: .08rem;
+    border-radius: .1rem;
+}
+
+.GeriX {
+    background: transparent;
+    width: 7.7rem;
+    float: left;
+    height: 100%;
+}
+
+.GeriX p {
+    color: #d3d3d3;
+    font-family: Inter;
+    font-weight: 600;
+    font-size: .7rem;
+    padding: 10px;
+    text-align: center;
+}
+
+.EditHouseLabel {
+    width: 96.6%;
+    height: 3.5rem;
+    position: relative;
+    top: .3rem;
+    border-radius: .2rem;
+    margin: auto;
+    background: #101010;
+}
+
+.EditHouseLabel p {
+    color: #31C992;
+    font-family: Inter;
+    text-align: center;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    padding: 18px;
+    line-height: normal;
+}
+
+.EditableTable {
+    background-color: transparent;
+    width: 28rem;
+    height: 25.8rem;
+    position: relative;
+    top: .3rem;
+    left: .4rem;
+}
+
+.EditPart {
+    background-color: transparent;
+    width: 100%;
+    float: left;
+    margin-top: .6rem;
+    height: 5.1rem;
+}
+
+.Rolder {
+    color: #31C992;
+    font-family: Inter;
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.RadNom {
+    width: 100%;
+    height: 3rem;
+    flex-shrink: 0;
+    border-radius: .1rem;
+    position: relative;
+    cursor: pointer;
+    top: .6rem;
+    border: 1px solid #3d3d3d;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%), #101010;
+}
+
+.posxq {
+    position: relative;
+    left: 1rem;
+    top: 1rem;
+}
+
+.mimi {
+    background-color: transparent;
+    width: 50%;
+    color: #BABABA;
+    font-family: Inter;
+    font-size: .9rem;
+    font-style: normal;
+    border: 1px;
+    position: relative;
+    left: 1.5rem;
+    top: .7rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.Half {
+    width: 47%;
+    margin-left: .5rem;
+    left: -0.5rem;
+    top: 0rem;
+    position: relative;
+}
+
+.EvSahip {
+    width: 11.4375rem;
+    height: 2.875rem;
+    flex-shrink: 0;
+}
+
+.Rahmut {
+    width: 100%;
+    height: 4.775rem;
+    margin-top: .3rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    border: 1px solid #3d3d3d;
+    background: #0d0d0d;
+}
+
+.RahmutDiv {
+    width: 4.5rem;
+    height: 4.4rem;
+    position: relative;
+    left: .1rem;
+    top: .1rem;
+    float: left;
+    background: transparent;
+    
+}
+
+.RahmutDiv img {
+    width: 100%; 
+    height: 100%; 
+    border-radius: .4rem;
+}
+
+.RahmutDivRa {
+    float: left;
+    background: transparent;
+    width: 14.4rem;
+    position: relative;
+    height: 100%;
+}
+
+.Rahm {
+    color: #FFF;
+    -webkit-text-stroke-width: 1;
+    -webkit-text-stroke-color: #000;
+    font-family: Inter;
+    font-size: 1rem;
+    font-style: normal;
+    position: relative;
+    left: 1.5rem;
+    top: 1rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.Rahm2 {
+    color: #31C992;
+    -webkit-text-stroke-width: 1;
+    -webkit-text-stroke-color: #000;
+    font-family: Inter;
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 700;
+    position: relative;
+    left: 1.5rem;
+    top: 1.2rem;
+    line-height: normal;
+}
+
+.Rahm3 {
+    color: #BECC17;
+    -webkit-text-stroke-width: 1;
+    -webkit-text-stroke-color: #000;
+    font-family: Inter;
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 700;
+    position: relative;
+    left: 1.5rem;
+    top: 1.1rem;
+    line-height: normal;
+}
+
+.Edit2 {
+    border-radius: 0.125rem;
+    background: #31C992;
+    cursor: pointer;
+    width: 1.5rem;
+    float: right;
+    position: relative;
+    display: flex;
+    align-items: center;
+    top: 0.5rem;
+    right: .5rem;
+    justify-content: center;
+    height: 1.6rem;
+    flex-shrink: 0;
+}
+
+.Edit2Yel {
+    background: #BECC17;
+}
+
+.Edit2 p {
+    text-align: center;
+}
+
+.Hox {
+    color: #31C992;
+    font-family: Inter;
+    font-size: .7rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.Houser {
+    background-color: transparent;
+    width: 100%;
+    overflow-y: hidden;
+    overflow-x: auto;
+    height: 7.5rem;
+    display: -webkit-box;
+}
+
+.HouserOne {
+    width: 13.5625rem;
+    height: 7.3125rem;
+    flex-shrink: 0;
+    float: left;
+    background-color: transparent;
+    position: relative;
+    left: -0.5rem;
+    margin-left: 0.5rem;
+    margin-top: .5rem;
+    cursor: pointer;
+}
+
+.HouserOne img {
+    width: 100%;
+    height: 100%;
+    border-radius: .2rem;
+}
+
+.overlord {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: #00000069;
+}
+
+.overlord span {
+    font-size: 1.6rem;
+    color: #cccccc;
+}
+
+.overlord p {
+    text-align: center;
+    padding: 22px;
+}
+
+.noktaa {
+    background: #181818;
+    width: 100%;
+    height: 0.125rem;
+    position: absolute;
+    top: 21.4rem;
+}
+
+.DeteleString {
+    color: #C93131;
+    font-family: Inter;
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    font-style: normal;
+    font-weight: 700;
+    position: relative;
+    top: .4rem;
+    line-height: normal;
+}
+
+.IdrisCokhavali {
+    color: #7D7D7D;
+    font-family: Inter;
+    font-size: 0.5rem;
+    width: 9rem;
+    font-style: normal;
+    font-weight: 500;
+    position: relative;
+    top: .5rem;
+    line-height: normal;
+}
+
+.DeleteButton {
+    width: 8.75rem;
+    height: 1.3125rem;
+    flex-shrink: 0;
+    top: 4.8rem;
+    cursor: pointer;
+    position: absolute;
+    border-radius: 0.125rem;
+    border: 1px solid #C93131;
+    background: #190B0B;
+}
+
+.DeleteButton p {
+    color: #C93131;
+    font-family: Inter;
+    font-size: 0.5rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    padding: 5px;
+    text-align: center;
+}
+
+.SevgiliSeyirciler {
+    width: 0.125rem;
+    height: 114%;
+    background: #13161D;
+    position: absolute;
+    top: 0;
+    left: 9.5rem;
+}
+
+.FurnitureString {
+    color: #31C992;
+    font-family: Inter;
+    text-transform: uppercase;
+    font-size: .9rem;
+    font-style: normal;
+    width: 16rem;
+    position: relative;
+    left: .8rem;
+    top: 2.6rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.explain {
+    color: #858585;
+    font-family: Inter;
+    font-size: .9rem;
+    font-style: normal;
+    width: fit-content;
+    position: relative;
+    top: 2.7rem;
+    left: 0.8rem;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.ResetButton {
+    width: 96%;
+    height: 1.5125rem;
+    flex-shrink: 0;
+    position: relative;
+    left: .8rem;
+    top: 3.6rem;
+    cursor: pointer;
+    border-radius: 0.125rem;
+    border: 1px solid #31C992;
+    background: #04120D;
+}
+
+.ResetButton p {
+    color: #31C992;
+    font-family: Inter;
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    padding: 3px;
+    text-align: center;
+}
+
+.SaveButton {
+    width: 96%;
+    height: 2.8125rem;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    left: .8rem;
+    top: 4.1rem;
+    border-radius: 0.125rem;
+    border: 1px solid #31C992;
+    background: #31C992;
+}
+
+.SaveButton p {
+    color: #051811;
+    font-family: Inter;
+    font-size: 1.2rem;
+    font-style: normal;
+    text-align: center;
+    padding: 12px;
+    font-weight: 800;
+    line-height: normal;
+}
+
+.EmployeeTable {
+    border-radius: 0.125rem;
+    width: 58.5rem;
+    height: 46.375rem;
+    position: absolute;
+    left: 2rem;
+    display: flex;
+    top: 3.5rem;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.NewEmployeePart {
+    background: transparent;
+    width: 42rem;
+    height: 12rem;
+    margin-top: 1rem;
+}
+
+.Gelmeyeceksin {
+    color: #19cd87;
+    font-family: Poppins;
+    text-transform: uppercase;
+    font-size: 1rem;
+    position: absolute;
+    left: 0;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.EmployeeBox {
+    background-color: transparent;
+    width: 100%;
+    height: 18rem;
+}
+
+.EmployeeBoxSpan {
+    color: #1dbc7d;
+    font-family: Poppins;
+    font-weight: 600;
+    top: 1rem;
+    position: absolute;
+}
+
+.EmpBut {
+    background-color: #0c0c0c;
+    width: 50%;
+    height: 3.5rem;
+    position: relative;
+    border: 1px solid #393939;
+    border-radius: .3rem;
+    top: 3rem;
+}
+
+.EmpLeft {
+    background-color: transparent;
+    width: 4rem;
+    height: 100%;
+    float: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.EmpLeft span {
+    color: gray; 
+    font-size: 1.5rem;
+}
+
+.EmpPalas {
+    background-color: transparent;
+    width: 25rem;
+    height: 100%;
+    float: left;
+}
+
+.EmpPalas input {
+    border: 1px;
+    font-family: Poppins;
+    background: transparent;
+    position: relative;
+    top: .8rem;
+    color: gray;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.Empler {
+    background-color: TRANSPARENT;
+    width: 100%;
+    height: 8rem;
+    position: relative;
+    top: 3rem;
+    display: flex;
+    display: -webkit-box;
+    overflow: auto;
+}
+
+.Staj {
+    background-color: #0c0c0c;
+    width: 23rem;
+    height: 7.1rem;
+    margin-left: 1rem;
+    position: relative;
+    border: 1px solid #2b2b2b;
+    cursor: pointer;
+    left: -1rem;
+    border-radius: .5rem;
+    transition: .5s;
+    margin-top: 1rem;
+}
+
+.StajLeft {
+    background-color: transparent;
+    width: 7rem;
+    height: 7rem;
+    align-items: center;
+    float: left;
+    display: flex;
+    justify-content: center;
+}
+
+.StajRight {
+    background-color: transparent;
+    width: 16rem;
+    height: 100%;
+    float: left;
+}
+
+.AddJob {
+    float: right;
+    position: relative;
+    right: 1rem;
+    top: -1rem;
+    border-radius: 100%;
+    display: flex;
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    background-color: #0edd9a;
+}
+
+.MevcutEmployees {
+    background-color: transparent;
+    width: 100%;
+    height: 29rem;
+    position: absolute;
+    top: 13rem;
+}
+
+.StajRight h4 {
+    color: #0edd9a;
+    font-family: Poppins;
+    font-size: larger;
+    position: relative;
+    left: 1.5rem;
+    top: 1.8rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.Mevcutlar {
+    color: #6b6b6b;
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-family: 'Poppins';
+}
+
+.Siralalar {
+    background-color: transparent;
+    width: 100%;
+    height: 27rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.pOne {
+    background-color: #0c0c0c;
+    width: 28rem;
+    margin-left: 1rem;
+    position: relative;
+    float: left;
+    left: -1rem;
+    border: 1px solid #282828;
+    border-radius: .3rem;
+    margin-top: 1rem;
+    height: 9rem;
+}
+
+.pOneleft {
+    background-color: transparent;
+    width: 9rem;
+    height: 100%;
+    float: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pOneleft img {
+    width: 90%;
+    height: 90%;
+    border-radius: .3rem;
+}
+
+.StajRight h5 {
+    color: #afafaf;
+    font-family: Poppins;
+    text-transform: uppercase;
+    position: relative;
+    left: 1.5rem;
+    top: 2rem;
+    font-weight: 600;
+}
+
+.poneright {
+    background-color: transparent;
+    width: 67%;
+    height: 100%;
+    float: left;
+}
+
+.poneright h4 {
+    color: #0edd9a;
+    font-family: Poppins;
+    font-size: x-large;
+    font-weight: 600;
+    position: relative;
+    left: 1.5rem;
+    top: 2rem;
+}
+
+.poneright h5 {
+    color: #b2b2b2;
+    font-family: Poppins;
+    font-weight: 600;
+    font-size: 1.1rem;
+    position: relative;
+    left: 1.5rem;
+    top: 2.4rem;
+}
+
+.Staj:hover {
+    transition: .5s;
+    border: 1px solid #0edd9a;
+}
+
+.leftKap {
+    background-color: #ff3c3c;
+    width: 1rem;
+    height: 1rem;
+    position: relative;
+    right: 1rem;
+    border-radius: 100%;
+    float: right;
+    top: -1.2rem;
+    cursor: pointer;
+}
+
+.StajLeft img {
+    width: 90%;
+    height: 90%;
+    border-radius: .5rem;
+}
+
+.AllPlayersList {
+    width: 43rem;
+    height: 8rem;
+    overflow-y: hidden;
+    overflow-x: auto;
+    background-color: transparent;
+    position: absolute;
+    top: 1.2rem;
+    display: -webkit-box;
+}
+
+.AllPlayersList2 {
+    width: 43rem;
+    height: 20rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: transparent;
+    position: absolute;
+    top: 9.2rem;
+}
+
+.PlayerThree {
+    border: 2px solid #181818;
+    background-color: transparent;
+    width: 17rem;
+    cursor: pointer;
+    transition: .4s;
+    position: relative;
+    margin-left: 1rem;
+    left: -1rem;
+    top: -0.5rem;
+    margin-top: 1rem;
+    height: 7rem;
+    border-radius: .4rem;
+    float: left;
+}
+
+.PlayerTwo {
+    border: 2px solid #181818;
+    background-color: transparent;
+    width: 18rem;
+    cursor: pointer;
+    transition: .4s;
+    position: relative;
+    margin-left: 1rem;
+    left: -1rem;
+    top: 1.4rem;
+    height: 7rem;
+    border-radius: .4rem;
+    float: left;
+}
+
+.PlayerImagePart {
+    float: left;
+    width: 6rem;
+    height: 100%;
+    background-color: transparent;
+}
+
+.PlayerImagePart img {
+    width: 4.7rem;
+    height: 4.4rem;
+    position: relative;
+    left: .3rem;
+    top: .3rem;
+    border-radius: .2rem;
+}
+
+.PlayerImagePart2 {
+    float: left;
+    width: 6rem;
+    height: 100%;
+    background-color: transparent;
+}
+
+.PlayerImagePart2 img {
+    width: 6.7rem;
+    height: 6.4rem;
+    position: relative;
+    left: .3rem;
+    top: .3rem;
+    border-radius: .2rem;
+}
+
+.PlayerInfoPart {
+    float: left;
+    width: 56%;
+    height: 100%;
+    background-color: transparent;
+}
+
+.PlayerInfoPart h3 {
+    color: #CACACA;
+    font-family: Poppins;
+    font-size: 0.8875rem;
+    position: relative;
+    top: .86rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.PlayerInfoPart2 h6 {
+    font-family: 'Inter';
+    color: #b6b6b6;
+    font-size: .7rem;
+    font-weight: 700;
+    position: relative;
+    left: 2.2rem;
+    top: 1.2rem;
+}
+
+
+.PlayerInfoPart h4 {
+    color: #31C992;
+    font-family: Poppins;
+    font-size: 0.65rem;
+    position: relative;
+    top: .6rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.PlayerInfoPart2 {
+    float: left;
+    width: 56%;
+    height: 100%;
+    background-color: transparent;
+}
+
+.PlayerInfoPart2 h3 {
+    color: #CACACA;
+    font-family: Poppins;
+    font-size: 0.8875rem;
+    position: relative;
+    top: .86rem;
+    left: 2.2rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.PlayerInfoPart2 h4 {
+    color: #31C992;
+    font-family: Poppins;
+    font-size: 0.65rem;
+    position: relative;
+    top: .6rem;
+    left: 2.2rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.HireButton {
+    border-radius: 0.125rem;
+    background: #31C992;
+    width: 2.8rem;
+    cursor: pointer;
+    height: 1.2rem;
+    position: relative;
+    left: 4.7rem;
+    top: 1.1rem;
+    flex-shrink: 0;
+}
+
+.HireButton p {
+    color: #000;
+    font-family: Poppins;
+    font-size: 0.6125rem;
+    font-style: normal;
+    font-weight: 600;
+    padding: 3px;
+    line-height: normal;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.HireButton2 {
+    border-radius: 0.125rem;
+    background: #31C992;
+    width: 2.8rem;
+    cursor: pointer;
+    height: 1.2rem;
+    position: relative;
+    left: 7.7rem;
+    top: 1.3rem;
+    flex-shrink: 0;
+}
+
+.HireButton2 p {
+    color: #000;
+    font-family: Poppins;
+    font-size: 0.6125rem;
+    font-style: normal;
+    font-weight: 600;
+    padding: 3px;
+    line-height: normal;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.TotalMoneyBox {
+    width: 64.75rem;
+    height: 7.5rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    border: 2px solid #181818;
+    position: relative;
+    left: 2rem;
+    top: 3.5rem;
+    background: rgb(13 13 13);
+}
+
+.TotalString {
+    color: #969696;
+    font-family: 'Inter';
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 700;
+    position: absolute;
+    left: 1.5rem;
+    top: 1rem;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.xMoney {
+    color: #ffffff;
+    font-family: Inter;
+    font-size: 3rem;
+    position: absolute;
+    left: 1.5rem;
+    top: 2.9rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.Ragra {
+    background-color: transparent;
+    width: 66.0625rem;
+    height: 30rem;
+    position: relative;
+    left: 2rem;
+    top: 4rem;
+}
+
+#Miniklog {
+    overflow: auto;
+}
+
+.MinikFinance {
+    width: 48.4%;
+    height: 30.625rem;
+    flex-shrink: 0;
+    float: left;
+    position: relative;
+    left: -0.8%;
+    margin-left: 1%;
+    margin-top: .2rem;
+    border-radius: 0.1875rem;
+    border: 2px solid #181818;
+    background: rgba(5, 12, 10, 0.00);
+}
+
+.Tezgahtar {
+    border-radius: 0.1875rem;
+    background: #121212;
+    width: 97%;
+    position: relative;
+    top: .4rem;
+    margin: auto;
+    height: 3.57375rem;
+    flex-shrink: 0;
+}
+
+.Tezgahtar p {
+    color: #b1b1b1eb;
+    font-family: Poppins;
+    font-size: 1.2rem;
+    font-style: normal;
+    font-weight: 600;
+    padding: 14px;
+    text-align: center;
+    line-height: normal;
+}
+
+.Kulaktar {
+    background: transparent;
+    width: 96%;
+    height: 3.5rem;
+    position: relative;
+    top: .8rem;
+    flex-shrink: 0;
+    margin: auto;
+}
+
+.Kulkatar {
+    width: 48%;
+    margin-left: 1%;
+}
+
+.RadV {
+    background-color: transparent;
+    width: 31rem;
+    height: 8rem;
+    margin: auto;
+}
+
+.TypeText {
+    color: #6a6a6a;
+    font-weight: 700;
+    font-size: .9rem;
+    position: relative;
+    left: .8rem;
+    top: 1rem;
+    font-family: Inter;
+}
+
+.RadVInput {
+    width: 28rem;
+    background: #0b0b0b;
+    height: 4.3rem;
+    left: 0.85rem;
+    border-radius: .1rem;
+    border: 1px solid #323232;
+    top: 1.8rem;
+    position: relative;
+}
+
+.RadVInput span {
+    color: #dadada;
+    font-size: 2rem;
+    position: relative;
+    left: 1rem;
+    top: 1.2rem;
+}
+
+.theSvx {
+    fill: #0FA36D;
+    position: relative;
+    left: 1.2rem;
+    top: .8rem;
+}
+
+.theSvxX {
+    fill: #0FA36D;
+    position: relative;
+    left: 1.2rem;
+    top: .8rem;
+}
+
+.Enginler {
+    color: #666;
+    font-family: Poppins;
+    background: transparent;
+    font-size: 1.2rem;
+    font-style: normal;
+    border: 1px;
+    position: relative;
+    left: 1.5rem;
+    top: .6rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.RadVPartX {
+    background-color: transparent;
+    width: 28rem;
+    height: 7.5rem;
+    position: relative;
+    left: 1rem;
+    top: 2.2rem;
+}
+
+.RoundOne {
+    float: left;
+    background-color: #0b0b0b;
+    width: 48%;
+    height: 59%;
+    cursor: pointer;
+    position: relative;
+    color: #717171;
+    transition: .4s;
+    left: -1%;
+    border: 1px solid #2a2a2a;
+    border-radius: .1rem;
+}
+
+.RoundOne:hover {
+    transition: .4s;
+    border: 1px solid #2dd78f;
+    color: #2dd78f;
+}
+
+.SelectedRound {
+    transition: .4s;
+    border: 1px solid #2dd78f;
+    color: #2dd78f;
+}
+
+.RoundOne p {
+    text-align: center;
+    padding: 19px;
+    font-family: 'Inter';
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.Confirm {
+    background-color: #2dd78f;
+    width: 27.8rem;
+    height: 4.2rem;
+    cursor: pointer;
+    border-radius: .1rem;
+    top: 4.7rem;
+    left: .1rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.Confirm:hover, .saveBro:hover, .Morlar:hover, .SaveAllah:hover, .pointbro:hover, .TransButton:hover, .Adrian:hover, .Rapunzel:hover, .butot:hover, .SaveBro:hover, .SagSalim:hover, .SagSalim2:hover, .Houseb:hover {
+    transition: .4s;
+    box-shadow: 0 0 10px rgba(45, 215, 143, 0.8); /* Adjust the color and opacity as needed */
+}
+
+.Confirm p {
+    color: black;
+    text-align: center;
+    font-weight: 600;
+    font-family: Poppins;
+    margin: 0; /* Remove default margin to ensure proper centering */
+}
+
+.FinanceLog {
+    background-color: #121212;
+    width: 31rem;
+    height: 3.5rem;
+    border-radius: .2rem;
+    position: relative;
+    top: -0.3rem;
+    margin: auto;
+    margin-top: .7rem;
+}
+
+.FinanceType {
+    width: 3rem;
+    height: 100%;
+    background-color: transparent;
+    float: left;
+}
+
+.FinanceType span {
+    color: #2dd78f;
+    font-size: 2rem;
+    position: relative;
+    left: 1rem;
+    top: .7rem;
+}
+
+.FinanceAmount {
+    width: fit-content;
+    float: right;
+    padding-right: 1rem;
+    height: 100%;
+    background-color: transparent;
+}
+
+.FinanceAmount p {
+    color: #686868;
+    font-family: 'Poppins';
+    font-size: 1.4rem;
+    font-weight: 600;
+    top: 1.1rem;
+    position: relative;
+}
+
+.MorganFreeman {
+    background-color: transparent;
+    width: 63rem;
+    height: 46.5rem;
+    float: left;
+    left: -4rem;
+    top: 4.2rem;
+    position: relative;
+}
+
+.Susulsun {
+    background-color: transparent;
+    width: 32rem;
+    height: 46rem;
+    /* border: 2px solid #282828; */
+}
+
+.Beyinli {
+    background-color: transparent;
+    width: 100%;
+    height: 8rem;
+}
+
+
+.Beyinli h3 {
+    color: #b7b7b7;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: Poppins;
+}
+
+.basmatik {
+    background-color: transparent;
+    width: 26rem;
+    height: 5rem;
+    position: relative;
+    top: 1rem;
+}
+
+.basiltik {
+    background-color: #0f0f0f;
+    width: 21rem;
+    height: 3.4rem;
+    border-radius: .2rem;
+    border: 1px solid #3d3d3d;
+    float: left;
+}
+
+.basiltikl {
+    float: left;
+    width: 3.5rem;
+    background-color: transparent;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.basiltikl span {
+    color: gray; 
+    font-size: 1.2rem;
+}
+
+.basiltikr {
+    background-color: transparent;
+    width: 17rem;
+    height: 100%;
+    float: left;
+}
+
+.basiltikr input {
+    background: transparent;
+    color: gray;
+    font-family: 'Poppins';
+    font-size: 1rem;
+    position: relative;
+    top: .8rem;
+    font-weight: 500;
+    border: 1px;
+}
+
+.saveg {
+    float: right;
+    width: 4rem;
+    height: 3.5rem;
+    align-items: center;
+    background: #20ca85;
+    border-radius: .2rem;
+    cursor: pointer;
+    justify-content: center;
+    display: flex;
+}
+
+.Beyinli h4 {
+    color: #6a6a6a;
+    font-size: 1rem;
+    font-weight: 400;
+    position: relative;
+    width: 27rem;
+    top: .5rem;
+    font-family: Poppins;
+}
+
+.TheTransfer {
+    background-color: #20ca85;
+    width: 26rem;
+    height: 4rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-family: 'Poppins';
+    font-weight: 600;
+    color: black;
+    font-size: 1.2rem;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: .2rem;
+    top: 2rem;
+}
+
+.Alo0Resmonmu {
+    background-color: transparent;
+    width: 28rem;
+    height: 18.5rem;
+    position: absolute;
+    right: 1rem;
+    top: 0;
+}
+
+.Alo0Resmonmu h3 {
+    color: #b7b7b7;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: Poppins;
+}
+
+.Alo0Resmonmu h5 {
+    color: #6a6a6a;
+    font-size: 1rem;
+    font-weight: 400;
+    position: relative;
+    width: 27rem;
+    top: .5rem;
+    font-family: Poppins;
+}
+
+.RenkBro {
+    background-color: transparent;
+    width: 100%;
+    height: 5.5rem;
+    position: relative;
+    top: 1.5rem;
+    display: -webkit-box;
+}
+
+.RenkX {
+    background-color: #20ca85;
+    width: 6rem;
+    margin-left: 1rem;
+    cursor: pointer;
+    left: -1rem;
+    position: relative;
+    height: 5rem;
+    border-radius: .2rem;
+}
+
+.Firmuze {
+    width: 100%;
+    height: 1rem; 
+    background-color: red;
+}
+
+.Partman {
+    border-radius: 0.3rem;
+    border: 2px solid #181818;
+    width: 42%;
+    height: 28.0125rem;
+    float: left;
+    margin-left: 1rem;
+    left: -1rem;
+    position: relative;
+    top: .3rem;
+    flex-shrink: 0;
+}
+
+.CompanyName {
+    color: #31C992;
+    font-family: Inter;
+    font-size: 1.7rem;
+    font-style: normal;
+    position: absolute;
+    left: 2.1rem;
+    top: 3.5rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.CompanyRealName {
+    color: #31C992;
+    font-family: Inter;
+    font-size: 1.125rem;
+    font-style: normal;
+    position: relative;
+    left: -5rem;
+    top: 2.5rem;
+
+    font-weight: 700;
+    line-height: normal;
+}
+
+.TasYorgan {
+    color: #818181;
+    font-family: Inter;
+    font-size: 1rem;
+    position: relative;
+    left: 2.1rem;
+    top: 6rem;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.YarrakYorgan {
+    color: #D2D2D2;
+    font-family: Inter;
+    font-size: 0.625rem;
+    font-style: normal;
+    position: relative;
+    top: 4.3rem;
+    left: 1rem;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.Teknofest {
+    background-color: transparent;
+    width: 19rem;
+    height: 3.6rem;
+    position: relative;
+    display: flex;
+    left: 1rem;
+    top: 5rem;
+}
+
+.TeknofestRenk {
+    width: 2.125rem;
+    height: 2.125rem;
+    flex-shrink: 0;
+    margin-left: .5rem;
+    position: relative;
+    cursor: pointer;
+    left: -0.4rem;
+    float: left;
+    border-radius: 0.125rem;
+    background: #31C992;
+}
+
+.Teac {
+    fill: rgba(0, 0, 0, 0.68);
+    padding: 10px;
+}
+
+.CayBardak {
+    width: 18.2rem;
+    height: 7rem;
+    position: relative;
+    top: 6rem;
+    left: 1.2rem;
+    background-color: transparent;
+}
+
+
+.Trans {
+    color: #818181;
+    font-family: Inter;
+    font-size: 0.6875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.CayBardak p {
+    color: #D2D2D2;
+    font-family: Inter;
+    font-size: 0.625rem;
+    font-style: normal;
+    position: relative;
+    left: .1rem;
+    top: .2rem;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.TransButton {
+    border-radius: 0.125rem;
+    background: #31C992;
+    width: 100%;
+    cursor: pointer;
+    height: 2.8125rem;
+    position: relative;
+    transition: .4s;
+    top: 1rem;
+    flex-shrink: 0;
+}
+
+.TransButton p {
+    color: #0D0D0D;
+    font-family: 'Inter';
+    font-style: normal;
+    text-align: center;
+    padding: 14px;
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.LogX {
+    background-color: #0f0f0f;
+    width: 96%;
+    height: 4rem;
+    position: relative;
+    top: -0.6rem;
+    border-radius: .2rem;
+    margin: auto;
+    margin-top: 1rem;
+}
+
+.IslemYapan {
+    width: fit-content;
+    height: 100%;
+    background-color: transparent;
+    float: left;
+}
+
+.IslemYapan img {
+    height: 80%;
+    position: relative;
+    left: .5rem;
+    border-radius: .3rem;
+    top: .4rem;
+}
+
+.CloseButtonV {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 100%;
+    position: absolute;
+    cursor: pointer;
+    right: 1.2rem;
+    background-color: #F44040;
+}
+
+#closeRahat {
+    opacity: 0;
+}
+
+.CloseButtonV:hover #closeRahat {
+    opacity: 1;
+}
+
+#HouseEditMenu {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    display: none;
+    position: absolute;
+    box-shadow: 0px 0px 250px 180px rgba(0, 0, 0, 0.80) inset;
+}
+
+.SolBar {
+    background: transparent;
+    width: 19rem;
+    position: relative;
+    left: 3rem;
+    top: 3rem;
+    height: 100%;
+    float: left;
+}
+
+.Verdana {
+    color: #4AD2B6;
+    font-family: Poppins;
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.puhaha {
+    color: #c6c6c6;
+    font-family: 'Poppins';
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.search {
+    border-radius: 0.1875rem;
+    width: 4.525rem; /* Orijinal genişlik */
+    min-width: 4.525rem; /* Minimum genişlik */
+    height: 3.7375rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #a5a5a5;
+    cursor: pointer;
+    top: 1rem;
+    flex-shrink: 0;
+    background: rgb(113 113 113 / 35%);
+    transition: width 0.3s ease; /* Geçiş efekti sadece genişliğe uygulanır */
+}
+
+.search span {
+    position: absolute;
+    left: 1rem;
+    padding: 0.5rem;
+}
+
+.search input {
+    display: none;
+    width: 8rem;
+    left: 4rem;
+    font-size: 1.2rem;
+    font-family: 'Poppins';
+    color: #ddd;
+    border: 1px;
+    top: .5rem;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.search.active {
+    width: 10rem; /* Genişliği arttırabilirsiniz */
+}
+
+.search.active input {
+    display: block;
+    width: 8rem; /* Genişliği arttırabilirsiniz */
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    left: 4rem;
+    color: #ddd;
+    background: transparent;
+    border: 1px;
+    top: .5rem;
+    position: absolute;
+}
+
+.vorp {
+    padding-left: 1.1rem;
+    padding-top: 0.8rem;
+}
+
+.DikeyBar {
+    width: 4.525rem;
+    height: 79%;
+    position: absolute;
+    top: 9rem;
+    margin: auto;
+    overflow: auto;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    background: rgb(255 255 255 / 8%);
+}
+
+.SolCik {
+    width: 2rem;
+    height: 2rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    top: 1rem;
+    align-items: center;
+    font-family: 'Poppins';
+    margin: auto;
+    cursor: pointer;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #d2d2d2;
+    flex-shrink: 0;
+    border-radius: .2rem;
+    background: #c6c6c661;
+}
+
+.EditYourHouse {
+    background: #ffffff1c;
+    width: 84%;
+    margin: auto;
+    position: relative;
+    top: 2.5rem;
+    height: .1rem;
+}
+
+.Radon {
+    background: transparent;
+    width: fit-content;
+    position: relative;
+    top: 3rem;
+    height: 3rem;
+    margin: auto;
+}
+
+.object-category {
+    width: 92%;
+    height: 6rem;
+    margin: auto;
+    margin-left: 1rem;
+    cursor: pointer;
+    border-radius: .2rem;
+    margin-top: 1rem;
+    background: #ffffff1f;
+}
+
+.object-category h1 {
+    font-family: Poppins;
+    color: #0fefbb;
+    position: relative;
+    left: 1.5rem;
+    font-size: 1.1rem;
+    top: 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.yerlesik {
+    background: #38e4ab;
+    width: fit-content;
+    height: 2.1rem;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    border-radius: .3rem;
+    margin-top: .9rem;
+    position: absolute;
+    right: 1.5rem;
+}
+
+.object-category h2 {
+    font-family: 'Poppins';
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: #4AD2B6;
+    left: 2rem;
+    top: 1.7rem;
+    position: relative;
+}
+
+.yerlesik span {
+    font-family: 'Poppins';
+    padding-left: 1rem;
+    font-size: .8rem;
+    padding-right: 1rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.backbox {
+    height: 78%;
+    position: relative;
+    width: 3.5rem;
+    align-items: center;
+    display: flex;
+    color: #fff;
+    cursor: pointer;
+    left: .5rem;
+    justify-content: center;
+    background: #ffffff47;
+    border-radius: .2rem;
+    top: .5rem;
+}
+
+.objectbros {
+    text-align: center;
+    font-family: 'Poppins';
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #e1dede;
+    position: absolute;
+    left: 3rem;
+    top: 2.6rem;
+    right: 0;
+}
+
+.HouseObjectEditor {
+    width: 23.8125rem;
+    height: fit-content;
+    border-radius: 0.3125rem;
+    background: #232323;
+    padding-bottom: 1rem;
+    display: none;
+    position: absolute;
+    right: 2rem;
+    top: 2rem;
+}
+
+.onPax {
+    margin: auto;
+    width: 94%;
+    height: 3rem;
+    margin-top: .7rem;
+    border-radius: 0.1875rem;
+    background: rgba(179, 179, 179, 0.09);
+}
+
+.onPaxLeft {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: left;
+    background: transparent;
+    width: 3.5rem;
+    height: 100%;
+}
+
+.riRed {
+    border: 1px solid #FF5757;
+    color: #FF5757;
+}
+
+.riBlue {
+    border: 1px solid #57E1FF;
+    color: #57E1FF;
+}
+
+.riGre2 {
+    border: 1px solid #1FD69F;
+    color: #1FD69F;
+}
+
+.riYel {
+    border: 1px solid #97FF57;
+    color: #97FF57;
+}
+
+.riRa {
+    border: 1px solid #dadada;
+    color: #dadada;
+}
+
+.teRa {
+    color: #dadada;
+}
+
+.teBlue {
+    color: #57E1FF;
+}
+
+.teRed {
+    color: #FF5757;
+}
+
+.teGre2 {
+    color: #1FD69F;
+}
+
+.teYel {
+    color: #97FF57;
+}
+
+.teYel2 {
+    color: #6d57ff;
+}
+
+.riYel2 {
+    border: 1px solid #6d57ff;
+    color: #6d57ff;
+}
+
+.rightMode {
+    width: 3.25rem;
+    height: 3.075rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    display: flex;
+    float: left;
+    position: relative;
+    left: .5rem;
+    font-weight: 500;
+    font-size: smaller;
+    top: .5rem;
+    align-items: center;
+    justify-content: center;
+    background: #2A332F;
+    font-family: Poppins;
+}
+
+.middleMode {
+    width: 17rem;
+    float: left;
+    font-family: Poppins;
+    height: 100%;
+    background-color: transparent;
+}
+
+.middleMode h3 {
+    font-weight: 600;
+    position: relative;
+    left: 2rem;
+    text-transform: uppercase;
+    top: .8rem;
+}
+
+.middleMode p {
+    font-size: .7rem;
+    color: #adadad;
+    position: relative;
+    left: 2rem;
+    top: 1.1rem;
+    
+}
+
+.onPaxRight {
+    background: transparent;
+    width: fit-content;
+    display: flex;
+    padding-right:1rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Poppins;
+    font-size: .9rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    float: right;
+    height: 100%;
+}
+
+.def {
+    color: #848484;  
+}
+
+.gre {
+    color: #09F9C0;
+}
+
+.modeDiv {
+    width: 94%;
+    margin: auto;
+    margin-top: .8rem;
+    height: 4.2rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#TheObjects {
+    background: transparent;
+    overflow: auto;
+    width: 100%;
+    height: 100%;
+}
+
+.object-category h4 {
+    font-family: 'Poppins';
+    font-size: 1rem;
+    text-transform: uppercase;
+    left: 2rem;
+    top: 2.2rem;
+    position: relative;
+    color: #b2b2b2;
+    font-weight: 600;
+}
+
+.object-category p {
+    position: relative;
+    left: 1.5rem;
+    color: #aeaeae;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-family: 'Poppins';
+    top: 2.3rem;
+}
+
+.Radn {
+    width: fit-content;
+    height: 3.4rem;
+    flex-shrink: 0;
+    padding-left: 1.5rem;
+    display: flex;
+    text-align: center;
+    font-size: .8rem;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    padding-right: 1.5rem;
+    float: left;
+    margin-left: .5rem;
+    border-radius: 0.225rem;
+}
+
+#hidedItem {
+    display: none;
+}
+
+#showCloseDuzenle {
+    display: none;
+}
+
+#hidedItem2 {
+    display: none;
+}
+
+.Gax {
+    border: 1px solid #14be9c;
+    background: #0a1715;
+    color: #37c2a4;
+}
+
+.GaxG {
+    border: 1px solid #3c3c3c;
+    color: #d1d1d1;
+    background: #00000061;
+}
+
+.Radn p {
+    color: #d1d1d1;
+    font-family: Poppins;
+    cursor: pointer;
+    font-style: normal;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: normal;
+}
+
+.RightN {
+    background: transparent;
+    width: 17rem;
+    height: 100%;
+    position: relative;
+    right: 3rem;
+    float: right;
+}
+
+.RightN h1 {
+    color: #4AD2B6;
+    font-family: Poppins;
+    font-size: 1.6rem;
+    font-style: normal;
+    float: right;
+    font-weight: 600;
+    position: relative;
+    line-height: normal;
+}
+
+.RightN p {
+    color: #d0d0d0;
+    font-family: Poppins;
+    font-size: .9rem;
+    font-style: normal;
+    float: right;
+    position: relative;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.RightObjectBar {
+    background-color: transparent;
+    width: 14rem;
+    float: right;
+    position: relative;
+    top: .3rem;
+    height: 100%;
+}
+
+.TheObjects {
+    float: right;
+    width: 4.5rem;
+    position: relative;
+    top: .7rem;
+    height: 83%;
+    background: rgb(255 255 255 / 13%);
+    border-radius: .18rem;
+}
+
+.Verisyon {
+    width: 2rem;
+    height: 2rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    top: 1rem;
+    align-items: center;
+    font-family: 'Poppins';
+    margin: auto;
+    cursor: pointer;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #d2d2d2;
+    flex-shrink: 0;
+    border-radius: .2rem;
+    background: #c6c6c661;
+}
+
+#AdminPanel {
+    background-color: #0d0d0d;
+    width: 70rem;
+    height: 42rem;
+    display: none;
+    border-radius: 1rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+.Rafiner {
+    background-color: #101010;
+    width: 98.6%;
+    height: 98%;
+    border-radius: 1rem;
+    border: 1px solid #242424;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    top: 0;
+}
+
+.TopRar {
+    background-color: transparent;
+    width: 100%;
+    height: 3.9rem;
+    margin: auto;
+}
+
+.TopCizgi {
+    width: 94%;
+    height: .1rem;
+    margin: auto;
+    position: relative;
+    top: 1rem;
+    background-color: #2b2b2b;
+}
+
+.TopRar h1 {
+    color: #a9a9a9;
+    font-family: Poppins;
+    font-weight: 600;
+    position: relative;
+    left: 2rem;
+    top: 1.5rem;
+    font-size: 1.4rem;
+}
+
+.TopRar p {
+    color: #6f6f6f;
+    font-family: 'Poppins';
+    position: relative;
+    font-size: .9rem;
+    font-weight: 600;
+    left: 2rem;
+    top: 2rem;
+}
+
+.houmes {
+    color: #686868;
+    font-family: Poppins;
+    font-size: .8rem;
+    position: relative;
+    left: 2.1rem;
+    top: 1.6rem;
+    font-weight: 600;
+}
+
+.nana {
+    position: relative;
+    top: 0.7rem;
+    right: .5rem;
+    font-size: 2rem !important;
+}
+
+.hhas {
+    color: #535353;
+    font-size: 2rem !important;
+    position: relative;
+    left: 1.5rem;
+    top: 1rem;
+}
+
+.housesx {
+    background-color: #0e0e0e;
+    width: 31rem;
+    position: relative;
+    border-radius: .3rem;
+    left: 2rem;
+    border: 1px solid #363636;
+    overflow-x: hidden;
+    overflow-y: auto;
+    top: 3.1rem;
+    height: 28.3rem;
+}
+
+.housesx2 {
+    background-color: #0e0e0e;
+    width: 31rem;
+    position: relative;
+    border-radius: .3rem;
+    left: 2rem;
+    border: 1px solid #363636;
+    overflow-x: hidden;
+    overflow-y: auto;
+    top: 3.2rem;
+    height: 28.3rem;
+}
+
+.Haxford {
+    width: 98%;
+    background: #ababab1f;
+    border-radius: .2rem;
+    height: 6.5rem;
+    cursor: pointer;
+    margin: auto;
+    margin-top: .3rem;
+}
+
+.Rets {
+    background-color: transparent;
+    width: 9rem;
+    float: left;
+    height: 100%;
+}
+
+.Rets img {
+    width: 100%;
+    height: 100%;
+    border-radius: .2rem;
+}
+
+.Raz {
+    background-color: transparent;
+    width: 16.91rem;
+    height: 100%;
+    float: left;
+}
+
+
+.Raz2 {
+    background-color: transparent;
+    width: 28.91rem;
+    height: 0rem;
+    float: left;
+}
+
+.theRight {
+    float: right;
+    position: relative;
+    right: .2rem;
+    top: -0.3rem;
+    color: #6d6d6d;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.imiss {
+    background-color: #e53f3f;
+    width: 1.1rem;
+    height: 1.1rem;
+    position: absolute;
+    right: 2rem;
+    top: 2rem;
+    border-radius: 100%;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.theRight:hover {
+    transition: 0.5s;
+    color: #fff;
+    text-shadow: 0 0 0px #fff, 0 0 0px #fff, 0 0 6px #fff;
+}
+
+.houmae {
+    color: #d8d8d8;
+    font-family: Poppins;
+    font-size: .9rem;
+    position: relative;
+    left: 1rem;
+    top: .5rem;
+    font-weight: 600;
+}
+
+.handan {
+    color: #808080;
+    font-family: Poppins;
+    font-size: .9rem;
+    font-weight: 600;
+    position: relative;
+    left: 1rem;
+    top: .1rem;
+}
+
+.housepri {
+    color: #454545;
+    font-family: Poppins;
+    position: relative;
+    left: -8.5rem;
+    font-size: 1rem;
+    top: 3rem;
+    font-weight: 700;
+}
+
+.pirireis {
+    color: #c5c5c5;
+    font-family: Poppins;
+    position: relative;
+    left: -11.7rem;
+    font-size: 1.5rem;
+    top: 5rem;
+    font-weight: 500;
+}
+
+.huzurlar {
+    background-color: #25c385;
+    width: fit-content;
+    height: 1rem;
+    float: right;
+    width: 1.1rem;
+    right: 1rem;
+    top: .55rem;
+    cursor: pointer;
+    align-items: center;
+    margin: auto;
+    justify-content: center;
+    display: flex;
+    color: #000;
+    position: relative;
+    transition: .4s;
+    border-radius: .2rem;
+}
+
+.huzurlar2 {
+    background-color: #92ab2f;
+    width: fit-content;
+    height: 1rem;
+    float: right;
+    width: 1.1rem;
+    right: 1.4rem;
+    top: .55rem;
+    cursor: pointer;
+    align-items: center;
+    margin: auto;
+    justify-content: center;
+    display: flex;
+    color: #000;
+    position: relative;
+    transition: .4s;
+    border-radius: .2rem;
+}
+
+
+.Raze {
+    width: 16rem;
+    background: transparent;
+    height: 3rem;
+    position: relative;
+    left: 0.5rem;
+    top: 0.8rem;
+}
+
+.Raze h1 {
+    font-family: 'Poppins';
+    color: #dfdfdf;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1rem;
+    position: relative;
+    left: .8rem;
+    top: 0rem;
+}
+
+.Raze h3 {
+    color: #8e8e8e;
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-size: .8rem;
+    width: 37rem;
+    text-transform: uppercase;
+    position: relative;
+    left: .8rem;
+    top: .4rem;
+}
+
+.huzurlar span {
+    text-align: center;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: .7rem;
+}
+
+.huzurlar:hover {
+    transition: .4s;
+    box-shadow: 0 0 0px #13b25b, 0 0 0px #13b25b, 0 0 9px #13b25b;
+}
+
+.deleteScreen {
+    width: 34rem;
+    height: 16rem;
+    border-radius: 0.75rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    background: #191919;
+}
+
+.deleteScreen h3 {
+    color: #AAA;
+    margin: auto;
+    font-size: 1.4rem;
+    width: 25rem;
+    top: 4rem;
+    position: relative;
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 600;
+    height: 3.0625rem;
+    line-height: normal;
+    text-align: center;
+}
+
+.deleteh {
+    background-color: #BA3131;
+    border-radius: 100%;
+    width: 1rem;
+    height: 1rem;
+    float: right;
+    position:absolute;
+    cursor: pointer;
+    top: 1rem; 
+    right: 1rem;
+}
+
+.houselername {
+    font-family: 'Poppins';
+    color: #a0a0a0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    position: relative;
+    left: -9.8rem;
+    top: 2.5rem;
+}
+
+.deleteHouseButton {
+    width: 91%;
+    position: relative;
+    height: 3rem;
+    top: 7rem;
+    cursor: pointer;
+    border-radius: 0.4375rem;
+    background: #BA3131;
+    margin: auto;
+    flex-shrink: 0;
+}
+
+.deleteHouseButton h3 {
+    text-align: center;
+    margin: auto;
+    font-size: 1.5rem;
+    width: 27rem;
+    position: relative;
+    top: 4rem;
+    font-weight: 600;
+    align-items: center;
+}
+
+.deleteHouseText {
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-size: 1.6rem;
+    position: relative;
+    left: 1.5rem;
+    top: 1rem;
+    color: rgb(186, 49, 49);
+}
+
+.deleteHouseButton p {
+    color: #000;
+    text-align: center;
+    font-family: Poppins;
+    font-style: normal;
+    line-height: normal;
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 10px;
+    margin: auto;
+}
+
+.hhhcizgi {
+    margin: auto;
+    position: relative;
+    top: 3rem;
+    height: .15rem;
+    width: 91%;
+    background: #404040;
+}
+
+.delete-b  {
+    background-color: #cd3535;
+    width: 1rem;
+    height: 1rem;
+    position: relative;
+    right: .6rem;
+    top: .6rem;
+    cursor: pointer;
+    border-radius: .2rem;
+}
+
+.allahb {
+    background-color: transparent;
+    border: 1px;
+    position: relative;
+    left: 1.7rem;
+    width: 21rem;
+    top: .4rem;
+    font-family: 'Poppins';
+    font-size: .9rem;
+    color: gray;
+}
+
+.Raze2 {
+    background-color: transparent;
+    width: 10rem;
+    position: relative;
+    left: 1.3rem;
+    height: 4rem;
+}
+
+.Raze2 h1 {
+    font-family: 'Poppins';
+    color: #575757;
+    font-size: .8rem;
+    position: relative;
+    top: .8rem;
+    text-transform: uppercase;
+    font-family: 'Poppins';
+    font-weight: 600;
+}
+
+.Raze2 h3 {
+    color: #c7c7c7;
+    font-family: monospace;
+    font-size: 1rem;
+    position: relative;
+    text-transform: uppercase;
+    top: 1rem;
+    font-weight: 600;
+}
+
+.buyurbasla {
+    background-color: #0d0d0d;
+    width: 31rem;
+    position: relative;
+    left: 2rem;
+    height: 2.8rem;
+    top: 2.2rem;
+    border-radius: .2rem;
+    border: 1px solid #2f2f2f;
+}
+
+#HouseCreateScreen {
+    background-color: #131313;
+    width: 40rem;
+    height: 56rem;
+    border-radius: .3rem;
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+.habbar {
+    background-color: #131313;
+    width: 97%;
+    border: 1px solid #424242;
+    height: 97.8%;
+    position: relative;
+    border-radius: .3rem;
+    top: .5rem;
+    margin: auto;
+}
+
+.CreateH {
+    color: #c0c0c0;
+    font-family: Poppins;
+    font-weight: 600;
+    font-size: 1.5rem;
+    position: relative;
+    left: 1.3rem;
+    top: 1rem;
+}
+
+.Hann {
+    color: #747474;
+    font-family: Poppins;
+    font-weight: 600;
+    font-size: .8rem;
+    position: absolute;
+    left: 1.3rem;
+    top: 2.75rem;
+}
+
+.Lbb {
+    width: 92%;
+    margin: auto;
+    background: #2f2f2f;
+    position: relative;
+    top: 2.5rem;
+    height: .1rem;
+}
+
+.AnaF {
+    background-color: transparent;
+    width: 36rem;
+    height: 87%;
+    position: relative;
+    left: 1.3rem;
+    top: 3rem;
+    border-radius: .3rem;
+}
+
+.AnaYum {
+    background-color: transparent;
+    width: 100%;
+    height: 3rem;
+    border-radius: .1rem;
+}
+
+.PartT {
+    background-color: #161616;
+    width: 49.2%;
+    height: 100%;
+    color: #a9a9a9;
+    transition: .4s;
+    float: left;
+    cursor: pointer;
+    border-radius: .2rem;
+}
+
+.PartT p {
+    text-align: center;
+    font-family: Poppins;
+    font-weight: 600;
+    padding: 19px;
+    font-size: .7rem;
+}
+
+.PartT:hover {
+    transition: .4s;
+    background-color: #fff;
+    color: black;
+}
+
+.katman {
+    background-color: transparent;
+    width: 100%;
+    height: 19rem;
+    position: relative;
+    top: .5rem;
+    border-radius: .3rem;
+}
+
+.Tuaas {
+    background-color: transparent;
+    width: 17.8rem;
+    height: 5.5rem;
+    float: left;
+    margin-left: .2rem;
+    border-radius: .2rem;
+}
+
+.Tufan {
+    font-family: 'Poppins';
+    color: gray;
+    font-weight: 600;
+    font-size: .7rem;
+    text-transform: uppercase;
+}
+
+.Mennan {
+    background-color: #101010;
+    width: 98%;
+    height: 3rem;
+    position: relative;
+    border: 1px solid #2f2f2f;
+    top: .4rem;
+    border-radius: .1rem;
+}
+
+.GasB {
+    background-color: transparent;
+    width: 10rem;
+    border: 1px;
+    font-family: 'Poppins';
+    font-size: .8rem;
+    font-weight: 600;
+    position: relative;
+    color: gray;
+    left: 1rem;
+    top: .8rem;
+    height: 1rem;
+}
+
+.CoordT {
+    background-color: #13b27d;
+    width: 2.5rem;
+    height: 2.5rem;
+    position: relative;
+    right: .25rem;
+    transition: .4s;
+    cursor: pointer;
+    top: .25rem;
+    border-radius: .1rem;
+    float: right;
+}
+
+.ggo {
+    border: 2px solid #13b27d;
+}
+
+.CoordT p {
+    color: black;
+}
+
+.CoordT:hover, .PhotoTake:hover, .CreateHouseButton:hover {
+    transition: .4s;
+    box-shadow: 0 0 0px #13b25b, 0 0 0px #13b25b, 0 0 9px #13b25b;
+}
+
+.HousImg {
+    background-color: #101010;
+    width: 35.5rem;
+    height: 7rem;
+    position: relative;
+    border: 1px solid #2d2d2d;
+    top: 11rem;
+    left: .2rem;
+    border-radius: .1rem;
+}
+
+.Tarkan {
+    background-color: transparent;
+    width: 9rem;
+    height: 94%;
+    position: absolute;
+    left: .2rem;
+    top: .2rem;
+    float: left;
+}
+
+.Tarkan img {
+    width: 100%;
+    height: 100%;
+    border-radius: .2rem;
+}
+
+.Memas {
+    background-color: transparent;
+    width: 18rem;
+    height: 100%;
+    float: right;
+    left: 10rem;
+    position: absolute;
+}
+
+.Urban {
+    background-color: #101010;
+    width: 23rem;
+    height: 2.5rem;
+    position: relative;
+    top: 1.7rem;
+    left: .6rem;
+    border: 1px solid #353535;
+    border-radius: .1rem;
+}
+
+.Yuus {
+    color: #c5c5c5;
+    font-family: Poppins;
+    font-size: .7rem;
+    position: relative;
+    left: .6rem;
+    top: 1.2rem;
+    font-weight: 600;
+}
+
+.Can {
+    background-color: transparent;
+    width: 10.7rem;
+    font-family: Poppins;
+    font-weight: 600;
+    border: 1px;
+    font-size: .7rem;
+    color: gray;
+    height: 2.1rem;
+    position: relative;
+    left: 1.2rem;
+    top: .1rem;
+}
+
+.santaj {
+    float: left;
+    position: relative;
+    left: .5rem;
+    color: #3e3e3e;
+    top: .5rem;
+}
+
+.PhotoTake {
+    float: right;
+    width: 2.3rem;
+    background: #13b27d;
+    right: .25rem;
+    top: .25rem;
+    border-radius: .1rem;
+    transition: .4s;
+    cursor: pointer;
+    position: relative;
+    height: 2rem;
+}
+
+.Usad {
+    font-size: 17px;
+    position: relative;
+    left: .6rem;
+    top: .5rem;
+}
+
+.Jumanju {
+    background-color: transparent;
+    width: 35.5rem;
+    height: 9rem;
+    left: .23rem;
+    position: relative;
+    top: 10rem;
+}
+
+.Geribaslan {
+    color: #727272;
+    font-family: 'Poppins';
+    font-weight: 600;
+    position: absolute;
+    left: 0;
+    top: 2rem;
+    font-size: .7rem;
+}
+
+.Themess {
+    background: transparent;
+    width: 35.5rem;
+    overflow-y: hidden;
+    overflow-x: auto;
+    float: left;
+    height: 9rem;
+    display: -webkit-box;
+    top: -0.8rem;
+    position: relative;
+}
+
+.Kurcalama {
+    width: 13.5rem;
+    height: 100%;
+    border-radius: .25rem;
+    margin-left: 1rem;
+    position: relative;
+    cursor: pointer;
+    left: -1rem;
+    background-color: transparent;
+    float: left;
+    overflow: hidden;
+}
+
+.Kurcalama img {
+    width: 100%;
+    height: auto;
+    transition: filter 0.3s ease;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    cursor: pointer;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Yarı şeffaf siyah arka plan */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.CreateHouseButton {
+    background-color: #13b27d;
+    width: 98%;
+    margin: auto;
+    height: 4rem;
+    transition: .4s;
+    position: relative;
+    top: 13rem;
+    border-radius: .2rem;
+    cursor: pointer;
+}
+
+.CreateHouseButton p {
+    color: #171717;
+    font-family: Poppins;
+    font-size: 1.5rem;
+    font-weight: 600;
+    position: relative;
+    top: -0.6rem;
+    text-align: center;
+}
+
+.select {
+    position: absolute;
+    top: 50%;
+    font-family: 'Poppins';
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.select2 {
+    position: absolute;
+    top: 50%;
+    font-family: 'Poppins';
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.theme-1:hover .overlay {
+    opacity: 1;
+}
+
+.theme-1:hover .select {
+    opacity: 1;
+}
+
+
+.thev:hover .select2 {
+    opacity: 1;
+}
+
+
+.Kurcalama img {
+    width: 100%;
+    height: 100%;
+    border-radius: .1rem;
+}
+
+
+.Yaram {
+    font-family: 'Poppins';
+    font-weight: 500;
+    text-align: left;
+    width: 29rem;
+    position: absolute;
+    top: 10.5rem;
+    height: 1rem;
+    color: #4f4f4f;
+    font-size: .7rem;
+}
+
+.Adrian {
+    background-color: #13b27d;
+    width: 100%;
+    position: absolute;
+    top: 25rem;
+    cursor: pointer;
+    height: 3rem;
+    border-radius: .1rem;
+}
+
+.Adrian p {
+    font-family: 'Poppins';
+    font-weight: 700;
+    color: black;
+    padding: 15px;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.InatBox {
+    background-color: transparent;
+    width: 35.5rem;
+    height: 13rem;
+    position: absolute;
+    top: 13.5rem;
+}
+
+.GgA {
+    font-family: Poppins;
+    color: #7e7e7e;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: .8rem;
+    position: relative;
+    top: 1rem;
+}
+
+.birkaris {
+    width: 38.7rem;
+    margin: auto;
+    height: .05rem;
+    position: relative;
+    left: -1.5rem;
+    top: 13.5rem;
+    background-color: #2d2d2d;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 39px;
+    height: 23px;
+  }
+  
+  .switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-radius: .1rem;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 15px;
+    width: 5px;
+    border-radius: .1rem;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  input:checked + .slider {
+    background-color: #13b27d;
+  }
+  
+  input:focus + .slider {
+    box-shadow: 0 0 1px #13b27d;
+  }
+  
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+  
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }
+
+.yayvurcak {
+    background-color: transparent;
+    position: relative;
+    float: none;
+    top: .8rem;
+}
+
+.evlist {
+    background-color: transparent;
+    width: 28rem;
+    overflow: auto;
+    height: 6.5rem;
+    position: relative;
+    top: 3rem;
+    display: -webkit-box;
+}
+
+.thev {
+    background-color: transparent;
+    float: left;
+    width: 9rem;
+    border-radius: .2rem;
+    position: relative;
+    cursor: pointer;
+    left: -1rem;
+    height: 93%;
+    margin-left: 1rem;
+}
+
+.thev img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.2rem;
+}
+
+#telport {display: block;}
+#mlo {display: none}
+
+
+.HouseEditScreen {
+    background-color: #1b1b1b;
+    width: 48rem;
+    height: fit-content;
+    border-radius: .4rem;
+    display: none;
+    position: absolute;
+    top: 0;
+    margin: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.baybecerikli {
+    width: 100%;
+    height: 4.5rem;
+    background-color: transparent;
+}
+
+.baybecerikli h1 {
+    font-family: Poppins;
+    color: #c5c5c5;
+    position: relative;
+    font-size: 1.5rem;
+    top: 1.5rem;
+    left: 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.baybecerikli p {
+    font-family: Poppins;
+    color: #7e7e7e;
+    position: relative;
+    font-size: .8rem;
+    top: 1.8rem;
+    left: 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.Ayman {
+    background-color: #464646;
+    width: 100%;
+    margin: auto;
+    height: .1rem;
+}
+
+.EditTaraf {
+    background-color: transparent;
+    width: 43.9rem;
+    height: 31rem;
+    margin: auto;
+}
+
+.Haxman {
+    background-color: transparent;
+    width: 48.4%;
+    margin-top: 1rem;
+    position: relative;
+    float: left;
+    left: -0.4rem;
+    margin-left: .5rem;
+    height: 5rem;
+}
+
+.Haxbar {
+    color: #5e5e5e;
+    font-family: Poppins;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.Kumandan {
+    background-color: #171717;
+    width: 100%;
+    cursor: pointer;
+    height: 3.3rem;
+    border: 1px solid #373737;
+    position: relative;
+    top: .5rem;
+    border-radius: .1rem;
+}
+
+.GeceGunduzGezersin {
+    background: transparent;
+    border: 1px;
+    font-family: 'Poppins';
+    font-weight: 600;
+    position: relative;
+    color: gray;
+    left: 1.5rem;
+    top: .9rem;
+    font-size: .9rem;
+}
+
+.Rapunzel {
+    background-color: #26bd7d;
+    width: 3rem;
+    height: 2.9rem;
+    transition: .4s;
+    float: right;
+    cursor: pointer;
+    right: .2rem;
+    top: .2rem;
+    position: relative;
+    border-radius: .1rem;
+}
+
+.Rapunzel span {
+    padding: 11px;
+}
+
+.Biricik {
+    background-color: transparent;
+    width: 44rem;
+    height: 28rem;
+    margin: auto;
+}
+
+.Mudur {
+    background-color: transparent;
+    width: 103%;
+    height: 4rem;
+    left: -0.5rem;
+    position: relative;
+}
+
+.geceGun {
+    background-color: #1b1b1b;
+    width: 3.5rem;
+    height: 3rem;
+    float: left;
+    display: flex;
+    margin-left: .5rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: .15rem;
+    transition: .4s;
+    top: .5rem;
+    color: #7e7e7e;
+    cursor: pointer;
+    border: 1px solid #5d5d5d;
+    position: relative;
+}
+
+.geceGun span {
+    padding: 1px;
+}
+
+.geceGun:hover {
+    transition: .4s;
+    background-color: #26bd7d;
+    border: 1px solid #26bd7d;
+    color: black;
+}
+
+.sarisin {
+    background-color: #141414;
+    width: 14.rem;
+    height: 3.3rem;
+    border: 1px solid #323232;
+    position: relative;
+    top: .3rem;
+    border-radius: .1rem;
+}
+
+.sarisinba {
+    background-color: transparent;
+    width: 3rem;
+    float: left;
+    height: 2.9rem;
+    position: relative;
+    left: .3rem;
+    top: .2rem;
+}
+
+.sarisinba img {
+    width: 100%;
+    cursor: pointer;
+    height: 100%;
+    border-radius: .1rem;
+}
+
+.kan {
+    background-color: transparent;
+    width: 12.2rem;
+    height: 100%;
+    position: relative;
+    left: .5rem;
+    float: left;
+}
+
+.kan h3 {
+    color: #b5b5b5;
+    position: relative;
+    font-family: Poppins;
+    left: .8rem;
+    top: .7rem;
+    font-weight: 600;
+}
+
+.kan h5 {
+    color: #26bd7d;
+    font-family: Poppins;
+    position: relative;
+    font-weight: 600;
+    left: .8rem;
+    top: .8rem;
+    font-size: .6em;
+    text-transform: uppercase;
+}
+
+.butot {
+    background-color: #26bd7d;
+    width: 3rem;
+    height: 2.9rem;
+    position: absolute;
+    transition: .4s;
+    top: 0.2rem;
+    right: -5.2rem;
+    float: right;
+    cursor: pointer;
+    display: flex;
+    color: black;
+    justify-content: center;
+    align-items: center;
+    border-radius: .1rem;
+}
+
+.butot span {
+    font-size: 1.7rem;
+}
+
+.SaveBro {
+    background-color: #26bd7d;
+    width: 98%;
+    height: 3.5rem;
+    position: relative;
+    transition: .4s;
+    border-radius: .1rem;
+    top: -3rem;
+    cursor: pointer;
+    margin: auto;
+}
+
+.SaveBro p {
+    color: black;
+    font-weight: 600;
+    font-family: Poppins;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    padding: 16px;
+}
+
+.yun {
+    background-color: #dc2323;
+    width: .8rem;
+    height: .8rem;
+    cursor: pointer;
+    right: 1rem;
+    position: relative;
+    top: -1rem;
+    border-radius: 100%;
+    float: right;
+}
+
+#NewCreateHouseScreen {
+    background-color: #171717;
+    width: 47rem;
+    border-radius: .5rem;
+    height: fit-content;
+    padding-bottom: .8rem;
+    position: absolute;
+    left: 0;
+    display: none;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+}
+
+.HeaderBar {
+    background-color: transparent;
+    width: 100%;
+    height: 5rem;
+}
+
+.HeadMer {
+    background-color: transparent;
+    width: 98%;
+    position: relative;
+    height: fit-content;
+    top: .4rem;
+    border: 1px solid #3d3d3d;
+    margin: auto;
+    border-radius: .5rem;
+}
+
+.HeaderBar h1 {
+    color: #d5d5d5;
+    font-family: Poppins;
+    font-size: 1.7rem;
+    font-weight: 600;
+    position: relative;
+    left: 1.4rem;
+    top: 1rem;
+    text-transform: uppercase;
+}
+
+.HeaderBar h3 {
+    color: #5a5a5a;
+    font-family: Poppins;
+    font-size: 1rem;
+    position: relative;
+    left: 1.4rem;
+    top: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ayirc {
+    background-color: #2e2e2e;
+    width: 93%;
+    margin: auto;
+    position: relative;
+    top: 1.8rem;
+    height: .1rem;
+}
+
+.dokc {
+    background-color: transparent;
+    width: 43rem;
+    height: 3rem;
+    position: relative;
+    left: 1.5rem;
+}
+
+.buasn {
+    background-color: #1b1b1b;
+    width: 49.2%;
+    position: relative;
+    left: 0;
+    color: #cdcdcd;
+    cursor: pointer;
+    transition: .4s;
+    float: left;
+    height: 100%;
+    border-radius: .2rem;
+}
+
+.buasn p {
+    text-align: center;
+    font-family: Poppins;
+    font-weight: 600;
+    color: #b7b7b7;
+    padding: 1.1rem;
+}
+
+.buasn:hover {
+    transition: .4s;
+    color: black;
+    background-color: #ffffff;
+}
+
+.CanKatmanoglu {
+    background-color: transparent;
+    width: 54.8rem;
+    height: 40rem;
+    display: none;
+    margin: auto;
+    position: relative;
+    top: 0.5rem;
+    border-radius: .2rem;
+}
+
+.Garajvarsa {
+    display: none;
+    left: -.1rem !important;
+    top: 1.5rem !important;
+    width: 51.7rem !important;
+    margin: 0 !important;
+    position: relative;
+}
+
+.selected-theme {
+    border: 2px solid #24ba7a;
+}
+
+.nana2 {
+    font-family: Poppins;
+    font-weight: 600;
+    display: none;
+    color: gray;
+}
+
+.CanKatmanoglu2 {
+    background-color: transparent;
+    width: 54.5rem;
+    height: 46.5rem;
+    overflow: auto;
+    margin: auto;
+    position: relative;
+    top: .5rem;
+    border-radius: .2rem;
+}
+
+.ThePartOne {
+    background-color: transparent;
+    width: 39%;
+    height: fit-content;
+    position: relative;
+    margin-left: .5rem;
+    top: .3rem;
+    margin-top: .5rem;
+    left: 1rem;
+    float: left;
+}
+
+.ThePartOne2 {
+    background-color: transparent;
+    width: 47%;
+    height: 5.5rem;
+    position: relative;
+    margin-left: .5rem;
+    top: .3rem;
+    margin-top: .5rem;
+    left: .5rem;
+    float: left;
+}
+
+.Dorash {
+    color: #696969;
+    text-transform: uppercase;
+    font-family: Poppins;
+    position: relative;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.matematik {
+    background-color: transparent;
+    width: 100%;
+    height: 3rem;
+    padding-bottom: 6rem;
+    overflow: auto;
+}
+
+.Houseb {
+    background-color: #24ba7a;
+    width: 100%;
+    border-radius: .1rem;
+    height: 3.5rem;
+    cursor: pointer;
+    margin: auto;
+}
+
+.Houseb p {
+    color: black;
+    font-family: Poppins;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 16px;
+}
+
+.Doorx {
+    background-color: #131313;
+    width: 99%;
+    height: 3.5rem;
+    border-radius: .1rem;
+    cursor: pointer;
+    margin: auto;
+    border: 1px solid #353535;
+    margin-top: .4rem;
+}
+
+.Doorxx {
+    background-color: #131313;
+    width: 99%;
+    height: 3rem;
+    border-radius: .1rem;
+    cursor: pointer;
+    margin: auto;
+    border: 1px solid #353535;
+    margin-top: .4rem;
+}
+
+.Doorma {
+    background-color: #299e69;
+    width: .8rem;
+    float: right;
+    cursor: pointer;
+    border-radius: .1rem;
+    position: relative;
+    transition: .4s;
+    right: 0rem;
+    top: 0rem;
+    height: .8rem;
+}
+
+.Doorma:hover .moverlay {
+    opacity: 1;
+    transition: .4s;
+}
+
+.Morx {
+    color: #494949;
+    font-size: 1.2rem;
+    position: relative;
+    left: 1rem;
+    top: .9rem;
+}
+
+.moverlay {
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease; /* Animasyon ekleyebilirsiniz */
+}
+
+.moverlay span {
+    color: #000000;
+    padding: 1.5px;
+    font-size: .7rem;
+}
+
+.kader {
+    background-color: transparent;
+    border: 1px;
+    font-family: 'Poppins';
+    font-size: 1.1rem;
+    color: gray;
+    width: 78%;
+    font-weight: 500;
+    position: relative;
+    left: 1.5rem;
+    top: .45rem;
+}
+
+.SagSalim {
+    background-color: #24ba7a;
+    float: right;
+    width: 1.7rem;
+    height: 1.7rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    transition: .4s;
+    align-items: center;
+    top: .25rem;
+    border-radius: .1rem;
+    right: .2rem;
+}
+
+.SagSalim2 {
+    background-color: #24ba7a;
+    float: right;
+    width: 3rem;
+    height: 3.1rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    transition: .4s;
+    align-items: center;
+    top: .2rem;
+    border-radius: .1rem;
+    right: .2rem;
+}
+
+.leman {
+    background-color: transparent;
+    width: 97%;
+    height: 2.2rem;
+    border: 1px solid #292929;
+    position: relative;
+    margin: auto;
+    margin-top: .3rem;
+}
+
+.selectHousex {
+    color: #fff;
+    font-family: Poppins;
+
+}
+
+.Themeu {
+    display: -webkit-box;
+    background-color: transparent;
+    width: 38rem;
+    height: 10rem;
+    display: none;
+    position: relative;
+    left: -0.1rem;
+    top: 2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: .2rem;
+}
+
+.Themeu2 {
+    display: -webkit-box;
+    background-color: transparent;
+    width: 94%;
+    height: 10rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: .2rem;
+}
+
+
+.theme-1 {
+    background-color: transparent;
+    width: 13rem;
+    height: 92%;
+    /* border: 2px; */
+    position: relative;
+    left: -0.9rem;
+    top: .5rem;
+    float: left;
+    margin-left: 1rem;
+}
+
+.theme-1 img {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    border-radius: .2rem;
+}
+
+#NewEditHouseMenu {
+    width: 52rem;
+    height: 52rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+    margin: auto;
+    border-radius: 0.5rem;
+    background: #131313;
+}
+
+.Soylu {
+    width: 97%;
+    height: 97%;
+    border-radius: 0.4375rem;
+    border: 1px solid #444;
+    margin: auto;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: #191919;
+}
+
+.EditHouseTextV {
+    color: #B4B4B4;
+    font-family: Poppins;
+    font-size: 1.4rem;
+    font-style: normal;
+    position: relative;
+    left: 2rem;
+    text-transform: uppercase;
+    top: 1rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.managementMenuStringV {
+    color: #6D6D6D;
+    font-family: Poppins;
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 600;
+    position: absolute;
+    left: 2rem;
+    top: 3rem;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.caca {
+    width: 92.1%;
+    margin: auto;
+    height: .1rem;
+    background: #414141;
+    position: relative;
+    top: 2.3rem;
+}
+
+.HalanunDereleri {
+    background: transparent;
+    width: 47.2rem;
+    height: 56rem;
+    position: relative;
+    left: 2rem;
+    top: 3rem;
+}
+
+.SolParti {
+    background: transparent;
+    float: left;
+    width: 23rem;
+    height: 39rem;
+}
+
+.MiddleAgea {
+    background: #363636;
+    height: 70%;
+    width: .1rem;
+    margin: auto;
+}
+
+.HouseThemesMiddle {
+    width: 100%;
+    height: fit-content;
+    position: relative;
+    top: 0rem;
+    background: transparent;
+}
+
+.Gakgak {
+    color: #404040;
+    font-family: Poppins;
+    font-size: .9rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.EditEvler {
+    width: 100%;
+    height: 36.6875rem;
+    position: relative;
+    top: 0rem;
+    background: transparent;
+    overflow: auto;
+}
+
+.EditEv {
+    background: transparent;
+    width: 97%;
+    height: 11rem;
+    position: relative;
+    border-radius: .2rem;
+    top: -0.3rem;
+    margin-top: 1rem;
+}
+
+.EditEv img {
+    width: 100%;
+    height: 100%; 
+    border-radius: .2rem;
+    cursor: pointer;
+}
+
+.SagParti {
+    background: transparent;
+    width: 21.7rem;
+    float: right;
+    right: 0;
+    top: 0;
+    top: 1rem;
+    position: absolute;
+    height: 38rem;
+}
+
+.Piskov {
+    width: 100%;
+    height: 6rem;
+    background: transparent;
+}
+
+.PiskovName {
+    color: #4E4E4E;
+    font-family: Poppins;
+    font-size: .9rem;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.PiskovPut {
+    width: 98%;
+    height: 3.0875rem;
+    flex-shrink: 0;
+    border-radius: .2rem;
+    position: relative;
+    top: .3rem;
+    border: 1px solid #3A3A3A;
+    background: #131313;
+}
+
+.PiskovPutPut {
+    width: 3rem;
+    height: 100%;
+    border-radius: .2rem;
+    align-items: center;
+    display: flex;
+    justify-content: space-around;
+    background: transparent;
+    float: left;
+}
+
+.PiskovPutPut span {
+    color: #7e7e7e;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.ContinueBee {
+    width: 18rem;
+    height: 100%;
+    background: transparent;
+    float: left;
+}
+
+.ContinueBee input {
+    color: #7c7c7c;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    border: 1px;
+    position: relative;
+    top: .7rem;
+    background: transparent;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.Yoyuncu {
+    width: 98%;
+    height: 3.0625rem;
+    border-radius: 0.125rem;
+    border: 1px solid #3A3A3A;
+    background: #131313;
+    position: relative;
+    margin-top: .8rem;
+    z-index: 1000;
+    top: -0.3rem;
+    flex-shrink: 0;
+}
+
+.Kelt {
+    background: transparent;
+    width: 3rem;
+    height: 97%;
+    position: absolute;
+    float: left;
+}
+
+.Kelt img {
+    width: 100%;
+    height: 100%;
+    border-radius: .2rem;
+}
+
+.Kelta {
+    background: transparent;
+    float: left;
+    width: 20rem;
+    height: 100%;
+}
+
+.KeltaSt {
+    color: #B9B9B9;
+    font-family: Poppins;
+    font-size: 13px;
+    font-style: normal;
+    position: absolute;
+    text-transform: uppercase;
+    left: 4rem;
+    top: 1.5rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.KeltaStr {
+    color: #1BCB8C;
+    font-family: Poppins;
+    font-size: .7rem;
+    font-style: normal;
+    position: absolute;
+    left: 4rem;
+    text-transform: uppercase;
+    top: 0.5rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.Eda {
+    border-radius: 0.0625rem;
+    background: #1BCB8C;
+    width: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.4rem;
+    top: .3rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    float: right;
+    right: .3rem;
+    border-radius: .2rem;
+    position: absolute;
+}
+
+.alibaran {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 100%;
+    cursor: pointer;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    display: flex;
+    background: #373737;
+    justify-content: center;
+    align-items: center;
+    float: right;
+}
+
+.alibaran span {
+    color: gray;
+    font-size: 1.2rem;
+}
+
+.Eda span {
+    font-size: 1.2rem;
+}
+
+.resetPart {
+    width: 98%;
+    height: 3.025rem;
+    flex-shrink: 0;
+    position: relative;
+    margin-top: .5rem;
+    border-radius: 0.125rem;
+    border: 1px solid #3A3A3A;
+    background: #131313;
+}
+
+.resetPartLeft {
+    float: left;
+    width: 3.5rem;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+}
+
+.resetPartLeft span {
+    font-size: 1.3rem;
+    color: gray;
+}
+
+.resetPartMiddle {
+    float: left;
+    width: 13rem;
+    height: 100%;
+    background: transparent;
+}
+
+.resetPartMiddle p {
+    color: #8f8f8f;
+    font-family: Poppins;
+    font-size: .9rem;
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+    top: .9rem;
+    line-height: normal;
+}
+
+.Umay {
+    width: 12%;
+    height: 82%;
+    border-radius: 0.0625rem;
+    border: 1px solid #464646;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+    align-items: center;
+    position: absolute;
+    top: .2rem;
+    right: .2rem;
+    background: #212020;
+    flex-shrink: 0;
+}
+
+.Umay span {
+    color: gray;
+    font-size: 1.3rem;
+}
+
+.trex {
+    background-color: transparent;
+    width: 100%;
+    position: relative;
+    top: 1rem;
+    height: 13rem;
+}
+
+.trexspan {
+    color: #525252;
+    font-family: Poppins;
+    font-size: 14px;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.ListOfCoords {
+    width: 100%;
+    height: 82%;
+    overflow: auto;
+    position: relative;
+    top: 0rem;
+    background-color: transparent;
+}
+
+.ListOfCoord {
+    width: 99%;
+    height: 3.1875rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    margin-top: .5rem;
+    border: 1px solid #3A3A3A;
+    background: #131313;
+}
+
+.ListOfLeft {
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem; 
+    height: 100%;
+    float: left;
+}
+
+.ListOfLeft span {
+    color: gray;
+    cursor: pointer;
+    transition: .4s;
+    font-size: 20px;
+}
+
+.ListOfLeft span:hover {
+    transition: .4s;
+    color: rgb(164, 164, 164);
+}
+
+.KayipOrmanlar {
+    background-color: transparent;
+    width: 22rem;
+    height: 0;
+    float: left;
+}
+
+.OrospuSeda {
+    width: 14rem;
+    height: 1rem;
+    color: #969696;
+    font-family: Poppins;
+    background: transparent;
+    font-size: 14px;
+    font-style: normal;
+    left: 3rem;
+    position: relative;
+    top: -2.1rem;
+    font-weight: 500;
+    line-height: normal;
+    border: 1px;
+}
+
+.pointbro {
+    background-color: #1bcb8c;
+    width: 2.3rem;
+    height: 2rem;
+    position: relative;
+    border-radius: .2rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    display: flex;
+    right: -0.4rem;
+    top: -2.7rem;
+    float: right;
+}
+
+.pointbro span {
+    font-size: 15px;
+    color: black;
+}
+
+.sonlandir {
+    margin: auto;
+    width: 100%;
+    background-color: #3e3e3e;
+    height: .1rem;
+}
+
+.SaveAllah {
+    width: 100%;
+    height: 4.075rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    justify-content: center;
+    position: relative;
+    top: 1rem;
+    background: #1BCB8C;
+}
+
+.SaveAllah p {
+    color: #000;
+    font-family: Poppins;
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.TuuBack {
+    background-color: #353535;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 100%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    display: flex;
+    right: 2rem;
+    top: 1.3rem;
+}
+
+.TuuBack span {
+    color: gray;
+    font-size: 1.2rem;
+}
+
+.AddEditDoor {
+    width: .9rem;
+    height: .8rem;
+    float: right;
+    position: relative;
+    top: 0;
+    cursor: pointer;
+    background: #07d69c;
+    border-radius: .1rem;
+}
+
+#ChoosePlayerScreen {
+    width: 49.75rem;
+    height: 46.25rem;
+    position: absolute;
+    left: 0;
+    display: none;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    margin: auto;
+    border-radius: 0.5625rem;
+    background: #181818;
+}
+
+.IcMekan {
+    border-radius: 0.5625rem;
+    border: 1px solid #404040;
+    background: #141414;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    margin: auto;
+    width: 97%;
+    height: 97%;
+}
+
+.nonear {
+    font-family: 'Poppins';
+    color: #7a7a7a;
+    font-weight: 600;
+    position: relative;
+    font-size: 1.3rem;
+    top: 2rem;
+    text-align: center;
+}
+
+.PlayerMenuTitle {
+    font-family: Poppins;
+    color: #afafaf;
+    text-transform: uppercase;
+    position: relative;
+    float: left;
+    font-weight: 600;
+    left: 2.5rem;
+    top: 1.5rem;
+    font-size: 2rem;
+}
+
+.PlayerMenuTitleType {
+    font-family: Poppins;
+    color: #2dd48b;
+    text-transform: uppercase;
+    position: absolute;
+    font-weight: 600;
+    left: 2.5rem;
+    top: 4rem;
+    font-size: 1.1rem;
+}
+
+.ergen {
+    height: .15rem;
+    margin: auto;
+    width: 89.5%;
+    background: #3e3e3e;
+    position: relative;
+    top: 0;
+}
+
+.agaclar {
+    float: right;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 100%;
+    position: relative;
+    cursor: pointer;
+    right: 2rem;
+    background: #313131;
+    top: 1.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.agaclar2 {
+    float: right;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 100%;
+    position: relative;
+    cursor: pointer;
+    right: 2.5rem;
+    background: #15c084;
+    top: 1.9rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.ustler {
+    width: 100%;
+    height: 5.8rem;
+    background: transparent;
+}
+
+.agaclar span {
+    font-size: 1.3rem;
+    color: gray;
+}
+
+.agaclar2 span {
+    font-size: 1.3rem;
+    color: black;
+}
+
+.PlayerListBox {
+    background: transparent;
+    width: 43rem;
+    height: 36rem;
+    position: relative;
+    left: 2.5rem;
+    top: 1rem;
+}
+
+.PlayerListSearch {
+    background: #191919;
+    width: 100%;
+    border: 1px solid #414141;
+    height: 3rem;
+    border-radius: .3rem;
+}
+
+.Pleft {
+    float: left;
+    width: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    height: 100%;
+}
+
+.Pleft span {
+    color: gray;
+    font-size: 1.7rem;
+}
+
+.shahram {
+    background: transparent;
+    width: 39rem;
+    height: 100%;
+    float: left;
+}
+
+.shahram input {
+    font-family: Poppins;
+    color: gray;
+    border: 1px;
+    width: 22rem;
+    position: relative;
+    top: .6rem;
+    background: transparent;
+    font-size: 1rem;
+}
+
+.shirin {
+    background: transparent;
+    width: 100%;
+    height: 33rem;
+    overflow: auto;
+}
+
+.shirinplayer {
+    background: #1d1d1d;
+    width: 21rem;
+    height: 6rem;
+    border: 1px solid transparent;
+    float: left;
+    cursor: pointer;
+    margin-left: 1rem;
+    border-radius: .3rem;
+    position: relative;
+    left: -1rem;
+    margin-top: 1rem;
+}
+
+.shirinlerx {
+    background: transparent;
+    width: 6rem;
+    height: 100%;
+    float: left;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.shirinlerx img {
+    width: 90%;
+    height: 90%;
+    border-radius: .2rem;
+}
+
+.nazeri {
+    background: transparent;
+    float: left;
+    width: 15rem;
+    height: 100%;
+}
+
+.nazeri h1 {
+    color: #BCBCBC;
+    font-family: Poppins;
+    font-size: large;
+    position: relative;
+    left: 1rem;
+    top: 1.2rem;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.nazeri p {
+    color: #6E6969;
+    font-family: Poppins;
+    font-size: revert;
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+    left: 1rem;
+    top: 1rem;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.playerNear {
+    background-color: #00ffa0;
+    float: right;
+    width: 1rem;
+    height: 1rem;
+    position: relative;
+    border-radius: 2rem;
+    right: .1rem;
+    top: -2.5rem;
+}
+
+#CreateRealestate {
+    border-radius: 1rem;
+    background: #121212;
+    width: 59.375rem;
+    display: none;
+    height: 64.125rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+.RealestateContent {
+    border-radius: 1rem;
+    border: 1px solid #494949;
+    background: #101010;
+    width: 97%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    height: 97%;
+}
+
+.BorderLand {
+    width: 100%;
+    height: 7rem;
+    margin: auto;
+    background: transparent;
+}
+
+.BorderLand h1 {
+    color: #8A8A8A;
+    font-family: Poppins;
+    font-size: 2.5rem;
+    font-style: normal;
+    position: relative;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: auto;
+    left: 3rem;
+    top: 1.5rem;
+    line-height: normal;
+}
+
+.BorderLand h3 {
+    color: #363636;
+    font-family: Poppins;
+    font-size: 1.5rem;
+    font-style: normal;
+    position: relative;
+    left: 3rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    top: .4em;
+    line-height: normal;
+}
+
+.BorderBro {
+    height: .12rem;
+    width: 89.2%;
+    margin: auto;
+    background: #333333;
+}
+
+.ContentBro {
+    background: transparent;
+    width: 94%;
+    height: 55rem;
+    margin: auto;
+}
+
+.Contentcik {
+    background: transparent;
+    width: 46%;
+    height: 7rem;
+    margin-left: 2rem;
+    margin-top: 1rem;
+    float: left;
+    position: relative;
+    left: -0.9rem;
+}
+
+.ContentG {
+    color: #383838;
+    font-family: Poppins;
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.ContentY {
+    width: 100%;
+    height: 4.5rem;
+    flex-shrink: 0;
+    border-radius: 0.225rem;
+    position: relative;
+    top: .5rem;
+    border: 1px solid #575757;
+    background: #101010;
+}
+
+.ContentYPart {
+    float: left;
+    width: 5rem;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+}
+
+.ContentYPart span {
+    color: #7F7F7F;
+    font-size: 2rem;
+}
+
+.ContentCenter {
+    background: transparent;
+    width: 19rem;
+    height: 100%;
+    float: left;
+}
+
+.ContentCenter input {
+    color: #A5A5A5;
+    font-family: Poppins;
+    font-size: 1.3rem;
+    font-style: normal;
+    background: transparent;
+    position: relative;
+    top: 1.2rem;
+    font-weight: 600;
+    border: 1px;
+    line-height: normal;
+}
+
+.Morlar {
+    background-color: #00ff97;
+    float: right;
+    width: 4rem;
+    height: 4rem;
+    position: absolute;
+    border-radius: .2rem;
+    right: .23rem;
+    top: .23rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.Morlar span {
+    color: black;
+    font-size: 1.5rem;
+}
+
+.ContentBig {
+    background-color: transparent;
+    width: 96%;
+    height: 30.25rem;
+    position: relative;
+    left: 1rem;
+    top: 1rem;
+    float: left;
+}
+
+.ContentText {
+    color: #383838;
+    font-family: Poppins;
+    font-size: 1.2rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.ContextContentBro {
+    width: 104%;
+    height: 28rem;
+    overflow: auto;
+    background: transparent;
+}
+
+.FloatLeft {
+    width: 47%;
+    height: 4.8125rem;
+    cursor: pointer;
+    float: left;
+    margin-left: 1rem;
+    margin-top: 1rem;
+    position: relative;
+    left: -1rem;
+    flex-shrink: 0;
+    border-radius: 0.125rem;
+    border: 1px solid #393939;
+    background: #101010;
+}
+
+.FloatLeftLeft {
+    float: left;
+    background: transparent;
+    width: 5rem;
+    justify-content: center;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.FloatLeftLeft span {
+    font-size: 2.2rem;
+    color: #7F7F7F;
+}
+
+.FloatLeftCenter {
+    background: transparent;
+    width: 20rem;
+    height: 100%;
+    float: left;
+}
+
+.spanlar {
+    color: #A5A5A5;
+    font-family: Poppins;
+    font-size: unset;
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+    top: 1.7rem;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.saveBro {
+    background-color: #00ff97;
+    width: 96%;
+    height: 5rem;
+    position: relative;
+    margin: auto;
+    cursor: pointer;
+    top: 2rem;
+    left: 1rem;
+    border-radius: .2rem;
+    float: left;
+}
+
+.saveBro p {
+    color: #000;
+    font-family: Poppins;
+    font-size: 2rem;
+    font-style: normal;
+    padding: 17px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: normal;
+    text-align: center;
+}
+
+
+.InformationPhoto {
+    border-radius: 0.25rem;
+    background: #141414;
+    width: fit-content;
+    display: none;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    height: 5.975rem;
+}
+
+.InformV {
+    background: transparent;
+    width: 6rem;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    float: left;
+}
+
+.greenbadge {
+    width: 85%;
+    height: 85%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0.1875rem;
+    background: #1EED96;
+}
+
+.greenbadge span {
+    color: black;
+    font-size: 2rem;
+}
+
+.InformRight {
+    width: fit-content;
+    height: 100%;
+    float: left;
+    background: transparent;
+}
+
+.InformRight h3 {
+    color: #0EF5A2;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+    text-transform: uppercase;
+    left: .5rem;
+    top: 0.4rem;
+    line-height: normal;
+}
+
+.InformRight p {
+    color: #BEBEBE;
+    font-family: Poppins;
+    font-size: .76rem;
+    font-style: normal;
+    width: 17rem;
+    font-weight: 600;
+    position: relative;
+    left: .5rem;
+    top: .2rem;
+    padding-right: 1rem;
+    line-height: normal;
+}
+
+.sonlarda {
+    position: absolute;
+    right: 2rem;
+    top: 2rem;
+    width: 3rem;
+    cursor: pointer;
+    height: 3rem;
+    background: #303030;
+    border-radius: 100%;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.sonlarda span {
+    color: gray;
+    font-size: 2rem;
+}
+
+.panelPart {
+    float: left;
+    width: 49%;
+    background-color: transparent;
+    height: 37rem;
+}
+
+.AbsoluteList {
+    top: 24rem;
+    position: absolute;
+    left: 3rem;
+    width: 25rem;
+    height: 9.5rem;
+    display: none;
+    transition: .4s;
+    overflow: auto;
+    border-radius: .2rem;
+    background: #0e0e0e;
+    border: 1px solid #575757;
+    z-index: 1000;
+}
+
+.ListJob {
+    width: 96%;
+    height: 4rem;
+    cursor: pointer;
+    color: #c6c6c6;
+    background: #1a1a1a;
+    margin-top: .5rem;
+    margin-left: .5rem;
+    border-radius: .2rem;
+}
+
+.ListJob:hover {
+    transition: .4s;
+    background-color: #c6c6c6;
+    color: black;
+}
+
+.ListJobLeft {
+    width: 5rem;
+    background: transparent;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    float: left;
+}
+
+.ListJobLeft span {
+    font-size: 1.5rem;
+}
+
+.ListHeh {
+    width: 19rem;
+    background: transparent;
+    float: left;
+    height: 100%;
+}
+
+.ListHeh span {
+    text-transform: uppercase;
+    font-size: 1.1em;
+    position: relative;
+    top: 1.4rem;
+    font-family: Poppins;
+    font-weight: 600;
+}
+
+.ServerSettingsMenu {
+    border-radius: 0.625rem;
+    background: linear-gradient(180deg, #242424 0%, #222 100%);
+    backdrop-filter: blur(50px);
+    width: 66.0625rem;
+    height: 64.125rem;
+    margin: auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    top: 0;
+    flex-shrink: 0;
+}
+
+.ServerPanel {
+    background: transparent;
+    width: 100%;
+    height: 10rem;
+}
+
+.ServerPanelXP {
+    color: #868686;
+    font-family: Poppins;
+    font-size: 2.5rem;
+    font-style: normal;
+    text-transform: uppercase;
+    position: relative;
+    left: 3rem;
+    top: 1.5rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.Restore {
+    background-color: #ff3737;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 100%;
+    position: absolute;
+    cursor: pointer;
+    right: 2rem;
+    top: 2rem;
+}
+
+.ServerDesc {
+    color: #3D3D3D;
+    font-family: Poppins;
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+    left: 3rem;
+    top: .7rem;
+    line-height: normal;
+}
+
+.BoxSetting {
+    margin: auto;
+    width: 60rem;
+    height: 53.5rem;
+    position: relative;
+    top: 2rem;
+    border: 1px solid #3d3d3d;
+}
+
+.BoxSettingPart {
+    position: relative;
+    width: 100%;
+    height: 10rem;
+    background: transparent;
+}
+
+.BoxSettingPart h3 {
+    color: #9C9C9C;
+    font-family: Poppins;
+    font-size: 2rem;
+    position: relative;
+    left: 2.5rem;
+    top: 2.3rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.BoxSettingPart h5 {
+    color: #5D5D5D;
+    font-family: Poppins;
+    font-size: 1.2rem;
+    position: relative;
+    width: 40rem;
+    background: transparent;
+    font-style: normal;
+    top: 2rem;
+    left: 2.5rem;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.BoxDraw {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0.1875rem;
+    background: #323232;
+}
+
+.BoxDraw2 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0.1875rem;
+    background: #323232;
+}
+
+.RestartSecure {
+    width: 3.4375rem;
+    height: 3.4375rem;
+    display: flex;
+    align-items: center;
+    position: absolute;
+    cursor: pointer;
+    right: 2rem;
+    top: 3rem;
+    transition: .5s;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0.3125rem;
+    background: #656565;
+}
+
+.RestartSecure:hover {
+    transition: .5s;
+    background-color: #373737;
+}
+
+.RestartSecure2:hover {
+    transition: .5s;
+    background-color: #0f6a49;
+}
+
+.RestartSecure span {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.RestartSecure2 {
+    width: 3.4375rem;
+    height: 3.4375rem;
+    display: flex;
+    align-items: center;
+    transition: .5s;
+    position: absolute;
+    cursor: pointer;
+    right: 2rem;
+    top: 3rem;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0.3125rem;
+    background: #21AB79;
+}
+
+.RestartSecure2 span {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.Identifierliler {
+    width: 55rem;
+    height: 10.9375rem;
+    flex-shrink: 0;
+    border-radius: 0.3125rem;
+    border: 1px solid #424242;
+    position: relative;
+    margin: auto;
+    background: #242424;
+    top: 3rem;
+}
+
+.SecBakalim {
+    width: 4.6875rem;
+    height: 4.3125rem;
+    border-radius: 0.25rem;
+    float: right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    cursor: pointer;
+    right: 2rem;
+    top: 3rem;
+    background: #323232;
+    flex-shrink: 0;
+}
+
+.SecBakalim p {
+    color: #A4A4A4;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.AddIdentifierV {
+    width: 3.25rem;
+    height: 3.25rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    position: relative;
+    margin-left: .5rem;
+    cursor: pointer;
+    margin-top: .5rem;
+    background: #363636;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: left;
+}
+
+.AddIdentifierV span {
+    color: gray;
+    font-size: 1.2rem;
+}
+
+.Addler {
+    width: fit-content;
+    height: 3.25rem;
+    border-radius: 0.1875rem;
+    margin-left: .5rem;
+    display: flex;
+    margin-top: .5rem;
+    float: left;
+    padding-left: 1rem;
+    cursor: pointer;
+    transition: .5s;
+    padding-right: 1rem;
+    justify-content: center;
+    align-items: center;
+    background: #363636;
+    flex-shrink: 0;
+}
+
+.Addler:hover {
+    transition: .5s;
+    background-color: #2b2b2b;
+}
+
+.Addler h6 {
+    color: #939393;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    float: left;
+}
+
+.NewBuyContainer {
+    width: 72.0625rem;
+    height: fit-content;
+    flex-shrink: 0;
+    position: absolute;
+    transition: height 0.5s ease; /* Geçiş efekti */
+    left: 0;
+    top: 0;
+    transition: .5s ease-in-out;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: inherit;
+    margin: auto;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background-image: linear-gradient(rgb(0 0 0 / 82%), rgb(0 0 0 / 84%)), url(arka_plan_resmi.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+.featureX {
+    width: 100%;
+    height: 3.9375rem;
+    flex-shrink: 0;
+    margin-top: .8rem;
+    cursor: pointer;
+    transition: .5s;
+    border-radius: 0.1875rem;
+    border: 1px solid #6A6A6A;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.featureXLeft {
+    width: 4rem;
+    height: 100%;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    float: left;
+}
+
+.featureXLeft span {
+    color: gray;
+    font-size: 2rem;
+}
+
+.featureBaba {
+    background-color: transparent;
+    width: fit-content;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    float: left;
+}
+
+.featureBaba h4 {
+    color: #b7b7b7;
+    font-family: Poppins;
+    font-size: 1.1rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.featureRight {
+    background-color: transparent;
+    width: fit-content;
+    height: 100%;
+    align-items: center;
+    display: flex;
+    padding-right: 1rem;
+    justify-content: center;
+    float: right;
+}
+
+.featureRight h5 {
+    font-family: poppins;
+    color: #d8d8d8;
+    font-weight: 500;
+    font-size: 1.3rem;
+}
+
+
+.NewTop {
+    background: transparent;
+    width: 100%;
+    height: 5.9rem;
+}
+
+.NewTop h1 {
+    color: #30df96;
+    font-family: Poppins;
+    font-size: 2rem;
+    font-weight: 700;
+    position: relative;
+    left: 2.5rem;
+    top: 1.5rem;
+    line-height: normal;
+}
+
+.NewTop h3 {
+    color: #A19D9D;
+    font-family: Poppins;
+    font-size: 1.1rem;
+    font-style: normal;
+    text-transform: uppercase;
+    position: relative;
+    left: 2.5rem;
+    top: 1.3rem;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.SanalMesaj {
+    background: #626262;
+    margin: auto;
+    width: 92.9%;
+    position: relative;
+    top: .5rem;
+    height: .1rem;
+    flex-shrink: 0;
+}
+
+.EnterMun {
+    background: transparent;
+    width: 69rem;
+    height: 100%;
+    float: left;
+    transition: .5s ease-in-out;
+    position: relative;
+    left: 2.5rem;
+    top: 0;
+}
+
+.playerMoney {
+    float: right;
+    color: #d1d1d1;
+    font-size: medium;
+    position: absolute;
+    right: 1rem;
+    font-family: 'Poppins';
+    font-weight: 600;
+}
+
+.EnterLeft {
+    background-color: transparent;
+    width: 58%;
+    height: 100%;
+    transition: .5s ease-in-out;
+    padding-bottom: 9rem;
+    float: left;
+}
+
+.paymentBox {
+    background-color: transparent;
+    width: 26rem;
+    height: fit-content;
+    transition: .5s ease-in-out;
+    float: left;
+}
+
+.sanalKutu {
+    background: transparent;
+    width: 37rem;
+    height: fit-content;
+    padding-bottom: .5rem;
+    float: left;
+    position: relative;
+    top: 1.6rem;
+}
+
+.sanalKutu h2 {
+    color: #A9A9A9;
+    font-family: Poppins;
+    font-size: 1.2rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.sanalKutu h3 {
+    color: #909090;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.erkekler {
+    background-color: transparent;
+    width: 100%;
+    height: 11rem;
+    position: relative;
+    display: -webkit-box;
+    left: -1rem;
+    overflow-y: hidden;
+    overflow-x: auto;
+}
+
+.evc {
+    width: 15.5rem;
+    height: 9.8125rem;
+    flex-shrink: 0;
+    margin-left: 1rem;
+    background: transparent;
+    border-radius: .2rem;
+    border: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    left: 0;
+    margin-top: .5rem;
+}
+
+.evc img {
+    width: 100%;
+    height: 100%;
+    border-radius: .2rem;
+}
+
+
+.paymentBox h3 {
+    color: #30df90;
+    font-family: Poppins;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+    top: 1.8rem;
+    line-height: normal;
+}
+
+.gelecekKutu {
+    width: 100%;
+    height: 13rem;
+    background-color: transparent;
+    position: relative;
+    top: 3rem;
+}
+
+.kalbim {
+    background-color: transparent;
+    width: 100%;
+    height: 3rem;
+    position: relative;
+    top: 1rem;
+}
+
+.kalpler {
+    background-color: transparent;
+    width: fit-content;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: left;
+}
+
+.divanda {
+    font-family: 'Poppins';
+    color: #fff;
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+.gelecekKutu h4 {
+    color: #B4B4B4;
+    font-family: Poppins;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.sollar {
+    background-color: transparent;
+    width: fit-content;
+    height: 73%;
+    margin-left: 1rem;
+    float: left;
+}
+
+.increase {
+    background-color: #ffffff1f;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    margin-left: .5rem;
+    align-items: center;
+    float: left;
+    justify-content: center;
+    display: flex;
+    border-radius: .2rem;
+}
+
+.increase span {
+    color: #f4f4f4;
+    font-size: 1.2rem;
+}
+
+.gelecekKutu h5 {
+    color: #8D8D8D;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.gelecekKutu p {
+    text-decoration: line-through;
+    color: #989898;
+    font-family: Roboto;
+    font-size: 1.3rem;
+    position: relative;
+    top: .7rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.infoBilgi {
+    float: right;
+    width: fit-content;
+    height: 1rem;
+    position: absolute;
+    font-size: .8rem;
+    padding: .6rem;
+    border-radius: .2rem;
+    color: #c8c8c8;
+    right: .6rem;
+    font-family: 'Poppins';
+    font-weight: 500;
+    top: 0rem;
+    background-color: #e7e7e736;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gelecekKutu h3 {
+    color: #FFF;
+    font-family: Roboto;
+    font-size: 3rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.benson {
+    width: 97%;
+    height: 3.625rem;
+    flex-shrink: 0;
+    border-radius: 0.1875rem;
+    cursor: pointer;
+    position: relative;
+    margin-top: .6rem;
+    transition: .5s;
+    border: 1px solid #737373;
+    background: rgb(20 20 20 / 49%);
+}
+
+.gelmeyecekutu {
+    background-color: transparent;
+    width: 100%;
+    height: 9rem;
+    position: relative;
+    top: 4.5rem;
+}
+
+.sozlesme {
+    background-color: transparent;
+    width: 100%;
+    height: 3rem;
+}
+
+.leftsoz {
+    background-color: #ffffff30;
+    width: 2.5rem;
+    float: left;
+    border-radius: .2rem;
+    cursor: pointer;
+    height: 86%;
+}
+
+.leftsag {
+    background-color: transparent;
+    width: fit-content;
+    height: 86%;
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.leftsag p {
+    color: #C7C7C7;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.benson:hover, .featureX:hover {
+    transition: .5s;
+    background: rgb(58 58 58 / 49%);
+}
+
+.buyOrRentHouse {
+    border-radius: 0.25rem;
+    background: #07FFA6;
+    width: 100%;
+    height: 4.0625rem;
+    position: relative;
+    top: 1.8rem;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sozlesmeyiKabulEttiniz {
+    background: #00ff9c;
+    width: 100%;
+    display: none;
+    height: 100%;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    border-radius: .2rem;
+}
+
+.sozlesmeyiKabulEttiniz span {
+    font-size: 1.2rem;
+    color: #000;
+}
+
+.buyOrRentHouse p {
+    color: #000;
+    font-family: Poppins;
+    font-size: 1.2rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.bensonleft {
+    width: 4rem;
+    height: 100%;
+    align-items: center;
+    float: left;
+    background-color: transparent;
+    justify-content: center;
+    display: flex;
+}
+
+.bensonleft span {
+    color: gray;
+    font-size: 1.7rem;
+}
+
+.bensonRight {
+    width: fit-content;
+    float: left;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background: transparent;
+}
+
+.bensonRighth6 {
+    color: #9d9999;
+    font-family: Poppins;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.HouseGarageMenu {
+    width: 100%;
+    height: 100%;
+    display: none;
+    position: absolute;
+    box-shadow: 0px 0px 250px 180px rgba(0, 0, 0, 0.80) inset;
+}
+
+.HouseGarageTop {
+    background-color: transparent;
+    width: 90%;
+    height: 8rem;
+    position: relative;
+    top: 5rem;
+    margin: auto;
+}
+
+.HouseGarageTop h1 {
+    color: #19EB9F;
+    font-family: Poppins;
+    font-size: 30px;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.HouseGarageTop h3 {
+    color: #CCC;
+    font-family: Poppins;
+    font-size: 14px;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.cekcizgiyi {
+    background: #8E8E8E;
+    width: 100%;
+    height: 2px;
+    position: relative;
+    margin: auto;
+    top: .6rem;
+}
+
+.vehicleList {
+    background: transparent;
+    width: 144rem;
+    top: 3rem;
+    left: 8rem;
+    position: relative;
+    height: 80%;
+}
+
+.vehicle1 {
+    width: 27.6rem;
+    height: 17rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 1rem;
+    margin-left: 1rem;
+    border: 1px solid transparent;
+    float: left;
+    position: relative;
+    border-radius: 4px;
+    left: -1rem;
+    background: #0000006b;
+
+}
+
+.numberGarage {
+    width: 28px;
+    height: 30px;
+    flex-shrink: 0;
+    position:relative;
+    top: 1rem;
+    z-index: 600;
+    left: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    background: #19EB9F;
+}
+
+.numbervo {
+    color: black;
+    font-family: Poppins;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.vehicleImageContainer {
+    display: flex;
+    justify-content:  center;
+    align-items: center;
+}
+
+.houseVehicleImg {
+    width: 13rem;
+    position: relative;
+    height: 6rem;
+    top: 2rem;
+}
+
+.vehicleTexts {
+    position: relative;
+    left: 1.5rem;
+    top: 3.5rem;
+}
+
+.vehicle1 h3 {
+    color: #19EB9F;
+    font-family: Poppins;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.vehicle1 h4 {
+    color: #C4C4C4;
+    font-family: Poppins;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.vehicle1 h5 {
+    color: #9B9B9B;
+    font-family: Poppins;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.GarageExtend {
+    float: right;
+    width: fit-content;
+    height: 4rem;
+    right: 0;
+    top: .2rem;
+    position: absolute;
+    background: transparent;
+}
+
+.extendone {
+    width: fit-content;
+    height: 3.8rem;
+    border-radius: .2rem;
+    position: relative;
+    top: .1rem;
+    margin-right: 1rem;
+    position:relative;
+    right: -1rem;
+    float: right;
+    background: #ffffff29;
+}
+
+.extendLeft {
+    width: 3.8rem;
+    height: 3.2rem;
+    float: left;
+    left: 0.3rem;
+    top: .3rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: .2rem;
+    position: relative;
+    background: #ffffff3d;
+}
+
+.extendLeft p {
+    font-family: Poppins;
+    color: #fff;
+    font-size: 1rem;
+    margin-top: .3rem;
+    font-weight: 600;
+}
+
+.extendRight p {
+    font-family: Poppins;
+    position: relative;
+    top: .1rem;
+    text-align: center;
+    color: #dedede;
+    left: .3rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.extendRight {
+    float: left;
+    width: fit-content;
+    padding-left: 1rem;
+    padding-right: 1.5rem;
+    background: transparent;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.beterali {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.beterali span {
+    font-size: 6rem;
+    position: absolute;
+    top: 4rem;
+    color: #07ffaa;
+}
+
+.beterali h6 {
+    position: absolute;
+    font-size: 1.5rem;
+    font-family: 'Poppins';
+    font-weight: 600;
+    color: #dadada;
+    top: 12rem;
+}
+
+.beterali p {
+    color: #a3a3a3;
+    font-family: 'Poppins';
+    text-transform: uppercase;
+    font-weight: 600;
+    position: absolute;
+    font-size: 13px;
+    top: 14.2rem;
+    top: 1;
+}
+
+.AccessPage {
+    width: 25.125rem;
+    height: 8.3125rem;
+    position: absolute;
+    right: 1rem;
+    display: none;
+    top: 1rem;
+    border-radius: .3rem;
+    background: #252525;
+}
+
+.IclerDislar {
+    border-radius: 0.125rem;
+    border: 2px solid #02FFC2;
+    position: absolute;
+    margin: auto;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 97%;
+    height: 93%;
+    background: #252525;
+}
+
+.leftParla {
+    width: 6.6875rem;
+    height: 6.7rem;
+    float: left;
+    position: relative;
+    left: .5rem;
+    top: .5rem;
+    border-radius: 0.125rem;
+    background: transparent;
+}
+
+.leftParla img {
+    width: 100%;
+    height: 100%;
+}
+
+.rightBol {
+    background: transparent;
+    width: 16rem;
+    height: 100%;
+    position: relative;
+    left: 1rem;
+    float: left;
+}
+
+.rightLabel {
+    color: #00FFC2;
+    font-family: Poppins;
+    font-size: larger;
+    font-style: normal;
+    font-weight: 600;
+    position: relative;
+    top: .5rem;
+    text-transform: uppercase;
+    left: .5rem;
+    line-height: normal;
+}
+
+.bolucutip {
+    width: 92%;
+    height: 0.125rem;
+    position: relative;
+    top: .6rem;
+    left: .6rem;
+    background: #5E5E5E;
+}
+
+.baytexter {
+    color: #C8C8C8;
+    font-family: Poppins;
+    width: 93%;
+    font-size: .8rem;
+    text-align: left;
+    left: .55rem;
+    position: relative;
+    top: .9rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.buttonlargrup {
+    background: transparent;
+    width: fit-content;
+    height: 3.5rem;
+    position: relative;
+    top: 1.2rem;
+    left: .7rem;
+    float: left;
+}
+
+.buttonx {
+    width: 7rem;
+    height: 1.6rem;
+    flex-shrink: 0;
+    float: left;
+    position: relative;
+    border-radius: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: -1rem;
+    margin-left: 1rem;
+    background:transparent;
+}
+
+.buttonx p {
+    font-family: Poppins;
+    color: #e9e9e9;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: .8rem;
+}
+
+.buttonlef {
+    float: left;
+}
+
+.NewManagement {
+    width: 76.25rem;
+    height: 57rem;
+    border-radius: 0.625rem;
+    background: linear-gradient(180deg, #101010 0%, #121212 100%);
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: none;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+.NewManagement h1 {
+    color: #A8A8A8;
+    font-family: Poppins;
+    font-size: 2rem;
+    font-style: normal;
+    left: 3rem;
+    top: 1.5rem;
+    text-transform: uppercase;
+    position: relative;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.NewManagement h3 {
+    color: #626262;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: normal;
+    position: relative;
+    left: 3rem;
+    top: 1rem;
+}
+
+.managecizgi {
+    margin: auto;
+    background: #3D3D3D;
+    width: 92%;
+    height: 0.25rem;
+    position: relative;
+    top: 1.3rem;
+}
+
+.hersey {
+    background: transparent;
+    width: 92%;
+    height: 84%;
+    position: relative;
+    left: 3rem;
+    top: 2rem;
+}
+
+.housenamebox {
+    width: 100%;
+    border-radius: 0.625rem;
+    float: left;
+    top: 1rem;
+    background: #101010;
+    position: relative;
+    box-shadow: 0px 0px 5px 0px rgba(115, 115, 115, 0.57);
+    height: 5.11313rem;
+    flex-shrink: 0;
+}
+
+.housenamebox h4 {
+    color: #6A6A6A;
+    font-family: Poppins;
+    text-transform: uppercase;
+    font-size: 0.9375rem;
+    font-style: normal;
+    position: relative;
+    top: .8rem;
+    left: 2rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.housenamebox input {
+    border: 1px solid transparent;
+    color: #ABABAB;
+    font-family: Poppins;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    position: relative;
+    background: transparent;
+    left: 1.8rem;
+    top: .5rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.housenameupdatevox {
+    border-radius: 0.625rem;
+    background: #28CE88;
+    width: 4.4375rem;
+    color: #000;
+    display: flex;
+    justify-content: center;
+    right: .45rem;
+    position: absolute;
+    font-size: 1.5rem;
+    cursor: pointer;
+    top: .45rem;
+    align-items: center;
+    height: 4.25rem;
+    flex-shrink: 0;
+}
+
+.keyOption {
+    margin: auto;
+    width: 18.3rem;
+    height: 4rem;
+    justify-content: center;
+    font-size: 1rem;
+    font-family: 'Poppins';
+    cursor: pointer;
+    position:relative;
+    top:1.5rem;
+    color: #818181;
+    display: flex;
+    align-items: center;
+    margin-top: 1rem;
+    border: 1px solid #424242;
+    border-radius: .2rem;
+    background: #1f1f1f;
+}
+
+.ayarkutu {
+    width: 22.5rem;
+    height: 17.75rem;
+    flex-shrink: 0;
+    float: left;
+    margin-left: 1.2rem;
+    position: relative;
+    top: -1rem;
+    margin-top: 1.2rem;
+    left: -1rem;
+    border-radius: 0.3rem;
+    background: rgb(25 25 25);
+    box-shadow: rgba(255, 255, 255, 0.35) 0px 0px 5px 0px;
+}
+
+.ayarkutu h6 {
+    color: #A5A5A5;
+    font-family: Poppins;
+    font-size: 1.25rem;
+    font-style: normal;
+    position: relative;
+    top: 1rem;
+    left: 2rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.ayarkutu p {
+    color: #5F5F5F;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-style: normal;
+    position: relative;
+    left: 2rem;
+    top: 1rem;
+    font-weight: 600;
+    width: 18.8125rem;
+    flex-shrink: 0;
+    line-height: normal;
+}
+
+.renkhax {
+    background: transparent;
+    width: 86%;
+    margin: auto;
+    height: 10rem;
+    position: relative;
+    overflow-y: auto;
+    top: 1.5rem;
+    overflow-x: hidden;
+}
+
+.boxes1 {
+    background: transparent;
+    width: 102%;
+    position: absolute;
+    top: 7.5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 84%;
+}
+
+.renkbro {
+    width: 4.1875rem;
+    height: 3.875rem;
+    flex-shrink: 0;
+    float: left;
+    margin-left: 1rem;
+    border-radius: 0.25rem;
+    background: #FF5151;
+}
+
+.newplayer {
+    width: 94%;
+    height: 3.875rem;
+    border-radius: 0.5rem;
+    background: #292929;
+    margin: auto;
+    border: 1px solid #515151;
+    margin-top: .5rem;
+}
+
+.keysahips {
+    overflow: auto;
+}
+
+.newplayerone {
+    float: left;
+    width: 3.5rem;
+    height: 3.3rem;
+    display: flex;
+    left: .3rem;
+    top: .3rem;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+}
+
+.newptwo {
+    background: transparent;
+    float: left;
+    position: relative;
+    left: 1rem;
+    width: 17rem;
+    height: 100%;
+}
+
+.newplayerone img {
+    width: 100%;
+    height: 100%;
+    border-radius: .5rem;
+}
+
+.newptwo h5 {
+    color: #A8A8A8;
+    font-family: Poppins;
+    font-size: 0.9375rem;
+    font-style: normal;
+    position: relative;
+    left: 1rem;
+    top: .8rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.newptwo h4 {
+    color: #7a7a7a;
+    font-family: Poppins;
+    font-size: 0.8125rem;
+    position: relative;
+    font-style: normal;
+    top: .5rem;
+    left: 1rem;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.remove {
+    width: .7rem;
+    height: .7rem;
+    border-radius: 100%;
+    background: #ff3838;
+    position: relative;
+    top: -2rem;
+    right: .8rem;
+    float: right;
+}
+
+.stashinfo {
+    width: 18.75rem;
+    height: 2.875rem;
+    border-radius: 0.5rem;
+    margin: auto;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    color: #33BFC8;
+    top: 1.6rem;
+    border: 1px solid #2CB3BB;
+    background: #292929;
+}
+
+.stashinfo2 {
+    width: 18.75rem;
+    height: 2.875rem;
+    border-radius: 0.5rem;
+    margin: auto;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    color: #33BFC8;
+    top: 1.6rem;
+    border: 1px solid #33bfc8;
+    background: #292929;
+}
+
+.ayarlarlar {
+    color: #33BFC8;
+    font-family: Poppins;
+    font-size: .85rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.stashvalue {
+    width: 18.8375rem;
+    height: 3.2rem;
+    margin: auto;
+    top: 2.5rem;
+    position: relative;
+    border-radius: 0.4375rem;
+    border: 1px solid #4B4B4B;
+    background: #101010;
+}
+
+.stashleft {
+    background: transparent;
+    height: 100%;
+    float: left;
+    display: flex;
+    color: #a3a3a3;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 92%;
+}
+
+.stashright {
+    background: transparent;
+    width: 70%;
+    float: left;
+    height: 100%;
+}
+
+.stashright input {
+    top: .7rem;
+    color: #AEAEAE;
+    font-family: Poppins;
+    font-size: 1rem;
+    background: transparent;
+    border: 1px;
+    font-style: normal;
+    position: relative;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.savestash {
+    background: #28ce88;
+    width: 18.8rem;
+    height: 3rem;
+    border-radius: .3rem;
+    margin: auto;
+    position: relative;
+    top: 3.2rem;
+    cursor: pointer;
+    display: flex;
+    color: black;
+    font-family: Poppins;
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+}
+
+.enterege {
+    border-radius: 0.5rem;
+    border: 1px solid #1AE48F;
+    background: #0A2E1D;
+    width: 18.3875rem;
+    margin: auto;
+    height: 3.4375rem;
+    color: #1AE48F;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    top: 1.8rem;
+    display: flex;
+    font-family: Poppins;
+    font-size: 0.9375rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    flex-shrink: 0;
+}
+
+.bolbura {
+    margin: auto;
+    width: 84%;
+    height: .15rem;
+    top: 3rem;
+    position: relative;
+    background: #3c3c3c;
+}
+
+.editor {
+    background: #1c1c1c;
+    width: 18.4rem;
+    height: 3.7rem;
+    position: relative;
+    border-radius: .3rem;
+    display: flex;
+    top: 4rem;
+    justify-content: center;
+    color: #ababab;
+    font-family: 'Poppins';
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+    align-items: center;
+    border: 1px solid #4c4c4c;
+    margin: auto;
+}
+
+.housethemeyus {
+    width: 21.5rem;
+    height: 7rem;
+    margin: auto;
+    cursor: pointer;
+    border-radius: .6rem;
+    background: transparent;
+    margin-top: .5rem;
+}
+
+.housethemeyus img {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    border-radius: .6rem;
+}
+
+.notinstall {
+    background: #212121;
+    width: 18.4rem;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9e9e9e;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Poppins';
+    top: 2.9rem;
+    border: 1px solid #515151;
+    border-radius: .4rem;
+    height: 3.7rem;
+    position: relative;
+}
+
+.benefit {
+    width: 90%;
+    margin: auto;
+    color: #b8b8b8;
+    font-family: 'Poppins';
+    font-weight: 600;
+    height: 2rem;
+    position: relative;
+    top: 2rem;
+    left: .7rem;
+}
+
+.benefitspan {
+    position: relative;
+    top: -0.35rem;
+    left: .6rem;
+}
+
+.tenantBox {
+    background: #171717;
+    width: 18.4rem;
+    height: 4rem;
+    border: 1px solid #474747;
+    border-radius: 0.3rem;
+    position: relative;
+    top: 2rem;
+    margin: auto;
+}
+
+.tenantBoxLeft {
+    background: transparent;
+    width: 3.4rem;
+    position: relative;
+    top: .3rem;
+    left: .3rem;
+    height: 84%;
+    float: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tenantBoxLeft img {
+    width: 100%;
+    height: 100%;
+    border-radius: .3rem;
+}
+
+.tenantBoxRight {
+    background: transparent;
+    width: 14rem;
+    height: 100%;
+    float: left;
+    left: 1rem;
+    position: relative;
+}
+
+.tenantBoxRightSpan {
+    font-family: Poppins;
+    text-transform: uppercase;
+    position: relative;
+    top: 1rem;
+    left: 1rem;
+    font-weight: 600;
+    color: #a4a4a4;
+}
+
+.tenantBoxMikeTyson {
+    font-family: Poppins;
+    text-transform: uppercase;
+    position: relative;
+    font-size: .7rem;
+    top: 1rem;
+    left: 1rem;
+    font-weight: 600;
+    color: #666666;
+}
+
+.feshet {
+    background: #0d0404;
+    position: relative;
+    border: 1px solid #d92121;
+    top: 1rem;
+    display: flex;
+    width: 18.4rem;
+    cursor: pointer;
+    justify-content: center;
+    color: #ff3e3e;
+    font-weight: 600;
+    align-items: center;
+    border-radius: .3rem;
+    font-family: 'Poppins';
+    height: 4rem;
+}
+
+.kiralanabilir {
+    margin: auto;
+    width: 81%;
+    display: flex;
+    justify-content: center;
+    height: 5rem;
+    align-items: center;
+    font-family: 'Poppins';
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: .8s;
+    border-radius: .3rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    top: 6rem;
+}
+
+.rentable {
+    border: 1px solid #323232;
+    background: #1de791;
+    color: black;
+}
+
+.unrentable {
+    border: 1px solid #323232;
+    background: #101010;
+    color: #777;
+}
+
+#NotMetadataInfo {
+    background-color: #d5d5d53d;
+    width: fit-content;
+    height: 3.3rem;
+    position: absolute;
+    left: 0;
+    margin: auto;
+    right: 0;
+    top: 1rem;
+    border-radius: .15rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+#NotMetadataInfo h1 {
+    text-align: center;
+    padding: 1.2rem;
+    font-family: 'Poppins';
+    color: #fff;
+}
+
+
