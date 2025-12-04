@@ -309,7 +309,8 @@ function removeVehicleKey(plate)
         exports[Config.NameResource.Renewed_Vehiclekeys]:removeKey(plate)
     else
         -- add your custom code here
-        lib.print.error('Setup your custom [remove vehicle key] in [sf_pearls/client/cl_utils]')
+        -- lib.print.error('Setup your custom [remove vehicle key] in [sf_pearls/client/cl_utils]')
+        TriggerServerEvent('VehicleControl:server:RemoveKeyByPlate', plate)
 
     end 
 end

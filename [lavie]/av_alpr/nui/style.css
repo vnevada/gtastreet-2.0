@@ -17,8 +17,8 @@ body {
     position: absolute;
     top: 20px;
     left: 20px;
-    width: 650px;
-    height: 380px;
+    width: 600px; /* Reduced width */
+    height: 350px; /* Reduced height */
     background: rgba(25, 35, 60, 0.6);
     backdrop-filter: blur(3px);
     border: none;
@@ -32,7 +32,7 @@ body {
 
 .header {
     background: rgba(30, 45, 75, 0.7);
-    padding: 8px 15px;
+    padding: 6px 12px; /* Reduced padding */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -41,17 +41,19 @@ body {
     letter-spacing: 0.5px;
     cursor: grab;
     border-radius: 6px 6px 0 0;
+    font-size: 14px; /* Increased font size */
 }
 
 .window-controls span {
-    margin-left: 10px;
+    margin-left: 8px; /* Reduced margin */
     cursor: pointer;
     color: #fff;
     background: rgba(255,255,255,0.1);
-    padding: 2px 8px;
+    padding: 1px 6px; /* Reduced padding */
     border-radius: 4px;
     font-weight: bold;
     transition: background 0.2s;
+    font-size: 13px; /* Increased font size */
 }
 
 .window-controls span:hover {
@@ -69,7 +71,7 @@ body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 15px;
+    padding: 12px; /* Reduced padding */
     border-right: 1px solid rgba(120, 150, 200, 0.08); /* Subtle bluish border */
 }
 
@@ -77,8 +79,8 @@ body {
     background: rgba(20, 30, 50, 0.5); /* Adjusted for consistency */
     border: 1px solid rgba(120, 150, 200, 0.1); /* Bluish border */
     box-shadow: none;
-    padding: 10px;
-    margin-bottom: 15px;
+    padding: 8px; /* Reduced padding */
+    margin-bottom: 12px; /* Reduced margin */
     flex-shrink: 0;
     transition: border-color 0.2s, box-shadow 0.2s;
     border-radius: 4px;
@@ -91,31 +93,31 @@ body {
 
 .panel-title {
     color: #ccc;
-    font-size: 13px;
-    margin-bottom: 8px;
+    font-size: 15px; /* Increased font size */
+    margin-bottom: 5px; /* Reduced margin */
     border-bottom: 1px solid rgba(120, 150, 200, 0.08); /* Subtle bluish border */
-    padding-bottom: 5px;
+    padding-bottom: 3px; /* Reduced padding */
 }
 
 .info-row {
     display: flex;
-    margin-bottom: 5px;
+    margin-bottom: 3px; /* Reduced margin */
     align-items: center;
 }
 
 .label {
-    width: 50px;
+    width: 60px;
     color: #aaa;
-    font-size: 13px;
+    font-size: 15px; /* Increased font size */
 }
 
 .value {
     flex: 1;
     background: rgba(255,255,255,0.05);
-    padding: 2px 5px;
-    font-size: 13px;
+    padding: 2px 5px; /* Adjusted padding */
+    font-size: 15px; /* Increased font size */
     border-radius: 3px;
-    min-height: 18px;
+    min-height: 18px; /* Adjusted min-height */
 }
 
 .plate-displays-bottom {
@@ -127,12 +129,12 @@ body {
 
 .plate-display {
     text-align: center;
-    margin: 5px;
+    margin: 3px; /* Reduced margin */
 }
 
 .display-label {
-    margin-top: 5px;
-    font-size: 11px;
+    margin-top: 4px; /* Reduced margin */
+    font-size: 13px; /* Increased font size */
     color: #aaa;
 }
 
@@ -141,8 +143,8 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    width: 150px;
-    height: 75px; 
+    width: 130px; /* Slightly reduced width */
+    height: 65px; /* Slightly reduced height */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -154,7 +156,7 @@ body {
 
 .plate-text {
     font-family: 'Plate-Font', sans-serif;
-    font-size: 42px;
+    font-size: 36px; /* Slightly reduced font size for fitting */
     text-transform: uppercase;
     letter-spacing: -1px;
     margin-top: 2px;
@@ -165,7 +167,8 @@ body {
 .plate-text-black { color: #111111; }
 .plate-text-red { color: #a30000; }
 .plate-text-white { color: #f0f0f0; }
-.plate-text-yellow { color: #f2f200; }
+.plate-text-yellow { color: #c99a51; }
+.plate-text-orange { color: #c7a824; }
 .plate-text-default-blue { color: rgba(45, 62, 98); }
 
 
@@ -178,9 +181,9 @@ body {
 
 .log-header {
     display: flex;
-    padding: 10px;
+    padding: 7px 9px; /* Reduced padding */
     background: rgba(25, 35, 60, 0.5);
-    font-size: 12px;
+    font-size: 14px; /* Increased font size */
     color: #bbb;
     border-bottom: 1px solid rgba(120, 150, 200, 0.1);
 }
@@ -192,9 +195,9 @@ body {
 
 .log-item {
     display: flex;
-    padding: 8px 10px;
+    padding: 5px 9px; /* Reduced padding */
     border-bottom: 1px solid rgba(120, 150, 200, 0.05); /* Bluish border */
-    font-size: 13px;
+    font-size: 15px; /* Increased font size */
     cursor: pointer;
     color: #ddd;
     transition: background 0.1s;

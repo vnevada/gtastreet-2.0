@@ -121,7 +121,7 @@ Config.Setting = {
     -- core_inventory
     -- origen_inventory
     -- ak47_inventory
-    Inventory = 'auto-detect',
+    Inventory = 'ox_inventory',
 }
 
 -- i make that because qb-inventory have a issue not save items in stash with some prefix
@@ -256,7 +256,7 @@ Config.BossMenu = {
         Slots = 250    -- inventory slots
     },
     Salaries = {
-        Enable = true,
+        Enable = false,
 
         -- [true]: pay employees from bossmenu money
         -- [false]: just pay, without remove money from bossmenu
@@ -323,8 +323,8 @@ Config.FishingJob = {
     },
     EnableMiniGame = true,
     Duration = {  -- time to catch fish
-        Min = 15000,  -- miliseconds
-        Max = 30000, -- miliseconds
+        Min = 10000,  -- miliseconds
+        Max = 25000, -- miliseconds
     },
     Animation = {
         Enable = true,
@@ -624,66 +624,66 @@ Config.IngredientShop = {
         {Item = 'prl_marlin', Price = {Min = 40, Max = 100}, Quantity = 1000},
 
         -- Juices (5L should be more expensive than small bottles)
-        {Item = 'prl_5l_apple_juice', Price = {Min = 25, Max = 35}, Quantity = 1000},
-        {Item = 'prl_5l_carrot_juice', Price = {Min = 28, Max = 38}, Quantity = 1000},
-        {Item = 'prl_5l_cranberry_juice', Price = {Min = 30, Max = 40}, Quantity = 1000},
-        {Item = 'prl_5l_grape_juice', Price = {Min = 25, Max = 35}, Quantity = 1000},
-        {Item = 'prl_5l_guava_juice', Price = {Min = 32, Max = 42}, Quantity = 1000},
-        {Item = 'prl_5l_kiwi_juice', Price = {Min = 35, Max = 45}, Quantity = 1000},
-        {Item = 'prl_5l_lemon_juice', Price = {Min = 28, Max = 38}, Quantity = 1000},
-        {Item = 'prl_5l_mango_juice', Price = {Min = 30, Max = 40}, Quantity = 1000},
-        {Item = 'prl_5l_orange_juice', Price = {Min = 25, Max = 35}, Quantity = 1000},
-        {Item = 'prl_5l_papaya_juice', Price = {Min = 32, Max = 42}, Quantity = 1000},
-        {Item = 'prl_5l_peach_juice', Price = {Min = 30, Max = 40}, Quantity = 1000},
-        {Item = 'prl_5l_pineapple_juice', Price = {Min = 30, Max = 40}, Quantity = 1000},
-        {Item = 'prl_5l_pomegranate_juice', Price = {Min = 35, Max = 45}, Quantity = 1000},
-        {Item = 'prl_5l_tomato_juice', Price = {Min = 22, Max = 32}, Quantity = 1000},
-        {Item = 'prl_5l_watermelon_juice', Price = {Min = 25, Max = 35}, Quantity = 1000},
-        {Item = 'prl_5l_water', Price = {Min = 15, Max = 20}, Quantity = 1000},
+        {Item = 'prl_5l_apple_juice', Price = {Min = 15, Max = 15}, Quantity = 1000},
+        {Item = 'prl_5l_carrot_juice', Price = {Min = 28, Max = 28}, Quantity = 1000},
+        {Item = 'prl_5l_cranberry_juice', Price = {Min = 20, Max = 30}, Quantity = 1000},
+        {Item = 'prl_5l_grape_juice', Price = {Min = 15, Max = 25}, Quantity = 1000},
+        {Item = 'prl_5l_guava_juice', Price = {Min = 22, Max = 32}, Quantity = 1000},
+        {Item = 'prl_5l_kiwi_juice', Price = {Min = 25, Max = 35}, Quantity = 1000},
+        {Item = 'prl_5l_lemon_juice', Price = {Min = 18, Max = 28}, Quantity = 1000},
+        {Item = 'prl_5l_mango_juice', Price = {Min = 20, Max = 30}, Quantity = 1000},
+        {Item = 'prl_5l_orange_juice', Price = {Min = 15, Max = 25}, Quantity = 1000},
+        {Item = 'prl_5l_papaya_juice', Price = {Min = 22, Max = 32}, Quantity = 1000},
+        {Item = 'prl_5l_peach_juice', Price = {Min = 20, Max = 30}, Quantity = 1000},
+        {Item = 'prl_5l_pineapple_juice', Price = {Min = 20, Max = 30}, Quantity = 1000},
+        {Item = 'prl_5l_pomegranate_juice', Price = {Min = 25, Max = 35}, Quantity = 1000},
+        {Item = 'prl_5l_tomato_juice', Price = {Min = 12, Max = 22}, Quantity = 1000},
+        {Item = 'prl_5l_watermelon_juice', Price = {Min = 15, Max = 25}, Quantity = 1000},
+        {Item = 'prl_5l_water', Price = {Min = 5, Max = 10}, Quantity = 1000},
 
         -- Sauces
-        {Item = 'prl_aioli_sauce', Price = {Min = 18, Max = 25}, Quantity = 1000},
-        {Item = 'prl_chimichurri_sauce', Price = {Min = 20, Max = 28}, Quantity = 1000},
-        {Item = 'prl_creamy_dipping_sauce', Price = {Min = 15, Max = 22}, Quantity = 1000},
+        {Item = 'prl_aioli_sauce', Price = {Min = 8, Max = 15}, Quantity = 1000},
+        {Item = 'prl_chimichurri_sauce', Price = {Min = 10, Max = 18}, Quantity = 1000},
+        {Item = 'prl_creamy_dipping_sauce', Price = {Min = 5, Max = 12}, Quantity = 1000},
         {Item = 'prl_mustard_sauce', Price = {Min = 12, Max = 18}, Quantity = 1000},
-        {Item = 'prl_tartar_sauce', Price = {Min = 15, Max = 22}, Quantity = 1000},
-        {Item = 'prl_teriyaki_sauce', Price = {Min = 18, Max = 25}, Quantity = 1000},
-        {Item = 'prl_tomato_sauce', Price = {Min = 10, Max = 15}, Quantity = 1000},
-        {Item = 'prl_yogurt_sauce', Price = {Min = 15, Max = 20}, Quantity = 1000},
+        {Item = 'prl_tartar_sauce', Price = {Min = 5, Max = 12}, Quantity = 1000},
+        {Item = 'prl_teriyaki_sauce', Price = {Min = 8, Max = 15}, Quantity = 1000},
+        {Item = 'prl_tomato_sauce', Price = {Min = 4, Max = 9}, Quantity = 1000},
+        {Item = 'prl_yogurt_sauce', Price = {Min = 5, Max = 10}, Quantity = 1000},
 
         -- Dairy & Alternatives
-        {Item = 'prl_butter', Price = {Min = 25, Max = 35}, Quantity = 1000},
-        {Item = 'prl_buttermilk', Price = {Min = 18, Max = 25}, Quantity = 1000},
-        {Item = 'prl_cream_cheese', Price = {Min = 22, Max = 30}, Quantity = 1000},
-        {Item = 'prl_coconut_milk', Price = {Min = 20, Max = 28}, Quantity = 1000},
-        {Item = 'prl_mayonnaise', Price = {Min = 15, Max = 22}, Quantity = 1000},
+        {Item = 'prl_butter', Price = {Min = 15, Max = 25}, Quantity = 1000},
+        {Item = 'prl_buttermilk', Price = {Min = 8, Max = 15}, Quantity = 1000},
+        {Item = 'prl_cream_cheese', Price = {Min = 12, Max = 20}, Quantity = 1000},
+        {Item = 'prl_coconut_milk', Price = {Min = 10, Max = 18}, Quantity = 1000},
+        {Item = 'prl_mayonnaise', Price = {Min = 5, Max = 12}, Quantity = 1000},
 
         -- Dry Goods
-        {Item = 'prl_breadcrumbs', Price = {Min = 12, Max = 18}, Quantity = 1000},
-        {Item = 'prl_cornmeal', Price = {Min = 15, Max = 22}, Quantity = 1000},
-        {Item = 'prl_flour', Price = {Min = 18, Max = 25}, Quantity = 1000},
-        {Item = 'prl_rice', Price = {Min = 20, Max = 30}, Quantity = 1000},
+        {Item = 'prl_breadcrumbs', Price = {Min = 2, Max = 8}, Quantity = 1000},
+        {Item = 'prl_cornmeal', Price = {Min = 5, Max = 12}, Quantity = 1000},
+        {Item = 'prl_flour', Price = {Min = 8, Max = 15}, Quantity = 1000},
+        {Item = 'prl_rice', Price = {Min = 10, Max = 20}, Quantity = 1000},
 
         -- Vegetables
-        {Item = 'prl_asparagus', Price = {Min = 30, Max = 40}, Quantity = 1000},
-        {Item = 'prl_avocado', Price = {Min = 25, Max = 35}, Quantity = 1000},
-        {Item = 'prl_broccoli', Price = {Min = 15, Max = 22}, Quantity = 1000},
-        {Item = 'prl_carrot', Price = {Min = 10, Max = 15}, Quantity = 1000},
-        {Item = 'prl_celery', Price = {Min = 12, Max = 18}, Quantity = 1000},
-        {Item = 'prl_cucumber', Price = {Min = 15, Max = 22}, Quantity = 1000},
+        {Item = 'prl_asparagus', Price = {Min = 20, Max = 30}, Quantity = 1000},
+        {Item = 'prl_avocado', Price = {Min = 15, Max = 25}, Quantity = 1000},
+        {Item = 'prl_broccoli', Price = {Min = 5, Max = 12}, Quantity = 1000},
+        {Item = 'prl_carrot', Price = {Min = 2, Max = 10}, Quantity = 1000},
+        {Item = 'prl_celery', Price = {Min = 2, Max = 10}, Quantity = 1000},
+        {Item = 'prl_cucumber', Price = {Min = 5, Max = 12}, Quantity = 1000},
         {Item = 'prl_garlic', Price = {Min = 8, Max = 12}, Quantity = 1000},
-        {Item = 'prl_ginger', Price = {Min = 15, Max = 22}, Quantity = 1000},
-        {Item = 'prl_green_beans', Price = {Min = 15, Max = 22}, Quantity = 1000},
-        {Item = 'prl_jalapeno', Price = {Min = 12, Max = 18}, Quantity = 1000},
-        {Item = 'prl_lemon', Price = {Min = 10, Max = 15}, Quantity = 1000},
-        {Item = 'prl_lettuce', Price = {Min = 12, Max = 18}, Quantity = 1000},
-        {Item = 'prl_lime', Price = {Min = 10, Max = 15}, Quantity = 1000},
-        {Item = 'prl_onion', Price = {Min = 8, Max = 12}, Quantity = 1000},
-        {Item = 'prl_pickle', Price = {Min = 15, Max = 22}, Quantity = 1000},
-        {Item = 'prl_potatoe', Price = {Min = 10, Max = 15}, Quantity = 1000},
-        {Item = 'prl_red_cabbage', Price = {Min = 15, Max = 22}, Quantity = 1000},
-        {Item = 'prl_spinach', Price = {Min = 18, Max = 25}, Quantity = 1000},
-        {Item = 'prl_tomato', Price = {Min = 15, Max = 22}, Quantity = 1000},
+        {Item = 'prl_ginger', Price = {Min = 5, Max = 12}, Quantity = 1000},
+        {Item = 'prl_green_beans', Price = {Min = 5, Max = 12}, Quantity = 1000},
+        {Item = 'prl_jalapeno', Price = {Min = 2, Max = 10}, Quantity = 1000},
+        {Item = 'prl_lemon', Price = {Min = 2, Max = 10}, Quantity = 1000},
+        {Item = 'prl_lettuce', Price = {Min = 2, Max = 10}, Quantity = 1000},
+        {Item = 'prl_lime', Price = {Min = 2, Max = 15}, Quantity = 1000},
+        {Item = 'prl_onion', Price = {Min = 2, Max = 15}, Quantity = 1000},
+        {Item = 'prl_pickle', Price = {Min = 5, Max = 12}, Quantity = 1000},
+        {Item = 'prl_potatoe', Price = {Min = 5, Max = 15}, Quantity = 1000},
+        {Item = 'prl_red_cabbage', Price = {Min = 5, Max = 15}, Quantity = 1000},
+        {Item = 'prl_spinach', Price = {Min = 8, Max = 15}, Quantity = 1000},
+        {Item = 'prl_tomato', Price = {Min = 5, Max = 15}, Quantity = 1000},
 
         -- Herbs & Spices
         {Item = 'prl_basil', Price = {Min = 15, Max = 22}, Quantity = 1000},
@@ -926,6 +926,12 @@ Config.Garage = {
             Label = lang.pearls_van,
             Type = 'automobile'
         },
+        {
+            NameSpawn = 'faggio3', 
+            Livery = 0, -- 0 while select livery randomly 
+            Label = 'Faggio',
+            Type = 'automobile'
+        },
     },
     Coords = MapLocations[Config.PreConfigMap].GarageSpawnVehicle  -- check in maps selected file [sf_pearls/maps/*.lua]
 }
@@ -935,7 +941,7 @@ Config.Delivery = {
     TypeUse = 'target',       -- target, drawtext, textui
     MoneyType = 'cash',      -- cash / bank
     UnlimitedDelivery = false,
-    Timer = 8,  -- min | how much time to order expire if not delivered
+    Timer = 20,  -- min | how much time to order expire if not delivered
     Key = 'E',   -- key button to delivery 
     ProgressBarDuration = 8000, -- milisecond
 
@@ -965,7 +971,7 @@ Config.Delivery = {
     },
     PackItems = { -- items can be delivered (max items per pack 8)
         {
-            Price = { Min = 150, Max = 350 },
+            Price = { Min = 150, Max = 450 },
             Items = {
                 ['prl_grouper_tacos_chipotle'] = { Min = 1, Max = 2 },
                 ['prl_koi_tempura_ginger_soy'] = { Min = 1, Max = 1 },
@@ -974,7 +980,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 200, Max = 400 },
+            Price = { Min = 200, Max = 500 },
             Items = {
                 ['prl_marlin_steak_chimichurri'] = { Min = 1, Max = 1 },
                 ['prl_shark_steak_herb_butter'] = { Min = 1, Max = 1 },
@@ -982,14 +988,14 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 120, Max = 280 },
+            Price = { Min = 120, Max = 380 },
             Items = {
                 ['prl_fish_finger_sandwich'] = { Min = 2, Max = 3 },
                 ['prl_carrot_juice'] = { Min = 1, Max = 2 },
             }
         },
         {
-            Price = { Min = 180, Max = 320 },
+            Price = { Min = 180, Max = 420 },
             Items = {
                 ['prl_neon_tetra_sushi'] = { Min = 1, Max = 2 },
                 ['prl_tuna_nicoise_salad'] = { Min = 1, Max = 1 },
@@ -997,7 +1003,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 250, Max = 450 },
+            Price = { Min = 250, Max = 550 },
             Items = {
                 ['prl_grilled_swordfish_sandwich'] = { Min = 1, Max = 2 },
                 ['prl_smoked_marlin_club_sandwich'] = { Min = 1, Max = 1 },
@@ -1005,14 +1011,14 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 160, Max = 300 },
+            Price = { Min = 160, Max = 400 },
             Items = {
                 ['prl_guppy_skewers_mint_yogurt'] = { Min = 2, Max = 3 },
                 ['prl_watermelon_juice'] = { Min = 1, Max = 2 },
             }
         },
         {
-            Price = { Min = 220, Max = 380 },
+            Price = { Min = 220, Max = 480 },
             Items = {
                 ['prl_salmon_teriyaki_bowl'] = { Min = 1, Max = 2 },
                 ['prl_poached_gourami_thyme'] = { Min = 1, Max = 1 },
@@ -1020,14 +1026,14 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 140, Max = 260 },
+            Price = { Min = 140, Max = 360 },
             Items = {
                 ['prl_zebra_danio_fingers'] = { Min = 2, Max = 4 },
                 ['prl_tomato_juice'] = { Min = 1, Max = 1 },
             }
         },
         {
-            Price = { Min = 190, Max = 340 },
+            Price = { Min = 190, Max = 440 },
             Items = {
                 ['prl_swordtail_curry_fenugreek'] = { Min = 1, Max = 2 },
                 ['prl_fried_corydoras_catfish'] = { Min = 1, Max = 1 },
@@ -1035,7 +1041,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 210, Max = 390 },
+            Price = { Min = 210, Max = 490 },
             Items = {
                 ['prl_shark_burger'] = { Min = 1, Max = 2 },
                 ['prl_tuna_melt_sandwich'] = { Min = 1, Max = 1 },
@@ -1043,14 +1049,14 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 130, Max = 270 },
+            Price = { Min = 130, Max = 370 },
             Items = {
                 ['prl_molly_fishcakes_dill_aioli'] = { Min = 2, Max = 3 },
                 ['prl_kiwi_juice'] = { Min = 1, Max = 1 },
             }
         },
         {
-            Price = { Min = 170, Max = 310 },
+            Price = { Min = 270, Max = 410 },
             Items = {
                 ['prl_discus_avocado_ceviche'] = { Min = 1, Max = 2 },
                 ['prl_grilled_angelfish_asparagus'] = { Min = 1, Max = 1 },
@@ -1058,7 +1064,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 230, Max = 410 },
+            Price = { Min = 330, Max = 510 },
             Items = {
                 ['prl_oscar_po_boy'] = { Min = 1, Max = 2 },
                 ['prl_catfish_po_boy'] = { Min = 1, Max = 1 },
@@ -1066,7 +1072,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 150, Max = 290 },
+            Price = { Min = 250, Max = 390 },
             Items = {
                 ['prl_spicy_betta_stir_fry'] = { Min = 1, Max = 2 },
                 ['prl_goldfish_teriyaki_broccoli'] = { Min = 1, Max = 1 },
@@ -1074,7 +1080,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 240, Max = 420 },
+            Price = { Min = 240, Max = 520 },
             Items = {
                 ['prl_swordfish_kebabs_rosemary'] = { Min = 1, Max = 2 },
                 ['prl_smoked_salmon_club_sandwich'] = { Min = 1, Max = 1 },
@@ -1082,14 +1088,14 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 110, Max = 250 },
+            Price = { Min = 110, Max = 350 },
             Items = {
                 ['prl_fried_gourami_sandwich'] = { Min = 2, Max = 3 },
                 ['prl_apple_juice'] = { Min = 1, Max = 1 },
             }
         },
         {
-            Price = { Min = 260, Max = 480 },
+            Price = { Min = 260, Max = 580 },
             Items = {
                 ['prl_angelfish_sandwich'] = { Min = 1, Max = 2 },
                 ['prl_salmon_bagel_sandwich'] = { Min = 1, Max = 1 },
@@ -1098,7 +1104,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 180, Max = 330 },
+            Price = { Min = 180, Max = 430 },
             Items = {
                 ['prl_fried_grouper_po_boy'] = { Min = 1, Max = 2 },
                 ['prl_koi_fish_sandwich'] = { Min = 1, Max = 1 },
@@ -1106,7 +1112,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 200, Max = 360 },
+            Price = { Min = 200, Max = 460 },
             Items = {
                 ['prl_clownfish_coconut_curry'] = { Min = 1, Max = 2 },
                 ['prl_swordtail_curry_fenugreek'] = { Min = 1, Max = 1 },
@@ -1114,7 +1120,7 @@ Config.Delivery = {
             }
         },
         {
-            Price = { Min = 140, Max = 280 },
+            Price = { Min = 140, Max = 380 },
             Items = {
                 ['prl_tuna_nicoise_salad'] = { Min = 1, Max = 2 },
                 ['prl_zebra_danio_fingers'] = { Min = 1, Max = 1 },

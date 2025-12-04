@@ -11,7 +11,7 @@ if Config.Option.Bodydamages then
 				for WeaponName, Value in pairs(Config.WeaponAddon) do
 					SetWeaponDamageModifier(WeaponName, Value)
 				end
-				Sleep = 50
+				Sleep = 1000
 			end
 			Citizen.Wait(Sleep)
 		end

@@ -162,7 +162,7 @@ function applyPlateTextColor(element, idx) {
             element.classList.add("plate-text-default-blue");
             break;
         case 1: // User: Yellow
-            element.classList.add("plate-text-yellow");
+            element.classList.add("plate-text-orange");
             break;
         case 2: // User: Yellow
             element.classList.add("plate-text-yellow");

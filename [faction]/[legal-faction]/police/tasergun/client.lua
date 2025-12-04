@@ -1,11 +1,13 @@
 local taserModel = `WEAPON_STUNGUN`
 local itemAmmo = 'ammo-taser'
 local isStunned = false
+local isSuccessGetUp = false
 local hasAmmo = false
 local checkingAmmo = false
 
+
 local config = {
-    stunTime = 15000,
+    stunTime = 20000,
     effectName = "Dont_tazeme_bro",
     animDict = "random@arrests",
     animName = "shocked_on_ground"
@@ -25,12 +27,21 @@ local function stopEffects()
     SetPedCanRagdoll(ped, false)
     ClearPedTasks(ped)
     isStunned = false
+    isSuccessGetUp = false
 end
 
 local function startStunEffect()
     if isStunned then return end
     isStunned = true
     
+    isSuccessGetUp = lib.skillCheck({'medium', 'medium', 'hard'}, {'a','d','w','s',})
+
+    if isSuccessGetUp then
+        print("You managed to get up quickly!")
+    else
+        print("You are stunned!")
+    end
+
     Citizen.CreateThread(function()
         local ped = PlayerPedId()
         
@@ -39,27 +50,15 @@ local function startStunEffect()
         ShakeGameplayCam("FAMILY5_DRUG_TRIP_SHAKE", 2.5)
         
         SetPedCanRagdoll(ped, true)
-        SetPedToRagdoll(ped, 1000, 1000, 0, 0, 0, 0)
-        
-        Citizen.Wait(1000)
-        
-        loadAnimDict(config.animDict)
-        
         local endTime = GetGameTimer() + config.stunTime
-        while GetGameTimer() < endTime do
-            if not IsEntityPlayingAnim(ped, config.animDict, config.animName, 3) then
-                TaskPlayAnim(ped, config.animDict, config.animName, 8.0, -8.0, -1, 1, 0, false, false, false)
-            end
+        while GetGameTimer() < endTime and not isSuccessGetUp do
+            SetPedToRagdoll(ped, 1000, 1000, 0, 0, 0, 0)
             
             DisablePlayerFiring(ped, true)
             DisableControlAction(0, 24, true)
             DisableControlAction(0, 257, true)
             DisableControlAction(0, 25, true)
             DisableControlAction(0, 263, true)
-            
-            if math.random(1, 100) > 95 then
-                 SetPedToRagdoll(ped, 500, 500, 0, 0, 0, 0)
-            end
             
             Citizen.Wait(0)
         end
@@ -122,6 +121,7 @@ Citizen.CreateThread(function()
                 DisableControlAction(0, 24, true)
                 DisableControlAction(0, 257, true)
                 DisableControlAction(0, 142, true)
+            end
         else
             sleep = 1500
         end
@@ -129,10 +129,7 @@ Citizen.CreateThread(function()
         Citizen.Wait(sleep)
     end
 end)
-RegisterCommand('givetaser', function()
-    local ped = PlayerPedId()
-    startStunEffect(ped)
-end, false)
+
 
 AddEventHandler('gameEventTriggered', function(name, args)
     if name == 'CEventNetworkEntityDamage' then

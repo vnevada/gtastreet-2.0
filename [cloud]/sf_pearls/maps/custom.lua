@@ -366,14 +366,14 @@ return {
     },
     
     Outfits = {
-        Coords = vector4(-1837.82, -1187.62, 14.31, 330.0),
+        Coords = vec4(3.20, -186.86, 55.82, 75.79),
     
         -- only for target eye
-        Length = 3.1, Width = 0.3, MinZ = 13.36, MaxZ = 15.41
+        Length = 3.1, Width = 1.3, MinZ = 54.36, MaxZ = 56.41
     },
     
     Bossmenu = {
-        vector3(10.22, -193.67, 55.83),
+        vec3(10.22, -193.27, 55.64),
     },
     
     DJBooth = { 
@@ -396,14 +396,14 @@ return {
         ]]
   
         {
-            DJCoords = vector3(19.42, -170.82, 55.83),
-            SoundLocation = vector3(19.42, -170.82, 55.83),
+            DJCoords = vec3(12.31, -178.06, 56.09),
+            SoundLocation = vec3(12.31, -178.06, 56.09),
             Radius = 23, 
             DefaultVolume = 50,   -- 50% | Max 100%
             Prop = {
                 Enable = true,
                 Object = 'prop_boombox_01',
-                Offset = vector3(19.42, -170.82, 55.83),
+                Offset = vec3(12.31, -178.06, 56.09),
                 Rot = vec3(0.0, -0.0, 171.35336303711),
             }
         },
@@ -411,7 +411,7 @@ return {
     
     Laptops = {
         [1] = {
-            Coords = vector4(4.82, -183.78, 55.83, 71.09),
+            Coords = vec4(4.26, -184.01, 55.26, 59.06),
             ForcePosition = {
                 Enable = false,
                 Coords = vector4(-1848.58, -1197.64, 14.31, 63.96)
@@ -448,11 +448,8 @@ return {
     },
     
     EmergencyButton = {
-        vector3(9.81, -168.68, 55.83),
-        vector3(-1840.23, -1194.88, 14.41),
-        vector3(-1844.27, -1192.03, 14.52),
-        vector3(-1840.66, -1187.67, 14.51),
-        vector3(-1843.1, -1185.98, 14.5),
+        vec3(12.69, -178.48, 55.83),
+        vec3(10.54, -177.70, 55.81),
     },
     
     Garage = vector4(6.20, -207.72, 52.86, 72.15),
@@ -619,15 +616,15 @@ return {
     KitchenCutting = {
         Locations = {
             {
-                Coords = vector3(10.18, -186.76, 55.83),
+                Coords = vec3(10.48, -186.13, 55.89),
                 Distance = 1.5,
                 ForcePosition = {
                     Enable = false,
-                    Coords = vector4(-1836.55, -1189.29, 14.31-1, 66.08)
+                    Coords = vector4(-1836.55, -1189.29, 14.31-1, 344.0)
                 },
                 Target = {  -- only for eye target
-                    Length = 1.2,
-                    Width = 1.2,
+                    Length = 0.5,
+                    Width = 0.5,
                     Heading = 329.98,
                     MinZ = 54.83,
                     MaxZ = 56.83
@@ -712,15 +709,15 @@ return {
     KitchenDishsPreparing = {
         Locations = {
             {
-                Coords = vector3(13.19, -185.98, 55.83),
+                Coords = vec3(13.68, -186.12, 55.80),
                 Distance = 1.5,
                 ForcePosition = {
                     Enable = false,
                     Coords = vector4(-1846.88, -1194.78, 14.31-1, 62.39)
                 },
                 Target = { -- only for eye target
-                    Length = 1.2,
-                    Width = 1.2,
+                    Length = 0.5,
+                    Width = 0.5,
                     Heading = 240.62,
                     MinZ = 54.83,
                     MaxZ = 56.83
@@ -734,18 +731,18 @@ return {
                 }           
             },
             {
-                Coords = vector3(-1846.98, -1193.57, 14.31),
+                Coords = vec3(9.43, -187.51, 55.82),
                 Distance = 1.5,
                 ForcePosition = {
-                    Enable = true,
+                    Enable = false,
                     Coords = vector4(-1846.35, -1193.91, 14.31-1, 60.93)
                 },
                 Target = { -- only for eye target
                     Length = 1.2,
                     Width = 1.2,
-                    Heading = 330,
-                    MinZ = 14.16,
-                    MaxZ = 14.41
+                    Heading = 156,
+                    MinZ = 54.82,
+                    MaxZ = 56.82
                 },
                 Particle = {
                     Enable = true,
@@ -761,15 +758,15 @@ return {
     KitchenSandwichPreparing = {
         Locations = {
             {
-                Coords = vector3(11.73, -184.89, 55.83),
+                Coords = vec3(11.50, -185.29, 55.83),
                 Distance = 1.5,
                 ForcePosition = {
                     Enable = false,
                     Coords = vector4(-1844.09, -1193.14, 14.31-1, 331.04)
                 },
                 Target = { -- only for eye target
-                    Length = 1.2,
-                    Width = 1.2,
+                    Length = 0.5,
+                    Width = 0.5,
                     Heading = 156.3,
                     MinZ = 54.83,
                     MaxZ = 56.83
@@ -876,15 +873,15 @@ return {
     KitchenLemonadeMachine = {
         Locations = {
             [1] = {
-                Coords = vector3(12.72, -187.01, 55.83),
+                Coords = vec3(13.23, -187.24, 55.80),
                 Distance = 1.5,
                 ForcePosition = {
                     Enable = false,
                     Coords = vector4(809.89, -761.82, 26.78-1, 90.24)
                 },
                 Target = { -- only for eye target
-                    Length = 1.2,
-                    Width = 1.2,
+                    Length = 0.6,
+                    Width = 0.6,
                     Heading = 243.6,
                     MinZ = 54.83,
                     MaxZ = 56.83
@@ -904,15 +901,15 @@ return {
         Locations = {
             -- Please if you want to add a new location add it in below this table, so as not to lose the old beverage machines data, the data depends on the table number like ([1], [2]...)
             [1] = {
-                Coords = vector3(11.16, -182.96, 55.83),
+                Coords = vec3(11.34, -182.51, 55.76),
                 Distance = 1.5,
                 ForcePosition = {
                     Enable = false,
                     Coords = vector4(-1840.32, -1191.57, 14.31-1, 329.52)
                 },
                 Target = { -- only for eye target
-                    Length = 1.2,
-                    Width = 1.2,
+                    Length = 0.5,
+                    Width = 0.5,
                     Heading = 338.44,
                     MinZ = 54.83,
                     MaxZ = 56.83
@@ -974,15 +971,15 @@ return {
     
     KitchenIceMachine = {
         [1] = {
-            Coords = vector3(8.98, -182.47, 55.83),
+            Coords = vec3(8.53, -182.11, 55.82),
             Distance = 1.5,
             ForcePosition = {
                 Enable = false,
                 Coords = vector4(-1836.52, -1189.21, 14.31-1, 62.47)
             },
             Target = { -- only for eye target
-                Length = 1.2,
-                Width = 1.2,
+                Length = 0.5,
+                Width = 0.5,
                 Heading = 56.6,
                 MinZ = 54.83,
                 MaxZ = 56.83
@@ -1012,9 +1009,9 @@ return {
     
         [1] = {
             PlayerCoords = vector4(12.65, -178.75, 55.83, 341.37),
-            Coords = vector3(12.65, -178.75, 55.83),
-            Length = 1.2, 
-            Width = 1.2,
+            Coords = vec3(12.69, -178.48, 55.83),
+            Length = 0.6, 
+            Width = 0.6,
             Heading = 341,
             MinZ = 54.83,
             MaxZ = 56.83,
@@ -1022,22 +1019,12 @@ return {
         },
         [2] = {
             PlayerCoords = vector4(10.42, -178.04, 55.83, 336.23),
-            Coords = vector3(10.42, -178.04, 55.83),
-            Length = 1.2, 
-            Width = 1.2,
+            Coords = vec3(10.54, -177.70, 55.81),
+            Length = 0.6, 
+            Width = 0.6,
             Heading = 341,
             MinZ = 54.83,
             MaxZ = 56.83,
-            Distance = 1.5
-        },
-        [3] = {
-            PlayerCoords = vector4(-1819.13, -1199.21, 14.31, 331.84),
-            Coords = vector3(-1818.83, -1198.68, 14.31),
-            Length = 1.2, 
-            Width = 1.2,
-            Heading = 330,
-            MinZ = 14.26,
-            MaxZ = 14.76,
             Distance = 1.5
         },
     },
@@ -1078,11 +1065,11 @@ return {
                 Type = 'stash',
                 Slots = 50, -- slot
                 Weight = 1000, -- KG
-                Coords = vector3(3.68, -186.32, 55.83),
+                Coords = vector3(3.21, -186.86, 55.96),
                 Distance = 1.5,
                 TargetEye = {
-                    Length = 1.2, 
-                    Width = 1.2,
+                    Length = 0.6, 
+                    Width = 0.6,
                     Heading = 60,
                     MinZ = 54.83,
                     MaxZ = 56.83,
@@ -1091,57 +1078,57 @@ return {
             [2] = {
                 Type = 'stash',
                 Slots = 50, -- slot
-                Weight = 300, -- KG
-                Coords = vector3(-1837.32, -1189.64, 14.31),
+                Weight = 1000, -- KG
+                Coords = vec3(3.02, -196.42, 52.39),
                 Distance = 1.5,
                 TargetEye = {
-                    Length = 0.2, 
-                    Width = 0.5,
+                    Length = 0.6, 
+                    Width = 0.6,
                     Heading = 60,
-                    MinZ = 13.36,
-                    MaxZ = 14.26,
+                    MinZ = 53.39,
+                    MaxZ = 51.39,
                 }    
             },
             [3] = {
                 Type = 'stash',
-                Slots = 50, -- slot
+                Slots = 20, -- slot
                 Weight = 300, -- KG
-                Coords = vector3(-1833.72, -1188.02, 14.31),
+                Coords = vec3(12.25, -183.79, 56.07),
                 Distance = 1.5,
                 TargetEye = {
-                    Length = 0.2, 
-                    Width = 0.55,
-                    Heading = 330,
-                    MinZ = 13.41,
-                    MaxZ = 14.06,
+                    Length = 0.6, 
+                    Width = 0.6,
+                    Heading = 343,
+                    MinZ = 55.00,
+                    MaxZ = 57.00,
                 }    
             },
             [4] = {
                 Type = 'stash',
-                Slots = 50, -- slot
+                Slots = 20, -- slot
                 Weight = 300, -- KG
-                Coords = vector3(-1833.59, -1188.56, 14.31),
+                Coords = vec3(12.66, -188.59, 55.80),
                 Distance = 1.5,
                 TargetEye = {
-                    Length = 0.15, 
-                    Width = 0.55,
-                    Heading = 59,
-                    MinZ = 13.36,
-                    MaxZ = 14.06,
+                    Length = 0.6, 
+                    Width = 0.6,
+                    Heading = 251,
+                    MinZ = 54.80,
+                    MaxZ = 56.80,
                 }    
             },
             [5] = {
                 Type = 'stash',
                 Slots = 50, -- slot
-                Weight = 300, -- KG
-                Coords = vector3(-1834.32, -1189.83, 14.31),
+                Weight = 1000, -- KG
+                Coords = vec3(5.83, -198.18, 52.39),
                 Distance = 1.5,
                 TargetEye = {
-                    Length = 0.2, 
+                    Length = 0.6, 
                     Width = 0.6,
-                    Heading = 60,
-                    MinZ = 13.36,
-                    MaxZ = 14.06,
+                    Heading = 255,
+                    MinZ = 51.40,
+                    MaxZ = 53.40,
                 }    
             },
             [6] = {
@@ -2673,14 +2660,14 @@ return {
                     Key = 'U',  -- only for drawtext and textui
                     Slots = 30, -- slot
                     Weight = 100, -- KG
-                    Coords = vector3(-1823.45, -1196.6, 14.31),
+                    Coords = vec3(11.61, -177.80, 55.88),
                     Distance = 1.5,
                     TargetEye = {
                         Length = 0.6,
-                        Width = 0.3,
+                        Width = 0.6,
                         Heading = 330,
-                        MinZ = 14.11,
-                        MaxZ = 14.56,
+                        MinZ = 54.88,
+                        MaxZ = 56.88,
                     } 
                 }
             },

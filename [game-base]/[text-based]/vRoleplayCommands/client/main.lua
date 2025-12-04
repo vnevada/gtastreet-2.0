@@ -151,6 +151,7 @@ RegisterCommand('bads', function(source, args)
         ems = true,
         carwash = true,
         ['953mechanic'] = true,
+        pearls = true,
     }
 
     local xPlayer = ESX.GetPlayerData()

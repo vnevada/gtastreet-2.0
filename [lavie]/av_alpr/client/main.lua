@@ -42,6 +42,8 @@ end)
 RegisterKeyMapping('alpr_lock_front', 'Lock Front ALPR', 'keyboard', Config.Keys.LockFront)
 
 RegisterCommand('alpr_ui', function()
+    local ped = PlayerPedId()
+    if not IsPedInAnyVehicle(ped, false) then return end
     if display then
         SetNuiFocus(true, true)
         SendNUIMessage({type = "enterEditMode"})

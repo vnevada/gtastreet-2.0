@@ -167,6 +167,7 @@ Config.ExtendedBodypart = {
 
 Config.WeaponDefault = {
 	['WEAPON_UNARMED'] = 0.01,
+	['WEAPON_SNOWBALL'] = 0.01,
 	['WEAPON_FLASHLIGHT'] = 0.01,
 	['WEAPON_KNIFE'] = 0.01,
 	['WEAPON_KNUCKLE'] = 0.01,
