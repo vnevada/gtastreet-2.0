@@ -326,6 +326,8 @@ RegisterServerEvent('AdminCore:server:SendSTAFFMessage', function(playerId, mess
         OOCRank = 'Anh Cả'
     elseif Player(playerId).state.playerName == 'James Hwang' then
         OOCRank = 'Ngài'
+    elseif Player(playerId).state.playerName == 'Won Park' then
+        OOCRank = 'Ngài'
     elseif Player(playerId).state.playerName == 'Rafaelson Lamar' then
         OOCRank = 'Trùm'
     end

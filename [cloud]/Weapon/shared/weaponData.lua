@@ -195,11 +195,11 @@ WeaponsByHash = {
 	},
 		[GetHashKey('WEAPON_AR15PRINTED')] =
 	{
-		PickupName = 'PICKUP_WEAPON_LONGARP',
+		PickupName = 'PICKUP_WEAPON_AR15PRINTED',
 		Name = "AR15PRINTED",
 		NameSec = 'WEAPON_AR15PRINTED',
 		ModelHashKey = "w_ar_ar15printed",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.8, force = 3.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.4, force = 3.0 },
 		components = { suppressor = nil, grip = nil }
 	},	
 		[GetHashKey('WEAPON_LONGARP')] =
@@ -208,7 +208,7 @@ WeaponsByHash = {
 		Name = "LONGARP",
 		NameSec = 'WEAPON_LONGARP',
 		ModelHashKey = "w_ar_longarp",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.8, force = 3.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.4, force = 3.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 		[GetHashKey('WEAPON_AR15FULL')] =
@@ -217,7 +217,7 @@ WeaponsByHash = {
 		Name = "AR15FULL",
 		NameSec = 'WEAPON_AR15FULL',
 		ModelHashKey = "w_ar_ar15full",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.8, force = 3.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.5, yaw = 2.4, force = 3.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 		[GetHashKey('WEAPON_RMT590')] =
@@ -397,7 +397,7 @@ WeaponsByHash = {
 		Name = "AR15",
 		NameSec = 'WEAPON_AR15',
 		ModelHashKey = "w_pi_glock20",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.8, force = 3.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 2.8, yaw = 2.4, force = 3.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 	[GetHashKey('WEAPON_HK416A')] =
@@ -415,7 +415,7 @@ WeaponsByHash = {
 		Name = "HK416A",
 		NameSec = 'WEAPON_HK416A5',
 		ModelHashKey = "w_pi_glock20",
-		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.0, yaw = 2.8, force = 3.0 },
+		recoil = { vehiclePitch = 10.10, vehicleYaw = 5.00, gripMultiplier = 0.80, suppressorMultiplier = 0.72, pitch = 3.0, yaw = 2.4, force = 3.0 },
 		components = { suppressor = nil, grip = nil }
 	},
 	[GetHashKey('WEAPON_FN509')] =
