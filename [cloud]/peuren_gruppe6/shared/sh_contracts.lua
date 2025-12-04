@@ -14,7 +14,7 @@ Config.Contracts = {
         title = 'FLEECA ATM JOB',
         description = 'Collect money from atms and then deliver them to various fleeca banks',
         bags = { min = 4, max = 8 },
-        cooldown = { min = 1, sec = 30 },
+        cooldown = { min = 100, sec = 30 },
         rewards = {
             Rank = {
                 groupMultiplier = true, --Multiply this reward by the group count
@@ -24,7 +24,7 @@ Config.Contracts = {
             Money = {
                 account = 'bank',
                 groupMultiplier = true, --Multiply this reward by the group count
-                amount = { min = 10 , max = 20 } --Per bags
+                amount = { min = 1000 , max = 1500 } --Per bags
             }
         },
         stops = {
@@ -95,11 +95,11 @@ Config.Contracts = {
         title = 'FLEECA BANK JOB',
         description = 'Collect packages from various locations and deliver them to the fleeca banks',
         bags = { min = 6, max = 10 },
-        cooldown = { min = 2, sec = 30 },
+        cooldown = { min = 600, sec = 30 },
         rewards = {
             Rank = {
                 groupMultiplier = true, --Multiply this reward by the group count
-                amount = { min = 100 , max = 200 } --Per bags
+                amount = { min = 1500 , max = 2000 } --Per bags
             },
 
             Money = {
@@ -197,11 +197,11 @@ Config.Contracts = {
         title = 'PACIFIC VAULT JOB',
         description = 'You will need to collect a cargo shipment and then transport the money into secure banks',
         bags = { min = 5, max = 10 },
-        cooldown = { min = 5, sec = 30 },
+        cooldown = { min = 500, sec = 30 },
         rewards = {
             Rank = {
                 groupMultiplier = true, --Multiply this reward by the group count
-                amount = { min = 100 , max = 200 } --Per bags
+                amount = { min = 2000 , max = 2200 } --Per bags
             },
 
             Money = {

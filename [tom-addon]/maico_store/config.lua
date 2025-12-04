@@ -3,7 +3,7 @@ Config = {}
 -- Toạ độ quầy hàng
 Config.DiscordWebhook =
 	"https://discord.com/api/webhooks/1413166462654484540/YI0WD_wHlO1IFGApIiDtseVchbPWd6hg1iBolFtXcd_dKoUccqBNDjZXumNVMn9M4aUH"
-Config.StallCoords = vector3(148.53, -1054.52, 21.96)
+Config.StallCoords = vector3(11.07, -1600.03, 29.39)
 Config.StallRadius = 2.0
 Config.TextPrompt = "Mua đồ ăn & nước"
 
@@ -13,12 +13,12 @@ Config.MaxQtyPerPurchase = 20
 
 Config.Items = {
 	-- --------- Đồ ăn ----------
-	{ label = "Salad gà", name = "chickensalad", price = 10, section = "food" },
-	{ label = "Gà nướng sốt cam", name = "orange_chicken", price = 12, section = "food" },
-	{ label = "Beef steak", name = "steak", price = 12, section = "food" },
-	{ label = "Thịt bò xào bông cải", name = "sweet_beef", price = 7, section = "food" },
-	{ label = "Cá hồi nướng", name = "grilledsalmon", price = 5, section = "food" },
-	{ label = "Mì ý thịt bò viên", name = "spaghettimeat", price = 5, section = "food" },
+	{ label = "Burger Chicken", name = "burger_chicken", price = 10, section = "food" },
+	{ label = "Taco Beef", name = "taco_beef", price = 12, section = "food" },
+	{ label = "Burrito", name = "burrito", price = 12, section = "food" },
+	{ label = "Pizza Capricciosa", name = "pizza_capricciosa", price = 7, section = "food" },
+	{ label = "Hotdog Taco", name = "hotdog_taco", price = 5, section = "food" },
+	{ label = "PD Donus", name = "pd_donus", price = 5, section = "food" },
 
 	-- --------- Nước ----------
 	{ label = "PD Coffee", name = "pd_coffee", price = 4, section = "drink" },

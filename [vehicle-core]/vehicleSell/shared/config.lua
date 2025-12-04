@@ -73,6 +73,7 @@ Config.Vehicle = {
     ['dominator']   = { enable = true, name = 'Vapid Dominator',           price =  61000, type = 'muscle'},
     ['gauntlet']    = { enable = true, name = 'Bravado Gauntlet',          price =  75000, type = 'muscle'},
     ['mustang65']   = { enable = true, name = 'Ford Mustang 1965',         price = 220000, type = 'muscle'},
+    ['buffalo']     = { enable = true, name = 'Buffalo',                  price = 60000, type =  'muscle'},
 
     ['bobcatxl']    = { enable = true, name = 'Vapid Bobcat XL',       price = 40000, type = 'vans'},
     ['youga']       = { enable = true, name = 'Bravado Youga',         price = 42000, type = 'vans'},
@@ -129,7 +130,6 @@ Config.Vehicle = {
     ['sentinel2']    = { enable = true, name = 'Ubermacht Sentinel Cabrio',        price = 89000, type = 'sport'},
     ['schafter']     = { enable = true, name = 'Benefactor Schafter',              price = 90000, type = 'sport'},
     ['kuruma']       = { enable = true, name = 'Karin Kuruma',                     price = 125000, type = 'sport'},
-    ['buffalo']      = { enable = true, name = 'Bravado Buffalo S',                price = 175000, type = 'sport'},
     ['khamelion']    = { enable = true, name = 'Hijak Khamelion',                  price = 175000, type = 'sport'},
     ['buffalo4x']    = { enable = true, name = 'Buffalo 4X',                       price = 175500, type = 'sport'},
     ['lynx']         = { enable = true, name = 'Ocelot Lynx',                      price = 190000, type = 'sport'},
@@ -146,4 +146,5 @@ Config.Vehicle = {
     ['sjdodge']      = { enable = true, name = '2020 Dodge Charger SRT Hellcat',   price = 300000, type = 'sport'},
     ['bestiagts']    = { enable = true, name = 'Grotti Bestia GTS',                price = 333666, type = 'sport'},
     ['r35']          = { enable = true, name = 'Nissan GTR R35',                   price = 800000, type = 'sport'},
+
 }

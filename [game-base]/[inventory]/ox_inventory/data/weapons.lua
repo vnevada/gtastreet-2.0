@@ -243,7 +243,7 @@ return {
 		
 		['WEAPON_ADVANCEDRIFLE'] = {
 			label = 'Advanced Rifle',
-			weight = 3100,
+			weight = 8000,
 			durability = 0.03,
 			ammoname = 'ammo-rifle',
 		},
@@ -1014,7 +1014,7 @@ return {
 			ammoname = 'ammo-9',
 		},
 		['WEAPON_GLOCK29AUTO'] = {
-			label = 'GLOCK29AUTO',
+			label = 'GLOCK29',
 			weight = 3000,
 			durability = 0.4,
 			ammoname = 'ammo-9',
@@ -1027,17 +1027,16 @@ return {
 		},
 		['WEAPON_LONGARP'] = {
 			label = 'LONGARP',
-			weight = 3000,
+			weight = 8000,
 			durability = 0.4,
-			ammoname = 'ammo-9',
+			ammoname = 'ammo-rifle',
 		},
 		['WEAPON_RMT590'] = {
 			label = 'RMT590',
 			weight = 3000,
 			durability = 0.4,
-			ammoname = 'ammo-9',
+			ammoname = 'ammo-shotgun',
 		},
-
 		['WEAPON_TEC9'] = {
 			label = 'TEC9',
 			weight = 3000,
@@ -1046,15 +1045,15 @@ return {
 		},
 		['WEAPON_AR15FULL'] = {
 			label = 'AR15FULL',
-			weight = 3000,
+			weight = 8000,
 			durability = 0.4,
-			ammoname = 'ammo-9',
+			ammoname = 'ammo-rifle',
 		},
 		['WEAPON_AR15PRINTED'] = {
 			label = 'AR15PRINTED',
-			weight = 3000,
+			weight = 8000,
 			durability = 0.4,
-			ammoname = 'ammo-9',
+			ammoname = 'ammo-rifle',
 		},
 		['WEAPON_SNUBNOSED'] = { 
 			label = 'Snubnosed Revolver', 		    
