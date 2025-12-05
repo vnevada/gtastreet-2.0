@@ -38,7 +38,7 @@ Config.MoneySettings = { -- Settings for money rewards
     item = { -- Item settings for money
         cashItem = true, -- If true, money will be given as an item
         name = "dirty_money", -- Item name for money
-        label = "Cash", -- Item label for money
+        label = "Tiền Cuộn", -- Item label for money
     }
 }
 
@@ -236,7 +236,7 @@ Config.ChestRewards = {
             { item = 'plastic',         min = 1, max = 3 },
             { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
-            { item = 'weed_skunk',      min = 1, max = 3 },
+            { item = 'haze_weed',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
         },
         ['kitchen'] = {
@@ -248,7 +248,7 @@ Config.ChestRewards = {
             { item = 'plastic',         min = 1, max = 3 },
             { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
-            { item = 'weed_skunk',      min = 1, max = 3 },
+            { item = 'ogkush_weed',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
             { item = 'iphone',           min = 1, max = 1 },
             { item = '0r_tablet',          min = 1, max = 1 },
@@ -275,7 +275,7 @@ Config.ChestRewards = {
             { item = 'plastic',         min = 1, max = 3 },
             { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
-            { item = 'weed_skunk',      min = 1, max = 3 },
+            { item = 'haze_weed',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
         },
         ['kitchen'] = {
@@ -287,7 +287,7 @@ Config.ChestRewards = {
             { item = 'plastic',         min = 1, max = 3 },
             { item = '0r_diamond_ring',    min = 1, max = 1 },
             { item = 'goldchain',       min = 1, max = 1 },
-            { item = 'weed_skunk',      min = 1, max = 3 },
+            { item = 'ogkush_weed',      min = 1, max = 3 },
             { item = 'cryptostick',     min = 1, max = 1 },
             { item = 'iphone',           min = 1, max = 1 },
             { item = '0r_tablet',          min = 1, max = 1 },
@@ -300,13 +300,13 @@ Config.ChestRewards = {
             { item = '0r_diamond_ring', min = 1, max = 1 },
             { item = 'goldchain',    min = 1, max = 1 },
             { item = 'cryptostick',  min = 1, max = 1 },
-            { item = 'pistol_ammo',  min = 1, max = 3 }
+            { item = 'ammo-9',  min = 1, max = 3 }
         },
         ['safe'] = {
             { item = '0r_rolex',        min = 1, max = 3 },
             { item = '0r_diamond_ring', min = 1, max = 3 },
             { item = 'goldchain',    min = 1, max = 3 },
-            { item = 'pistol_ammo',  min = 1, max = 6 }
+            { item = 'ammo-9',  min = 1, max = 6 }
         }
     },
     [3] = {
@@ -339,13 +339,13 @@ Config.ChestRewards = {
             { item = '0r_diamond_ring', min = 1, max = 1 },
             { item = 'goldchain',    min = 1, max = 1 },
             { item = 'cryptostick',  min = 1, max = 1 },
-            { item = 'pistol_ammo',  min = 1, max = 3 }
+            { item = 'ammo-9',  min = 1, max = 3 }
         },
         ['safe'] = {
             { item = '0r_rolex',        min = 1, max = 3 },
             { item = '0r_diamond_ring', min = 1, max = 3 },
             { item = 'goldchain',    min = 1, max = 3 },
-            { item = 'pistol_ammo',  min = 1, max = 6 }
+            { item = 'ammo-9',  min = 1, max = 6 }
         }
     }
 }
