@@ -321,7 +321,7 @@ local vehiclePersonal = {}
 
 RegisterNetEvent('vehiclePersonal:client:UpdateDataToAll', function(data)
 	vehiclePersonal = data
-	print(DumpTable(data))
+	-- print(DumpTable(data))
 end)
 
 function GetVehiclePersonalData()
@@ -679,6 +679,13 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 							end
 						end
 
+						local success = exports.vehicleDirt:SetDirtLevel(vehResults, vehicle.dirty_level)
+
+						if success then
+							print("Dirt level updated!")
+						end
+						
+
 						ESX.TriggerServerCallback('vehiclePersonal:server:UpdateStatusSpawn', function(callback)
 							local windows = json.decode(callback.windows)
 							if boolen then
@@ -823,9 +830,14 @@ function RemoveVehicle(vehiclePlate, vehicleName, garage)
 			Entity(vehicleId).state:set('Fuel', 100, true)
 			fuel = 100
 		end
-		
+		print('Sendding vehicleDirt:saveDirtLevel', vehiclePlate, GetVehicleDirtLevel(vehicleId))
+		TriggerServerEvent('vehicleDirt:saveDirtLevel', vehiclePlate, GetVehicleDirtLevel(vehicleId))
+		Wait(100)
+
 		ESX.TriggerServerCallback('vehiclePersonal:server:UpdateStatusDespawn', function(callback)
 			if callback then
+				
+				
 				TriggerServerEvent('vehiclePersonal:server:DeleteEntityVehicle', vehiclePlate)
 				vfunc:SendClientMessage(playerId, 255, 255, 255, ('~y~Vehicle Personal~w~: Bạn đã cất phương tiện ~y~%s~w~ vào Garage.'):format(stringUpper(vehicleName)))
 
@@ -886,7 +898,7 @@ RegisterNetEvent('VehicleCore:client:SetVehicleStatus', function(name, plate, bo
 				SetVehicleBodyHealth(vehicleId, vMod.bodyHealth or 1000.0)
 				SetVehicleEngineHealth(vehicleId, vMod.engineHealth or 1000.0)
 				SetVehiclePetrolTankHealth(vehicleId, vMod.tankHealth or 1000.0)
-				SetVehicleDirtLevel(vehicleId, vMod.dirtLevel or 0.0)
+				-- SetVehicleDirtLevel(vehicleId, vMod.dirtLevel or 0.0)
 
 				
 				------------------ COLORS ------------------

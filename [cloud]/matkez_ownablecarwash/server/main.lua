@@ -193,7 +193,15 @@ lib.callback.register('matkez_ownablecarwash:washVehicle', function(source, wash
     if progress then
         exports.ox_inventory:AddItem('carwash_'..wash_id, 'money', price)
         exports.ox_inventory:RemoveItem(source, 'money', price)
-        SetVehicleDirtLevel(GetVehiclePedIsIn(GetPlayerPed(source), false), 0.0)
+
+        local vehicle = GetVehiclePedIsIn(GetPlayerPed(source))
+        if vehicle ~= 0 then
+            local plate = GetVehicleNumberPlateText(vehicle)
+            local cleanPlate = string.gsub(plate, "^%s*(.-)%s*$", "%1")
+            SetVehicleDirtLevel(vehicle, 0.0)
+            TriggerEvent('vehicleDirt:saveDirtLevel', cleanPlate, 0.0)
+        end
+        
         return true
     else
         MySQL.update.await('UPDATE matkez_ownablecarwash SET water = water + ? WHERE wash_id = ?', {
