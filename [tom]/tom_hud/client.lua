@@ -39,8 +39,12 @@ local minimapOffsets = {
     minimap      = { x = -0.175,  y = -0.065,  w = 0.20,  h = 0.20  },  -- từ -0.035 ➝ -0.065
     minimap_mask = { x = -0.17,  y = -0.025,  w = 0.17,  h = 0.27   },  -- từ 0.012 ➝ -0.025
     minimap_blur = { x = -0.18,  y = 0.015,   w = 0.30,  h = 0.31  },  -- từ 0.055 ➝ 0.015
+},
+["1600x900"] = {
+        minimap      = { x = 0.0,   y = -0.057, w = 0.1638, h = 0.183 },
+        minimap_mask = { x = 0.0,   y = -0.01,  w = 0.128,  h = 0.20  },
+        minimap_blur = { x = -0.01, y = 0.035,  w = 0.262,  h = 0.300 },
 }
-
 
   -- nếu cần thêm resolution khác thì add ở đây
 }

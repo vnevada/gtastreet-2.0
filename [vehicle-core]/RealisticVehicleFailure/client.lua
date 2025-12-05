@@ -349,10 +349,16 @@ RegisterNetEvent('RealisticVehicleFailure:client:StartRepair', function(type)
 	-- Wait(1000)
 	-- v:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, '~y~[Vehicle Repair]~s~ Bạn có thể xuống xe nhưng không được phép di chuyển phương tiện ra khỏi khu vực này.')
 	SetVehicleUndriveable(vehicleId,false)
-	SetVehicleFixed(vehicleId)
-	healthBodyLast=1000.0
-	healthEngineLast=1000.0
-	healthPetrolTankLast=1000.0
+	-- SetVehicleFixed(vehicleId)
+	
+	SetVehicleBodyHealth(vehicleId, 1000.0)
+	SetVehicleEngineHealth(vehicleId, 1000.0)
+	SetVehiclePetrolTankHealth(vehicleId, 1000.0)
+
+	healthBodyLast = 1000.0
+	healthEngineLast = 1000.0
+	healthPetrolTankLast = 1000.0
+	
 	SetVehicleEngineOn(vehicleId, true, false)
     Entity(vehicleId).state:set('Engine', true, true)
 
