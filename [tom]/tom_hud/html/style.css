@@ -6,16 +6,16 @@ body {
     height: 100vh;
     background-color: transparent;
     overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 /* Giao diện giả lập đúng kích thước 1920x1080 */
 .wrapper {
     width: 1920px;
     height: 1080px;
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
     background: transparent;
 }
 
@@ -24,22 +24,19 @@ body {
     width: 35px;
     height: 33px;
     position: absolute;
-    bottom: calc(2vw + 12px);
-    /* căn theo gear */
-    left: calc(20px + 20.5vw + 64px + 16px);
-    /* căn giữa với gear box */
+    bottom: 50.4px;
+    left: 493.6px;
     z-index: 12;
 }
 
 .fuel-column {
     width: 150px;
-    /* hoặc chiều ngang bạn muốn */
     height: 10px;
     background-color: #000;
     border: 1px solid #000;
     position: absolute;
-    bottom: calc(-1.5vw + 24px + 58px + 6px);
-    left: calc(20px + 13vw + 64px + 16px);
+    bottom: 59.2px;
+    left: 349.6px;
     border-radius: 5px;
     overflow: hidden;
     display: flex;
@@ -50,7 +47,6 @@ body {
 .fuel-fill {
     height: 100%;
     width: 100%;
-    /* sẽ bị cập nhật bằng JS */
     background-color: white;
     transition: width 0.3s ease, background-color 0.3s ease;
 }
@@ -62,12 +58,8 @@ body {
     font-size: 30px;
     color: white;
     position: absolute;
-
-    /* Đặt ngang hàng với seatbelt */
-    bottom: calc(6vw);
-    /* căn theo gear */
-    left: calc(20px + 18.7vw + 64px + 16px);
-    /* bên phải cụm speed */
+    bottom: 115.2px;
+    left: 459.04px;
     z-index: 10;
     letter-spacing: 1px;
 }
@@ -77,10 +69,8 @@ body {
     display: flex;
     font-family: "Oswald", sans-serif;
     position: absolute;
-    bottom: calc(1.6vw + 24px + 58px + 6px);
-    /* căn theo gear */
-    left: calc(20px + 13vw + 64px + 16px);
-    /* bên phải gear box */
+    bottom: 118.72px;
+    left: 349.6px;
     z-index: 10;
 }
 
@@ -99,20 +89,16 @@ body {
     width: 25px;
     height: 25px;
     position: absolute;
-    bottom: calc(2.2vw + 24px + 87px);
-    /* gear-display bottom + height + spacing */
-    left: calc(20px + 17.3vw + (270px / 2) - (24px / 2));
-    /* căn giữa với gear box */
+    bottom: 153.24px;
+    left: 475.16px;
     z-index: 12;
 }
 
 
 .bar-group {
     position: absolute;
-    bottom: calc(1.8vw + 24px);
-    /* cùng hàng với minimap */
-    left: calc(30px + 16.17vw + 12px);
-    /* bên phải minimap */
+    bottom: 58.56px;
+    left: 352.46px;
     width: 270px;
     height: 58px;
     display: flex;
@@ -125,7 +111,6 @@ body {
     width: 7px;
     height: 40px;
     background-color: #ccc;
-    /* màu mặc định */
     border-radius: 2px;
     transition: background-color 0.3s;
 }
@@ -133,13 +118,10 @@ body {
 
 .vehicle-box {
     position: absolute;
-    bottom: calc(10.15vw + 3vw + 12px);
-    /* ✅ 10.15vw là chiều cao minimap, 1vw là khoảng cách đều đẹp */
+    bottom: 264.48px;
     left: 30px;
-    width: 16.67vw;
-    /* 320px / 1920px */
-    height: 14.1vw;
-    /* theo Figma */
+    width: 320px;
+    height: 271px;
     background-color: #1f1f1fec;
     border-radius: 10px;
     border: 2px solid #020202;
@@ -148,30 +130,23 @@ body {
 
 .vehicle-topbar {
     position: absolute;
-    top: 1vw;
+    top: 19.2px;
     left: 50%;
     transform: translateX(-50%);
-    width: 15vw;
-    /* ~288px on 1920px screen */
-    height: 1.5vw;
-    /* ~29px */
+    width: 288px;
+    height: 28.8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.2vw;
+    gap: 3.84px;
 }
 
 .vehicle-btn {
-    width: 2vw;
-    /* ≈ 38px */
-    height: 1.5vw;
-    /* ≈ 29px */
+    width: 38.4px;
+    height: 28.8px;
     background-color: #1e1e1e;
-    /* màu đen xám như ảnh */
     border: 1px solid #aaa;
-    /* viền trắng nhạt */
-    border-radius: 0.25vw;
-    /* bo nhẹ */
+    border-radius: 4.8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -181,17 +156,13 @@ body {
 
 .vehicle-btn:hover {
     background-color: #2a2a2a;
-    /* sáng nhẹ khi hover */
     border-color: #fff;
-    /* viền sáng rõ khi hover */
 }
 
 .vehicle-btn img {
-    width: 1vw;
-    /* icon nhỏ gọn, không đè mép */
+    width: 19.2px;
     height: auto;
     filter: brightness(100);
-    /* làm icon trắng */
     opacity: 1;
 }
 
@@ -203,13 +174,13 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1.4vw;
+    gap: 26.88px;
     position: relative;
     top: 50%;
     left: 0;
     transform: translateY(-50%);
     width: 100%;
-    padding: 0 0.5vw;
+    padding: 0 9.6px;
     box-sizing: border-box;
 }
 
@@ -220,13 +191,11 @@ body {
     background-color: #1e1e1e;
     border: 1px solid #555;
     border-radius: 6px;
-    /* bo nhẹ tương ứng */
     display: flex;
     align-items: center;
     justify-content: center;
     transition: background-color 0.2s, border-color 0.2s;
     flex-shrink: 0;
-    /* ✅ không co lại khi xe to */
     cursor: pointer;
 }
 
@@ -249,29 +218,24 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 1;
-    /* ✅ nằm dưới 2 nút 2 bên */
 }
 
 .vehicle-image img {
     position: absolute;
-    /* ✅ ảnh không tham gia layout flex */
-    width: 9.5vw;
-    transform: rotate(270deg) translateY(0.8vw);
+    width: 182.4px;
+    transform: rotate(270deg) translateY(15.36px);
     pointer-events: none;
-    /* ✅ không chắn hover */
     z-index: 0;
-    /* ✅ dưới topbar và các nút */
 }
 
 .seat-buttons {
     position: absolute;
-    bottom: 0vw;
-    /* ✅ canh dưới của vehicle-box */
+    bottom: 0px;
     left: 50%;
     transform: translateX(-50%);
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.4vw;
+    gap: 7.68px;
     z-index: 3;
 }
 
@@ -315,15 +279,13 @@ body {
 
 
 .minimap {
-    width: 16.67vw;
-    height: 10.15vw;
+    width: 320px;
+    height: 195px;
     background-color: transparent;
     border: 3px solid black;
-    border-radius: 0.5vw;
-    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.4); */
+    border-radius: 9.6px;
     position: absolute;
-    bottom: calc(1.8vw + 24px);
-    /* đẩy lên bằng chiều cao của icon + khoảng cách */
+    bottom: 58.56px;
     left: 30px;
     z-index: 5;
 }
@@ -332,8 +294,7 @@ body {
 
 .street-name-label {
     position: absolute;
-    bottom: calc(1.8vw + 12vw);
-    /* nằm phía trên minimap */
+    bottom: 265px;
     left: 30px;
     background-color: rgba(25, 25, 25, 0.445);
     border-radius: 8px;
@@ -352,7 +313,6 @@ body {
     height: 6px;
     border-radius: 50%;
     background-color: #32CD32;
-    /* xanh lá */
     margin-right: 8px;
 }
 
@@ -382,25 +342,20 @@ body {
 /* HUD icon container */
 .status-icons {
     display: flex;
-    gap: 0.4vw;
+    gap: 7.68px;
     position: absolute;
     bottom: 10px;
-
-    /* ✅ Canh theo minimap */
     left: 25px;
-    width: 16.67vw;
-    /* giống minimap */
+    width: 320px;
     justify-content: space-between;
-
-    padding: 0 0.3vw;
-    /* lùi icon vào trong */
+    padding: 0 5.76px;
     box-sizing: border-box;
     z-index: 10;
 }
 
 .status-box {
-    width: calc(1.8vw);
-    height: calc(1.8vw);
+    width: 34.56px;
+    height: 34.56px;
     border-radius: 5px;
     position: relative;
     overflow: hidden;
@@ -408,7 +363,6 @@ body {
     align-items: center;
     justify-content: center;
     background-color: #7c0e15;
-    /* ✅ background mặc định */
     box-shadow: inset 0 0 0 4px #000;
 }
 
@@ -418,7 +372,6 @@ body {
     left: 3px;
     width: calc(100% - 6px);
     height: calc(100% - 6px);
-    /* ✅ vùng nằm gọn bên trong viền */
     overflow: hidden;
     border-radius: 5px;
     z-index: 1;
@@ -426,14 +379,12 @@ body {
 
 .icon-wrapper {
     position: relative;
-    width: calc(1.7vw);
-    height: calc(1.7vw);
+    width: 32.64px;
+    height: 32.64px;
     border-radius: 8px;
     background: linear-gradient(to top, #272727, #3B3B3B);
     border: 2px solid #494949;
-    /* nền gradient tối */
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
-    /* đổ bóng cho toàn khung */
 }
 
 .heart-fill {
@@ -688,160 +639,4 @@ body {
     top: 50%;
     transform: translateY(-50%);
     filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
-}
-
-@media screen and (min-width: 2560px) and (min-height: 1080px) {
-    .street-name-label {
-        position: absolute;
-        background: rgba(25, 25, 25, 0.45);
-        border: 1px solid grey;
-        border-radius: 8px;
-        padding: 5px 12px;
-        font-family: 'Kanit', sans-serif;
-        font-size: 13px;
-        color: #fff;
-        left: 1.56vw;
-        /* 40/2560*100 */
-        bottom: 26.53vh;
-        /* 265/1080*100 */
-        display: flex;
-        align-items: center;
-        z-index: 20;
-    }
-
-    .street-name-label .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background-color: #32CD32;
-        margin-right: 8px;
-    }
-
-    .street-name-label .street-text {
-        letter-spacing: 0.5px;
-        font-weight: 500;
-    }
-
-    .street-name-label .compass {
-        font-weight: 700;
-        margin-right: 6px;
-    }
-
-
-    .fuel-icon {
-        position: absolute;
-        width: 35px;
-        height: 33px;
-        left: 21.5vw;
-        /* 660/2560*100 */
-        bottom: 5.63vh;
-        /* 50/1080*100 */
-        z-index: 12;
-    }
-
-    .fuel-column {
-        position: absolute;
-        left: 15.9vw;
-        /* ≈432.8px/2560*100 */
-        bottom: 6.59vh;
-        /* ≈49.6px/1080*100 */
-        width: 5.86vw;
-        /* 150px/2560*100 */
-        height: 0.93vh;
-        /* 10px/1080*100 */
-        background-color: #000;
-        border-radius: 0.195vw;
-        /* 5px/2560*100 */
-        border: 0.039vw solid #000;
-        /* 1px/2560*100 */
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        z-index: 10;
-    }
-
-    .fuel-fill {
-        width: 100%;
-        height: 100%;
-        background-color: #fff;
-        border-radius: 0.195vw;
-        transition: width 0.3s ease, background-color 0.3s ease;
-    }
-
-
-    .speed-unit {
-        position: absolute;
-        font-family: "Oswald", sans-serif;
-        font-size: 30px;
-        letter-spacing: 1px;
-        color: #fff;
-        left: 20.9vw;
-        /* 612/2560*100 */
-        bottom: 11.65vh;
-        /* 115/1080*100 */
-        z-index: 10;
-    }
-
-
-    .speed-display {
-        position: absolute;
-        display: flex;
-        font-family: "Oswald", sans-serif;
-        left: 16.21vw;
-        /* 467/2560*100 */
-        bottom: 12.02vh;
-        /* 119/1080*100 */
-        z-index: 10;
-    }
-
-    .digit {
-        font-size: 2.734vw;
-        /* 70/2560*100 */
-        font-weight: 400;
-        color: white;
-        line-height: 1;
-    }
-
-    .digit.dim {
-        color: #636262;
-    }
-
-    .seatbelt-icon {
-        position: absolute;
-        width: 25px;
-        height: 25px;
-        left: 21.75vw;
-        /* 633/2560*100 */
-        bottom: 15.17vh;
-        /* 153/1080*100 */
-        z-index: 12;
-    }
-
-
-    .bar-group {
-        position: absolute;
-        left: 15.81vw;
-        /* ≈456px/2560*100 */
-        bottom: 6.48vh;
-        /* ≈70px/1080*100 */
-        width: 10.55vw;
-        /* 270px/2560*100 */
-        height: 5.37vh;
-        /* 58px/1080*100 */
-        display: flex;
-        gap: 0.16vw;
-        /* 4px/2560*100 */
-        z-index: 10;
-    }
-
-    .bar-column {
-        width: 0.27vw;
-        /* 7px/2560*100 */
-        height: 3.70vh;
-        /* 40px/1080*100 */
-        background-color: #ccc;
-        border-radius: 0.08vw;
-        /* 2px/2560*100 */
-        transition: background-color 0.3s;
-    }
 }

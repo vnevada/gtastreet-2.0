@@ -407,11 +407,14 @@ end
 ---@param dificulty number
 function startMinigame(dificulty)
     if dificulty == 1 then      -- easy
-        return lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'e'})
+        -- return lib.skillCheck({'easy', 'easy', 'easy', 'easy'}, {'e'})
+        return exports.peuren_minigames:StartPressureBar(40, 20)
     elseif dificulty == 2 then  -- medium
-        return lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'e'})
+        -- return lib.skillCheck({'medium', 'medium', 'medium', 'medium'}, {'e'})
+        return exports.peuren_minigames:StartPressureBar(30, 20)
     elseif dificulty == 3 then  -- hard
-        return lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'e'})
+        -- return lib.skillCheck({'medium', 'medium', 'medium', 'hard'}, {'e'})
+        return exports.peuren_minigames:StartPressureBar(10, 20)
     end
 end
 

@@ -174,7 +174,35 @@ function updateStreetDisplay(direction, street) {
 }
 
 // file html/script.js
+const allowedResolutions = [
+  { width: 1920, height: 1080 },
+  { width: 1600, height: 900 }
+];
+
+function scaleHUD() {
+  const wrapper = document.querySelector(".wrapper");
+  if (!wrapper) return;
+
+  const currentWidth = window.innerWidth;
+  const currentHeight = window.innerHeight;
+
+  const isAllowed = allowedResolutions.some(
+    (res) => res.width === currentWidth && res.height === currentHeight
+  );
+
+  if (isAllowed) {
+    wrapper.style.transform = `scale(${currentWidth / 1920}, ${
+      currentHeight / 1080
+    })`;
+  } else {
+    wrapper.style.transform = "scale(1)";
+  }
+}
+
+window.addEventListener("resize", scaleHUD);
+
 window.addEventListener("load", () => {
+  scaleHUD();
   const payload = {
     width: window.innerWidth,
     height: window.innerHeight,
