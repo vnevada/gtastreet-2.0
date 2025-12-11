@@ -339,6 +339,7 @@ function RandomFish()
     end
 end
 
+
 function GivePlayerFish(playerId, FishItem)
     TriggerServerEvent('fishing:server:SetPlayerFish', playerId, FishItem)
     fishingTime = -1
