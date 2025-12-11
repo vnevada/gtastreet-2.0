@@ -65,6 +65,7 @@ ESX.RegisterServerCallback('AdvancedOutfit:server:RestoreOutfit', function(sourc
     if Player(source).state.Donator == 'Gold' then limit += 10 end
     if Player(source).state.Donator == 'Silver' then limit += 5 end
     if Player(source).state.Donator == 'Bronze' then limit += 4 end
+    if Player(source).state.Premium then limit += 10 end
 
     if count >= limit then
         return cb(false)

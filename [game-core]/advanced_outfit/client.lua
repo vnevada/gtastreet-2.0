@@ -32,6 +32,7 @@ function NUI:ShowOutfitMenu(type, data)
     if LocalPlayer.state.Donator == 'Gold' then limit += 10 end
     if LocalPlayer.state.Donator == 'Silver' then limit += 5 end
     if LocalPlayer.state.Donator == 'Bronze' then limit += 4 end
+    if LocalPlayer.state.Premium then limit += 10 end
 
     if outfit_create >= limit then create = false
     else create = true end

@@ -4,7 +4,7 @@ Citizen.CreateThread(function()
         if v.Blip.Show then
             local Text = '~r~Advertisement (Closed)'
             if v.Status then
-                Text = '~g~Advertisement'
+                Text = '~g~Job Center'
             end
             Blips[i] = AddBlipForCoord(v.Coords)
             SetBlipSprite(Blips[i], v.Blip.Sprite)
