@@ -10,32 +10,41 @@ TriggerEvent("chat:addSuggestion", "/makeadmin", "Lệnh dùng để set Admin L
 
 
 RegisterCommand('giveitemmeta', function(_, args)
-	local playerId = GetPlayerServerId(PlayerId())
+    -- 1. Setup variables
+    local playerId = GetPlayerServerId(PlayerId())
     local targetId = tonumber(args[1])
     local item = args[2]
-    local count = tonumber(args[3]) or 1
+    local count = tonumber(args[3]) 
 
-	if v:GetPlayerAdmin() < 5 then
-        return v:noAccess(5)
+    -- 2. Validate Access (Client-side check is visual only; Server MUST also check)
+    -- Assuming 'v' is your global core object. If it's undefined, this will crash.
+    if v and v.GetPlayerAdmin and v:GetPlayerAdmin() < 5 then
+        if v.noAccess then return v:noAccess(5) end
+        return print("Access Denied")
     end
 
-    if not targetId or not item then
-        print("Usage: /giveitemmeta <id> <item> <count> <metadata>")
+    -- 3. Validate Arguments
+    -- We enforce 'count' to ensure the JSON starts at the 4th argument.
+    if not targetId or not item or not count then
+        print("^1[Usage]^7 /giveitemmeta <id> <item> <count> <json_metadata>")
+        -- Example: /giveitemmeta 1 phone 1 {"lbPhoneNumber":"123"}
         return
     end
 
-	if not v:GetPlayerOnline(targetId) then
+    if v and v.GetPlayerOnline and not v:GetPlayerOnline(targetId) then
         return v:SendClientMessage(
-            playerId,
-            255, 255, 255,
-            "~r~Warning~w~: Người chơi ~r~không tồn tại~w~, vui lòng kiểm tra lại."
+            playerId, 255, 255, 255,
+            "~r~Warning~w~: Player ~r~not found~w~."
         )
     end
 
-    -- Rebuild full metadata string from the 4th arg onward
+    -- 4. The Magic Fix: Rebuild the JSON string
+    -- This takes every argument from #4 onwards and joins them with a space.
+    -- This allows you to type spaces in your JSON without it breaking!
     local rawMetadata = table.concat(args, ' ', 4)
 
-    -- Send to server (still as a string!)
+    -- 5. Send to Server
+    if rawMetadata == "" then rawMetadata = "{}" end -- Handle empty metadata safely
     TriggerServerEvent('admin_core:giveItemWithMetadata', targetId, item, count, rawMetadata)
 end)
 

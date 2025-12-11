@@ -94,7 +94,52 @@ function Util.dumpTable(tbl, nb)
     return s
 end
 
+--- . TIME: Measures how long a function takes to execute
+-- @param label: A string to identify what you are measuring
+-- @param func: The function to execute
+-- @return: Returns whatever the 'func' returns
+--- . TIME: Measures how long a function takes to execute
+function Util.Time(label, func)
+    -- FORCE use of GetGameTimer (always available in FiveM)
+    local start = GetGameTimer()
+    
+    -- Run the function safely
+    local result = {pcall(func)} 
+    
+    local finish = GetGameTimer()
+    
+    -- Calculate difference (result is already in ms)
+    local ms = (finish - start) * 1.0
 
+    local status = result[1]
+    
+    -- Color Logic
+    local timeColor = Config.Colors.Green
+    if ms > 10.0 then timeColor = Config.Colors.Red      -- Critical > 10ms
+    elseif ms > 2.0 then timeColor = Config.Colors.Yellow -- Warning > 2ms
+    end
+
+    if status then
+        print(string.format("%s[TIME] %s%s: %s%.2f ms%s", 
+            Config.Colors.Cyan, 
+            Config.Colors.White, 
+            label, 
+            timeColor, 
+            ms, 
+            Config.Colors.White
+        ))
+        return table.unpack(result, 2)
+    else
+        print(string.format("%s[TIME] %s%s: %sCRASHED - %s", 
+            Config.Colors.Cyan, 
+            Config.Colors.White, 
+            label, 
+            Config.Colors.Red, 
+            result[2]
+        ))
+        return nil
+    end
+end
 
 CreateThread(function()
     while not _G.vCore or not vCore.RegisterModule do

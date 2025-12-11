@@ -53,9 +53,9 @@ end)
 RegisterNetEvent('VehicleFaction:client:ShowVehicleMenu', function(garageId, type)
     ESX.TriggerServerCallback('VehicleFaction:server:GetGarageData', function(cb)
         NUI:ShowFactionVehicle(cb, garageId, type)
-        for i, v in pairs(cb) do
-            print(v.plate)
-        end
+        -- for i, v in pairs(cb) do
+        --     print(v.plate)
+        -- end
     end, 'garage'..garageId, LocalPlayer.state.factionTag, type)
 end)
 
@@ -179,6 +179,10 @@ RegisterNUICallback('Clicked', function(data, cb)
                             if v.status == 0 then SmashVehicleWindow(vehResults, v.id) end
                         end
                         
+                        if vehicle.fuel == 0 then
+                            vehicle.fuel = 10
+                        end
+
                         Entity(vehResults).state:set('Locked', false, true)
                         Entity(vehResults).state:set('PlayerVehicle', true, true)
                         Entity(vehResults).state:set('fuel', vehicle.fuel, true)
@@ -382,7 +386,7 @@ RegisterNUICallback('Clicked', function(data, cb)
 
 
             local fuel = vCore.Vehicle.GetFuel(vehicleId)
-
+            print('fuel '..fuel)
             if fuel == nil or fuel == false then
                 fuel = 100
             end

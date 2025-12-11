@@ -52,6 +52,16 @@ return {
 		consume = 0.3,
 	},
 	
+	['clothing_item'] = {
+    		label = 'Clothing',
+    		weight = 200,
+    		stack = false,
+    		close = true,
+    		consume = 0, 
+    		client = {
+        		export = 'ItemClothes.useClothing'
+    		}
+	},
 
 	-- start of houserobbery
 	["houserobbery_bag"] = {

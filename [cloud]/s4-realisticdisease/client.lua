@@ -8,19 +8,19 @@ local IsModelMpPlayer = true
 local LastAuditId = nil
 
 
-local vCore
-CreateThread(function()
-    while GetResourceState('vCore') ~= 'started' do
-        Wait(100)
-    end
+-- local vCore
+-- CreateThread(function()
+--     while GetResourceState('vCore') ~= 'started' do
+--         Wait(100)
+--     end
 
-    repeat
-        vCore = exports['vCore']:getCore()
-        Wait(100)
-    until vCore ~= nil
+--     repeat
+--         vCore = exports['vCore']:getCore()
+--         Wait(100)
+--     until vCore ~= nil
 
-    print('[v] vCore loaded successfully!')
-end)
+--     print('[v] vCore loaded successfully!')
+-- end)
 
 
 if GetResourceState('es_extended') ~= 'missing' then
@@ -756,56 +756,71 @@ AddEventHandler("s4-realisticdisease:dmg", function(victim, damage, victim_ped, 
 end)
 
 
+
+vCore.Util.Time("Math Stress Test", function()
+    print('start aaaa')
+    Wait(1)
+    local count = 0
+    -- This should take roughly 5-15ms depending on CPU
+    for i = 1, 100 do 
+        count = count + 1
+        print(count)
+    end 
+    return count
+end)
+
 AddEventHandler('gameEventTriggered', function(event, data)
     if Config.ExperimentalFeatures == false then return end
 
     if event == 'CEventNetworkEntityDamage' then
-        local victim, attacker, victimDied, weapon = data[1], data[2], data[4], data[7]
-       
-        if not IsEntityAPed(victim) then return end
-        if victimDied and NetworkGetPlayerIndexFromPed(victim) == PlayerId() then
-            local damage = { name = "nd", label = "Not detected!", bleeding = bleeding }
-            local playerid = NetworkGetPlayerIndexFromPed(victim)
-            local killerId = NetworkGetPlayerIndexFromPed(attacker)
+        vCore.Util.Time('CEventNetworkEntityDamage',function()
+            local victim, attacker, victimDied, weapon = data[1], data[2], data[4], data[7]
+        
+            if not IsEntityAPed(victim) then return end
+            if victimDied and NetworkGetPlayerIndexFromPed(victim) == PlayerId() then
+                local damage = { name = "nd", label = "Not detected!", bleeding = bleeding }
+                local playerid = NetworkGetPlayerIndexFromPed(victim)
+                local killerId = NetworkGetPlayerIndexFromPed(attacker)
 
-            victimid = NetworkGetPlayerIndexFromPed(victim)
-            victimid = GetPlayerServerId(victimid)
-      
-            
+                victimid = NetworkGetPlayerIndexFromPed(victim)
+                victimid = GetPlayerServerId(victimid)
+        
+                
 
-            local weaponLabel = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].label) or 'Unknown'
-            local weaponName = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].name) or 'Unknown'
-            local weaponType = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].weapontype) or 'Unknown'
-            local ammoType = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].ammotype) or 'Unknown ammo'
+                local weaponLabel = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].label) or 'Unknown'
+                local weaponName = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].name) or 'Unknown'
+                local weaponType = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].weapontype) or 'Unknown'
+                local ammoType = (Config.WeaponsExtra and Config.WeaponsExtra[weapon] and Config.WeaponsExtra[weapon].ammotype) or 'Unknown ammo'
 
-            print(weaponName, weaponLabel, weaponType)
+                print(weaponName, weaponLabel, weaponType)
 
-            if weaponName == "weapon_run_over_by_car" or  weaponName == "weapon_rammed_by_car" then 
-                damage = { name = weaponName, label = weaponLabel }
+                if weaponName == "weapon_run_over_by_car" or  weaponName == "weapon_rammed_by_car" then 
+                    damage = { name = weaponName, label = weaponLabel }
+                end
+
+                if weaponName == "weapon_fall" then 
+                    damage = { name = weaponName, label = weaponLabel.." Damage" }
+                end
+
+                if weaponType == "Melee" then  
+                    damage = { name = "knife", label = "Stabbed with knife" }
+                end
+                
+                if weaponType == "Melee" and weaponName == "weapon_unarmed" then 
+                    damage = { name = "weapon_unarmed", label = "Punch attack" }
+                end
+
+                if ammoType == 'AMMO_PISTOL' or ammoType == 'AMMO_SMG' or ammoType == 'AMMO_SHOTGUN' or ammoType == 'AMMO_RIFLE' or ammoType == 'AMMO_HEAVY' then 
+                    damage = { name = weaponName, label = Config.WeaponsExtra[weapon].label or "weaponLabel" }
+                end
+
+                -- if damage.name == "nd" then return end
+
+                local FoundLastDamagedBone, LastDamagedBone = GetPedLastDamageBone(victim)
+    
+                TriggerEvent("s4-realisticdisease:dmg", victimid, damage, victim, LastDamagedBone)
+                print("Detected damage event on player with weapon: "..weaponName.." ("..weaponLabel..")")
             end
-
-            if weaponName == "weapon_fall" then 
-                damage = { name = weaponName, label = weaponLabel.." Damage" }
-            end
-
-            if weaponType == "Melee" then  
-                damage = { name = "knife", label = "Stabbed with knife" }
-            end
-            
-            if weaponType == "Melee" and weaponName == "weapon_unarmed" then 
-                  damage = { name = "weapon_unarmed", label = "Punch attack" }
-            end
-
-            if ammoType == 'AMMO_PISTOL' or ammoType == 'AMMO_SMG' or ammoType == 'AMMO_SHOTGUN' or ammoType == 'AMMO_RIFLE' or ammoType == 'AMMO_HEAVY' then 
-                damage = { name = weaponName, label = Config.WeaponsExtra[weapon].label or "weaponLabel" }
-            end
-
-            -- if damage.name == "nd" then return end
-
-            local FoundLastDamagedBone, LastDamagedBone = GetPedLastDamageBone(victim)
- 
-            TriggerEvent("s4-realisticdisease:dmg", victimid, damage, victim, LastDamagedBone)
-            print("Detected damage event on player with weapon: "..weaponName.." ("..weaponLabel..")")
-        end
+        end)
     end
 end)

@@ -1,62 +1,62 @@
-if Config.Option.Bodydamages then
-	Citizen.CreateThread(function()
-		while true do
-			local Sleep = 10000
-			local IsLoaded = ESX.IsPlayerLoaded()
-			if IsLoaded then
-				SetPedSuffersCriticalHits(PlayerPedId(), false)
-				for WeaponName, Value in pairs(Config.WeaponDefault) do
-					SetWeaponDamageModifier(WeaponName, Value)
-				end
-				for WeaponName, Value in pairs(Config.WeaponAddon) do
-					SetWeaponDamageModifier(WeaponName, Value)
-				end
-				Sleep = 1000
-			end
-			Citizen.Wait(Sleep)
-		end
-	end)
+-- if Config.Option.Bodydamages then
+-- 	Citizen.CreateThread(function()
+-- 		while true do
+-- 			local Sleep = 10000
+-- 			local IsLoaded = ESX.IsPlayerLoaded()
+-- 			if IsLoaded then
+-- 				SetPedSuffersCriticalHits(PlayerPedId(), false)
+-- 				for WeaponName, Value in pairs(Config.WeaponDefault) do
+-- 					SetWeaponDamageModifier(WeaponName, Value)
+-- 				end
+-- 				for WeaponName, Value in pairs(Config.WeaponAddon) do
+-- 					SetWeaponDamageModifier(WeaponName, Value)
+-- 				end
+-- 				Sleep = 1000
+-- 			end
+-- 			Citizen.Wait(Sleep)
+-- 		end
+-- 	end)
 
-	if Config.Bodydamages.Enable then
-		TriggerEvent('chat:addSuggestion', '/damages', 'Kiểm tra cơ thể người chơi khác', {
-			{ name="playerId", help="Nhập ID của người chơi" },
-		})
-		RegisterCommand(Config.Bodydamages.Command, function(source, args)
-			local serverId, pOnline = tonumber(args[1]), false
-			if Client.Function.HasResource(Config.Lib) then
-				if Config.Lib == 'ox_lib' then
-					local players = lib.getNearbyPlayers(GetEntityCoords(PlayerPedId()), 20, true)
+-- 	if Config.Bodydamages.Enable then
+-- 		TriggerEvent('chat:addSuggestion', '/damages', 'Kiểm tra cơ thể người chơi khác', {
+-- 			{ name="playerId", help="Nhập ID của người chơi" },
+-- 		})
+-- 		RegisterCommand(Config.Bodydamages.Command, function(source, args)
+-- 			local serverId, pOnline = tonumber(args[1]), false
+-- 			if Client.Function.HasResource(Config.Lib) then
+-- 				if Config.Lib == 'ox_lib' then
+-- 					local players = lib.getNearbyPlayers(GetEntityCoords(PlayerPedId()), 20, true)
 
-					for _, pData in pairs(players) do
-						if GetPlayerServerId(pData.id) == serverId then
-							pOnline = true
-							ShowPlayerDamages(serverId)
-						end
-					end
+-- 					for _, pData in pairs(players) do
+-- 						if GetPlayerServerId(pData.id) == serverId then
+-- 							pOnline = true
+-- 							ShowPlayerDamages(serverId)
+-- 						end
+-- 					end
 
-					if not pOnline then return Notify(6000, 'error', 'Người chơi không tồn tại.') end
+-- 					if not pOnline then return Notify(6000, 'error', 'Người chơi không tồn tại.') end
 					
-				elseif Config.Lib == 'esx' then
-					local players = ESX.Game.GetPlayers()
-					for _, playerId in pairs(players) do
-						if GetPlayerServerId(playerId) == serverId then
-							pOnline = true
-							local pCoords = GetEntityCoords(PlayerPedId())
-							local tCoords = GetEntityCoords(GetPlayerPed(playerId))
-							local distance = #(pCoords - tCoords) 
-							if distance < 20 then
-								ShowPlayerDamages(serverId)
-							else
-								Notify(6000, 'error', 'Bạn không ở gần người chơi này.')
-							end
-						end
-					end
-					if not pOnline then return Notify(6000, 'error', 'Người chơi không tồn tại.') end
-				end
-			end
-		end)
-	end
-end
+-- 				elseif Config.Lib == 'esx' then
+-- 					local players = ESX.Game.GetPlayers()
+-- 					for _, playerId in pairs(players) do
+-- 						if GetPlayerServerId(playerId) == serverId then
+-- 							pOnline = true
+-- 							local pCoords = GetEntityCoords(PlayerPedId())
+-- 							local tCoords = GetEntityCoords(GetPlayerPed(playerId))
+-- 							local distance = #(pCoords - tCoords) 
+-- 							if distance < 20 then
+-- 								ShowPlayerDamages(serverId)
+-- 							else
+-- 								Notify(6000, 'error', 'Bạn không ở gần người chơi này.')
+-- 							end
+-- 						end
+-- 					end
+-- 					if not pOnline then return Notify(6000, 'error', 'Người chơi không tồn tại.') end
+-- 				end
+-- 			end
+-- 		end)
+-- 	end
+-- end
 
 if Config.Option.HelpUp then
 	-- RegisterCommand(Config.HelpUp.Command, function(source)
@@ -168,6 +168,179 @@ end
 -- end)
 
 
+
+
+-- RegisterNetEvent('vBodydamages:receiveDamage')
+-- AddEventHandler('vBodydamages:receiveDamage', function(damage, bone, attackerId, weaponHash, dist)
+-- 	if Config.Option.Debug then
+--     	print('Received Damage Event:', damage, bone, attackerId, weaponHash, dist)
+-- 	end
+
+--     local ped = PlayerPedId()
+--     local health = GetEntityHealth(ped)
+-- 	local armor  = GetPedArmour(ped)
+--     local hasHelmet = false
+-- 	local dmgApply = damage
+-- 	local leftOverArmor = 0
+
+-- 	local bodyPart
+--     for partName, bones in pairs(Config.Bodypart) do
+--         for _, boneId in pairs(bones) do
+--             if boneId == bone then
+--                 bodyPart = partName
+--                 break
+--             end
+--         end
+--         if bodyPart then break end
+--     end
+--     if not bodyPart then bodyPart = 'torso' end
+
+--     if Config.ReduceDamage.Enable and bodyPart == 'torso' then
+-- 		if Config.Option.Debug then print('Applying armor reduction for torso') end
+        
+-- 		if armor > 0 then
+--             local reducedDamage = damage / Config.ReduceDamage.ArmourRateOnHit
+--             if armor > 60 then
+--                 reducedDamage = damage / Config.ReduceDamage.FreshArmourRateOnHit
+--             end
+			
+-- 			if Config.Option.Debug then
+-- 				print('current armour: ' ..armor.. 'Armor reduce amount: ', reducedDamage .. ' armour value after reduce: ' ..math.max(armor - reducedDamage, 0))
+-- 			end
+
+-- 			if reducedDamage - armor > 0 then
+-- 				leftOverArmor = reducedDamage - armor
+-- 				SetPedArmour(ped, 0, 0)
+-- 				dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur + leftOverArmor
+-- 			else
+-- 				SetPedArmour(ped, math.floor(armor - reducedDamage, 0))
+-- 				dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur
+-- 			end
+--         end
+--     end
+
+--     if Config.ReduceDamage.Enable and bodyPart == 'head' then
+--         local helmet = GetPedPropIndex(ped, 0)
+        
+-- 		if Config.Option.Debug then print('Helmet index: ' ..helmet) end
+
+--         for _, idx in ipairs(Config.ReduceDamage.Clothes.HelmetIndex) do
+--             if helmet == idx then
+--                 hasHelmet = true
+--                 break
+--             end
+--         end
+
+--         if hasHelmet then
+--             if armor > 0 then
+--                 local reducedDamage = damage / Config.ReduceDamage.HelmetRateOnHit
+--                 if armor > 60 then
+--                     reducedDamage = damage / Config.ReduceDamage.HelmetRateOnHit
+--                 end
+
+--                 if reducedDamage - armor > 0 then
+-- 					leftOverArmor = reducedDamage - armor
+-- 					SetPedArmour(ped, 0, 0)
+-- 					dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur + leftOverArmor
+-- 				else
+-- 					SetPedArmour(ped, math.floor(armor - reducedDamage, 0))
+-- 					dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur
+-- 				end
+--             end
+--         end
+--     end
+
+--     SetEntityHealth(ped, math.floor(health - dmgApply))
+-- 	TriggerServerEvent('vBodydamages:server:SetPlayerDamages', GetPlayerServerId(PlayerId()), attackerId, weaponHash, bone, dmgApply, dist)
+
+    
+
+-- 	if Config.Option.Debug then
+-- 		local basedDamage = Config.WeaponDamages[weaponHash][bodyPart] or 0
+-- 		print(('hasHelmet =%s, armor after dmg=%s'):format(tostring(hasHelmet), GetPedArmour(ped)))
+-- 		print(('[Damage Applied] Base dmg %s apply Dmg %s to %s on %s from weapon %s')
+--         	:format(basedDamage, dmgApply, GetPlayerServerId(PlayerId()), bodyPart, weaponHash))
+-- 	end
+-- end)
+
+
+
+
+
+
+
+
+local BoneCache = {}
+Citizen.CreateThread(function()
+    for partName, bones in pairs(Config.Bodypart) do
+        for _, boneId in pairs(bones) do
+            BoneCache[boneId] = partName
+        end
+    end
+end)
+
+if Config.Option.Bodydamages then
+    Citizen.CreateThread(function()
+        while true do
+            local Sleep = 5000
+            local IsLoaded = ESX.IsPlayerLoaded()
+            
+            if IsLoaded then
+                SetPedSuffersCriticalHits(PlayerPedId(), false)
+                
+                -- Apply modifiers
+                for WeaponName, Value in pairs(Config.WeaponDefault) do
+                    SetWeaponDamageModifier(WeaponName, Value)
+                end
+                for WeaponName, Value in pairs(Config.WeaponAddon) do
+                    SetWeaponDamageModifier(WeaponName, Value)
+                end
+            else
+                Sleep = 10000
+            end
+            Citizen.Wait(Sleep)
+        end
+    end)
+
+    if Config.Bodydamages.Enable then
+        RegisterCommand(Config.Bodydamages.Command, function(source, args)
+            local serverId, pOnline = tonumber(args[1]), false
+            if Client.Function.HasResource(Config.Lib) then
+                if Config.Lib == 'ox_lib' then
+                    local players = lib.getNearbyPlayers(GetEntityCoords(PlayerPedId()), 20, true)
+
+                    for _, pData in pairs(players) do
+                        if GetPlayerServerId(pData.id) == serverId then
+                            pOnline = true
+                            ShowPlayerDamages(serverId)
+                        end
+                    end
+
+                    if not pOnline then return Notify(6000, 'error', 'Người chơi không tồn tại.') end
+                    
+                elseif Config.Lib == 'esx' then
+                    local players = ESX.Game.GetPlayers()
+                    for _, playerId in pairs(players) do
+                        if GetPlayerServerId(playerId) == serverId then
+                            pOnline = true
+                            local pCoords = GetEntityCoords(PlayerPedId())
+                            local tCoords = GetEntityCoords(GetPlayerPed(playerId))
+                            local distance = #(pCoords - tCoords) 
+                            if distance < 20 then
+                                ShowPlayerDamages(serverId)
+                            else
+                                Notify(6000, 'error', 'Bạn không ở gần người chơi này.')
+                            end
+                        end
+                    end
+                    if not pOnline then return Notify(6000, 'error', 'Người chơi không tồn tại.') end
+                end
+            end
+        end)
+    end
+end
+
+
 AddEventHandler('gameEventTriggered', function(name, args)
     if name ~= 'CEventNetworkEntityDamage' then return end
 
@@ -181,7 +354,7 @@ AddEventHandler('gameEventTriggered', function(name, args)
 
     if victimId ~= GetPlayerServerId(PlayerId()) then return end
 
-	local hit, bone = GetPedLastDamageBone(victimPed)
+    local hit, bone = GetPedLastDamageBone(victimPed)
 
     local weaponHash = 0
     if attackerPed and attackerPed ~= 0 then
@@ -192,72 +365,41 @@ AddEventHandler('gameEventTriggered', function(name, args)
     local attackerCoords = GetEntityCoords(attackerPed)
     local dist = #(victimCoords - attackerCoords)
 
-	if Config.Option.Debug then
-		print('call vBodydamages:applyDamage')
-	end	
-	
     TriggerServerEvent('vBodydamages:applyDamage', victimId, attackerId, weaponHash, bone, dist)
 end)
 
-
-
-
-
-
-
 RegisterNetEvent('vBodydamages:receiveDamage')
 AddEventHandler('vBodydamages:receiveDamage', function(damage, bone, attackerId, weaponHash, dist)
-	if Config.Option.Debug then
-    	print('Received Damage Event:', damage, bone, attackerId, weaponHash, dist)
-	end
+    
+    local bodyPart = BoneCache[bone] or 'torso'
 
     local ped = PlayerPedId()
     local health = GetEntityHealth(ped)
-	local armor  = GetPedArmour(ped)
+    local armor  = GetPedArmour(ped)
     local hasHelmet = false
-	local dmgApply = damage
-	local leftOverArmor = 0
-
-	local bodyPart
-    for partName, bones in pairs(Config.Bodypart) do
-        for _, boneId in pairs(bones) do
-            if boneId == bone then
-                bodyPart = partName
-                break
-            end
-        end
-        if bodyPart then break end
-    end
-    if not bodyPart then bodyPart = 'torso' end
+    local dmgApply = damage
+    local leftOverArmor = 0
 
     if Config.ReduceDamage.Enable and bodyPart == 'torso' then
-		if Config.Option.Debug then print('Applying armor reduction for torso') end
-        
-		if armor > 0 then
+        if armor > 0 then
             local reducedDamage = damage / Config.ReduceDamage.ArmourRateOnHit
             if armor > 60 then
                 reducedDamage = damage / Config.ReduceDamage.FreshArmourRateOnHit
             end
-			
-			if Config.Option.Debug then
-				print('current armour: ' ..armor.. 'Armor reduce amount: ', reducedDamage .. ' armour value after reduce: ' ..math.max(armor - reducedDamage, 0))
-			end
-
-			if reducedDamage - armor > 0 then
-				leftOverArmor = reducedDamage - armor
-				SetPedArmour(ped, 0, 0)
-				dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur + leftOverArmor
-			else
-				SetPedArmour(ped, math.floor(armor - reducedDamage, 0))
-				dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur
-			end
+            
+            if reducedDamage - armor > 0 then
+                leftOverArmor = reducedDamage - armor
+                SetPedArmour(ped, 0)
+                dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur + leftOverArmor
+            else
+                SetPedArmour(ped, math.floor(armor - reducedDamage))
+                dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur
+            end
         end
     end
 
     if Config.ReduceDamage.Enable and bodyPart == 'head' then
         local helmet = GetPedPropIndex(ped, 0)
-        
-		if Config.Option.Debug then print('Helmet index: ' ..helmet) end
 
         for _, idx in ipairs(Config.ReduceDamage.Clothes.HelmetIndex) do
             if helmet == idx then
@@ -270,42 +412,28 @@ AddEventHandler('vBodydamages:receiveDamage', function(damage, bone, attackerId,
             if armor > 0 then
                 local reducedDamage = damage / Config.ReduceDamage.HelmetRateOnHit
                 if armor > 60 then
-                    reducedDamage = damage / Config.ReduceDamage.HelmetRateOnHit
+                    reducedDamage = damage / Config.ReduceDamage.HelmetRateOnHit -- Note: Check if you meant FreshHelmetRateOnHit here in your config logic
                 end
 
                 if reducedDamage - armor > 0 then
-					leftOverArmor = reducedDamage - armor
-					SetPedArmour(ped, 0, 0)
-					dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur + leftOverArmor
-				else
-					SetPedArmour(ped, math.floor(armor - reducedDamage, 0))
-					dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur
-				end
+                    leftOverArmor = reducedDamage - armor
+                    SetPedArmour(ped, 0)
+                    dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur + leftOverArmor
+                else
+                    SetPedArmour(ped, math.floor(armor - reducedDamage))
+                    dmgApply = damage * Config.ReduceDamage.HealthRateOnHitArmouur
+                end
             end
         end
     end
 
+
     SetEntityHealth(ped, math.floor(health - dmgApply))
-	TriggerServerEvent('vBodydamages:server:SetPlayerDamages', GetPlayerServerId(PlayerId()), attackerId, weaponHash, bone, dmgApply, dist)
-
     
+    TriggerServerEvent('vBodydamages:server:SetPlayerDamages', GetPlayerServerId(PlayerId()), attackerId, weaponHash, bone, dmgApply, dist)
 
-	if Config.Option.Debug then
-		local basedDamage = Config.WeaponDamages[weaponHash][bodyPart] or 0
-		print(('hasHelmet =%s, armor after dmg=%s'):format(tostring(hasHelmet), GetPedArmour(ped)))
-		print(('[Damage Applied] Base dmg %s apply Dmg %s to %s on %s from weapon %s')
-        	:format(basedDamage, dmgApply, GetPlayerServerId(PlayerId()), bodyPart, weaponHash))
-	end
-end)
-
-
--- local ped = PlayerPedId()
--- SetPedArmour(ped, 0)
--- print('Armor set to:', GetPedArmour(ped))
-
-function isTorsoBone(bone)
-    for _, b in ipairs(Config.Bodypart['torso']) do
-        if b == bone then return true end
+    if Config.Option.Debug then
+        local basedDamage = Config.WeaponDamages[weaponHash] and Config.WeaponDamages[weaponHash][bodyPart] or 0
+        print(('DEBUG: Part: %s | BaseDmg: %s | ApplyDmg: %s'):format(bodyPart, basedDamage, dmgApply))
     end
-    return false
-end
+end)

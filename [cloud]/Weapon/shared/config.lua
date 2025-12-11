@@ -1,0 +1,49 @@
+Config = {}
+Config.Preload = {}
+
+
+Config.Debug = true
+
+Config.Preload.LoadTimeout = 2000 
+
+Config.Preload.CommandName = 'preloadweap'
+
+Config.Preload.Weapons = {
+    'WEAPON_GLOCK17',
+    'WEAPON_GLOCK18C',
+    'WEAPON_GLOCK19',
+    'WEAPON_GLOCK20',
+    'WEAPON_HK416A',
+    'WEAPON_HK416A5',
+    'WEAPON_AK74',
+    'WEAPON_G2CTX',
+    'WEAPON_GLOCK45',
+    'WEAPON_PFS9P80',
+    'WEAPON_G26',
+    'WEAPON_GLOCK19PATRIOT',
+    'WEAPON_GLOCK19SWITCH',
+    'WEAPON_GLOCK19TAN',
+    'WEAPON_GLOCK19X',
+    'WEAPON_GLOCK29AUTO',
+    'WEAPON_GLOCK40S',
+    'WEAPON_LONGARP',
+    'WEAPON_RMT590',
+    'WEAPON_TEC9',
+    'WEAPON_AR15',
+    'WEAPON_AR15FULL',
+    'WEAPON_AR15PRINTED',
+    'WEAPON_GLOCK19G1',
+    'WEAPON_FN509',
+    'WEAPON_GLOCK17G4T',
+    'WEAPON_GLOCKSEMI',
+    'WEAPON_GLOCKSEMIB',
+    'WEAPON_GLOCKSEMIG',
+    'WEAPON_GLOCKSEMIGR',
+    'WEAPON_GLOCKSEMIP',
+    'WEAPON_HKC45',
+    'WEAPON_HKMP5K',
+    'WEAPON_MB500',
+    'WEAPON_MB590',
+    'WEAPON_LESSLETHAL',
+    'WEAPON_LESSLAUNCHER',
+}

@@ -331,7 +331,8 @@ end)
 RegisterNetEvent('RealisticVehicleFailure:client:StartRepair', function(type)
 	local playerId = GetPlayerServerId(PlayerId())
     local vehicleId = GetVehiclePedIsIn(PlayerPedId(), false)
-	
+	local dirtLevel = exports.vehicleDirt:GetDirtLevel(vehicleId)
+
     if vehicleId == 0 then return v:SendErrorMessage(playerId, 'Bạn ~r~không ngồi~w~ trên phương tiện nào cả.') end
 	if exports.ox_inventory:GetItemCount('money') < 300 then return v:SendErrorMessage(GetPlayerServerId(PlayerId()), 'Bạn ~r~không có đủ $300~w~ để sửa xe.') end
 
@@ -349,8 +350,11 @@ RegisterNetEvent('RealisticVehicleFailure:client:StartRepair', function(type)
 	-- Wait(1000)
 	-- v:SendClientMessage(GetPlayerServerId(PlayerId()), 255, 255, 255, '~y~[Vehicle Repair]~s~ Bạn có thể xuống xe nhưng không được phép di chuyển phương tiện ra khỏi khu vực này.')
 	SetVehicleUndriveable(vehicleId,false)
-	-- SetVehicleFixed(vehicleId)
+	SetVehicleFixed(vehicleId)
 	
+	print(dirtLevel)
+	exports.vehicleDirt:GetDirtLevel(vehicleId, dirtLevel)
+
 	SetVehicleBodyHealth(vehicleId, 1000.0)
 	SetVehicleEngineHealth(vehicleId, 1000.0)
 	SetVehiclePetrolTankHealth(vehicleId, 1000.0)

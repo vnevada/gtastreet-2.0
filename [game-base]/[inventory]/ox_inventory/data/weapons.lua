@@ -7,6 +7,14 @@ return {
 			durability = 0.0,
 		},
 		
+		['WEAPON_PRESSURE1'] = {
+			label = 'Pressure Washer',
+			weight = 4000,
+			durability = 0.1,
+			ammoname = 'ammo-rifle',
+			infiniteAmmo = true,
+		},
+
 		--WEAPON_DIGISCANNER
 		['WEAPON_DIGISCANNER'] = {
 			label = 'Máy dò từ trường',

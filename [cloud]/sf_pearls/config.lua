@@ -1445,181 +1445,181 @@ Config.Kitchen = {
             prl_guppy = {
                 Id = 1,
                 ReceiveItem = 'prl_sliced_guppy',
-                Amount = {Min = 1, Max = 3},
+                Amount = {Min = 2, Max = 6},
                 Duration = {
-                    Min = 2000,
-                    Max = 6000
+                    Min = 4000,
+                    Max = 12000
                 }
             },
             prl_zebra_danio = {
                 Id = 2,
                 ReceiveItem = 'prl_sliced_zebra_danio',
-                Amount = {Min = 1, Max = 3},
+                Amount = {Min = 2, Max = 6},
                 Duration = {
-                    Min = 2000,
-                    Max = 6000
+                    Min = 4000,
+                    Max = 12000
                 }
             },
             prl_neon_tetra = {
                 Id = 3,
                 ReceiveItem = 'prl_sliced_neon_tetra',
-                Amount = {Min = 1, Max = 3},
+                Amount = {Min = 2, Max = 6},
                 Duration = {
-                    Min = 2000,
-                    Max = 6000
+                    Min = 4000,
+                    Max = 12000
                 }
             },
             prl_clownfish = {
                 Id = 4,
                 ReceiveItem = 'prl_sliced_clownfish',
-                Amount = {Min = 2, Max = 4},
+                Amount = {Min = 4, Max = 8},
                 Duration = {
-                    Min = 4000,
-                    Max = 8000
+                    Min = 8000,
+                    Max = 16000
                 }
             },
             prl_corydoras_catfish = {
                 Id = 5,
                 ReceiveItem = 'prl_sliced_corydoras_catfish',
-                Amount = {Min = 2, Max = 4},
+                Amount = {Min = 4, Max = 8},
                 Duration = {
-                    Min = 4000,
-                    Max = 8000
+                    Min = 8000,
+                    Max = 16000
                 }
             },
             prl_betta = {
                 Id = 6,
                 ReceiveItem = 'prl_sliced_betta',
-                Amount = {Min = 2, Max = 4},
+                Amount = {Min = 4, Max = 8},
                 Duration = {
-                    Min = 4000,
-                    Max = 8000
+                    Min = 8000,
+                    Max = 16000
                 }
             },
             prl_molly = {
                 Id = 7,
                 ReceiveItem = 'prl_sliced_molly',
-                Amount = {Min = 2, Max = 4},
+                Amount = {Min = 4, Max = 8},
                 Duration = {
-                    Min = 4000,
-                    Max = 8000
+                    Min = 8000,
+                    Max = 16000
                 }
             },
             prl_swordtail = {
                 Id = 8,
                 ReceiveItem = 'prl_sliced_swordtail',
-                Amount = {Min = 2, Max = 4},
+                Amount = {Min = 4, Max = 8},
                 Duration = {
-                    Min = 4000,
-                    Max = 8000
+                    Min = 8000,
+                    Max = 16000
                 }
             },
             prl_goldfish = {
                 Id = 9,
                 ReceiveItem = 'prl_sliced_goldfish',
-                Amount = {Min = 3, Max = 5},
+                Amount = {Min = 5, Max = 10},
                 Duration = {
-                    Min = 6000,
-                    Max = 10000
+                    Min = 10000,
+                    Max = 20000
                 }
             },
             prl_discus = {
                 Id = 10,
                 ReceiveItem = 'prl_sliced_discus',
-                Amount = {Min = 3, Max = 5},
+                Amount = {Min = 5, Max = 10},
                 Duration = {
-                    Min = 6000,
-                    Max = 10000
+                    Min = 10000,
+                    Max = 20000
                 }
             },
             prl_angelfish = {
                 Id = 11,
                 ReceiveItem = 'prl_sliced_angelfish',
-                Amount = {Min = 3, Max = 6},
-                Duration = {
-                    Min = 6000,
-                    Max = 12000
-                }
-            },
-            prl_gourami = {
-                Id = 12,
-                ReceiveItem = 'prl_sliced_gourami',
-                Amount = {Min = 4, Max = 6},
-                Duration = {
-                    Min = 8000,
-                    Max = 12000
-                }
-            },
-            prl_oscar = {
-                Id = 13,
-                ReceiveItem = 'prl_sliced_oscar',
-                Amount = {Min = 4, Max = 7},
-                Duration = {
-                    Min = 8000,
-                    Max = 14000
-                }
-            },
-            prl_koi = {
-                Id = 14,
-                ReceiveItem = 'prl_sliced_koi',
                 Amount = {Min = 5, Max = 8},
                 Duration = {
                     Min = 10000,
                     Max = 16000
                 }
             },
+            prl_gourami = {
+                Id = 12,
+                ReceiveItem = 'prl_sliced_gourami',
+                Amount = {Min = 5, Max = 8},
+                Duration = {
+                    Min = 10000,
+                    Max = 16000
+                }
+            },
+            prl_oscar = {
+                Id = 13,
+                ReceiveItem = 'prl_sliced_oscar',
+                Amount = {Min = 5, Max = 9},
+                Duration = {
+                    Min = 10000,
+                    Max = 18000
+                }
+            },
+            prl_koi = {
+                Id = 14,
+                ReceiveItem = 'prl_sliced_koi',
+                Amount = {Min = 7, Max = 10},
+                Duration = {
+                    Min = 14000,
+                    Max = 20000
+                }
+            },
             prl_grouper = {
                 Id = 15,
                 ReceiveItem = 'prl_sliced_grouper',
-                Amount = {Min = 6, Max = 9},
+                Amount = {Min = 8, Max = 12},
                 Duration = {
-                    Min = 12000,
-                    Max = 18000
+                    Min = 16000,
+                    Max = 24000
                 }
             },
             prl_salmon = {
                 Id = 16,
                 ReceiveItem = 'prl_sliced_salmon',
-                Amount = {Min = 6, Max = 10},
+                Amount = {Min = 8, Max = 14},
                 Duration = {
-                    Min = 12000,
-                    Max = 20000
+                    Min = 16000,
+                    Max = 28000
                 }
             },
             prl_swordfish = {
                 Id = 17,
                 ReceiveItem = 'prl_sliced_swordfish',
-                Amount = {Min = 8, Max = 12},
+                Amount = {Min = 10, Max = 15},
                 Duration = {
-                    Min = 16000,
-                    Max = 24000
+                    Min = 20000,
+                    Max = 30000
                 }
             },
             prl_tuna = {
                 Id = 18,
                 ReceiveItem = 'prl_sliced_tuna',
-                Amount = {Min = 8, Max = 12},
+                Amount = {Min = 10, Max = 15},
                 Duration = {
-                    Min = 16000,
-                    Max = 24000
+                    Min = 20000,
+                    Max = 30000
                 }
             },
             prl_marlin = {
                 Id = 19,
                 ReceiveItem = 'prl_sliced_marlin',
-                Amount = {Min = 10, Max = 14},
+                Amount = {Min = 14, Max = 18},
                 Duration = {
-                    Min = 20000,
-                    Max = 28000
+                    Min = 28000,
+                    Max = 36000
                 }
             },
             prl_shark = {
                 Id = 20,
                 ReceiveItem = 'prl_sliced_shark',
-                Amount = {Min = 12, Max = 16},
+                Amount = {Min = 14, Max = 18},
                 Duration = {
-                    Min = 24000,
-                    Max = 32000
+                    Min = 28000,
+                    Max = 36000
                 }
             }
         },
@@ -2827,7 +2827,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2847,7 +2847,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100},
+            Hunger = {Min = 90, Max = 100},
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2867,7 +2867,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2887,7 +2887,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2907,7 +2907,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2927,7 +2927,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2947,7 +2947,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2967,7 +2967,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -2987,7 +2987,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3007,7 +3007,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3027,7 +3027,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3047,7 +3047,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3067,7 +3067,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3087,7 +3087,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3107,7 +3107,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3127,7 +3127,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3147,7 +3147,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3167,7 +3167,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3187,7 +3187,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3207,7 +3207,7 @@ Config.Consumable = {
                 Max = 14000
             },
             DisableMovement = false,
-            Hunger = {Min = 80, Max = 100}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3229,7 +3229,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3249,7 +3249,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3269,7 +3269,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3289,7 +3289,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3309,7 +3309,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3329,7 +3329,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3349,7 +3349,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3369,7 +3369,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3389,7 +3389,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3409,7 +3409,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3429,7 +3429,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3449,7 +3449,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3469,7 +3469,7 @@ Config.Consumable = {
                 Max = 9000
             },
             DisableMovement = false,
-            Hunger = {Min = 45, Max = 65}, 
+            Hunger = {Min = 90, Max = 100}, 
             --Thirst = {Min = 0, Max = 0}, 
             --Stress = {Min = 0, Max = 0}, 
             --Armor  = {Min = 0, Max = 0},
@@ -3492,7 +3492,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink,
@@ -3512,7 +3512,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink,
@@ -3532,7 +3532,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink,
@@ -3552,7 +3552,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink,
@@ -3572,7 +3572,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink,
@@ -3593,7 +3593,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3613,7 +3613,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3633,7 +3633,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3653,7 +3653,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3673,7 +3673,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3694,7 +3694,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3714,7 +3714,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3734,7 +3734,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3754,7 +3754,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,
@@ -3774,7 +3774,7 @@ Config.Consumable = {
             },
             DisableMovement = false,
             --Hunger = {Min = 25, Max = 35}, 
-            Thirst = {Min = 45, Max = 65}, 
+            Thirst = {Min = 90, Max = 100}, 
             Stress = {Min = 5, Max = 10},
             --Armor  = {Min = 0, Max = 0},
             Animation = Config.ConsumableAnimation.Drink2,

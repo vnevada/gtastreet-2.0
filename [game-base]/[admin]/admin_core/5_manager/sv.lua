@@ -586,12 +586,24 @@ end)
 RegisterNetEvent('admin_core:giveItemWithMetadata', function(targetId, item, count, rawMetadata)
     local src = source
 
+    -- 1. Permission Check (CRITICAL SECURITY)
+    -- Assuming ESX here. If using QBCore/Ace, change this line.
+    local xPlayer = ESX.GetPlayerFromId(src)
+    if not xPlayer or xPlayer.getGroup() == 'user' then 
+        print(('[^1WARNING^7] Unauthorized ID %s tried to give items!'):format(src))
+        return 
+    end
+
+    -- 2. Ensure numbers are numbers (Fixes "invalid number" errors)
+    targetId = tonumber(targetId)
+    count = tonumber(count)
+
     print('[DEBUG] Event called by:', src)
     print('[DEBUG] Target:', targetId, 'Item:', item, 'Count:', count)
     print('[DEBUG] Raw Metadata String:', rawMetadata)
 
-    -- Clean/validate
-    if not GetPlayerName(targetId) then
+    -- 3. Validate Target existence
+    if not targetId or not GetPlayerName(targetId) then
         TriggerClientEvent('chat:addMessage', src, {
             color = { 255, 0, 0 },
             args = { "[Error]", "Target player not online or invalid." }
@@ -599,27 +611,26 @@ RegisterNetEvent('admin_core:giveItemWithMetadata', function(targetId, item, cou
         return
     end
 
-    -- Convert raw string into valid JSON (in case quotes got changed)
-    rawMetadata = rawMetadata:gsub("'", '"') -- just in case single quotes were passed
-
-    -- Attempt to decode
+    -- 4. JSON Decoding
+    -- We removed the replace "'" for '"' logic because it breaks words like "Dad's Phone".
     local ok, metadata = pcall(json.decode, rawMetadata)
 
     print('[DEBUG] JSON decode success:', ok)
-    print('[DEBUG] Parsed Metadata:', ok and json.encode(metadata) or 'N/A')
-
+    
     if not ok or type(metadata) ~= "table" then
+        print('[DEBUG] JSON Error:', metadata) -- When pcall fails, 'metadata' holds the error message
         TriggerClientEvent('chat:addMessage', src, {
             color = { 255, 100, 0 },
-            args = { "[Error]", "Invalid JSON metadata." }
+            args = { "[Error]", "Invalid JSON. Make sure to wrap keys in double quotes." }
         })
         return
     end
 
-    -- Add item with metadata
-    local added = exports.ox_inventory:AddItem(targetId, item, count, metadata)
+    -- 5. Give Item via Ox Inventory
+    -- Ox Inventory returns (success, response), so we capture both.
+    local success, response = exports.ox_inventory:AddItem(targetId, item, count, metadata)
 
-    if added then
+    if success then
         TriggerClientEvent('chat:addMessage', src, {
             color = { 0, 255, 0 },
             args = { "[GiveItem]", ("Gave %d x %s to ID %s."):format(count, item, targetId) }
@@ -627,7 +638,7 @@ RegisterNetEvent('admin_core:giveItemWithMetadata', function(targetId, item, cou
     else
         TriggerClientEvent('chat:addMessage', src, {
             color = { 255, 0, 0 },
-            args = { "[Error]", "Failed to give item. Inventory may be full or item is invalid." }
+            args = { "[Error]", "Failed: " .. (response or "Inventory full or invalid item.") }
         })
     end
 end)

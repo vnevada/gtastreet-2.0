@@ -1,0 +1,117 @@
+--[[
+    Thank you for using our script. We are happy to have you here. If you need help, you can join our Discord server.
+    https://discord.gg/zppUXj4JRm
+]]
+
+DreamLocales['pl'] = {
+    ['NotifyHeader'] = '🎅 Boże Narodzenie',
+
+    ['PickupSnowball'] = '❄️ Podniosłeś %s śnieżek!',
+    ['PickupSnowballCooldown'] = '❄️ Możesz ponownie podnieść śnieżki za kilka sekund!',
+    ['PickupSnowballLimit'] = '❄️ Osiągnąłeś limit śnieżek!',
+    ['PickupSnowballHelpNotify'] = 'Naciśnij ~g~E~s~, aby podnieść %s śnieżków!',
+
+    ['MoneyAccount'] = {
+        ['unknown'] = 'Nieznany portfel',
+        ['cash'] = 'Gotówka',
+        ['money'] = 'Pieniądze',
+        ['bank'] = 'Bank',
+        ['dirty_money'] = 'Brudne pieniądze'
+    },
+
+    ['Weapons'] = {
+        ['unknown'] = 'Nieznana broń',
+        ['weapon_pistol'] = 'Pistolecik',
+    },
+
+    ['PropPlacer'] = {
+        ['Rotate'] = 'Obróć +/-',
+        ['Cancel'] = 'Anuluj',
+        ['Place'] = 'Umieść'
+    },
+
+    ['PropSystem'] = {
+        ['TargetLabel'] = 'Szukaj prezentu',
+        ['ProgressBar'] = '🎁 Szukam prezentu',
+        ['ActivityPopup'] = {
+            ['snowman'] = 'Szukam prezentu...'
+        },
+        ['Success'] = {
+            ['PropSystemClaimedItem'] = '🎁 Znalazłeś %sx %s',
+            ['PropSystemClaimedWeapon'] = '🎁 Znalazłeś %s z %s nabojami',
+            ['PropSystemClaimedMoney'] = '🎁 Znalazłeś %s$ (%s)'
+        },
+        ['Error'] = {
+            ['PropSystemNotFound'] = '🎁 Prezent nie został znaleziony',
+            ['PropSystemAlreadyClaimed'] = '🎁 Prezent został już odebrany',
+        }
+    },
+
+    ['ChristmasTree'] = {
+        ['Decorate'] = {
+            ['TargetLabel'] = 'Ozdób choinkę',
+            ['ProgressBar'] = '🎄 Ozdabianie choinki',
+            ['ActivityPopup'] = 'Dekorowanie choinki...',
+        },
+        ['Success'] = {
+            ['ChristmasTreeDecorate'] = '🎄 Udało ci się ozdobić choinkę i zdobyć %s$'
+        },
+        ['Error'] = {
+            ['ChristmasTreeInvalid'] = '🎄 Choinka jest nieprawidłowa',
+            ['ChristmasTreeAlreadyDecorated'] = '🎄 Choinka została już ozdobiona'
+        }
+    },
+
+    ['ChristmasPresent'] = {
+        ['Claim'] = {
+            ['TargetLabel'] = 'Odbierz swój prezent',
+            ['ProgressBar'] = '🎁 Odbieranie prezentu',
+            ['ActivityPopup'] = 'Otwieranie prezentu...',
+        },
+        ['Success'] = {
+            ['ChristmasPresentItem'] = '🎁 Otrzymałeś %sx %s',
+            ['ChristmasPresentWeapon'] = '🎁 Otrzymałeś %s z %s nabojami',
+            ['ChristmasPresentMoney'] = '🎁 Otrzymałeś %s$ (%s)'
+        },
+        ['Error'] = {
+            ['ChristmasPresentInvalid'] = '🎁 Prezent jest nieprawidłowy',
+            ['ChristmasPresentAlreadyClaimed'] = '🎁 Prezent został już odebrany'
+        }
+    },
+
+    ['ChristmasSnowman'] = {
+        ['Build'] = {
+            ['Start'] = '❄️ Zbuduj teraz bałwana!',
+        },
+        ['Error'] = {
+            ['General'] = '❄️ Nie możesz teraz zbudować bałwana!',
+            ['AlreadyBuilding'] = '❄️ Już budujesz bałwana!',
+            ['InPropPlacer'] = '❄️ Już jesteś w narzędziu do stawiania obiektów!',
+            ['MaxCountReached'] = '❄️ Osiągnąłeś maksymalną liczbę bałwanów!',
+            ['NoCarrotItem'] = '❄️ Nie masz marchewki do zbudowania bałwana!',
+        }
+    },
+
+    ['AdventCalendar'] = {
+        ['Open'] = {
+            ['TargetLabel'] = 'Otwórz kalendarz adwentowy',
+            ['ProgressBar'] = '🎅 Otwieranie kalendarza adwentowego',
+            ['ActivityPopup'] = 'Otwieranie kalendarza...',
+        },
+        ['Status'] = {
+            ['Claimed'] = 'Odebrane',
+            ['NotClaimed'] = 'Nieodebrane',
+        },
+        ['Success'] = {
+            ['AdventCalendarItem'] = '🎅 Otrzymałeś %sx %s',
+            ['AdventCalendarWeapon'] = '🎅 Otrzymałeś %s z %s amunicji',
+            ['AdventCalendarMoney'] = '🎅 Otrzymałeś %s PLN (%s)'
+        },
+        ['Error'] = {
+            ['AdventCalendarNotToday'] = '🎅 Możesz odebrać tylko dzisiejszy prezent',
+            ['AdventCalendarNotDecember'] = '🎅 Kalendarz adwentowy dostępny jest tylko w grudniu',
+            ['AdventCalendarAlreadyClaimed'] = '🎅 Dzisiejszy prezent został już odebrany',
+            ['AdventCalendarNoReward'] = '🎅 Brak nagrody na dziś',
+        }
+    }
+}

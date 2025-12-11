@@ -7,14 +7,16 @@ dependency {
 
 
 shared_scripts {
-	'shared/weaponData.lua'
+	'shared/weaponData.lua',
+	'shared/config.lua',
 }
 
 
 client_scripts {
 	'recoil/Live.lua',
 	'recoil/sql.lua',
-	'Timer/client.lua'
+	'Timer/client.lua',
+	'preload/cl.lua'
 }
 
 

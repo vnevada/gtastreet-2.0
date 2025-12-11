@@ -24,7 +24,9 @@ server_scripts {
 
 client_scripts {
     '@ox_lib/init.lua',
+    'client/actor.lua',
     'test/client.lua',
+
 }
 
 files {
