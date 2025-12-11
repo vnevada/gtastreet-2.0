@@ -13,6 +13,42 @@
                 <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
                 <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
             </Item>
+            <Item key="WEAPON_G2CTX">
+                <WeaponClipSetHash>weapons@pistol_1h@gang</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@gang_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_gang_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
+            <Item key="WEAPON_GLOCK45">
+                <WeaponClipSetHash>weapons@pistol_1h@gang</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@gang_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_gang_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
+            <Item key="WEAPON_PFS9P80">
+                <WeaponClipSetHash>weapons@pistol_1h@gang</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@gang_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_gang_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
+            <Item key="WEAPON_SNUBNOSED">
+                <WeaponClipSetHash>weapons@pistol_1h@gang</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@gang_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_gang_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
             <Item key="WEAPON_PISTOL_MK2">
                 <WeaponClipSetHash>weapons@pistol_1h@gang</WeaponClipSetHash>
                 <WeaponClipSetStreamedHash>weapons@pistol_1h@gang_str</WeaponClipSetStreamedHash>
@@ -675,6 +711,42 @@
         <Fallback>Default</Fallback>
         <WeaponAnimations>
             <Item key="WEAPON_PISTOL">
+                <WeaponClipSetHash>weapons@pistol_1h@hillbilly</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@hillbilly_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_hillbilly_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
+            <Item key="WEAPON_G2CTX">
+                <WeaponClipSetHash>weapons@pistol_1h@hillbilly</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@hillbilly_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_hillbilly_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
+            <Item key="WEAPON_GLOCK45">
+                <WeaponClipSetHash>weapons@pistol_1h@hillbilly</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@hillbilly_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_hillbilly_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
+            <Item key="WEAPON_PFS9P80">
+                <WeaponClipSetHash>weapons@pistol_1h@hillbilly</WeaponClipSetHash>
+                <WeaponClipSetStreamedHash>weapons@pistol_1h@hillbilly_str</WeaponClipSetStreamedHash>
+                <FiringVariationsStandingClipSetHash>combat_fire_variations_hillbilly_pistol_1H</FiringVariationsStandingClipSetHash>
+                <MotionFilterHash>BothArms_filter</MotionFilterHash>
+                <UseLeftHandIKAllowTags value="true" />
+                <SwapWeaponFilterHash>RightArm_NoSpine_filter</SwapWeaponFilterHash>
+                <SwapWeaponInLowCoverFilterHash>RightArm_NoSpine_filter</SwapWeaponInLowCoverFilterHash>
+            </Item>
+            <Item key="WEAPON_SNUBNOSED">
                 <WeaponClipSetHash>weapons@pistol_1h@hillbilly</WeaponClipSetHash>
                 <WeaponClipSetStreamedHash>weapons@pistol_1h@hillbilly_str</WeaponClipSetStreamedHash>
                 <FiringVariationsStandingClipSetHash>combat_fire_variations_hillbilly_pistol_1H</FiringVariationsStandingClipSetHash>

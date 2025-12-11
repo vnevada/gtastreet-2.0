@@ -78,15 +78,10 @@ exports.ox_target:addGlobalVehicle({
         canInteract = function(entity, distance, coords, name, bone)
             for i = -1, GetVehicleMaxNumberOfPassengers(entity) - 1 do
                 local ped = GetPedInVehicleSeat(entity, i)
-                if ped ~= 0 then
-                    if IsPedDeadOrDying(ped, 1) then
+                if ped ~= 0 and IsPedAPlayer(ped) then
+                    local targetId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(ped))
+                    if targetId ~= -1 and isPlayerInjured(targetId) then
                         return true
-                    end
-                    if IsPedAPlayer(ped) then
-                        local targetId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(ped))
-                        if targetId ~= -1 and isPlayerInjured(targetId) then
-                            return true
-                        end
                     end
                 end
             end
@@ -94,86 +89,33 @@ exports.ox_target:addGlobalVehicle({
         end,
         onSelect = function(data)
             local vehicle = data.entity
-            local occupants = {}
+            local injuredPeds = {}
             local options = {}
 
             for i = -1, GetVehicleMaxNumberOfPassengers(vehicle) - 1 do
                 local ped = GetPedInVehicleSeat(vehicle, i)
-                if ped ~= 0 then
-                    local isDead = IsPedDeadOrDying(ped, 1)
-                    local isInjured = false
-                    local targetId = -1
-
-                    if IsPedAPlayer(ped) then
-                        targetId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(ped))
-                        if targetId ~= -1 then
-                            isInjured = isPlayerInjured(targetId)
-                        end
-                    end
-
-                    if isDead or isInjured then
-                        table.insert(occupants, { id = targetId, ped = ped, isDead = isDead, isInjured = isInjured })
+                if ped ~= 0 and IsPedAPlayer(ped) then
+                    local targetId = GetPlayerServerId(NetworkGetPlayerIndexFromPed(ped))
+                    if targetId ~= -1 and isPlayerInjured(targetId) then
+                        table.insert(injuredPeds, { id = targetId, ped = ped })
                     end
                 end
             end
 
-            if #occupants == 0 then
-                lib.notify({ type = 'error', title = 'Lỗi', description = 'Không có ai bị thương hoặc đã chết trong xe.' })
+            if #injuredPeds == 0 then
+                lib.notify({ type = 'error', title = 'Lỗi', description = 'Không có ai bị thương trong xe.' })
                 return
             end
 
-            local function removeDeadPed(ped, vehicle)
-                NetworkRequestControlOfEntity(ped)
-                CreateThread(function()
-                    local i = 0
-                    while not NetworkHasControlOfEntity(ped) and i < 100 do
-                        Wait(10)
-                        i = i + 1
-                    end
-                    if NetworkHasControlOfEntity(ped) then
-                        local pos = GetOffsetFromEntityInWorldCoords(vehicle, 1.5, 0.0, 0.5)
-                        local foundGround, groundZ = GetGroundZFor_3dCoord(pos.x, pos.y, pos.z, false)
-                        if foundGround then
-                            pos = vector3(pos.x, pos.y, groundZ)
-                        end
-                        SetEntityCoords(ped, pos.x, pos.y, pos.z, false, false, false, true)
-                        SetEntityAsNoLongerNeeded(ped)
-                    end
-                end)
-            end
-
-            if #occupants == 1 then
-                local occupant = occupants[1]
-                if occupant.id ~= -1 and occupant.isInjured and not occupant.isDead then
-                    TriggerServerEvent('vPutinseat:server:requestTakeOutVehicle', occupant.id)
-                else -- Dead non-player ped or dead player
-                    removeDeadPed(occupant.ped, vehicle)
-                end
+            if #injuredPeds == 1 then
+                TriggerServerEvent('vPutinseat:server:requestTakeOutVehicle', injuredPeds[1].id)
             else
-                for _, p in ipairs(occupants) do
-                    local title
-                    if p.id ~= -1 then
-                        title = ('Người chơi ID: %s'):format(p.id)
-                    else
-                        title = 'Người đã chết'
-                    end
-
-                    local description
-                    if p.isDead then
-                        description = 'Kéo người chết này ra khỏi xe'
-                    else
-                        description = 'Kéo người bị thương này ra khỏi xe'
-                    end
-
+                for _, p in ipairs(injuredPeds) do
                     table.insert(options, {
-                        title = title,
-                        description = description,
+                        title = ('Người chơi ID: %s'):format(p.id),
+                        description = 'Kéo người này ra khỏi xe',
                         onSelect = function()
-                            if p.id ~= -1 and p.isInjured and not p.isDead then
-                                TriggerServerEvent('vPutinseat:server:requestTakeOutVehicle', p.id)
-                            else
-                                removeDeadPed(p.ped, vehicle)
-                            end
+                            TriggerServerEvent('vPutinseat:server:requestTakeOutVehicle', p.id)
                         end
                     })
                 end

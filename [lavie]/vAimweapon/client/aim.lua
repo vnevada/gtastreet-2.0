@@ -26,13 +26,13 @@ end)
 
 if DATA_AIM.command then
     RegisterCommand(DATA_AIM.command, function(source, args, rawCommand)
-        if LocalPlayer.state.Premium then
-            setAimAnim(args[1])
-        else
-            TriggerEvent("chat:addMessage", {
-                args = { "Bạn không có premium để sử dụng lệnh này." }
-            })
-        end
+        -- if LocalPlayer.state.Premium then 
+        setAimAnim(args[1])
+        -- else
+        --     TriggerEvent("chat:addMessage", {
+        --         args = { "Bạn không có premium để sử dụng lệnh này." }
+        --     })
+        -- end
     end, false)
 
     TriggerEvent("chat:addSuggestion", ("/%s"):format(DATA_AIM.command), "Weapon aim animation", {
