@@ -26,7 +26,6 @@ ui_page "ui/index.html"
 
 shared_scripts {
     "@ox_lib/init.lua",
-    '@vCore/shared/init.lua',
     "shared/bridge.lua"
 }
 

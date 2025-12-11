@@ -1,5 +1,4 @@
 RegisterServerEvent("clientCuff:syncCuff", function(target, heading)
-    Player(target).state:set('handCuff', true, true)
     TriggerClientEvent("clientCuff:playAggressiveCuff", target, heading)
     TriggerClientEvent("clientCuff:playCuffAnimPolice", source)
     SetTimeout(600, function()
@@ -8,7 +7,6 @@ RegisterServerEvent("clientCuff:syncCuff", function(target, heading)
 end)
 
 RegisterServerEvent("clientCuff:syncUncuff", function(target)
-    Player(target).state:set('handCuff', false, true)
     TriggerClientEvent("clientCuff:playUncuffAnimPolice", source)
     TriggerClientEvent("clientCuff:setCuffed", target, false)
 end)

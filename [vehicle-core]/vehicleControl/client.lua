@@ -33,13 +33,6 @@ RegisterNetEvent('VehicleControl:client:AddKey', function(keyplate)
     TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), keyplate)
 end)
 
-
-local function ClientAddKey(keyplate)
-    TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), keyplate)
-end
-exports('ClientAddKey', ClientAddKey)
-
-
 RegisterNetEvent('VehicleControl:client:RemoveKey', function(keyplate)
     local playerId = GetPlayerServerId(PlayerId())
     local inv = exports.ox_inventory:GetPlayerItems()

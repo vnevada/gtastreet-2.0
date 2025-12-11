@@ -1,0 +1,56 @@
+Thanks for purchasing our Fiv3Devs Headquarters!
+
+Do NOT change the folder's name or the script will stop working.
+
+-------------------------------------------------------------------------------------------
+
+How to install:
+
+https://youtu.be/-ykzLXsntpc
+
+-------------------------------------------------------------------------------------------
+
+If you have the "online-interiors" IPL Loader go to:
+online-interiors/client/maps/mpsecurity
+
+Line 401   -- -- LITTLE SEOUL AGENCY
+
+comment out starting 401 to line 520
+
+    -- -- RequestIpl("sf_int_placement_sec_interior_0_dlc_office_secmilo") 
+
+-------------------------------------------------------------------------------------------
+
+GAME BUILD 2545 IS REQUIRED! How to update?
+
+You should have, in your server.cfg file, a string that says:
+
+- set sv_enforceGameBuild xxxx
+
+replace xxxx with 2545 or newer. 
+
+If you don't have it, please add
+
+- set sv_enforceGameBuild 2545
+
+to your server.cfg. 
+
+IT IS possible to play it with a version prior to 2545 but you'll have to add all the DLC files from The Contract to the stream folder.
+
+-------------------------------------------------------------------------------------------
+
+How to change logos:
+
+https://www.youtube.com/watch?v=w7fUTrDcF64
+
+-------------------------------------------------------------------------------------------
+
+How to change language to the elevator script:
+
+You can now open file config.lua inside "script\client-side" and change the text to whatever you want
+
+-------------------------------------------------------------------------------------------
+
+Thank you!
+
+If you need any additional help, feel free to open a ticket on our Discord here: https://discord.gg/8shfvxsPDg or https://discord.gg/fiv3devs

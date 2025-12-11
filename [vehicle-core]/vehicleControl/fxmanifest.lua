@@ -1,13 +1,8 @@
-fx_version 'adamant'
-game 'gta5'
-lua54 'yes'
+fx_version  'adamant'
+game        'gta5'
+lua54       'yes'
 
 author 'v.cartier'
-
-shared_scripts {
-    '@ox_lib/init.lua',
-    '@es_extended/imports.lua',
-}
 
 client_scripts {
     'client.lua',
@@ -18,9 +13,11 @@ server_scripts {
     'server.lua',
 }
 
-server_exports {
-    'SetVehicleEngine',
-    'SetPlayerKeys'
+export {
+    'SetVehicleEngine'
 }
 
-client_export 'ClientAddKey'
+shared_scripts {
+    '@ox_lib/init.lua',
+    '@es_extended/imports.lua',
+}

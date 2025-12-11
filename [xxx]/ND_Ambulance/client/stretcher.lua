@@ -200,7 +200,7 @@ ox_target:addGlobalPlayer({
     {
         name = "ND_Ambulance:pickupStretcher",
         icon = "fa-solid fa-download",
-        label = "Place on stretcher",
+        label = "Đặt lên cáng",
         distance = 1.5,
         canInteract = function(entity, distance, coords, name, bone)
             return isTargetEligible3(entity) and getClosestStretcher(coords)
@@ -216,7 +216,7 @@ ox_target:addModel(getTargetStretcherModels(), {
     {
         name = "ND_Ambulance:pickupStretcher",
         icon = "fa-solid fa-hand",
-        label = "Move stretcher",
+        label = "Di chuyển cáng",
         distance = 3.0,
         canInteract = function(entity)
             return isModelRaised(entity)
@@ -232,7 +232,7 @@ ox_target:addModel(getTargetStretcherModels(), {
     {
         name = "ND_Ambulance:raisedStretcher",
         icon = "fa-solid fa-arrow-up",
-        label = "Raise stretcher",
+        label = "Nâng cáng lên",
         distance = 3.0,
         canInteract = function(entity)
             return not isModelRaised(entity)
@@ -248,7 +248,7 @@ ox_target:addModel(getTargetStretcherModels(), {
     {
         name = "ND_Ambulance:lowerStretcher",
         icon = "fa-solid fa-arrow-down",
-        label = "Lower stretcher",
+        label = "Hạ cáng xuống",
         distance = 3.0,
         canInteract = function(entity)
             return isModelRaised(entity)
@@ -264,7 +264,7 @@ ox_target:addModel(getTargetStretcherModels(), {
     {
         name = "ND_Ambulance:removeFromStretcher",
         icon = "fa-solid fa-hand",
-        label = "Remove from stretcher",
+        label = "Đưa khỏi cáng",
         distance = 3.0,
         canInteract = function(entity)
             local state = Entity(entity).state
@@ -275,6 +275,41 @@ ox_target:addModel(getTargetStretcherModels(), {
             TriggerServerEvent("ND_Ambulance:removePlayerFromStretcher", NetworkGetNetworkIdFromEntity(data.entity))
         end
     },
+    {
+        name = "ND_Ambulance:deleteStretcher",
+        icon = "fa-solid fa-trash",
+        label = "Xóa cáng",
+        distance = 3.0,
+        canInteract = function(entity)
+            if not DoesEntityExist(entity) then return false end
+
+            local state = Entity(entity).state
+            if state.ambulanceStretcherPlayer then return false end
+
+            local attachedVeh = GetEntityAttachedTo(entity)
+            if attachedVeh ~= 0 and DoesEntityExist(attachedVeh) then
+                local vehState = Entity(attachedVeh).state
+                if vehState and vehState.hasStretcher then
+                    return false
+                end
+            end
+
+            return true
+        end,
+        onSelect = function(data)
+            if not data or not data.entity then return end
+            local entity = data.entity
+
+            if NetworkGetEntityOwner(entity) ~= cache.playerId then
+                lib.notify({ type = "error", description = "Bạn không có quyền xóa stretcher này." })
+                return
+            end
+
+            DeleteEntity(entity)
+            lib.notify({ type = "success", description = "Đã xóa stretcher." })
+        end
+    },
+
 })
 
 ox_target:addModel(getTargetAmbulanceModels(), {

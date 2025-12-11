@@ -30,7 +30,7 @@ Config.ProteinEffectTime = 300000 -- 1 minute
 
 Config.RemoveSkills = true -- Removes skills when not in use according to ıpdate frequency Time : UpdateFrequency . 1000 
 Config.UpdateFrequency = 1080 -- Seconds interval between removing values 
-Config.GainedSkillAmount = {"0.0001", "0.0002", "0.0003", "0.0004", "0.0005" }
+Config.GainedSkillAmount = {"0.0001", "0.0002", "0.0003", "0.0004", "0.0005"}
 Config.MiniGame = {
     ["difficulty"] = "custom", -- it is not recommended to change this feature
     ["keycharacter"] = "H",

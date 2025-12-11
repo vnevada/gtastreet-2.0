@@ -5,12 +5,12 @@ local vCore
 
 CreateThread(function()
     while GetResourceState('vCore') ~= 'started' do
-        Wait(100)
+        Wait(1000)
     end
 
     repeat
         vCore = exports['vCore']:getCore()
-        Wait(100)
+        Wait(1000)
     until vCore ~= nil
 
     print('[v] vCore loaded successfully!')

@@ -95,7 +95,7 @@ Config.PhoneOffset = vector3(0.0, -0.005, 0.0) -- the offset of the phone when a
 Config.DisableOpenNUI = true -- disable the phone from opening if another script has NUI focus?
 
 Config.DynamicIsland = true -- if enabled, the phone will have a Iphone 14 Pro inspired Dynamic Island.
-Config.SetupScreen = true -- if enabled, the phone will have a setup screen when the player first uses the phone.
+Config.SetupScreen = false -- if enabled, the phone will have a setup screen when the player first uses the phone.
 
 Config.AutoDisableSparkAccounts = true -- automatically disable inactive spark accounts? This can be set to the amount of days the account needs to be inactive to disable it, or true to disable after 7 days.
 Config.AutoDeleteNotifications = true -- notifications that are more than X hours old, will be deleted. set to false to disable. if set to true, it will delete 1 week old notifications.

@@ -1,18 +1,18 @@
 local vfunc = exports.core_function
 
--- local vCore
--- CreateThread(function()
---     while GetResourceState('vCore') ~= 'started' do
---         Wait(100)
---     end
+local vCore
+CreateThread(function()
+    while GetResourceState('vCore') ~= 'started' do
+        Wait(100)
+    end
 
---     repeat
---         vCore = exports['vCore']:getCore()
---         Wait(100)
---     until vCore ~= nil
+    repeat
+        vCore = exports['vCore']:getCore()
+        Wait(100)
+    until vCore ~= nil
 
---     print('[v] vCore loaded successfully!')
--- end)
+    print('[v] vCore loaded successfully!')
+end)
 
 local zones = { ['AIRP'] = "Los Santos International Airport", ['ALAMO'] = "Alamo Sea", ['ALTA'] = "Alta", ['ARMYB'] = "Fort Zancudo", ['BANHAMC'] = "Banham Canyon Dr", ['BANNING'] = "Banning", ['BEACH'] = "Vespucci Beach", ['BHAMCA'] = "Banham Canyon", ['BRADP'] = "Braddock Pass", ['BRADT'] = "Braddock Tunnel", ['BURTON'] = "Burton", ['CALAFB'] = "Calafia Bridge", ['CANNY'] = "Raton Canyon", ['CCREAK'] = "Cassidy Creek", ['CHAMH'] = "Chamberlain Hills", ['CHIL'] = "Vinewood Hills", ['CHU'] = "Chumash", ['CMSW'] = "Chiliad Mountain State Wilderness", ['CYPRE'] = "Cypress Flats", ['DAVIS'] = "Davis", ['DELBE'] = "Del Perro Beach", ['DELPE'] = "Del Perro", ['DELSOL'] = "La Puerta", ['DESRT'] = "Grand Senora Desert", ['DOWNT'] = "Downtown", ['DTVINE'] = "Downtown Vinewood", ['EAST_V'] = "East Vinewood", ['EBURO'] = "El Burro Heights", ['ELGORL'] = "El Gordo Lighthouse", ['ELYSIAN'] = "Elysian Island", ['GALFISH'] = "Galilee", ['GOLF'] = "GWC and Golfing Society", ['GRAPES'] = "Grapeseed", ['GREATC'] = "Great Chaparral", ['HARMO'] = "Harmony", ['HAWICK'] = "Hawick", ['HORS'] = "Vinewood Racetrack", ['HUMLAB'] = "Humane Labs and Research", ['JAIL'] = "Bolingbroke Penitentiary", ['KOREAT'] = "Little Seoul", ['LACT'] = "Land Act Reservoir", ['LAGO'] = "Lago Zancudo", ['LDAM'] = "Land Act Dam", ['LEGSQU'] = "Legion Square", ['LMESA'] = "La Mesa", ['LOSPUER'] = "La Puerta", ['MIRR'] = "Mirror Park", ['MORN'] = "Morningwood", ['MOVIE'] = "Richards Majestic", ['MTCHIL'] = "Mount Chiliad", ['MTGORDO'] = "Mount Gordo", ['MTJOSE'] = "Mount Josiah", ['MURRI'] = "Murrieta Heights", ['NCHU'] = "North Chumash", ['NOOSE'] = "N.O.O.S.E", ['OCEANA'] = "Pacific Ocean", ['PALCOV'] = "Paleto Cove", ['PALETO'] = "Paleto Bay", ['PALFOR'] = "Paleto Forest", ['PALHIGH'] = "Palomino Highlands", ['PALMPOW'] = "Palmer-Taylor Power Station", ['PBLUFF'] = "Pacific Bluffs", ['PBOX'] = "Pillbox Hill", ['PROCOB'] = "Procopio Beach", ['RANCHO'] = "Rancho", ['RGLEN'] = "Richman Glen", ['RICHM'] = "Richman", ['ROCKF'] = "Rockford Hills", ['RTRAK'] = "Redwood Lights Track", ['SANAND'] = "San Andreas", ['SANCHIA'] = "San Chianski Mountain Range", ['SANDY'] = "Sandy Shores", ['SKID'] = "Mission Row", ['SLAB'] = "Stab City", ['STAD'] = "Maze Bank Arena", ['STRAW'] = "Strawberry", ['TATAMO'] = "Tataviam Mountains", ['TERMINA'] = "Terminal", ['TEXTI'] = "Textile City", ['TONGVAH'] = "Tongva Hills", ['TONGVAV'] = "Tongva Valley", ['VCANA'] = "Vespucci Canals", ['VESP'] = "Vespucci", ['VINE'] = "Vinewood", ['WINDF'] = "Ron Alternates Wind Farm", ['WVINE'] = "West Vinewood", ['ZANCUDO'] = "Zancudo River", ['ZP_ORT'] = "Port of South Los Santos", ['ZQ_UAR'] = "Davis Quartz" }
 
@@ -487,7 +487,7 @@ function SpawnVehicle(vehiclePlate, vehicleName, boolen, nCoords)
 						end
 
 						local vMod = json.decode(vehicle.mods)
-						vCore.Util.DumpTable(vMod)
+						print(DumpTable(vMod))
 						if vMod and type(vMod) == "table" and next(vMod) then
 
 							------------------ COLORS ------------------
@@ -1209,26 +1209,34 @@ function MechGarageInfo(playerId, data)
 end
 
 
-vCore.Actor.Create({
-    model = 'g_m_y_ballasout_01',
-    coords = vec3(-472.13, -627.31, 30.17),
-    heading = 355.0,
-    anim = { 
-        dict = 'amb@world_human_smoking@male@male_a@idle_a', 
-        clip = 'idle_a' 
-    },
-    options = {
-        {
-            label = 'Open Menu Car',
-			icon = 'fa-solid fa-comment',
-			distance = 2.5,
-            onSelect = function()
-                Panel:VehicleMenu('personal')
-				vCore.UI.Notify({title = 'Acess Menu' , position = "bottom"})
-				
-            end
-        }
-    }
-})
 
 
+function DumpTable(table, nb)
+	if nb == nil then
+		nb = 0
+	end
+
+	if type(table) == 'table' then
+		local s = ''
+		for _ = 1, nb + 1, 1 do
+			s = s .. "    "
+		end
+
+		s = '{\n'
+		for k, v in pairs(table) do
+			if type(k) ~= 'number' then k = '"' .. k .. '"' end
+			for _ = 1, nb, 1 do
+				s = s .. "    "
+			end
+			s = s .. '[' .. k .. '] = ' .. DumpTable(v, nb + 1) .. ',\n'
+		end
+
+		for _ = 1, nb, 1 do
+			s = s .. "    "
+		end
+
+		return s .. '}'
+	else
+		return tostring(table)
+	end
+end

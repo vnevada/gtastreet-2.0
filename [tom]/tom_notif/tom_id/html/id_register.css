@@ -1,0 +1,1624 @@
+/* 🌙 Dark Mode (mặc định) */
+:root {
+    --bg-primary: #1E1E1E;
+    --bg-secondary: #2E2E2E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #CCCCCC;
+    --accent-color: #2196F3;
+    --accent-hover: #1976D2;
+    --border-color: #3A3A3A;
+    --input-bg: #3A3A3A;
+    --button-secondary-bg: #4A4A4A;
+    --button-secondary-hover: #5A5A5A;
+    --danger-color: #FF5252;
+    --success-color: #4CAF50;
+    --warning-color: #FFA000;
+    /* Thêm màu vàng cho pending */
+}
+
+/* ☀️ Light Mode khi body có class light-mode */
+body.light-mode {
+    --bg-primary: #F4F6F9;
+    /* ✅ nền tổng (xám xanh nhạt) */
+    --bg-secondary: #FFFFFF;
+    /* ✅ thẻ, sidebar trắng */
+    --text-primary: #1E1E1E;
+    /* ✅ chữ đen vừa phải */
+    --text-secondary: #555555;
+    /* ✅ chữ phụ */
+    --accent-color: #3366CC;
+    /* ✅ nút xanh đẹp */
+    --accent-hover: #274B8F;
+    /* ✅ hover đậm hơn */
+    --border-color: #E0E0E0;
+    --input-bg: #FFFFFF;
+    --button-secondary-bg: #F0F0F0;
+    --button-secondary-hover: #E0E0E0;
+    --danger-color: #E53935;
+    --success-color: #43A047;
+    --warning-color: #FFC107;
+    /* Thêm màu vàng cho pending */
+}
+
+/* Base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: transparent;
+    /* Quan trọng: Để nền game hiển thị qua */
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    /* Căn giữa ngang */
+    align-items: center;
+    /* Căn giữa dọc */
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Container chính của giao diện - Điều chỉnh để hiển thị ở giữa màn hình */
+.container {
+    display: flex;
+    width: 80vw;
+    /* Chiếm 80% chiều rộng viewport */
+    max-width: 1440px;
+    /* Giới hạn chiều rộng tối đa */
+    height: calc(70vw * 9 / 16);
+    /* Chiều cao theo tỷ lệ 16:9 của chiều rộng */
+    max-height: 80vh;
+    /* Giới hạn chiều cao tối đa để tránh tràn màn hình */
+    background-color: var(--bg-primary);
+    /* Màu nền chính */
+    border-radius: 15px;
+    /* Bo góc mềm mại cho toàn bộ giao diện */
+    overflow: hidden;
+    /* Đảm bảo nội dung không tràn ra ngoài các góc bo */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    /* Thêm bóng đổ để nổi bật */
+    border: 1px solid var(--border-color);
+    /* Thêm viền nhẹ */
+
+    /* Thêm animation khi hiện/ẩn */
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Lớp để ẩn giao diện */
+.container.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+    /* Ngăn chặn tương tác khi ẩn */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--bg-secondary);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar .logo i {
+    font-size: 28px;
+}
+
+.navigation ul {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    color: var(--text-secondary);
+}
+
+.nav-item i {
+    font-size: 18px;
+    margin-right: 15px;
+}
+
+.nav-item span {
+    font-weight: 500;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: var(--accent-color);
+    color: var(--text-primary);
+}
+
+.nav-item.active i {
+    color: var(--text-primary);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    /* Pushes content to the bottom */
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.theme-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.theme-toggle i {
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.theme-toggle .active {
+    color: var(--accent-color);
+}
+
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    /* Allows scrolling for main content */
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: var(--text-primary);
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--text-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+    background-color: var(--button-secondary-bg);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--button-secondary-hover);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: var(--text-primary);
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+}
+
+/* Search Bar */
+.search-bar {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    /* Left padding for icon */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-bar input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-bar input:focus {
+    border-color: var(--accent-color);
+}
+
+.search-bar i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+}
+
+/* Cards */
+.card {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-bottom: 25px;
+    /* Spacing between cards */
+}
+
+/* Data Table */
+.data-table-card {
+    overflow-x: auto;
+    /* Allows horizontal scrolling for tables */
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    /* For rounded corners on rows */
+    border-spacing: 0;
+}
+
+thead th {
+    background-color: var(--table-header-bg);
+    color: var(--text-secondary);
+    text-align: left;
+    padding: 15px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Apply border-radius to the first and last header cells */
+thead tr th:first-child {
+    border-top-left-radius: 8px;
+}
+
+thead tr th:last-child {
+    border-top-right-radius: 8px;
+}
+
+
+tbody td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 15px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+    /* No border for the last row */
+}
+
+tbody tr:hover {
+    background-color: rgba(var(--accent-color-rgb), 0.1);
+    /* Slightly highlight row on hover */
+}
+
+/* Status tags */
+.status-tag {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+    display: inline-block;
+    /* For proper padding */
+}
+
+.status-tag.approved {
+    /* Đổi active thành approved */
+    background-color: var(--success-color);
+    color: white;
+}
+
+.status-tag.rejected {
+    /* Đổi inactive thành rejected */
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.status-tag.pending {
+    /* Thêm pending */
+    background-color: var(--warning-color);
+    color: #333;
+    /* Chữ màu tối hơn cho nền vàng */
+}
+
+
+/* Actions in table */
+.actions button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+    transition: color 0.2s;
+}
+
+.actions button:hover {
+    color: var(--accent-color);
+}
+
+.actions button.delete-btn:hover {
+    color: var(--danger-color);
+}
+
+.modal-content h2 {
+    color: var(--text-primary);
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.modal-content .close-button {
+    color: var(--text-secondary);
+    font-size: 30px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-content .close-button:hover,
+.modal-content .close-button:focus {
+    color: var(--text-primary);
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="time"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus,
+.form-group input[type="time"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+    /* Allow vertical resizing */
+    min-height: 80px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* View switching */
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 80px;
+        /* Collapse sidebar */
+        padding: 15px 10px;
+    }
+
+    .sidebar .logo span,
+    .nav-item span {
+        display: none;
+        /* Hide text */
+    }
+
+    .nav-item {
+        justify-content: center;
+        margin-right: 0;
+    }
+
+    .nav-item i {
+        margin-right: 0;
+    }
+
+    .sidebar-footer .theme-toggle span {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    /* Adjust container size for smaller screens if needed */
+    .container {
+        width: 90vw;
+        height: calc(90vw * 9 / 16);
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .modal-content h2 {
+        font-size: 20px;
+    }
+
+    .container {
+        width: 95vw;
+        height: calc(95vw * 9 / 16);
+    }
+}
+
+.card-grid {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.card-option {
+    flex: 1;
+    min-width: 240px;
+    background-color: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.card-option:hover {
+    transform: translateY(-5px);
+    background-color: var(--accent-hover);
+}
+
+.card-option .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-option h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.card-option .code-tag {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-option p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.status-active {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.status-inactive {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.actions i {
+    font-size: 18px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.actions i:hover {
+    color: var(--accent-color);
+}
+
+/* Ẩn cho non-admin */
+.admin-only {
+    display: none;
+}
+
+body.admin .admin-only {
+    display: flex;
+}
+
+.carousel-container {
+    margin-top: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 120px;
+    /* 👈 Khoảng cách mũi tên rộng hơn */
+    position: relative;
+}
+
+.carousel-container img {
+    width: 350px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s ease;
+}
+
+.carousel-arrow {
+    font-size: 30px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.carousel-arrow:hover {
+    color: var(--accent-color);
+}
+
+.carousel-preview {
+    text-align: center;
+}
+
+.carousel-caption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.profile-form {
+    display: flex;
+    gap: 30px;
+    background-color: var(--bg-secondary);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.avatar-section {
+    flex: 0 0 150px;
+    text-align: center;
+}
+
+.avatar-section img {
+    width: 140px;
+    height: 140px;
+    border-radius: 8px;
+    /* hoặc 0 nếu bạn muốn góc vuông hoàn toàn */
+    object-fit: cover;
+    border: 2px solid var(--accent-color);
+    cursor: pointer;
+}
+
+.info-section {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+}
+
+.form-group.two-col {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.custom-popup {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(50, 50, 50, 0.95);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+}
+
+.custom-popup.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.custom-popup.show {
+    opacity: 1;
+}
+
+.close-button-ui {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-button-ui:hover {
+    color: var(--danger-color);
+    /* sẽ hiện màu đỏ */
+}
+
+.police-only {
+    display: none;
+}
+
+.modal.hidden {
+    display: none !important;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 25px;
+    z-index: 1000;
+    display: none;
+    width: 400px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal:not(.hidden) {
+    display: block;
+}
+
+.modal .close-button {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+#submissionDetails img {
+    display: block;
+    margin-top: 15px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.btn-sm {
+    display: flex;
+    /* 👈 để icon + text cùng trục ngang */
+    align-items: center;
+    /* 👈 căn giữa icon theo chiều cao */
+    justify-content: center;
+    padding: 6px 14px;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.btn,
+.btn-sm {
+    display: inline-flex;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    /* 👈 căn giữa ngang */
+    align-items: center;
+    /* 👈 căn giữa dọc */
+    gap: 10px;
+    height: 100%;
+}
+
+.avatar-label {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.avatar-label img {
+    display: block;
+}
+
+.avatar-label input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+table th:last-child,
+table td:last-child,
+table th:nth-last-child(2),
+table td:nth-last-child(2) {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.badge-collected {
+    font-size: 12px;
+    color: #ccc;
+    padding: 2px 6px;
+    background-color: #2e2e2e;
+    border-radius: 4px;
+}
+
+/* ===== ID CARD CSS START ===== */
+#idCardUI {
+    width: 1920px;
+    height: 1080px;
+    background: transparent;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Thẻ chính của ID Card */
+#idCardUI .id-card {
+    width: 400px;
+    height: 250px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url('background.png');
+    /* nền trong thẻ */
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+@font-face {
+    font-family: 'Karstar';
+    src: url('Karstar.ttf') format('truetype');
+}
+
+.ui-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.id-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.945);
+    /* lớp làm sáng ID */
+    z-index: 0;
+}
+
+/* Nền watermark mờ bên trong ID */
+.id-watermark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Cờ đặt góc trái trên cùng */
+.flags-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+.flags {
+    display: flex;
+    gap: 6px;
+}
+
+.flags img {
+    width: 38px;
+    height: 26px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.flag-text {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.2;
+}
+
+.flag-text .line1 {
+    font-size: 11px;
+    font-weight: 900;
+    color: #444;
+}
+
+.flag-text .line2 {
+    font-size: 9px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* ✅ Bọc cả hình + text */
+.flag-underlay-wrapper {
+    position: absolute;
+    top: 50px;
+    left: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 2;
+}
+
+/* ✅ Ảnh avatar */
+.flag-underlay {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: brightness(1.05) contrast(1.1);
+    pointer-events: none;
+}
+
+/* ✅ Text bên cạnh ảnh */
+.flag-underlay-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.4;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Logo đặt ở góc trên bên phải */
+.logo-corner {
+    position: absolute;
+    top: -30px;
+    left: 310px;
+    width: 60px;
+    /* tuỳ chỉnh theo kích thước bạn muốn */
+    height: auto;
+}
+
+
+.hologram-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg,
+            rgba(255, 0, 255, 0.3),
+            rgba(0, 255, 255, 0.3),
+            rgba(255, 255, 0, 0.3));
+    background-size: 200% 200%;
+    /* ✅ Thêm dòng này */
+    mix-blend-mode: screen;
+    animation: hologramShift 5s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+@keyframes hologramShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.info-value {
+    font-size: 9px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+
+.FN-line {
+    font-size: 9px;
+    font-style: italic;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 4px;
+    /* khoảng cách dưới dòng NAME */
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.pair-label-add {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+    margin-top: 3px;
+}
+
+.pair-value-add {
+    font-size: 12px;
+    max-width: 250px;
+}
+
+.align-right {
+    margin-left: 60px;
+    text-align: right;
+}
+
+.surname-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-flag {
+    height: 30px;
+    /* 👈 bạn có thể điều chỉnh kích thước */
+    width: auto;
+    margin-left: 8px;
+}
+
+.id-signature-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    gap: 20px;
+    align-items: baseline;
+}
+
+.pair-label {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.pair-value {
+    font-weight: bold;
+}
+
+.pair-block .pair-value {
+    font-size: 15px;
+}
+
+.pair-value-signature {
+    font-family: 'Karstar', cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 45px;
+    color: #222;
+    line-height: 1;
+    /* giảm chiều cao dòng */
+    margin-top: -6px;
+    /* đẩy chữ lên gần label */
+    margin-left: 20px;
+    /* 👇 Thêm 2 dòng này */
+    letter-spacing: 2px;
+    /* kéo ngang */
+    display: inline-block;
+    /* để scaleX hoạt động đúng */
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== DRIVER LICENSE CARD CSS START ===== */
+#driverLicenseUI {
+    width: 1920px;
+    height: 1080px;
+    background: transparent;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Arial', sans-serif;
+}
+
+#driverLicenseUI .ui-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#driverLicenseUI .id-card {
+    width: 400px;
+    height: 250px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+#driverLicenseUI .id-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.945);
+    z-index: 0;
+}
+
+#driverLicenseUI .id-watermark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#driverLicenseUI .flags-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+#driverLicenseUI .flags {
+    display: flex;
+    gap: 6px;
+}
+
+#driverLicenseUI .flags img {
+    width: 38px;
+    height: 26px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+#driverLicenseUI .flag-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+#driverLicenseUI .flag-text .line1 {
+    font-size: 11px;
+    font-weight: 900;
+    color: #444;
+}
+
+#driverLicenseUI .flag-text .line2 {
+    font-size: 9px;
+    font-weight: 600;
+    color: #555;
+}
+
+#driverLicenseUI .flag-underlay-wrapper {
+    position: absolute;
+    top: 50px;
+    left: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+#driverLicenseUI .flag-underlay {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: brightness(1.05) contrast(1.1);
+    pointer-events: none;
+}
+
+#driverLicenseUI .flag-underlay-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.4;
+    position: relative;
+}
+
+#driverLicenseUI .logo-corner {
+    position: absolute;
+    top: -30px;
+    left: 310px;
+    width: 60px;
+    height: auto;
+}
+
+#driverLicenseUI .hologram-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(255, 0, 255, 0.3), rgba(0, 255, 255, 0.3), rgba(255, 255, 0, 0.3));
+    background-size: 200% 200%;
+    mix-blend-mode: screen;
+    animation: hologramShift 5s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Reuse same keyframes hologramShift */
+
+#driverLicenseUI .info-value {
+    font-size: 9px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+#driverLicenseUI .FN-line {
+    font-size: 9px;
+    font-style: italic;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+#driverLicenseUI .info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 4px;
+}
+
+#driverLicenseUI .info-block {
+    display: flex;
+    flex-direction: column;
+}
+
+#driverLicenseUI .info-label {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+#driverLicenseUI .pair-label-add {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+    margin-top: 3px;
+}
+
+#driverLicenseUI .pair-value-add {
+    font-size: 12px;
+    max-width: 250px;
+}
+
+#driverLicenseUI .align-right {
+    margin-left: 60px;
+    text-align: right;
+}
+
+#driverLicenseUI .surname-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#driverLicenseUI .logo-flag {
+    height: 30px;
+    width: auto;
+    margin-left: 8px;
+}
+
+#driverLicenseUI .id-signature-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: baseline;
+    margin-top: 4px;
+}
+
+#driverLicenseUI .pair-label {
+    font-size: 9px;
+    font-style: italic;
+    font-weight: bold;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+#driverLicenseUI .pair-value {
+    font-weight: bold;
+}
+
+#driverLicenseUI .pair-block .pair-value {
+    font-size: 15px;
+}
+
+#driverLicenseUI .pair-value-signature {
+    font-family: 'Karstar', cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 45px;
+    color: #222;
+    line-height: 1;
+    margin-top: -6px;
+    margin-left: 20px;
+    letter-spacing: 2px;
+    display: inline-block;
+}
+
+.nearby-wrapper {
+    position: absolute;
+    top: 12%;
+    right: 3%;
+    background: #1e1e2f;
+    padding: 20px;
+    border-radius: 12px;
+    z-index: 1000;
+    width: 280px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.nearby-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nearby-title {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 6px;
+    text-align: center;
+}
+
+.nearby-list button {
+    width: 100%;
+    border: none;
+    padding: 10px 14px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    border-radius: 8px;
+    text-align: left;
+    transition: background-color 0.2s ease;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    /* ✅ thêm khoảng cách giữa các nút */
+}
+
+.nearby-list button:hover {
+    background-color: #34495e;
+}
+
+.btn-close {
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 8px 12px;
+    border: none;
+    margin-top: 8px;
+}
+
+/* ===== FIREARMS LICENSE CARD CSS START ===== */
+#firearmsLicenseUI {
+    width: 1920px;
+    height: 1080px;
+    background: transparent;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Arial', sans-serif;
+}
+
+#firearmsLicenseUI .ui-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#firearmsLicenseUI .id-card {
+    width: 400px;
+    height: 250px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+#firearmsLicenseUI .id-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.945);
+    z-index: 0;
+}
+
+#firearmsLicenseUI .id-watermark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#firearmsLicenseUI .flags-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+#firearmsLicenseUI .flags img {
+    width: 38px;
+    height: 26px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+#firearmsLicenseUI .flag-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+#firearmsLicenseUI .flag-text .line1 {
+    font-size: 11px;
+    font-weight: 900;
+    color: #444;
+}
+
+#firearmsLicenseUI .flag-text .line2 {
+    font-size: 9px;
+    font-weight: 600;
+    color: #555;
+}
+
+#firearmsLicenseUI .flag-underlay-wrapper {
+    position: absolute;
+    top: 50px;
+    left: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+#firearmsLicenseUI .flag-underlay {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: brightness(1.05) contrast(1.1);
+    pointer-events: none;
+}
+
+#firearmsLicenseUI .flag-underlay-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.4;
+    position: relative;
+}
+
+#firearmsLicenseUI .logo-corner {
+    position: absolute;
+    top: -30px;
+    left: 310px;
+    width: 60px;
+    height: auto;
+}
+
+#firearmsLicenseUI .hologram-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(255, 0, 255, 0.3), rgba(0, 255, 255, 0.3), rgba(255, 255, 0, 0.3));
+    background-size: 200% 200%;
+    mix-blend-mode: screen;
+    animation: hologramShift 5s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ===== FIREARMS LICENSE CARD CSS END ===== */

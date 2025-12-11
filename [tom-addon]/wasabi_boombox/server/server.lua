@@ -168,34 +168,8 @@ end
 if Framework == "ESX" then
     RegisterNetEvent("wasabi_boombox:DiscordKnows")
     AddEventHandler("wasabi_boombox:DiscordKnows", function(link)
-        local src = source
-        -- Chặn gọi từ console / thiếu ESX
-        if src == 0 or not ESX or not ESX.GetPlayerFromId then return end
-
-        local xPlayer = ESX.GetPlayerFromId(src)
-        if not xPlayer then return end
-
-        -- Làm sạch dữ liệu đầu vào
-        link = tostring(link or "")
-        if link == "" then return end
-
-        -- Lấy tên & identifier an toàn, tương thích các bản ESX
-        local name = (xPlayer.getName and xPlayer.getName()) or ("Player "..tostring(src))
-        local identifier = (xPlayer.getIdentifier and xPlayer.getIdentifier())
-                          or xPlayer.identifier
-                          or (GetPlayerIdentifier(src, 0) or "unknown")
-
-        -- Nếu SongConfirmed chưa được định nghĩa, bỏ qua để tránh crash
-        if type(SongConfirmed) ~= "function" then return end
-
-        SongConfirmed(
-            16448250,
-            "Play Song Log",
-            ("Player Name: **%s**\n Player Identifier: **%s**\n Song Link: **%s**\n Date: %s"):format(
-                name, identifier, link, os.date("** Time: %H:%M Date: %d.%m.%y **")
-            ),
-            "Made by Andistyler"
-        )
+        local xPlayer = ESX.GetPlayerFromId(source)
+        SongConfirmed(16448250, "Play Song Log", "Player Name: **"..xPlayer.getName().."**\n Player Identifier: **"..xPlayer.getIdentifier().."**\n Song Link: **"..link.."**\n Date: "..os.date("** Time: %H:%M Date: %d.%m.%y **").."", "Made by Andistyler")
     end)
 elseif Framework == "qb" then
     RegisterNetEvent("wasabi_boombox:DiscordKnows")

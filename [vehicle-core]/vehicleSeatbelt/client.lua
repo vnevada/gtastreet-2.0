@@ -151,6 +151,7 @@ end)
 
 
 
+
 -- CONFIGURATION
 local MIN_SPEED_FOR_CRASH = 15.0 -- Speed to trigger crash (approx 33 MPH)
 local SHAKE_MULTIPLIER = 2.0     -- How intense the shake is

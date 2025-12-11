@@ -48,14 +48,5 @@ RegisterNetEvent("posters:deleteImage", function(id, isOwner)
 end)
 
 RegisterCommand("removeposter", function(source, args, raw)
-	local xPlayer = ESX.GetPlayerFromId(source)
-	if xPlayer and xPlayer.getGroup() == "admin" then
-		TriggerClientEvent("posters:removePoster", source)
-	else
-		TriggerClientEvent(
-			"chat:addMessage",
-			source,
-			{ args = { "^1SYSTEM", "Bạn không có quyền dùng lệnh này!" } }
-		)
-	end
+    TriggerClientEvent("posters:removePoster", source)
 end)

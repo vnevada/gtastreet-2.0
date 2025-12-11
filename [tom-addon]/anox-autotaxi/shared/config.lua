@@ -1,64 +1,62 @@
---[[────────────────────────────────────────────────────────────────────
- 🟡 AutoTaxi Configuration
- 🔗 Discord Support: https://discord.gg/gbJ5SyBJBv
-────────────────────────────────────────────────────────────────────]]
-
+--[[------------------------>FOR ASSISTANCE,SCRIPTS AND MORE JOIN OUR DISCORD<-------------------------------------
+ ________   ________    ________      ___    ___      ________   _________   ___  ___   ________   ___   ________     
+|\   __  \ |\   ___  \ |\   __  \    |\  \  /  /|  ||  |\   ____\ |\___   ___\|\  \|\  \ |\   ___ \ |\  \ |\   __  \    
+\ \  \|\  \\ \  \\ \  \\ \  \|\  \   \ \  \/  / /  ||  \ \  \___|_\|___ \  \_|\ \  \\\  \\ \  \_|\ \\ \  \\ \  \|\  \   
+ \ \   __  \\ \  \\ \  \\ \  \\\  \   \ \    / /   ||   \ \_____  \    \ \  \  \ \  \\\  \\ \  \ \\ \\ \  \\ \  \\\  \  
+  \ \  \ \  \\ \  \\ \  \\ \  \\\  \   /     \/    ||    \|____|\  \    \ \  \  \ \  \\\  \\ \  \_\\ \\ \  \\ \  \\\  \ 
+   \ \__\ \__\\ \__\\ \__\\ \_______\ /  /\   \    ||      ____\_\  \    \ \__\  \ \_______\\ \_______\\ \__\\ \_______\
+    \|__|\|__| \|__| \|__| \|_______|/__/ /\ __\   ||     |\_________\    \|__|   \|_______| \|_______| \|__| \|_______|
+                                     |__|/ \|__|   ||     \|_________|                                                 
+------------------------------------->(https://discord.gg/gbJ5SyBJBv)---------------------------------------------------]]
 Config = {}
+Config.Debug = false -- Enable debug logs
+Config.Framework = 'esx' -- 'esx', 'qb', 'qbx','auto'
+Config.Language = 'en' -- 'en'
 
--- ========== CORE SETTINGS ==========
-Config.Debug = false              -- Hiển thị log debug
-Config.Framework = 'auto'         -- 'esx', 'qb', 'qbx', 'auto'
-Config.Language = 'en'            -- Ngôn ngữ: 'en', 'vi'
-
--- ========== UI SYSTEM ==========
 Config.UISystem = {
-    Notify = 'ox',                -- 'ox', 'qb', 'esx', 'custom'
-    TextUI = 'ox',                -- 'ox' hoặc hệ thống tuỳ chỉnh
-    AlertDialog = 'ox',           -- 'ox', 'qb', 'esx'
+    Notify = 'ox',           -- 'ox'
+    TextUI = 'ox',           -- 'ox'
+    AlertDialog = 'ox',      -- 'ox'
 }
 
--- ========== TAXI SYSTEM ==========
 Config.Taxi = {
-    MaxActiveTaxis = 5,           -- Số taxi tối đa có thể spawn cùng lúc
-    Models = { 'taxi' },          -- Danh sách model xe taxi
-    DriverModels = {              -- Danh sách NPC tài xế
+    MaxActiveTaxis = 5,                      
+    Models = {                               
+        'taxi'
+    },
+    DriverModels = {
         'a_m_y_stlat_01',
         'a_m_m_socenlat_01',
         'a_m_m_eastsa_01',
         'a_m_m_indian_01'
     },
-    PlateFormat = 'TAXI####',     -- Định dạng biển số (# = số, @ = chữ)
-    SpawnRadius = 100.0,          -- Bán kính tìm điểm spawn taxi
-    MaxSpawnAttempts = 10,        -- Số lần thử spawn hợp lệ
-    DrivingStyle = 786475,        -- Style lái: 786475 = bình thường (có tuân luật)
-    MaxSpeed = 27.78,             -- Tốc độ tối đa (m/s) ~ 100 km/h
-    StuckCheckInterval = 5000,    -- Kiểm tra kẹt mỗi 5 giây
-    StuckThreshold = 3.0,         -- Ngưỡng khoảng cách để xác định kẹt
-    ArrivalDistance = 10.0,       -- Khoảng cách để tính là “đến nơi”
-    DespawnTimeout = 60000        -- ⏱️ Thời gian (ms) taxi chờ người chơi lên xe trước khi rời đi (mặc định 60 giây)
+    PlateFormat = 'TAXI####',               -- # = number, @ = letter
+    SpawnRadius = 100.0,                     -- Radius to search for spawn point
+    MaxSpawnAttempts = 10,                   -- Max attempts to find valid spawn
+    DrivingStyle = 786475,                   -- Normal driving with traffic lights
+    MaxSpeed = 200.0,                         -- Max speed in m/s (72 km/h)
+    StuckCheckInterval = 5000,               -- Check if stuck every 5 seconds
+    StuckThreshold = 3.0,                    -- Distance threshold for stuck detection
+    ArrivalDistance = 10.0                   -- Distance to consider arrived
 }
 
--- ========== FARE SETTINGS ==========
 Config.Fare = {
-    BaseFare = 50,                -- Giá cơ bản khi gọi taxi
-    PerKmRate = 80,               -- Giá/km
-    Currency = 'bank',            -- Hình thức thanh toán: 'cash' hoặc 'bank'
-    PaymentOnArrival = true,      -- true = trả sau khi đến, false = trả khi vào xe
-    ShowFareEstimate = true,      -- Hiển thị ước tính chi phí trước khi xác nhận
-    MaxFare = 10000               -- Giới hạn tối đa một chuyến (chống exploit)
+    BaseFare = 50,                          -- Base fare for calling taxi
+    PerKmRate = 80,                         -- Cost per kilometer
+    Currency = 'bank',                      -- Money type (cash/bank)
+    PaymentOnArrival = true,                -- Pay when arriving (true) or when entering (false)
+    ShowFareEstimate = true                 -- Show estimated fare before confirmation
 }
 
--- ========== COOLDOWNS ==========
 Config.Cooldown = {
-    CancelCooldown = 60,          -- Thời gian chờ sau khi hủy chuyến
-    LeaveCooldown = 60,           -- Thời gian chờ sau khi rời giữa chừng
-    CommandCooldown = 5           -- Cooldown giữa các lần dùng lệnh /autotaxi
+    CancelCooldown = 60,                    -- Seconds cooldown after cancelling
+    LeaveCooldown = 60,                     -- Seconds cooldown after leaving mid-ride
+    CommandCooldown = 5                     -- Seconds between command uses
 }
 
--- ========== BLIPS ==========
 Config.Blips = {
-    ShowTaxiBlip = true,          -- Hiện blip taxi
-    ShowRouteBlip = true,         -- Hiện route đến điểm đến
+    ShowTaxiBlip = true,                    
+    ShowRouteBlip = true,                  
     TaxiBlip = {
         Sprite = 198,
         Color = 5,
@@ -73,13 +71,6 @@ Config.Blips = {
     }
 }
 
--- ========== BLACKLIST AREAS ==========
 Config.BlacklistedAreas = {
-    { coords = vector3(105.34, -1940.68, 20.80), radius = 100.0 },
-    -- Thêm khu vực cấm gọi taxi tại đây
-    -- { coords = vector3(-75.0, -818.0, 326.0), radius = 80.0 },
+    {coords = vector3(105.34, -1940.68, 20.80), radius = 100.0},
 }
-
--- ========== OPTIONAL ADMIN OVERRIDES ==========
-Config.AdminBypass = true         -- Cho phép admin (ACE: group.admin) bỏ qua giới hạn / cooldown
-Config.AdminCheckGroup = 'admin'  -- Nhóm quyền admin trong server

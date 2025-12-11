@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gas Station Manager - FiveM</title>
+    <link rel="stylesheet" href="id_register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="container hidden">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-landmark"></i> City Hall
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li class="nav-item active" data-view="idCard">
+                        <i class="fa-regular fa-id-card"></i>
+                        <span>Documents</span>
+                    </li>
+                    <li class="nav-item" data-view="collectId">
+                        <i class="fa-solid fa-address-book"></i>
+                        <span>Collect ID</span>
+                    </li>
+                    <li class="nav-item police-only" data-view="policePanel">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Police Panel</span>
+                    </li>
+                    <li class="nav-item" data-view="firearmsCard">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span>Help</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <i class="fa-solid fa-sun light-icon"></i>
+                    <i class="fa-solid fa-moon dark-icon active"></i>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <h1 id="main-title">Documents</h1>
+                <button id="closeBtn" class="close-button-ui">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="idCardView" class="view active">
+                <div class="card-grid" id="documentSelectionView">
+
+                    <div class="card-option">
+                        <div class="card-header">
+                            <h3>ID Card</h3>
+                            <span class="code-tag">ID001</span>
+                        </div>
+                        <p><i class="fa-regular fa-id-card"></i> <strong>Loại:</strong> Thẻ Căn cước</p>
+                        <p><i class="fa-solid fa-dollar-sign"></i> <strong>Phí:</strong> $15.00/thẻ</p>
+                        <p><i class="fa-solid fa-circle-info"></i> <strong>Trạng thái:</strong> <span
+                                class="status-active">Hoạt động</span></p>
+                        <div class="actions admin-only">
+                            <i class="fa-solid fa-pen-to-square" title="Sửa"></i>
+                            <i class="fa-solid fa-eye" title="Xem"></i>
+                        </div>
+                    </div>
+
+                    <div class="card-option">
+                        <div class="card-header">
+                            <h3>Driver License</h3>
+                            <span class="code-tag">DRV002</span>
+                        </div>
+                        <p><i class="fa-solid fa-car"></i> <strong>Loại:</strong> Giấy phép Lái xe</p>
+                        <p><i class="fa-solid fa-dollar-sign"></i> <strong>Phí:</strong> $30.00/giấy phép</p>
+                        <p><i class="fa-solid fa-circle-info"></i> <strong>Trạng thái:</strong> <span
+                                class="status-active">Hoạt động</span></p>
+                        <div class="actions admin-only">
+                            <i class="fa-solid fa-pen-to-square" title="Sửa"></i>
+                            <i class="fa-solid fa-eye" title="Xem"></i>
+                        </div>
+                    </div>
+
+                    <div class="card-option" id="firearmsCardOption">
+                        <div class="card-header">
+                            <h3>Firearms License</h3>
+                            <span class="code-tag">FIR003</span>
+                        </div>
+                        <p><i class="fa-solid fa-gun"></i> <strong>Loại:</strong> Giấy phép Sở hữu Súng</p>
+                        <p><i class="fa-solid fa-dollar-sign"></i> <strong>Phí:</strong> $50.00/giấy phép</p>
+                        <p><i class="fa-solid fa-circle-info"></i> <strong>Trạng thái:</strong> <span
+                                class="status-active">Hoạt động</span></p>
+                        <div class="actions admin-only">
+                            <i class="fa-solid fa-pen-to-square" title="Sửa"></i>
+                            <i class="fa-solid fa-eye" title="Xem"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="carousel-container" id="carouselSection">
+                    <i class="fa-solid fa-chevron-left carousel-arrow" id="prevSlide"></i>
+
+                    <div class="carousel-preview">
+                        <img id="carouselImage" src="card1.png" alt="Preview" />
+                        <p id="carouselCaption" class="carousel-caption">Đây là mẫu ID Card</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right carousel-arrow" id="nextSlide"></i>
+                </div>
+
+                <form id="idCardForm" style="display: none;" class="dark-form">
+                    <div class="profile-form">
+                        <div class="avatar-section">
+                            <div class="avatar-label">
+                                <img id="avatarPreview" src="avatar_placeholder.png" alt="Ảnh đại diện" />
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <div class="form-group two-col">
+                                <div>
+                                    <label for="lastName">Tên</label>
+                                    <input type="text" id="lastName" name="lastName" required />
+                                </div>
+                                <div>
+                                    <label for="firstName">Họ</label>
+                                    <input type="text" id="firstName" name="firstName" required />
+                                </div>
+                                <div>
+                                    <label for="phoneNumber">Số điện thoại</label>
+                                    <input type="text" id="phoneNumber" name="phoneNumber" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender">Giới Tính</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dob">Ngày sinh (DOB)</label>
+                                <input type="date" id="dob" name="dob" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Địa chỉ</label>
+                                <input type="text" id="address" name="address" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="features">Đặc điểm nhận dạng</label>
+                                <textarea id="features" name="features"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="backToSelectionBtn">
+                                    <i class="fa-solid fa-arrow-left"></i> Quay lại
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn">Gửi Đăng Ký</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <form id="driverLicenseForm" class="view" style="display: none;">
+                <div class="profile-form">
+                    <div class="avatar-section">
+                        <div class="avatar-label">
+                            <img id="driverAvatarPreview" src="avatar_placeholder.png" alt="Ảnh đại diện" />
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-section">
+                        <div class="form-group two-col">
+                            <div>
+                                <label for="driverLastName">Tên</label>
+                                <input type="text" id="driverLastName" name="lastName" required />
+                            </div>
+                            <div>
+                                <label for="driverFirstName">Họ</label>
+                                <input type="text" id="driverFirstName" name="firstName" required />
+                            </div>
+                            <div>
+                                <label for="driverphoneNumber">Số điện thoại</label>
+                                <input type="text" id="driverphoneNumber" name="phoneNumber" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="driverGender">Giới Tính</label>
+                            <select id="driverGender" name="gender" required>
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="driverDob">Ngày sinh (DOB)</label>
+                            <input type="date" id="driverDob" name="dob" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="driverAddress">Địa chỉ</label>
+                            <input type="text" id="driverAddress" name="address" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="driverClass">Loại Bằng Lái (Class)</label>
+                            <select id="driverClass" name="licenseClass" required>
+                                <option value="C">Class C – Bằng phổ thông (xe cá nhân)</option>
+                                <option value="M">Class M – Xe mô tô</option>
+                                <option value="A">Class A – Xe tải lớn, đầu kéo (CDL)</option>
+                                <option value="B">Class B – Xe tải lớn hoặc xe khách lớn (CDL)</option>
+                                <option value="A&B">Class A & B (Non-commercial)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="backToSelectionDLBtn">
+                                <i class="fa-solid fa-arrow-left"></i> Quay lại
+                            </button>
+                            <button type="submit" class="btn btn-primary">Gửi Đăng Ký</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <form id="firearmsLicenseForm" class="view" style="display: none;">
+                <div class="profile-form">
+                    <div class="avatar-section">
+                        <div class="avatar-label">
+                            <img id="firearmsAvatarPreview" src="avatar_placeholder.png" alt="Ảnh đại diện" />
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="form-group two-col">
+                            <div>
+                                <label for="firearmsLastName">Tên</label>
+                                <input type="text" id="firearmsLastName" name="lastName" required />
+                            </div>
+                            <div>
+                                <label for="firearmsFirstName">Họ</label>
+                                <input type="text" id="firearmsFirstName" name="firstName" required />
+                            </div>
+                            <div>
+                                <label for="firearmsPhoneNumber">Số điện thoại</label>
+                                <input type="text" id="firearmsPhoneNumber" name="phoneNumber" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsGender">Giới Tính</label>
+                            <select id="firearmsGender" name="gender" required>
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsDob">Ngày sinh (DOB)</label>
+                            <input type="date" id="firearmsDob" name="dob" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsAddress">Địa chỉ</label>
+                            <input type="text" id="firearmsAddress" name="address" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsClass">Loại Giấy Phép Sử Dụng Vũ Khí</label>
+                            <select id="firearmsClass" name="licenseClass" required>
+                                <option value="F1">F1 – Súng ngắn (Handgun)</option>
+                                <option value="F2">F2 – Súng săn (Shotgun)</option>
+                                <option value="F3">F3 – Súng trường (Rifle)</option>
+                                <option value="CCW">CCW – Mang giấu (Concealed Carry)</option>
+                                <option value="S">S – Nhân viên bảo vệ (Duty Carry)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firearmsPurpose">Mục đích xin cấp phép (tuỳ chọn)</label>
+                            <textarea id="firearmsPurpose" name="purpose" rows="3"
+                                placeholder="VD: thể thao bắn súng, săn bắn, tự vệ, công việc bảo vệ..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="backToSelectionFLBtn">
+                                <i class="fa-solid fa-arrow-left"></i> Quay lại
+                            </button>
+                            <button type="submit" class="btn btn-primary">Gửi Đăng Ký</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div id="policePanelView" class="view" style="display: none;">
+                <div class="search-bar">
+                    <input type="text" id="searchSubmissions" placeholder="Tìm đơn theo tên...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <div class="card data-table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Loại Đơn</th>
+                                <th>Họ và Tên</th>
+                                <th>Ngày gửi</th>
+                                <th>Trạng thái</th>
+                                <th>Chi tiết</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="policeSubmissionsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="collectIdView" class="view" style="display: none;">
+                <div class="search-bar">
+                    <input type="text" id="collectIdSearch" placeholder="Tìm kiếm giấy tờ của bạn...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="card data-table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Loại Giấy tờ</th>
+                                <th>Họ và Tên</th>
+                                <th>Ngày gửi</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mySubmissionsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <div id="submissionDetailModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-button" id="closeSubmissionDetail">&times;</span>
+                    <h2>Chi tiết đơn đăng ký</h2>
+                    <div id="submissionDetails">
+                    </div>
+                </div>
+            </div>
+
+            <div id="confirmReceiveModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Xác nhận nhận giấy tờ</h2>
+                    <p>Bạn có muốn nhận <strong id="receiveDocType"></strong> này không?</p>
+                    <div class="form-actions" style="justify-content: center;">
+                        <button id="confirmReceiveYes" class="btn btn-primary">Xác nhận</button>
+                        <button id="confirmReceiveNo" class="btn btn-secondary">Hủy</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- <div id="popupMessage" class="custom-popup hidden">
+        🔒 Firearms License hiện chưa khả dụng.
+    </div> -->
+
+    <div id="confirmPopup" class="modal hidden">
+        <div class="modal-content">
+            <h2>Xác nhận đăng ký</h2>
+            <p>Bạn có chắc chắn muốn sử dụng <strong>$0,000</strong> để gửi đơn đăng ký không?</p>
+            <div class="form-actions" style="justify-content: center;">
+                <button id="confirmYes" class="btn btn-primary">Đồng ý</button>
+                <button id="confirmNo" class="btn btn-secondary">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="avatarURLModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" id="closeAvatarURLModal">&times;</span>
+            <h2>Nhập URL ảnh đại diện</h2>
+            <div class="form-group">
+                <input type="text" id="avatarURLInput" placeholder="https://i.imgur.com/..." />
+            </div>
+            <div class="form-actions" style="justify-content: flex-end; gap: 10px;">
+                <button id="cancelAvatarURL" class="btn btn-secondary">Hủy</button>
+                <button id="saveAvatarURL" class="btn btn-primary">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ID CARD -->
+    <div id="idCardUI" class="hidden">
+        <div class="ui-container">
+            <div class="id-card">
+                <img src="watermark.png" class="id-watermark" alt="Watermark">
+                <div class="hologram-overlay"></div>
+
+                <div class="flag-underlay-wrapper">
+                    <div class="avatar-id-block">
+                        <img id="avatarField" src="avatar1.jpg" class="flag-underlay" alt="Avatar">
+                        <div class="pair-signature-under">
+                            <div class="pair-value-signature" id="firstnameField">Firstname</div>
+                        </div>
+                    </div>
+
+                    <img src="flag_ls.png" class="logo-corner" alt="LS Flag">
+                    <div class="flag-underlay-text">
+                        <div class="info-value"><strong>SURNAME</strong></div>
+                        <div id="lastnameField">Lastname</div>
+
+                        <div class="info-row name-dob-row">
+                            <div class="info-block">
+                                <div class="info-label">NAME</div>
+                                <div class="info-data" id="firstnameField2">Firstname</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF BIRTH</div>
+                                <div class="info-data" id="dobField">01.01.1990</div>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-block">
+                                <div class="info-label">SEX</div>
+                                <div class="info-data" id="genderField">M</div>
+                            </div>
+                            <div class="info-block">
+                                <div class="info-label">CITIZENSHIP</div>
+                                <div class="info-data" id="nationalityField">USA</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF ISSUE</div>
+                                <div class="info-data" id="issuedField">01.01.2024</div>
+                            </div>
+                        </div>
+
+                        <div class="id-signature-row">
+                            <div class="pair-block">
+                                <div class="pair-label">ID NO:</div>
+                                <div class="pair-value" id="idField">123456</div>
+                            </div>
+
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF EXPIRY</div>
+                                <div class="info-data" id="expiredField">01.04.2024</div>
+                            </div>
+                        </div>
+
+                        <div class="pair-block-add">
+                            <div class="pair-label-add">ADDRESS</div>
+                            <div class="pair-value-add" id="addressField">Brisbane</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flags-info">
+                    <div class="flags">
+                        <img src="flag_usa.png" alt="Seal">
+                        <img src="flag_us.png" alt="Flag US">
+                    </div>
+                    <div class="flag-text">
+                        <div class="line1">SAN ANDREAS IDENTIFICATION CARD</div>
+                        <div class="line2">CITY OF LOS SANTOS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRIVER LICENSE -->
+    <div id="driverLicenseUI" class="hidden">
+        <div class="ui-container">
+            <div class="id-card">
+                <img src="watermarkdl.png" class="id-watermark" alt="Watermark">
+                <div class="hologram-overlay"></div>
+
+                <div class="flag-underlay-wrapper">
+                    <div class="avatar-id-block">
+                        <img id="driverAvatarField" src="avatar2.PNG" class="flag-underlay" alt="Avatar">
+                        <div class="pair-signature-under">
+                            <div class="pair-value-signature" id="driverSignatureField"></div>
+                        </div>
+                    </div>
+
+                    <img src="flag_valid.png" class="logo-corner" alt="LS Flag">
+
+                    <div class="flag-underlay-text">
+                        <div class="info-value"><strong>SURNAME</strong></div>
+                        <div id="driverLastnameField">TOM</div>
+
+                        <div class="info-row name-dob-row">
+                            <div class="info-block">
+                                <div class="info-label">NAME</div>
+                                <div class="info-data" id="driverFirstnameField">HUYNH</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF BIRTH</div>
+                                <div class="info-data" id="driverDobField">01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-block">
+                                <div class="info-label">SEX</div>
+                                <div class="info-data" id="driverGenderField">M</div>
+                            </div>
+                            <div class="info-block">
+                                <div class="info-label">CLASS</div>
+                                <div class="info-data" id="driverLicenseClassField">C</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF ISSUE</div>
+                                <div class="info-data" id="driverIssuedField" style="color: rgb(30, 121, 27);">
+                                    01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <div class="id-signature-row">
+                            <div class="pair-block">
+                                <div class="pair-label">LICENSE NO</div>
+                                <div class="pair-value" id="driverIdField">0123456789</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF EXPIRY</div>
+                                <div class="info-data" id="driverExpiredField" style="color: rgb(163, 7, 7);">01.08.2021
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pair-block-add">
+                            <div class="pair-label-add">ADDRESS</div>
+                            <div class="pair-value-add" id="driverAddressField">
+                                132 Vespucci Blvd, Little Seoul, Los Santos 90210
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flags-info">
+                    <div class="flags">
+                        <img src="flag_usa.png" alt="Seal">
+                        <img src="flag_car.png" alt="Flag US">
+                    </div>
+                    <div class="flag-text">
+                        <div class="line1">SAN ANDREAS DRIVER LICENSE</div>
+                        <div class="line2">CITY OF LOS SANTOS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREARMS LICENSE UI -->
+    <div id="firearmsLicenseUI" class="hidden">
+        <div class="ui-container">
+            <div class="id-card">
+                <img src="watermarkfa.png" class="id-watermark" alt="Watermark">
+                <div class="hologram-overlay"></div>
+
+                <div class="flag-underlay-wrapper">
+                    <div class="avatar-id-block">
+                        <!-- ẢNH: thêm id để JS set avatar -->
+                        <img id="firearmsAvatarField" src="avatar3.jpg" class="flag-underlay" alt="Avatar">
+                        <div class="pair-signature-under">
+                            <!-- Chữ ký (tuỳ chọn) -->
+                            <div class="pair-value-signature" id="firearmsSignatureField">Huynh</div>
+                        </div>
+                    </div>
+
+                    <img src="flag_valid.png" class="logo-corner" alt="LS Flag">
+
+                    <div class="flag-underlay-text">
+                        <!-- HỌ (SURNAME) -->
+                        <div class="info-value"><strong>SURNAME</strong></div>
+                        <div id="firearmsLastnameField">TOM</div>
+
+                        <!-- TÊN + NGÀY SINH -->
+                        <div class="info-row name-dob-row">
+                            <div class="info-block">
+                                <div class="info-label">NAME</div>
+                                <div class="info-data" id="firearmsFirstnameField">HUYNH</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF BIRTH</div>
+                                <div class="info-data" id="firearmsDobField">01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <!-- GIỚI TÍNH + LOẠI + NGÀY CẤP -->
+                        <div class="info-row">
+                            <div class="info-block">
+                                <div class="info-label">SEX</div>
+                                <div class="info-data" id="firearmsGenderField">M</div>
+                            </div>
+                            <div class="info-block">
+                                <div class="info-label">TYPE</div>
+                                <div class="info-data" id="firearmsTypeField">GLOCK</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF ISSUE</div>
+                                <div class="info-data" id="firearmsIssuedField" style="color: rgb(30, 121, 27);">
+                                    01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <!-- SỐ GIẤY PHÉP + NGÀY HẾT HẠN -->
+                        <div class="id-signature-row">
+                            <div class="pair-block">
+                                <div class="pair-label">LICENSE NO</div>
+                                <div class="pair-value" id="firearmsIdField">0123456789</div>
+                            </div>
+                            <div class="info-block align-right">
+                                <div class="info-label">DATE OF EXPIRY</div>
+                                <div class="info-data" id="firearmsExpiredField" style="color: rgb(163, 7, 7);">
+                                    01.08.2021</div>
+                            </div>
+                        </div>
+
+                        <!-- ĐỊA CHỈ -->
+                        <div class="pair-block-add">
+                            <div class="pair-label-add">ADDRESS</div>
+                            <div class="pair-value-add" id="firearmsAddressField">
+                                132 Vespucci Blvd, Little Seoul, Los Santos 90210
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flags-info">
+                    <div class="flags">
+                        <img src="flag_usa.png" alt="Seal">
+                        <img src="flag_firearms1.png" alt="Flag US">
+                    </div>
+                    <div class="flag-text">
+                        <div class="line1">SAN ANDREAS FIREARMS LICENSE</div>
+                        <div class="line2">CITY OF LOS SANTOS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="nearbyPanelWrapper" class="nearby-wrapper hidden">
+        <div class="nearby-panel">
+            <h3 class="nearby-title">Danh sách ID</h3>
+            <div id="nearbyListPanel" class="nearby-list"></div>
+            <button class="btn btn-danger btn-close" onclick="closeNearbyPanel()">
+                <i class="fas fa-times-circle"></i> Đóng
+            </button>
+        </div>
+    </div>
+    <script src="id_register.js"></script>
+</body>
+
+</html>
