@@ -1,6 +1,22 @@
 local stretcherModels = require("data.stretchers")
 local jobs = require("data.jobs")
 
+AddEventHandler("onResourceStop", function(resourceName)
+    if cache.resource ~= resourceName then return end
+
+    local props = GetAllObjects()
+    for i = 1, #props do
+        local prop = props[i]
+        local model = GetEntityModel(prop)
+        for i = 1, #stretcherModels do
+            local stretcher = stretcherModels[i]
+            if GetHashKey(stretcher) == model or GetHashKey("lowered" .. stretcher) == model then
+                DeleteEntity(prop)
+            end
+        end
+    end
+end)
+
 local function checkHasGroup(groups)
     for i = 1, #jobs do
         if groups[jobs[i]] then
@@ -186,57 +202,22 @@ exports("createStretcher", function(event, item, inventory, slot, data)
     SetEntityHeading(prop, heading + 90)
 end)
 
-local function hasPermissionMedic(src)
-    local st = Player(src) and Player(src).state or nil
-    if not st then return false end
-    if st.factionCategory == "medic" then return true end
-    return false
-end
-
-RegisterCommand('stretcher', function(src, args)
-    if not hasPermissionMedic(src) then
-        TriggerClientEvent('chat:addMessage', src, { args = { '^1Lỗi: ', 'Bạn không phải bác sĩ.' } })
+RegisterCommand("stretcher", function(source, args, rawCommand)
+    local player = Bridge.getPlayer(source)
+    if not player then
+        print("dont have player")
         return
     end
 
-    local count = tonumber(args[1]) or 1
-    if count < 1 then count = 1 end
+    local pedCoords = GetEntityCoords(GetPlayerPed(source))
+    local objects = GetAllObjects()
 
-    local ok, reason = exports.ox_inventory:AddItem(src, 'stretcher', count)
-    if not ok then
-        TriggerClientEvent('chat:addMessage', src,
-            { args = { '^1Lỗi: ', ('Không thể nhận: %s'):format(reason or 'túi đồ đầy?') } })
-    else
-        TriggerClientEvent('chat:addMessage', src, { args = { '^2OK: ', ('Đã nhận %dx cáng'):format(count) } })
-    end
-end, false)
-
-RegisterNetEvent("ND_Ambulance:deleteStretcher", function(stretcherNetId)
-    if not hasPermissionMedic(src) then
-        TriggerClientEvent('chat:addMessage', src, { args = { '^1Lỗi: ', 'Bạn không phải bác sĩ.' } })
-        return
-    end
-    local src = source
-    local entity = getEntityFromNetId(stretcherNetId)
-    if not DoesEntityExist(entity) then return end
-
-    local ped = GetPlayerPed(src)
-    local pedCoords = GetEntityCoords(ped)
-    local stretcherCoords = GetEntityCoords(entity)
-    if #(pedCoords - stretcherCoords) > 5.0 then return end
-
-    local state = Entity(entity).state
-    if state and state.ambulanceStretcherPlayer then
-        return
-    end
-
-    local attachedVeh = GetEntityAttachedTo(entity)
-    if attachedVeh ~= 0 and DoesEntityExist(attachedVeh) then
-        local vehState = Entity(attachedVeh).state
-        if vehState and vehState.hasStretcher then
-            return
+    for i = 1, #objects do
+        local object = objects[i]
+        local model = GetEntityModel(object)
+        if (isModelStretcher(model, false) or isModelStretcher(model, true)) and #(pedCoords - GetEntityCoords(object)) < 2.5 then
+            DeleteEntity(object)
+            return exports.ox_inventory:AddItem(source, "stretcher", 1)
         end
     end
-
-    DeleteEntity(entity)
-end)
+end, false)

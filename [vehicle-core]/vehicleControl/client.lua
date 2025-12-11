@@ -43,6 +43,11 @@ RegisterNetEvent('VehicleControl:client:RemoveKey', function(keyplate)
     end
 end)
 
+local function ClientAddKey(keyplate)
+    TriggerServerEvent('VehicleControl:server:SetPlayerKeys', GetPlayerServerId(PlayerId()), keyplate)
+end
+exports('ClientAddKey', ClientAddKey)
+
 function CheckPlayerHasKeys(vehicleId)
     local results = false
     local plate = GetVehicleNumberPlateText(vehicleId)

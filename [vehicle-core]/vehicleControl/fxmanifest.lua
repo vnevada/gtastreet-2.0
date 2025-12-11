@@ -13,9 +13,12 @@ server_scripts {
     'server.lua',
 }
 
-export {
-    'SetVehicleEngine'
+server_exports {
+    'SetVehicleEngine',
+    'SetPlayerKeys'
 }
+
+client_export 'ClientAddKey'
 
 shared_scripts {
     '@ox_lib/init.lua',
