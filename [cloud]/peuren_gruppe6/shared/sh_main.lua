@@ -152,7 +152,7 @@ Config.Ranks = {--Don't touch this
             minXP = 500000,--minimum needed xp to unlock this level
             job = 'bank'--When a player reaches this rank level he unlocks this job type
         },
-        [8] = {--Rank level id
+        [3] = {--Rank level id
             minXP = 1000000,--minimum needed xp to unlock this level
             job = 'vault'--When a player reaches this rank level he unlocks this job type
         }
