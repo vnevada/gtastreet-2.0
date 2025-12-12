@@ -5,18 +5,18 @@ Config = {}
 Config.DevMode = false
 Config.SpawnModel = `sf_prop_poker_01`
 
-Config.MoneyItem = "money"
+Config.MoneyItem = "black_chip"
 
 -- txh textures: 0 green, 1 red, 2 blue, 3 purple
 Config.Tables = {
     {
-		coords = vec3(1096.46, 154.74, 81.91),
-		heading = 51.62,
+		coords = vec3(492.12, -1528.24, 28.27),
+		heading = 140.00,
 		model = 1783728142,
 		spawn = true,
 		texture = 3,
 		type = "normal",
-		smallBlind = 100,
+		smallBlind = 50,
 	},
     {
 		coords = vec3(1012.068542, 52.708717, 69.860405),
@@ -39,7 +39,7 @@ Config.Tables = {
 	},
 }
 
-Config.PrepareTime = 20
+Config.PrepareTime = 8
 
 TxhModels = {
 	`sf_prop_poker_01`,
