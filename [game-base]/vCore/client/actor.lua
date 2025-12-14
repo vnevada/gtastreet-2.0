@@ -8,11 +8,20 @@ function Actor.Create(data)
         return print('^1[vCore] Actor Error: Missing model or coords^0')
     end
 
+    -- Logic to handle vec4 vs vec3
+    local coords = data.coords
+    local heading = data.heading or 0.0
+
+    if type(coords) == 'vector4' then
+        heading = data.heading or coords.w
+        coords = vector3(coords.x, coords.y, coords.z)
+    end
+
     local point = lib.points.new({
-        coords = data.coords,
+        coords = coords,
         distance = data.renderDistance or 30,
         pedModel = data.model,
-        pedHeading = data.heading or 0.0,
+        pedHeading = heading,
         targetOptions = data.options,
         scenario = data.scenario,
         anim = data.anim,
@@ -23,9 +32,11 @@ function Actor.Create(data)
     function point:onEnter()
         self.isSpawning = true
         
+        -- DEBUG PRINT ADDED HERE
+        print(string.format('^3[vCore Debug] Spawning Actor: %s | Loc: %s | Head: %.2f^0', self.pedModel, self.coords, self.pedHeading))
+
         lib.requestModel(self.pedModel)
         
-        -- If player left the zone while model was loading, stop here.
         if not self.isSpawning then return end 
 
         local ped = CreatePed(4, self.pedModel, self.coords.x, self.coords.y, self.coords.z, self.pedHeading, false, false)
@@ -34,7 +45,6 @@ function Actor.Create(data)
         SetEntityInvincible(ped, true)
         SetBlockingOfNonTemporaryEvents(ped, true)
         SetModelAsNoLongerNeeded(self.pedModel)
-
 
         if self.scenario then
             TaskStartScenarioInPlace(ped, self.scenario, 0, true)
@@ -60,7 +70,7 @@ function Actor.Create(data)
             self.currentPed = nil
         end
     end
-
+    
     local actorId = nextActorId
     nextActorId = nextActorId + 1
     

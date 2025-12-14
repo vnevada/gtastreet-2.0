@@ -5,6 +5,7 @@ author 'Cloud'
 description 'vCore Framework'
 
 shared_scripts {
+    '@oxmysql/lib/MySQL.lua',
     'shared/vCore.lua',
     'shared/config.lua',
     'shared/init.lua',
@@ -13,11 +14,13 @@ shared_scripts {
     'shared/Discord/log.lua',
     'shared/esx/getData.lua',
     'shared/UI/notify.lua',
+    
 }
 
 server_scripts {
     'shared/SQL/Player/server.lua',
     'shared/esx/server.lua',
+    'server/actor.lua',
     'test/server.lua',
     
 }

@@ -1,7 +1,3 @@
-
-
-
-
 function StringTrim(value)
     return (string.gsub(value, "^%s*(.-)%s*$", "%1"))
 end
@@ -51,7 +47,7 @@ RegisterNetEvent('VehiclePersonal:server:UpdateDataToPlayer', function(playerId)
     -- TriggerClientEvent("vehiclePersonal:client:UpdateDataToAll", playerId, vehiclePersonal)
 end)
 
-ESX.RegisterServerCallback('VehicleCore:server:CheckVehicleAvaliable', function(source, callback, plate)
+lib.callback.register('VehicleCore:server:CheckVehicleAvaliable', function(source, plate)
     local response = MySQL.query.await('SELECT status FROM vehicle_core WHERE plate = ?', {plate})
     local valid = false
     for i, v in pairs(GetAllVehicles()) do
@@ -67,10 +63,10 @@ ESX.RegisterServerCallback('VehicleCore:server:CheckVehicleAvaliable', function(
             break
         end
     end
-    callback({done = valid})
+    return {done = valid}
 end)
 
-ESX.RegisterServerCallback('vehiclePersonal:server:CreatePlayerVehicle', function(source, callback, vehicleInfo)
+lib.callback.register('vehiclePersonal:server:CreatePlayerVehicle', function(source, vehicleInfo)
     local identifier = GetIdentifier(vehicleInfo.playerId)
 
     local vehicleColour = {
@@ -90,7 +86,7 @@ ESX.RegisterServerCallback('vehiclePersonal:server:CreatePlayerVehicle', functio
         ['tank'] = 1000.0,
     }
     MySQL.insert.await('INSERT INTO vehicle_core (identifier, name, type, plate, status, colour, coords, health) VALUES\n\
-                                                     (@identifier, @name, @type, @plate, 1, @colour, @coords, @health)', {
+                             (@identifier, @name, @type, @plate, 1, @colour, @coords, @health)', {
         ['@identifier'] = identifier,
         ['@name'] = vehicleInfo.name,
         ['@type'] = 'personal',
@@ -98,12 +94,11 @@ ESX.RegisterServerCallback('vehiclePersonal:server:CreatePlayerVehicle', functio
         ['@colour'] = json.encode(vehicleColour),
         ['@coords'] = json.encode(vehicleCoords),
         ['@health'] = json.encode(vehicleHealth)
-    }, function(results)
-        callback({results == true})
-    end)
+    })
+    return {results = true}
 end)
 
-ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicles', function(source, callback, playerId)
+lib.callback.register('vehiclePersonal:server:GetPlayerVehicles', function(source, playerId)
     local identifier = GetIdentifier(playerId)
     local xPlayer = ESX.GetPlayerFromId(playerId)
 
@@ -138,18 +133,16 @@ ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicles', function(
         end
     end
 
-    callback(VehicleData)
+    return VehicleData
 end)
 
-ESX.RegisterServerCallback('vehiclePersonal:server:GetPlayerVehicle', function(source, callback, plate)
+lib.callback.register('vehiclePersonal:server:GetPlayerVehicle', function(source, plate)
     print(source, GetPlayerName(source), 'đang yêu cầu Callback từ phía Server (vehiclePersonal:server:GetPlayerVehicle)')
-    MySQL.Async.fetchAll('SELECT * FROM vehicle_core WHERE plate = @plate', {['@plate'] = plate
-    }, function(results)
-        callback(results[1])
-    end)
+    local results = MySQL.query.await('SELECT * FROM vehicle_core WHERE plate = ?', {plate})
+    return results[1]
 end)
 
-ESX.RegisterServerCallback('vehiclePersonal:server:UpdateStatusSpawn', function(source, callback, entity, alarm, lock, vehiclePlate)
+lib.callback.register('vehiclePersonal:server:UpdateStatusSpawn', function(source, entity, alarm, lock, vehiclePlate)
     entity = NetworkGetEntityFromNetworkId(entity)
     if DoesEntityExist(entity) then
         Entity(entity).state:set('Alarm', alarm, true)
@@ -171,70 +164,68 @@ ESX.RegisterServerCallback('vehiclePersonal:server:UpdateStatusSpawn', function(
     print(source, GetPlayerName(source), 'đang yêu cầu Callback từ phía Server (vehiclePersonal:server:UpdateStatusSpawn)')
     response = MySQL.query.await('SELECT * FROM vehicle_core WHERE plate = ?', {vehiclePlate})
     TriggerEvent("VehiclePersonal:server:UpdateDataToPlayer", source)
-    callback(response[1])
+    return response[1]
 end)
 
-ESX.RegisterServerCallback('vehiclePersonal:server:UpdateOnlyStatusDespawn', function(source, callback, vehiclePlate)
+lib.callback.register('vehiclePersonal:server:UpdateOnlyStatusDespawn', function(source, vehiclePlate)
     local response = MySQL.query.await('UPDATE vehicle_core SET status = 0 WHERE plate = ?', {vehiclePlate})
     TriggerEvent("VehiclePersonal:server:UpdateDataToPlayer", source)
-    callback(response)
+    return response
 end)
 
-ESX.RegisterServerCallback('vehiclePersonal:server:UpdateStatusDespawn', function(source, callback, vehiclePlate, coords, colour, colour2, tires, body, windows, health, fuel, garage)
-    MySQL.Async.fetchAll('SELECT tires, body, windows FROM vehicle_core WHERE plate = @plate', {['@plate'] = vehiclePlate
-    }, function(results)
-        ----------------------------- VEHICLE TIRES -----------------------------
-        dataTires = json.decode(results[1].tires)
-        for i, v in ipairs(dataTires) do
-            for _, gv in ipairs(tires) do
-                if v.name == gv.name then
-                    v.status = gv.status
-                end
+lib.callback.register('vehiclePersonal:server:UpdateStatusDespawn', function(source, vehiclePlate, coords, colour, colour2, tires, body, windows, health, fuel, garage)
+    local results = MySQL.query.await('SELECT tires, body, windows FROM vehicle_core WHERE plate = ?', {vehiclePlate})
+    
+    ----------------------------- VEHICLE TIRES -----------------------------
+    dataTires = json.decode(results[1].tires)
+    for i, v in ipairs(dataTires) do
+        for _, gv in ipairs(tires) do
+            if v.name == gv.name then
+                v.status = gv.status
             end
         end
-        ----------------------------- VEHICLE BODY -----------------------------
-        dataBody = json.decode(results[1].body)
-        for i, v in ipairs(dataBody) do
-            for _, gv in ipairs(body) do
-                if v.name == gv.name then
-                    v.status = gv.status
-                end
+    end
+    ----------------------------- VEHICLE BODY -----------------------------
+    dataBody = json.decode(results[1].body)
+    for i, v in ipairs(dataBody) do
+        for _, gv in ipairs(body) do
+            if v.name == gv.name then
+                v.status = gv.status
             end
         end
-        ----------------------------- VEHICLE WINDOWS -----------------------------
-        dataWindows = json.decode(results[1].windows)
-        for i, v in ipairs(dataWindows) do
-            for _, gv in ipairs(windows) do
-                if v.name == gv.name then
-                    v.status = gv.status
-                end
+    end
+    ----------------------------- VEHICLE WINDOWS -----------------------------
+    dataWindows = json.decode(results[1].windows)
+    for i, v in ipairs(dataWindows) do
+        for _, gv in ipairs(windows) do
+            if v.name == gv.name then
+                v.status = gv.status
             end
         end
+    end
 
-        local vehicle = GetAllVehicles()
-        for i = 1, #vehicle do
-            if StringTrim(GetVehicleNumberPlateText(vehicle[i])) == StringTrim(vehiclePlate) then
-                DeleteEntity(vehicle[i])
-            end
+    local vehicle = GetAllVehicles()
+    for i = 1, #vehicle do
+        if StringTrim(GetVehicleNumberPlateText(vehicle[i])) == StringTrim(vehiclePlate) then
+            DeleteEntity(vehicle[i])
         end
+    end
 
-        MySQL.Async.fetchAll('UPDATE vehicle_core SET status = 0, garage = @garage, fuel = @fuel, tires = @tires, body = @body, windows = @windows, \n\
-                                                          coords = @coords, colour = @colour, colour2 = @colour2, health = @health WHERE plate = @plate', {
-            ['@garage'] = garage,
-            ['@fuel'] = tonumber(fuel) or 100,
-            ['@tires'] = json.encode(dataTires),
-            ['@body'] = json.encode(dataBody),
-            ['@windows'] = json.encode(dataWindows),
-            ['@coords'] = json.encode(coords),
-            ['@colour'] = json.encode(colour),
-            ['@colour2'] = json.encode(colour2),
-            ['@health'] = json.encode(health),
-            ['@plate'] = vehiclePlate
-        }, function(result)
-            callback(result)
-        end)
-        TriggerEvent("VehiclePersonal:server:UpdateDataToPlayer", source)
-    end)
+    local result = MySQL.query.await('UPDATE vehicle_core SET status = 0, garage = @garage, fuel = @fuel, tires = @tires, body = @body, windows = @windows, \n\
+                            coords = @coords, colour = @colour, colour2 = @colour2, health = @health WHERE plate = @plate', {
+        ['@garage'] = garage,
+        ['@fuel'] = tonumber(fuel) or 100,
+        ['@tires'] = json.encode(dataTires),
+        ['@body'] = json.encode(dataBody),
+        ['@windows'] = json.encode(dataWindows),
+        ['@coords'] = json.encode(coords),
+        ['@colour'] = json.encode(colour),
+        ['@colour2'] = json.encode(colour2),
+        ['@health'] = json.encode(health),
+        ['@plate'] = vehiclePlate
+    })
+    TriggerEvent("VehiclePersonal:server:UpdateDataToPlayer", source)
+    return result
 end)
 
 RegisterServerEvent("VehicleCore:server:SetEntityFakePlate", function(entity, realPlate, fakePlate)
@@ -482,10 +473,10 @@ Citizen.CreateThread(function()
                                     color = 'green',
                                     title = ('%s - Spawn Vehicle'):format(properties.plate),
                                     content = ('Đã được spawn ra bởi hệ thống.\n\n\
-                                            Health hiện tại:\n\
-                                            Body: %s\n\
-                                            Engine: %s\n\
-                                            Tank: %s'):format(dataHealth.body, dataHealth.engine, dataHealth.tank)
+                                               Health hiện tại:\n\
+                                               Body: %s\n\
+                                               Engine: %s\n\
+                                               Tank: %s'):format(dataHealth.body, dataHealth.engine, dataHealth.tank)
                                 }
                                 TriggerEvent('AdminLog:server:AddLog', 'vehicles', LogData.color, LogData.title, LogData.content)
 
@@ -687,10 +678,10 @@ RegisterNetEvent('esx:playerDropped', function(playerId, reason)
                     if not fuel then fuel = Entity(vehicleId).state.fuel end
 
                     MySQL.Async.fetchAll('UPDATE vehicle_core SET coords = @coords,\n\
-                                          \
-                                          fuel = @fuel, tires = @tires, health = @health, windows = @windows, body = @body\n\
-                                          \
-                                          WHERE plate = @plate', {
+                                                                  \
+                                                                  fuel = @fuel, tires = @tires, health = @health, windows = @windows, body = @body\n\
+                                                                  \
+                                                                  WHERE plate = @plate', {
                         ['@fuel'] = fuel or 70,
                         ['@tires'] = json.encode(vehicleTire),
                         ['@health'] = json.encode(vehicleHealth),
@@ -759,7 +750,3 @@ lib.callback.register('VehicleCore:callback:GetVehicleHealth', function(source, 
         end
     end
 end)
-
-
-
-
